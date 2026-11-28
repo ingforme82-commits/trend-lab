@@ -32,6 +32,25 @@ EXAM_SOCIAL = re.compile(
 MARKET_LINK = re.compile(r"실적|매출|영업이익|공급\s*계약|수주|공시|주가|주식|상장사|earnings|revenue|shares|contract", re.I)
 COMPANY_LINK = re.compile(r"삼성전자|하이닉스|엔비디아|Nvidia|Meta\b|메타|Apple\b|애플|Google\b|구글|[가-힣A-Za-z]+\s*\([A-Z]{2,5}\)|\b(?:NVDA|META|AAPL|GOOGL)\b", re.I)
 
+NON_MARKET = re.compile(
+    r"??|??|??|??|??|KBO|K??|????|???|???|"
+    r"e???|??|???|??|??|???|??|???|??|??|"
+    r"??|??|??|??\s????|???|????|???|????|"
+    r"??|??|??|??|????|??|????|"
+    r"\bbaseball\b|\bfootball\b|\bsoccer\b|\bbasketball\b|\bgolf\b|"
+    r"\bsports?\b|\bcelebrity\b|\bactor\b|\bactress\b|\bsinger\b|"
+    r"\bconcert\b|\bmovie\b|\bdrama\b|\bweather\b",
+    re.I,
+)
+MARKET_CONTEXT = re.compile(
+    r"??|??|??|??|??|????|??|??|????|??\s???|"
+    r"??|??|??|??|??|??|??|??|??|???|"
+    r"\bstock price\b|\bstocks?\b|\bshares?\b|\bearnings\b|\brevenue\b|"
+    r"\bmarket\b|\bindex\b|\bfutures?\b|\bcontract\b|\bexport\b|"
+    r"\byield\b|\brate\b|\bcurrency\b|\boil\b|\bsemiconductor\b",
+    re.I,
+)
+
 
 def select_tags(tags: list[str]) -> list[str]:
     """두 분야 표시 제한에서도 확인된 반도체 분류를 버리지 않는다."""
@@ -45,6 +64,8 @@ def market_item(item: dict) -> dict | None:
     """RSS·증권사·텔레그램·캐시 공통 정리. 입력과 시각·출처·가격은 바꾸지 않는다."""
     text = item.get("text", "")[:500] + " " + item.get("orig", "")[:500]
     if EXAM_SOCIAL.search(text) and not (COMPANY_LINK.search(text) and MARKET_LINK.search(text)):
+        return None
+    if NON_MARKET.search(text) and not MARKET_CONTEXT.search(text):
         return None
     tags = list(item.get("tags", []))
     if SEMICONDUCTOR.search(text):
