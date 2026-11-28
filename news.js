@@ -10,8 +10,7 @@
   const CARDS = [
     { code: "NQ", k: "xyz:XYZ100", n: "나스닥100", d: 0 },
     { code: "K200", k: "xyz:KR200", n: "코스피200", d: 2 },
-    { code: "NVDA", k: "xyz:NVDA", n: "엔비디아 24h", d: 2, u: "$" },
-    { code: "SKHX", k: "xyz:SKHX", n: "SK하이닉스 24h", d: 2, u: "$" },
+    { code: "SP", k: "xyz:SP500", n: "S&P500", d: 1 },   // 11/28 운영자: 개별 종목(엔비디아·하이닉스) 대신 지수로
     { code: "USDKRW", k: "srv:USDKRW", n: "원/달러", d: 1 },
     { code: "WTI", k: "xyz:CL", n: "WTI 무기한", d: 2, u: "$" },
     { code: "US10Y", k: "srv:US10Y", n: "미 10년물 금리", d: 3, suf: "%", bp: true },
@@ -20,7 +19,7 @@
   const MORE_CARDS = [{ code: "DXY", k: "srv:DXY", n: "달러인덱스", d: 2 }];
   const COIN = { NQ: "xyz:XYZ100", SP: "xyz:SP500", K200: "xyz:KR200", WTI: "xyz:CL", BRENT: "xyz:BRENTOIL", GOLD: "xyz:GOLD", US10Y: "srv:US10Y", DXY: "srv:DXY", KOSPI: "srv:KOSPI", KOSDAQ: "srv:KOSDAQ", NVDA: "xyz:NVDA", SKHX: "xyz:SKHX", USDKRW: "srv:USDKRW" };
   const CARD = Object.fromEntries([...CARDS, ...MORE_CARDS].map((s) => [s.code, s]));
-  const REACT = ["NQ", "K200", "NVDA", "SKHX", "WTI"].map((c) => CARD[c]);   // 브라우저가 직접 받는 '이후' 변화(하이퍼리퀴드)
+  const REACT = ["NQ", "SP", "K200", "WTI"].map((c) => CARD[c]);   // 브라우저가 직접 받는 '이후' 변화(하이퍼리퀴드)
   const H = 24;
   const q = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -220,7 +219,7 @@
   }
   window.trlWindows = windows;
   // 11/28 운영자 "추천대로": 뉴스 분야별 반응 지표 — 중동·유가→WTI, 연준·금리→미10년물, 환율→원/달러,
-  // 반도체·AI(미국 시간 22~08시 KST·미국 기업)→엔비디아, 한국 메모리·HBM(또는 한국 시간)→SK하이닉스, 그 밖 한국→코스피200, 나머지→나스닥100
+  // 반도체·AI(미국 시간·미국 기업)→나스닥100, 한국 메모리·HBM(또는 한국 시간)→코스피200, 그 밖 한국→코스피200, 나머지→S&P500 (11/28 운영자: 지수 기준)
   const US_CO_RX = /엔비디아|브로드컴|AMD|마이크론|인텔|TSMC|애플|마이크로소프트|알파벳|구글|메타|아마존|테슬라|오픈AI|OpenAI|앤트로픽|Anthropic|팔란티어|오라클|퀄컴|Nvidia|NVDA|미국|나스닥|\$[A-Z]{1,5}\b/;
   const KR_MEM_RX = /하이닉스|삼성전자|메모리|HBM|D램|DRAM|낸드|NAND/i;
   function reactKey(n) {
@@ -230,12 +229,12 @@
     if (has("환율")) return CARD.USDKRW;
     if (has("반도체") || has("AI·빅테크")) {
       const h = (new Date(n.ts || Date.now()).getUTCHours() + 9) % 24, usHours = h >= 22 || h < 8;
-      if (usHours && US_CO_RX.test(text) && !KR_MEM_RX.test(text.replace(/마이크론/g, ""))) return CARD.NVDA;
-      if (KR_MEM_RX.test(text) || !usHours) return CARD.SKHX;
-      return CARD.NVDA;
+      if (usHours && US_CO_RX.test(text) && !KR_MEM_RX.test(text.replace(/마이크론/g, ""))) return CARD.NQ;
+      if (KR_MEM_RX.test(text) || !usHours) return CARD.K200;
+      return CARD.NQ;
     }
     if (tags.some((t) => ["한국", "2차전지", "조선", "방산", "원전"].includes(t))) return CARD.K200;
-    return CARD.NQ;
+    return CARD.SP;   // 11/28 운영자: 그 밖 시황·지수·정책 뉴스는 S&P500 반응
   }
   window.trlReactKey = reactKey;
   const rowsOf = (k) => {
