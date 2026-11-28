@@ -93,7 +93,8 @@ def us_groups(stocks: list[dict]) -> list[dict]:
 # ── 수집 ──
 def _kr_rows(stocks: list[dict]) -> list[dict]:
     return [{"code": s.get("itemCode"), "name": s.get("stockName"), "px": _n(s.get("closePriceRaw")), "chg": _chg(s),
-             "val": _n(s.get("accumulatedTradingValueRaw")), "mcap": _n(s.get("marketValueRaw"))}
+             "val": _n(s.get("accumulatedTradingValueRaw")), "mcap": _n(s.get("marketValueRaw")),
+             "mkt": (s.get("stockExchangeType") or {}).get("code") or ""}   # KS 코스피 · KQ 코스닥(11/29 운영자: 233740 동조 묶음)
             for s in stocks if s.get("stockEndType") == "stock"]
 
 
