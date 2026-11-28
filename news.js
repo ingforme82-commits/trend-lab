@@ -16,8 +16,12 @@
     { code: "US10Y", k: "srv:US10Y", n: "미 10년물 금리", d: 3, suf: "%", bp: true },
     { code: "GOLD", k: "xyz:GOLD", n: "금 선물", d: 1, u: "$" },   // 11/21 운영자: 금 변동성도 속보와 같이
   ];
-  const MORE_CARDS = [{ code: "DXY", k: "srv:DXY", n: "달러인덱스", d: 2 }];
-  const COIN = { NQ: "xyz:XYZ100", SP: "xyz:SP500", K200: "xyz:KR200", WTI: "xyz:CL", BRENT: "xyz:BRENTOIL", GOLD: "xyz:GOLD", US10Y: "srv:US10Y", DXY: "srv:DXY", KOSPI: "srv:KOSPI", KOSDAQ: "srv:KOSDAQ", NVDA: "xyz:NVDA", SKHX: "xyz:SKHX", USDKRW: "srv:USDKRW" };
+  const MORE_CARDS = [{ code: "DXY", k: "srv:DXY", n: "달러인덱스", d: 2 },
+    // 11/28 운영자: VIX(미국 정규장만 움직임)·비트코인(24시간)·코스닥150(한국 정규장)
+    { code: "VIX", k: "srv:VIX", n: "VIX 공포지수", d: 2 },
+    { code: "BTC", k: "BTC", n: "비트코인", d: 0, u: "$" },
+    { code: "KQ150", k: "srv:KQ150", n: "코스닥150", d: 2 }];
+  const COIN = { NQ: "xyz:XYZ100", SP: "xyz:SP500", K200: "xyz:KR200", WTI: "xyz:CL", BRENT: "xyz:BRENTOIL", GOLD: "xyz:GOLD", US10Y: "srv:US10Y", DXY: "srv:DXY", VIX: "srv:VIX", BTC: "BTC", KQ150: "srv:KQ150", KOSPI: "srv:KOSPI", KOSDAQ: "srv:KOSDAQ", NVDA: "xyz:NVDA", SKHX: "xyz:SKHX", USDKRW: "srv:USDKRW" };
   const CARD = Object.fromEntries([...CARDS, ...MORE_CARDS].map((s) => [s.code, s]));
   const REACT = ["NQ", "SP", "K200", "WTI"].map((c) => CARD[c]);   // 브라우저가 직접 받는 '이후' 변화(하이퍼리퀴드)
   const H = 24;
@@ -227,6 +231,7 @@
     if (has("중동·유가")) return CARD.WTI;
     if (has("연준·금리")) return CARD.US10Y;
     if (has("환율")) return CARD.USDKRW;
+    if (has("코인")) return CARD.BTC;   // 11/28: 코인 뉴스는 비트코인 반응
     if (has("반도체") || has("AI·빅테크")) {
       const h = (new Date(n.ts || Date.now()).getUTCHours() + 9) % 24, usHours = h >= 22 || h < 8;
       if (usHours && US_CO_RX.test(text) && !KR_MEM_RX.test(text.replace(/마이크론/g, ""))) return CARD.NQ;
@@ -326,7 +331,7 @@
   function drawCharts() {
     const card = (s) => {
       const c = rowsOf(s.k);
-      if (c.length < 2) return `<div class="nc" data-coin="${s.k}" role="button" tabindex="0"><p class="nc-n">${s.n}</p><p class="fine">${s.k.startsWith("srv:") ? "미국장 시세 대기" : "시세 연결 대기 · 눌러서 차트 열기"}</p></div>`;
+      if (c.length < 2) return `<div class="nc" data-coin="${s.k}" role="button" tabindex="0"><p class="nc-n">${s.n}</p><p class="fine">${s.k === "srv:KQ150" ? "한국장 시세 대기" : s.k.startsWith("srv:") ? "미국장 시세 대기" : "시세 연결 대기 · 눌러서 차트 열기"}</p></div>`;
       const W = 300, Hh = 76, t0 = c[0][0], t1 = c[c.length - 1][0];
       const vs = c.map((x) => x[1]), lo = Math.min(...vs), hi = Math.max(...vs), rg = hi - lo || 1;
       const X = (t) => Math.max(0, Math.min(W, ((t - t0) / (t1 - t0 || 1)) * W)), Y = (v) => Hh - 6 - ((v - lo) / rg) * (Hh - 12);

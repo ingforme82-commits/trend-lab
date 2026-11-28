@@ -40,8 +40,10 @@ ASSETS = [
 # 11/28 운영자 "추천대로": 화면 카드용 시계열만(변곡점 감지·속보 연결 안 함) — 원/달러(하이퍼리퀴드 xyz:KRW 는 봉 없음)·엔비디아·SK하이닉스 24시간
 SERIES_ONLY = [
     ("USDKRW", "원/달러", "yf", "KRW=X", "pct", 0, ()),
-    ("NVDA", "엔비디아", "hl", "xyz:NVDA", "pct", 0, ()),
-    ("SKHX", "SK하이닉스", "hl", "xyz:SKHX", "pct", 0, ()),
+    # 11/28 운영자: 엔비디아·하이닉스 카드 대신 지수 — VIX(미국 정규장만)·비트코인(24시간)·코스닥150(한국 정규장, 키움 업종 150)
+    ("VIX", "VIX", "yf", "^VIX", "pct", 0, ()),
+    ("BTC", "비트코인", "hl", "BTC", "pct", 0, ()),
+    ("KQ150", "코스닥150", "kw", "150", "pct", 0, ()),
 ]
 WIN = 10            # 분
 TREND_1H = {"WTI": 1.0, "BRENT": 1.0}   # 60분 변화가 이 % 이상이면 평소 폭과 상관없이 변곡점(운영자 기준: 유가는 1%만 변해도)
@@ -468,7 +470,7 @@ def analyze(items: list[dict]) -> tuple[list[dict], dict]:
     series = {}
     for a in SERIES_ONLY:
         data.setdefault(a[0], fetch(a))
-    for code in ("NQ", "SP", "K200", "WTI", "BRENT", "GOLD", "US10Y", "DXY", "KOSPI", "KOSDAQ", "USDKRW", "NVDA", "SKHX"):
+    for code in ("NQ", "SP", "K200", "WTI", "BRENT", "GOLD", "US10Y", "DXY", "KOSPI", "KOSDAQ", "USDKRW", "VIX", "BTC", "KQ150"):
         rows = data.get(code) or []
         series[code] = [[t, round(c, 4)] for t, c in rows if (t // 60000) % 5 == 0]
     # 11/20: 금·지수가 40칸을 채워 WTI·금리·달러 변곡점이 잘리던 문제 → 최신 40개 + 자산마다 최신 3개는 항상 남긴다
