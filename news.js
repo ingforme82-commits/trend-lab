@@ -1239,19 +1239,7 @@
     if (cc === "tw" && taiwanAwaiting(it.day)) {
       return {...it, awaiting: taiwanStatus(), chg: null, stale: true};
     }
-    const now = Date.now();
-    if (cc === "us" && !it.code.endsWith("=F") &&
-        now >= Date.parse("2026-11-26T05:00:00Z") && now < Date.parse("2026-11-28T02:30:00Z") &&
-        it.day !== "11/27") {
-      const status = now < Date.parse("2026-11-27T09:00:00Z") ?
-        "미국 추수감사절 휴장" : "11/27 미국 시세 대기";
-      return {...it, awaiting: status, chg: null, stale: true};
-    }
-    const today = kstDay(now);
-    if (cc === "jp" && it.code !== "^N225" && today === "2026-11-26" &&
-        it.day === "11/26" && it.rows?.at(-2)?.[0] !== "11/25") {
-      return {...it, chg: null, stale: true, state: "전일 종가 확인 중"};
-    }
+    // 11/28 운영자 "지난 것 최신으로": 추수감사절(11/26~27)·일본 11/26 임시 처리 삭제 — 휴장·조기 마감 안내는 index.html 장 일정 공지로
     return it;
   }
   function chMarketSession(it, cc) {

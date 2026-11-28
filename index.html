@@ -117,10 +117,13 @@ html { scroll-padding-top: var(--trl-header-height, 110px); }
     tw: "https://www.twse.com.tw/en/trading/holiday.html",
   };
   const events = [
-    ["jp", "2026-11-23", "2026-11-23", "11/23 일본 JPX 현물·파생 휴장"],
-    ["us", "2026-11-25", "2026-11-27", "11/26 미국 NYSE 추수감사절 휴장 (현지 거래일)"],
-    ["us", "2026-11-26", "2026-11-28", "11/27 미국 NYSE 조기 마감 · 현지 13:00 / 한국 11/28 03:00"],
+    // 11/28 운영자: 지난 공지(11/23 일본 휴장·11/26 추수감사절·11/27 조기 마감)는 내림. 거래 시간 변경·휴장이 생기면 여기 다시 적는다.
+    // [시장, 표시 시작(한국 날짜), 표시 끝, 문구] — 출처는 sources 의 거래소 공식 일정
+    ["us", "2026-12-23", "2026-12-25", "12/24 미국 NYSE 조기 마감 · 현지 13:00 / 한국 12/25 03:00"],
+    ["us", "2026-12-24", "2026-12-26", "12/25 미국 NYSE 성탄절 휴장 (현지 거래일)"],
+    ["kr", "2026-12-24", "2026-12-25", "12/25 한국 KRX 성탄절 휴장"],
     ["kr", "2026-12-30", "2026-12-31", "12/31 한국 KRX 연말 휴장"],
+    ["jp", "2026-12-30", "2027-01-04", "12/31~1/3 일본 JPX 연말연시 휴장"],
   ];
   const parts = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"});
   window.trlMarketNoticesFor = (market, now = new Date()) => {
@@ -1262,7 +1265,7 @@ html { scroll-padding-top: var(--trl-header-height, 110px); }
 <script src="viewport.js?v=20261124-scroll-stability"></script>
 <script src="app.js?v=20261128-dedupe-skhx"></script>
 <script src="chart.js?v=20261122-clean-chart-chart-news-newest"></script>
-<script src="news.js?v=20261128-hsi-antlow"></script>
+<script src="news.js?v=20261128-notices-refresh"></script>
 <script src="fold.js?v=20261124-archive-only"></script>
 <script src="tint.js?v=20261118-stable-scroll"></script>
 <!-- 11/17 운영자: 지수 흐름·분할 칸(flow.js)은 내림 — 추세 판단 채널 그래프가 대신 맨 위 -->
