@@ -20,8 +20,11 @@
     // 11/28 운영자: VIX(미국 정규장만 움직임)·비트코인(24시간)·코스닥150(한국 정규장)
     { code: "VIX", k: "srv:VIX", n: "VIX 공포지수", d: 2 },
     { code: "BTC", k: "BTC", n: "비트코인", d: 0, u: "$" },
-    { code: "KQ150", k: "srv:KQ150", n: "코스닥150", d: 2 }];
-  const COIN = { NQ: "xyz:XYZ100", SP: "xyz:SP500", K200: "xyz:KR200", WTI: "xyz:CL", BRENT: "xyz:BRENTOIL", GOLD: "xyz:GOLD", US10Y: "srv:US10Y", DXY: "srv:DXY", VIX: "srv:VIX", BTC: "BTC", KQ150: "srv:KQ150", KOSPI: "srv:KOSPI", KOSDAQ: "srv:KOSDAQ", NVDA: "xyz:NVDA", SKHX: "xyz:SKHX", USDKRW: "srv:USDKRW" };
+    { code: "KQ150", k: "srv:KQ150", n: "코스닥150", d: 2 },
+    // 11/28 운영자: 중국·홍콩 지수도 뉴스 반응에 — 하이퍼리퀴드 24시간 없음 → 야후 1분봉(아시아 장중만)
+    { code: "HSI", k: "srv:HSI", n: "항셍지수", d: 0 },
+    { code: "CSI300", k: "srv:CSI300", n: "CSI300", d: 0 }];
+  const COIN = { NQ: "xyz:XYZ100", SP: "xyz:SP500", K200: "xyz:KR200", WTI: "xyz:CL", BRENT: "xyz:BRENTOIL", GOLD: "xyz:GOLD", US10Y: "srv:US10Y", DXY: "srv:DXY", VIX: "srv:VIX", BTC: "BTC", KQ150: "srv:KQ150", HSI: "srv:HSI", CSI300: "srv:CSI300", KOSPI: "srv:KOSPI", KOSDAQ: "srv:KOSDAQ", NVDA: "xyz:NVDA", SKHX: "xyz:SKHX", USDKRW: "srv:USDKRW" };
   const CARD = Object.fromEntries([...CARDS, ...MORE_CARDS].map((s) => [s.code, s]));
   const REACT = ["NQ", "SP", "K200", "WTI"].map((c) => CARD[c]);   // 브라우저가 직접 받는 '이후' 변화(하이퍼리퀴드)
   const H = 24;
@@ -225,6 +228,7 @@
   // 11/28 운영자 "추천대로": 뉴스 분야별 반응 지표 — 중동·유가→WTI, 연준·금리→미10년물, 환율→원/달러,
   // 반도체·AI(미국 시간·미국 기업)→나스닥100, 한국 메모리·HBM(또는 한국 시간)→코스피200, 그 밖 한국→코스피200, 나머지→S&P500 (11/28 운영자: 지수 기준)
   const US_CO_RX = /엔비디아|브로드컴|AMD|마이크론|인텔|TSMC|애플|마이크로소프트|알파벳|구글|메타|아마존|테슬라|오픈AI|OpenAI|앤트로픽|Anthropic|팔란티어|오라클|퀄컴|Nvidia|NVDA|미국|나스닥|\$[A-Z]{1,5}\b/;
+  const CN_RX = /중국|홍콩|항셍|상하이|선전|위안화|시진핑|인민은행|SMIC|화웨이|CXMT|China|Chinese|Hong Kong|Hang Seng|PBOC|Beijing/;
   const KR_MEM_RX = /하이닉스|삼성전자|메모리|HBM|D램|DRAM|낸드|NAND/i;
   function reactKey(n) {
     const tags = n.tags || [], text = `${n.text || ""} ${n.title || ""}`, has = (t) => tags.includes(t);
@@ -232,6 +236,7 @@
     if (has("연준·금리")) return CARD.US10Y;
     if (has("환율")) return CARD.USDKRW;
     if (has("코인")) return CARD.BTC;   // 11/28: 코인 뉴스는 비트코인 반응
+    if (CN_RX.test(`${n.text || ""} ${n.title || ""}`)) return CARD.HSI;   // 11/28 운영자: 중국·홍콩 뉴스 → 항셍
     if (has("반도체") || has("AI·빅테크")) {
       const h = (new Date(n.ts || Date.now()).getUTCHours() + 9) % 24, usHours = h >= 22 || h < 8;
       if (usHours && US_CO_RX.test(text) && !KR_MEM_RX.test(text.replace(/마이크론/g, ""))) return CARD.NQ;
@@ -331,7 +336,7 @@
   function drawCharts() {
     const card = (s) => {
       const c = rowsOf(s.k);
-      if (c.length < 2) return `<div class="nc" data-coin="${s.k}" role="button" tabindex="0"><p class="nc-n">${s.n}</p><p class="fine">${s.k === "srv:KQ150" ? "한국장 시세 대기" : s.k.startsWith("srv:") ? "미국장 시세 대기" : "시세 연결 대기 · 눌러서 차트 열기"}</p></div>`;
+      if (c.length < 2) return `<div class="nc" data-coin="${s.k}" role="button" tabindex="0"><p class="nc-n">${s.n}</p><p class="fine">${s.k === "srv:KQ150" ? "한국장 시세 대기" : ["srv:HSI", "srv:CSI300"].includes(s.k) ? "중국·홍콩 장 시세 대기" : s.k.startsWith("srv:") ? "미국장 시세 대기" : "시세 연결 대기 · 눌러서 차트 열기"}</p></div>`;
       const W = 300, Hh = 76, t0 = c[0][0], t1 = c[c.length - 1][0];
       const vs = c.map((x) => x[1]), lo = Math.min(...vs), hi = Math.max(...vs), rg = hi - lo || 1;
       const X = (t) => Math.max(0, Math.min(W, ((t - t0) / (t1 - t0 || 1)) * W)), Y = (v) => Hh - 6 - ((v - lo) / rg) * (Hh - 12);
@@ -935,7 +940,7 @@
     const bars = (it.bars || []).filter((row) => row.length >= 5 && row[0] % 300000 === 0 && row.slice(0, 5).every(Number.isFinite));
     const sessions = { pre: "프리마켓", reg: "정규장", post: "애프터마켓" };
     let graph = '<p class="fine">5분봉 시세 대기</p>';
-    const refs = [["공모가", it.ipo_px], [`첫 시가${it.open1_day ? " " + it.open1_day.slice(5).replace("-", "/") : ""}`, it.open1], ["상장 뒤 고점", it.hi]].filter(([, v]) => Number.isFinite(v) && v > 0);
+    const refs = [["공모가", it.ipo_px], [`첫 시가${it.open1_day ? " " + it.open1_day.slice(5).replace("-", "/") : ""}`, it.open1], ["상장 뒤 고점", it.hi], ["상장 뒤 저점", it.lo]].filter(([, v]) => Number.isFinite(v) && v > 0);
     if (bars.length) {
       const W = 640, H = 180, left = 8, right = 62, top = 12, bottom = 24;
       const lo = Math.min(...bars.map((row) => row[3]));

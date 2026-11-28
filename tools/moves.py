@@ -44,6 +44,8 @@ SERIES_ONLY = [
     ("VIX", "VIX", "yf", "^VIX", "pct", 0, ()),
     ("BTC", "비트코인", "hl", "BTC", "pct", 0, ()),
     ("KQ150", "코스닥150", "kw", "150", "pct", 0, ()),
+    ("HSI", "항셍지수", "yf", "^HSI", "pct", 0, ()),          # 11/28 운영자: 중국·홍콩 지수 뉴스 반응
+    ("CSI300", "CSI300", "yf", "000300.SS", "pct", 0, ()),
 ]
 WIN = 10            # 분
 TREND_1H = {"WTI": 1.0, "BRENT": 1.0}   # 60분 변화가 이 % 이상이면 평소 폭과 상관없이 변곡점(운영자 기준: 유가는 1%만 변해도)
@@ -470,7 +472,7 @@ def analyze(items: list[dict]) -> tuple[list[dict], dict]:
     series = {}
     for a in SERIES_ONLY:
         data.setdefault(a[0], fetch(a))
-    for code in ("NQ", "SP", "K200", "WTI", "BRENT", "GOLD", "US10Y", "DXY", "KOSPI", "KOSDAQ", "USDKRW", "VIX", "BTC", "KQ150"):
+    for code in ("NQ", "SP", "K200", "WTI", "BRENT", "GOLD", "US10Y", "DXY", "KOSPI", "KOSDAQ", "USDKRW", "VIX", "BTC", "KQ150", "HSI", "CSI300"):
         rows = data.get(code) or []
         series[code] = [[t, round(c, 4)] for t, c in rows if (t // 60000) % 5 == 0]
     # 11/20: 금·지수가 40칸을 채워 WTI·금리·달러 변곡점이 잘리던 문제 → 최신 40개 + 자산마다 최신 3개는 항상 남긴다

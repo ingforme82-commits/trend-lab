@@ -17,3 +17,7 @@ assert.equal(k(["AI·빅테크"],"엔비디아 급등",kr),"K200");
 assert.equal(k(["한국"],"코스피 외국인 순매수",kr),"K200");
 assert.equal(k(["지수"],"뉴욕증시",us),"SP");
 console.log("reactKey ok");
+assert.equal(k(["시황"],"중국 인민은행 지준율 인하",kr),"HSI");
+assert.equal(k(["반도체"],"SMIC 상한가",kr),"HSI");
+assert.equal(k(["코인"],"비트코인 6만달러",us),"BTC");
+console.log("reactKey cn ok");
