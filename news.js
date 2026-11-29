@@ -287,18 +287,20 @@
   }
   function drawTicker() {
     const box = q("#ticker"); if (!box) return;
-    // 최근 1시간 안의 주요 뉴스만 표시한다.
+    // 최근 1시간 주요 뉴스를 우선 보여 주고, 뉴스가 적은 시간(주말·새벽)에는 범위를 넓혀 띠가 사라지지 않게 한다(11/29 운영자: "계속 상단에 나오게")
     const score = (n) => (n.pivot ? 8 : 0) + (n.hot ? 4 : 0) + (n.kind === "섹터 시세" ? 3 : 0)
       + ((n.tags || []).some((t) => ["중동·유가", "연준·금리", "반도체", "AI·빅테크", "한국", "지수"].includes(t)) ? 1 : 0)
       - (n.kind === "증권사 시황" || n.kind === "시황 분석" ? 2 : 0) - (/입찰|낙찰|응찰|Bid-to-Cover|\$거시경제/.test(n.text) ? 2 : 0);
     const now = Date.now();
-    const recent = news.filter((n) => isRecent(n.ts, now, 1));
+    let win = 1, recent = [];
+    for (const h of [1, 3, 12, 48, 24 * 7]) { win = h; recent = news.filter((n) => isRecent(n.ts, now, h)); if (recent.length >= 4) break; }
+    if (!recent.length) recent = news.filter((n) => Number.isFinite(n.ts) && n.ts <= now).sort((a, b) => b.ts - a.ts).slice(0, 12);
     const pick = dedupe(recent.map((n) => [score(n), n]).sort((a, b) => b[0] - a[0] || b[1].ts - a[1].ts).map((x) => x[1])).slice(0, 12).sort((a, b) => b.ts - a.ts);
-    const key = pick.map((n) => n.ts + (n.pivot ? "p" : "")).join(",");
-    if (!pick.length) { box.hidden = true; box.innerHTML = ""; tickerKey = ""; tickPending = null; return; }
+    const key = win + "|" + pick.map((n) => n.ts + (n.pivot ? "p" : "")).join(",");
+    if (!pick.length) { if (!box.querySelector(".tk-track")) box.hidden = true; return; }   // 새 목록이 없으면 이전 띠를 그대로 둔다
     if (key === tickerKey) return;
     tickerKey = key;
-    const lab = `📡<span class="tk-lt"> 주요 시황</span> <small>최근 1시간<span class="tk-lt"> · ${pick.length}건 · 중복 없이</span></small>`;
+    const lab = `📡<span class="tk-lt"> 주요 시황</span> <small>${win < 24 ? `최근 ${win}시간` : win <= 48 ? `최근 ${win / 24}일` : "최근 소식"}<span class="tk-lt"> · ${pick.length}건 · 중복 없이</span></small>`;
     const tr = box.querySelector(".tk-track");
     if (!tr) {                                             // 처음: 바로 흘리기 시작
       box.innerHTML = `<span class="tk-label">${lab}</span><div class="tk-view"><div class="tk-track tk-flow"></div></div>`;
@@ -311,7 +313,7 @@
     } else {
       pick.lab = lab;
       // 새 속보가 있거나 기존 항목이 만료되면 바로 반영한다.
-      const stale = !tickPick.shownAt || now - tickPick.shownAt >= 60000 || document.hidden || pick[0]?.ts !== tickPick[0]?.ts || tickPick.some((n) => !isRecent(n.ts, now, 1));
+      const stale = !tickPick.shownAt || now - tickPick.shownAt >= 60000 || document.hidden || pick[0]?.ts !== tickPick[0]?.ts || tickPick.some((n) => !isRecent(n.ts, now, win));
       if (stale) { tickPending = null; tickShow(pick); const l = box.querySelector(".tk-label"); if (l) l.innerHTML = lab; }
       else tickPending = pick;
     }
