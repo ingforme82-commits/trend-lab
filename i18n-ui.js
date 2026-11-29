@@ -2487,6 +2487,202 @@ window.TRL_UI = {
 "zh-hans": "突破尝试·确认",
 "zh-hant": "突破嘗試·確認",
 "fr": "Tentative · cassure confirmée"
+},
+"📲 TRL 앱 설치": {
+"en": "📲 Install the TRL app",
+"ja": "📲 TRLアプリをインストール",
+"zh-hans": "📲 安装 TRL 应用",
+"zh-hant": "📲 安裝 TRL 應用",
+"fr": "📲 Installer l’app TRL"
+},
+"📲 외부 브라우저에서 설치할 수 있습니다": {
+"en": "📲 Install from an external browser",
+"ja": "📲 外部ブラウザでインストールできます",
+"zh-hans": "📲 请在外部浏览器中安装",
+"zh-hant": "📲 請在外部瀏覽器中安裝",
+"fr": "📲 Installez depuis un navigateur externe"
+},
+"지금 화면은 앱 안의 브라우저라 바로 설치되지 않습니다.": {
+"en": "This page is open in an in-app browser, so it can't be installed directly.",
+"ja": "この画面はアプリ内ブラウザのため、直接インストールできません。",
+"zh-hans": "当前页面在应用内浏览器中打开，无法直接安装。",
+"zh-hant": "目前頁面在應用程式內瀏覽器中開啟，無法直接安裝。",
+"fr": "Cette page est ouverte dans un navigateur intégré : l’installation directe est impossible."
+},
+"오른쪽 아래(또는 위) ⋯ 메뉴 → 'Safari로 열기'(다른 브라우저로 열기)를 누르세요.": {
+"en": "Tap the ⋯ menu (bottom or top right) → 'Open in Safari' (open in another browser).",
+"ja": "右下（または右上）の⋯メニュー →「Safariで開く」（別のブラウザで開く）を押してください。",
+"zh-hans": "点击右下（或右上）的⋯菜单 →“在 Safari 中打开”（用其他浏览器打开）。",
+"zh-hant": "點選右下（或右上）的⋯選單 →「在 Safari 中開啟」（用其他瀏覽器開啟）。",
+"fr": "Touchez le menu ⋯ (en bas ou en haut à droite) → « Ouvrir dans Safari » (ouvrir dans un autre navigateur)."
+},
+"아래 버튼으로 크롬에서 연 뒤 다시 '📲 앱 설치'를 누르세요.": {
+"en": "Open it in Chrome with the button below, then tap '📲 Install app' again.",
+"ja": "下のボタンでChromeで開き、もう一度「📲 アプリをインストール」を押してください。",
+"zh-hans": "用下方按钮在 Chrome 中打开后，再点击“📲 安装应用”。",
+"zh-hant": "用下方按鈕在 Chrome 中開啟後，再點選「📲 安裝應用」。",
+"fr": "Ouvrez la page dans Chrome avec le bouton ci-dessous, puis touchez à nouveau « 📲 Installer l’app »."
+},
+"Safari에서 공유 버튼(□↑) → '홈 화면에 추가'를 누르면 설치됩니다.": {
+"en": "In Safari, tap Share (□↑) → 'Add to Home Screen' to install.",
+"ja": "Safariで共有ボタン（□↑）→「ホーム画面に追加」を押すとインストールされます。",
+"zh-hans": "在 Safari 中点击分享按钮（□↑）→“添加到主屏幕”即可安装。",
+"zh-hant": "在 Safari 中點選分享按鈕（□↑）→「加入主畫面」即可安裝。",
+"fr": "Dans Safari, touchez Partager (□↑) → « Sur l’écran d’accueil » pour installer."
+},
+"크롬 메뉴(⋮) → '앱 설치' 또는 '홈 화면에 추가'로도 설치됩니다.": {
+"en": "You can also install via Chrome menu (⋮) → 'Install app' or 'Add to Home screen'.",
+"ja": "Chromeのメニュー（⋮）→「アプリをインストール」または「ホーム画面に追加」でもインストールできます。",
+"zh-hans": "也可以通过 Chrome 菜单（⋮）→“安装应用”或“添加到主屏幕”安装。",
+"zh-hant": "也可以透過 Chrome 選單（⋮）→「安裝應用程式」或「加到主畫面」安裝。",
+"fr": "Vous pouvez aussi passer par le menu Chrome (⋮) → « Installer l’app » ou « Ajouter à l’écran d’accueil »."
+},
+"주소창 옆 공유 버튼(□↑)을 누르세요.": {
+"en": "Tap the Share button (□↑) next to the address bar.",
+"ja": "アドレスバー横の共有ボタン（□↑）を押してください。",
+"zh-hans": "点击地址栏旁的分享按钮（□↑）。",
+"zh-hant": "點選網址列旁的分享按鈕（□↑）。",
+"fr": "Touchez le bouton Partager (□↑) à côté de la barre d’adresse."
+},
+"'홈 화면에 추가'를 누르면 TRL 앱이 설치됩니다.": {
+"en": "Tap 'Add to Home Screen' to install the TRL app.",
+"ja": "「ホーム画面に追加」を押すとTRLアプリがインストールされます。",
+"zh-hans": "点击“添加到主屏幕”即可安装 TRL 应用。",
+"zh-hant": "點選「加入主畫面」即可安裝 TRL 應用。",
+"fr": "Touchez « Sur l’écran d’accueil » pour installer l’app TRL."
+},
+"메뉴에 없으면 Safari로 열어서 같은 방법으로 설치하세요.": {
+"en": "If it's not in the menu, open the page in Safari and do the same.",
+"ja": "メニューにない場合は、Safariで開いて同じ方法でインストールしてください。",
+"zh-hans": "如果菜单中没有，请在 Safari 中打开并按相同方法安装。",
+"zh-hant": "如果選單中沒有，請在 Safari 中開啟並以相同方式安裝。",
+"fr": "Si l’option n’apparaît pas, ouvrez la page dans Safari et procédez de la même façon."
+},
+"아래쪽(또는 위쪽) 공유 버튼(□↑)을 누르세요.": {
+"en": "Tap the Share button (□↑) at the bottom (or top).",
+"ja": "下部（または上部）の共有ボタン（□↑）を押してください。",
+"zh-hans": "点击底部（或顶部）的分享按钮（□↑）。",
+"zh-hant": "點選底部（或頂部）的分享按鈕（□↑）。",
+"fr": "Touchez le bouton Partager (□↑) en bas (ou en haut)."
+},
+"목록을 올려 '홈 화면에 추가'를 누르세요.": {
+"en": "Scroll the list and tap 'Add to Home Screen'.",
+"ja": "リストをスクロールして「ホーム画面に追加」を押してください。",
+"zh-hans": "向上滑动列表，点击“添加到主屏幕”。",
+"zh-hant": "向上滑動清單，點選「加入主畫面」。",
+"fr": "Faites défiler la liste et touchez « Sur l’écran d’accueil »."
+},
+"'추가'를 누르면 홈 화면에 TRL 아이콘이 생깁니다.": {
+"en": "Tap 'Add' and the TRL icon appears on your home screen.",
+"ja": "「追加」を押すとホーム画面にTRLアイコンが表示されます。",
+"zh-hans": "点击“添加”后，主屏幕上会出现 TRL 图标。",
+"zh-hant": "點選「新增」後，主畫面上會出現 TRL 圖示。",
+"fr": "Touchez « Ajouter » : l’icône TRL apparaît sur l’écran d’accueil."
+},
+"아래쪽 메뉴(≡)를 누르세요.": {
+"en": "Tap the menu (≡) at the bottom.",
+"ja": "下部のメニュー（≡）を押してください。",
+"zh-hans": "点击底部菜单（≡）。",
+"zh-hant": "點選底部選單（≡）。",
+"fr": "Touchez le menu (≡) en bas."
+},
+"'현재 페이지 추가' → '홈 화면'을 누르면 TRL 앱이 설치됩니다.": {
+"en": "Tap 'Add page to' → 'Home screen' to install the TRL app.",
+"ja": "「ページを追加」→「ホーム画面」を押すとTRLアプリがインストールされます。",
+"zh-hans": "点击“添加页面至”→“主屏幕”即可安装 TRL 应用。",
+"zh-hant": "點選「新增頁面至」→「主畫面」即可安裝 TRL 應用。",
+"fr": "Touchez « Ajouter la page à » → « Écran d’accueil » pour installer l’app TRL."
+},
+"주소창에 설치 아이콘(⤓)이 보이면 그것을 눌러도 됩니다.": {
+"en": "If you see an install icon (⤓) in the address bar, you can tap it instead.",
+"ja": "アドレスバーにインストールアイコン（⤓）があれば、それを押してもかまいません。",
+"zh-hans": "如果地址栏中有安装图标（⤓），也可以直接点击。",
+"zh-hant": "如果網址列中有安裝圖示（⤓），也可以直接點選。",
+"fr": "Si une icône d’installation (⤓) apparaît dans la barre d’adresse, vous pouvez aussi la toucher."
+},
+"오른쪽 위 메뉴(⋮)를 누르세요.": {
+"en": "Tap the menu (⋮) at the top right.",
+"ja": "右上のメニュー（⋮）を押してください。",
+"zh-hans": "点击右上角菜单（⋮）。",
+"zh-hant": "點選右上角選單（⋮）。",
+"fr": "Touchez le menu (⋮) en haut à droite."
+},
+"'앱 설치' 또는 '홈 화면에 추가'를 누르세요.": {
+"en": "Tap 'Install app' or 'Add to Home screen'.",
+"ja": "「アプリをインストール」または「ホーム画面に追加」を押してください。",
+"zh-hans": "点击“安装应用”或“添加到主屏幕”。",
+"zh-hant": "點選「安裝應用程式」或「加到主畫面」。",
+"fr": "Touchez « Installer l’app » ou « Ajouter à l’écran d’accueil »."
+},
+"설치하면 홈 화면에 TRL 아이콘이 생깁니다.": {
+"en": "Once installed, the TRL icon appears on your home screen.",
+"ja": "インストールするとホーム画面にTRLアイコンが表示されます。",
+"zh-hans": "安装后，主屏幕上会出现 TRL 图标。",
+"zh-hant": "安裝後，主畫面上會出現 TRL 圖示。",
+"fr": "Une fois installée, l’icône TRL apparaît sur l’écran d’accueil."
+},
+"주소창 오른쪽의 설치 아이콘(⊕ 또는 ⤓)을 누르세요.": {
+"en": "Click the install icon (⊕ or ⤓) on the right of the address bar.",
+"ja": "アドレスバー右側のインストールアイコン（⊕ または ⤓）を押してください。",
+"zh-hans": "点击地址栏右侧的安装图标（⊕ 或 ⤓）。",
+"zh-hant": "點選網址列右側的安裝圖示（⊕ 或 ⤓）。",
+"fr": "Cliquez sur l’icône d’installation (⊕ ou ⤓) à droite de la barre d’adresse."
+},
+"아이콘이 없으면 브라우저 메뉴(⋮ 또는 …) → '앱' → 'TRL 설치'를 누르세요.": {
+"en": "If there's no icon, open the browser menu (⋮ or …) → 'Apps' → 'Install TRL'.",
+"ja": "アイコンがない場合は、ブラウザのメニュー（⋮ または …）→「アプリ」→「TRLをインストール」を押してください。",
+"zh-hans": "如果没有图标，请打开浏览器菜单（⋮ 或 …）→“应用”→“安装 TRL”。",
+"zh-hant": "如果沒有圖示，請開啟瀏覽器選單（⋮ 或 …）→「應用程式」→「安裝 TRL」。",
+"fr": "Sans icône, ouvrez le menu du navigateur (⋮ ou …) → « Applications » → « Installer TRL »."
+},
+"휴대폰에서는 trlab.net 에 들어가 같은 버튼을 누르면 됩니다.": {
+"en": "On a phone, open trlab.net and tap the same button.",
+"ja": "スマートフォンでは trlab.net を開いて同じボタンを押してください。",
+"zh-hans": "在手机上打开 trlab.net，点击同一个按钮即可。",
+"zh-hant": "在手機上開啟 trlab.net，點選同一個按鈕即可。",
+"fr": "Sur téléphone, ouvrez trlab.net et touchez le même bouton."
+},
+"외부 브라우저로 열기": {
+"en": "Open in external browser",
+"ja": "外部ブラウザで開く",
+"zh-hans": "在外部浏览器中打开",
+"zh-hant": "在外部瀏覽器中開啟",
+"fr": "Ouvrir dans un navigateur externe"
+},
+"크롬으로 열기": {
+"en": "Open in Chrome",
+"ja": "Chromeで開く",
+"zh-hans": "在 Chrome 中打开",
+"zh-hant": "在 Chrome 中開啟",
+"fr": "Ouvrir dans Chrome"
+},
+"앱 마켓 없이 홈 화면에 바로 설치되며, 설치 후에는 앱처럼 전체 화면으로 열립니다.": {
+"en": "Installs straight to your home screen without an app store, and opens full-screen like an app.",
+"ja": "アプリストアを使わずにホーム画面へ直接インストールでき、インストール後はアプリのように全画面で開きます。",
+"zh-hans": "无需应用商店即可直接安装到主屏幕，安装后会像应用一样全屏打开。",
+"zh-hant": "無需應用程式商店即可直接安裝到主畫面，安裝後會像應用程式一樣全螢幕開啟。",
+"fr": "S’installe directement sur l’écran d’accueil, sans boutique d’applications, et s’ouvre en plein écran comme une app."
+},
+"최근 {0}일": {
+"en": "Past {0} days",
+"ja": "直近{0}日",
+"zh-hans": "过去{0}天",
+"zh-hant": "過去 {0} 天",
+"fr": "{0} derniers jours"
+},
+"최근 소식": {
+"en": "Latest news",
+"ja": "最新ニュース",
+"zh-hans": "最新消息",
+"zh-hant": "最新消息",
+"fr": "Dernières actualités"
+},
+"앱 설치": {
+"en": "Install app",
+"ja": "アプリをインストール",
+"zh-hans": "安装应用",
+"zh-hant": "安裝應用",
+"fr": "Installer l’app"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun."}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar."}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer."}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu."}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven."}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam."}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim."}};

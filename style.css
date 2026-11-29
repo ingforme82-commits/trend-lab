@@ -1287,3 +1287,19 @@ html,body{overflow-x:clip}
 .cx-two .cx-quote>span.up,.cx-two .cx-quote>span.down,.cx-two .cx-quote>span.dim{background:none;border:0;padding:0;border-radius:0}
 /* 11/28: 전일 종가 KRX·통합 구분 */
 .cx-pv{display:flex;flex-direction:column;gap:0}.cx-pv>span{white-space:nowrap}.cx-pv small{font-size:11px;font-weight:600;color:var(--sub);margin-right:4px}.cx-pv>span+span{font-size:.82em;font-weight:600;color:var(--sub)}
+
+/* 📲 앱 설치 버튼(머리 막대) + 설치 안내 창 (11/29) */
+.nav-app{flex:none;white-space:nowrap}
+.nav-app[hidden]{display:none!important}
+@media (max-width:520px){html:lang(ja) .nav-app-t,html:lang(fr) .nav-app-t{display:none}}
+.pwa-guide{position:fixed;inset:0;z-index:70;background:rgba(5,10,18,.72);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.pwa-guide[hidden]{display:none}
+@media (min-width:641px){.pwa-guide{align-items:center}}
+.pwa-panel{position:relative;background:#fff;color:#14202f;border-radius:16px;width:min(440px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px 20px 16px;box-shadow:0 12px 40px rgba(0,0,0,.4);overflow-wrap:anywhere}
+html:lang(ko) .pwa-panel{word-break:keep-all}
+.pwa-x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#5a6678;padding:6px 10px}
+.pwa-t{margin:0 30px 10px 0;font-weight:900;font-size:17px}
+.pwa-s{margin:0 0 12px;padding-left:20px;line-height:1.65;font-size:15px}
+.pwa-s li+li{margin-top:4px}
+.pwa-open{display:block;text-align:center;margin:4px 0 10px}
+.pwa-f{margin:0;font-size:13px;color:#5a6678}

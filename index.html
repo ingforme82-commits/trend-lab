@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261128-kr-prev">
+<link rel="stylesheet" href="style.css?v=20261129-app">
 <script>document.documentElement.classList.add("trl-reserve");setTimeout(function(){document.documentElement.classList.remove("trl-reserve")},6000);</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f1b2d">
@@ -34,7 +34,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TRL">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script src="pwa.js" defer></script>
+<script src="pwa.js?v=20261129-app" defer></script>
 <style>
 .nav .nav-in { height: auto; min-height: 60px; flex-wrap: wrap; gap: .55rem 1rem; padding-block: .45rem; }
 .nav .nav-links { order: 3; flex: 1 0 100%; flex-wrap: wrap; justify-content: flex-start; white-space: normal; overflow: visible; gap: .25rem .75rem; }
@@ -80,10 +80,10 @@ html { scroll-padding-top: var(--trl-header-height, 110px); }
     <div id="trlGoogleTranslate" class="trl-gt notranslate" hidden></div>
     <a class="btn btn-kakao btn-sm" href="https://invite.kakao.com/tc/p7OX5rMjd0" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅 (새 창)">오픈채팅</a>
     <a class="btn btn-ghost btn-sm nav-blog" href="https://blog.naver.com/ingforme" target="_blank" rel="noopener">블로그</a>
+    <button class="btn btn-gold btn-sm nav-app" id="installBtn" type="button" hidden aria-label="앱 설치"><span aria-hidden="true">📲</span> <span class="nav-app-t">앱 설치</span></button>
     <details class="nav-more" id="navMore">
       <summary class="btn btn-ghost btn-sm" aria-label="More">⋯</summary>
       <div class="nav-more-menu">
-        <button class="btn btn-gold btn-sm" id="installBtn" type="button" hidden>📲 앱 설치</button>
         <button class="btn btn-ghost btn-sm" id="pushBtn" type="button" hidden>🔔 알림 받기</button>
         <a class="btn btn-ghost btn-sm more-blog" href="https://blog.naver.com/ingforme" target="_blank" rel="noopener">블로그</a>
         <a class="btn btn-ghost btn-sm" href="/en/" lang="en" hreflang="en">English overview</a>
@@ -422,6 +422,7 @@ html { scroll-padding-top: var(--trl-header-height, 110px); }
     "아카이브": "Archive",
     "커리큘럼": "Curriculum",
     "📲 앱 설치": "Install app",
+    "앱 설치": "Install app",
     "🔔 알림 받기": "Enable alerts",
     "오픈채팅": "Open chat",
     "블로그": "Blog",
@@ -532,6 +533,7 @@ html { scroll-padding-top: var(--trl-header-height, 110px); }
     "아카이브": "アーカイブ",
     "커리큘럼": "カリキュラム",
     "📲 앱 설치": "アプリをインストール",
+    "앱 설치": "アプリをインストール",
     "🔔 알림 받기": "通知を受け取る",
     "오픈채팅": "オープンチャット",
     "블로그": "ブログ",
@@ -631,6 +633,7 @@ html { scroll-padding-top: var(--trl-header-height, 110px); }
     "아카이브": "往期记录",
     "커리큘럼": "课程",
     "📲 앱 설치": "安装应用",
+    "앱 설치": "安装应用",
     "🔔 알림 받기": "开启通知",
     "오픈채팅": "开放聊天室",
     "블로그": "博客",
@@ -730,6 +733,7 @@ html { scroll-padding-top: var(--trl-header-height, 110px); }
     "아카이브": "Archives",
     "커리큘럼": "Programme",
     "📲 앱 설치": "Installer l’application",
+    "앱 설치": "Installer l’application",
     "🔔 알림 받기": "Activer les alertes",
     "오픈채팅": "Salon de discussion",
     "블로그": "Blog",
@@ -1264,7 +1268,7 @@ html { scroll-padding-top: var(--trl-header-height, 110px); }
   }).observe(result, { childList: true });
 })();
 </script>
-<script src="i18n-ui.js?v=20261128-kr-prev" defer></script>
+<script src="i18n-ui.js?v=20261129-app" defer></script>
 <script src="localize.js?v=20261129-ticker" defer></script>
 <script src="gtranslate.js?v=20261121-lang9" defer></script>
 <script src="count.js?v=20261116-visitors"></script>
