@@ -64,6 +64,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $o push -Message "무엇을 
   2. 방문 통계: `visit_report.get()`이 통신 실패를 0으로 바꿈(0과 확인 불가 구분 필요) · `count.js`가 전송 성공 전에 오늘 방문 표시를 저장해 실패 시 재시도 안 됨
   3. ✅ 속보 홍보 글 필터(10/28 완료): live_news.JUNK 자기 홍보 말투, tests/test_junk.py
 
+## 🛡 속보 갱신 멈춤 방지 (2026-11-29 사고 후)
+- 사고: 11/29 02:55 커밋에서 `tools/newsgroup.py` 한글이 `??`로 깨져 저장(Windows PowerShell 인코딩) → 정규식 오류 → Oracle 속보 갱신 02:57~17:34 정지.
+- **코드 파일은 반드시 UTF-8로 저장.** PowerShell에서는 `Set-Content -Encoding utf8`(또는 `Out-File -Encoding utf8`)을 쓰고, 기본 인코딩으로 저장하지 않는다.
+- PC마다 한 번: `git config core.hooksPath .githooks` → tools·*.py 커밋 전에 `tests/test_tools_guard.py`(전체 불러오기·한글 깨짐·대체 동작)가 돌고, 실패하면 커밋을 막는다.
+- main push 때 GitHub Actions `tools-guard` 가 같은 검사를 한다(빨간 X·메일). 
+- `live_news.py`는 newsgroup이 깨져도 묶기·분류 없이 갱신을 계속한다(`ng()`·`ng_group()`, 로그에 '⚠ newsgroup 불러오기 실패').
+- 갱신 멈춤 확인: live 브랜치 마지막 커밋 시각(`속보 갱신 MM-DD HH:MM`)과 news.json `runtime.source_revision`. 멈춘 시각 직전 main 커밋부터 의심한다.
+
 ## 반드시 지킬 것
 0. **블로그 분석 글·시황 리포트는 사이트에서 뺐습니다(2026-10-28 운영자 결정).** `publish.py`는 꺼져 있고, posts/·report.js·블로그 CTA 도구(make_cta·make_intro·txt2html)는 지웠습니다. 다시 넣지 않습니다.
 1. **답변·문구는 한국어.** 사이트 문구는 쉬운 말로 씁니다.

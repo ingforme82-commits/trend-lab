@@ -213,6 +213,35 @@ def log(msg: str) -> None:
         f.write(f"{datetime.now(KST):%m-%d %H:%M} {msg}\n")
 
 
+# 🛡 newsgroup(중복 묶기·분류) 안전 장치(11/29): 이 모듈이 깨져도 속보 갱신 전체가 멈추지 않게 한다.
+# 11/29 02:55 커밋에서 한글이 '??'로 깨진 정규식이 들어가 import 오류 → 14시간 넘게 갱신이 멈췄던 사고 재발 방지.
+_NG = None
+_NG_ERR = ""
+
+
+def ng():
+    """newsgroup 모듈(실패하면 None, 오류는 한 번만 기록)."""
+    global _NG, _NG_ERR
+    if _NG is None and not _NG_ERR:
+        try:
+            import newsgroup as m
+            _NG = m
+        except Exception as e:  # noqa: BLE001
+            _NG_ERR = f"{type(e).__name__}: {e}"
+            log(f"⚠ newsgroup 불러오기 실패 — 묶기·분류 없이 계속: {_NG_ERR}")
+    return _NG
+
+
+def ng_group(items: list[dict]) -> list[dict]:
+    m = ng()
+    if m is not None:
+        try:
+            return m.group(items)
+        except Exception as e:  # noqa: BLE001
+            log(f"⚠ 같은 사건 묶기 건너뜀: {type(e).__name__}: {e}")
+    return sorted((dict(x) for x in items if x.get("ts")), key=lambda x: -x["ts"])
+
+
 def _alert(kind: str, key: str, text: str) -> None:
     """🔔 텔레그램 이슈 알림(tools/tg_alert.py). 꺼져 있으면 미리 보기 기록만, 실패해도 수집은 계속."""
     try:
@@ -300,13 +329,15 @@ def clean_line(text: str, with_sub: bool = False) -> tuple[str, str, str]:
 
 
 def tags_of(text: str) -> list[str]:
-    from newsgroup import SEMICONDUCTOR, select_tags
+    m = ng()
     if ENTERTAIN.search(text[:500]) and not KR_MKT.search(text[:500]):
         return []                                  # 연예 기사('블랙핑크 지수 … 미모')는 시장 주제로 묶지 않는다(11/22)
     tags = [n for n, pat in TAGS if re.search(pat, text[:500])]
-    if SEMICONDUCTOR.search(text[:500]):
+    if m is None:
+        return tags[:2]
+    if m.SEMICONDUCTOR.search(text[:500]):
         tags.append("반도체")
-    return select_tags(tags)
+    return m.select_tags(tags)
 
 
 URL_ONLY = re.compile(r"^\s*(https?://\S+)\s*$")
@@ -740,8 +771,7 @@ def build() -> dict:
     kis_items = fetch_kis()
     translate(rss + tg_items + kis_items)
     mark_seen(rss + kis_items)
-    from newsgroup import group
-    allitems = group(tg_items + rss + kis_items + sector_items)          # 같은 사건은 하나로(최초 보도 기준, 후속 출처는 also)
+    allitems = ng_group(tg_items + rss + kis_items + sector_items)          # 같은 사건은 하나로(최초 보도 기준, 후속 출처는 also)
     items, per = [], {}
     n_strat = n_other = 0
     for it in allitems:

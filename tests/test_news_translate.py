@@ -126,7 +126,7 @@ class TranslationTests(unittest.TestCase):
     def test_live_pipeline_translates_before_grouping_all_sources(self):
         source=(Path(__file__).resolve().parents[1]/"tools/live_news.py").read_text(encoding="utf-8")
         self.assertIn("translate(rss + tg_items + kis_items)",source)
-        self.assertLess(source.index("translate(rss + tg_items + kis_items)"),source.index("allitems = group("))
+        self.assertLess(source.index("translate(rss + tg_items + kis_items)"),source.index("allitems = ng_group("))
         self.assertNotIn("translate(rss)\n",source)
 
 

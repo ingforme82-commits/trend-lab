@@ -1,0 +1,24 @@
+name: Tools guard (속보 갱신 멈춤 방지)
+# 11/29 사고(한글 '??' 깨짐 → newsgroup 정규식 오류 → 속보 갱신 14시간 정지) 재발 방지.
+# main 에 올라온 tools·tests 변경을 바로 검사해 빨간 X 와 메일로 알린다.
+on:
+  push:
+    branches: [main]
+    paths: ['tools/**', 'tests/**', '*.py', '.github/workflows/tools-guard.yml']
+  pull_request:
+    paths: ['tools/**', 'tests/**', '*.py']
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python -m pip install -q pytest -r requirements.txt
+      - name: 불러오기·한글 깨짐·대체 동작
+        run: python -m pytest -q tests/test_tools_guard.py
+      - name: 속보 묶기·거르기
+        run: python -m pytest -q tests/test_newsgroup.py tests/test_junk.py

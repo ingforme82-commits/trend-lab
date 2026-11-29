@@ -1,0 +1,12 @@
+#!/bin/sh
+# 커밋 전 안전 점검(11/29) — tools·*.py 가 바뀐 커밋만. 켜기(PC마다 한 번): git config core.hooksPath .githooks
+changed=$(git diff --cached --name-only --diff-filter=ACM | grep -E '^(tools/.*|[^/]+)\.py$|^tests/' || true)
+[ -z "$changed" ] && exit 0
+PY=$(command -v python3 || command -v python || command -v py)
+[ -z "$PY" ] && { echo "pre-commit: 파이썬을 찾지 못해 점검을 건너뜀"; exit 0; }
+"$PY" -m pytest -q tests/test_tools_guard.py || {
+  echo ""
+  echo "⛔ 커밋 중단: tools 불러오기 실패 또는 한글 깨짐('??')."
+  echo "   파일을 UTF-8로 다시 저장한 뒤 커밋하세요. 이대로 올리면 서버 속보 갱신이 멈출 수 있습니다."
+  exit 1
+}
