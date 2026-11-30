@@ -46,3 +46,17 @@ class StageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IpoStageTests(unittest.TestCase):
+    """11/30 운영자: 앤트로픽(상장 초기)도 같은 3단계 원칙 — 공모가·5일선·직전 고점."""
+
+    def test_ant_like(self):
+        from chan import ipo_stage
+        rows = [["11/19", 111.5, 115.1, 92.72, 97.17], ["11/20", 89.86, 92.56, 83.05, 88.91], ["11/23", 93.65, 94.24, 84.61, 87.64],
+                ["11/24", 83.4, 83.49, 75.61, 81.91], ["11/25", 77.93, 85.92, 73.85, 82.79], ["11/27", 84.99, 93.39, 84.51, 91.88]]
+        self.assertEqual(ipo_stage(rows, 83, 91.88)["stage"], 2)              # 5일선 86.6·공모가 위 + 상장 후 평균 88.4 위
+        self.assertEqual(ipo_stage(rows, 83, 82.0)["stage"], 0)               # 공모가 아래
+        s3 = ipo_stage(rows, 83, 95.0)                                        # 직전 고점 11/23 94.24 돌파
+        self.assertEqual(s3["stage"], 3)
+        self.assertEqual(s3["stage_next"], 115.1)

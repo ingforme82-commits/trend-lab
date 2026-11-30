@@ -1003,7 +1003,7 @@
       summary = `<p class="ch-lv"><span>${sessions[session] || sessions.reg} <strong class="${delta == null ? "c-fl" : cls(delta)}">${chFmt(cc, last[4])}</strong></span><span>${tick}</span></p>`;
     }
     return `<article class="ch-card ch-ipo" data-viewport-key="channel:${esc(it.code)}">
-      <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b><small class="ch-session">5분봉 · 한국시간 · 시간외는 음영</small></div>${summary}${refLine}${graph}
+      <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b>${it.stage ? `<span class="ch-sg ${["", "s1", "s2", "up"][it.stage]}" title="${esc(["상장 초기 기준(채널 대신 공모가·5일선)", ...(it.stage_why || [])].join(" · "))}">▲ ${esc(it.stage_next ? `3단계 · 2차 상승 중 → ${chFmt(cc, it.stage_next)}` : CH_STAGE[it.stage])}</span>` : ""}<small class="ch-session">5분봉 · 한국시간 · 시간외는 음영</small></div>${summary}${refLine}${graph}
       ${last ? `<p class="fine">마지막 봉 · ${sessions[last[5]] || "정규장"} · ${kstDay(last[0]).slice(5)} ${hm(last[0])} · ${chFmt(cc, last[4])} · ${esc(last[6] || "Yahoo Finance")}</p>` : ""}</article>`;
   }
   // 11/20 운영자 "지지·저항·추세선·5일선 명확히": 카드에 현재가 바로 위 저항·바로 아래 지지, 오늘 고가가 닿고 밀린 선·저가가 받친 선

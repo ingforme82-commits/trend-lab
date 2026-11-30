@@ -1323,6 +1323,35 @@ def ipo_broker_extended_bars(code: str, ny_tz: ZoneInfo) -> list[list]:
     return bars
 
 
+def ipo_stage(rows: list[list], ipo_px: float, px: float) -> dict:
+    """운영자 11/30 "앤트로픽도 같은 매수 전략": 채널을 그릴 일봉(20개)이 모자란 상장 초기 종목의 3단계(stage 와 같은 원칙).
+    1단계 = 종가 5일선 위 + 공모가 위(하락 멈춤) · 2단계 = 1단계 + (저점 적삼병 · 상장 후 평균 종가 위) 중 하나
+    3단계 = 1단계 + 직전 고점(좌우 1봉보다 높은 고점, 없으면 상장 후 고점) 돌파 — 위에 더 높은 고점이 남으면 다음 저항."""
+    out = {"stage": 0, "stage_why": []}
+    n = len(rows)
+    if n < 5 or not px:
+        return out
+    closes = [r[4] for r in rows]
+    ma5 = sum(closes[-5:]) / 5
+    out["ma5"] = round(ma5, 4)
+    if not (px > ma5 and px > ipo_px):
+        return out
+    why2 = []
+    l3 = rows[-3:]
+    if all(r[4] > r[1] for r in l3) and l3[0][4] < l3[1][4] < l3[2][4] and min(r[3] for r in l3) <= min(r[3] for r in rows) * 1.05:
+        why2.append("저점 적삼병")
+    if px > sum(closes) / n:
+        why2.append("상장 후 평균 종가 위")
+    hi = next((i for i in range(n - 2, 0, -1) if rows[i][2] >= rows[i - 1][2] and rows[i][2] >= rows[i + 1][2]), None)
+    if hi is None:
+        hi = max(range(n - 1), key=lambda j: rows[j][2])
+    lv = 3 if px > rows[hi][2] else 2 if why2 else 1
+    why = ["5일선 위·공모가 위"] + why2 + ([f"직전 고점 {rows[hi][0]} {rows[hi][2]:,.2f} 돌파"] if lv == 3 else [])
+    top = max(r[2] for r in rows)
+    nxt = {"stage_next": round(top, 4)} if lv == 3 and top > px else {}
+    return {**out, "stage": lv, "stage_why": why, **nxt}
+
+
 def ipo_item(code: str, name: str, cfg: dict, now: datetime) -> dict | None:
     """상장 초기 종목 카드(채널을 그릴 일봉이 모자람). 기준선 = 공모가·첫날 시가·상장 뒤 고점/저점, 5분봉(프리마켓·정규장·애프터마켓).
     해석 없이 위치만: 현재가가 공모가·시가 위/아래인지."""
@@ -1363,6 +1392,16 @@ def ipo_item(code: str, name: str, cfg: dict, now: datetime) -> dict | None:
     except Exception as x:  # noqa: BLE001
         ERRS.append(f"{code} 상장일 일봉 {type(x).__name__}")
     prev = ipo_prev_close(m, regular, ny_tz, ipo_px)
+    stg = {"stage": 0, "stage_why": []}
+    try:                                                    # 11/30: 상장 초기 3단계(일봉 — 오늘 봉 종가는 현재가)
+        daily = _yahoo(code, "3mo", "1d")
+        today = now.astimezone(ny_tz).strftime("%m/%d")
+        if daily and daily[-1][0] == today:
+            d, o, h, l, _ = daily[-1]
+            daily[-1] = [d, o, max(h, px), min(l, px), px]
+        stg = ipo_stage(daily, ipo_px, px)
+    except Exception as x:  # noqa: BLE001
+        ERRS.append(f"{code} 상장 초기 단계 {type(x).__name__}")
     pos = "공모가 위" if px > ipo_px else "공모가 아래"
     pos += " · 첫 시가 위" if px > open1 else " · 첫 시가 아래"
     age = now.timestamp() - (m.get("regularMarketTime") or 0)
@@ -1371,7 +1410,7 @@ def ipo_item(code: str, name: str, cfg: dict, now: datetime) -> dict | None:
             "prev_close": round(prev, 4), "ipo_px": ipo_px, "open1": open1, "open1_day": base.get("open1_day"), "hi": hi, "lo": lo, "vs_ipo": round((px / ipo_px - 1) * 100, 2),
             "vs_open1": round((px / open1 - 1) * 100, 2), "from_hi": round((px / hi - 1) * 100, 2), "dd": round((px / hi - 1) * 100, 2),
             "listed": cfg.get("listed"), "note": cfg.get("note", ""), "state": pos, "live": age < 600, "bars": live_bars[-160:],
-            "source": "Yahoo 5분봉 · 현재가", "source_at": int((m.get("regularMarketTime") or 0) * 1000)}
+            "source": "Yahoo 5분봉 · 현재가", "source_at": int((m.get("regularMarketTime") or 0) * 1000), **stg}
 
 
 def sector_view(items: list[dict]) -> dict:
