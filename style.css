@@ -1308,3 +1308,9 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 @keyframes nwJump{0%,35%{background:#fff3c4}100%{background:transparent}}
 .mv-ni{cursor:pointer}
 .ld-out{margin:8px 0}.ld-out summary{cursor:pointer;font-size:.92em}
+/* 11/30 운영자: 3단계 분할 매수 신호 — 1단계 주황 · 2단계 연한 빨강 · 3단계 빨강(.up) */
+.ch-sg.s1{background:#e8891c} .ch-sg.s2{background:color-mix(in srgb, var(--market-up) 65%, #fff)}
+.ch-card.t-s1{border:2px solid #e8891c;border-left-width:6px}
+.ch-card.t-s2{border:2px solid color-mix(in srgb, var(--market-up) 65%, #fff);border-left-width:6px}
+.ch-chart .ch-mk.s1 text{fill:#e8891c} .ch-chart .ch-mk.s2 text{fill:color-mix(in srgb, var(--market-up) 65%, #fff)}
+.ch-top .ch-why{display:block;width:100%;font-size:11px;color:var(--sub);margin-top:2px}

@@ -262,6 +262,44 @@ def auto_anchors(code: str, rows: list[list], c: dict, today: str | None = None)
     return ent["a"]
 
 
+STAGE_NAMES = {1: "1단계 · 하락 채널 탈출", 2: "2단계 · 강한 반등", 3: "3단계 · 상승 전환 확정"}
+
+
+def stage(rows: list[list], ch: dict, px: float) -> dict:
+    """운영자 11/30 "추천대로 · 사이트와 자동매매 같은 기준": 3단계 분할 매수 신호(news.js chStage 와 같은 규칙).
+    1단계 = 채널 상단 +1% 종가 돌파 + 5일선 위(하락 채널 탈출, 선이 내려와 생긴 돌파를 5일선으로 거름)
+    2단계 = 1단계 + (저점 적삼병: 최근 3봉 연속 양봉·종가 상승·3봉 저점이 직전 20봉 저점 +5% 안
+                     · 20일선 위 · 돌파 후 눌림이 상단선(이제 지지) 위에서 버티고 오늘 상승) 중 하나
+    3단계 = 1단계 + 전고점(수평 저항) 위 — 상승 전환 확정. 채널 미검증·5일선 없음이면 0."""
+    out = {"stage": 0, "stage_why": []}
+    up, ma5, su = ch.get("up_now"), ch.get("ma5"), ch.get("su") or 0.0
+    n = len(rows) - 1
+    if (ch.get("channel_valid") is False or ch.get("channel_width_valid") is False or not up or not ma5 or n < 6
+            or not (px >= up * 1.01 and px > ma5)):
+        return out
+    closes = [r[4] for r in rows]
+    why2 = []
+    if n >= 22:
+        last3 = rows[-3:]
+        if all(r[4] > r[1] for r in last3) and (last3[0][4] < last3[1][4] < last3[2][4]
+                and min(r[3] for r in last3) <= min(r[3] for r in rows[-23:-3]) * 1.05):
+            why2.append("저점 적삼병")
+    if len(closes) >= 20 and px > sum(closes[-20:]) / 20:
+        why2.append("20일선 위")
+    line = lambda i: up + su * (i - n)                       # noqa: E731
+    brk = None
+    for i in range(max(1, n - 10), n):
+        if closes[i] >= line(i) * 1.01 and closes[i - 1] < line(i - 1) * 1.01:
+            brk = i
+    if brk is not None and px > closes[n - 1] and any(
+            rows[j][3] <= line(j) * 1.01 and closes[j] >= line(j) for j in range(brk + 1, n)):
+        why2.append("돌파 후 눌림 지지·재상승")
+    res = ch.get("res_h")
+    lv = 3 if (not res or px > res) else 2 if why2 else 1
+    why = ["채널 상단 +1% 돌파·5일선 위"] + why2 + (["전고점 돌파" if res else "위 전고점 없음"] if lv == 3 else [])
+    return {"stage": lv, "stage_why": why}
+
+
 def breakout_watch(ch: dict, px: float) -> bool:
     """현재 채널 상단에서 3% 이내이고 5일선을 넘어선 종목."""
     return (ch.get("channel_valid") is not False and ch.get("channel_width_valid") is not False
@@ -1046,7 +1084,7 @@ def build(now: datetime | None = None) -> dict:
             if g["cc"] == "jp" and not market_stale and jp_daily_stale(rows[-1][0], now):   # 11/28: NH 일봉에 전 거래일 봉이 없으면 지난 값 표시
                 market_stale = True
             it = {"code": code, "name": name, "day": rows[-1][0], "live": live, "stale": market_stale, "px": px, "chg": round((px / pc - 1) * 100, 2),
-                  "candle": cd, "state": st, "rows": [[r[0]] + [round(x, 2) for x in r[1:5]] for r in rows],
+                  "candle": cd, "state": st, **stage(rows, ch, px), "rows": [[r[0]] + [round(x, 2) for x in r[1:5]] for r in rows],
                   **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in ch.items()}}
             if g["cc"] == "jp":
                 it["source"] = "NH투자증권"

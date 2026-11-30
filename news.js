@@ -1220,7 +1220,7 @@
     if (sg && n) {                                            // 11/19 운영자: 오늘 봉에 돌파(빨강 ▲)·저항/하락(파랑 ▼) 표시
       const lr = rows[n - 1], x = X(n - 1), up = sg.tone !== "dn";
       const y = up ? Math.min(H - M.b - 2, Y(lr[3]) + 14) : Math.max(M.t + 12, Y(lr[2]) - 6);
-      s += `<g class="ch-mk ${sg.tone}"><text x="${x}" y="${y}" text-anchor="middle">${({up: "▲", dn: "▼", wk: "△"})[sg.tone]}</text></g>`;
+      s += `<g class="ch-mk ${sg.tone}"><text x="${x}" y="${y}" text-anchor="middle">${({up: "▲", s2: "▲", s1: "▲", dn: "▼", wk: "△"})[sg.tone]}</text></g>`;
     }
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·하락 채널·5일선">${s}</svg>
       <p class="ch-leg">${bk != null ? `<i class="lo"></i>돌파한 상단(지지) <i class="lr"></i>돌파 뒤 고점(저항)` : `<i class="lr"></i>채널 상단`} <i class="ls"></i>채널 하단 <i class="lh"></i>수평 저항·지지 <i class="lp"></i>현재가 <i class="lm"></i>5일선${it.live ? " · 진행 중" : ""}</p>`;
@@ -1344,12 +1344,31 @@
   }
   // 11/19 운영자: 시그널도 실시간 값으로 다시 판단 — 돌파 쪽은 빨강(up), 저항·하락 쪽은 파랑(dn)
   //  신호 종류·순서·색은 그대로, 글자 앞에 시점 P 만 붙인다("P · 신호"). base = P 없는 신호 글자.
+  // 11/30 운영자 "추천대로 · 사이트와 자동매매 같은 기준": 3단계 분할 매수 신호(tools/chan.py stage() 와 같은 규칙)
+  //  1단계 🟠 채널 상단 +1%·5일선 위 · 2단계 연한 빨강 = 1단계 + (저점 적삼병·20일선 위·돌파 후 눌림 지지 재상승) · 3단계 빨강 = 1단계 + 전고점 위
+  const CH_STAGE = {1: "1단계 · 하락 채널 탈출", 2: "2단계 · 강한 반등", 3: "3단계 · 상승 전환 확정"};
+  function chStage(it) {
+    const rows = it.rows || [], n = rows.length - 1, px = it.px, up = it.up_now, ma5 = it.ma5, su = it.su || 0;
+    if (it.channel_valid === false || it.channel_width_valid === false || !(up > 0) || !(ma5 > 0) || n < 6 || !(px >= up * 1.01 && px > ma5)) return {stage: 0, why: []};
+    const cl = rows.map((r) => r[4]), why2 = [];
+    if (n >= 22) {
+      const l3 = rows.slice(-3), low20 = Math.min(...rows.slice(-23, -3).map((r) => r[3]));
+      if (l3.every((r) => r[4] > r[1]) && l3[0][4] < l3[1][4] && l3[1][4] < l3[2][4] && Math.min(...l3.map((r) => r[3])) <= low20 * 1.05) why2.push("저점 적삼병");
+    }
+    if (cl.length >= 20 && px > cl.slice(-20).reduce((a, b) => a + b, 0) / 20) why2.push("20일선 위");
+    const line = (i) => up + su * (i - n);
+    let brk = null;
+    for (let i = Math.max(1, n - 10); i < n; i++) if (cl[i] >= line(i) * 1.01 && cl[i - 1] < line(i - 1) * 1.01) brk = i;
+    if (brk != null && px > cl[n - 1]) for (let j = brk + 1; j < n; j++) if (rows[j][3] <= line(j) * 1.01 && cl[j] >= line(j)) { why2.push("돌파 후 눌림 지지·재상승"); break; }
+    const lv = !it.res_h || px > it.res_h ? 3 : why2.length ? 2 : 1;
+    return {stage: lv, why: ["채널 상단 +1% 돌파·5일선 위", ...why2, ...(lv === 3 ? [it.res_h ? "전고점 돌파" : "위 전고점 없음"] : [])]};
+  }
   function chSigNow(it, cc, now) {
     const rows = it.rows || [], n = rows.length;
     if (it.stale || n < 6 || !(it.px > 0)) return null;
     const phase = chPhase(it, cc, now), sig = (tone, base) => ({tone, base, phase, label: phase + " · " + base});
-    if (it.state === "돌파 확인") return sig("up", "돌파 확정");
-    if (it.state === "돌파 시도(장중)") return sig("up", "돌파 시도(종가 확인 전)");   // 확정과 합치지 않음(진짜 반등 = 종가 +1% 돌파)
+    const stg = chStage(it);
+    if (stg.stage) return {...sig(["", "s1", "s2", "up"][stg.stage], CH_STAGE[stg.stage] + (it.live ? "(종가 확인 전)" : "")), why: stg.why};
     if (it.state === "하단 이탈") return sig("dn", "하락 시그널 · 채널 하단 이탈");
     if (it.channel_valid === false || !(it.ma5 > 0)) return null;
     const cl = chCl(it), ma5p = cl.slice(-6, -1).reduce((a, b) => a + b, 0) / 5, pc = cl[n - 2], h = rows[n - 1][2], open = rows[n - 1][1];
@@ -1480,7 +1499,7 @@
         const cx = chCloseExt(regular, it, units) || {cells: "", notes: ""};
         // 11/28 운영자 "전에 했던 방식": ① 종목명 + 상태 색 네모 ② 종가 두 칸 나란히 ③ 현재가·등락 따로 한 줄 크게
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
-          <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b><span class="ch-st s-${CH_ST[it.state] || "in"}">${esc(it.state)}</span>${sgNow ? `<span class="ch-sg ${sgNow.tone}">${({up: "▲", dn: "▼", wk: "△"})[sgNow.tone]} ${esc(sgNow.label)}</span>` : ""}</div>
+          <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b><span class="ch-st s-${CH_ST[it.state] || "in"}">${esc(it.state)}</span>${sgNow ? `<span class="ch-sg ${sgNow.tone}"${sgNow.why ? ` title="${esc(sgNow.why.join(" · "))}"` : ""}>${({up: "▲", s2: "▲", s1: "▲", dn: "▼", wk: "△"})[sgNow.tone]} ${esc(sgNow.label)}</span>${sgNow.why ? `<small class="ch-why">${esc(sgNow.why.join(" · "))}</small>` : ""}` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${k}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span><small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" : ""}</small></div>
           ${chLvLine(it, units, horizontal)}${cx.notes}${chChart(it, units, sgNow, horizontal)}</article>`;
       });
