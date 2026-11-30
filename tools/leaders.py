@@ -28,6 +28,7 @@ KST = timezone(timedelta(hours=9))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 DOWN = {"4", "5"}
 N_IND, N_THEME, N_SHOW, N_MEM = 12, 16, 8, 15
+N_OUT = 12                                                   # 표에서 빠진 종목은 시가총액 큰 순으로 이만큼만 사유와 함께 남긴다
 
 
 def _get(url: str):
@@ -73,7 +74,19 @@ def rising_groups(groups: list[dict]) -> list[dict]:
             and g.get("n", 0) > 0 and g.get("up", 0) / g["n"] >= 0.5]
 
 
-def us_groups(stocks: list[dict]) -> list[dict]:
+def pick_members(rows: list[dict], extra: list[dict] | None = None) -> tuple[list[dict], dict | None]:
+    """11/30 운영자 "주도 섹터에서 빠지는 종목은 이유와 거래대금·등락·시총을 같이": 거래대금 상위 N_MEM 만 표에 두고,
+    나머지(거래대금 순위 밖·주식 아님·거래 없음)는 사유(why)와 함께 시가총액 큰 순으로 out 에 남긴다."""
+    ranked = sorted(rows, key=lambda r: -(r.get("val") or 0))
+    keep = ("code", "sym", "name", "chg", "val", "mcap")
+    out = [{**{k: r[k] for k in keep if k in r}, "why": f"거래대금 {N_MEM}위 밖({i}위)"}
+           for i, r in enumerate(ranked[N_MEM:], N_MEM + 1)]
+    out += [{**{k: r[k] for k in keep if k in r}, "why": r["why"]} for r in extra or []]
+    out.sort(key=lambda r: -(r.get("mcap") or 0))
+    return ranked[:N_MEM], ({"n": len(out), "rows": out[:N_OUT]} if out else None)
+
+
+def us_groups(stocks: list[dict], idle: list[dict] | None = None) -> list[dict]:
     """미국 종목 → 업종별(3종목 이상) 시가총액 가중 등락률·거래대금·상승 비율."""
     by: dict[str, list[dict]] = {}
     for s in stocks:
@@ -84,18 +97,27 @@ def us_groups(stocks: list[dict]) -> list[dict]:
         if len(rows) < 3:
             continue
         mc = sum(r["mcap"] for r in rows) or 1
+        shown, left = pick_members(rows, [r for r in idle or [] if r.get("ind") == name])
         out.append({"name": name, "chg": round(sum(r["chg"] * r["mcap"] for r in rows) / mc, 2), "n": len(rows),
                     "up": sum(1 for r in rows if r["chg"] > 0), "val": sum(r["val"] for r in rows), "mcap": mc,
-                    "rows": sorted(rows, key=lambda r: -r["val"])[:N_MEM]})
+                    "rows": shown, **({"out": left} if left else {})})
     return out
 
 
 # ── 수집 ──
+def _kr_row(s: dict) -> dict:
+    return {"code": s.get("itemCode"), "name": s.get("stockName"), "px": _n(s.get("closePriceRaw")), "chg": _chg(s),
+            "val": _n(s.get("accumulatedTradingValueRaw")), "mcap": _n(s.get("marketValueRaw")),
+            "mkt": (s.get("stockExchangeType") or {}).get("code") or ""}   # KS 코스피 · KQ 코스닥(11/29 운영자: 233740 동조 묶음)
+
+
 def _kr_rows(stocks: list[dict]) -> list[dict]:
-    return [{"code": s.get("itemCode"), "name": s.get("stockName"), "px": _n(s.get("closePriceRaw")), "chg": _chg(s),
-             "val": _n(s.get("accumulatedTradingValueRaw")), "mcap": _n(s.get("marketValueRaw")),
-             "mkt": (s.get("stockExchangeType") or {}).get("code") or ""}   # KS 코스피 · KQ 코스닥(11/29 운영자: 233740 동조 묶음)
-            for s in stocks if s.get("stockEndType") == "stock"]
+    return [_kr_row(s) for s in stocks if s.get("stockEndType") == "stock"]
+
+
+def _kr_nonstock(stocks: list[dict]) -> list[dict]:
+    """업종·테마 구성에 섞인 ETF·ETN 등 — 섹터 등락 계산에서 빼고 사유만 남긴다."""
+    return [{**_kr_row(s), "why": "ETF·ETN 등 주식 아님"} for s in stocks if s.get("stockEndType") != "stock"]
 
 
 def kr() -> dict:
@@ -119,10 +141,14 @@ def kr() -> dict:
         except Exception:  # noqa: BLE001
             st = []
         rows = _kr_rows(st)
+        shown, left = pick_members(rows, _kr_nonstock(st))
+        total = int(g.get("totalCount") or 0)
+        if total > len(st):                                     # 네이버 한 번 조회 100종목 한도 — 그 밖은 값을 받지 못함
+            left = {**(left or {"n": 0, "rows": []}), "unfetched": total - len(st)}
         return {"kind": kind, "no": g["no"], "name": g["name"], "chg": round(_n(g.get("changeRate")), 2),
-                "n": int(g.get("totalCount") or 0), "up": int(g.get("riseCount") or 0), "down": int(g.get("fallCount") or 0),
+                "n": total, "up": int(g.get("riseCount") or 0), "down": int(g.get("fallCount") or 0),
                 "val": sum(r["val"] for r in rows), "mcap": sum(r["mcap"] for r in rows),
-                "rows": sorted(rows, key=lambda r: -r["val"])[:N_MEM]}
+                "rows": shown, **({"out": left} if left else {})}
     todo = [("industry", g) for g in cands(ind, N_IND)] + [("theme", g) for g in cands(th, N_THEME)]
     with ThreadPoolExecutor(max_workers=6) as ex:
         res = list(ex.map(members, todo))
@@ -182,14 +208,19 @@ def cn_limit(code: str, exch: str) -> float | None:
     return 20.0 if str(code).startswith(("688", "689", "300", "301")) else 10.0
 
 
-def cn_rows(stocks: list[dict], exch: str) -> list[dict]:
-    """네이버 해외 종목 → 행(거래대금·시총은 원화 환산, 상한가 표시). 거래 없는 교차상장 종목(홍콩 DR 등) 제외."""
+def cn_rows(stocks: list[dict], exch: str, idle: list[dict] | None = None) -> list[dict]:
+    """네이버 해외 종목 → 행(거래대금·시총은 원화 환산, 상한가 표시). 거래 없는 교차상장 종목(홍콩 DR 등) 제외.
+    idle 목록을 넘기면 제외한 종목을 사유와 함께 그쪽에 담는다(주도 섹터 '빠진 종목' 표시용)."""
     out = []
     for s in stocks:
         if s.get("stockEndType") != "stock":
             continue
         val = krw_hangeul(s.get("accumulatedTradingValueKrwHangeul"))
         if val <= 0:
+            if idle is not None:
+                idle.append({"sym": s.get("reutersCode") or s.get("symbolCode") or "", "name": s.get("stockName") or "",
+                             "ind": (s.get("industryCodeType") or {}).get("industryGroupKor"), "chg": _chg(s), "val": 0.0,
+                             "mcap": krw_hangeul(s.get("marketValueKrwHangeul")), "why": "오늘 거래 없음(교차상장·거래정지 등)"})
             continue
         code, chg = s.get("symbolCode") or "", _chg(s)
         lim = cn_limit(code, exch)
@@ -201,9 +232,9 @@ def cn_rows(stocks: list[dict], exch: str) -> list[dict]:
     return out
 
 
-def cn_groups(stocks: list[dict]) -> list[dict]:
+def cn_groups(stocks: list[dict], idle: list[dict] | None = None) -> list[dict]:
     """업종 묶음(us_groups 재사용) + 업종별 상한가 개수."""
-    gs = us_groups(stocks)
+    gs = us_groups(stocks, idle)
     for g in gs:
         g["limit_up"] = sum(1 for r in stocks if r.get("ind") == g["name"] and r.get("limit_up"))
     return gs
@@ -220,15 +251,15 @@ def cn() -> dict:
             return x[0], []
     with ThreadPoolExecutor(max_workers=6) as ex:
         res = list(ex.map(page, pages))
-    stocks, seen, status = [], set(), ""
+    stocks, seen, status, idle = [], set(), "", []
     for exch, ss in res:
-        for r in cn_rows(ss, exch):
+        for r in cn_rows(ss, exch, idle):
             if r["sym"] in seen:
                 continue
             seen.add(r["sym"]); stocks.append(r)
         status = status or next((s.get("marketStatus") for s in ss if s.get("marketStatus") == "OPEN"), "")
     lim = sorted((r for r in stocks if r["limit_up"]), key=lambda r: -r["val"])
-    return {"industry": score(rising_groups(cn_groups(stocks)))[:N_SHOW], "open": status == "OPEN",
+    return {"industry": score(rising_groups(cn_groups(stocks, idle)))[:N_SHOW], "open": status == "OPEN",
             "limit_up": [{k: r[k] for k in ("sym", "name", "ind", "chg", "val", "ex")} for r in lim[:30]], "limit_up_n": len(lim),
             "basis": "네이버 해외 상하이·선전·홍콩 시총 상위 각 300 · 거래대금·시총 원화 환산 · 15분 지연"}
 

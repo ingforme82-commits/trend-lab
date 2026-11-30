@@ -424,7 +424,7 @@
           <span class="mv-t">${hm(m.start)}–${hm(m.end)}${m.session ? ` · ${esc(m.session)}` : ""}</span></div>
         <p class="mv-o">${px(m)}${co.length ? ` · <b>함께 움직임</b> ${co.map((x) => `${x.kind === "level" ? "🎯 " : x.kind === "cumulative" ? "⏱ 누적 " : ""}${esc(x.name)}${x.kind === "level" ? ` ${(+x.level).toLocaleString("ko-KR")} ${x.move > 0 ? "위로" : "아래로"}` : ` <b class="${cls(x.move)}">${fmtMove(x)}</b>`} <small>(${hm(x.start)}–${hm(x.end)}${x.session ? ", " + esc(x.session) : ""})</small>`).join(" · ")}` : ""}</p>
         ${others || a30 ? `<p class="mv-o">${others ? `같은 구간 ${others}` : ""}${others ? a30 : a30.replace(/^ · /, "")}</p>` : ""}
-        ${ns.length ? `<ul class="mv-n">${ns.slice(0, 4).map((n) => `<li><span class="mv-dot"></span><b>${hm(n.ts)}</b> ${n.lang === "en" ? "🌐 " : ""}${esc(newsText(n))} <small>${esc(sourceName(n))}${co.length ? ` · ${esc(n._a)} 쪽` : ""}${n.lag != null ? ` · <b class="mv-lag">${n.lag < 0 ? `움직임 ${-n.lag}분 전` : n.lag === 0 ? "움직임과 같은 분" : `가격이 먼저 움직이고 ${n.lag}분 뒤`}</b>` : ""}</small></li>`).join("")}</ul>`
+        ${ns.length ? `<ul class="mv-n">${ns.slice(0, 4).map((n) => `<li class="mv-ni" data-ts="${n.ts}" role="button" tabindex="0"><span class="mv-dot"></span><b>${hm(n.ts)}</b> ${n.lang === "en" ? "🌐 " : ""}${esc(newsText(n))} <small>${esc(sourceName(n))}${co.length ? ` · ${esc(n._a)} 쪽` : ""}${n.lag != null ? ` · <b class="mv-lag">${n.lag < 0 ? `움직임 ${-n.lag}분 전` : n.lag === 0 ? "움직임과 같은 분" : `가격이 먼저 움직이고 ${n.lag}분 뒤`}</b>` : ""}</small></li>`).join("")}</ul>`
           : `<p class="mv-none">시작 전 15분부터 확인한 구간에 연결할 관련 뉴스가 없습니다. 원인은 확인되지 않았습니다.</p>`}
         ${nt ? `<div class="mv-note"><b>💡 ${esc(nt.title)}</b><p>${esc(nt.text)}</p></div>` : ""}
       </article>`;
@@ -655,6 +655,17 @@
     const related = news.filter(n=>rx.test(n.text+" "+(n.orig || ""))).slice(0,3);
     return related.length ? '<ul class="spot-news">'+related.map(n=>'<li><b>'+hm(n.ts)+'</b> '+esc(newsText(n))+'</li>').join("")+'</ul>' : "";
   }
+  // 11/30 운영자: 표에서 빠진 구성 종목은 사유·등락·거래대금·시가총액을 같이(시가총액 큰 순, 서버 leaders.py pick_members)
+  const ldOutOpen = new Set();                                   // 1분 갱신 때 펼친 칸이 접히지 않게
+  document.addEventListener("toggle", (e) => { const d = e.target; if (d.classList && d.classList.contains("ld-out")) d.open ? ldOutOpen.add(d.dataset.g) : ldOutOpen.delete(d.dataset.g); }, true);
+  function ldOutHtml(g, money) {
+    const o = g.out; if (!o || (!o.n && !o.unfetched)) return "";
+    const rows = (o.rows || []).map((r) => `<tr><td class="fl-n">${esc(r.name)}</td><td class="fl-5">${esc(r.why)}</td><td>${pct(r.chg)}</td><td>${r.val ? money(r.val) : "-"}</td><td>${money(r.mcap)}</td></tr>`).join("");
+    const more = o.n > (o.rows || []).length ? ` · 시가총액 상위 ${(o.rows || []).length}개만 표시` : "";
+    const unf = o.unfetched ? `<p class="fine">구성 ${o.unfetched}종목은 조회 한도(100종목) 밖이라 값을 받지 못했습니다. 섹터 등락률·상승 비율은 원천(네이버) 전체 기준입니다.</p>` : "";
+    return `<details class="ld-out" data-g="${esc(g.name)}"${ldOutOpen.has(g.name) ? " open" : ""}><summary>표에서 빠진 종목 ${o.n || 0}개${o.unfetched ? ` + 미조회 ${o.unfetched}개` : ""} <small>사유·시가총액 큰 순${more}</small></summary>
+      ${rows ? `<div class="fl-scroll"><table class="fl-t"><tr><th>종목</th><th>빠진 이유</th><th>등락</th><th>거래대금</th><th>시가총액</th></tr>${rows}</table></div>` : ""}${unf}</details>`;
+  }
   function leadersHtml() {
     if (!leaders && !spot.length) return "";
     const tabs = [["kr.industry", "🇰🇷 한국 업종"], ["kr.theme", "🇰🇷 한국 테마"], ["cn.industry", "🇨🇳 중국·홍콩 업종"], ["us.industry", "🇺🇸 미국 업종"]];
@@ -668,7 +679,7 @@
     const g = gs.find((x) => x.name === ldOpen);
     const mem = g ? `<div class="sc-panel"><div class="fl-scroll"><table class="fl-t"><tr>${sth("ldm", "name", "종목")}${sth("ldm", "chg", "등락")}${sth("ldm", "val", "거래대금")}${sth("ldm", "mcap", "시가총액")}</tr>
       ${sortRows(g.rows || [], "ldm").map((r) => `<tr><td class="fl-n">${esc(r.name)}</td><td>${pct(r.chg)}</td><td>${money(r.val)}</td><td>${money(r.mcap)}</td></tr>`).join("")}</table></div>
-      ${leaderNews(g)}</div>` : "";
+      ${ldOutHtml(g, money)}${leaderNews(g)}</div>` : "";
     return `<div class="ld"><p class="spot-h">🏁 오늘의 주도 섹터·종목 <small>${hm(blk.at || leaders?.at || Date.now())} 기준 KST${blk.open ? "" : " · 장 마감"}</small></p>
       <div class="fl-sort">${tabs.map(([k, l]) => `<button class="sc-chip${tab === k ? " on" : ""}" data-ld-tab="${k}">${l}</button>`).join("")}</div>
       ${sortChips("ld", [["score", "주도 점수순"], ["chg", "등락률순"], ["val", "거래대금순"], ["mcap", "시가총액순"], ["breadth", "상승 비율순"]])}
@@ -1028,7 +1039,18 @@
     const [, , h, l] = rows[n - 1];
     const up = lv.filter((x) => x[1] > px).sort((a, b) => a[1] - b[1])[0], dn = lv.filter((x) => x[1] <= px).sort((a, b) => b[1] - a[1])[0];
     const g = (x) => `<b>${x[0]} ${chFmt(cc, x[1])}</b> <small>${(x[1] / px - 1) * 100 > 0 ? "+" : ""}${((x[1] / px - 1) * 100).toFixed(1)}%</small>`;
-    return `<p class="ch-lv"><span>⬆ 위 저항 ${up ? g(up) : "<b>없음(최근 고점 위)</b>"}</span><span>⬇ 아래 지지 ${dn ? g(dn) : "<b>없음</b>"}</span>${horizontalLabel}</p>`;
+    return `<p class="ch-lv"><span>⬆ 위 저항 ${up ? g(up) : "<b>없음(최근 고점 위)</b>"}</span><span>⬇ 아래 지지 ${dn ? g(dn) : "<b>없음</b>"}</span>${horizontalLabel}</p>${okCh ? chShapeNote(it) : ""}`;
+  }
+  // 11/30 운영자 "채널은 평행이 좋다 · 평행이 잘 안 되는 경우는 따로 설명": 서버 chan.py channel_shape 결과
+  function chShapeNote(it) {
+    if (!it.shape || it.shape === "parallel" || !(it.width_ratio > 0)) return "";
+    const p = (v) => v == null ? "-" : `${v > 0 ? "+" : ""}${(+v).toFixed(2)}%`;
+    const w = Math.round(it.width_ratio * 100);
+    const slope = `상단선 하루 ${p(it.su_pct)} · 하단선 하루 ${p(it.sl_pct)}`;
+    const body = it.shape === "converging"
+      ? `수렴형 — 채널 폭이 시작 때의 ${w}%로 좁아졌습니다(${slope}). 두 선이 만나는 쪽으로 갈수록 작은 움직임에도 상단 돌파·하단 이탈이 잦아 신호가 약해집니다. 종가와 5일선으로 한 번 더 확인하세요.`
+      : `확산형 — 채널 폭이 시작 때의 ${w}%로 넓어졌습니다(${slope}). 변동성이 커지는 구간이라 상단까지 거리가 멀어 돌파 판단이 늦어지고, 하단 지지도 점점 멀어집니다.`;
+    return `<p class="ch-shape"><b>⚠️ 평행 채널 아님</b> ${body} <small>상단·하단을 각자 기준점 두 개로 그어 기울기가 다릅니다.</small></p>`;
   }
   // 11/20 운영자 "통합 종가로 하자 · KRX 종가도 따로 표시해 체크(종가가 지금은 기준가)": 5일선 = 통합(KRX+넥장 20시), 등락률 기준가 = KRX 종가
   // 11/21 운영자 "각 종목들 종가와 시간외 현재 시각 금액을 별도로 표시": 정규장 종가 줄 + 시간외(프리·애프터·넥장) 현재가·시각·종가 대비 따로
@@ -1776,6 +1798,8 @@
     const ml = q("#moveList");
     if (ml) ml.addEventListener("click", (e) => {
       if (e.target.closest("a")) return;
+      const ni = e.target.closest(".mv-ni");                 // 11/30 운영자: 변곡점 뉴스 줄 → 그 시각 속보로 바로(스크롤 없이)
+      if (ni) { jumpNews(+ni.dataset.ts); return; }
       const c = e.target.closest(".mv"); if (!c) return;
       const m = moves.find((x) => x.asset === c.dataset.asset && x.start === +c.dataset.start);
       if (window.trlCount) window.trlCount("move");
@@ -1783,12 +1807,29 @@
     });
     document.addEventListener("click", (e) => {
       const a = e.target.closest(".tk-i"); if (!a) return;
-      e.preventDefault(); sel = +a.dataset.ts; tag = "전체"; shown = Math.max(shown, 40);
-      drawCharts(); drawList();
-      goNews(q(`#newsList li[data-ts="${sel}"]`));   // 누른 속보 그 줄로 이동해 고정
+      e.preventDefault(); jumpNews(+a.dataset.ts);
     });
   }
 
+  // 11/30 운영자 "모바일에서 변곡점 뉴스 누르면 스크롤 없이 그 뉴스 시각으로": 누른 속보 줄이 목록에 꼭 그려지게 한다.
+  //  검색·키워드·보기·필터에 걸려 빠졌거나 표시 건수(shown) 밖이면 풀고 늘린 뒤, 그 줄로 즉시 이동해 고정한다.
+  function jumpNews(ts) {
+    if (!full) return;
+    const find = () => q(`#newsList li[data-ts="${ts}"]`);
+    sel = ts; tag = "전체";
+    const at = news.findIndex((n) => n.ts === ts);
+    shown = Math.max(shown, 40, at + 5);
+    drawCharts(); drawList();
+    if (!find()) {
+      kwFilter = null; query = ""; view = "all"; Object.assign(flt, { imp: "all", hrs: 0, ver: "all", sort: "new" });
+      const si = q("#newsSearch"); if (si) si.value = "";
+      q("#newsFilt")?.querySelectorAll("select[data-f]").forEach((x) => { x.value = String(flt[x.dataset.f]); });
+      drawTrend(); drawList();
+    }
+    const li = find();
+    goNews(li);
+    if (li) { li.classList.remove("nw-jump"); void li.offsetWidth; li.classList.add("nw-jump"); }
+  }
   // 속보 칸으로 이동: 즉시 이동 + 잠깐 고정(viewport.js go). 없으면 예전 방식
   const goNews = (el) => { const t = el || q("#news"); if (!t) return; if (window.trlViewport && window.trlViewport.go) window.trlViewport.go(t); else t.scrollIntoView({ block: "start" }); };
   const redraw = () => (window.trlViewport ? window.trlViewport.update : (fn) => fn())(() => { if (full) drawCharts(); drawBrief(); drawChan(); drawTgSum(); drawHeroLive(); drawWorld(); drawSpot(); drawWatch(); drawSectors(); drawS7(); drawFlows(); if (full) { drawMoves(); drawTrend(); drawList(); } });

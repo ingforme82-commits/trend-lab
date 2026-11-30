@@ -118,3 +118,14 @@ class ContactTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ShapeTests(unittest.TestCase):
+    def test_parallel_converging_widening(self):
+        from chan import channel_shape
+        up = lambda i: 200 - i                                        # noqa: E731
+        self.assertEqual(channel_shape(up, lambda i: 180 - i, 0, 20)["shape"], "parallel")
+        self.assertEqual(channel_shape(up, lambda i: 160 + i, 0, 15)["shape"], "converging")
+        wide = channel_shape(lambda i: 200 + i, lambda i: 190 - i, 0, 20)
+        self.assertEqual(wide["shape"], "widening")
+        self.assertAlmostEqual(wide["width_ratio"], 5.0)

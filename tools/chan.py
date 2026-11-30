@@ -127,6 +127,7 @@ def channel(rows: list[list], anchors: dict, contact_rules: dict | None = None,
     verified = upper["verified"] and lower["verified"] and width_valid
     closes = [r[4] for r in rows]
     return {"hi": upper["touches"], "lo": lower["touches"],
+            **channel_shape(up, lo, max(upper["start"], lower["start"]), n),
             "upper_start": upper["start"], "lower_start": lower["start"],
             "su": upper["slope"], "sl": lower["slope"],
             "up_now": up(n), "lo_now": lo(n), "up_next": up(n + 1), "lo_next": lo(n + 1),
@@ -142,6 +143,22 @@ def channel(rows: list[list], anchors: dict, contact_rules: dict | None = None,
             "touch_lookback_bars": len(rows),
             "upper_overlap_pct": upper["max_overlap_pct"], "lower_overlap_pct": lower["max_overlap_pct"],
             **levels(rows, px)}
+
+
+def channel_shape(up, lo, start: int, n: int, band: float = 0.25) -> dict:
+    """11/30 운영자 "채널은 평행이 좋다 · 평행이 안 되면 따로 설명": 상단·하단은 각자 기준점 두 개로 그어 기울기가 다를 수 있다.
+    두 선이 함께 시작한 봉의 채널 폭 대비 지금 폭(width_ratio)으로 평행(±25% 안)·수렴형·확산형을 나눈다.
+    기울기는 지금 채널 중간값 대비 하루(봉) 변화율(%)."""
+    w0, w1 = up(start) - lo(start), up(n) - lo(n)
+    mid = (up(n) + lo(n)) / 2
+    su = (up(n) - up(n - 1)) / mid * 100 if mid > 0 else None
+    sl = (lo(n) - lo(n - 1)) / mid * 100 if mid > 0 else None
+    if not (w0 > 0 and w1 > 0):
+        return {"shape": None, "width_ratio": None, "su_pct": su, "sl_pct": sl}
+    r = w1 / w0
+    shape = "parallel" if 1 - band <= r <= 1 / (1 - band) else ("converging" if r < 1 else "widening")
+    return {"shape": shape, "width_ratio": round(r, 3),
+            "su_pct": round(su, 3) if su is not None else None, "sl_pct": round(sl, 3) if sl is not None else None}
 
 
 def swing_anchors(rows: list[list], window: int = 30, spacing: int = 3, side: int = 2) -> dict | None:

@@ -87,3 +87,15 @@ class RisingGroupsTest(unittest.TestCase):
                 {"name":"확산","chg":1,"n":4,"up":3},
                 {"name":"보합","chg":0,"n":4,"up":2}]
         self.assertEqual([g["name"] for g in leaders.rising_groups(rows)],["확산"])
+
+
+class PickMembersTests(unittest.TestCase):
+    def test_excluded_members_keep_reason_and_sort_by_mcap(self):
+        import leaders
+        rows = [{"code": str(i), "name": f"s{i}", "chg": 1.0, "val": 100 - i, "mcap": i} for i in range(18)]
+        extra = [{"code": "E", "name": "ETF", "chg": 0.5, "val": 999, "mcap": 50, "why": "ETF·ETN 등 주식 아님"}]
+        shown, out = leaders.pick_members(rows, extra)
+        self.assertEqual([r["code"] for r in shown], [str(i) for i in range(leaders.N_MEM)])
+        self.assertEqual(out["n"], 18 - leaders.N_MEM + 1)
+        self.assertEqual(out["rows"][0]["why"], "ETF·ETN 등 주식 아님")          # 시가총액 큰 순
+        self.assertEqual(out["rows"][1]["why"], f"거래대금 {leaders.N_MEM}위 밖(18위)")
