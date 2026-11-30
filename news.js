@@ -906,7 +906,8 @@
   /* ── 📐 추세 판단(운영자 11/17): 하락 채널 상단 돌파(+1%·5일선 위)가 진짜 반등 · 실시간 캔들 · 기록 ── */
   let chanOpen = null;
   const CH_ST = {"돌파 확인": "ok", "돌파 시도(장중)": "try", "돌파 관찰·상단 근접": "near", "채널 위·5일선 아래": "warn", "채널 돌파·전고점 아래": "warn", "상단 근접": "near", "채널 안": "in", "하단 이탈": "bad"};
-  const CH_FLAG = {kr: "🇰🇷", kr_index: "🇰🇷", us: "🇺🇸", jp: "🇯🇵", tw: "🇹🇼", cn: "🇨🇳"};
+  const CH_FLAG = {kr: "🇰🇷", kr_index: "🇰🇷", us: "🇺🇸", jp: "🇯🇵", tw: "🇹🇼", cn: "🇨🇳", vix: "⚠️", crypto: "₿"};
+  const chFlag = (g) => g.country === "홍콩" ? "🇭🇰" : CH_FLAG[g.cc] || "";   // 11/30 운영자: 중국·홍콩 구분
   const chartPriceFormat = {
     kr_index: new Intl.NumberFormat(marketLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
     us: new Intl.NumberFormat(marketLocale, { style: "currency", currency: "USD" }),
@@ -914,9 +915,11 @@
     jp: new Intl.NumberFormat(marketLocale, { style: "currency", currency: "JPY" }),
     tw: new Intl.NumberFormat(marketLocale, { style: "currency", currency: "TWD" }),
     cn: new Intl.NumberFormat(marketLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),   // 중국·홍콩: 통화가 종목마다 달라(HK$·위안) 이름에 표기
+    crypto: new Intl.NumberFormat(marketLocale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }),
   };
+  chartPriceFormat.vix = chartPriceFormat.kr_index;              // 11/30 운영자: VIX 는 포인트
   const chFmt = (cc, value) => value == null ? "-"
-    : (chartPriceFormat[cc] || chartPriceFormat.kr).format(value) + (cc === "kr_index" ? " pt" : "");
+    : (chartPriceFormat[cc] || chartPriceFormat.kr).format(value) + (cc === "kr_index" || cc === "vix" ? " pt" : "");
   function chGlyph(r) {                                       // 오늘 봉(시가·고가·저가·현재가) 작은 그림
     const [, o, h, l, c] = r, rng = (h - l) || 1, Y = (v) => 3 + (h - v) / rng * 26, col = c >= o ? "var(--market-up)" : "var(--market-down)";
     return `<svg class="ch-gl" viewBox="0 0 14 32" aria-hidden="true"><line x1="7" x2="7" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="1.4"/><rect x="2.5" y="${Y(Math.max(o, c))}" width="9" height="${Math.max(1.5, Math.abs(Y(o) - Y(c)))}" fill="${col}" rx="1"/></svg>`;
@@ -1425,18 +1428,18 @@
           const value = Number.isFinite(it.chg) ? `${it.chg > 0 ? "+" : ""}${it.chg.toFixed(2)}%` : "—";
           const tone = !Number.isFinite(it.chg) ? "dim" : it.chg > 0 ? "up" : it.chg < 0 ? "down" : "dim";
           const session = chMarketSession(it, g.cc);
-          return `<li><span>${CH_FLAG[g.cc] || ""} ${esc(it.name)} <small>${esc(it.code)} · ${esc(session)}</small></span><b class="${tone}">${value}</b></li>`;
+          return `<li><span>${chFlag(g)} ${esc(it.name)} <small>${esc(it.code)} · ${esc(session)}</small></span><b class="${tone}">${value}</b></li>`;
         }).join("")}</ul></article>`;
       });
       html += "</div></section>";
     }
     // 한국 거래시간에는 한국과 미국을 연속 배치한다.
     const hrK = (new Date().getUTCHours() + 9) % 24;
-    const slot = hrK >= 8 && hrK < 20 ? ["kr", "us", "jp", "tw", "cn"] : ["us", "kr", "jp", "tw", "cn"];
+    const slot = hrK >= 8 && hrK < 20 ? ["kr", "us", "jp", "tw", "cn", "vix", "crypto"] : ["us", "kr", "jp", "tw", "cn", "vix", "crypto"];
     const cOrd = (cc) => slot.indexOf(cc === "kr_index" ? "kr" : cc);
     const groups = allGroups.map((g, i) => ({g, i})).sort((a, b) => cOrd(a.g.cc) - cOrd(b.g.cc) || a.i - b.i).map((x) => x.g);
     groups.forEach((g) => {
-      if (g.country !== lastC) { if (lastC) html += `</div>`; html += `<div class="ch-country"><p class="ch-ch">${CH_FLAG[g.cc] || ""} ${esc(g.country)}${(window.trlMarketNoticesFor?.(g.cc === "kr_index" ? "kr" : g.cc) || []).map(({href,text}) => ` <a class="ch-holiday" href="${esc(href)}">${esc(text)}</a>`).join("")}</p>`; lastC = g.country; }
+      if (g.country !== lastC) { if (lastC) html += `</div>`; html += `<div class="ch-country"><p class="ch-ch">${chFlag(g)} ${esc(g.country)}${(window.trlMarketNoticesFor?.(g.cc === "kr_index" ? "kr" : g.cc) || []).map(({href,text}) => ` <a class="ch-holiday" href="${esc(href)}">${esc(text)}</a>`).join("")}</p>`; lastC = g.country; }
       const many = g.items.length > 1 && g.cc !== "kr_index";
       const items = g.items.filter((r) => !CH_HIDE.has(r.code)).map((regular) => ({regular, it: chMarketQuote(regular, g.cc)}));   // 11/19 운영자: 다우 선물 내림
       const rankable = ({it}) => Number.isFinite(it.chg) && !it.stale;

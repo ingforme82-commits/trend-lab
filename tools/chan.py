@@ -113,8 +113,10 @@ def channel(rows: list[list], anchors: dict, contact_rules: dict | None = None,
     if h1 is None or l1 is None:
         return None
     kwargs = dict(tolerance_pct=tolerance, min_spacing=spacing)
-    upper = anchored_side(high, dates, h1, anchors["hi2"][0], last, True, **kwargs)
-    lower = anchored_side(low, dates, l1, anchors["lo2"][0], last, False, **kwargs)
+    upper = anchored_side(high, dates, h1, anchors["hi2"][0], last, True,
+                          second_end=anchors["hi2"][1], **kwargs)
+    lower = anchored_side(low, dates, l1, anchors["lo2"][0], last, False,
+                          second_end=anchors["lo2"][1], **kwargs)
     if not upper or not lower:
         return None
     up = lambda i: upper["slope"] * i + upper["intercept"]
@@ -843,7 +845,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
                     live = [nh_bar] if nh_bar else []
                 else:
                     live = []
-            elif cc == "tw" or code == "SNDK":
+            elif cc in ("tw", "vix", "crypto") or code == "SNDK":
                 # 분할 조정된 일봉의 시가·고가·저가를 마지막 시간봉으로 덮지 않는다.
                 live = _yahoo(code, "5d", "1d")[-1:]
             elif cc == "us" and not code.endswith("=F") and not _open_now("us", now, code):
@@ -890,9 +892,18 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
     return rows[-NBARS:], in_session
 
 
+# 11/30 운영자: 지수(상해종합·항셍·VIX)는 통화가 아니라 포인트로 표시하고 가격제한폭을 따지지 않는다.
+POINT_CODES = {"000001.SS", "^HSI", "^VIX"}
+
+
+def hk_code(code: str) -> bool:
+    """홍콩 거래소 종목·지수(거래시간 09:30~12:00·13:00~16:00, HK$)."""
+    return code.endswith(".HK") or code == "^HSI"
+
+
 def cn_limit_pct(code: str) -> float | None:
     """중국 본토 가격제한폭(%): 커촹반 688·촹예반 300/301 = 20, 그 밖 상하이·선전 = 10. 홍콩은 없음(None). ST 종목은 따지지 않음."""
-    if code.endswith(".HK"):
+    if hk_code(code) or code in POINT_CODES:
         return None
     return 20.0 if code.startswith(("688", "689", "300", "301")) else 10.0
 
@@ -918,10 +929,12 @@ def _open_now(cc: str, now: datetime, code: str = "") -> bool:
     if cc == "tw":
         local = now.astimezone(ZoneInfo("Asia/Taipei"))
         return local.weekday() < 5 and 900 <= local.hour * 100 + local.minute < 1330
+    if cc == "crypto":                                      # 11/30 운영자: 비트코인은 24시간 거래
+        return True
     if cc == "cn":                                          # 11/28: 홍콩 09:30~12:00·13:00~16:00, 상하이·선전 09:30~11:30·13:00~15:00(현지)
         local = now.astimezone(ZoneInfo("Asia/Shanghai"))
         hm = local.hour * 100 + local.minute
-        if code.endswith(".HK"):
+        if hk_code(code):
             return local.weekday() < 5 and (930 <= hm < 1200 or 1300 <= hm < 1600)
         return local.weekday() < 5 and (930 <= hm < 1130 or 1300 <= hm < 1500)
     ny = now.astimezone(ZoneInfo("America/New_York"))       # DST 포함
@@ -932,7 +945,8 @@ def _open_now(cc: str, now: datetime, code: str = "") -> bool:
 
 def _is_current_session_bar(cc: str, live: list[list], rows: list[list], now: datetime, code: str = "") -> bool:
     """장중 표시는 해당 시장의 오늘 날짜 봉이 실제로 있을 때만 허용한다."""
-    zones = {"kr": "Asia/Seoul", "jp": "Asia/Tokyo", "tw": "Asia/Taipei", "us": "America/New_York", "cn": "Asia/Shanghai"}
+    zones = {"kr": "Asia/Seoul", "jp": "Asia/Tokyo", "tw": "Asia/Taipei", "us": "America/New_York", "cn": "Asia/Shanghai",
+             "vix": "America/New_York", "crypto": "UTC"}
     zone = zones.get(cc)
     if not zone or not live or not rows:
         return False
@@ -977,7 +991,7 @@ def build(now: datetime | None = None) -> dict:
                 except Exception as x:  # noqa: BLE001
                     ERRS.append(f"{code} 상장 초기 시세 {type(x).__name__}")
                 continue
-            fcc = "hk" if g["cc"] == "cn" and code.endswith(".HK") else g["cc"]   # 금액 표기(홍콩 HK$·본토 위안)
+            fcc = "kr_index" if code in POINT_CODES else "hk" if g["cc"] == "cn" and hk_code(code) else g["cc"]   # 금액 표기(홍콩 HK$·본토 위안·지수 pt)
             try:
                 observed_at = datetime.now(KST) if realtime_clock and g["cc"] == "kr_index" else now
                 rows, live = bars(g["cc"], code, observed_at)
@@ -1307,8 +1321,10 @@ def _fmt(cc: str, v: float) -> str:
         return f"HK${v:,.2f}" if cc == "hk" else f"{v:,.2f}위안"
     if cc == "tw":
         return f"NT${v:,.2f}"
-    if cc == "kr_index":
+    if cc in ("kr_index", "vix"):
         return f"{v:,.2f}pt"
+    if cc == "crypto":
+        return f"${v:,.0f}"
     return f"${v:,.2f}" if cc == "us" else (f"{v:,.0f}엔" if cc == "jp" else f"{v:,.0f}원")
 
 

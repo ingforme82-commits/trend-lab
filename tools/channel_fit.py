@@ -5,7 +5,8 @@ import math
 
 
 def anchored_side(values: list[float], dates: list[str], start: int, second_start: str, last: int,
-                  upper: bool, *, tolerance_pct: float = 0.75, min_spacing: int = 3) -> dict | None:
+                  upper: bool, *, tolerance_pct: float = 0.75, min_spacing: int = 3,
+                  second_end: str | None = None) -> dict | None:
     if len(values) != len(dates) or not (0 <= start < last < len(values)):
         return None
     if not all(math.isfinite(v) and v > 0 for v in values[:last + 1]):
@@ -14,10 +15,14 @@ def anchored_side(values: list[float], dates: list[str], start: int, second_star
     if not math.isfinite(tolerance) or not 0 <= tolerance <= 2 or spacing < 1:
         raise ValueError("Invalid contact settings")
     candidates = [i for i in range(start + 1, last + 1)
-                  if dates[i] >= second_start and i - start >= spacing]
+                  if dates[i] >= second_start and (second_end is None or dates[i] <= second_end)
+                  and i - start >= spacing]
     if not candidates:
         return None
     # 과거 방식의 외곽선: 기존 첫 기준점을 유지하고 이후 가장 바깥 고점/저점을 연결.
+    # second_end 가 있으면 둘째 기준점은 그 구간 안에서만 고른다. 구간이 지난 뒤의 새 고점·저점은
+    # 선을 다시 기울이지 않고 돌파·이탈로 남는다(운영자 11/30 "채널은 고정돼야 돌파가 보인다").
+    fixed_end = max(candidates) if second_end is not None else last
     second = (max if upper else min)(candidates, key=lambda i: (values[i] - values[start]) / (i - start))
     slope = (values[second] - values[start]) / (second - start)
     intercept = values[start] - slope * start
@@ -43,7 +48,7 @@ def anchored_side(values: list[float], dates: list[str], start: int, second_star
             break
         penetration = (values[i] / line - 1) * 100 if upper else (1 - values[i] / line) * 100
         overlap = max(overlap, penetration)
-        if i >= second:
+        if second <= i <= fixed_end:
             active_overlap = max(active_overlap, penetration)
     return {"slope": slope, "intercept": intercept, "touches": hits, "anchors": [start, second],
             "start": start, "verified": active_overlap <= tolerance + 1e-9,

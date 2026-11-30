@@ -23,6 +23,17 @@ class ContactTests(unittest.TestCase):
         self.assertEqual(line["touches"], [2, 14])
         self.assertTrue(line["verified"])
 
+    def test_new_high_after_anchor_window_does_not_move_the_line(self):
+        high, dates = values()
+        before = anchored_side(high, dates, 2, "10", 26, True, second_end="16")
+        high[22] = 199                                       # 기준 구간(10~16) 뒤 새 고점 = 돌파
+        after = anchored_side(high, dates, 2, "10", 26, True, second_end="16")
+        self.assertEqual(after["anchors"], [2, 14])
+        self.assertAlmostEqual(before["slope"], after["slope"])
+        self.assertTrue(after["verified"])                   # 돌파가 채널을 무효로 만들지 않는다
+        moving = anchored_side(high, dates, 2, "10", 26, True)
+        self.assertEqual(moving["anchors"], [2, 22])         # 끝 날짜가 없으면 예전처럼 선이 따라 올라간다
+
     def test_extra_touch_does_not_move_the_line(self):
         high, dates = values()
         first = anchored_side(high, dates, 2, "10", 26, True)
