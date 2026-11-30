@@ -5,6 +5,8 @@
 - 세션 구분: meta.currentTradingPeriod 의 pre·regular·post 시간(미국 동부, 서머타임·휴장 반영은 야후 값을 따름)
 - 지금 시간외 세션이 아니거나 마지막 체결이 15분보다 오래되면 stale=True. checked_at은 조회 시각, at은 원천 체결 시각이다.
 - 하이퍼리퀴드 24시간 가격과 섞지 않는다(다른 상품).
+- 12/1 dev-20261201-1300: 모든 값에 공통 모델 필드(tools/us_session.py — source_timestamp·trade_date·market_session·venue·regular_close·latest_price)를 붙인다.
+  sess 코드: pre · post · day(증권사 주간거래) · overnight(거래소 오버나이트, 12/7 11:00 KST 시작). 기준가는 언제나 직전 정규장 종가.
 """
 
 from __future__ import annotations
@@ -15,9 +17,11 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+import us_session
 
 STALE_S = 15 * 60
 
@@ -36,7 +40,7 @@ def session_of(t: int, reg_time: int, per: dict) -> str:
     return "post" if t > reg_time else "reg"              # 지난 거래일 애프터마켓 / 정규장 체결
 
 
-def build_one(meta: dict, ts: list, closes: list, now: float) -> dict | None:
+def build_one(meta: dict, ts: list, closes: list, now: float, vols: list | None = None) -> dict | None:
     base = meta.get("regularMarketPrice")
     idx = [i for i, c in enumerate(closes or []) if c]
     if not base or not idx:
@@ -45,15 +49,30 @@ def build_one(meta: dict, ts: list, closes: list, now: float) -> dict | None:
     t, px = int(ts[i]), float(closes[i])
     per = meta.get("currentTradingPeriod") or {}
     sess = session_of(t, int(meta.get("regularMarketTime") or 0), per)
+    # 12/1 dev-20261201-1300: 나스닥 오버나이트(동부 21:00~03:55) 체결은 야후 pre·post 기간 밖이라 'post'(애프터)로 잘못 붙었다 → 시각으로 다시 본다
+    model = us_session.from_yahoo_bar(t, px, float(base), sess)
+    if model["market_session"] == "OVERNIGHT":
+        sess = "overnight"
     if sess == "reg":
         return None
-    p = per.get("pre" if sess == "pre" else "post") or {}
-    live = p.get("start", 0) <= now < p.get("end", 0)
+    if sess == "overnight":
+        live = us_session.market_session(now) == "OVERNIGHT" and us_session.trade_date(now) == us_session.trade_date(t)
+        ny = datetime.fromtimestamp(t, us_session.NY)
+        d0 = ny.date() - timedelta(days=1) if ny.hour < 12 else ny.date()
+        start = int(datetime(d0.year, d0.month, d0.day, 21, tzinfo=us_session.NY).timestamp())   # 이 세션 시작(동부 21:00)
+    else:
+        p = per.get("pre" if sess == "pre" else "post") or {}
+        live = p.get("start", 0) <= now < p.get("end", 0)
+        start = p.get("start", t)
+    vol = None
+    if vols:
+        vol = sum(v or 0 for x, v in zip(ts, vols) if start <= int(x) <= t)
+        model = {**model, "session_volume": vol}
     return {"sess": sess, "px": round(px, 4), "base": round(float(base), 4), "change": round(px - base, 4), "chg": round((px / base - 1) * 100, 2),
-            "at": t * 1000, "checked_at": int(now * 1000), "live": live, "stale": (not live) or now - t > STALE_S}
+            "at": t * 1000, "checked_at": int(now * 1000), "live": live, "stale": (not live) or now - t > STALE_S, **model}
 
 
-NH_SESS = {"0": "pre", "2": "post", "3": "day"}   # 1=정규장(야후·정규장 자료로) · 3=주간거래(한국 낮 시간)
+NH_SESS = {"0": "pre", "2": "post", "3": "day"}   # 1=정규장(야후·정규장 자료로) · 3=주간거래(한국 낮 시간, 공통 모델 OVERNIGHT·venue BROKER_DAY)
 _nh_lock = threading.Lock()
 _nh_down_until = 0.0
 _nh_gap = threading.Lock()
@@ -102,16 +121,13 @@ def nh_quote(sym: str, now: float, gap: float = 0.35) -> dict | None:
     px, base = float(o.get("trdprc") or 0), float(o.get("normal_trdprc") or 0)
     if not sess or px <= 0 or base <= 0:
         return None
-    try:
-        t = datetime.strptime(f"{o['trade_date']}{o['quote_time']}", "%Y%m%d%H%M%S").replace(tzinfo=ZoneInfo("America/New_York")).timestamp()
-    except Exception:  # noqa: BLE001
-        t = now
-    if not (now - 12 * 3600 < t <= now + 120):     # 시각 형식이 다르면 조회 시각으로
-        t = now
+    # 체결 시각(동부). 12/1: 오버나이트 21:00~자정 체결은 다음 날짜가 붙을 수 있어 하루 빼서 맞추고, 그래도 안 맞으면 조회 시각
+    t = us_session.nh_time(o, now)
+    model = us_session.from_nh(o, now) or {}
     # NH 가 알려 주는 구분이 '지금 열린 세션'이므로 live. 마지막 체결이 오래됐으면(거래 적은 종목) stale 로 표시만 한다.
     live = True
     return {"sess": sess, "px": round(px, 4), "base": round(base, 4), "change": round(px - base, 4), "chg": round((px / base - 1) * 100, 2),
-            "at": int(t * 1000), "checked_at": int(now * 1000), "live": live, "stale": now - t > STALE_S, "src": "NH"}
+            "at": int(t * 1000), "checked_at": int(now * 1000), "live": live, "stale": now - t > STALE_S, "src": "NH", **model}
 
 
 def quote(sym: str) -> dict | None:
@@ -138,7 +154,8 @@ def quote(sym: str) -> dict | None:
 def yahoo_quote(sym: str) -> dict | None:
     u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?interval=1m&range=1d&includePrePost=true"
     r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=10).read())["chart"]["result"][0]
-    return build_one(r["meta"], r.get("timestamp") or [], r["indicators"]["quote"][0].get("close") or [], time.time())
+    q = r["indicators"]["quote"][0]
+    return build_one(r["meta"], r.get("timestamp") or [], q.get("close") or [], time.time(), q.get("volume"))
 
 
 if __name__ == "__main__":

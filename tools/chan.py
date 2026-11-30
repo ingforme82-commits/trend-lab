@@ -28,6 +28,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import keystore  # noqa: E402
+import us_session  # noqa: E402  12/1 dev-20261201-1300 미국 세션·거래일 공통
 
 KST = timezone(timedelta(hours=9))
 CONF = ROOT / "data" / "channels.json"
@@ -923,6 +924,23 @@ def kr_basis(code: str, rows: list[list], now: datetime, nq: dict | None) -> dic
             "miss_u": miss_u, "miss_k": miss_k}
 
 
+OVERNIGHT_KEYS = ("px", "chg", "change", "base", "at", "live", "stale", "sess", "src", "source_timestamp", "trade_date", "market_session",
+                  "venue", "venue_name", "regular_close", "latest_price", "session_label", "session_volume")
+
+
+def ext_overnight(code: str, now: datetime, cache: dict | None = None) -> dict | None:
+    """12/1 dev-20261201-1300: 오버나이트(거래소)·주간거래(증권사) 체결 — ext_board 1분 캐시에서 표시용으로만 가져온다.
+    채널·5일선·state·signals 계산에는 넣지 않는다(reference_only). 오버나이트를 매매 판단에 쓸지는 운영자 결정 사항."""
+    c = cache if cache is not None else _load(Path(__file__).resolve().parent / "ext_board_cache.json")
+    d = c.get("data") or {}
+    if not d or not 0 <= now.timestamp() - float(c.get("at") or 0) <= 300:
+        return None
+    r = next((x for x in d.get("rows") or [] if x.get("sym") == code), None)
+    if not r or r.get("market_session") != "OVERNIGHT" or not r.get("live") or not (r.get("px") or 0) > 0:
+        return None
+    return {**{k: r.get(k) for k in OVERNIGHT_KEYS if k in r}, "reference_only": True}
+
+
 def _load(p: Path) -> dict:
     try:
         return json.loads(p.read_text(encoding="utf-8"))
@@ -1061,6 +1079,10 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
             rows[-1] = b
         elif not rows or b[0] > rows[-1][0] or (rows[-1][0][:2] == "12" and b[0][:2] == "01"):
             rows.append(b)
+    if cc == "us" and not code.endswith("=F"):
+        # 12/1 dev-20261201-1300: 나스닥 오버나이트(한국 11:00~)·프리마켓 체결로 '정규장이 아직 안 열린 거래일' 일봉이 생기면
+        # 그 봉을 빼고 직전 정규장 종가까지만 쓴다 — 채널·5일선·일봉·long_core 판정은 정규장 종가 기준 유지
+        rows = us_session.regular_rows(rows, now)
     if cc == "kr" and rows and now.weekday() < 5 and now.hour * 100 + now.minute >= 1531 and rows[-1][0] == now.strftime("%m/%d"):
         kc = _krx_close(code, now)                         # 장 마감 뒤 종가는 KRX 값만(넥장은 it['nxt']로 따로)
         if kc:
@@ -1094,7 +1116,7 @@ def cn_limit_state(code: str, chg: float | None) -> str | None:
     return "상한가" if chg >= lim - 0.05 else "하한가" if chg <= -lim + 0.05 else None
 
 
-US_EARLY_CLOSE = {"2026-11-27": 780, "2026-12-24": 780}   # NYSE 조기 마감(현지 13:00 = 분 780)
+# NYSE 조기 마감(현지 13:00 = 분 780)·휴장일은 tools/us_session.json 한 곳에서(12/1 dev-20261201-1300)
 
 
 def _open_now(cc: str, now: datetime, code: str = "") -> bool:
@@ -1115,10 +1137,8 @@ def _open_now(cc: str, now: datetime, code: str = "") -> bool:
         if hk_code(code):
             return local.weekday() < 5 and (930 <= hm < 1200 or 1300 <= hm < 1600)
         return local.weekday() < 5 and (930 <= hm < 1130 or 1300 <= hm < 1500)
-    ny = now.astimezone(ZoneInfo("America/New_York"))       # DST 포함
-    m = ny.hour * 60 + ny.minute
-    close = US_EARLY_CLOSE.get(ny.strftime("%Y-%m-%d"), 960)   # 11/28 운영자: 조기 마감일은 13:00(현지) 종가 기준
-    return ny.weekday() < 5 and 570 <= m < close
+    # 미국 정규장(09:30~16:00 동부, DST·휴장일·조기 마감 13:00 반영 — 11/28 운영자 조기 마감 종가 기준). 오버나이트·프리·애프터는 장중 아님
+    return us_session.market_session(now) == "REGULAR"
 
 
 def _is_current_session_bar(cc: str, live: list[list], rows: list[list], now: datetime, code: str = "") -> bool:
@@ -1142,6 +1162,7 @@ def build(now: datetime | None = None) -> dict:
     session_cache_path = keystore.state_dir() / "chan_sessions.json"
     session_quotes, session_errors = collect_sessions(c["groups"], now, session_cache_path)
     session_archive = (_load(session_cache_path).get("_history") or {})
+    ext_cache = _load(Path(__file__).resolve().parent / "ext_board_cache.json")   # 12/1 오버나이트 표시용(판정 제외)
     groups, events = [], []
     contact_policy = json.dumps(c.get("contact_rules") or {}, sort_keys=True)
     log = _load(LOG); prev = log.get("last", {}) if log.get("contact_policy") == contact_policy else {}; hist = log.get("events", [])
@@ -1282,6 +1303,10 @@ def build(now: datetime | None = None) -> dict:
                         session_errors.append(f"{code} 확장차트 계산 확인")
                 if "display" not in it and "after" not in it:
                     it["session_note"] = "통합·확장세션 OHLC 미확인 — 정규장 차트 표시"
+                if g["cc"] == "us" and not code.endswith("=F"):
+                    on = ext_overnight(code, now, ext_cache)
+                    if on:
+                        it["overnight"] = on
             items.append(it)
             key = f"{code}"
             was = prev.get(key) or {}

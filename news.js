@@ -33,6 +33,16 @@
   const kst = (ms) => new Date(ms + (new Date().getTimezoneOffset() + 540) * 60000);
   const marketLocale = document.documentElement.dataset.marketLocale || "ko-KR";
   const hm = (ms) => { const d = kst(ms); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+  // 12/1 dev-20261201-1300: 미국 세션 라벨 — 거래소 오버나이트(12/7 11:00 KST~)와 증권사 주간거래(블루오션 계열)를 나눠 적는다. 등락은 늘 정규장 종가 대비.
+  const US_SESS = { pre: "프리마켓", post: "애프터마켓", day: "주간거래", overnight: "오버나이트", PRE: "프리마켓", AFTER: "애프터마켓", OVERNIGHT: "오버나이트", REGULAR: "정규장", MAINTENANCE: "점검·휴지", CLOSED: "휴장" };
+  const US_SHORT = { "프리마켓": "프리", "애프터마켓": "애프터", "주간거래": "주간", "오버나이트": "오버나이트" };
+  const usSess = (e, short) => {
+    if (!e) return "시간외";
+    const s = e.venue === "BROKER_DAY" || e.sess === "day" ? "주간거래" : US_SESS[e.sess] || US_SESS[e.market_session] || "시간외";
+    const v = e.venue === "BROKER_DAY" ? "증권사" : s === "오버나이트" && e.venue_name && e.venue !== "EXCHANGE" ? e.venue_name : "";
+    return (short ? US_SHORT[s] || s : s) + (v && !short ? `(${v})` : "");
+  };
+  const usVol = (e) => e && (e.sess === "overnight" || e.sess === "day") ? (e.session_volume > 0 ? ` · 세션 거래량 ${Math.round(e.session_volume).toLocaleString("ko-KR")}주` : e.session_volume === 0 ? " · 세션 거래량 0(유동성 낮음)" : "") : "";
   const ago = (ms) => { const m = Math.round((Date.now() - ms) / 60000); return m < 1 ? "방금" : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간 전` : `${Math.floor(m / 1440)}일 전`; };
   const setText = (s, t) => { const e = q(s); if (e) e.textContent = t; };
   const fmtMove = (m) => `${m.move > 0 ? "+" : ""}${m.move}${m.unit === "bp" ? "bp" : "%"}`;
@@ -580,8 +590,7 @@
     };
     const regularLine = nhRegular ? `<p class="lc-f">NH 정규장 ${$$(nhRegular.px)} · ${sourceTime(nhRegular)}</p>` : "";
     const queryLabel = queried ? `${new Date(queried).toLocaleString(marketLocale, { timeZone: "Asia/Seoul" })} 한국 시간 조회` : "조회 시각 확인 불가";
-    const SN = { pre: "프리마켓", post: "애프터마켓", day: "주간거래" };
-    const label = active ? (SN[e.sess] || "시간외") : `${+x.day.slice(5, 7)}/${+x.day.slice(8, 10)} ${x.open ? "장중" : "마감"}`;
+    const label = active ? `${usSess(e)}${e.at ? ` · ${hm(e.at)} KST` : ""}` : `${+x.day.slice(5, 7)}/${+x.day.slice(8, 10)} ${x.open ? "장중" : "마감"}`;
     const chip = (ok, t) => `<span class="lc-c ${ok ? "on" : "off"}">${ok ? "▲" : "▼"} ${t}</span>`;
     const C = [chip(x.over_ma5, `5일선 ${x.over_ma5 ? "위" : "아래"} ${pc(x.vs_ma5)}`)];
     if (x.ma20 != null) C.push(chip(x.over_ma20, `20일선 ${x.over_ma20 ? "위" : "아래"} ${pc(x.vs_ma20)}`));
@@ -592,7 +601,7 @@
       const pos = Math.max(0, Math.min(100, (x.px - x.lo20) / (x.hi20 - x.lo20) * 100));
       bar = `<div class="lc-r"><small>20일 저가 ${$$(x.lo20)}</small><span class="lc-b"><i style="left:${pos.toFixed(0)}%"></i></span><small>고가 ${$$(x.hi20)}</small></div>`;
     }
-    const ext = e ? `<p class="lc-f">${active ? `${e.base > 0 ? `정규장 종가 ${$$(e.base)} 대비` : "기준가 확인 중"}` : `${SN[e.sess] || "시간외"} 마지막 체결 ${$$(e.px)} ${pc(e.chg)} · ${e.at ? md2(e.at) + " " + hm(e.at) : ""}`} <small>· ${esc(e.source || "야후")}${active ? ` · ${e.source_time ? sourceTime(e) : queryLabel}` : ""}</small></p>` : `<p class="lc-f">${x.open ? "정규장 거래 중 — 위 가격이 실시간" : "시간외 거래 없는 시간(정규장 종가 표시)"}</p>`;
+    const ext = e ? `<p class="lc-f">${active ? `${e.base > 0 ? `정규장 종가 ${$$(e.base)} 대비${usVol(e)}` : "기준가 확인 중"}` : `${usSess(e)} 마지막 체결 ${$$(e.px)} ${pc(e.chg)} · ${e.at ? md2(e.at) + " " + hm(e.at) : ""}`} <small>· ${esc(e.source || "야후")}${active ? ` · ${e.source_time ? sourceTime(e) : queryLabel}` : ""}</small></p>` : `<p class="lc-f">${x.open ? "정규장 거래 중 — 위 가격이 실시간" : "시간외 거래 없는 시간(정규장 종가 표시)"}</p>`;
     const base = x.base_chg != null ? `기초 ${esc(String(x.base).replace(/\(.*\)/, ""))} <b class="${cls(x.base_chg)}">${pc(x.base_chg)}</b>` : "";
     const mem = x.members ? ` · 구성 대형주 ${x.members.n_up}/${x.members.n} 상승` : "";
     return `<div class="lc"><p class="lc-h"><b>${esc(x.sym)}</b> <small class="dim">${esc(x.name)}</small></p>
@@ -742,7 +751,7 @@
       if (x.focus.includes("three")) L.push(`연속 양봉: 전일까지 ${x.streak_prev}일 → 오늘 ${x.bull ? `양봉 ${st} = ${x.streak}일째` : `양봉 아님(${st})`}${x.three ? ` · <b>적삼병 조건 ${x.open ? "충족 중(마감 전)" : "충족 마감"}</b>` : ""}`);
       if (x.level) L.push(`${$$(x.level)} 구간: ${(() => { const d = (x.px / x.level - 1) * 100; return Math.abs(d) < 0.15 ? "현재가가 그 부근" : `현재가가 ${sgn(d)} ${d > 0 ? "위" : "아래"}`; })()}${x.level_touched ? " · 오늘 고가가 도달" : ""}${(x.level_hits || []).length ? ` · 최근 10거래일 중 넘었다가 아래에서 마감한 날 ${x.level_hits.map((h) => md(h.d)).join("·")}` : ""}`);
       if (!compact) {
-        if (e.ext) L.push(`🌙 ${e.ext.sess === "pre" ? "프리마켓" : e.ext.sess === "day" ? "주간거래" : "애프터마켓"} $${(+e.ext.px).toFixed(4)} · 정규장 종가 ${$$(e.ext.base)} 대비 ${(e.ext.px - e.ext.base) >= 0 ? "+" : "-"}$${Math.abs(e.ext.px - e.ext.base).toFixed(4)} (${sgn(e.ext.chg)}) <small class="dim">${e.ext.stale ? "마지막 체결 " : "체결 "}${new Date(e.ext.at).toLocaleString(marketLocale, { timeZone: "Asia/Seoul" })} KST</small>`);
+        if (e.ext) L.push(`🌙 ${usSess(e.ext)} $${(+e.ext.px).toFixed(4)} · 정규장 종가 ${$$(e.ext.base)} 대비 ${(e.ext.px - e.ext.base) >= 0 ? "+" : "-"}$${Math.abs(e.ext.px - e.ext.base).toFixed(4)} (${sgn(e.ext.chg)})${usVol(e.ext)} <small class="dim">${e.ext.stale ? "마지막 체결 " : "체결 "}${new Date(e.ext.at).toLocaleString(marketLocale, { timeZone: "Asia/Seoul" })} KST</small>`);
         if (e.base_chg != null) L.push(`기초: ${esc(e.base || "")} ${sgn(e.base_chg)}${e.x3 != null ? ` · ×3 = ${sgn(e.x3)}, 실제와 차이 ${e.x3_gap > 0 ? "+" : ""}${e.x3_gap}%p` : ""}${e.kr200 != null ? ` · 코스피200 야간 ${sgn(e.kr200)}` : ""}${e.members ? ` · 구성 대형주 ${e.members.n_up}/${e.members.n} 상승` : ""}`);
         if (e.h24 && !x.open) L.push(`24시간 시세(하이퍼리퀴드) ${$$(e.h24.px)} · 정규장 가격 대비 ${sgn(e.h24.vs_reg)}`);
       }
@@ -773,7 +782,7 @@
     const L = [];
     const lvl = () => ((watch && watch.items) || []).filter((x) => x.px != null).map((x) => {
       const e = ((lev && lev.items) || []).find((y) => y.sym === x.sym);
-      const ext = e && e.ext && !e.ext.stale ? ` · ${e.ext.sess === "pre" ? "프리" : e.ext.sess === "day" ? "주간" : "애프터"} $${e.ext.px} ${sg2(e.ext.chg)}` : "";
+      const ext = e && e.ext && !e.ext.stale ? ` · ${usSess(e.ext, true)} $${e.ext.px} ${sg2(e.ext.chg)}${e.ext.at ? ` <small class="dim">${hm(e.ext.at)} KST</small>` : ""}` : "";
       return `${esc(x.sym)} $${(+x.px).toFixed(2)} ${sg2(x.chg)}${x.level ? (() => { const d = (x.px / x.level - 1) * 100; return ` (운영자 가격대 $${x.level} ${Math.abs(d) < 0.15 ? "부근" : `대비 ${sg2(d)} ${d > 0 ? "위" : "아래"}`})`; })() : ""}${ext}`;
     }).join(" · ");
     if (md_ === "us") {
@@ -1162,8 +1171,10 @@
     if (!close || !(close[4] > 0)) return { cells: "", notes: "" };
     if (cc === "us") {
       // 11/28 운영자 "조기 마감 종가 위주": 정규장 마감 뒤 머리 등락 = 정규장 종가 등락, 애프터마켓은 오른쪽 칸
-      const af = regular.after, d = regular.display;
-      const side = af && af.px > 0 && af.base > 0 ? ext(af.live ? "애프터마켓" : "애프터마켓 마지막 체결", af.px, af.at, af.base, "정규장 종가 대비")
+      const af = regular.after, d = regular.display, on = regular.overnight;
+      // 12/1 dev-20261201-1300: 오버나이트(거래소)·주간거래(증권사) 진행 중이면 오른쪽 칸에 먼저 — 정규장 종가 대비, 판정(채널·5일선)에는 안 씀
+      const side = on && on.px > 0 && (on.regular_close || on.base) > 0 ? ext(usSess(on), on.px, on.at, on.regular_close || on.base, `정규장 종가 대비${usVol(on)} · 표시만`)
+        : af && af.px > 0 && af.base > 0 ? ext(af.live ? "애프터마켓" : "애프터마켓 마지막 체결", af.px, af.at, af.base, "정규장 종가 대비")
         : d && d.session && d.session !== "정규장" && d.px > 0 ? ext(d.session, d.px, d.source_at, close[4], "정규장 종가 대비")
         : regular.live ? none("시간외", "정규장 진행 중") : none("시간외", "거래 없음");
       // 11/28 운영자 "중복 표시 수정": 마감 뒤에는 정규장 종가·등락이 아래 큰 줄에 있으므로 왼쪽 칸은 등락 기준인 전일 정규장 종가

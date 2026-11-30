@@ -32,6 +32,22 @@ class ExtTest(unittest.TestCase):
         self.assertIsNone(build_one(meta, [2500], [101.0], now=2600))                     # 정규장 중이면 시간외 없음
         self.assertIsNone(build_one({"regularMarketTime": 1}, [1500], [1.0], now=1600))   # 기준가 없음
 
+    def test_overnight_bar_not_after(self):
+        # 12/1 dev-20261201-1300: 12/8 01:00 ET 체결(야후 pre 04:00 전) → 'post' 가 아니라 overnight, 거래일 12/8, 기준 = 정규장 종가
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        ny = ZoneInfo("America/New_York")
+        t0 = int(datetime(2026, 12, 7, 21, 0, tzinfo=ny).timestamp())
+        t = int(datetime(2026, 12, 8, 1, 0, tzinfo=ny).timestamp())
+        reg = int(datetime(2026, 12, 7, 16, 0, tzinfo=ny).timestamp())
+        per = {"pre": {"start": t + 3 * 3600, "end": t + 8 * 3600 + 1800}, "regular": {"start": t + 8 * 3600 + 1800, "end": t + 15 * 3600},
+               "post": {"start": t + 15 * 3600, "end": t + 19 * 3600}}
+        meta = {"regularMarketPrice": 100.0, "regularMarketTime": reg, "currentTradingPeriod": per}
+        r = build_one(meta, [reg + 3600, t0 + 60, t], [100.5, 102.0, 103.0], now=t + 30, vols=[999, 5, 7])
+        self.assertEqual((r["sess"], r["market_session"], r["trade_date"], r["regular_close"], r["latest_price"]),
+                         ("overnight", "OVERNIGHT", "2026-12-08", 100.0, 103.0))
+        self.assertEqual((r["chg"], r["live"], r["session_volume"]), (3.0, True, 12))
+
 
 if __name__ == "__main__":
     unittest.main()

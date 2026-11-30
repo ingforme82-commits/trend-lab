@@ -92,6 +92,24 @@ class SessionTests(unittest.TestCase):
         self.assertTrue(q["provider_open"])
         self.assertEqual(q["session"],"애프터마켓")
 
+    def test_us_overnight_bars_not_mixed_into_day_candle(self):
+        # 12/1 dev-20261201-1300: 나스닥 오버나이트(12/7 21:00~12/8 03:55 ET) 1분봉은 통합 봉·5일선 계산에 넣지 않는다
+        raw=us_data(day="2026-12-07")
+        at=lambda d,hm: datetime.fromisoformat(d+"T"+hm).replace(tzinfo=s.NY).timestamp()
+        for t,v in ((at("2026-12-07","22:00"),[150,160,140,155]),(at("2026-12-08","01:00"),[155,170,150,165])):
+            raw["timestamp"].append(t)
+            for i,key in enumerate(("open","high","low","close")):raw["indicators"]["quote"][0][key].append(v[i])
+        q=s.parse_us(raw,datetime(2026,12,8,1,5,tzinfo=s.NY))
+        self.assertEqual(q["day"],"2026-12-07")
+        self.assertEqual(q["ohlc"],[100,109,99,107])
+        self.assertFalse(q["provider_open"])
+        self.assertFalse(chan._open_now("us",datetime(2026,12,8,1,5,tzinfo=s.NY)))
+
+    def test_us_holiday_not_open(self):
+        self.assertFalse(chan._open_now("us",datetime(2026,12,25,10,0,tzinfo=s.NY)))
+        self.assertFalse(chan._open_now("us",datetime(2026,12,24,13,30,tzinfo=s.NY)))   # 조기 마감 뒤
+        self.assertTrue(chan._open_now("us",datetime(2026,12,24,12,30,tzinfo=s.NY)))
+
     def test_us_dst_uses_new_york_not_fixed_est(self):
         q=s.parse_us(us_data(day="2026-06-17"),datetime(2026,6,17,16,8,tzinfo=s.NY))
         self.assertEqual(datetime.fromtimestamp(q["source_at"]/1000,s.KST).hour,5)

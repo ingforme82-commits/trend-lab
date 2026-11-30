@@ -5,6 +5,7 @@
 - 1분마다만 새로 받는다(tools/ext_board_cache.json).
 - 시간외 체결이 정규장 종가 대비 ±5%·±10%를 처음 넘으면 그 시각으로 속보 1건(같은 종목·같은 세션·같은 단계는 한 번만, tools/ext_board_state.json).
 - 사실·수치만. 하이퍼리퀴드 24시간 가격과 섞지 않는다.
+- 12/1 dev-20261201-1300: 세션 묶음 날짜 = 미국 거래일(us_session.trade_date), 오버나이트(overnight) 세션 추가, data["us"] = 지금 세션·거래일.
 """
 
 from __future__ import annotations
@@ -15,13 +16,15 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from us_session import now_state, trade_date
+
 TOOLS = Path(__file__).resolve().parent
 CACHE = TOOLS / "ext_board_cache.json"
 STATE = TOOLS / "ext_board_state.json"
 KST = timezone(timedelta(hours=9))
 TTL = 50
 STEPS = (5.0, 10.0)
-SESS = {"pre": "프리마켓", "post": "애프터마켓", "day": "주간거래"}
+SESS = {"pre": "프리마켓", "post": "애프터마켓", "day": "주간거래", "overnight": "오버나이트"}   # day = 증권사 주간거래, overnight = 거래소(12/7~)
 
 BOARD = [("SPY", "S&P500 ETF"), ("QQQ", "나스닥100 ETF"), ("SOXX", "반도체 ETF"), ("SOXL", "반도체 3배"), ("EWY", "한국 ETF"), ("KORU", "한국 3배"),
          ("NVDA", "엔비디아"), ("ANT", "앤트로픽"), ("AAPL", "애플"), ("MSFT", "마이크로소프트"), ("GOOGL", "알파벳"), ("AMZN", "아마존"), ("META", "메타"),
@@ -36,16 +39,19 @@ def events(rows: list[dict], state: dict, now: float) -> list[dict]:
     for r in rows:
         if not r.get("live") or r.get("stale"):
             continue
-        day = datetime.fromtimestamp(r["at"] / 1000, KST).strftime("%Y-%m-%d")
+        # 12/1: 한국 날짜가 아니라 미국 거래일로 묶는다(오버나이트 한국 11:00~14:00 체결은 다음 거래일)
+        day = r.get("trade_date") or trade_date(r["at"] / 1000).isoformat()
         for s in STEPS:
             k = f"{r['sym']}-{r['sess']}-{day}-{int(s)}"
-            if abs(r["chg"]) < s or k in state:
+            old = f"{r['sym']}-{r['sess']}-{datetime.fromtimestamp(r['at'] / 1000, KST):%Y-%m-%d}-{int(s)}"   # 12/1 이전 키(한국 날짜) — 배포 직후 같은 속보 두 번 방지
+            if abs(r["chg"]) < s or k in state or old in state:
                 if abs(r["chg"]) < s:
                     pend.pop(k, None)
                 continue
             p = pend.get(k)
             if p and now - p["seen"] >= TTL and (p["chg"] > 0) == (r["chg"] > 0):
-                state[k] = {"ts": p["ts"], "sym": r["sym"], "name": r["name"], "sess": r["sess"], "px": r["px"], "base": r["base"], "chg": r["chg"], "step": s}
+                state[k] = {"ts": p["ts"], "sym": r["sym"], "name": r["name"], "sess": r["sess"], "px": r["px"], "base": r["base"], "chg": r["chg"], "step": s,
+                            "trade_date": day, "venue_name": r.get("venue_name") or ""}
                 pend.pop(k, None)
                 new.append(k)
             elif not p or (p["chg"] > 0) != (r["chg"] > 0):
@@ -63,7 +69,7 @@ def items_of(state: dict) -> list[dict]:
     for k, v in state.items():
         if k == "_pending":
             continue
-        key = (v["sym"], v["sess"], datetime.fromtimestamp(v["ts"] / 1000, KST).date())
+        key = (v["sym"], v["sess"], v.get("trade_date") or trade_date(v["ts"] / 1000).isoformat())
         if key not in best or v["step"] > best[key]["step"]:
             best[key] = v
     out = []
@@ -71,7 +77,8 @@ def items_of(state: dict) -> list[dict]:
         up = v["chg"] > 0
         out.append({"ts": v["ts"], "got": v["ts"], "src": "트렌드랩 자동 집계", "kind": "시간외 시세", "hot": v["step"] >= 10,
                     "tags": ["시간외"], "text": f"🌙 {SESS.get(v['sess'], '시간외')} {v['name']}({v['sym']}) {'+' if up else ''}{v['chg']:.2f}% "
-                    f"${v['px']:,.2f} — 정규장 종가 ${v['base']:,.2f} 대비 {int(v['step'])}% {'넘게 상승' if up else '넘게 하락'}"})
+                    f"${v['px']:,.2f} — 정규장 종가 ${v['base']:,.2f} 대비 {int(v['step'])}% {'넘게 상승' if up else '넘게 하락'}"
+                    f"{' · ' + v['venue_name'] if v.get('venue_name') and v['sess'] in ('overnight', 'day') else ''}"})
     return out
 
 
@@ -107,7 +114,7 @@ def build(spot: list[dict] | None = None) -> dict:
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     live = [r for r in rows if r.get("live")]
     sess = live[0]["sess"] if live else (rows[0]["sess"] if rows else None)
-    data = {"at": int(now * 1000), "sess": sess, "live": bool(live), "rows": rows, "items": items_of(state)}
+    data = {"at": int(now * 1000), "sess": sess, "live": bool(live), "rows": rows, "items": items_of(state), "us": now_state(now)}
     CACHE.write_text(json.dumps({"at": now, "data": data}, ensure_ascii=False), encoding="utf-8")
     return data
 

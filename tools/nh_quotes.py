@@ -16,6 +16,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import us_session
+
 BASE = "https://api.nhplug.com:8443"
 REPO = "ingforme82-commits/trend-lab"
 SESSIONS = {"0": "pre", "1": "reg", "2": "post", "3": "day"}
@@ -100,7 +102,8 @@ def normalize(row, checked_at):
     live = sess != "reg" and recent_trade_day
     return {"sess": sess, "px": px, "base": base, "change": round(px - base, 4), "chg": round((px / base - 1) * 100, 2),
             "checked_at": checked_at, "source": "NH투자증권", "source_date": row.get("trade_date"), "source_time": row.get("quote_time"),
-            "live": live, "stale": not live}
+            "live": live, "stale": not live,
+            **(us_session.from_nh(row, checked_at / 1000) or {})}   # 12/1 공통 모델(세션·거래일·venue·정규장 종가·최근가)
 
 
 def gh(args, payload=None):

@@ -781,7 +781,8 @@ function liveBand() {
   };
   const etfExt = () => lev.filter((x) => x.ext && x.ext.px != null && ["SOXL", "KORU"].includes(x.sym)).map((x) => {
     const e = x.ext, stamp = hhmm(KST(new Date(e.checked_at || e.at || 0)));
-    const sn = e.sess === "day" ? "주간거래" : e.sess === "pre" ? "프리장" : "애프터";
+    // 12/1 dev-20261201-1300: 거래소 오버나이트(12/7~)와 증권사 주간거래를 나눠 적는다
+    const sn = e.sess === "day" || e.venue === "BROKER_DAY" ? "주간거래(증권사)" : e.sess === "overnight" ? "오버나이트" + (e.venue_name && e.venue !== "EXCHANGE" ? "(" + e.venue_name + ")" : "") : e.sess === "pre" ? "프리장" : "애프터";
     return e.live && Date.now() - (e.checked_at || e.at || 0) < 5 * 60000
       ? x.sym + " " + sn + " " + cash(e.px) + " (" + pcLive(e.chg) + " · " + stamp + " 한국 시간 조회" + (e.stale ? " · 마지막 체결 " + hhmm(KST(new Date(e.at))) : "") + ")"
       : x.sym + " " + sn + " 마지막 체결 " + cash(e.px) + " (" + pcLive(e.chg) + " · " + hhmm(KST(new Date(e.at || e.checked_at || 0))) + ")";

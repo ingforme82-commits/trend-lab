@@ -1,12 +1,15 @@
 ﻿const fs = require('fs'), assert = require('assert');
 const src = fs.readFileSync('news.js', 'utf8');
 const code = src.match(/  function levCard\(x, level, checkedAt\) \{[\s\S]*?\n  \}/)[0];
-const render = new Function('x', 'esc', 'cls', 'hm', code + '; return levCard(x);');
+// 12/1 dev-20261201-1300: levCard 가 쓰는 바깥 도우미(md2·미국 세션 라벨)를 같이 넣는다(md2 누락으로 이 테스트가 깨져 있던 것도 함께 고침)
+const helpers = src.slice(src.indexOf('  const US_SESS'), src.indexOf('  const ago = ')) + src.match(/  const md2 = .*\n/)[0];
+const render = new Function('x', 'esc', 'cls', 'hm', 'kst', 'marketLocale', helpers + code + '; return levCard(x);');
 const now = Date.now();
 const row = {sym:'SOXL', name:'SOXL', px:100, chg:2, day:'2026-11-04', at:now-3600000, ext:{px:105,chg:5,base:100,at:now-60000,live:true,stale:false,sess:'post'}};
-const html = x => render(x, String, () => 'up', () => '15:00');
+const html = x => render(x, String, () => 'up', () => '15:00', (ms) => new Date(ms), 'ko-KR');
 assert(html(row).includes('class="lc-px">$105.00'));
 assert(html(row).includes('5.0%'));
+assert(html(row).includes('애프터마켓 · 15:00 KST'));
 assert(html({...row,ext:{...row.ext,stale:true}}).includes('class="lc-px">$100.00'));
 assert(html({...row,ext:{...row.ext,at:now-36000000}}).includes('class="lc-px">$100.00'));
 assert(html({...row,ext:null}).includes('class="lc-px">$100.00'));
@@ -16,4 +19,14 @@ assert(html(nh).includes('한국 시간 조회'));
 assert(html(nh).includes('주간거래'));
 assert(!html(nh).includes('Invalid Date'));
 assert(html({...nh,ext:{...nh.ext,checked_at:now-4*60000}}).includes('class="lc-px">$100.00'));
+// 증권사 주간거래 = venue BROKER_DAY, 거래소 오버나이트 = 나스닥 — 라벨·정규장 종가 대비·세션 거래량
+const bd = {...nh, ext:{...nh.ext, venue:'BROKER_DAY', session_volume:500}};
+assert(html(bd).includes('주간거래(증권사)'));
+assert(html(bd).includes('세션 거래량 500주'));
+const on = {...row, ext:{px:103,chg:3,base:100,at:now-30000,live:true,stale:false,sess:'overnight',market_session:'OVERNIGHT',venue:'XNAS',venue_name:'나스닥',session_volume:0}};
+const h = html(on);
+assert(h.includes('class="lc-px">$103.00'));
+assert(h.includes('오버나이트(나스닥) · 15:00 KST'));
+assert(h.includes('정규장 종가 $100.00 대비'));
+assert(h.includes('유동성 낮음'));
 console.log('lev_card.test.js OK');

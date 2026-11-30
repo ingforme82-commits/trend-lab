@@ -41,6 +41,18 @@ class ExtBoardTest(unittest.TestCase):
         events([], st, S + 37 * 3600)
         self.assertEqual({k: v for k, v in st.items() if k != "_pending"}, {})
 
+    def test_overnight_keyed_by_us_trade_date(self):
+        # 12/1 dev-20261201-1300: 오버나이트 12/7 23:50 ET(한국 12/8 13:50) → 거래일 2026-12-08 키, 문구에 오버나이트·체결 시장
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        at = datetime(2026, 12, 7, 23, 50, tzinfo=ZoneInfo("America/New_York")).timestamp()
+        r = {**row(6.0), "sess": "overnight", "at": int(at * 1000), "venue_name": "나스닥"}
+        st = {}
+        events([r], st, at)
+        self.assertEqual(events([r], st, at + 60), ["KORU-overnight-2026-12-08-5"])
+        self.assertIn("오버나이트", items_of(st)[0]["text"])
+        self.assertIn("나스닥", items_of(st)[0]["text"])
+
 
 if __name__ == "__main__":
     unittest.main()
