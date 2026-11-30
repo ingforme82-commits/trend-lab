@@ -1056,6 +1056,18 @@
     {
       "cc": "us",
       "country": "미국",
+      "sector": "반도체 지수(표시용)",
+      "display_only": true,
+      "items": [
+        [
+          "^SOX",
+          "필라델피아 반도체 지수(표시용)"
+        ]
+      ]
+    },
+    {
+      "cc": "us",
+      "country": "미국",
       "sector": "파운드리",
       "items": [
         [
@@ -1401,7 +1413,11 @@
     "NVDL": "NVDA",
     "NVDQ": "NVDA",
     "TSMX": "TSM",
-    "SKDD": "000660",
+    "SKDD": {
+      "code": "SKHY",
+      "note": "장중 SK하이닉스 ADR(미국 같은 시간대) · 000660 종가는 표시",
+      "also": "000660"
+    },
     "SQQQ": {
       "code": "NQ=F",
       "note": "나스닥100 대신 나스닥100 선물"
@@ -1421,7 +1437,10 @@
       "note": "코스피200 대신 코스피 지수"
     },
     "SOXL": null,
-    "SOXS": null,
+    "SOXS": {
+      "code": "NVDA",
+      "note": "반도체 대장 엔비디아 채널 · SOX 지수는 표시용"
+    },
     "KORU": null,
     "1357.T": null,
     "00675L.TW": null,
