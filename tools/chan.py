@@ -37,6 +37,7 @@ LOG = keystore.state_dir() / "chan_log.json"
 NBARS = 45
 UA = {"User-Agent": "Mozilla/5.0"}
 INDEX_META: dict[str, dict] = {}
+ODD: dict[str, list[str]] = {}                         # 종목별 비정상 일봉 날짜(odd_bars) — 채널 기준점·접촉 후보에서 뺌
 ERRS: list[str] = []                                   # 이번 계산에서 빠진 종목·대체 경로(사이트 데이터 'errs' 로 보임)
 
 
@@ -83,16 +84,21 @@ def levels(rows: list[list], px: float, k: int = 3) -> dict:
             "sup_h": sup[1] if sup else None, "sup_day": rows[sup[0]][0] if sup else None}
 
 
-def swing_levels(rows: list[list], side: int = 2, window: int = 40, n: int = 2, spacing: int = 3) -> dict:
+def swing_levels(rows: list[list], side: int = 2, window: int = 40, n: int = 2, spacing: int = 3,
+                 exclude_days: list | None = None) -> dict:
     """11/30 티켓(레버리지·인버스 화면): 가까운 전저점·전고점 수평선 = 최근 window 봉의 스윙 저점·고점(좌우 side 봉보다 낮/높음) 중
     가장 최근 n 개(최신 먼저). 마지막 봉(판정 대상)은 후보에서 빼고, 오른쪽 이웃은 있는 만큼만 본다. 가까운 두 스윙(spacing 봉 미만)은 더 극단 값 하나로."""
     last = len(rows) - 2
     first = max(side, last - window + 1)
 
+    odd = _odd_idx(rows, {"exclude_days": exclude_days})   # 11/30 2차: 비정상 봉은 전고점·전저점 후보·이웃 비교에서 뺀다
+
     def piv(k, up):
         out = []
         for i in range(first, last + 1):
-            nb = [r[k] for r in rows[i - side:i] + rows[i + 1:min(len(rows), i + 1 + side)]]
+            if i in odd:
+                continue
+            nb = [rows[j][k] for j in range(i - side, min(len(rows), i + 1 + side)) if j != i and j not in odd]
             if nb and (all(rows[i][k] >= v for v in nb) if up else all(rows[i][k] <= v for v in nb)):
                 if out and i - out[-1] < spacing:
                     if (rows[i][k] > rows[out[-1]][k]) if up else (rows[i][k] < rows[out[-1]][k]):
@@ -124,15 +130,16 @@ def channel(rows: list[list], anchors: dict, contact_rules: dict | None = None,
     low = [r[3] for r in rows]
     # 마지막 봉은 돌파·이탈을 검사할 대상이므로 마감 여부와 무관하게 선 계산에서 제외한다.
     last = len(rows) - 2
+    odd = _odd_idx(rows, rules)                           # 11/30 2차: 비정상 봉(odd_bars)은 기준점·접촉 후보에서 뺀다
 
     def seed(values, window, choose):
-        eligible = [i for i in range(last + 1) if window[0] <= dates[i] <= window[1]]
+        eligible = [i for i in range(last + 1) if window[0] <= dates[i] <= window[1] and i not in odd]
         return choose(eligible, key=lambda i: values[i]) if eligible else None
 
     h1, l1 = seed(high, anchors["hi1"], max), seed(low, anchors["lo1"], min)
     if h1 is None or l1 is None:
         return None
-    kwargs = dict(tolerance_pct=tolerance, min_spacing=spacing)
+    kwargs = dict(tolerance_pct=tolerance, min_spacing=spacing, exclude=odd)
     upper = anchored_side(high, dates, h1, anchors["hi2"][0], last, True,
                           second_end=anchors["hi2"][1], **kwargs)
     lower = anchored_side(low, dates, l1, anchors["lo2"][0], last, False,
@@ -170,6 +177,31 @@ def channel(rows: list[list], anchors: dict, contact_rules: dict | None = None,
             **levels(rows, px)}
 
 
+def _odd_idx(rows: list[list], rules: dict | None) -> frozenset:
+    days = set((rules or {}).get("exclude_days") or ())
+    return frozenset(i for i, r in enumerate(rows) if r[0] in days) if days else frozenset()
+
+
+ODD_VOL_RATIO = 0.5                                       # 거래량이 직전 20봉 중앙값의 50% 미만(데이터 품질 기준 — 매매 수치 아님, 00663L 11/24 = 0.33)
+
+
+def odd_bars(rows: list[list], vols: list, ratio: float = ODD_VOL_RATIO, look: int = 20) -> list[str]:
+    """11/30 운영자 "가권 2배·fubon 2배 상단 채널선 이상" (티켓 dev-20261130-2300 2차): 하루 종일 한 값에 묶인 봉
+    (시가=종가=고가 또는 시가=종가=저가, 고저폭 1% 이하)이면서 거래량이 직전 look 봉 중앙값의 ratio 미만(또는 0·없음)인 봉의 날짜.
+    예: 대만 11/24 일괄 상한가 고정봉(00675L 226.65 거래량 66.9만 vs 평소 570만~2,500만). 봉은 지우지 않고(종가·5일선은 그대로)
+    채널 기준점·접촉·전고점/전저점 후보에서만 뺀다 — 실제 거래일일 수 있어서."""
+    out = []
+    for i, r in enumerate(rows):
+        _, o, h, l, c = r[:5]
+        if not c or (h - l) / c > 0.01 or not (o == c and (o == h or o == l)):
+            continue
+        prev = sorted(v for v in vols[max(0, i - look):i] if v)
+        v = vols[i] if i < len(vols) else None
+        if not v or (prev and v < prev[len(prev) // 2] * ratio):
+            out.append(r[0])
+    return out
+
+
 def slope_reset_why(su: float, sl: float) -> str | None:
     """11/30 운영자 승인(티켓 dev-20261130-2300): 하락 채널은 상단·하단 기울기가 둘 다 0 이하(상승 채널·인버스 거울은 둘 다 0 이상).
     두 선 기울기 부호가 반대면 채널이 아니라 쐐기(하단 상승·상단 하락)·확산(상단 상승·하단 하락) → 억지로 그리지 않고 '채널 재설정 필요'."""
@@ -197,7 +229,7 @@ def channel_shape(up, lo, start: int, n: int, band: float = 0.25) -> dict:
 
 
 def swing_anchors(rows: list[list], window: int = 30, spacing: int = 3, side: int = 2,
-                  lo_spacing: int | None = None) -> dict | None:
+                  lo_spacing: int | None = None, exclude: frozenset | set = frozenset()) -> dict | None:
     """11/28 운영자 "중국·홍콩 추세선 2점씩 잘 연결": 종목 일봉 최근 window 봉에서 채널 기준점 날짜를 고른다(종목별 anchors 용).
     상단: 가장 높은 스윙 고점 뒤에 스윙 고점이 또 있으면 (최고점 → 뒤 고점, 하락·횡보), 없으면 (바로 앞 스윙 고점 → 최고점, 상승).
     하단: 가장 낮은 스윙 저점 기준 같은 방식. 스윙 = 좌우 side 봉보다 높/낮음. 마지막 봉은 판정 대상이라 제외."""
@@ -210,7 +242,9 @@ def swing_anchors(rows: list[list], window: int = 30, spacing: int = 3, side: in
     def piv(vals, up):
         out = []
         for i in range(first, last - side + 1):
-            nb = vals[i - side:i] + vals[i + 1:i + 1 + side]
+            if i in exclude:                              # 11/30 2차: 비정상 봉은 기준점 후보·이웃 비교에서 뺀다
+                continue
+            nb = [vals[j] for j in range(i - side, min(len(vals), i + 1 + side)) if j != i and j not in exclude]
             if all(vals[i] >= v for v in nb) if up else all(vals[i] <= v for v in nb):
                 if not out or i - out[-1] >= spacing:
                     out.append(i)
@@ -242,7 +276,8 @@ def best_anchors(rows: list[list], contact_rules: dict | None = None, window: in
     두 선 기울기(가격 대비)가 가장 비슷한 조합을 고른다 — 한쪽 선만 가팔라 벌어지는 채널을 피함. 선이 짧으면 감점."""
     rules = contact_rules or {}
     lo_gap = max(spacing, int(rules.get("anchor_min_gap_lo") or spacing))   # 11/30 티켓: 저점 두 기준점 최소 간격 N봉 — 운영자 컨펌 전 기본 = spacing(현재 동작)
-    base = swing_anchors(rows, window, spacing, side, lo_gap)
+    odd = _odd_idx(rows, rules)
+    base = swing_anchors(rows, window, spacing, side, lo_gap, odd)
     last = len(rows) - 2
     first = max(side, last - window + 1)
     dates = [r[0] for r in rows]
@@ -251,9 +286,9 @@ def best_anchors(rows: list[list], contact_rules: dict | None = None, window: in
         vals = [r[k] for r in rows]
         gap = spacing if up else lo_gap
         def ok(i):
-            nb = vals[i - side:i] + vals[i + 1:i + 1 + side]
+            nb = [vals[j] for j in range(i - side, min(len(vals), i + 1 + side)) if j != i and j not in odd]
             return all(vals[i] >= v for v in nb) if up else all(vals[i] <= v for v in nb)
-        return [i for i in range(first, last - gap + 1) if ok(i)]
+        return [i for i in range(first, last - gap + 1) if i not in odd and ok(i)]
     px = rows[-1][4]
     best, best_score = None, None
     if base:
@@ -281,7 +316,7 @@ def best_anchors(rows: list[list], contact_rules: dict | None = None, window: in
 ANCHOR_STATE = keystore.state_dir() / "chan_anchors.json"
 
 
-def auto_anchors(code: str, rows: list[list], c: dict, today: str | None = None) -> dict | None:
+def auto_anchors(code: str, rows: list[list], c: dict, today: str | None = None, rules: dict | None = None) -> dict | None:
     """11/28 운영자: 종목별 기준점(anchors_by_code)은 일주일마다 자동으로 다시 골라 최신화, 필요하면 며칠 내로도.
     channels.json anchors_auto = {"refresh_days": 7, "set": "YYYY-MM-DD"(저장 기준점을 고른 날), "reset": "YYYY-MM-DD"(이 날짜 이후 강제 갱신)}.
     고른 결과는 state_dir/chan_anchors.json 에 {code: {"set", "a"}} 로 두고 재사용. 새로 못 고르면 직전 값 유지."""
@@ -296,7 +331,7 @@ def auto_anchors(code: str, rows: list[list], c: dict, today: str | None = None)
     age = (datetime.strptime(today, "%Y-%m-%d") - datetime.strptime(ent["set"], "%Y-%m-%d")).days
     if age < days and ent["set"] >= auto.get("reset", "2000-01-01"):
         return ent["a"]
-    a = best_anchors(rows, c.get("contact_rules"))
+    a = best_anchors(rows, rules if rules is not None else c.get("contact_rules"))
     if a:
         st[code] = {"set": today, "a": a}
         _save(ANCHOR_STATE, st)
@@ -403,18 +438,24 @@ def state(ch: dict, px: float, live: bool) -> str:
 
 
 # ── 데이터 ──
-def _yahoo(sym: str, rng: str, iv: str) -> list[list]:
+def _yahoo(sym: str, rng: str, iv: str, odd: list | None = None) -> list[list]:
+    """odd 리스트를 주면 일봉 비정상 봉 날짜(odd_bars, 거래량 기준)를 채운다(11/30 2차)."""
     u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?range={rng}&interval={iv}"
     j = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12).read())["chart"]["result"][0]
     q = j["indicators"]["quote"][0]; tz = timezone(timedelta(seconds=j["meta"].get("gmtoffset", 0)))
     days: dict[str, list] = {}
-    for t, o, h, l, c in zip(j["timestamp"], q["open"], q["high"], q["low"], q["close"]):
+    vol: dict[str, float] = {}
+    for t, o, h, l, c, v in zip(j["timestamp"], q["open"], q["high"], q["low"], q["close"], q.get("volume") or [None] * len(j["timestamp"])):
         if None in (o, h, l, c):
             continue
         k = datetime.fromtimestamp(t, tz).strftime("%m/%d")
         x = days.get(k)
         days[k] = [k, o, h, l, c] if not x else [k, x[1], max(x[2], h), min(x[3], l), c]
-    return list(days.values())
+        vol[k] = vol.get(k, 0) + (v or 0)
+    rows = list(days.values())
+    if odd is not None and iv == "1d":
+        odd.extend(odd_bars(rows, [vol.get(r[0]) for r in rows]))
+    return rows
 
 
 
@@ -910,17 +951,20 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
     refresh_split = code == "SNDK" and e.get("schema") != "sndk-split-20261120"
     jp_after_close = cc == "jp" and now.weekday() < 5 and now.hour * 100 + now.minute >= 1531
     refresh_jp = jp_after_close and (e.get("day") != today or not e.get("closed"))
-    if refresh_split or refresh_jp or e.get("day") != today or not e.get("rows"):  # 원본 일봉은 하루 한 번
-        rows = []
+    yahoo_daily = cc not in ("kr", "jp")
+    refresh_odd = yahoo_daily and "odd" not in e                # 11/30 2차: 비정상 봉 표시가 없는 캐시는 한 번 다시 받음
+    if refresh_split or refresh_jp or refresh_odd or e.get("day") != today or not e.get("rows"):  # 원본 일봉은 하루 한 번
+        rows, odd = [], []
         try:
             if cc == "kr":
                 rows = _kis_daily(code)
             elif cc == "jp":
                 rows = _nh_jp_daily(code, now)
             else:
-                rows = _yahoo(code, "6mo", "1d")
+                rows = _yahoo(code, "6mo", "1d", odd)
         except Exception as x:  # noqa: BLE001
             ERRS.append(f"{code} 일봉 {type(x).__name__}")
+        fetched = bool(rows)
         if not rows and cc == "jp":
             try:
                 rows = _yahoo(code, "6mo", "1d")
@@ -946,6 +990,8 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
             rows = e.get("rows") or []
         if rows:
             dc[code] = {"day": today, "rows": rows[-90:]}
+            if yahoo_daily:
+                dc[code]["odd"] = odd if fetched else list(e.get("odd") or [])
             if code == "SNDK":
                 dc[code]["schema"] = "sndk-split-20261120"
             if cc == "jp":
@@ -953,6 +999,9 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
             _save(DAILY, dc)
         e = dc.get(code) or {}
     rows = [list(r) for r in e.get("rows") or []]
+    ODD[code] = list(e.get("odd") or [])
+    if cc == "jp":                                         # NH 일봉은 거래량이 없어 하루 종일 한 값(시=고=저=종, 스톱高 고정 등)만 비정상 봉으로
+        ODD[code] = [r[0] for r in rows if r[1] == r[2] == r[3] == r[4]]
     if cc == "jp" and rows and jp_daily_stale(rows[-1][0], now) and time.time() - e.get("kis_try", 0) >= 600:
         rows = _jp_fill_kis(code, rows, now)                # 11/28: NH 일봉에 최근 거래일(11/27) 봉이 없으면 한투 해외 일봉으로 채움
         dc[code] = {**e, "rows": rows[-90:], "kis_try": time.time()}
@@ -1131,13 +1180,14 @@ def build(now: datetime | None = None) -> dict:
                 ERRS.append(f"{code} 시세 {type(x).__name__}"); continue
             if len(rows) < CHAN_MIN_ROWS:
                 ERRS.append(f"{code} 일봉 {len(rows)}개뿐"); continue
-            anc = auto_anchors(code, rows, c) or (best_anchors(rows, c.get("contact_rules")) if code in ipo_cfg else None) or c["anchors"]   # 상장 초기에서 넘어온 종목은 공통 기준점 날짜가 상장 전이라 자기 일봉으로 고름   # 11/28: 종목별 기준점(중국·홍콩) 우선, 일주일마다 자동 갱신
+            rules = {**(c.get("contact_rules") or {}), "exclude_days": ODD.get(code) or []}
+            anc = auto_anchors(code, rows, c, rules=rules) or (best_anchors(rows, rules) if code in ipo_cfg else None) or c["anchors"]   # 상장 초기에서 넘어온 종목은 공통 기준점 날짜가 상장 전이라 자기 일봉으로 고름   # 11/28: 종목별 기준점(중국·홍콩) 우선, 일주일마다 자동 갱신
             if g.get("inverse") and code not in (c.get("anchors_by_code") or {}):   # 종목별 기준점은 그 종목 자체 일봉으로 고른 것이라 뒤집지 않음(11/28 SOXS)
                 # 11/21 운영자 "SKDD 하방 지지선 오류": 인버스는 기초자산과 반대로 움직이므로
                 anc = {"hi1": anc["lo1"], "hi2": anc["lo2"], "lo1": anc["hi1"], "lo2": anc["hi2"]}   # 기초자산 저점 구간 = 인버스 고점 구간
             index_stale = g["cc"] == "kr_index" and INDEX_META.get(code, {}).get("stale")
             provisional = index_stale and rows[-1][0] == observed_at.strftime("%m/%d")
-            ch = channel(rows, anc, c.get("contact_rules"), last_closed=not (live or provisional))
+            ch = channel(rows, anc, rules, last_closed=not (live or provisional))
             if not ch:
                 ERRS.append(f"{code} 채널 기준점 없음"); continue
             kb = None
@@ -1163,6 +1213,9 @@ def build(now: datetime | None = None) -> dict:
             it = {"code": code, "name": name, "day": rows[-1][0], "live": live, "stale": market_stale, "px": px, "chg": round((px / pc - 1) * 100, 2),
                   "candle": cd, "state": st, **stage(rows, ch, px), "rows": [[r[0]] + [round(x, 2) for x in r[1:5]] for r in rows],
                   **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in ch.items()}}
+            odd_days = [r[0] for r in rows if r[0] in set(ODD.get(code) or [])]
+            if odd_days:                                          # 11/30 2차: 화면·점검용 — 기준점·접촉에서 뺀 비정상 봉
+                it["odd_days"] = odd_days
             if g["cc"] == "jp":
                 it["source"] = "NH투자증권"
                 it["base_day"] = rows[-2][0]
@@ -1295,7 +1348,7 @@ def attach_leveraged(groups: list[dict], cfg: dict, inverse: set | None = None) 
     by = {it["code"]: (g, it) for g in groups for it in g["items"]}
     for g, it in by.values():
         if not it.get("ipo") and it.get("rows") and (it["code"] in cfg or it.get("channel_reset")):
-            it["swing"] = swing_levels(it["rows"])
+            it["swing"] = swing_levels(it["rows"], exclude_days=it.get("odd_days"))
     for code, spec in cfg.items():
         g, it = by.get(code) or (None, None)
         if code.startswith("_") or not it or it.get("ipo"):

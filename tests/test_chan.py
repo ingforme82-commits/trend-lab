@@ -280,3 +280,39 @@ class ChannelResetTest(unittest.TestCase):
         self.assertEqual(it["lev"]["base"]["code"], "NVDA"); self.assertEqual([x[1] for x in it["swing"]["lows"]], [12.01, 10])
         self.assertNotIn("base", groups[1]["items"][1]["lev"])
         self.assertNotIn("lev", base)
+
+
+class OddBarTest(unittest.TestCase):
+    """11/30 2차(티켓 dev-20261130-2300): 대만 11/24 상한가 고정봉 같은 비정상 봉은 기준점·접촉 후보에서 뺀다."""
+
+    def test_odd_bars_detect(self):
+        from chan import odd_bars
+        rows = [[f"11/{i + 1:02d}", 100, 103, 97, 100] for i in range(22)]
+        rows.append(["11/24", 120, 120, 120, 120])          # 시=고=저=종, 거래량 작음 → 비정상
+        rows.append(["11/25", 75.05, 75.05, 74.45, 75.05])   # 시=고=종, 폭 0.8%, 거래량 0.33배 → 비정상
+        rows.append(["11/26", 110, 110, 110, 110])           # 한 값이지만 거래량 평소 수준 → 정상(실제 거래)
+        vols = [1000] * 22 + [200, 330, 900]
+        self.assertEqual(odd_bars(rows, vols), ["11/24", "11/25"])
+        self.assertEqual(odd_bars([["10/23", 5, 5, 5, 5]], [0]), ["10/23"])   # 거래량 0 자리표시 봉
+
+    def test_odd_bar_not_anchor(self):
+        rs = rows()
+        spike = ["11/12", 150, 230, 230, 230]                # 11/12 에 튀는 한 값 봉 → 상단 둘째 기준점이 되면 안 됨
+        rs = [spike if r[0] == "11/12" else r for r in rs]
+        a = {**A, "hi2": ["11/09", "11/13"]}
+        bad = channel(rs, a)
+        good = channel(rs, a, {"exclude_days": ["11/12"]})
+        self.assertIn(rs.index(spike), bad["hi"])
+        self.assertNotIn(rs.index(spike), good["hi"])
+        self.assertAlmostEqual(good["su"], -3.0)             # 10/28 200 → 11/11 170 그대로
+        from chan import swing_levels
+        lv = swing_levels(rs, exclude_days=["11/12"])
+        self.assertNotIn(230, [x[1] for x in lv["highs"]])
+
+    def test_a_rules_width_reset(self):
+        r = {"tolerance_pct": 0.75, "min_spacing_bars": 3, "max_width_reset": 0.40}
+        ch = channel(rows(), A, r)                          # 폭 (161-114)/150 ≈ 31% → 유지
+        self.assertFalse(ch["channel_reset"])
+        wide = [[d, o, h, l, 80] for d, o, h, l, _ in rows()]
+        ch2 = channel(wide, A, r)
+        self.assertTrue(ch2["channel_reset"]); self.assertIn("폭 과대", ch2["reset_why"])
