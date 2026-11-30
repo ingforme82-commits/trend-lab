@@ -1002,9 +1002,44 @@
         : `<b class="${cls(delta)}">${signed(delta)}달러 (${signed(delta / base * 100)}%)</b> <small>${useIpo ? "공모가" : session === "post" ? "당일 정규장 마지막 5분봉 종가" : "직전 정규장 마지막 5분봉 종가"} ${chFmt(cc, base)} 대비</small>`;
       summary = `<p class="ch-lv"><span>${sessions[session] || sessions.reg} <strong class="${delta == null ? "c-fl" : cls(delta)}">${chFmt(cc, last[4])}</strong></span><span>${tick}</span></p>`;
     }
-    return `<article class="ch-card ch-ipo" data-viewport-key="channel:${esc(it.code)}">
-      <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b>${it.stage ? `<span class="ch-sg ${["", "s1", "s2", "up"][it.stage]}" title="${esc(["상장 초기 기준(채널 대신 공모가·5일선)", ...(it.stage_why || [])].join(" · "))}">▲ ${esc(it.stage_next ? `3단계 · 2차 상승 중 → ${chFmt(cc, it.stage_next)}` : CH_STAGE[it.stage])}</span>` : ""}<small class="ch-session">5분봉 · 한국시간 · 시간외는 음영</small></div>${summary}${refLine}${graph}
+    // 11/30 22시 운영자 "앤트로픽도 일봉상 볼 수 있게 · 색깔 단계 표시 동일 · 추세는 잡히면 표시": 단계 색은 다른 카드와 같은 체계(s1·s2·up),
+    //  단계 판정 전이면 회색(wk). 채널·추세선은 일봉이 chan_min(20)개 모이면 서버가 채널 카드로 자동 전환 — 그 전엔 안내만.
+    const dn = Number.isFinite(it.daily_n) ? it.daily_n : (it.rows || []).length, need = it.chan_min || 20;
+    const tone = it.stage ? ["", "s1", "s2", "up"][it.stage] : "wk";
+    const sgText = it.stage ? (it.stage_next ? `3단계 · 2차 상승 중 → ${chFmt(cc, it.stage_next)}` : CH_STAGE[it.stage])
+      : !(it.ma5 > 0) ? `판정 전 · 데이터 부족(일봉 ${dn}개)` : `판정 전 · ${[it.px > it.ma5 ? "" : "5일선 아래", it.px > it.ipo_px ? "" : "공모가 아래"].filter(Boolean).join("·") || "조건 미충족"}`;
+    const sgWhy = ["상장 초기 기준(채널 대신 공모가·5일선)", ...(it.stage_why || [])].join(" · ");
+    const trendNote = `<p class="ch-lv"><span class="ch-st s-in">추세 형성 전(일봉 ${dn}/${need})</span><small>채널·추세선은 일봉 ${need}개가 쌓이면 다른 종목과 같은 방식으로 표시</small></p>`;
+    return `<article class="ch-card ch-ipo${it.stage ? " t-" + tone : ""}" data-viewport-key="channel:${esc(it.code)}">
+      <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b><span class="ch-sg ${tone}" title="${esc(sgWhy)}">${it.stage ? "▲" : "△"} ${esc(sgText)}</span></div>${summary}${refLine}${trendNote}${chIpoDaily(it, cc, it.stage ? tone : null)}
+      <p class="ch-leg"><small class="ch-session">5분봉 · 한국시간 · 시간외는 음영</small></p>${graph}
       ${last ? `<p class="fine">마지막 봉 · ${sessions[last[5]] || "정규장"} · ${kstDay(last[0]).slice(5)} ${hm(last[0])} · ${chFmt(cc, last[4])} · ${esc(last[6] || "Yahoo Finance")}</p>` : ""}</article>`;
+  }
+  // 상장 초기 종목 일봉(상장일부터 전부): 캔들 · 5일선(5개부터) · 공모가 · 현재가 · 오늘 봉 단계 표시. 채널·추세선은 그리지 않음.
+  function chIpoDaily(it, cc, tone) {
+    const rows = (it.rows || []).filter((r) => r.length >= 5 && r.slice(1, 5).every(Number.isFinite));
+    if (!rows.length) return '<p class="fine">일봉 대기</p>';
+    const n = rows.length, W = 640, H = 200, M = {l: 6, r: 74, t: 12, b: 20};
+    const px = it.px > 0 ? it.px : rows[n - 1][4];
+    const ma = rows.map((_, i) => i >= 4 ? rows.slice(i - 4, i + 1).reduce((a, r) => a + r[4], 0) / 5 : null);
+    const vals = [...rows.flatMap((r) => [r[2], r[3]]), it.ipo_px, px].filter((v) => v > 0);
+    const hi = Math.max(...vals), lo = Math.min(...vals), pad = (hi - lo) * 0.08 || 1;
+    const step = (W - M.l - M.r) / Math.max(n, 8), X = (i) => M.l + step * (i + 0.5);
+    const Y = (v) => M.t + (hi + pad - v) / (hi - lo + 2 * pad) * (H - M.t - M.b);
+    const bw = Math.min(14, step * 0.6);
+    let s = rows.map(([d, o, h, l, c], i) => {
+      const col = c >= o ? "var(--market-up)" : "var(--market-down)";
+      return `<g><title>${esc(d)} · 시가 ${chFmt(cc, o)} · 고가 ${chFmt(cc, h)} · 저가 ${chFmt(cc, l)} · 종가 ${chFmt(cc, c)}</title><line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}"/><rect x="${X(i) - bw / 2}" y="${Y(Math.max(o, c))}" width="${bw}" height="${Math.max(1, Math.abs(Y(o) - Y(c)))}" fill="${col}"/></g>`;
+    }).join("");
+    const mp = ma.map((v, i) => v == null ? null : `${X(i)},${Y(v)}`).filter(Boolean);
+    if (mp.length > 1) s += `<polyline class="ch-ma" points="${mp.join(" ")}"/>`;
+    if (it.ipo_px > 0) s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(it.ipo_px)}" y2="${Y(it.ipo_px)}" stroke="var(--sub)" stroke-dasharray="4 3"/><text class="ch-ax" x="${M.l + 2}" y="${Y(it.ipo_px) - 3}">공모가 ${chFmt(cc, it.ipo_px)}</text>`;
+    const ty = Y(px);
+    s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(px)}" y2="${Y(px)}" class="ch-pxl"/><g class="ch-tag t-px"><rect x="${W - M.r + 2}" y="${ty - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${ty + 4}">${chFmt(cc, px)}</text></g>`;
+    if (tone) { const lr = rows[n - 1]; s += `<g class="ch-mk ${tone}"><text x="${X(n - 1)}" y="${Math.min(H - M.b - 2, Y(lr[3]) + 14)}" text-anchor="middle">▲</text></g>`; }
+    s += `<text class="ch-ax" x="${M.l}" y="${H - 5}">${esc(rows[0][0])}</text><text class="ch-ax" x="${X(n - 1)}" y="${H - 5}" text-anchor="middle">${esc(rows[n - 1][0])}</text>`;
+    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 상장 뒤 일봉 ${n}개·5일선·공모가">${s}</svg>
+      <p class="ch-leg">일봉 ${n}개(상장일부터) · <i class="lm"></i>5일선${n < 5 ? "(일봉 5개부터)" : ""} · 점선 공모가 · <i class="lp"></i>현재가(정규장)</p>`;
   }
   // 11/20 운영자 "지지·저항·추세선·5일선 명확히": 카드에 현재가 바로 위 저항·바로 아래 지지, 오늘 고가가 닿고 밀린 선·저가가 받친 선
   function chHorizontalLower(rows) {

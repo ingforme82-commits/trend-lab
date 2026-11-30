@@ -23,15 +23,50 @@ SITE = "https://trlab.net/"
 START = "2026-10-27"          # 집계 시작일
 
 
-def get(key: str) -> int:
+GAP = 0.4                     # 연속 요청 사이 간격(초) — abacus 요청 제한 30회/10초(응답 헤더 ratelimit-policy) 안쪽
+FAIL = "조회 실패"
+
+
+def _wait_429(e) -> float:
+    """429 응답의 ratelimit-reset(초 또는 epoch)까지 기다릴 시간, 최대 12초."""
+    import time
     try:
-        with urllib.request.urlopen(f"https://abacus.jasoncameron.dev/get/{NS}/{key}", timeout=15) as r:
-            return int(json.loads(r.read())["value"])
-    except Exception:  # noqa: BLE001  (키가 아직 없으면 404 = 0)
-        return 0
+        r = float(e.headers.get("ratelimit-reset") or e.headers.get("retry-after") or 0)
+    except (TypeError, ValueError):
+        r = 0
+    if r > 1e9:
+        r -= time.time()
+    return min(12.0, max(1.5, r + 0.5))
 
 
-def day(d: datetime) -> dict[str, int]:
+def get(key: str) -> int | None:
+    """카운터 값. 키가 아직 없으면(404) 0, 그 밖의 오류(요청 제한 429·시간 초과 등)는 1회 재시도 뒤 None(=조회 실패).
+    11/30 운영자: 조회 실패를 0으로 보이게 하지 않는다(v-20261130=24 인데 보고서 0)."""
+    import time
+    import urllib.error
+    wait = GAP
+    for _ in range(2):
+        time.sleep(wait)
+        wait = 1.5
+        try:
+            req = urllib.request.Request(f"https://abacus.jasoncameron.dev/get/{NS}/{key}", headers={"User-Agent": "trl-visit-report"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                return int(json.loads(r.read())["value"])
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return 0
+            if e.code == 429:
+                wait = _wait_429(e)
+        except Exception:  # noqa: BLE001
+            pass
+    return None
+
+
+def n(v: int | None) -> str:
+    return FAIL if v is None else str(v)
+
+
+def day(d: datetime) -> dict[str, int | None]:
     s = d.strftime("%Y%m%d")
     return {k: get(f"{k}-{s}") for k in ("v", "pv", "kakao", "quiz", "share", "news", "chart", "move")}
 
@@ -74,7 +109,7 @@ def main() -> None:
     tot = {k: get(f"{k}-total") for k in ("v", "pv", "kakao", "quiz", "share", "news", "chart", "move")}
     tot["u"] = get("u-total")
     yd = (now - timedelta(days=1))
-    line = lambda d: f"방문자 {d['v']}명 · 클릭(페이지뷰) {d['pv']}회\n   오픈채팅 클릭 {d['kakao']} · 성향테스트 {d['quiz']}(공유 {d['share']}) · 속보 클릭 {d['news']} · 차트 열기 {d['chart']} · 변곡점 클릭 {d['move']}"
+    line = lambda d: f"방문자 {n(d['v'])}명 · 클릭(페이지뷰) {n(d['pv'])}회\n   오픈채팅 클릭 {n(d['kakao'])} · 성향테스트 {n(d['quiz'])}(공유 {n(d['share'])}) · 속보 클릭 {n(d['news'])} · 차트 열기 {n(d['chart'])} · 변곡점 클릭 {n(d['move'])}"
     msg = "\n".join([
         f"📊 Trend Research Lab 방문 현황 ({now:%m/%d %H:%M})",
         "",
@@ -83,8 +118,8 @@ def main() -> None:
         f"■ 오늘 0시~지금",
         "   " + line(t),
         f"■ 누적 ({START[5:].replace('-', '/')}부터)",
-        f"   순방문자 {tot['u']}명 · 방문 {tot['v']}회 · 클릭 {tot['pv']}회",
-        f"   오픈채팅 클릭 {tot['kakao']} · 성향테스트 {tot['quiz']}(공유 {tot['share']})",
+        f"   순방문자 {n(tot['u'])}명 · 방문 {n(tot['v'])}회 · 클릭 {n(tot['pv'])}회",
+        f"   오픈채팅 클릭 {n(tot['kakao'])} · 성향테스트 {n(tot['quiz'])}(공유 {n(tot['share'])})",
         *market_lines(now),
         "",
         SITE,

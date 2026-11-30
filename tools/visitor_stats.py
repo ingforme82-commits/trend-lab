@@ -15,6 +15,8 @@ import sqlite3
 import time
 
 ORIGIN = 'https://ingforme82-commits.github.io'
+# 11/30: trlab.net(11/19 이전) 와 www 도 허용 — POST /presence 의 Origin 이 이 중 하나여야 기록
+ORIGINS = frozenset({'https://trlab.net', 'https://www.trlab.net', ORIGIN})
 WINDOW = 120
 KST = timezone(timedelta(hours=9))
 

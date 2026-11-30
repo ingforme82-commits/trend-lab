@@ -75,7 +75,7 @@ class VisitorTests(unittest.TestCase):
         worker.start()
         url = f'http://127.0.0.1:{server.server_port}'
         try:
-            for origin, expected in [('https://other.example', 403), (stats.ORIGIN, 204)]:
+            for origin, expected in [('https://other.example', 403), ('https://trlab.net.evil.example', 403), (stats.ORIGIN, 204), ('https://trlab.net', 204), ('https://www.trlab.net', 204)]:
                 request = urllib.request.Request(url + '/presence', data=json.dumps({'browser':'a'*32,'page':'b'*32}).encode(), headers={'Origin':origin, 'Content-Type':'text/plain'})
                 try:
                     with urllib.request.urlopen(request) as response:

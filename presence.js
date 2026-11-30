@@ -6,8 +6,10 @@
   const random = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, "0")).join("");
   const page = random();
   let browser = null, browserDay = null, busy = false;
+  // 11/30 운영자: 11/19 trlab.net 이전 뒤 집계가 꺼져 있었음 — 공개 주소(trlab.net·www)와 예전 github.io 모두 집계
+  const SITES = new Set(["trlab.net", "www.trlab.net", "ingforme82-commits.github.io"]);
   function excluded() {
-    return read("trl-me") === "1" || read("trl-analytics-off") === "1" || navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || location.hostname !== "ingforme82-commits.github.io";
+    return read("trl-me") === "1" || read("trl-analytics-off") === "1" || navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || !SITES.has(location.hostname);
   }
   async function beat() {
     if (busy || document.hidden || excluded()) return;

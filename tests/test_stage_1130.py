@@ -60,3 +60,15 @@ class IpoStageTests(unittest.TestCase):
         s3 = ipo_stage(rows, 83, 95.0)                                        # 직전 고점 11/23 94.24 돌파
         self.assertEqual(s3["stage"], 3)
         self.assertEqual(s3["stage_next"], 115.1)
+
+
+class IpoGraduateTests(unittest.TestCase):
+    """11/30 22시 운영자 "추세는 잡히면 표시": 상장 뒤 일봉 20개부터 채널 카드로 자동 전환."""
+
+    def test_switch_at_min_rows(self):
+        from chan import CHAN_MIN_ROWS, ipo_graduated
+        self.assertEqual(CHAN_MIN_ROWS, 20)
+        self.assertFalse(ipo_graduated(None))
+        self.assertFalse(ipo_graduated({"daily_n": 6}))
+        self.assertFalse(ipo_graduated({"daily_n": 19}))
+        self.assertTrue(ipo_graduated({"daily_n": 20}))

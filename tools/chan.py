@@ -262,6 +262,14 @@ def auto_anchors(code: str, rows: list[list], c: dict, today: str | None = None)
     return ent["a"]
 
 
+CHAN_MIN_ROWS = 20                                          # 채널(추세선)을 그리는 최소 일봉 수 — 상장 초기 종목은 이만큼 쌓이면 채널 카드로 전환
+
+
+def ipo_graduated(it: dict | None) -> bool:
+    """상장 초기 카드가 채널 카드로 넘어갈 때인가: 상장 뒤 일봉(오늘 봉 포함)이 CHAN_MIN_ROWS 개 이상."""
+    return bool(it) and int(it.get("daily_n") or 0) >= CHAN_MIN_ROWS
+
+
 STAGE_NAMES = {1: "1단계 · 하락 채널 탈출", 2: "2단계 · 강한 반등", 3: "3단계 · 상승 전환 확정"}
 
 
@@ -1058,22 +1066,25 @@ def build(now: datetime | None = None) -> dict:
             if code in ipo_cfg:                                 # 11/20 운영자: 상장 초기 종목(ANT)은 채널 대신 공모가·시가·고점 기준 카드
                 try:
                     it = ipo_item(code, name, ipo_cfg[code], now)
+                except Exception as x:  # noqa: BLE001
+                    it = None
+                    ERRS.append(f"{code} 상장 초기 시세 {type(x).__name__}")
+                # 11/30 22시 운영자 "추세는 잡히면 표시": 상장 뒤 일봉이 채널 기준(CHAN_MIN_ROWS)을 채우면 다른 종목과 같은 채널 카드로 자동 전환
+                if not ipo_graduated(it):
                     if it:
                         items.append(it)
                     else:
                         ERRS.append(f"{code} 상장 초기 시세 없음")
-                except Exception as x:  # noqa: BLE001
-                    ERRS.append(f"{code} 상장 초기 시세 {type(x).__name__}")
-                continue
+                    continue
             fcc = "kr_index" if code in POINT_CODES else "hk" if g["cc"] == "cn" and hk_code(code) else g["cc"]   # 금액 표기(홍콩 HK$·본토 위안·지수 pt)
             try:
                 observed_at = datetime.now(KST) if realtime_clock and g["cc"] == "kr_index" else now
                 rows, live = bars(g["cc"], code, observed_at)
             except Exception as x:  # noqa: BLE001
                 ERRS.append(f"{code} 시세 {type(x).__name__}"); continue
-            if len(rows) < 20:
+            if len(rows) < CHAN_MIN_ROWS:
                 ERRS.append(f"{code} 일봉 {len(rows)}개뿐"); continue
-            anc = auto_anchors(code, rows, c) or c["anchors"]   # 11/28: 종목별 기준점(중국·홍콩) 우선, 일주일마다 자동 갱신
+            anc = auto_anchors(code, rows, c) or (best_anchors(rows, c.get("contact_rules")) if code in ipo_cfg else None) or c["anchors"]   # 상장 초기에서 넘어온 종목은 공통 기준점 날짜가 상장 전이라 자기 일봉으로 고름   # 11/28: 종목별 기준점(중국·홍콩) 우선, 일주일마다 자동 갱신
             if g.get("inverse") and code not in (c.get("anchors_by_code") or {}):   # 종목별 기준점은 그 종목 자체 일봉으로 고른 것이라 뒤집지 않음(11/28 SOXS)
                 # 11/21 운영자 "SKDD 하방 지지선 오류": 인버스는 기초자산과 반대로 움직이므로
                 anc = {"hi1": anc["lo1"], "hi2": anc["lo2"], "lo1": anc["hi1"], "lo2": anc["hi2"]}   # 기초자산 저점 구간 = 인버스 고점 구간
@@ -1393,8 +1404,9 @@ def ipo_item(code: str, name: str, cfg: dict, now: datetime) -> dict | None:
         ERRS.append(f"{code} 상장일 일봉 {type(x).__name__}")
     prev = ipo_prev_close(m, regular, ny_tz, ipo_px)
     stg = {"stage": 0, "stage_why": []}
+    daily: list[list] = []
     try:                                                    # 11/30: 상장 초기 3단계(일봉 — 오늘 봉 종가는 현재가)
-        daily = _yahoo(code, "3mo", "1d")
+        daily = [r for r in _yahoo(code, "3mo", "1d") if not (r[1] == r[2] == r[3] == r[4] == ipo_px)]   # 상장 전 자리표시 봉 제외
         today = now.astimezone(ny_tz).strftime("%m/%d")
         if daily and daily[-1][0] == today:
             d, o, h, l, _ = daily[-1]
@@ -1410,7 +1422,9 @@ def ipo_item(code: str, name: str, cfg: dict, now: datetime) -> dict | None:
             "prev_close": round(prev, 4), "ipo_px": ipo_px, "open1": open1, "open1_day": base.get("open1_day"), "hi": hi, "lo": lo, "vs_ipo": round((px / ipo_px - 1) * 100, 2),
             "vs_open1": round((px / open1 - 1) * 100, 2), "from_hi": round((px / hi - 1) * 100, 2), "dd": round((px / hi - 1) * 100, 2),
             "listed": cfg.get("listed"), "note": cfg.get("note", ""), "state": pos, "live": age < 600, "bars": live_bars[-160:],
-            "source": "Yahoo 5분봉 · 현재가", "source_at": int((m.get("regularMarketTime") or 0) * 1000), **stg}
+            "source": "Yahoo 5분봉 · 현재가", "source_at": int((m.get("regularMarketTime") or 0) * 1000), **stg,
+            # 11/30 22시 운영자 "앤트로픽도 일봉상 볼 수 있게": 상장일부터 일봉 전부 + 채널 기준(일봉 CHAN_MIN_ROWS개) 대비 개수
+            "rows": [[r[0]] + [round(x, 2) for x in r[1:5]] for r in daily], "daily_n": len(daily), "chan_min": CHAN_MIN_ROWS}
 
 
 def sector_view(items: list[dict]) -> dict:

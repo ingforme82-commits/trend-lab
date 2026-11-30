@@ -39,7 +39,7 @@ class H(BaseHTTPRequestHandler):
             self.send_error(404)
             return
         origin = self.headers.get('Origin')
-        if origin != visitor_stats.ORIGIN:
+        if origin not in visitor_stats.ORIGINS:
             self.send_error(403)
             return
         try:
