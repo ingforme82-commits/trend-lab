@@ -916,7 +916,7 @@
   }
   /* ── 📐 추세 판단(운영자 11/17): 하락 채널 상단 돌파(+1%·5일선 위)가 진짜 반등 · 실시간 캔들 · 기록 ── */
   let chanOpen = null;
-  const CH_ST = {"돌파 확인": "ok", "돌파 시도(장중)": "try", "돌파 관찰·상단 근접": "near", "채널 위·5일선 아래": "warn", "채널 돌파·전고점 아래": "warn", "상단 근접": "near", "채널 안": "in", "하단 이탈": "bad"};
+  const CH_ST = {"돌파 확인": "ok", "돌파 시도(장중)": "try", "돌파 관찰·상단 근접": "near", "채널 위·5일선 아래": "warn", "채널 돌파·전고점 아래": "warn", "상단 근접": "near", "채널 안": "in", "하단 이탈": "bad", "채널 재설정 필요": "warn"};
   const CH_FLAG = {kr: "🇰🇷", kr_index: "🇰🇷", us: "🇺🇸", jp: "🇯🇵", tw: "🇹🇼", cn: "🇨🇳", vix: "⚠️", crypto: "₿"};
   const chFlag = (g) => g.country === "홍콩" ? "🇭🇰" : CH_FLAG[g.cc] || "";   // 11/30 운영자: 중국·홍콩 구분
   const chartPriceFormat = {
@@ -1068,13 +1068,36 @@
     if (!n || !(px > 0)) return "";
     const L = chLevels(rows, px), okCh = it.channel_valid !== false && it.channel_width_valid !== false;
     const lv = [["5일선", it.ma5], okCh && ["채널 상단", it.up_now], okCh && ["채널 하단", it.lo_now], L.res && ["수평 저항", L.res.v], L.sup && ["수평 지지", L.sup.v],
-      (() => { const v = Math.max(...rows.slice(-20).map((r) => r[2])); return v > px && !(L.res && L.res.v <= v) && ["최근 고점", v]; })()]   // 11/21 돌파 뒤 새 저항(차트의 '돌파 뒤 고점'과 같은 값)
+      (() => { const v = Math.max(...rows.slice(-20).map((r) => r[2])); return v > px && !(L.res && L.res.v <= v) && ["최근 고점", v]; })(),   // 11/21 돌파 뒤 새 저항(차트의 '돌파 뒤 고점'과 같은 값)
+      ...(it.swing?.lows || []).map(([d, v]) => [`전저점 ${d}`, v]), ...(it.swing?.highs || []).map(([d, v]) => [`전고점 ${d}`, v])]   // 11/30 레버리지·인버스
       .filter((x) => x && x[1] > 0);
     const horizontalLabel = horizontal ? `<span>수평 하단 <b>${chFmt(cc, horizontal.floor)}–${chFmt(cc, horizontal.ceiling)}</b> <small>${rows[horizontal.first][0]} · ${rows[horizontal.second][0]} 저점 · ${px < horizontal.floor ? "하단 이탈" : px > horizontal.ceiling ? "하단 위" : "구간 안"}</small></span>` : "";
     const [, , h, l] = rows[n - 1];
     const up = lv.filter((x) => x[1] > px).sort((a, b) => a[1] - b[1])[0], dn = lv.filter((x) => x[1] <= px).sort((a, b) => b[1] - a[1])[0];
     const g = (x) => `<b>${x[0]} ${chFmt(cc, x[1])}</b> <small>${(x[1] / px - 1) * 100 > 0 ? "+" : ""}${((x[1] / px - 1) * 100).toFixed(1)}%</small>`;
-    return `<p class="ch-lv"><span>⬆ 위 저항 ${up ? g(up) : "<b>없음(최근 고점 위)</b>"}</span><span>⬇ 아래 지지 ${dn ? g(dn) : "<b>없음</b>"}</span>${horizontalLabel}</p>`;
+    return `<p class="ch-lv"><span>⬆ 위 저항 ${up ? g(up) : "<b>없음(최근 고점 위)</b>"}</span><span>⬇ 아래 지지 ${dn ? g(dn) : "<b>없음</b>"}</span>${horizontalLabel}</p>${chLevNote(it, cc)}`;
+  }
+  // 11/30 티켓 dev-20261130-2300: 채널 재설정 필요(쐐기·확산) 안내 + 레버리지·인버스 카드에 기초자산 채널·전저점·전고점 병기(표시용)
+  function chLevNote(it, cc) {
+    const out = [];
+    if (it.channel_reset) out.push(`<span class="ch-st s-warn">채널 재설정 필요</span><small>${esc(it.reset_why || "")} — 선을 그리지 않고 전저점·전고점으로 봅니다</small>`);
+    const lv = it.lev, sw = it.swing;
+    if (lv) {
+      const b = lv.base;
+      if (b) {
+        const bu = /^KOS/.test(b.code) ? "kr_index" : /^\d{6}$/.test(b.code) ? "kr" : "us";
+        const ok = b.channel_valid !== false && !b.channel_reset && b.up_now > 0 && b.lo_now > 0;
+        out.push(`<span>기초자산${lv.inverse ? "(반대 방향)" : ""} ${esc(b.name || b.code)}${b.note ? ` <small>(${esc(b.note)})</small>` : ""} · <b>${esc(b.state || "")}</b>${ok ? ` · 상단 ${chFmt(bu, b.up_now)} · 하단 ${chFmt(bu, b.lo_now)} · 현재 ${chFmt(bu, b.px)}` : ""}</span>`);
+      } else out.push(`<span>기초자산 채널 <small>사이트에 없음 — 자체 선·전저점·전고점으로 봅니다</small></span>`);
+    }
+    if (sw) {
+      const pct = (v) => it.px > 0 ? ` <small>${v >= it.px ? "+" : "−"}${Math.abs((v / it.px - 1) * 100).toFixed(1)}%</small>` : "";
+      const lows = (sw.lows || []).map(([d, v]) => `<b>${chFmt(cc, v)}</b> <small>${esc(d)}</small>${pct(v)}`).join(" · ");
+      const highs = (sw.highs || []).map(([d, v]) => `<b>${chFmt(cc, v)}</b> <small>${esc(d)}</small>${pct(v)}`).join(" · ");
+      if (lows) out.push(`<span>전저점(지지) ${lows}</span>`);
+      if (highs) out.push(`<span>전고점(저항) ${highs}</span>`);
+    }
+    return out.length ? `<p class="ch-lv ch-levn">${out.join("")}</p>` : "";
   }
   // 11/20 운영자 "통합 종가로 하자 · KRX 종가도 따로 표시해 체크(종가가 지금은 기준가)": 5일선 = 통합(KRX+넥장 20시), 등락률 기준가 = KRX 종가
   // 11/21 운영자 "각 종목들 종가와 시간외 현재 시각 금액을 별도로 표시": 정규장 종가 줄 + 시간외(프리·애프터·넥장) 현재가·시각·종가 대비 따로
@@ -1225,17 +1248,28 @@
       s += `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}"/><rect x="${X(i) - cw / 2}" y="${Y(Math.max(o, c))}" width="${cw}" height="${Math.max(1, Math.abs(Y(o) - Y(c)))}" fill="${col}" rx="1"${i === n - 1 && it.live ? ' class="ch-live"' : ""}/>`; });
     const cl5 = chCl(it), ma = rows.map((_, i) => i >= 4 ? cl5.slice(i - 4, i + 1).reduce((a, b) => a + b, 0) / 5 : null);   // 5일선 = 정규장 종가 기준
     s += `<polyline class="ch-ma" points="${ma.map((v, i) => v == null ? "" : `${X(i)},${Y(v)}`).join(" ").trim()}"/>`;
-    if (bk == null) s += `<line x1="${X(upperStart)}" y1="${Y(up(upperStart))}" x2="${X(n - 1)}" y2="${Y(up(n - 1))}" class="ch-res${it.upper_verified === false ? " ch-unverified" : ""}"/><line x1="${X(n - 1)}" y1="${Y(up(n - 1))}" x2="${X(n)}" y2="${Y(up(n))}" class="ch-res ch-dash${it.upper_verified === false ? " ch-unverified" : ""}"/>`;
+    const rs = !!it.channel_reset;                              // 11/30 티켓: 쐐기·확산 채널은 선을 그리지 않는다
+    if (rs) { /* 채널 재설정 필요 */ } else if (bk == null) s += `<line x1="${X(upperStart)}" y1="${Y(up(upperStart))}" x2="${X(n - 1)}" y2="${Y(up(n - 1))}" class="ch-res${it.upper_verified === false ? " ch-unverified" : ""}"/><line x1="${X(n - 1)}" y1="${Y(up(n - 1))}" x2="${X(n)}" y2="${Y(up(n))}" class="ch-res ch-dash${it.upper_verified === false ? " ch-unverified" : ""}"/>`;
     else {
       s += `<line x1="${X(upperStart)}" y1="${Y(up(upperStart))}" x2="${X(bk)}" y2="${Y(up(bk))}" class="ch-res${it.upper_verified === false ? " ch-unverified" : ""}"/>`
         + `<line x1="${X(bk)}" y1="${Y(up(bk))}" x2="${X(n)}" y2="${Y(up(n))}" class="ch-res-old"><title>돌파한 상단 → 지지 ${chFmt(cc, up(n - 1))}</title></line>`;
     }
     const supportPoints = [lowerStart, ...(it.lower_path || []).map(p => p[0]).filter(i => i > lowerStart && i < n - 1), n - 1];
-    s += `<polyline points="${supportPoints.map(i => `${X(i)},${Y(lo(i))}`).join(" ")}" fill="none" class="ch-sup${it.lower_verified === false ? " ch-unverified" : ""}"/><line x1="${X(n - 1)}" y1="${Y(lo(n - 1))}" x2="${X(n)}" y2="${Y(lo(n))}" class="ch-sup ch-dash${it.lower_verified === false ? " ch-unverified" : ""}"/></g>`;
-    it.hi.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][2])}" r="3.5" class="ch-dot-r"/>`);
-    it.lo.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][3])}" r="3.5" class="ch-dot-s"/>`);
+    if (!rs) s += `<polyline points="${supportPoints.map(i => `${X(i)},${Y(lo(i))}`).join(" ")}" fill="none" class="ch-sup${it.lower_verified === false ? " ch-unverified" : ""}"/><line x1="${X(n - 1)}" y1="${Y(lo(n - 1))}" x2="${X(n)}" y2="${Y(lo(n))}" class="ch-sup ch-dash${it.lower_verified === false ? " ch-unverified" : ""}"/>`;
+    s += `</g>`;
+    if (!rs) {
+      it.hi.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][2])}" r="3.5" class="ch-dot-r"/>`);
+      it.lo.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][3])}" r="3.5" class="ch-dot-s"/>`);
+    }
     const L = chLevels(rows, it.px), okCh = it.channel_valid !== false && it.channel_width_valid !== false;
     const inY = (v) => v != null && v <= ymax && v >= ymin;
+    if (it.swing) {                                             // 11/30 티켓: 레버리지·인버스·채널 재설정 종목 전저점(지지)·전고점(저항) 수평선
+      const at = new Map(rows.map((r, i) => [r[0], i]));
+      [[it.swing.lows || [], "ch-hs"], [it.swing.highs || [], "ch-hr"]].forEach(([lst, k]) => lst.forEach(([d, v]) => {
+        const i = at.get(d);
+        if (i != null && inY(v)) s += `<line x1="${X(i)}" x2="${W - M.r}" y1="${Y(v)}" y2="${Y(v)}" class="${k}" stroke-dasharray="2 3"><title>${k === "ch-hs" ? "전저점" : "전고점"} ${esc(d)} ${chFmt(cc, v)}</title></line>`;
+      }));
+    }
     let nh = null;
     if (bk != null) { for (let i = bk; i < n; i++) if (!nh || rows[i][2] > nh.v) nh = {i, v: rows[i][2]}; if (nh && !(nh.v > it.px)) nh = null; }
     if (nh && inY(nh.v)) s += `<line x1="${X(nh.i)}" x2="${W - M.r}" y1="${Y(nh.v)}" y2="${Y(nh.v)}" class="ch-res-new"><title>돌파 뒤 고점(새 저항) ${chFmt(cc, nh.v)}</title></line>`;
@@ -1330,6 +1364,7 @@
     return rows.map((r, i) => (i === rows.length - 1 ? r[4] : (m.get(r[0]) ?? r[4])));
   }
   function chState(it, px) {                                  // tools/chan.py state() 와 같은 규칙
+    if (it.channel_reset) return "채널 재설정 필요";              // 11/30 티켓: 상·하단 기울기 부호가 반대(쐐기·확산)면 채널로 판단하지 않음
     if (it.channel_width_valid === false) return "채널선 교차·재확인";
     if (it.channel_valid === false) return "접촉 검증 대기";
     const above = px > it.up_now * 1.01, overRes = !it.res_h || px > it.res_h;   // 11/19 운영자: 채널 상단·수평 저항(전고점) 둘 다

@@ -221,3 +221,62 @@ class AutoAnchorsTest(unittest.TestCase):
             chan.auto_anchors("X", [], c, "2026-12-07")
             self.assertEqual(best.call_count, 2)
         self.assertIsNone(chan.auto_anchors("Y", [], c))                                 # 종목별 기준점 없으면 공통
+
+
+class ChannelResetTest(unittest.TestCase):
+    """11/30 티켓 dev-20261130-2300: 상·하단 기울기 부호가 반대(쐐기·확산)면 '채널 재설정 필요', 레버리지 카드 전저점·전고점."""
+    def wedge_rows(self):
+        from datetime import date, timedelta
+        d0, out = date(2026, 10, 1), []
+        for i in range(30):                                  # 고점은 내려오고 저점은 올라오는 수렴(쐐기)
+            hi, lo = 120 - i * 0.6, 80 + i * 0.6
+            mid = (hi + lo) / 2
+            h = hi if i % 6 == 0 else mid + 2
+            l = lo if i % 6 == 3 else mid - 2
+            out.append([(d0 + timedelta(days=i)).strftime("%m/%d"), mid, h, l, mid])
+        return out
+
+    def test_slope_sign(self):
+        from chan import slope_reset_why
+        self.assertIsNone(slope_reset_why(-1, -0.5))
+        self.assertIsNone(slope_reset_why(1, 0.5))           # 상승 채널·인버스 거울은 유지
+        self.assertIn("쐐기", slope_reset_why(-1, 0.1))
+        self.assertIn("확산", slope_reset_why(1, -0.1))
+
+    def test_wedge_channel_reset_state(self):
+        from chan import best_anchors
+        import chan
+        rows = self.wedge_rows()
+        d = [r[0] for r in rows]
+        a = {"hi1": [d[0], d[0]], "hi2": [d[6], d[27]], "lo1": [d[3], d[3]], "lo2": [d[9], d[27]]}
+        ch = channel(rows, a)
+        self.assertTrue(ch["channel_reset"]); self.assertFalse(ch["channel_valid"])
+        self.assertIn("쐐기", ch["reset_why"])
+        self.assertEqual(chan.state(ch, rows[-1][4], False), "채널 재설정 필요")
+        self.assertEqual(chan.stage(rows, ch, 200)["stage"], 0)
+        b = best_anchors(rows)                               # 쐐기 조합은 고르지 않는다
+        if b:
+            self.assertFalse(channel(rows, b)["channel_reset"])
+
+    def test_default_rules_keep_current_behavior(self):
+        rows = StockAnchorsTest.zigzag(-1.0)
+        from chan import best_anchors
+        r0 = {"tolerance_pct": 0.75, "min_spacing_bars": 3}
+        self.assertEqual(best_anchors(rows, r0), best_anchors(rows, {**r0, "anchor_min_gap_lo": 3}))
+        ch = channel(rows, best_anchors(rows, r0), r0)
+        self.assertFalse(ch["channel_reset"])
+
+    def test_swing_levels_and_leveraged(self):
+        from chan import swing_levels, attach_leveraged
+        lows = [14, 13, 12, 13, 14, 15, 14, 10, 11, 12.5, 13, 12.01, 13, 14, 13.8]
+        rows = [[f"11/{i + 1:02d}", v + 1, v + 2, v, v + 0.5] for i, v in enumerate(lows)]
+        lv = swing_levels(rows)
+        self.assertEqual([x[1] for x in lv["lows"]], [12.01, 10])
+        base = {"code": "NVDA", "name": "엔비디아", "state": "채널 안", "px": 150, "up_now": 164, "lo_now": 110, "channel_valid": True}
+        it = {"code": "NVDL", "rows": rows}
+        groups = [{"items": [base]}, {"items": [it, {"code": "SOXL", "rows": rows}]}]
+        attach_leveraged(groups, {"_note": "x", "NVDL": "NVDA", "SOXL": None, "KORU": None}, {"SOXL"})
+        self.assertTrue(groups[1]["items"][1]["lev"]["inverse"]); self.assertFalse(it["lev"]["inverse"])
+        self.assertEqual(it["lev"]["base"]["code"], "NVDA"); self.assertEqual([x[1] for x in it["swing"]["lows"]], [12.01, 10])
+        self.assertNotIn("base", groups[1]["items"][1]["lev"])
+        self.assertNotIn("lev", base)

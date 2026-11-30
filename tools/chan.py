@@ -83,6 +83,26 @@ def levels(rows: list[list], px: float, k: int = 3) -> dict:
             "sup_h": sup[1] if sup else None, "sup_day": rows[sup[0]][0] if sup else None}
 
 
+def swing_levels(rows: list[list], side: int = 2, window: int = 40, n: int = 2, spacing: int = 3) -> dict:
+    """11/30 티켓(레버리지·인버스 화면): 가까운 전저점·전고점 수평선 = 최근 window 봉의 스윙 저점·고점(좌우 side 봉보다 낮/높음) 중
+    가장 최근 n 개(최신 먼저). 마지막 봉(판정 대상)은 후보에서 빼고, 오른쪽 이웃은 있는 만큼만 본다. 가까운 두 스윙(spacing 봉 미만)은 더 극단 값 하나로."""
+    last = len(rows) - 2
+    first = max(side, last - window + 1)
+
+    def piv(k, up):
+        out = []
+        for i in range(first, last + 1):
+            nb = [r[k] for r in rows[i - side:i] + rows[i + 1:min(len(rows), i + 1 + side)]]
+            if nb and (all(rows[i][k] >= v for v in nb) if up else all(rows[i][k] <= v for v in nb)):
+                if out and i - out[-1] < spacing:
+                    if (rows[i][k] > rows[out[-1]][k]) if up else (rows[i][k] < rows[out[-1]][k]):
+                        out[-1] = i
+                    continue
+                out.append(i)
+        return [[rows[i][0], rows[i][k]] for i in out[::-1][:n]]
+    return {"lows": piv(3, False), "highs": piv(2, True)}
+
+
 def res_gap(ch: dict, px: float) -> float:
     """다음 거래일 채널 상단과 수평 저항(전고점) 중 더 높은 쪽까지 거리(%). 운영자 11/19: 상단은 채널 저항·전고점을 같이 본다."""
     g = ch["gap_next"]
@@ -124,7 +144,11 @@ def channel(rows: list[list], anchors: dict, contact_rules: dict | None = None,
     n = len(rows) - 1
     px = rows[n][4]
     width_valid = all(up(i) > lo(i) > 0 for i in range(max(upper["start"], lower["start"]), n + 2))
-    verified = upper["verified"] and lower["verified"] and width_valid
+    reset_why = slope_reset_why(upper["slope"], lower["slope"])
+    max_w = rules.get("max_width_reset")                  # 운영자 컨펌 전 후보(기본 끔): 폭이 현재가의 이 비율을 넘으면 재설정 필요
+    if not reset_why and max_w and px > 0 and (up(n) - lo(n)) / px > float(max_w):
+        reset_why = f"폭 과대(현재가의 {(up(n) - lo(n)) / px * 100:.0f}%)"
+    verified = upper["verified"] and lower["verified"] and width_valid and not reset_why
     closes = [r[4] for r in rows]
     return {"hi": upper["touches"], "lo": lower["touches"],
             **channel_shape(up, lo, max(upper["start"], lower["start"]), n),
@@ -138,11 +162,22 @@ def channel(rows: list[list], anchors: dict, contact_rules: dict | None = None,
             "upper_verified": upper["verified"], "lower_verified": lower["verified"],
             "upper_reinforced": len(upper["touches"]) >= 3, "lower_reinforced": len(lower["touches"]) >= 3,
             "line_method": "fixed_two_anchor",
+            "channel_reset": bool(reset_why), **({"reset_why": reset_why} if reset_why else {}),
             "channel_valid": verified, "channel_width_valid": width_valid,
             "touch_tolerance_pct": tolerance, "touch_min_spacing": spacing, "touch_required": required,
             "touch_lookback_bars": len(rows),
             "upper_overlap_pct": upper["max_overlap_pct"], "lower_overlap_pct": lower["max_overlap_pct"],
             **levels(rows, px)}
+
+
+def slope_reset_why(su: float, sl: float) -> str | None:
+    """11/30 운영자 승인(티켓 dev-20261130-2300): 하락 채널은 상단·하단 기울기가 둘 다 0 이하(상승 채널·인버스 거울은 둘 다 0 이상).
+    두 선 기울기 부호가 반대면 채널이 아니라 쐐기(하단 상승·상단 하락)·확산(상단 상승·하단 하락) → 억지로 그리지 않고 '채널 재설정 필요'."""
+    if su < 0 < sl:
+        return "쐐기(상단 하락·하단 상승)"
+    if sl < 0 < su:
+        return "확산(상단 상승·하단 하락)"
+    return None
 
 
 def channel_shape(up, lo, start: int, n: int, band: float = 0.25) -> dict:
@@ -161,7 +196,8 @@ def channel_shape(up, lo, start: int, n: int, band: float = 0.25) -> dict:
             "su_pct": round(su, 3) if su is not None else None, "sl_pct": round(sl, 3) if sl is not None else None}
 
 
-def swing_anchors(rows: list[list], window: int = 30, spacing: int = 3, side: int = 2) -> dict | None:
+def swing_anchors(rows: list[list], window: int = 30, spacing: int = 3, side: int = 2,
+                  lo_spacing: int | None = None) -> dict | None:
     """11/28 운영자 "중국·홍콩 추세선 2점씩 잘 연결": 종목 일봉 최근 window 봉에서 채널 기준점 날짜를 고른다(종목별 anchors 용).
     상단: 가장 높은 스윙 고점 뒤에 스윙 고점이 또 있으면 (최고점 → 뒤 고점, 하락·횡보), 없으면 (바로 앞 스윙 고점 → 최고점, 상승).
     하단: 가장 낮은 스윙 저점 기준 같은 방식. 스윙 = 좌우 side 봉보다 높/낮음. 마지막 봉은 판정 대상이라 제외."""
@@ -186,11 +222,12 @@ def swing_anchors(rows: list[list], window: int = 30, spacing: int = 3, side: in
         ps = piv(vals, up)
         if len(ps) < 2:
             return None
+        gap = spacing if up or lo_spacing is None else max(spacing, int(lo_spacing))   # 저점 두 기준점 최소 간격(운영자 컨펌 전 기본 = spacing)
         ext = (max if up else min)(ps, key=lambda i: vals[i])
-        later = [i for i in ps if i - ext >= spacing]
+        later = [i for i in ps if i - ext >= gap]
         if later:
             return ext, later[0]
-        earlier = [i for i in ps if ext - i >= spacing]
+        earlier = [i for i in ps if ext - i >= gap]
         return (earlier[-1], ext) if earlier else None
     hp, lp = pick([r[2] for r in rows], True), pick([r[3] for r in rows], False)
     if not hp or not lp:
@@ -203,30 +240,35 @@ def best_anchors(rows: list[list], contact_rules: dict | None = None, window: in
                  max_width: float = 0.40) -> dict | None:
     """swing_anchors 보완: 최근 window 봉의 스윙 고점·저점을 첫 점 후보로 놓고, 채널 폭이 유효(교차·음수 없음)하면서
     두 선 기울기(가격 대비)가 가장 비슷한 조합을 고른다 — 한쪽 선만 가팔라 벌어지는 채널을 피함. 선이 짧으면 감점."""
-    base = swing_anchors(rows, window, spacing, side)
+    rules = contact_rules or {}
+    lo_gap = max(spacing, int(rules.get("anchor_min_gap_lo") or spacing))   # 11/30 티켓: 저점 두 기준점 최소 간격 N봉 — 운영자 컨펌 전 기본 = spacing(현재 동작)
+    base = swing_anchors(rows, window, spacing, side, lo_gap)
     last = len(rows) - 2
     first = max(side, last - window + 1)
     dates = [r[0] for r in rows]
 
     def piv(k, up):
         vals = [r[k] for r in rows]
+        gap = spacing if up else lo_gap
         def ok(i):
             nb = vals[i - side:i] + vals[i + 1:i + 1 + side]
             return all(vals[i] >= v for v in nb) if up else all(vals[i] <= v for v in nb)
-        return [i for i in range(first, last - spacing + 1) if ok(i)]
+        return [i for i in range(first, last - gap + 1) if ok(i)]
     px = rows[-1][4]
-    best, best_score = base, None
+    best, best_score = None, None
     if base:
         ch = channel(rows, base, contact_rules)
-        if ch and ch["channel_width_valid"]:
+        if ch and not ch.get("channel_reset"):              # 11/30: 쐐기·확산(기울기 부호 반대) 기준점은 쓰지 않는다
+            best = base
+        if ch and ch["channel_width_valid"] and not ch.get("channel_reset"):
             w = (ch["up_now"] - ch["lo_now"]) / px
             best_score = abs(ch["su"] - ch["sl"]) / px * 100 + w * 2 + (100 if w > max_width else 0)
     for h in piv(2, True):
         for l in piv(3, False):
             a = {"hi1": [dates[h], dates[h]], "hi2": [dates[h + spacing], dates[last]],
-                 "lo1": [dates[l], dates[l]], "lo2": [dates[l + spacing], dates[last]]}
+                 "lo1": [dates[l], dates[l]], "lo2": [dates[l + lo_gap], dates[last]]}
             ch = channel(rows, a, contact_rules)
-            if not ch or not ch["channel_width_valid"] or not ch["lo_now"] > 0:
+            if not ch or not ch["channel_width_valid"] or not ch["lo_now"] > 0 or ch.get("channel_reset"):
                 continue
             short = max(0, 12 - (last - min(h, l))) * 0.05      # 12봉보다 짧은 선은 감점
             w = (ch["up_now"] - ch["lo_now"]) / px                # 11/28: 폭이 현재가의 40% 넘는 채널은 뒤로(AMD·MRVL 등 너무 벌어진 선)
@@ -333,7 +375,12 @@ def breakout_watch(ch: dict, px: float) -> bool:
             and px > ch["ma5"] and abs(ch["up_now"] / px - 1) <= 0.03)
 
 
+RESET_STATE = "채널 재설정 필요"
+
+
 def state(ch: dict, px: float, live: bool) -> str:
+    if ch.get("channel_reset"):
+        return RESET_STATE
     if ch.get("channel_width_valid") is False:
         return "채널선 교차·재확인"
     if ch.get("channel_valid") is False:
@@ -1230,6 +1277,7 @@ def build(now: datetime | None = None) -> dict:
             if len(chan_items) > 1 and g["cc"] != "kr_index":
                 grp["sector_view"] = sector_view(chan_items)
             groups.append(grp)
+    attach_leveraged(groups, c.get("leveraged") or {}, {code for g in c["groups"] if g.get("inverse") for code, _ in g["items"]})
     if events:
         hist = (hist + events)[-60:]
     import hashlib
@@ -1238,6 +1286,29 @@ def build(now: datetime | None = None) -> dict:
     at = log.get("at") if log.get("fp") == fp and log.get("at") else int(now.timestamp() * 1000)   # 내용이 같으면 시각도 그대로(주말에 매분 올리지 않게)
     _save(LOG, {"contact_policy": contact_policy, "last": prev, "events": hist, "fp": fp, "at": at, "signals": signals, "watch_signals": watch_signals, "resists": resists})
     return {"at": at, **body, "errs": ERRS[:20]}
+
+
+def attach_leveraged(groups: list[dict], cfg: dict, inverse: set | None = None) -> None:
+    """11/30 티켓: 레버리지·인버스 ETF 카드에 기초자산 채널(사이트에 있는 종목만)과 전저점·전고점 수평선(swing)을 함께 싣는다.
+    채널 재설정 필요(쐐기·확산) 종목도 선 대신 볼 전저점·전고점(swing)을 싣는다.
+    channels.json "leveraged" = {코드: 기초자산 코드 | {"code", "note"} | null}. 표시용 — long_core 판정 경로(chan 매핑)는 그대로."""
+    by = {it["code"]: (g, it) for g in groups for it in g["items"]}
+    for g, it in by.values():
+        if not it.get("ipo") and it.get("rows") and (it["code"] in cfg or it.get("channel_reset")):
+            it["swing"] = swing_levels(it["rows"])
+    for code, spec in cfg.items():
+        g, it = by.get(code) or (None, None)
+        if code.startswith("_") or not it or it.get("ipo"):
+            continue
+        lev = {"inverse": code in (inverse or set())}
+        ref = spec.get("code") if isinstance(spec, dict) else spec
+        _, b = by.get(ref) or (None, None) if ref else (None, None)
+        if b and not b.get("ipo"):
+            lev["base"] = {k: b.get(k) for k in ("code", "name", "state", "px", "up_now", "lo_now", "channel_valid", "channel_reset",
+                                                   "reset_why", "stage", "day")}
+            if isinstance(spec, dict) and spec.get("note"):
+                lev["base"]["note"] = spec["note"]
+        it["lev"] = lev
 
 
 def jp_daily_stale(last_day: str, now: datetime) -> bool:
