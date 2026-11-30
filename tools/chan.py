@@ -270,7 +270,8 @@ def stage(rows: list[list], ch: dict, px: float) -> dict:
     1단계 = 채널 상단 +1% 종가 돌파 + 5일선 위(하락 채널 탈출, 선이 내려와 생긴 돌파를 5일선으로 거름)
     2단계 = 1단계 + (저점 적삼병: 최근 3봉 연속 양봉·종가 상승·3봉 저점이 직전 20봉 저점 +5% 안
                      · 20일선 위 · 돌파 후 눌림이 상단선(이제 지지) 위에서 버티고 오늘 상승) 중 하나
-    3단계 = 1단계 + 전고점(수평 저항) 위 — 상승 전환 확정. 채널 미검증·5일선 없음이면 0."""
+    3단계 = 1단계 + 가장 최근 고점(스윙 고점) 위 — 상승 전환 확정(운영자 11/30: 코스닥150 은 11/13 고점을 11/27·11/30 에
+           1차 돌파 = 3단계, 그 위 10/28 고점은 '다음 저항(2차)'). 채널 미검증·5일선 없음이면 0."""
     out = {"stage": 0, "stage_why": []}
     up, ma5, su = ch.get("up_now"), ch.get("ma5"), ch.get("su") or 0.0
     n = len(rows) - 1
@@ -294,10 +295,28 @@ def stage(rows: list[list], ch: dict, px: float) -> dict:
     if brk is not None and px > closes[n - 1] and any(
             rows[j][3] <= line(j) * 1.01 and closes[j] >= line(j) for j in range(brk + 1, n)):
         why2.append("돌파 후 눌림 지지·재상승")
+    last_hi = last_swing_high(rows)
+    lv = 3 if (last_hi is None or px > last_hi[1]) else 2 if why2 else 1
+    why = ["채널 상단 +1% 돌파·5일선 위"] + why2
+    if lv == 3:
+        why.append(f"직전 고점 {rows[last_hi[0]][0]} 돌파" if last_hi else "위 고점 없음")
     res = ch.get("res_h")
-    lv = 3 if (not res or px > res) else 2 if why2 else 1
-    why = ["채널 상단 +1% 돌파·5일선 위"] + why2 + (["전고점 돌파" if res else "위 전고점 없음"] if lv == 3 else [])
-    return {"stage": lv, "stage_why": why}
+    nxt = {"stage_next": round(res, 4), "stage_next_day": ch.get("res_day")} if lv == 3 and res and res > px else {}
+    return {"stage": lv, "stage_why": why, **nxt}
+
+
+def last_swing_high(rows: list[list], k: int = 3) -> tuple[int, float] | None:
+    """가장 최근 스윙 고점(좌우 k봉보다 높음, levels 와 같은 규칙 · 최근 80봉 · 마지막 2봉 제외)."""
+    n = len(rows)
+    for i in range(n - 3, max(0, n - 80) + k - 1, -1):
+        win = [j for j in range(i - k, min(n - 1, i + k) + 1) if j != i]
+        if all(rows[j][2] <= rows[i][2] for j in win):
+            return i, rows[i][2]
+    lo = max(0, n - 80)                                      # 스윙 고점이 없으면(계속 하락) 구간 최고가 = 왼쪽 위 고점
+    if n - 2 <= lo:
+        return None
+    i = max(range(lo, n - 2), key=lambda j: rows[j][2])
+    return i, rows[i][2]
 
 
 def breakout_watch(ch: dict, px: float) -> bool:

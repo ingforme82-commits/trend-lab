@@ -1360,15 +1360,31 @@
     let brk = null;
     for (let i = Math.max(1, n - 10); i < n; i++) if (cl[i] >= line(i) * 1.01 && cl[i - 1] < line(i - 1) * 1.01) brk = i;
     if (brk != null && px > cl[n - 1]) for (let j = brk + 1; j < n; j++) if (rows[j][3] <= line(j) * 1.01 && cl[j] >= line(j)) { why2.push("돌파 후 눌림 지지·재상승"); break; }
-    const lv = !it.res_h || px > it.res_h ? 3 : why2.length ? 2 : 1;
-    return {stage: lv, why: ["채널 상단 +1% 돌파·5일선 위", ...why2, ...(lv === 3 ? [it.res_h ? "전고점 돌파" : "위 전고점 없음"] : [])]};
+    let hi = null;                                             // 가장 최근 스윙 고점(chan.py last_swing_high 와 같은 규칙)
+    for (let i = rows.length - 3; i >= Math.max(0, rows.length - 80) + 3 && hi == null; i--) {
+      let ok = true;
+      for (let j = i - 3; j <= Math.min(rows.length - 1, i + 3); j++) if (j !== i && rows[j][2] > rows[i][2]) { ok = false; break; }
+      if (ok) hi = i;
+    }
+    if (hi == null && rows.length - 2 > Math.max(0, rows.length - 80)) {   // 스윙 고점이 없으면 구간 최고가(chan.py 와 같음)
+      hi = Math.max(0, rows.length - 80);
+      for (let j = hi; j < rows.length - 2; j++) if (rows[j][2] > rows[hi][2]) hi = j;
+    }
+    const lv = hi == null || px > rows[hi][2] ? 3 : why2.length ? 2 : 1;
+    const why = ["채널 상단 +1% 돌파·5일선 위", ...why2, ...(lv === 3 ? [hi != null ? `직전 고점 ${rows[hi][0]} 돌파` : "위 고점 없음"] : [])];
+    return {stage: lv, why, next: lv === 3 && it.res_h > px ? it.res_h : null, nextDay: it.res_day};
   }
   function chSigNow(it, cc, now) {
     const rows = it.rows || [], n = rows.length;
     if (it.stale || n < 6 || !(it.px > 0)) return null;
     const phase = chPhase(it, cc, now), sig = (tone, base) => ({tone, base, phase, label: phase + " · " + base});
     const stg = chStage(it);
-    if (stg.stage) return {...sig(["", "s1", "s2", "up"][stg.stage], CH_STAGE[stg.stage] + (it.live ? "(종가 확인 전)" : "")), why: stg.why};
+    if (stg.stage) {
+      // 11/30 운영자: 직전 고점을 넘고 위에 더 높은 고점이 남아 있으면 '2차 상승 중'(다음 저항까지)
+      const base = stg.next ? `3단계 · 2차 상승 중 → ${chFmt(cc, stg.next)}` : CH_STAGE[stg.stage];
+      return {...sig(["", "s1", "s2", "up"][stg.stage], base + (it.live ? "(종가 확인 전)" : "")),
+        why: [...stg.why, ...(stg.next ? [`다음 저항 ${stg.nextDay || ""} ${chFmt(cc, stg.next)}`] : [])]};
+    }
     if (it.state === "하단 이탈") return sig("dn", "하락 시그널 · 채널 하단 이탈");
     if (it.channel_valid === false || !(it.ma5 > 0)) return null;
     const cl = chCl(it), ma5p = cl.slice(-6, -1).reduce((a, b) => a + b, 0) / 5, pc = cl[n - 2], h = rows[n - 1][2], open = rows[n - 1][1];
@@ -1499,7 +1515,7 @@
         const cx = chCloseExt(regular, it, units) || {cells: "", notes: ""};
         // 11/28 운영자 "전에 했던 방식": ① 종목명 + 상태 색 네모 ② 종가 두 칸 나란히 ③ 현재가·등락 따로 한 줄 크게
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
-          <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b><span class="ch-st s-${CH_ST[it.state] || "in"}">${esc(it.state)}</span>${sgNow ? `<span class="ch-sg ${sgNow.tone}"${sgNow.why ? ` title="${esc(sgNow.why.join(" · "))}"` : ""}>${({up: "▲", s2: "▲", s1: "▲", dn: "▼", wk: "△"})[sgNow.tone]} ${esc(sgNow.label)}</span>${sgNow.why ? `<small class="ch-why">${esc(sgNow.why.join(" · "))}</small>` : ""}` : ""}</div>
+          <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow ? `<span class="ch-sg ${sgNow.tone}" title="${esc([it.state, ...(sgNow.why || [])].join(" · "))}">${({up: "▲", s2: "▲", s1: "▲", dn: "▼", wk: "△"})[sgNow.tone]} ${esc(sgNow.label)}</span>` : `<span class="ch-st s-${CH_ST[it.state] || "in"}">${esc(it.state)}</span>`}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${k}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span><small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" : ""}</small></div>
           ${chLvLine(it, units, horizontal)}${cx.notes}${chChart(it, units, sgNow, horizontal)}</article>`;
       });

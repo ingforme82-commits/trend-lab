@@ -25,12 +25,17 @@ class StageTests(unittest.TestCase):
     def test_stage1_2_3(self):
         closes = [110 - i for i in range(27)] + [84, 83]                    # 하락 후 끝 2봉
         r = rows_from(closes)
-        self.assertEqual(stage(r, self.ch(80, 82, res=95), 83)["stage"], 1)  # 20일선 아래·적삼병 아님
-        r2 = rows_from([100.0] * 20 + [101, 102, 103])
-        s2 = stage(r2, self.ch(95, 100, res=120), 103)
+        self.assertEqual(stage(r, self.ch(80, 82, res=95), 83)["stage"], 1)  # 20일선 아래·적삼병 아님·직전 고점 아래
+        # 직전 고점 110(5번째 봉) 아래에서 20일선 위 = 2단계
+        base = [100.0 - i * 0.5 for i in range(5)] + [100, 103, 110, 103, 100] + [99 - 0.1 * i for i in range(15)] + [98.5, 99.5, 101]
+        r2 = rows_from(base)
+        s2 = stage(r2, self.ch(95, 99, res=110), 101)
         self.assertEqual(s2["stage"], 2)
         self.assertIn("20일선 위", s2["stage_why"])
-        self.assertEqual(stage(r2, self.ch(95, 100, res=None), 103)["stage"], 3)
+        # 직전 고점 돌파 = 3단계, 위에 더 높은 고점(res)이 남으면 '다음 저항'
+        s3 = stage(r2, self.ch(95, 99, res=120), 111)
+        self.assertEqual(s3["stage"], 3)
+        self.assertEqual(s3["stage_next"], 120)
 
     def test_invalid_channel_is_zero(self):
         r = rows_from([100.0] * 30)

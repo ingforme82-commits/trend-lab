@@ -1313,4 +1313,3 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 .ch-card.t-s1{border:2px solid #e8891c;border-left-width:6px}
 .ch-card.t-s2{border:2px solid color-mix(in srgb, var(--market-up) 65%, #fff);border-left-width:6px}
 .ch-chart .ch-mk.s1 text{fill:#e8891c} .ch-chart .ch-mk.s2 text{fill:color-mix(in srgb, var(--market-up) 65%, #fff)}
-.ch-top .ch-why{display:block;width:100%;font-size:11px;color:var(--sub);margin-top:2px}
