@@ -1093,7 +1093,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
 
 
 # 11/30 운영자: 지수(상해종합·항셍·VIX)는 통화가 아니라 포인트로 표시하고 가격제한폭을 따지지 않는다.
-POINT_CODES = {"000001.SS", "^HSI", "^VIX"}
+POINT_CODES = {"000001.SS", "^HSI", "^VIX", "^SOX"}   # ^SOX: 12/1 표시용 반도체 지수(코드명 SOX 아님 — long_core SOXL chan ["SOX",…] 이 켜지지 않게)
 
 
 def hk_code(code: str) -> bool:
@@ -1310,10 +1310,11 @@ def build(now: datetime | None = None) -> dict:
             items.append(it)
             key = f"{code}"
             was = prev.get(key) or {}
+            quiet = bool(g.get("display_only"))                   # 12/1 운영자 '추천대로': 표시용 그룹(^SOX)은 시그널·사건 기록 없음(판정·주문 재료 아님)
             stamp = f"{rows[-1][0]}"
-            if not index_stale and was.get("state") and was.get("state") != st:
+            if not quiet and not index_stale and was.get("state") and was.get("state") != st:
                 events.append({"ts": int(now.timestamp() * 1000), "code": code, "text": f"{name}: {was['state']} → {st} ({_fmt(fcc, px)}, 상단선 {_fmt(fcc, ch['up_now'])}, 5일선 {_fmt(fcc, ch['ma5'])})"})
-            if live and cd["kind"] in ("bigup", "bigdn", "hammer", "shoot", "doji") and was.get("shape") != f"{stamp}:{cd['kind']}":
+            if not quiet and live and cd["kind"] in ("bigup", "bigdn", "hammer", "shoot", "doji") and was.get("shape") != f"{stamp}:{cd['kind']}":
                 events.append({"ts": int(now.timestamp() * 1000), "code": code, "text": f"{name}: 오늘 캔들 {cd['name']} (시가 대비 {cd['vs_open']:+.2f}%, {_fmt(fcc, px)})"})
                 was = {**was, "shape": f"{stamp}:{cd['kind']}"}
             # 11/17 운영자: 오늘 봉이 5일선을 위로 넘으면 시그널(어제 종가는 어제까지 5일선 아래였을 때). 하루 한 번
@@ -1321,13 +1322,13 @@ def build(now: datetime | None = None) -> dict:
             ma5_prev = sum(closes[-6:-1]) / 5 if len(closes) >= 6 else None
             it["gap_low"] = round((ch["lo_now"] / px - 1) * 100, 2)             # 하락 추세 지속 시 다음 채널 지지선까지
             it["above_ma5"] = px > ch["ma5"]
-            if code != "NVDL" and live and ch["channel_valid"] and ma5_prev and pcu <= ma5_prev and px > ch["ma5"] and was.get("ma5sig") != stamp:
+            if not quiet and code != "NVDL" and live and ch["channel_valid"] and ma5_prev and pcu <= ma5_prev and px > ch["ma5"] and was.get("ma5sig") != stamp:
                 sig = {"ts": int(now.timestamp() * 1000), "day": stamp, "code": code, "name": name, "cc": g["cc"], "contact_policy": contact_policy,
                        "text": _josa(f"📐 5일선 돌파 시그널 — {name} {_fmt(fcc, px)}가 5일선 {_fmt(fcc, ch['ma5'])} 위로 (어제 {_fmt(fcc, pcu)}는 5일선 아래) · 채널 상단선 {_fmt(fcc, ch['up_now'])}까지 {((ch['up_now'] / px - 1) * 100):+.1f}%")}
                 signals.append(sig)
                 events.append({"ts": sig["ts"], "code": code, "text": sig["text"]})
                 was = {**was, "ma5sig": stamp}
-            if live and not it.get("stale") and breakout_watch(it, px) and was.get("watch_day") != stamp:
+            if not quiet and live and not it.get("stale") and breakout_watch(it, px) and was.get("watch_day") != stamp:
                 gap = (it["up_now"] / px - 1) * 100
                 watch_signals.append({"ts": int(now.timestamp() * 1000), "day": stamp, "code": code,
                                       "name": name, "cc": g["cc"], "contact_policy": contact_policy,
@@ -1335,7 +1336,7 @@ def build(now: datetime | None = None) -> dict:
                 was = {**was, "watch_day": stamp}
             # 11/18 운영자 전략 '5일선 저항 시 매도·돌파 시 매수' — 저항 = 어제 5일선 아래, 오늘 고가가 5일선에 닿은 뒤 현재가가 5일선 0.3% 넘게 아래.
             # 사실만 기록하고 주문용 signals 에는 넣지 않는다(자동 주문 경로와 분리). 하루 한 번
-            if live and ch["channel_valid"] and ma5_prev and pcu <= ma5_prev and h >= ch["ma5"] and px < ch["ma5"] * 0.997 and was.get("ma5res") != stamp:
+            if not quiet and live and ch["channel_valid"] and ma5_prev and pcu <= ma5_prev and h >= ch["ma5"] and px < ch["ma5"] * 0.997 and was.get("ma5res") != stamp:
                 rs = {"ts": int(now.timestamp() * 1000), "day": stamp, "code": code, "name": name, "cc": g["cc"], "contact_policy": contact_policy, "kind": "resist",
                       "text": f"📐 5일선 저항 — {name} 장중 고가 {_ro(_fmt(fcc, h))} 5일선 {_fmt(fcc, ch['ma5'])} 터치 후 현재 {_fmt(fcc, px)} (5일선 대비 {((px / ch['ma5'] - 1) * 100):+.1f}%)"}
                 resists.append(rs)
@@ -1351,7 +1352,7 @@ def build(now: datetime | None = None) -> dict:
             if not it.get("ipo"):
                 it["res_gap"] = round(res_gap(it, it["px"]), 2)
         if items:
-            grp = {"cc": g["cc"], "country": g["country"], "sector": g["sector"], "items": items}
+            grp = {"cc": g["cc"], "country": g["country"], "sector": g["sector"], "items": items, **({"display_only": True} if g.get("display_only") else {})}
             if len(chan_items) > 1 and g["cc"] != "kr_index":
                 grp["sector_view"] = sector_view(chan_items)
             groups.append(grp)
@@ -1369,7 +1370,8 @@ def build(now: datetime | None = None) -> dict:
 def attach_leveraged(groups: list[dict], cfg: dict, inverse: set | None = None) -> None:
     """11/30 티켓: 레버리지·인버스 ETF 카드에 기초자산 채널(사이트에 있는 종목만)과 전저점·전고점 수평선(swing)을 함께 싣는다.
     채널 재설정 필요(쐐기·확산) 종목도 선 대신 볼 전저점·전고점(swing)을 싣는다.
-    channels.json "leveraged" = {코드: 기초자산 코드 | {"code", "note"} | null}. 표시용 — long_core 판정 경로(chan 매핑)는 그대로."""
+    channels.json "leveraged" = {코드: 기초자산 코드 | {"code", "note", "also"} | null}. 표시용 — long_core 판정 경로(chan 매핑)는 그대로.
+    12/1 운영자 '추천대로'(CIO 미국 숏 정비): 인버스 카드의 주 판정 = 기초 채널 거울(반대 방향). "also" = 함께 보여 줄 기초(SKDD 의 000660 종가)."""
     by = {it["code"]: (g, it) for g in groups for it in g["items"]}
     for g, it in by.values():
         if not it.get("ipo") and it.get("rows") and (it["code"] in cfg or it.get("channel_reset")):
@@ -1386,6 +1388,10 @@ def attach_leveraged(groups: list[dict], cfg: dict, inverse: set | None = None) 
                                                    "reset_why", "stage", "day")}
             if isinstance(spec, dict) and spec.get("note"):
                 lev["base"]["note"] = spec["note"]
+        also = spec.get("also") if isinstance(spec, dict) else None
+        _, a = by.get(also) or (None, None) if also else (None, None)
+        if a and not a.get("ipo"):
+            lev["also"] = {k: a.get(k) for k in ("code", "name", "state", "px", "chg", "day", "live")}
         it["lev"] = lev
 
 

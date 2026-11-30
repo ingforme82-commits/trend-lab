@@ -281,6 +281,30 @@ class ChannelResetTest(unittest.TestCase):
         self.assertNotIn("base", groups[1]["items"][1]["lev"])
         self.assertNotIn("lev", base)
 
+    def test_inverse_mirror_1201(self):
+        """12/1 운영자 '추천대로'(CIO 미국 숏 정비): SOXS 기초 = NVDA, SKDD = SKHY 장중 + 000660 함께 보기, SOX 지수는 '^SOX' 표시용."""
+        import json
+        from pathlib import Path
+        from chan import attach_leveraged
+        c = json.loads((Path(__file__).resolve().parents[1] / "data" / "channels.json").read_text(encoding="utf-8"))
+        lev = c["leveraged"]
+        self.assertEqual(lev["SOXS"]["code"], "NVDA")
+        self.assertEqual(lev["NVDQ"], "NVDA")
+        self.assertEqual((lev["SKDD"]["code"], lev["SKDD"]["also"]), ("SKHY", "000660"))
+        self.assertEqual(lev["SQQQ"]["code"], "NQ=F")
+        codes = {code for g in c["groups"] for code, _ in g["items"]}
+        self.assertIn("^SOX", codes)
+        self.assertNotIn("SOX", codes)                       # 'SOX' 로 넣으면 long_core SOXL chan ["SOX","SOXL"] 이 켜져 운영자 결정 ①이 뒤집힘
+        self.assertTrue(all(g.get("display_only") for g in c["groups"] if any(code == "^SOX" for code, _ in g["items"])))
+        skhy = {"code": "SKHY", "name": "SK하이닉스 ADR", "state": "채널 돌파", "px": 128.4, "up_now": 121.5, "lo_now": 108.5}
+        hynix = {"code": "000660", "name": "SK하이닉스", "state": "채널 돌파", "px": 1249000, "chg": 1.2, "day": "11/28"}
+        skdd = {"code": "SKDD", "rows": [], "channel_reset": True}
+        attach_leveraged([{"items": [skhy, hynix]}, {"items": [skdd]}], {"SKDD": lev["SKDD"]}, {"SKDD"})
+        self.assertTrue(skdd["lev"]["inverse"])
+        self.assertEqual(skdd["lev"]["base"]["code"], "SKHY")
+        self.assertEqual(skdd["lev"]["also"]["code"], "000660")
+        self.assertEqual(skdd["lev"]["also"]["px"], 1249000)
+
 
 class OddBarTest(unittest.TestCase):
     """11/30 2차(티켓 dev-20261130-2300): 대만 11/24 상한가 고정봉 같은 비정상 봉은 기준점·접촉 후보에서 뺀다."""
