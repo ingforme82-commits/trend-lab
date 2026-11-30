@@ -36,20 +36,23 @@ ASSETS = [
     # 11/20 운영자 "금리·달러 영향 더 잘": 24시간 실측(10분 최대 DXY 0.098%·10년물 2.3bp)보다 기준이 커서 하루 0건이던 문제 → 분포 상위 1% 수준으로
     ("US10Y", "미 10년물 금리", "yf", "^TNX", "bp", 2.5, ("연준·금리", "중동·유가")),
     ("DXY", "달러인덱스", "yf", "DX-Y.NYB", "pct", 0.08, ("연준·금리", "환율", "중동·유가")),
+    # 11/30 운영자 "속보 지수에서 VIX·비트코인·코스닥150 시세 뉴스": 카드 시계열만 → 변곡점 감지·속보 연결까지
+    ("VIX", "VIX", "yf", "^VIX", "pct", 3.0, ("지수", "연준·금리", "중동·유가", "러·우", "AI·빅테크")),
+    ("BTC", "비트코인", "hl", "BTC", "pct", 0.60, ("코인", "연준·금리")),
+    ("KQ150", "코스닥150", "kw", "150", "pct", 0.60, ("한국", "반도체", "지수", "2차전지", "바이오", "AI·빅테크")),
 ]
 # 11/28 운영자 "추천대로": 화면 카드용 시계열만(변곡점 감지·속보 연결 안 함) — 원/달러(하이퍼리퀴드 xyz:KRW 는 봉 없음)·엔비디아·SK하이닉스 24시간
 SERIES_ONLY = [
     ("USDKRW", "원/달러", "yf", "KRW=X", "pct", 0, ()),
-    # 11/28 운영자: 엔비디아·하이닉스 카드 대신 지수 — VIX(미국 정규장만)·비트코인(24시간)·코스닥150(한국 정규장, 키움 업종 150)
-    ("VIX", "VIX", "yf", "^VIX", "pct", 0, ()),
-    ("BTC", "비트코인", "hl", "BTC", "pct", 0, ()),
-    ("KQ150", "코스닥150", "kw", "150", "pct", 0, ()),
     ("HSI", "항셍지수", "yf", "^HSI", "pct", 0, ()),          # 11/28 운영자: 중국·홍콩 지수 뉴스 반응
     ("CSI300", "CSI300", "yf", "000300.SS", "pct", 0, ()),
 ]
 WIN = 10            # 분
 TREND_1H = {"WTI": 1.0, "BRENT": 1.0}   # 60분 변화가 이 % 이상이면 평소 폭과 상관없이 변곡점(운영자 기준: 유가는 1%만 변해도)
-US_A, KR_A = {"NQ", "SP"}, {"K200", "KOSPI", "KOSDAQ"}
+US_A, KR_A = {"NQ", "SP", "VIX"}, {"K200", "KOSPI", "KOSDAQ", "KQ150"}
+# 네이버가 지수를 주지 않는 경우(코스닥150) 지수를 따라가는 ETF 1분봉으로 대신한다 — 키움 IP 미등록 서버용
+NAVER_PROXY = {"KQ150": "item/229200"}            # KODEX 코스닥150
+LAST_SESSION = {"VIX"}                            # 미국장이 닫힌 주말·한국 낮에는 직전 거래일 시계열을 카드에 그대로 둔다
 KR_GLOBAL_TAGS = {"반도체", "연준·금리", "AI·빅테크"}   # 코스피200에 붙여도 되는 미국 뉴스 분야(한국 뉴스보다 낮은 순위)
 US_RX = re.compile(r"미국|나스닥|S&P|다우|뉴욕|월가|연준|파월|엔비디아|브로드컴|인텔|AMD|마이크론|테슬라|애플|오클로|뉴스케일|"
                    r"\$[A-Z]{1,5}\b|Nasdaq|Wall Street|\bFed\b|NYSE")
@@ -79,7 +82,7 @@ def session_of(code: str, ts: int) -> str:
         if (k.weekday() < 5 and km >= 18 * 60) or (k.weekday() in (1, 2, 3, 4, 5) and km < 5 * 60):
             return "야간선물 시간"
         return "장외(24시간 지수)"
-    if code in ("KOSPI", "KOSDAQ"):
+    if code in ("KOSPI", "KOSDAQ", "KQ150"):
         return "정규장"
     if code in US_A:
         n = datetime.fromtimestamp(ts / 1000, ZoneInfo("America/New_York"))
@@ -91,7 +94,7 @@ def session_of(code: str, ts: int) -> str:
         if n.weekday() < 5 and 16 * 60 <= nm < 20 * 60:
             return "애프터마켓"
         return "선물 야간(24시간)"
-    return "24시간" if code in ("WTI", "BRENT", "GOLD") else ""
+    return "24시간" if code in ("WTI", "BRENT", "GOLD", "BTC") else ""
 
 
 def us_open_gap(ts: int) -> int | None:
@@ -165,6 +168,8 @@ def _post(body: dict):
 
 
 def fetch(asset) -> list[tuple[int, float]]:
+    """최근 24시간 1분봉. LAST_SESSION 자산은 24시간 안에 값이 없으면 마지막 체결 기준 24시간(카드 표시용,
+    오래된 구간의 변곡점은 analyze 에서 버린다)."""
     code, _, src, sym, *_ = asset
     now = int(datetime.now(timezone.utc).timestamp() * 1000)
     try:
@@ -181,7 +186,10 @@ def fetch(asset) -> list[tuple[int, float]]:
         rows = [(t * 1000, c) for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if c]
         if code == "US10Y":
             rows = _merge_hist(rows, _load_us10y())
-        return [x for x in rows if x[0] >= now - 24 * 3600_000]
+        recent = [x for x in rows if x[0] >= now - 24 * 3600_000]
+        if not recent and code in LAST_SESSION and rows:
+            return [x for x in rows if x[0] >= rows[-1][0] - 24 * 3600_000]
+        return recent
     except Exception:  # noqa: BLE001
         return []
 
@@ -192,7 +200,8 @@ def naver_index_minutes(code: str) -> list[tuple[int, float]]:
     from zoneinfo import ZoneInfo
     kst = ZoneInfo("Asia/Seoul")
     now = datetime.now(kst)
-    u = (f"https://api.stock.naver.com/chart/domestic/index/{code}/minute?startDateTime={(now - timedelta(days=4)):%Y%m%d}0800"
+    path = NAVER_PROXY.get(code, f"index/{code}")
+    u = (f"https://api.stock.naver.com/chart/domestic/{path}/minute?startDateTime={(now - timedelta(days=4)):%Y%m%d}0800"
          f"&endDateTime={now:%Y%m%d%H%M}")
     try:
         d = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=10).read())
@@ -385,6 +394,8 @@ def drop_k200_dup(moves: list[dict]) -> list[dict]:
 
 
 def _move_between(rows, t0, t1, unit):
+    if not rows or rows[-1][0] < t0 - 30 * 60_000:      # 그 구간에 시세가 없던 자산(휴장 중인 VIX 등)은 0%로 보이지 않게 뺀다
+        return None
     a = next((c for t, c in reversed(rows) if t <= t0), None)
     b = next((c for t, c in reversed(rows) if t <= t1), None)
     return round(_chg(a, b, unit), 2) if a and b else None
@@ -398,7 +409,8 @@ def analyze(items: list[dict]) -> tuple[list[dict], dict]:
         rows = data[a[0]]
         moves += merge_moves(detect(a, rows) + cumulative_moves(a, rows))
         moves += level_cross(a[0], a[1], a[4], data[a[0]])   # 주요 가격대 돌파(예: WTI $85)
-    moves = drop_k200_dup(moves)
+    fresh = int(datetime.now(timezone.utc).timestamp() * 1000) - 24 * 3600_000
+    moves = [m for m in drop_k200_dup(moves) if m["asset"] not in LAST_SESSION or m["end"] >= fresh]     # 직전 거래일 시계열(VIX 휴장)로 만든 지난 변곡점 제외
     moves.sort(key=lambda m: -m["start"])
     for k, m in enumerate(moves):
         m["id"] = f'{m["asset"]}-{"L" if m.get("kind") == "level" else "C" if m.get("kind") == "cumulative" else ""}{m["start"] // 60000}'
