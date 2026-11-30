@@ -1039,18 +1039,7 @@
     const [, , h, l] = rows[n - 1];
     const up = lv.filter((x) => x[1] > px).sort((a, b) => a[1] - b[1])[0], dn = lv.filter((x) => x[1] <= px).sort((a, b) => b[1] - a[1])[0];
     const g = (x) => `<b>${x[0]} ${chFmt(cc, x[1])}</b> <small>${(x[1] / px - 1) * 100 > 0 ? "+" : ""}${((x[1] / px - 1) * 100).toFixed(1)}%</small>`;
-    return `<p class="ch-lv"><span>⬆ 위 저항 ${up ? g(up) : "<b>없음(최근 고점 위)</b>"}</span><span>⬇ 아래 지지 ${dn ? g(dn) : "<b>없음</b>"}</span>${horizontalLabel}</p>${okCh ? chShapeNote(it) : ""}`;
-  }
-  // 11/30 운영자 "채널은 평행이 좋다 · 평행이 잘 안 되는 경우는 따로 설명": 서버 chan.py channel_shape 결과
-  function chShapeNote(it) {
-    if (!it.shape || it.shape === "parallel" || !(it.width_ratio > 0)) return "";
-    const p = (v) => v == null ? "-" : `${v > 0 ? "+" : ""}${(+v).toFixed(2)}%`;
-    const w = Math.round(it.width_ratio * 100);
-    const slope = `상단선 하루 ${p(it.su_pct)} · 하단선 하루 ${p(it.sl_pct)}`;
-    const body = it.shape === "converging"
-      ? `수렴형 — 채널 폭이 시작 때의 ${w}%로 좁아졌습니다(${slope}). 두 선이 만나는 쪽으로 갈수록 작은 움직임에도 상단 돌파·하단 이탈이 잦아 신호가 약해집니다. 종가와 5일선으로 한 번 더 확인하세요.`
-      : `확산형 — 채널 폭이 시작 때의 ${w}%로 넓어졌습니다(${slope}). 변동성이 커지는 구간이라 상단까지 거리가 멀어 돌파 판단이 늦어지고, 하단 지지도 점점 멀어집니다.`;
-    return `<p class="ch-shape"><b>⚠️ 평행 채널 아님</b> ${body} <small>상단·하단을 각자 기준점 두 개로 그어 기울기가 다릅니다.</small></p>`;
+    return `<p class="ch-lv"><span>⬆ 위 저항 ${up ? g(up) : "<b>없음(최근 고점 위)</b>"}</span><span>⬇ 아래 지지 ${dn ? g(dn) : "<b>없음</b>"}</span>${horizontalLabel}</p>`;
   }
   // 11/20 운영자 "통합 종가로 하자 · KRX 종가도 따로 표시해 체크(종가가 지금은 기준가)": 5일선 = 통합(KRX+넥장 20시), 등락률 기준가 = KRX 종가
   // 11/21 운영자 "각 종목들 종가와 시간외 현재 시각 금액을 별도로 표시": 정규장 종가 줄 + 시간외(프리·애프터·넥장) 현재가·시각·종가 대비 따로
