@@ -1366,6 +1366,18 @@ def build(now: datetime | None = None) -> dict:
                 grp["sector_view"] = sector_view(chan_items)
             groups.append(grp)
     attach_leveraged(groups, c.get("leveraged") or {}, {code for g in c["groups"] if g.get("inverse") for code, _ in g["items"]})
+    try:                                                    # 12/1 운영자 'CIO 정한대로': 국내 장중 음봉 → 표시 단계 −1·그날 단계 매수 멈춤(intraday·stage_eff)
+        import intraday_dn
+        inv = {code for g in c["groups"] if g.get("inverse") for code, _ in g["items"]}
+        for g in groups:
+            g["inverse"] = any(it["code"] in inv for it in g["items"]) or None
+        dn_path = keystore.state_dir() / "intraday_dn.json"
+        intraday_dn.save(dn_path, intraday_dn.apply(groups, now, c, intraday_dn.load(dn_path)))
+        for g in groups:
+            if not g.get("inverse"):
+                g.pop("inverse", None)
+    except Exception as x:  # noqa: BLE001
+        ERRS.append(f"장중 음봉 판정 {type(x).__name__}")
     if events:
         hist = (hist + events)[-60:]
     import hashlib

@@ -1461,16 +1461,32 @@
     const why = ["채널 상단 +1% 돌파·5일선 위", ...why2, ...(lv === 3 ? [hi != null ? `직전 고점 ${rows[hi][0]} 돌파` : "위 고점 없음"] : [])];
     return {stage: lv, why, next: lv === 3 && it.res_h > px ? it.res_h : null, nextDay: it.res_day};
   }
+  // 서버 intraday(그날 카드 값)만 쓴다: 하향 중이면 그날 기준 단계 −1(바닥 1), 지금 채널 단계가 더 낮으면 그 값. 관찰 중·복귀는 글만 덧붙임
+  function chIntradayDn(it, stage) {
+    const d = it.intraday;
+    if (!d || d.day !== it.day || !d.state || d.state === "none") return null;
+    if (d.state === "lowered" && d.stage_base >= 1) {
+      const eff = Math.min(stage, Math.max(1, d.stage_base - 1));
+      return {state: "lowered", eff, label: d.why ? d.why.replace(/장중 \d단계/, `장중 ${eff}단계`) : `전일 ${d.stage_base}단계 → 오늘 장중 ${eff}단계`};
+    }
+    return {state: d.state, label: d.why || ""};
+  }
   function chSigNow(it, cc, now) {
     const rows = it.rows || [], n = rows.length;
     if (it.stale || n < 6 || !(it.px > 0)) return null;
     const phase = chPhase(it, cc, now), sig = (tone, base) => ({tone, base, phase, label: phase + " · " + base});
     const stg = chStage(it);
     if (stg.stage) {
+      // 12/1 운영자 'CIO 정한대로': 국내 장중 음봉(시가 −1%·10:00부터 30분 2회) → 표시 단계 −1(바닥 1, 하루 한 단계) — tools/intraday_dn.py 판정
+      const dn = chIntradayDn(it, stg.stage);
+      if (dn && dn.state === "lowered") {
+        return {...sig(["", "s1", "s2", "up"][dn.eff], dn.label), why: [dn.label, ...stg.why]};
+      }
       // 11/30 운영자: 직전 고점을 넘고 위에 더 높은 고점이 남아 있으면 '2차 상승 중'(다음 저항까지)
       const base = stg.next ? `3단계 · 2차 상승 중 → ${chFmt(cc, stg.next)}` : CH_STAGE[stg.stage];
-      return {...sig(["", "s1", "s2", "up"][stg.stage], base + (it.live ? "(종가 확인 전)" : "")),
-        why: [...stg.why, ...(stg.next ? [`다음 저항 ${stg.nextDay || ""} ${chFmt(cc, stg.next)}`] : [])]};
+      const tail = dn && dn.label ? " · " + dn.label : "";
+      return {...sig(["", "s1", "s2", "up"][stg.stage], base + (it.live ? "(종가 확인 전)" : "") + tail),
+        why: [...stg.why, ...(stg.next ? [`다음 저항 ${stg.nextDay || ""} ${chFmt(cc, stg.next)}`] : []), ...(tail ? [dn.label] : [])]};
     }
     if (it.state === "하단 이탈") return sig("dn", "하락 시그널 · 채널 하단 이탈");
     if (it.channel_valid === false || !(it.ma5 > 0)) return null;
