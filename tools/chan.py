@@ -515,11 +515,15 @@ def _nh_jp_daily(code: str, now: datetime) -> list[list]:
         raise ValueError(f"NH Japan daily bars insufficient: {len(rows)}")
     return [[datetime.strptime(r[0], "%Y%m%d").strftime("%m/%d"), *r[1:]] for r in rows[-90:]]
 
+JP_AT: dict[str, int] = {}                                 # 일본 NH 현재가 체결 시각(ms) — 카드 source_at
+
+
 def _nh_jp_bar(code: str, now: datetime, fallback: list[list]) -> list | None:
     """NH 일본 현재가를 오늘 일봉에 반영한다. 날짜/가격이 검증되지 않으면 일봉만 표시한다."""
     try:
         nh_quotes, keyfile, token = _nh_jp_client()
-        symbol = "JPN" + code.removesuffix(".T")
+        # 12/1 CTO: 'JPN6981' 은 IGW40019(종목코드 확인)로 거절 → 현재가도 일봉처럼 숫자 티커(6981). 마스터 GIC 'JPN6981' 은 웹소켓용
+        symbol = code.removesuffix(".T")
         response = nh_quotes.current_quote(symbol, token)
         if response.get("rsp_cd") == "IGW40043":
             token = nh_quotes.access_token(keyfile, force=True)
@@ -552,12 +556,15 @@ def _nh_jp_bar(code: str, now: datetime, fallback: list[list]) -> list | None:
             if minute < 9 * 60 or (minute > 11 * 60 + 30 and minute < 12 * 60 + 30) or minute > 15 * 60 + 30:
                 ERRS.append(f"{code} NH 체결 시각 확인")
                 return None
+            # NH 아시아 무료 시세는 15분 지연(12/1 09:17 KST 조회 → 체결 시각 09:02:26 JST). 화면에 체결 시각을 그대로 보인다
+            tk = now.astimezone(ZoneInfo("Asia/Tokyo"))
+            JP_AT[code] = int(tk.replace(hour=int(hhmmss[:2]), minute=int(hhmmss[2:4]), second=int(hhmmss[4:6]), microsecond=0).timestamp() * 1000)
         old = next((row for row in fallback if row[0] == now.astimezone(ZoneInfo("Asia/Tokyo")).strftime("%m/%d")), None)
         def field(*keys):
             return next((_n(q.get(key)) for key in keys if _n(q.get(key)) > 0), 0.0)
         op = field("open_prc", "open_price", "oprc") or (old[1] if old else px)
-        hi = field("high_prc", "high_price", "hgpr") or (old[2] if old else max(op, px))
-        lo = field("low_prc", "low_price", "lwpr") or (old[3] if old else min(op, px))
+        hi = field("high", "high_prc", "high_price", "hgpr") or (old[2] if old else max(op, px))
+        lo = field("low", "low_prc", "low_price", "lwpr") or (old[3] if old else min(op, px))
         return [now.astimezone(ZoneInfo("Asia/Tokyo")).strftime("%m/%d"), op, max(hi, px), min(lo, px), px]
     except Exception as error:  # noqa: BLE001
         ERRS.append(f"{code} NH 일본 현재가 {type(error).__name__}")
@@ -1238,7 +1245,9 @@ def build(now: datetime | None = None) -> dict:
             if odd_days:                                          # 11/30 2차: 화면·점검용 — 기준점·접촉에서 뺀 비정상 봉
                 it["odd_days"] = odd_days
             if g["cc"] == "jp":
-                it["source"] = "NH투자증권"
+                it["source"] = "NH투자증권 · 15분 지연"
+                if live and JP_AT.get(code):
+                    it["source_at"] = JP_AT[code]
                 it["base_day"] = rows[-2][0]
                 if market_stale:
                     it["stale_note"] = f"{it['day']} 기준 지난 값(최근 거래일 봉 없음)"

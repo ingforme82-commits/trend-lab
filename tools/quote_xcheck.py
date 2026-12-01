@@ -3,6 +3,8 @@
 운영자 11/18: "출처들 항상 크로스체크". (속보 문장 대조는 xcheck.py, 이 파일은 숫자 대조)
 - 0.5% 넘게 어긋나고 조회 시각 차이가 5분 안이면 '불일치', 시각 차이가 크면 '시차'(다른 시점끼리 비교하지 않음)
 - 한국 지수: TRL 전일 종가 ↔ ECOS 공식 종가(ECOS 는 하루 늦게 들어옴)
+- 아시아(12/1 dev-20261201-0920): 채널 목록의 일본·중국·홍콩 종목을 NH·한투(둘 다 무료 15분 지연)·야후와, 대만은 TWSE 공식 체결과 야후를 대조.
+  원천 체결 시각이 있는 쌍(NH·야후·TWSE)만 '시차' 판정, 한투 현재가는 시각이 없어 NH 와 가격만 대조(허용 1%). 장 중인 시장만 본다.
 결과: tools/quote_xcheck.log(한 줄 JSON) · --alert 이면 불일치를 tg_alert 개인 알림(같은 종목 하루 1번)
 """
 
@@ -73,6 +75,121 @@ def kr_rows(kr: dict, ser: dict) -> list[dict]:
     return out
 
 
+ASIA_TOL = 1.0                             # 15분 지연 소스끼리 몇 분 어긋난 스냅샷 → 1%
+ASIA_OPEN = {"jp": ("Asia/Tokyo", ((900, 1130), (1230, 1545))), "tw": ("Asia/Taipei", ((900, 1335),)),
+             "cn": ("Asia/Shanghai", ((930, 1145), (1300, 1615)))}   # 지연 15분을 감안해 마감 뒤 15분까지
+NH_KEYFILES = (r"D:\Desktop\NH.txt", str(Path.home() / ".nhplug" / ".env"))
+
+
+def _asia_open(cc: str, now: datetime | None = None) -> bool:
+    from zoneinfo import ZoneInfo
+    tz, spans = ASIA_OPEN[cc]
+    t = (now or datetime.now().astimezone()).astimezone(ZoneInfo(tz))
+    hm = t.hour * 100 + t.minute
+    return t.weekday() < 5 and any(a <= hm <= b for a, b in spans)
+
+
+def kis_excd(code: str) -> tuple[str, str] | None:
+    """야후 코드 → 한투 해외 (EXCD, SYMB). 지수(^)·대만은 없음."""
+    if code.endswith(".T"):
+        return "TSE", code[:-2]
+    if code.endswith(".HK"):
+        return "HKS", code[:-3].zfill(5)
+    if code.endswith(".SS"):
+        return "SHS", code[:-3]
+    if code.endswith(".SZ"):
+        return "SZS", code[:-3]
+    return None
+
+
+def nh_symbol(code: str) -> str | None:
+    """NH 해외 현재가 iem_cd = 숫자 티커(JPN·HKG 접두사는 IGW40019 거절, 12/1 확인). 홍콩은 5자리."""
+    x = kis_excd(code)
+    return x[1] if x else None
+
+
+def _yahoo_last(code: str) -> dict | None:
+    import urllib.parse
+    u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(code)}?range=1d&interval=1m"
+    m = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=10).read())["chart"]["result"][0]["meta"]
+    return {"px": float(m["regularMarketPrice"]), "at": int(m["regularMarketTime"]) * 1000} if m.get("regularMarketPrice") else None
+
+
+def _nh_asia(codes: list[str], tz_of: dict) -> dict:
+    import os
+    from zoneinfo import ZoneInfo
+    import nh_quotes
+    kf = next((Path(p) for p in (os.environ.get("NH_APP_KEY_FILE"), *NH_KEYFILES) if p and Path(p).is_file()), None)
+    if not kf:
+        return {}
+    tok, out = nh_quotes.access_token(kf), {}
+    for c in codes:
+        try:
+            r = nh_quotes.current_quote(nh_symbol(c), tok)
+            q = r.get("Output_0") or {}
+            d, t = str(q.get("trade_date") or ""), str(q.get("quote_time") or "").zfill(6)
+            if r.get("rsp_cd") == "00000" and float(q.get("trdprc") or 0) > 0 and len(d) == 8:
+                at = datetime.strptime(d + t, "%Y%m%d%H%M%S").replace(tzinfo=ZoneInfo(tz_of[c]))
+                out[c] = {"px": float(q["trdprc"]), "at": int(at.timestamp() * 1000)}
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(0.25)
+    return out
+
+
+def _twse(codes: list[str]) -> dict:
+    import urllib.parse
+    ch = "|".join(f"tse_{c[:-3]}.tw" for c in codes)
+    u = "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?" + urllib.parse.urlencode({"ex_ch": ch, "json": 1, "delay": 0})
+    rows = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=10).read()).get("msgArray", [])
+    out = {}
+    for q in rows:
+        try:
+            out[q["c"] + ".TW"] = {"px": float(q["z"]), "at": int(q["tlong"])}   # 체결 없으면 z='-' → 건너뜀
+        except (KeyError, ValueError, TypeError):
+            pass
+    return out
+
+
+def asia_rows(now: datetime | None = None) -> list[dict]:
+    """일본·중국·홍콩: NH ↔ 야후(시각 대조), NH ↔ 한투(가격만). 대만: TWSE ↔ 야후. 장 중인 시장만."""
+    conf = json.loads((HERE.parent / "data" / "channels.json").read_text(encoding="utf-8"))
+    tz = {"jp": "Asia/Tokyo", "cn": "Asia/Shanghai", "tw": "Asia/Taipei"}
+    codes = {c: g["cc"] for g in conf["groups"] if g.get("cc") in tz for c, _ in g["items"] if not c.startswith("^") and c != "000001.SS"}
+    live = {c: cc for c, cc in codes.items() if _asia_open(cc, now)}
+    nh_codes = [c for c, cc in live.items() if cc in ("jp", "cn")]
+    tz_of = {c: ("Asia/Hong_Kong" if c.endswith(".HK") else tz[live[c]]) for c in nh_codes}
+    nh = _nh_asia(nh_codes, tz_of) if nh_codes else {}
+    tw = [c for c, cc in live.items() if cc == "tw" and c.endswith(".TW")]
+    try:
+        tw_q = _twse(tw) if tw else {}
+    except Exception:  # noqa: BLE001
+        tw_q = {}
+    import kis
+    rows: list[dict] = []
+    for c in sorted(live):
+        try:
+            y = _yahoo_last(c)
+        except Exception:  # noqa: BLE001
+            y = None
+        base, src = (nh.get(c), "NH") if c in nh_codes else (tw_q.get(c), "TWSE")
+        if base and y:
+            rows.append({"item": c, "trl": base["px"], "trl_src": src, "src": "Yahoo", "v": y["px"], "dt_s": round(abs(base["at"] - y["at"]) / 1000),
+                         "res": judge(base["px"], y["px"], base["at"], y["at"], ASIA_TOL), "asia": True})
+        x = kis_excd(c)
+        if base and x and src == "NH":
+            o = kis.get("/uapi/overseas-price/v1/quotations/price", "HHDFS00000300", {"AUTH": "", "EXCD": x[0], "SYMB": x[1]}).get("output") or {}
+            try:
+                k = float(o.get("last") or 0)
+            except ValueError:
+                k = 0.0
+            if k:
+                rows.append({"item": c, "trl": base["px"], "trl_src": "NH", "src": "한투", "v": k,
+                             "res": "일치" if abs(base["px"] / k - 1) * 100 <= ASIA_TOL else "불일치", "asia": True})
+            time.sleep(0.3)
+    return rows
+
+
 def run(alert: bool = False) -> list[dict]:
     import finnhub
     trl = json.loads(urllib.request.urlopen(f"{NEWS}?t={int(time.time())}", timeout=20).read())
@@ -103,10 +220,14 @@ def run(alert: bool = False) -> list[dict]:
         rows += kr_rows(trl.get("kr") or {}, {n: ecos.series(n) for n in ("kospi", "kosdaq")})
     except Exception:  # noqa: BLE001
         pass
+    try:
+        rows += asia_rows()
+    except Exception:  # noqa: BLE001
+        pass
     rec = {"at": datetime.now().strftime("%Y-%m-%d %H:%M"), "trl_updated": trl.get("updated"), "rows": rows}
     with LOG.open("a", encoding="utf-8") as fp:
         fp.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    bad = [r for r in rows if r["res"] == "불일치"]
+    bad = [r for r in rows if r["res"] == "불일치" and r.get("src") != "한투"]   # 한투 현재가는 시각이 없어 기록만
     if alert and bad:
         try:
             import tg_alert
@@ -121,4 +242,4 @@ def run(alert: bool = False) -> list[dict]:
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     for r in run("--alert" in sys.argv):
-        print(f"{r['item']:<14} TRL {r['trl']:<10} {r['src']:<10} {r['v']:<10} {r['res']}  시각차 {r.get('dt_s', '-')}초")
+        print(f"{r['item']:<14} {r.get('trl_src', 'TRL')} {r['trl']:<10} {r['src']:<10} {r['v']:<10} {r['res']}  시각차 {r.get('dt_s', '-')}초")
