@@ -1062,7 +1062,10 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
                 lc[code]["interval"] = "1d"
             _save(LIVE, lc)
         except Exception:  # noqa: BLE001
-            live = le.get("bars") or [] if code != "SNDK" or le.get("interval") == "1d" else []
+            # 12/1 CTO: 조회 실패 때 오래된 저장본을 '지금 값'처럼 쓰지 않는다 — 5분 넘은 저장본은 버리고 일봉(지난 값 표시)으로
+            fresh = time.time() - le.get("t", 0) < 300
+            live = (le.get("bars") or []) if fresh and (code != "SNDK" or le.get("interval") == "1d") else []
+            ERRS.append(f"{code} 현재가 실패 → {'직전 저장본(5분 안)' if live else '일봉만'}")
     if code == "SNDK" and rows and live and not 0.4 <= live[-1][4] / rows[-1][4] <= 2.5:
         ERRS.append("SNDK 분할 가격 기준 불일치")
         live = []

@@ -280,6 +280,13 @@ def build() -> dict:
     order = list(S7)
     rows.sort(key=lambda r: order.index(r["code"]))
     ig, qg = cache.get("integ") or {}, cache.get("integ_kosdaq") or {}
+    turn = None
+    try:                                                     # 12/1 운영자: 외국인 순매도 전환(코스피 현물·K200 선물) — 새 집계 때만 판정
+        import frgn_turn
+        naver_today = ig.get("frgn") if str(ig.get("day", "")) == today.replace("-", "") else None
+        turn = frgn_turn.update(naver_today, now)
+    except Exception:  # noqa: BLE001
+        turn = None
     try:
         qd = (_get(f"{base}/index/KOSDAQ").get("datas") or [{}])[0]
     except Exception:  # noqa: BLE001
@@ -296,7 +303,7 @@ def build() -> dict:
             "kosdaq": {"px": qpx or None, "prev": qprev or None, "chg": round((qpx / qprev - 1) * 100, 2) if qprev else None,
                        **{k: qg.get(k) for k in ("ind", "frgn", "org")}, "flow_day": qg.get("day"),
                        "flow_at": int(qg.get("t", 0) * 1000) if qg.get("t") else None},
-            "s7": s, "rows": rows, "approx": not cache.get("tot")}
+            "s7": s, "rows": rows, "approx": not cache.get("tot"), **({"frgn_turn": turn} if turn else {})}
 
 
 if __name__ == "__main__":

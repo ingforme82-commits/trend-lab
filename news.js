@@ -880,10 +880,19 @@
   const sgE = (v) => v == null ? "-" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${eok(Math.abs(v))}`;
   // 운영자 11/17: 키움 장중 집계(est_kw)를 두 번째 증권사로 나란히 — 한투 추정이 없으면 키움 값을 본 값으로
   const kwSub = (r, k) => r.est_kw && r.est_kw[k] != null ? `<small class="fl-k">키움 ${sgE(r.est_kw[k])}</small>` : "";
-  const invCell = (r, k) => r.est ? (r.est[k] == null ? `<span class="dim">-</span><small class="fl-k">${k === "org" ? "기관 09:50~" : "집계 전"}</small>${kwSub(r, k)}`
-    : `${eokS(r.est[k])}<small class="fl-k">한투 추정 ${esc(r.est.round || "")}</small>${kwSub(r, k)}`)
+  // 12/1 운영자: 예정 시각이 아니라 한투 응답에 새 차수가 확인된 시각(round_at)으로 표시, 기관 첫 집계 전은 '미집계'
+  const invCell = (r, k) => r.est ? (r.est[k] == null ? `<span class="dim">미집계</span>${kwSub(r, k)}`
+    : `${eokS(r.est[k])}<small class="fl-k">한투 추정 ${esc(r.est.round || "")}${r.est.round_at ? ` · ${esc(r.est.round_at)} 확인` : ""}</small>${kwSub(r, k)}`)
     : r.est_kw && r.est_kw[k] != null ? `${eokS(r.est_kw[k])}<small class="fl-k">키움 장중 ${esc(r.est_kw.hm || "")}</small>` : r.inv ? eokS(r.inv[k]) : "-";
   const progCell = (r) => !r.prog ? '<span class="dim">-</span>' : `${eokS(r.prog.amt)}${r.prog.nxt != null && r.prog.krx != null ? `<small class="fl-k">KRX ${sgE(r.prog.krx)} · NXT ${sgE(r.prog.nxt)}</small>` : r.prog.nxt != null ? '<small class="fl-k">NXT 프리마켓</small>' : ""}`;
+  // 12/1 운영자: 외국인 순매도 전환(코스피 현물·K200 선물) — 새 집계(NH 시각)가 나왔을 때만 판정한 결과, 사실만
+  const frgnTurnRow = (ft) => {
+    if (!ft) return "";
+    const one = (m) => { if (!m || m.val == null) return ""; const ev = (m.events || []).slice(-1)[0];
+      return `${esc(m.name)} 외국인 ${sgE(m.val * 1e8)} <small>NH ${esc((m.hour || "").slice(0, 5))}</small>${ev ? ` <b class="${cls(ev.kind === "turn_sell" ? -1 : 1)}">${ev.kind === "turn_sell" ? "순매도 전환" : "순매수 전환"} ${esc(ev.hour.slice(0, 5))}</b>` : ""}`; };
+    const parts = [one(ft.kospi), one(ft.fut)].filter(Boolean);
+    return parts.length ? `<div><span>외국인 전환 <small>장중 잠정</small></span>${parts.join(" · ")}</div>` : "";
+  };
   const invSub = (rows, dd) => { const e = (rows.find((r) => r.est) || {}).est; return e ? `오늘 추정 ${e.round || ""}` : dd; };
   function flowTable(g, n, compact) {
     const rows = compact ? [...g.rows].sort((a, b) => (b.val || 0) - (a.val || 0)).slice(0, n) : sortRows(g.rows, "flow").slice(0, n);
@@ -1674,7 +1683,8 @@
         <div><span>S7 제외 코스피</span>${partial ? '<b class="dim">재검증 중</b>' : `${s.ex_chg != null ? pct(s.ex_chg) : "-"} ${pt(s.ex_pts)}`}</div>
         <div><span>상승·하락 종목</span><b>${k.up != null ? `${k.up} / ${k.dn}` : "-"}</b></div>
         <div><span>S7 기관 합계 <small>${orgBasis} · ${orgRows.length}/7종목</small></span>${eokS(orgToday)}</div>
-        <div><span>코스피 투자자 <small>${k.flow_day ? md(k.flow_day.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3")) : ""}</small></span>개인 ${ek(k.ind)} · 외국인 ${ek(k.frgn)} · 기관 ${ek(k.org)}</div>
+        <div><span>코스피 투자자 <small>${k.flow_day ? md(k.flow_day.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3")) : ""}${s7.open ? " · 장중 잠정" : ""}</small></span>개인 ${ek(k.ind)} · 외국인 ${ek(k.frgn)} · 기관 ${ek(k.org)}</div>
+        ${frgnTurnRow(s7.frgn_turn)}
         <div><span>코스닥 투자자 <small>${s7.kosdaq?.flow_day ? md(s7.kosdaq.flow_day.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3")) : ""}</small></span>${s7.kosdaq?.px ? `<b>${(+s7.kosdaq.px).toLocaleString("ko-KR", {minimumFractionDigits:2,maximumFractionDigits:2})}</b> ${pct(s7.kosdaq.chg)} · ` : ""}개인 ${ek(s7.kosdaq?.ind)} · 외국인 ${ek(s7.kosdaq?.frgn)} · 기관 ${ek(s7.kosdaq?.org)}</div>
         <div><span>프로그램 매매</span>차익 ${ek(k.arb)} · 비차익 ${ek(k.nonarb)} · 합계 ${ek(k.prog)}</div>
         ${futures.map((f) => `<div><span>${esc(f.name)}</span><b>${f.px.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}</b> ${f.chg == null ? "" : pct(f.chg)}${f.base ? ` <small>기준 ${esc(f.base)}</small>` : ""}</div>`).join("")}

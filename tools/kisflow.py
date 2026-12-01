@@ -1,10 +1,13 @@
 """📊 장중 수급(한투 Open API, 조회 전용) — 운영자 11/16: 08~09시는 종목별 프로그램으로 외국인 흐름을 가늠하고,
-09:20쯤 외국인·09:50쯤 기관 장중 추정(가집계)이 나오면 바로 TRL 수급에 반영한다.
+외국인·기관 장중 추정(가집계)은 한투 API 응답에 새 차수가 확인됐을 때 TRL 수급에 반영한다(예정 시각에 바꾸지 않음).
 
 - 프로그램(종목별): FHPPG04650101 program-trade-by-stock, 시장 'UN'(통합 = KRX + 넥스트레이드 08:00 프리마켓 포함)
   → 오늘 누적 순매수 금액(원)·수량·시각. 08:00~15:40 자주 보는 종목은 2분, 나머지는 10분마다(장 밖은 30분).
 - 외국인·기관 장중 추정(종목별): HHPTJ04160200 investor-trend-estimate → 가장 최근 차수의 추정 순매수 수량.
-  거래소·증권사 가집계는 대략 외국인 09:20~09:30, 기관 09:50~10:00부터 나오고 장중 몇 차례 갱신된다. 09:15~15:40 2분 반마다.
+  한투 공식 예제(examples_llm investor_trend_estimate) 입력 시각: 외국인 09:30·11:20·13:20·14:30 / 기관종합 10:00·11:20·13:20·14:30
+  (증권사 직원 집계·입력이라 당일 사정에 따라 달라질 수 있음). 12/1 실측: 2차(10:00 회차)에 외국인 값도 바뀜(한투 HTS 도움말의
+  10:00 외국인 갱신과 일치) — 차수별 처음 확인 시각은 캐시 rounds_seen 에 남긴다. 09:15~15:40 2분 반마다 조회.
+  기관 첫 집계 전(기관 값 0)은 '미집계', 장중 값은 '추정'(장 마감 뒤 확정치와 구분).
   금액 = 추정 수량 × 현재가(추정치). 장 마감 뒤 확정치는 네이버 investor-trend(flows.py)가 맡는다.
 - 사실 집계이며 매수·매도 권유가 아니다. 키·토큰은 출력하지 않는다(kis.py 가 조회 TR 만 허용).
 """
@@ -78,9 +81,9 @@ def merge(r: dict, kp: dict, ke: dict) -> None:
         r["prog"] = {**p, "amt5": (r.get("prog") or {}).get("amt5")}
     e = ke.get(r.get("code"))
     if e and r.get("px"):
-        # 0 은 '아직 집계 전'(기관은 09:50쯤부터) — 0억으로 보이지 않게 None
+        # 0 은 '아직 집계 전'(기관 첫 집계는 한투 예제상 10:00 회차, 실제는 응답 차수로 판단) — 0억으로 보이지 않게 None(화면 '미집계')
         r["est"] = {"round": e.get("round"), "frgn": e["frgn_q"] * r["px"] if e.get("frgn_q") else None,
-                    "org": e["org_q"] * r["px"] if e.get("org_q") else None}
+                    "org": e["org_q"] * r["px"] if e.get("org_q") else None, "round_at": e.get("round_at"), "kind": "추정"}
 
 
 # ── 수집 ──
@@ -150,14 +153,24 @@ def fetch(codes: list[str], hot: set[str] | None = None, now: datetime | None = 
         for x, v in ex.map(one_p, need_p):
             if v is not False:
                 c["prog"][x] = {**(v or {}), "day": today, "t": t, "none": v is None}
+        seen_all = c.get("rounds_seen") or {}
+        if seen_all.get("day") != today:
+            seen_all = {"day": today}
         for x, v in ex.map(one_e, need_e):
             if v is not False:
-                c["est"][x] = {**(v or {}), "day": today, "t": t, "none": v is None}
+                old = c["est"].get(x) or {}
+                seen = dict(old.get("seen") or {}) if old.get("day") == today else {}
+                if v and v.get("gb") and v["gb"] not in seen:         # 새 차수를 처음 확인한 시각(실측) — 화면은 이 시점에만 바뀜
+                    seen[v["gb"]] = now.strftime("%H:%M")
+                    seen_all.setdefault(v["gb"], now.strftime("%H:%M"))
+                c["est"][x] = {**(v or {}), "day": today, "t": t, "none": v is None, "seen": seen,
+                               **({"round_at": seen.get(v["gb"])} if v and v.get("gb") else {})}
+        c["rounds_seen"] = seen_all
     if need_p or need_e:
         _save(c)
     pick = lambda kind: {x: {k: v for k, v in e.items() if k not in ("t", "none")}   # noqa: E731
                          for x, e in c[kind].items() if e.get("day") == today and not e.get("none")}
-    return pick("prog"), pick("est")
+    return pick("prog"), {x: {k: v for k, v in e.items() if k != "seen"} for x, e in pick("est").items()}
 
 
 if __name__ == "__main__":

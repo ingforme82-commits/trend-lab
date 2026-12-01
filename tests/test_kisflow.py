@@ -37,7 +37,7 @@ class T(unittest.TestCase):
         r = {"code": "005930", "px": 200000, "prog": {"amt": 1, "amt5": 99}}
         merge(r, {"005930": {"amt": 5, "krx": 3, "nxt": 2}}, {"005930": {"round": "1차", "frgn_q": 10, "org_q": -5}})
         self.assertEqual(r["prog"]["amt5"], 99); self.assertEqual(r["prog"]["amt"], 5)
-        self.assertEqual(r["est"], {"round": "1차", "frgn": 2000000, "org": -1000000})
+        self.assertEqual(r["est"], {"round": "1차", "frgn": 2000000, "org": -1000000, "round_at": None, "kind": "추정"})
 
     def test_merge_org_not_yet(self):                      # 11/16 09:33 실측: 1차는 외국인만, 기관 000000000000000000
         e = parse_est({"output2": [{"bsop_hour_gb": "1", "frgn_fake_ntby_qty": "-00000000000564000",
