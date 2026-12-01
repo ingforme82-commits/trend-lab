@@ -935,7 +935,6 @@
   }
   /* ── 📐 추세 판단(운영자 11/17): 하락 채널 상단 돌파(+1%·5일선 위)가 진짜 반등 · 실시간 캔들 · 기록 ── */
   let chanOpen = null;
-  const CH_ST = {"돌파 확인": "ok", "돌파 시도(장중)": "try", "돌파 관찰·상단 근접": "near", "채널 위·5일선 아래": "warn", "채널 돌파·전고점 아래": "warn", "상단 근접": "near", "채널 안": "in", "하단 이탈": "bad", "채널 재설정 필요": "warn"};
   const CH_FLAG = {kr: "🇰🇷", kr_index: "🇰🇷", us: "🇺🇸", jp: "🇯🇵", tw: "🇹🇼", cn: "🇨🇳", vix: "⚠️", crypto: "₿"};
   const chFlag = (g) => g.country === "홍콩" ? "🇭🇰" : CH_FLAG[g.cc] || "";   // 11/30 운영자: 중국·홍콩 구분
   const chartPriceFormat = {
@@ -1023,14 +1022,9 @@
     }
     // 11/30 22시 운영자 "앤트로픽도 일봉상 볼 수 있게 · 색깔 단계 표시 동일 · 추세는 잡히면 표시": 단계 색은 다른 카드와 같은 체계(s1·s2·up),
     //  단계 판정 전이면 회색(wk). 채널·추세선은 일봉이 chan_min(20)개 모이면 서버가 채널 카드로 자동 전환 — 그 전엔 안내만.
-    const dn = Number.isFinite(it.daily_n) ? it.daily_n : (it.rows || []).length, need = it.chan_min || 20;
     const tone = it.stage ? ["", "s1", "s2", "up"][it.stage] : "wk";
-    const sgText = it.stage ? (it.stage_next ? `3단계 · 2차 상승 중 → ${chFmt(cc, it.stage_next)}` : CH_STAGE[it.stage])
-      : !(it.ma5 > 0) ? `판정 전 · 데이터 부족(일봉 ${dn}개)` : `판정 전 · ${[it.px > it.ma5 ? "" : "5일선 아래", it.px > it.ipo_px ? "" : "공모가 아래"].filter(Boolean).join("·") || "조건 미충족"}`;
-    const sgWhy = ["상장 초기 기준(채널 대신 공모가·5일선)", ...(it.stage_why || [])].join(" · ");
-    const trendNote = `<p class="ch-lv"><span class="ch-st s-in">추세 형성 전(일봉 ${dn}/${need})</span><small>채널·추세선은 일봉 ${need}개가 쌓이면 다른 종목과 같은 방식으로 표시</small></p>`;
     return `<article class="ch-card ch-ipo${it.stage ? " t-" + tone : ""}" data-viewport-key="channel:${esc(it.code)}">
-      <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b><span class="ch-sg ${tone}" title="${esc(sgWhy)}">${it.stage ? "▲" : "△"} ${esc(sgText)}</span></div>${summary}${refLine}${trendNote}${chIpoDaily(it, cc, it.stage ? tone : null)}
+      <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b></div>${summary}${refLine}${chIpoDaily(it, cc, it.stage ? tone : null)}
       <p class="ch-leg"><small class="ch-session">5분봉 · 한국시간 · 시간외는 음영</small></p>${graph}
       ${last ? `<p class="fine">마지막 봉 · ${sessions[last[5]] || "정규장"} · ${kstDay(last[0]).slice(5)} ${hm(last[0])} · ${chFmt(cc, last[4])} · ${esc(last[6] || "Yahoo Finance")}</p>` : ""}</article>`;
   }
@@ -1096,7 +1090,6 @@
     const g = (x) => `<b>${x[0]} ${chFmt(cc, x[1])}</b> <small>${(x[1] / px - 1) * 100 > 0 ? "+" : ""}${((x[1] / px - 1) * 100).toFixed(1)}%</small>`;
     return `<p class="ch-lv"><span>⬆ 위 저항 ${up ? g(up) : "<b>없음(최근 고점 위)</b>"}</span><span>⬇ 아래 지지 ${dn ? g(dn) : "<b>없음</b>"}</span>${horizontalLabel}</p>${chLevNote(it, cc)}`;
   }
-  const chStateLabel = (state) => state === "채널 재설정 필요" ? "" : state || "";
   // 레버리지·인버스 카드에 기초자산 채널·전저점·전고점 병기
   function chLevNote(it, cc) {
     const out = [];
@@ -1106,13 +1099,12 @@
       if (b) {
         const bu = /^KOS/.test(b.code) ? "kr_index" : /^\d{6}$/.test(b.code) ? "kr" : "us";
         const ok = b.channel_valid !== false && !b.channel_reset && b.up_now > 0 && b.lo_now > 0;
-        if (lv.inverse) out.push(`<span class="ch-st s-in">판정: 기초 ${esc(b.name || b.code)} 채널(반대 방향)</span><small>기초 상단 저항 = 인버스 확대 쪽 · 기초 하단 지지 = 인버스 축소 쪽 · ${it.channel_reset || it.channel_valid === false || it.channel_width_valid === false ? "자체 전저점·전고점만 표시" : "자체 채널은 참고"}</small>`);   // 12/1 운영자 '추천대로'(CIO 미국 숏 정비)
-        out.push(`<span>기초자산${lv.inverse ? "(반대 방향)" : ""} ${esc(b.name || b.code)}${b.note ? ` <small>(${esc(b.note)})</small>` : ""}${chStateLabel(b.state) ? ` · <b>${esc(chStateLabel(b.state))}</b>` : ""}${ok ? ` · 상단 ${chFmt(bu, b.up_now)} · 하단 ${chFmt(bu, b.lo_now)} · 현재 ${chFmt(bu, b.px)}` : ""}</span>`);
+        out.push(`<span>기초자산${lv.inverse ? "(반대 방향)" : ""} ${esc(b.name || b.code)}${b.note ? ` <small>(${esc(b.note)})</small>` : ""}${ok ? ` · 상단 ${chFmt(bu, b.up_now)} · 하단 ${chFmt(bu, b.lo_now)} · 현재 ${chFmt(bu, b.px)}` : ""}</span>`);
       } else out.push(`<span>기초자산 채널 <small>사이트에 없음 — 자체 선·전저점·전고점으로 봅니다</small></span>`);
       const a = lv.also;                                         // 12/1: SKDD = 장중 SKHY 거울 + 000660 종가 표시
       if (a && a.px > 0) {
         const au = /^\d{6}$/.test(a.code) ? "kr" : "us";
-        out.push(`<span>함께 보기 ${esc(a.name || a.code)}${chStateLabel(a.state) ? ` · <b>${esc(chStateLabel(a.state))}</b>` : ""} · ${a.live ? "현재" : "종가"} ${chFmt(au, a.px)}${a.chg != null ? ` <small>${a.chg > 0 ? "+" : ""}${(+a.chg).toFixed(2)}%</small>` : ""} <small>(표시만)</small></span>`);
+        out.push(`<span>함께 보기 ${esc(a.name || a.code)} · ${a.live ? "현재" : "종가"} ${chFmt(au, a.px)}${a.chg != null ? ` <small>${a.chg > 0 ? "+" : ""}${(+a.chg).toFixed(2)}%</small>` : ""} <small>(표시만)</small></span>`);
       }
     }
     if (sw) {
@@ -1403,15 +1395,6 @@
     if (Math.max(it.gap_next, it.res_h ? (it.res_h / px - 1) * 100 : -Infinity) <= 3) return "상단 근접";
     return "채널 안";
   }
-  // 11/19 운영자 "대장만 갈 수 없다": 섹터 돌파는 가장 약한 종목(채널 상단+1%·전고점 중 높은 쪽까지 가장 먼 종목)까지 돌파해야 인정
-  function chSector(its) {
-    const need = (it) => (Math.max(it.up_now * 1.01, it.ma5, it.res_h || 0) / it.px - 1) * 100;
-    const lag = its.reduce((a, b) => need(b) > need(a) ? b : a);
-    const ok = its.filter((it) => !it.stale && (it.state === "돌파 확인" || it.state === "돌파 시도(장중)")).length;
-    const all = ok === its.length, conf = its.every((it) => it.state === "돌파 확인");
-    const txt = all ? (conf ? "섹터 돌파 확인" : "섹터 돌파 시도(장중)") : `섹터 동반 돌파 대기 · 조건 충족 ${ok}/${its.length} · ${esc(lag.name)} ${need(lag) > 0 ? `목표까지 +${need(lag).toFixed(1)}%` : "시세·조건 확인"}`;
-    return ` <span class="ch-st s-${all ? (conf ? "ok" : "try") : "in"}" title="섹터 돌파 조건: 구성 종목 모두 채널 상단(+1%)·5일선·확인된 전고점 위">${txt}</span>`;
-  }
   function chLive(it) {
     const k = CH_RT[it.code], q = k && ((window.trlRt || {}).q || {})[k];
     if (!q || !(q.px > 0) || !Number.isFinite(q.at) || Date.now() - q.at > 15000 || !it.live || !(it.rows || []).length) return it;
@@ -1604,7 +1587,7 @@
       const rankable = ({it}) => Number.isFinite(it.chg) && !it.stale;
       const strength = (item) => rankable(item) ? item.it.chg : -Infinity;
       if (many) items.sort((a, b) => strength(b) - strength(a));
-      html += `<div class="ch-sec"><p class="ch-sh">${esc(g.sector)}${many ? "<small>현재 세션 등락률 높은 순</small>" : ""}${many && items.filter(({it}) => !it.ipo).length > 1 ? chSector(items.map(({it}) => it).filter((x) => !x.ipo)) : ""}</p><div class="ch-grid2">`;
+      html += `<div class="ch-sec"><p class="ch-sh">${esc(g.sector)}${many ? "<small>현재 세션 등락률 높은 순</small>" : ""}</p><div class="ch-grid2">`;
       items.forEach((item, index) => {
         const {regular, it} = item;
         const units = g.index ? "kr_index" : g.cc;
@@ -1629,7 +1612,7 @@
         const cx = chCloseExt(regular, it, units) || {cells: "", notes: ""};
         // 11/28 운영자 "전에 했던 방식": ① 종목명 + 상태 색 네모 ② 종가 두 칸 나란히 ③ 현재가·등락 따로 한 줄 크게
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
-          <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow ? `<span class="ch-sg ${sgNow.tone}" title="${esc([it.state, ...(sgNow.why || [])].map(chStateLabel).filter(Boolean).join(" · "))}">${({up: "▲", s2: "▲", s1: "▲", dn: "▼", wk: "△"})[sgNow.tone]} ${esc(sgNow.label)}</span>` : invB ? `<span class="ch-st s-in" title="인버스는 자체 채널이 아니라 기초 채널을 반대 방향으로 봅니다">기초 ${esc(invB.name || invB.code)}${chStateLabel(invB.state) ? ` ${esc(chStateLabel(invB.state))}` : ""} (반대 방향)</span>` : chStateLabel(it.state) ? `<span class="ch-st s-${CH_ST[it.state] || "in"}">${esc(chStateLabel(it.state))}</span>` : ""}</div>
+          <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b></div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${k}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span><small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "") : ""}</small></div>
           ${chLvLine(it, units, horizontal)}${cx.notes}${chChart(it, units, sgNow, horizontal)}</article>`;
       });
