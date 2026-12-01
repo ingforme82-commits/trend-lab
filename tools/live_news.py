@@ -809,7 +809,8 @@ def build() -> dict:
     try:                                                  # 변곡점 감지 + 직전 뉴스 연결(실패해도 속보는 그대로)
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         from moves import analyze
-        out["moves"], out["series"] = analyze(items)
+        out["series_sources"] = {}
+        out["moves"], out["series"] = analyze(items, sources=out["series_sources"])
         keep_move_news(out["moves"])                     # 뉴스 목록에서 밀려나도 한 번 붙은 뉴스는 유지
         now_a = datetime.now(timezone.utc).timestamp() * 1000
         for m in out["moves"][:6]:                        # 🔔 새 변곡점(끝난 지 15분 안) → 텔레그램 이슈 알림
@@ -991,7 +992,7 @@ def upload(data: dict) -> bool:
         raise
 
 
-CMP_KEYS = ("items", "moves", "series", "world", "spot", "trending", "sectors", "dow", "us10y", "ust", "kr", "momentum", "flows", "s7",
+CMP_KEYS = ("items", "moves", "series", "series_sources", "world", "spot", "trending", "sectors", "dow", "us10y", "ust", "kr", "momentum", "flows", "s7",
             "leaders", "watch", "lev", "official", "rt_url", "srcscore", "chan")   # 11/16: 실시간 주소·출처 점수판이 바뀌어도 올림
 UP_STATE = ROOT / "tools" / "upload_state.json"     # 마지막으로 올린 파일 sha·내용 지문(이 PC 기준)
 

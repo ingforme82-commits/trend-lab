@@ -167,16 +167,24 @@ def _post(body: dict):
     return json.loads(urllib.request.urlopen(req, timeout=15).read())
 
 
-def fetch(asset) -> list[tuple[int, float]]:
+def fetch(asset, *, sources: dict | None = None) -> list[tuple[int, float]]:
     """최근 24시간 1분봉. LAST_SESSION 자산은 24시간 안에 값이 없으면 마지막 체결 기준 24시간(카드 표시용,
     오래된 구간의 변곡점은 analyze 에서 버린다)."""
     code, _, src, sym, *_ = asset
     now = int(datetime.now(timezone.utc).timestamp() * 1000)
-    try:
-        if src == "kw":
-            from kiwoom import index_minutes             # 조회 전용, 실패하면 빈 목록
+    if src == "kw":
+        try:
+            from kiwoom import index_minutes
             rows = index_minutes(sym, hours=24)
-            return rows or naver_index_minutes(code)     # 키움 IP 미등록 PC(Oracle)는 네이버로
+        except (OSError, RuntimeError, ValueError):
+            rows = []
+        if rows:
+            return rows
+        rows = naver_index_minutes(code)
+        if rows and sources is not None and code in NAVER_PROXY:
+            sources[code] = "KODEX 코스닥150 ETF"
+        return rows
+    try:
         if src == "hl":
             d = _post({"type": "candleSnapshot", "req": {"coin": sym, "interval": "1m", "startTime": now - 24 * 3600_000, "endTime": now}})
             return [(int(c["t"]), float(c["c"])) for c in d]
@@ -401,9 +409,10 @@ def _move_between(rows, t0, t1, unit):
     return round(_chg(a, b, unit), 2) if a and b else None
 
 
-def analyze(items: list[dict]) -> tuple[list[dict], dict]:
+def analyze(items: list[dict], *, sources: dict | None = None) -> tuple[list[dict], dict]:
     """변곡점 목록을 만들고, 직전 뉴스 후보에 pivot 표시를 단다. 반환: (moves, 5분 간격 시계열(금리·달러))"""
-    data = {a[0]: fetch(a) for a in ASSETS}
+    data = {a[0]: fetch(a, sources=sources) if sources is not None and a[0] == "KQ150" else fetch(a)
+            for a in ASSETS}
     moves = []
     for a in ASSETS:
         rows = data[a[0]]
