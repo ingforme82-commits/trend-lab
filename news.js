@@ -1096,23 +1096,23 @@
     const g = (x) => `<b>${x[0]} ${chFmt(cc, x[1])}</b> <small>${(x[1] / px - 1) * 100 > 0 ? "+" : ""}${((x[1] / px - 1) * 100).toFixed(1)}%</small>`;
     return `<p class="ch-lv"><span>⬆ 위 저항 ${up ? g(up) : "<b>없음(최근 고점 위)</b>"}</span><span>⬇ 아래 지지 ${dn ? g(dn) : "<b>없음</b>"}</span>${horizontalLabel}</p>${chLevNote(it, cc)}`;
   }
-  // 11/30 티켓 dev-20261130-2300: 채널 재설정 필요(쐐기·확산) 안내 + 레버리지·인버스 카드에 기초자산 채널·전저점·전고점 병기(표시용)
+  const chStateLabel = (state) => state === "채널 재설정 필요" ? "" : state || "";
+  // 레버리지·인버스 카드에 기초자산 채널·전저점·전고점 병기
   function chLevNote(it, cc) {
     const out = [];
-    if (it.channel_reset) out.push(`<span class="ch-st s-warn">채널 재설정 필요</span><small>${esc(it.reset_why || "")} — 선을 그리지 않고 전저점·전고점으로 봅니다</small>`);
     const lv = it.lev, sw = it.swing;
     if (lv) {
       const b = lv.base;
       if (b) {
         const bu = /^KOS/.test(b.code) ? "kr_index" : /^\d{6}$/.test(b.code) ? "kr" : "us";
         const ok = b.channel_valid !== false && !b.channel_reset && b.up_now > 0 && b.lo_now > 0;
-        if (lv.inverse) out.push(`<span class="ch-st s-in">판정: 기초 ${esc(b.name || b.code)} 채널(반대 방향)</span><small>기초 상단 저항 = 인버스 확대 쪽 · 기초 하단 지지 = 인버스 축소 쪽 · ${it.channel_reset || it.channel_valid === false || it.channel_width_valid === false ? "자체 채널은 재설정 필요라 선 없이 전저점·전고점만" : "자체 채널은 참고"}</small>`);   // 12/1 운영자 '추천대로'(CIO 미국 숏 정비)
-        out.push(`<span>기초자산${lv.inverse ? "(반대 방향)" : ""} ${esc(b.name || b.code)}${b.note ? ` <small>(${esc(b.note)})</small>` : ""} · <b>${esc(b.state || "")}</b>${ok ? ` · 상단 ${chFmt(bu, b.up_now)} · 하단 ${chFmt(bu, b.lo_now)} · 현재 ${chFmt(bu, b.px)}` : ""}</span>`);
+        if (lv.inverse) out.push(`<span class="ch-st s-in">판정: 기초 ${esc(b.name || b.code)} 채널(반대 방향)</span><small>기초 상단 저항 = 인버스 확대 쪽 · 기초 하단 지지 = 인버스 축소 쪽 · ${it.channel_reset || it.channel_valid === false || it.channel_width_valid === false ? "자체 전저점·전고점만 표시" : "자체 채널은 참고"}</small>`);   // 12/1 운영자 '추천대로'(CIO 미국 숏 정비)
+        out.push(`<span>기초자산${lv.inverse ? "(반대 방향)" : ""} ${esc(b.name || b.code)}${b.note ? ` <small>(${esc(b.note)})</small>` : ""}${chStateLabel(b.state) ? ` · <b>${esc(chStateLabel(b.state))}</b>` : ""}${ok ? ` · 상단 ${chFmt(bu, b.up_now)} · 하단 ${chFmt(bu, b.lo_now)} · 현재 ${chFmt(bu, b.px)}` : ""}</span>`);
       } else out.push(`<span>기초자산 채널 <small>사이트에 없음 — 자체 선·전저점·전고점으로 봅니다</small></span>`);
       const a = lv.also;                                         // 12/1: SKDD = 장중 SKHY 거울 + 000660 종가 표시
       if (a && a.px > 0) {
         const au = /^\d{6}$/.test(a.code) ? "kr" : "us";
-        out.push(`<span>함께 보기 ${esc(a.name || a.code)} · <b>${esc(a.state || "")}</b> · ${a.live ? "현재" : "종가"} ${chFmt(au, a.px)}${a.chg != null ? ` <small>${a.chg > 0 ? "+" : ""}${(+a.chg).toFixed(2)}%</small>` : ""} <small>(표시만)</small></span>`);
+        out.push(`<span>함께 보기 ${esc(a.name || a.code)}${chStateLabel(a.state) ? ` · <b>${esc(chStateLabel(a.state))}</b>` : ""} · ${a.live ? "현재" : "종가"} ${chFmt(au, a.px)}${a.chg != null ? ` <small>${a.chg > 0 ? "+" : ""}${(+a.chg).toFixed(2)}%</small>` : ""} <small>(표시만)</small></span>`);
       }
     }
     if (sw) {
@@ -1629,7 +1629,7 @@
         const cx = chCloseExt(regular, it, units) || {cells: "", notes: ""};
         // 11/28 운영자 "전에 했던 방식": ① 종목명 + 상태 색 네모 ② 종가 두 칸 나란히 ③ 현재가·등락 따로 한 줄 크게
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
-          <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow ? `<span class="ch-sg ${sgNow.tone}" title="${esc([it.state, ...(sgNow.why || [])].join(" · "))}">${({up: "▲", s2: "▲", s1: "▲", dn: "▼", wk: "△"})[sgNow.tone]} ${esc(sgNow.label)}</span>` : invB ? `<span class="ch-st s-in" title="인버스는 자체 채널이 아니라 기초 채널을 반대 방향으로 봅니다">기초 ${esc(invB.name || invB.code)} ${esc(invB.state || "")}(반대 방향)</span>` : `<span class="ch-st s-${CH_ST[it.state] || "in"}">${esc(it.state)}</span>`}</div>
+          <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow ? `<span class="ch-sg ${sgNow.tone}" title="${esc([it.state, ...(sgNow.why || [])].map(chStateLabel).filter(Boolean).join(" · "))}">${({up: "▲", s2: "▲", s1: "▲", dn: "▼", wk: "△"})[sgNow.tone]} ${esc(sgNow.label)}</span>` : invB ? `<span class="ch-st s-in" title="인버스는 자체 채널이 아니라 기초 채널을 반대 방향으로 봅니다">기초 ${esc(invB.name || invB.code)}${chStateLabel(invB.state) ? ` ${esc(chStateLabel(invB.state))}` : ""} (반대 방향)</span>` : chStateLabel(it.state) ? `<span class="ch-st s-${CH_ST[it.state] || "in"}">${esc(chStateLabel(it.state))}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${k}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span><small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "") : ""}</small></div>
           ${chLvLine(it, units, horizontal)}${cx.notes}${chChart(it, units, sgNow, horizontal)}</article>`;
       });
