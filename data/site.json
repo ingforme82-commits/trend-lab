@@ -20,6 +20,32 @@
  "free": "커피 · 와이파이 · 사무실 이용 모두 무료",
  "spotlight": [
   {
+   "id": "CBRS",
+   "name": "세레브라스 시스템스",
+   "market": "미국",
+   "yf": "CBRS",
+   "kw": "세레브라스|Cerebras|\\bCBRS\\b",
+   "kind": "⚡ 급등 대형주",
+   "reason": "12/1(화) 정규장 개장 후 30분 +25.96% · 시가총액 약 305억 달러 · 업종 통합 하드웨어 및 소프트웨어",
+   "hl": "xyz:CBRS",
+   "on": true,
+   "auto": true,
+   "since": "2026-12-02"
+  },
+  {
+   "id": "BE",
+   "name": "블룸 에너지",
+   "market": "미국",
+   "yf": "BE",
+   "kw": "블룸|Bloom|\\bBE\\b",
+   "kind": "⚡ 급등 대형주",
+   "reason": "12/1(화) 정규장 개장 후 30분 +17.32% · 시가총액 약 667억 달러 · 업종 중전기장비",
+   "on": true,
+   "auto": true,
+   "since": "2026-11-04",
+   "hl": "xyz:BE"
+  },
+  {
    "id": "STX",
    "name": "씨게이트",
    "market": "미국",
@@ -46,6 +72,78 @@
    "since": "2026-12-01"
   },
   {
+   "id": "NEOCLOUD",
+   "name": "코어위브·네오클라우드",
+   "market": "미국",
+   "hl": "xyz:CRWV",
+   "on": true,
+   "since": "2026-10-27",
+   "kw": "코어위브|CoreWeave|CRWV|네오클라우드|neocloud|네비우스|Nebius|NBIS|IREN|아이렌",
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +8.22%(전일 종가 대비) · 개장 후 +5.63% · 4종목 중 4종목 상승 · 최고 네비우스 +11.06% · 관련 속보 2건(12시간) · 평균 3일 연속 상승",
+   "members": {
+    "CRWV": "코어위브",
+    "NBIS": "네비우스",
+    "IREN": "IREN",
+    "CORZ": "코어사이언티픽"
+   },
+   "auto": true
+  },
+  {
+   "id": "CRYPTO",
+   "name": "코인 관련주",
+   "market": "미국",
+   "kw": "코인베이스|Coinbase|스트래티지|Strategy|MSTR|로빈후드|Robinhood|서클|Circle|비트코인|Bitcoin|이더리움|Ethereum|가상자산|암호화폐",
+   "members": {
+    "COIN": "코인베이스",
+    "MSTR": "스트래티지",
+    "HOOD": "로빈후드",
+    "CRCL": "서클",
+    "BMNR": "비트마인"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +7.63%(전일 종가 대비) · 개장 후 +1.61% · 5종목 중 5종목 상승 · 최고 스트래티지 +9.23% · 관련 속보 3건(12시간)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:COIN",
+   "since": "2026-10-31"
+  },
+  {
+   "id": "POWER",
+   "name": "AI 전력·인프라",
+   "market": "미국",
+   "kw": "GE버노바|GE Vernova|버티브|Vertiv|이튼|Eaton|블룸에너지|Bloom Energy|전력망|전력 수요|power grid|데이터센터 전력",
+   "members": {
+    "GEV": "GE버노바",
+    "VRT": "버티브",
+    "ETN": "이튼",
+    "BE": "블룸에너지",
+    "PWR": "콴타서비스"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +6.53%(전일 종가 대비) · 개장 후 +2.42% · 5종목 중 5종목 상승 · 최고 블룸에너지 +17.39% · 관련 속보 1건(12시간) · 평균 3일 연속 상승",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:GEV",
+   "since": "2026-11-04"
+  },
+  {
+   "id": "BIO",
+   "name": "바이오·비만치료제",
+   "market": "미국",
+   "kw": "일라이릴리|Eli Lilly|릴리|노보 노디스크|Novo Nordisk|비만|GLP-1|위고비|젭바운드|모더나|Moderna|힘스|Hims",
+   "members": {
+    "LLY": "일라이릴리",
+    "NVO": "노보노디스크",
+    "MRNA": "모더나",
+    "HIMS": "힘스앤허스",
+    "VKTX": "바이킹"
+   },
+   "reason": "평균 6일 연속 상승 · 최근 5거래일 합계 +8.64%(일봉 종가 기준)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:LLY",
+   "since": "2026-11-05",
+   "kind": "📈 연일 상승"
+  },
+  {
    "id": "ITUB",
    "name": "이타우 우니방쿠 홀딩 ADR",
    "market": "미국",
@@ -53,9 +151,10 @@
    "kw": "이타우|Itau|\\bITUB\\b",
    "kind": "⚡ 급등 대형주",
    "reason": "11/27(금) 정규장 개장 후 30분 +13.08% · 시가총액 약 420억 달러 · 업종 은행",
-   "on": true,
+   "on": false,
    "auto": true,
-   "since": "2026-11-28"
+   "since": "2026-11-28",
+   "until": "2026-12-02"
   },
   {
    "id": "ABEV",
@@ -65,26 +164,10 @@
    "kw": "암베브|Ambev|\\bABEV\\b",
    "kind": "⚡ 급등 대형주",
    "reason": "11/27(금) 정규장 개장 후 30분 +7.81% · 시가총액 약 447억 달러 · 업종 양조업",
-   "on": true,
+   "on": false,
    "auto": true,
-   "since": "2026-11-28"
-  },
-  {
-   "id": "NEOCLOUD",
-   "name": "코어위브·네오클라우드",
-   "market": "미국",
-   "hl": "xyz:CRWV",
-   "on": true,
-   "since": "2026-10-27",
-   "kw": "코어위브|CoreWeave|CRWV|네오클라우드|neocloud|네비우스|Nebius|NBIS|IREN|아이렌",
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +8.56%(전일 종가 대비) · 개장 후 +7.27% · 4종목 중 4종목 상승 · 최고 IREN +11.98% · 관련 속보 4건(12시간) · 평균 2일 연속 상승",
-   "members": {
-    "CRWV": "코어위브",
-    "NBIS": "네비우스",
-    "IREN": "IREN",
-    "CORZ": "코어사이언티픽"
-   },
-   "auto": true
+   "since": "2026-11-28",
+   "until": "2026-12-02"
   },
   {
    "id": "SPACE",
@@ -99,10 +182,11 @@
     "FLY": "파이어플라이"
    },
    "reason": "미국 개장(23:30) 후 30분 · 평균 +6.80%(전일 종가 대비) · 개장 후 +6.39% · 5종목 중 5종목 상승 · 최고 인튜이티브머신스 +10.00% · 관련 속보 14건(12시간) · 평균 3일 연속 상승",
-   "on": true,
+   "on": false,
    "auto": true,
    "hl": "xyz:RKLB",
-   "since": "2026-11-10"
+   "since": "2026-11-10",
+   "until": "2026-12-02"
   },
   {
    "id": "MEMORY",
@@ -116,10 +200,11 @@
     "STX": "시게이트"
    },
    "reason": "미국 개장(23:30) 후 30분 · 평균 +7.83%(전일 종가 대비) · 개장 후 +1.92% · 4종목 중 4종목 상승 · 최고 시게이트 +9.86% · 관련 속보 11건(12시간) · 평균 2일 연속 상승",
-   "on": true,
+   "on": false,
    "auto": true,
    "hl": "xyz:MU",
-   "since": "2026-11-03"
+   "since": "2026-11-03",
+   "until": "2026-12-02"
   },
   {
    "id": "ENERGY",
@@ -134,11 +219,12 @@
     "SLB": "SLB"
    },
    "reason": "평균 4일 연속 상승 · 최근 5거래일 합계 +3.74%(일봉 종가 기준)",
-   "on": true,
+   "on": false,
    "auto": true,
    "hl": "xyz:XLE",
    "since": "2026-10-31",
-   "kind": "📈 연일 상승"
+   "kind": "📈 연일 상승",
+   "until": "2026-12-02"
   },
   {
    "id": "INSM",
@@ -235,25 +321,6 @@
    "auto": true,
    "since": "2026-11-24",
    "until": "2026-11-28"
-  },
-  {
-   "id": "BIO",
-   "name": "바이오·비만치료제",
-   "market": "미국",
-   "kw": "일라이릴리|Eli Lilly|릴리|노보 노디스크|Novo Nordisk|비만|GLP-1|위고비|젭바운드|모더나|Moderna|힘스|Hims",
-   "members": {
-    "LLY": "일라이릴리",
-    "NVO": "노보노디스크",
-    "MRNA": "모더나",
-    "HIMS": "힘스앤허스",
-    "VKTX": "바이킹"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +3.21%(전일 종가 대비) · 개장 후 +3.30% · 5종목 중 4종목 상승 · 최고 모더나 +6.80% · 평균 2일 연속 상승",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:LLY",
-   "since": "2026-11-05",
-   "until": "2026-11-26"
   },
   {
    "id": "TEAM",
@@ -399,26 +466,6 @@
    "until": "2026-11-21"
   },
   {
-   "id": "POWER",
-   "name": "AI 전력·인프라",
-   "market": "미국",
-   "kw": "GE버노바|GE Vernova|버티브|Vertiv|이튼|Eaton|블룸에너지|Bloom Energy|전력망|전력 수요|power grid|데이터센터 전력",
-   "members": {
-    "GEV": "GE버노바",
-    "VRT": "버티브",
-    "ETN": "이튼",
-    "BE": "블룸에너지",
-    "PWR": "콴타서비스"
-   },
-   "reason": "평균 3일 연속 상승 · 최근 5거래일 합계 -3.44%(일봉 종가 기준)",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:GEV",
-   "since": "2026-11-04",
-   "kind": "📈 연일 상승",
-   "until": "2026-11-21"
-  },
-  {
    "id": "CRM",
    "name": "세일즈포스",
    "market": "미국",
@@ -555,25 +602,6 @@
    "until": "2026-11-18"
   },
   {
-   "id": "CRYPTO",
-   "name": "코인 관련주",
-   "market": "미국",
-   "kw": "코인베이스|Coinbase|스트래티지|Strategy|MSTR|로빈후드|Robinhood|서클|Circle|비트코인|Bitcoin|이더리움|Ethereum|가상자산|암호화폐",
-   "members": {
-    "COIN": "코인베이스",
-    "MSTR": "스트래티지",
-    "HOOD": "로빈후드",
-    "CRCL": "서클",
-    "BMNR": "비트마인"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 -5.17%(전일 종가 대비) · 개장 후 +1.43% · 5종목 중 5종목 하락 · 최저 스트래티지 -6.53% · 관련 속보 7건(12시간)",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:COIN",
-   "since": "2026-10-31",
-   "until": "2026-11-18"
-  },
-  {
    "id": "NBIS",
    "name": "네비우스 그룹",
    "market": "미국",
@@ -681,20 +709,6 @@
    "since": "2026-11-11",
    "kind": "📈 연일 상승",
    "until": "2026-11-13"
-  },
-  {
-   "id": "BE",
-   "name": "블룸 에너지",
-   "market": "미국",
-   "yf": "BE",
-   "kw": "블룸|Bloom|\\bBE\\b",
-   "kind": "⚡ 급등 대형주",
-   "reason": "11/9(월) 정규장 개장 후 30분 +12.36% · 시가총액 약 575억 달러 · 업종 중전기장비",
-   "on": false,
-   "auto": true,
-   "since": "2026-11-04",
-   "hl": "xyz:BE",
-   "until": "2026-11-11"
   },
   {
    "id": "APP",
