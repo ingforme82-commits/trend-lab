@@ -1574,5 +1574,22 @@
         "11/27"
       ]
     }
+  },
+  "intraday_dn": {
+    "_note": "운영자 12/1 09:4x 'CIO 정한대로, 일단 해봐'(trl-company reports/daily/cio-2026-12-01-장중음봉-단계하향.md, decisions/pending.md): 국내 장중 음봉 → 표시 단계 −1·그날 단계 매수 멈춤(자동) + 보유 1단위 축소 묻기. 판정 함수 tools/intraday_dn.py 하나 — 사이트 news.json chan intraday·stage_eff, market-site long_core·kr_guard 가 같은 값을 씀. 수치는 여기 한 곳.",
+    "on": true,
+    "dn_pct": -1.0,
+    "first": "10:00",
+    "step_min": 30,
+    "end": "15:20",
+    "confirm": 2,
+    "restore": 2,
+    "floor": 1,
+    "reset": "08:00",
+    "base_index": {"122630": "KOSPI", "233740": "KOSDAQ"},
+    "leads": {"메모리 반도체": ["005930", "000660"]},
+    "ask_sell_cap_pct": 50,
+    "ask_skip_loss_pct": -1.0,
+    "ask_per_day": 1
   }
 }
