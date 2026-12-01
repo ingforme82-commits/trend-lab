@@ -9,21 +9,25 @@
   // 11/28 운영자 "추천대로": 엔비디아·SK하이닉스(24시간)·원/달러 추가, 달러인덱스는 '더 보기' 안으로
   const CARDS = [
     { code: "NQ", k: "xyz:XYZ100", n: "나스닥100", d: 0 },
-    { code: "K200", k: "xyz:KR200", n: "코스피200", d: 2 },
-    { code: "SP", k: "xyz:SP500", n: "S&P500", d: 1 },   // 11/28 운영자: 개별 종목(엔비디아·하이닉스) 대신 지수로
-    { code: "USDKRW", k: "srv:USDKRW", n: "원/달러", d: 1 },
-    { code: "WTI", k: "xyz:CL", n: "WTI 무기한", d: 2, u: "$" },
+    { code: "SP", k: "xyz:SP500", n: "S&P500", d: 1 },
     { code: "US10Y", k: "srv:US10Y", n: "미 10년물 금리", d: 3, suf: "%", bp: true },
-    { code: "GOLD", k: "xyz:GOLD", n: "금 선물", d: 1, u: "$" },   // 11/21 운영자: 금 변동성도 속보와 같이
-    // 11/30 운영자 "속보 지수에 VIX·비트코인·코스닥150 시세 뉴스": 더 보기 → 기본 카드, 변곡점 감지 대상(tools/moves.py)
+    { code: "WTI", k: "xyz:CL", n: "WTI 무기한", d: 2, u: "$" },
     { code: "VIX", k: "srv:VIX", n: "VIX 공포지수", d: 2 },
-    { code: "BTC", k: "BTC", n: "비트코인", d: 0, u: "$" },
+    { code: "DXY", k: "srv:DXY", n: "달러인덱스", d: 2 },
+    { code: "UST2Y", n: "미 2년물 금리", rate: "2Y" },
+    { code: "USDKRW", k: "srv:USDKRW", n: "원/달러", d: 1 },
+    { code: "K200", k: "xyz:KR200", n: "코스피200", d: 2 },
     { code: "KQ150", k: "srv:KQ150", n: "코스닥150", d: 2 },
   ];
-  const MORE_CARDS = [{ code: "DXY", k: "srv:DXY", n: "달러인덱스", d: 2 },
-    // 11/28 운영자: 중국·홍콩 지수도 뉴스 반응에 — 하이퍼리퀴드 24시간 없음 → 야후 1분봉(아시아 장중만)
+  const MORE_CARDS = [
+    { code: "GOLD", k: "xyz:GOLD", n: "금 무기한", d: 1, u: "$" },
+    { code: "BTC", k: "BTC", n: "비트코인", d: 0, u: "$" },
     { code: "HSI", k: "srv:HSI", n: "항셍지수", d: 0 },
-    { code: "CSI300", k: "srv:CSI300", n: "CSI300", d: 0 }];
+    { code: "CSI300", k: "srv:CSI300", n: "CSI300", d: 0 },
+    { code: "UST30Y", n: "미 30년물 금리", rate: "30Y" },
+    { code: "HY_OAS", n: "미국 하이일드 신용 스프레드", link: "https://fred.stlouisfed.org/series/BAMLH0A0HYM2", source: "FRED · 일별 종가" },
+    { code: "REAL10Y", n: "미 10년물 실질금리", link: "https://fred.stlouisfed.org/series/DFII10", source: "FRED · 일별" },
+  ];
   const COIN = { NQ: "xyz:XYZ100", SP: "xyz:SP500", K200: "xyz:KR200", WTI: "xyz:CL", BRENT: "xyz:BRENTOIL", GOLD: "xyz:GOLD", US10Y: "srv:US10Y", DXY: "srv:DXY", VIX: "srv:VIX", BTC: "BTC", KQ150: "srv:KQ150", HSI: "srv:HSI", CSI300: "srv:CSI300", KOSPI: "srv:KOSPI", KOSDAQ: "srv:KOSDAQ", NVDA: "xyz:NVDA", SKHX: "xyz:SKHX", USDKRW: "srv:USDKRW" };
   const CARD = Object.fromEntries([...CARDS, ...MORE_CARDS].map((s) => [s.code, s]));
   const REACT = ["NQ", "SP", "K200", "WTI"].map((c) => CARD[c]);   // 브라우저가 직접 받는 '이후' 변화(하이퍼리퀴드)
@@ -260,7 +264,7 @@
   const rowsOf = (k) => {
     if (k.startsWith("srv:")) return series[k.slice(4)] || [];
     const direct = candles[k] || [];
-    const published = series[CARDS.find((s) => s.k === k)?.code] || [];
+    const published = series[Object.values(CARD).find((s) => s.k === k)?.code] || [];
     return published.length >= 2 && (published.at(-1)[0] > (direct.at(-1)?.[0] || 0) || direct.length < 2)
       ? published : direct;
   };
@@ -347,6 +351,15 @@
   /* ── 작은 차트 카드: 변곡점 구간 색칠 + 그 직전 뉴스에만 빨간 점 ── */
   function drawCharts() {
     const card = (s) => {
+      if (s.rate) {
+        const r = (window.trlUst || {})[s.rate];
+        if (!r || !Number.isFinite(r.px) || r.px <= 0) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="fine">시세 확인 중</p></div>`;
+        const change = Number.isFinite(r.bp) ? `<b class="${cls(r.bp)}">${r.bp > 0 ? "+" : ""}${r.bp.toFixed(1)}bp</b>` : "";
+        const recent = r.at && !r.stale && Date.now() - r.at <= 30 * 60000;
+        const stamp = r.at ? `${md2(r.at)} ${hm(r.at)} KST` : "시각 미확인";
+        return `<div class="nc"><div class="nc-h"><span class="nc-n">${s.n}</span><span class="nc-v">${r.px.toFixed(3)}%</span>${change}</div><p class="nc-f">${esc(r.src || "출처 미확인")} · ${stamp}${recent ? "" : " · 마지막 시세"}</p></div>`;
+      }
+      if (s.link) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="nc-f"><a href="${s.link}">${s.source} 원자료 보기</a></p></div>`;
       const c = rowsOf(s.k);
       if (c.length < 2) return `<div class="nc" data-coin="${s.k}" role="button" tabindex="0"><p class="nc-n">${s.n}</p><p class="fine">${s.k === "srv:KQ150" ? "한국장 시세 대기" : ["srv:HSI", "srv:CSI300"].includes(s.k) ? "중국·홍콩 장 시세 대기" : s.k.startsWith("srv:") ? "미국장 시세 대기" : "시세 연결 대기 · 눌러서 차트 열기"}</p></div>`;
       const W = 300, Hh = 76, t0 = c[0][0], t1 = c[c.length - 1][0];
@@ -355,6 +368,11 @@
       const path = c.map((x, i) => `${i ? "L" : "M"}${X(x[0]).toFixed(1)},${Y(x[1]).toFixed(1)}`).join("");
       const last = vs[vs.length - 1], chg = s.bp ? (last - vs[0]) * 100 : (last / vs[0] - 1) * 100;
       const my = moves.filter((m) => m.asset === s.code && m.end >= t0);
+      const twoYear = (window.trlUst || {})["2Y"], tenYear = (window.trlUst || {})["10Y"] || window.trlTnx;
+      const spread = s.code === "US10Y" && Number.isFinite(twoYear?.px) && Number.isFinite(tenYear?.px)
+        && twoYear.at && tenYear.at && !twoYear.stale && !tenYear.stale
+        && Math.abs(twoYear.at - tenYear.at) <= 5 * 60000 && Date.now() - Math.min(twoYear.at, tenYear.at) <= 30 * 60000
+        ? ` · 10년−2년 ${Math.round((tenYear.px - twoYear.px) * 100)}bp` : "";
       const zones = my.map((m) => `<rect x="${X(m.start).toFixed(1)}" y="0" width="${Math.max(2, X(m.end) - X(m.start)).toFixed(1)}" height="${Hh}" class="nc-zone ${m.move > 0 ? "up" : "dn"}"/>`).join("");
       const dots = my.flatMap((m) => m.news || []).filter((ts) => ts >= t0).map((ts) => {
         let i = c.findIndex((x) => x[0] > ts); i = i === -1 ? c.length - 1 : Math.max(0, i - 1);
@@ -366,11 +384,11 @@
       const chTxt = s.bp ? `<b class="${cls(chg)}">${chg > 0 ? "+" : ""}${chg.toFixed(1)}bp</b>` : pct(chg);
       return `<div class="nc" data-coin="${s.k}" role="button" tabindex="0"><div class="nc-h"><span class="nc-n">${etf ? "코스닥150 (KODEX ETF 기준)" : s.n}</span><span class="nc-v">${val}</span>${chTxt}</div>
         <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="nc-svg">${zones}<path d="${path}" class="nc-line ${chg >= 0 ? "up" : "down"}"/>${dots}${line}</svg>
-        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}최근 ${H}시간 · 누르면 1분봉</p></div>`;
+        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}최근 ${H}시간 · 누르면 1분봉${spread}</p></div>`;
     };
     const more = q("#newsCharts .nc-more")?.open ? " open" : "";
     q("#newsCharts").innerHTML = CARDS.map(card).join("") +
-      `<details class="nc-more" style="grid-column:1/-1"${more}><summary>더 보기 · ${MORE_CARDS.map((s) => s.n).join("·")}</summary><div class="nc-grid" style="margin:8px 0 0">${MORE_CARDS.map(card).join("")}</div></details>`;
+      `<details class="nc-more" style="grid-column:1/-1"${more}><summary>더 보기 · 원자재·해외 지수·신용 및 금리 참고</summary><div class="nc-grid" style="margin:8px 0 0">${MORE_CARDS.map(card).join("")}</div></details>`;
   }
 
   /* ── 📊 변곡점 지수 반응표: 변곡점 구간마다 다른 지수·유가·금·금리가 같은 구간에 얼마나 움직였는지(사실 집계) ── */
@@ -495,7 +513,7 @@
   }
   function drawWorld() {
     const box = q("#worldGrid"); if (!box) return;
-    box.innerHTML = worldQuotes().filter((w) => !/\.(T|TW)$/.test(w.sym)).map((w) => {
+    box.innerHTML = worldQuotes().filter((w) => w.sym !== "GC=F" && !/\.(T|TW)$/.test(w.sym)).map((w) => {
       if (w.sym === "TAIEX" && taiwanAwaiting(w.day?.slice(5).replace("-", "/"))) {
         return `<div class="tick"><p class="t-name">대만 · 가권지수</p><p class="fine">${taiwanStatus()}</p></div>`;
       }

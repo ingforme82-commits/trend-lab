@@ -31,19 +31,17 @@ const TICKS = [
   { k: "DRAM", n: "DRAM (메모리 ETF)", d: 2, u: "$", lev: true },
   { k: "SKHY", n: "SKHY (SK하이닉스 ADR)", d: 2, u: "$", lev: true },
   { k: "MU", n: "MU (마이크론)", d: 2, u: "$", lev: true },
-  { g: "🌐 Macro", sub: "환율·원자재·금리" },
+];
+
+// 헤드라인 요약 전용 시세. 지수 반응의 장중 카드는 속보에서 표시한다.
+const PULSE_QUOTES = [
   { k: "KRW", n: "원/달러", d: 1, suf: "원", fx: "원/달러" },
   { k: "CL", n: "WTI 무기한", d: 2, u: "$" },
-  { k: "BRENTOIL", n: "브렌트유", d: 2, u: "$" },
   { k: "GC", n: "금 선물 (COMEX GC)", d: 2 },
-  { k: "GOLD", n: "금 무기한 선물", d: 1, u: "$" },
-  { k: "NATGAS", n: "천연가스", d: 3, u: "$" },
-  { k: "DXY", n: "달러인덱스", d: 2, fx: "달러인덱스" },
-  { k: "UST2Y", n: "미 2년물 금리", srv: "tnx", t: "2Y" },
   { k: "US10Y", n: "미 10년물 금리", srv: "tnx", t: "10Y" },
-  { k: "UST30Y", n: "미 30년물 금리", srv: "tnx", t: "30Y" },
 ];
 let lastPx = {};
+const pulseQuoteTiles = document.createElement("div");
 
 async function loadTicks() {
   const putHTML = globalThis.trlViewport?.html || ((el, html) => { el.innerHTML = html; });
@@ -56,14 +54,14 @@ async function loadTicks() {
     const map = {};
     meta.universe.forEach((a, i) => { map[a.name.replace("xyz:", "")] = ctx[i]; });
     const krw = map.KRW ? +map.KRW.markPx : null;
-    const html = TICKS.map((t) => {
+    const tiles = [...TICKS, ...PULSE_QUOTES].map((t) => {
       if (t.g) return `<p class="tick-group" role="heading" aria-level="3">${t.g}${t.sub ? ` <small>${t.sub}</small>` : ""}</p>`;
       if (t.k === "GC") {
         const quote = (window.trlWorld || []).find((item) => item.sym === "GC=F");
         const valid = quote && Number.isFinite(quote.px) && quote.px > 0 && Number.isFinite(quote.chg) && Number.isFinite(quote.at) && quote.at > 0;
         if (!valid) return `<div class="tick" data-k="GC"><p class="t-name">${t.n}</p><p class="t-px">-</p><p class="fine">시세 확인 중</p></div>`;
         const c = quote.chg > 0.005 ? "c-up" : quote.chg < -0.005 ? "c-dn" : "c-fl";
-        const stamp = new Date(quote.at).toLocaleString("en-GB", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+        const stamp = new Date(quote.at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
         const status = Date.now() - quote.at > 15 * 60000 ? "마지막 시세" : "지연 가능";
         return `<div class="tick" data-k="GC"><p class="t-name">${t.n}</p><p class="t-px">$${quote.px.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p><p class="t-ch ${c}">${quote.chg > 0 ? "+" : ""}${quote.chg.toFixed(2)}%</p><p class="fine">Yahoo Finance · ${stamp} KST · ${status}</p></div>`;
       }
@@ -145,8 +143,9 @@ async function loadTicks() {
       const rg = kr && kr.px ? { chg: kr.chg, at: kr.at, open: kr.open, src: "한국거래소" } : (window.trlReg || {})[t.k] ? { ...(window.trlReg || {})[t.k], src: "정규장" } : null;
       const reg = rg ? `<p class="t-meta">정규장 ${sg(rg.chg)} ${rg.open ? "장중" : `마감 ${mdhm(rg.at)}`}</p>` : "";
       return `<div class="tick${flash}" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">${val}</p><p class="t-ch ${cls}">${ch > 0 ? "▲" : ch < 0 ? "▼" : ""} ${ch > 0 ? "+" : ""}${ch.toFixed(2)}% <small>24시간</small></p><p class="fine" style="margin:2px 0 0">기준 24시간 전 ${(t.u || "") + prev.toLocaleString("ko-KR", { minimumFractionDigits: t.d, maximumFractionDigits: t.d }) + (t.suf || "")}</p>${won}${reg}${meta}</div>`;
-    }).join("");
-    putHTML($("#tickGrid"), html);
+    });
+    pulseQuoteTiles.innerHTML = tiles.slice(TICKS.length).join("");
+    putHTML($("#tickGrid"), tiles.slice(0, TICKS.length).join(""));
     setTimeout(() => document.querySelectorAll(".tick.flash").forEach((e) => e.classList.remove("flash")), 900);
     const k = KST();
     window.trlTickAt = Date.now();
@@ -185,7 +184,10 @@ function marketSessions(now = Date.now()) {
 }
 function pulseItems() {
   const grid = $("#tickGrid");
-  const tile = (k) => grid && grid.querySelector(`.tick[data-k="${k}"]`);
+  const tile = (k) => {
+    const selector = `.tick[data-k="${k}"]`;
+    return grid?.querySelector(selector) || pulseQuoteTiles.querySelector(selector);
+  };
   return PULSE.map(([k, n, alt]) => {
     const el = tile(k) || (alt && tile(alt));
     const name = el && alt && !tile(k) ? (el.querySelector(".t-name")?.textContent || n) : n;
