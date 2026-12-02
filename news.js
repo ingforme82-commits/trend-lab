@@ -46,6 +46,28 @@
     const v = e.venue === "BROKER_DAY" ? "증권사" : s === "오버나이트" && e.venue_name && e.venue !== "EXCHANGE" ? e.venue_name : "";
     return (short ? US_SHORT[s] || s : s) + (v && !short ? `(${v})` : "");
   };
+  const usClock = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  });
+  function usPremarket(now) {
+    const parts = Object.fromEntries(usClock.formatToParts(now).map(({type, value}) => [type, value]));
+    const minute = +parts.hour * 60 + +parts.minute;
+    return parts.weekday !== "Sat" && parts.weekday !== "Sun" && minute >= 240 && minute < 570;
+  }
+  function usPremarketLive(checkedAt, now) {
+    const age = now - checkedAt;
+    return Number.isFinite(checkedAt) && age >= -60000 && age < 3 * 60000 && usPremarket(now);
+  }
+  function usExtendedLive(e, regularAt, now = Date.now()) {
+    if (!e?.live || e.stale) return false;
+    if (usSess(e) === "프리마켓") return usPremarketLive(e.checked_at || e.at, now);
+    if (e.board || e.source === "NH투자증권") {
+      const age = now - e.checked_at;
+      return age >= -60000 && age < (e.board ? 5 : 3) * 60000;
+    }
+    const age = now - e.at;
+    return age >= -60000 && age < 15 * 60000 && e.at >= regularAt;
+  }
   const usVol = (e) => e && (e.sess === "overnight" || e.sess === "day") ? (e.session_volume > 0 ? ` · 세션 거래량 ${Math.round(e.session_volume).toLocaleString("ko-KR")}주` : e.session_volume === 0 ? " · 세션 거래량 0(유동성 낮음)" : "") : "";
   const ago = (ms) => { const m = Math.round((Date.now() - ms) / 60000); return m < 1 ? "방금" : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간 전` : `${Math.floor(m / 1440)}일 전`; };
   const setText = (s, t) => { const e = q(s); if (e) e.textContent = t; };
@@ -670,7 +692,7 @@
     const pc = (v) => v == null ? "-" : `${v > 0 ? "+" : ""}${(+v).toFixed(1)}%`;
     if (!x || x.err || x.px == null) return `<div class="lc"><b>${esc((x && x.sym) || "")}</b> <span class="dim">시세를 받지 못함</span></div>`;
     const e = x.ext;
-    const active = e && e.live && !e.stale && (e.board ? Date.now() - e.checked_at < 5 * 60000 : e.source === "NH투자증권" ? Date.now() - e.checked_at < 3 * 60000 : Date.now() - e.at < 15 * 60000 && e.at >= x.at);
+    const active = usExtendedLive(e, x.at);
     const price = active ? e.px : x.px, change = active ? e.chg : x.chg;
     const queried = e && (e.checked_at || checkedAt);
     const nhRegular = x.nhRegular;
@@ -875,7 +897,7 @@
     const L = [];
     const lvl = () => ((watch && watch.items) || []).filter((x) => x.px != null).map((x) => {
       const e = ((lev && lev.items) || []).find((y) => y.sym === x.sym);
-      const ext = e && e.ext && !e.ext.stale ? ` · ${usSess(e.ext, true)} $${e.ext.px} ${sg2(e.ext.chg)}${e.ext.at ? ` <small class="dim">${hm(e.ext.at)} KST</small>` : ""}` : "";
+      const ext = usExtendedLive(e?.ext, e?.at) ? ` · ${usSess(e.ext, true)} $${e.ext.px} ${sg2(e.ext.chg)}${e.ext.at ? ` <small class="dim">${hm(e.ext.at)} KST</small>` : ""}` : "";
       return `${esc(x.sym)} $${(+x.px).toFixed(2)} ${sg2(x.chg)}${x.level ? (() => { const d = (x.px / x.level - 1) * 100; return ` (운영자 가격대 $${x.level} ${Math.abs(d) < 0.15 ? "부근" : `대비 ${sg2(d)} ${d > 0 ? "위" : "아래"}`})`; })() : ""}${ext}`;
     }).join(" · ");
     if (md_ === "us") {
@@ -1244,7 +1266,7 @@
       // 12/1 dev-20261201-1300: 오버나이트(거래소)·주간거래(증권사) 진행 중이면 오른쪽 칸에 먼저 — 정규장 종가 대비, 판정(채널·5일선)에는 안 씀
       const side = on && on.px > 0 && (on.regular_close || on.base) > 0 ? ext(usSess(on), on.px, on.at, on.regular_close || on.base, `정규장 종가 대비${usVol(on)} · 표시만`)
         : af && af.px > 0 && af.base > 0 ? ext(af.live ? "애프터마켓" : "애프터마켓 마지막 체결", af.px, af.at, af.base, "정규장 종가 대비")
-        : d && d.session && d.session !== "정규장" && d.px > 0 ? ext(d.session, d.px, d.source_at, close[4], "정규장 종가 대비")
+        : d && d.session && d.session !== "정규장" && d.px > 0 ? ext(d.session === "프리마켓" && !usPremarketLive(d.checked_at || d.source_at, Date.now()) ? "프리마켓 마지막 체결" : d.session, d.px, d.source_at, close[4], "정규장 종가 대비")
         : regular.live ? none("시간외", "정규장 진행 중") : none("시간외", "거래 없음");
       // 11/28 운영자 "중복 표시 수정": 마감 뒤에는 정규장 종가·등락이 아래 큰 줄에 있으므로 왼쪽 칸은 등락 기준인 전일 정규장 종가
       const pv = regular.live ? close : rows[n - 2], pvPx = it.base > 0 ? it.base : pv?.[4];
@@ -1367,6 +1389,11 @@
   function chMarketQuote(regular, cc) {
     // 11/28 운영자: 장 마감 뒤(넥장·애프터 거래 끝)엔 카드 현재가·등락 = 그날 정규장 종가·등락. 끝난 시간외 값(NXT 마지막 −0.06%)을
     // 일간 등락처럼 머리에 쓰지 않고, 시간외는 종가 칸·보조 줄로만 보인다. CME 선물(24시간)은 그대로.
+    const display = regular.display;
+    if (cc === "us" && display?.live && display.session === "프리마켓" &&
+        !usPremarketLive(display.checked_at || display.source_at, Date.now())) {
+      return {...regular, live: false, stale: true};
+    }
     const extDone = (cc === "kr" || cc === "us") && regular.display && !/=F$/.test(regular.code || "") &&
       (!regular.display.live || (cc === "us" && regular.display.session === "애프터마켓"));   // 미국 애프터마켓은 진행 중이어도 보조 칸
     let it = chLive(extDone ? regular : chDisplay(regular));
