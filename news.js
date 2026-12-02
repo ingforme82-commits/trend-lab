@@ -552,10 +552,20 @@
       + line("kospi", "코스피 현물", fallback) + line("fut", "코스피200 선물", null) + '</tbody></table></div>';
   }
 
+  // FRED T10Y2Y의 2026-11-30까지 공표된 관측값. 서버 피드가 오기 전 일주일만 표시한다.
+  const TREASURY_SPREAD_INITIAL = [
+    ["2026-10-01",46], ["2026-10-02",45], ["2026-10-05",47], ["2026-10-06",48], ["2026-10-07",51], ["2026-10-08",47], ["2026-10-09",44], ["2026-10-13",42],
+    ["2026-10-14",37], ["2026-10-15",33], ["2026-10-16",35], ["2026-10-19",38], ["2026-10-20",33], ["2026-10-21",32], ["2026-10-22",31], ["2026-10-23",31],
+    ["2026-10-26",32], ["2026-10-27",29], ["2026-10-28",38], ["2026-10-29",37], ["2026-10-30",38], ["2026-11-02",32], ["2026-11-03",34], ["2026-11-04",32],
+    ["2026-11-05",38], ["2026-11-06",35], ["2026-11-09",32], ["2026-11-10",25], ["2026-11-12",24], ["2026-11-13",27], ["2026-11-16",29], ["2026-11-17",30],
+    ["2026-11-18",27], ["2026-11-19",28], ["2026-11-20",29], ["2026-11-23",29], ["2026-11-24",28], ["2026-11-25",24], ["2026-11-27",25], ["2026-11-30",19]
+  ];
   function drawTreasurySpread() {
     const box = q("#treasurySpread");
     if (!box) return;
-    const rows = (window.trlUst?.spread_2m || []).filter(([day, value]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(value));
+    const live = window.trlUst?.spread_2m || [];
+    const initial = !live.length && kstDay(Date.now()) <= "2026-12-07";
+    const rows = (initial ? TREASURY_SPREAD_INITIAL : live).filter(([day, value]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(value));
     const source = '<a href="https://fred.stlouisfed.org/series/T10Y2Y">FRED</a>';
     if (!rows.length) {
       box.innerHTML = '<p class="tick-group">미국 국채 10년−2년 금리차</p><p class="fine">일별 자료 확인 중 · ' + source + '</p>';
@@ -574,7 +584,7 @@
         <text x="2" y="${y(0) + 3}" font-size="8" fill="currentColor">0</text>
         <polyline points="${values.map((v, i) => `${x(i)},${y(v)}`).join(" ")}" stroke="currentColor" stroke-width="1.7" fill="none"/>${dots}
         <text x="18" y="76" font-size="8" fill="currentColor">${rows[0][0].slice(5)}</text><text x="318" y="76" text-anchor="end" font-size="8" fill="currentColor">${day.slice(5)}</text>
-      </svg><p class="fine">${day} 관측 · 약 2개월 일별 · ${source}</p>`;
+      </svg><p class="fine">${day} 관측 · 약 2개월 일별 · ${source}${initial ? " · 공개 스냅샷" : ""}</p>`;
   }
 
   function drawWorld() {
