@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import json
+import math
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -53,16 +54,48 @@ def judge(st: dict, mkt: str, hour: str, val: float, at: str) -> dict | None:
     return ev
 
 
-def _fetch(mkt_code: str, token, nh_quotes) -> tuple[str, float] | None:
+def _amount(value) -> float | None:
+    try:
+        amount = float(str(value).replace(",", ""))
+    except (TypeError, ValueError):
+        return None
+    return amount / 100 if math.isfinite(amount) else None
+
+
+def _rows(mkt_code: str, token, nh_quotes, *, daily: bool = False) -> list:
     r = nh_quotes.request("/krfuture/quote/v1/tradingStatus", {"Input_0": {
-        "market_cd": "KRX", "mrkt_cls_code": mkt_code, "cycle_cls_code": "1", "opt_cls_code": "1", "cnt": "1"}}, token)
-    rows = r.get("Output_0") or []
-    if r.get("rsp_cd") != "00000" or not rows:
+        "market_cd": "KRX", "mrkt_cls_code": mkt_code, "cycle_cls_code": "2" if daily else "1",
+        "opt_cls_code": "1", "cnt": "2" if daily else "1"}}, token)
+    return (r.get("Output_0") or []) if r.get("rsp_cd") == "00000" else []
+
+
+def _fetch(mkt_code: str, token, nh_quotes) -> tuple[str, float, float | None] | None:
+    rows = _rows(mkt_code, token, nh_quotes)
+    if not rows:
         return None
-    hour = str(rows[0].get("bsop_hour") or "")
-    if len(hour) != 8 or hour[2] != ":":                  # 일별 행(26/12/01)이 오면 장중 값 아님
+    row = rows[0]
+    hour = str(row.get("bsop_hour") or "")
+    foreign = _amount(row.get("frgn_val"))
+    if len(hour) != 8 or hour[2] != ":" or foreign is None:
         return None
-    return hour, float(rows[0].get("frgn_val") or 0) / 100
+    return hour, foreign, _amount(row.get("orgn_val"))
+
+
+def _daily_flow(rows: list, now: datetime) -> dict | None:
+    records = []
+    for row in rows:
+        raw_day = str(row.get("bsop_hour") or "")
+        try:
+            day = datetime.strptime(raw_day, "%y/%m/%d").date()
+        except ValueError:
+            continue
+        if day > now.date() or (day == now.date() and now.hour * 100 + now.minute < 1540):
+            continue
+        foreign = _amount(row.get("frgn_val"))
+        institution = _amount(row.get("orgn_val"))
+        if foreign is not None and institution is not None:
+            records.append({"day": day.isoformat(), "val": foreign, "org": institution})
+    return max(records, key=lambda record: record["day"], default=None)
 
 
 def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, fetch=None, alert=None) -> dict:
@@ -76,14 +109,31 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
     if st.get("day") != day:
         st = {"day": day}
     errs = []
-    if now.weekday() < 5 and 900 <= hm <= 1540:
-        if fetch is None:
-            import nh_quotes
-            keyfile = next((p for p in (Path.home() / ".nhplug" / ".env", keystore.keys_file()) if p and p.is_file()), None)
-            token = nh_quotes.access_token(keyfile) if keyfile else None
+    intraday = now.weekday() < 5 and 900 <= hm <= 1540
+    daily = not intraday and fetch is None and (
+        now.timestamp() - st.get("daily_checked", 0) >= 600
+    )
+    token = None
+    if fetch is None and (intraday or daily):
+        import nh_quotes
+        keyfile = next((p for p in (Path.home() / ".nhplug" / ".env", keystore.keys_file()) if p and p.is_file()), None)
+        token = nh_quotes.access_token(keyfile) if keyfile else None
 
-            def fetch(code):
-                return _fetch(code, token, nh_quotes) if token else None
+        def fetch(code):
+            return _fetch(code, token, nh_quotes) if token else None
+
+    if daily:
+        st["daily_checked"] = now.timestamp()
+        if token:
+            for mkt, (code, _) in MARKETS.items():
+                try:
+                    record = _daily_flow(_rows(code, token, nh_quotes, daily=True), now)
+                except Exception:  # noqa: BLE001
+                    continue
+                if record:
+                    st.setdefault("daily", {})[mkt] = record
+
+    if intraday:
         for mkt, (code, name) in MARKETS.items():
             try:
                 got = fetch(code)
@@ -93,7 +143,10 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
             if not got:
                 errs.append(f"{name} 응답 없음")
                 continue
-            ev = judge(st, mkt, got[0], got[1], now.strftime("%H:%M:%S"))
+            hour, foreign, *institution = got
+            ev = judge(st, mkt, hour, foreign, now.strftime("%H:%M:%S"))
+            if institution and (institution[0] is not None or st[mkt].get("org_hour") != hour):
+                st[mkt].update(org=institution[0], org_hour=hour)
             if ev and ev["kind"] == "turn_sell":
                 cross = f" · 네이버 {naver_kospi_frgn:+,.0f}억" if mkt == "kospi" and naver_kospi_frgn is not None else " · 출처 NH 1곳" if mkt == "fut" else ""
                 text = (f"🔄 외국인 {name} 순매도 전환({ev['n']}번째) — 오늘 누적 {ev['val']:+,.0f}억 "
@@ -113,10 +166,11 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
     except OSError:
         pass
     out = {"day": day, "src": "NH tradingStatus", "errs": errs}
+    out["daily"] = st.get("daily", {})
     for mkt, (_, name) in MARKETS.items():
         m = st.get(mkt) or {}
         if m:
-            out[mkt] = {"name": name, "hour": m.get("hour"), "val": m.get("val"), "side": m.get("side"), "at": m.get("at"),
+            out[mkt] = {"name": name, "hour": m.get("hour"), "val": m.get("val"), "org": m.get("org"), "side": m.get("side"), "at": m.get("at"),
                         "events": [{k: e[k] for k in ("kind", "hour", "val", "n")} for e in (m.get("events") or [])[-5:]]}
     return out
 

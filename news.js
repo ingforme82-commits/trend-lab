@@ -526,6 +526,32 @@
   function taiwanStatus() {
     return kst(Date.now()).getHours() < 10 ? "개장 대기 · 10:00 KST" : "당일 시세 대기";
   }
+  function drawMarketFlows() {
+    const box = q("#marketFlows");
+    if (!box) return;
+    const nh = s7?.frgn_turn;
+    const cash = s7?.kospi;
+    const cashDay = String(cash?.flow_day || "").replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
+    const day = kstDay(Date.now());
+    const dated = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value || "");
+    const line = (key, label, fallback) => {
+      const intraday = nh?.day === day && nh[key]?.hour ? {...nh[key], day: nh.day} : null;
+      const daily = nh?.daily?.[key];
+      const data = daily?.day === day ? daily : intraday || daily || fallback;
+      const source = data === fallback ? "Npay 증권" : "NH PLUG";
+      const stamp = dated(data?.day)
+        ? [data.day, data.hour ? data.hour.slice(0, 5) + " KST" : "", source, data.hour ? "장중 잠정" : ""].filter(Boolean).join(" · ")
+        : "집계 확인 중";
+      const amount = (value) => dated(data?.day) && Number.isFinite(value)
+        ? '<b class="' + cls(value) + '">' + (value > 0 ? "+" : "") + value.toLocaleString("ko-KR", {maximumFractionDigits: 2}) + '</b>'
+        : '<span class="dim">—</span>';
+      return '<tr><th scope="row">' + label + '<br><small class="dim">' + esc(stamp) + '</small></th><td>' + amount(data?.val) + '</td><td>' + amount(data?.org) + '</td></tr>';
+    };
+    const fallback = dated(cashDay) ? {day: cashDay, val: cash.frgn, org: cash.org} : null;
+    box.innerHTML = '<div class="fl-scroll"><table class="fl-t"><thead><tr><th scope="col">국내 수급 · 순매수(억 원)</th><th scope="col">외국인</th><th scope="col">기관</th></tr></thead><tbody>'
+      + line("kospi", "코스피 현물", fallback) + line("fut", "코스피200 선물", null) + '</tbody></table></div>';
+  }
+
   function drawWorld() {
     const box = q("#worldGrid"); if (!box) return;
     box.innerHTML = worldQuotes().filter((w) => w.sym !== "GC=F" && !/\.(T|TW)$/.test(w.sym)).map((w) => {
@@ -1998,7 +2024,7 @@
   }
   // 속보 칸으로 이동: 즉시 이동 + 잠깐 고정(viewport.js go). 없으면 예전 방식
   const goNews = (el) => { const t = el || q("#news"); if (!t) return; if (window.trlViewport && window.trlViewport.go) window.trlViewport.go(t); else t.scrollIntoView({ block: "start" }); };
-  const redraw = () => (window.trlViewport ? window.trlViewport.update : (fn) => fn())(() => { if (full) drawCharts(); drawBrief(); drawChan(); drawTgSum(); drawHeroLive(); drawWorld(); drawSpot(); drawWatch(); drawSectors(); drawS7(); drawFlows(); if (full) { drawMoves(); drawTrend(); drawList(); } });
+  const redraw = () => (window.trlViewport ? window.trlViewport.update : (fn) => fn())(() => { if (full) drawCharts(); drawBrief(); drawChan(); drawTgSum(); drawHeroLive(); drawMarketFlows(); drawWorld(); drawSpot(); drawWatch(); drawSectors(); drawS7(); drawFlows(); if (full) { drawMoves(); drawTrend(); drawList(); } });
   const setKw = (label, pat) => {
     try { kwFilter = { label, rx: new RegExp(pat, "i") }; } catch { kwFilter = null; }
     tag = "전체"; shown = 30; drawTrend(); drawList(); goNews();
