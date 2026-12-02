@@ -1112,7 +1112,7 @@
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 상장 뒤 일봉 ${n}개·5일선·공모가">${s}</svg>
       <p class="ch-leg">일봉 ${n}개(상장일부터) · <i class="lm"></i>5일선${n < 5 ? "(일봉 5개부터)" : ""} · 점선 공모가 · <i class="lp"></i>현재가(정규장)</p>`;
   }
-  // 11/20 운영자 "지지·저항·추세선·5일선 명확히": 카드에 현재가 바로 위 저항·바로 아래 지지, 오늘 고가가 닿고 밀린 선·저가가 받친 선
+  // 최근 저점 두 곳에서 수평 지지선을 찾는다.
   function chHorizontalLower(rows) {
     // 최근 완료 일봉에서 최소 세 거래일 떨어진 두 스윙 저점을 찾는다.
     const last = rows.length - 2;
@@ -1134,45 +1134,20 @@
     return null;
   }
 
-  function chLvLine(it, cc, horizontal) {
-    const rows = it.rows || [], n = rows.length, px = it.px;
-    if (!n || !(px > 0)) return "";
-    const L = chLevels(rows, px), okCh = it.channel_valid !== false && it.channel_width_valid !== false;
-    const lv = [["5일선", it.ma5], okCh && ["채널 상단", it.up_now], okCh && ["채널 하단", it.lo_now], L.res && ["수평 저항", L.res.v], L.sup && ["수평 지지", L.sup.v],
-      (() => { const v = Math.max(...rows.slice(-20).map((r) => r[2])); return v > px && !(L.res && L.res.v <= v) && ["최근 고점", v]; })(),   // 11/21 돌파 뒤 새 저항(차트의 '돌파 뒤 고점'과 같은 값)
-      ...(it.swing?.lows || []).map(([d, v]) => [`전저점 ${d}`, v]), ...(it.swing?.highs || []).map(([d, v]) => [`전고점 ${d}`, v])]   // 11/30 레버리지·인버스
-      .filter((x) => x && x[1] > 0);
-    const horizontalLabel = horizontal ? `<span>수평 하단 <b>${chFmt(cc, horizontal.floor)}–${chFmt(cc, horizontal.ceiling)}</b> <small>${rows[horizontal.first][0]} · ${rows[horizontal.second][0]} 저점 · ${px < horizontal.floor ? "하단 이탈" : px > horizontal.ceiling ? "하단 위" : "구간 안"}</small></span>` : "";
-    const [, , h, l] = rows[n - 1];
-    const up = lv.filter((x) => x[1] > px).sort((a, b) => a[1] - b[1])[0], dn = lv.filter((x) => x[1] <= px).sort((a, b) => b[1] - a[1])[0];
-    const g = (x) => `<b>${x[0]} ${chFmt(cc, x[1])}</b> <small>${(x[1] / px - 1) * 100 > 0 ? "+" : ""}${((x[1] / px - 1) * 100).toFixed(1)}%</small>`;
-    return `<p class="ch-lv"><span>⬆ 위 저항 ${up ? g(up) : "<b>없음(최근 고점 위)</b>"}</span><span>⬇ 아래 지지 ${dn ? g(dn) : "<b>없음</b>"}</span>${horizontalLabel}</p>${chLevNote(it, cc)}`;
-  }
-  // 레버리지·인버스 카드에 기초자산 채널·전저점·전고점 병기
-  function chLevNote(it, cc) {
-    const out = [];
-    const lv = it.lev, sw = it.swing;
-    if (lv) {
-      const b = lv.base;
-      if (b) {
-        const bu = /^KOS/.test(b.code) ? "kr_index" : /^\d{6}$/.test(b.code) ? "kr" : "us";
-        const ok = b.channel_valid !== false && !b.channel_reset && b.up_now > 0 && b.lo_now > 0;
-        out.push(`<span>기초자산${lv.inverse ? "(반대 방향)" : ""} ${esc(b.name || b.code)}${b.note ? ` <small>(${esc(b.note)})</small>` : ""}${ok ? ` · 상단 ${chFmt(bu, b.up_now)} · 하단 ${chFmt(bu, b.lo_now)} · 현재 ${chFmt(bu, b.px)}` : ""}</span>`);
-      } else out.push(`<span>기초자산 채널 <small>사이트에 없음 — 자체 선·전저점·전고점으로 봅니다</small></span>`);
-      const a = lv.also;                                         // 12/1: SKDD = 장중 SKHY 거울 + 000660 종가 표시
-      if (a && a.px > 0) {
-        const au = /^\d{6}$/.test(a.code) ? "kr" : "us";
-        out.push(`<span>함께 보기 ${esc(a.name || a.code)} · ${a.live ? "현재" : "종가"} ${chFmt(au, a.px)}${a.chg != null ? ` <small>${a.chg > 0 ? "+" : ""}${(+a.chg).toFixed(2)}%</small>` : ""} <small>(표시만)</small></span>`);
-      }
-    }
-    if (sw) {
-      const pct = (v) => it.px > 0 ? ` <small>${v >= it.px ? "+" : "−"}${Math.abs((v / it.px - 1) * 100).toFixed(1)}%</small>` : "";
-      const lows = (sw.lows || []).map(([d, v]) => `<b>${chFmt(cc, v)}</b> <small>${esc(d)}</small>${pct(v)}`).join(" · ");
-      const highs = (sw.highs || []).map(([d, v]) => `<b>${chFmt(cc, v)}</b> <small>${esc(d)}</small>${pct(v)}`).join(" · ");
-      if (lows) out.push(`<span>전저점(지지) ${lows}</span>`);
-      if (highs) out.push(`<span>전고점(저항) ${highs}</span>`);
-    }
-    return out.length ? `<p class="ch-lv ch-levn">${out.join("")}</p>` : "";
+  function chBaseRange(it) {
+    const base = it.lev?.base;
+    if (!base || base.channel_valid === false || base.channel_reset || !(base.px > 0 && base.up_now > base.lo_now && base.lo_now > 0)) return "";
+    const left = Math.min(base.lo_now, base.px), right = Math.max(base.up_now, base.px);
+    const x = (value) => 8 + 144 * (value - left) / (right - left);
+    const cc = /^KOS/.test(base.code) ? "kr_index" : /^\d{6}$/.test(base.code) ? "kr" : "us";
+    const name = esc(base.name || base.code);
+    return `<div class="ch-base-range"><span>${name}</span><svg viewBox="0 0 160 16" role="img" aria-label="${name} 채널 가격 위치">
+      <title>${name} · 현재 ${chFmt(cc, base.px)} · 하단 ${chFmt(cc, base.lo_now)} · 상단 ${chFmt(cc, base.up_now)}</title>
+      <line class="ch-base-track" x1="${x(left)}" x2="${x(right)}" y1="8" y2="8"/>
+      <line class="ch-base-zone" x1="${x(base.lo_now)}" x2="${x(base.up_now)}" y1="8" y2="8"/>
+      <circle class="ch-base-low" cx="${x(base.lo_now)}" cy="8" r="3"/><circle class="ch-base-high" cx="${x(base.up_now)}" cy="8" r="3"/>
+      <circle class="ch-base-price" cx="${x(base.px)}" cy="8" r="4"/>
+    </svg></div>`;
   }
   // 11/20 운영자 "통합 종가로 하자 · KRX 종가도 따로 표시해 체크(종가가 지금은 기준가)": 5일선 = 통합(KRX+넥장 20시), 등락률 기준가 = KRX 종가
   // 11/21 운영자 "각 종목들 종가와 시간외 현재 시각 금액을 별도로 표시": 정규장 종가 줄 + 시간외(프리·애프터·넥장) 현재가·시각·종가 대비 따로
@@ -1221,11 +1196,7 @@
         const lbl = nx.venue === "KRX" ? (nx.last_only ? "KRX 시간외 마지막 체결" : "KRX 시간외") : nx.last_only ? "NXT 마지막 체결" : `넥장 ${nx.session === "프리" ? "프리마켓" : "애프터마켓"}`;
         nxLine = `<p class="cx-ma">${lbl} <b class="${kc(nx.px / kx - 1)}">${chFmt(cc, nx.px)} ${sgn((nx.px / kx - 1) * 100)}</b> <small>KRX 종가 대비 · ${when(nx.at)} KST</small></p>`;
       } else if (!krxOpen && !nxtInHeader && regular.nxt_none) nxLine = '<p class="cx-ma">넥장 거래 없음</p>';
-      const m5 = it.ma5 > 0 ? `<p class="cx-ma">5일선 통합 <b>${chFmt(cc, it.ma5)}</b>${regular.ma5_krx > 0 ? ` · KRX <b>${chFmt(cc, regular.ma5_krx)}</b>` : ""}</p>` : "";
-      const basis = regular.uni_sma5_closed > 0
-        ? `<p class="cx-ma">${esc(regular.uni_close_day || "")} 통합 확정 5일선 <b>${chFmt(cc, regular.uni_sma5_closed)}</b>${regular.uni_below_sma5 === true ? " · 통합 종가 5일선 아래" : ""}</p>`
-        : '<p class="cx-ma">통합 5일선 확인 중</p>';
-      return { cells: row(cells), notes: `${nxLine}${m5}${basis}` };
+      return { cells: row(cells), notes: nxLine };
     }
     if (!n) return { cells: "", notes: "" };
     if (cc === "us" && /=F$/.test(regular.code || "")) {
@@ -1305,7 +1276,6 @@
     for (let i = 0; i < n - 4; i += 10) s += `<text x="${X(i)}" y="${H - 5}" class="ch-ax" text-anchor="middle">${rows[i][0]}</text>`;
     s += `<text x="${X(n - 1)}" y="${H - 5}" class="ch-ax" text-anchor="middle">${rows[n - 1][0]}</text><g clip-path="url(#${cid})">`;
     const upperStart = it.upper_start ?? it.hi[0], lowerStart = it.lower_start ?? it.lo[0];
-    const a0 = Math.max(upperStart, lowerStart);
     // 11/21 운영자 "상단 저항 채널 돌파했는데도 선이 그대로": 종가가 상단 +1% 위로 마감한 첫 봉(bk)부터는
     // 상단선을 '돌파한 상단 → 지지'(회색 점선)로 바꾸고, 새 저항은 돌파 뒤 최고가 수평선으로 그린다
     const clB = chCl(it), hiLast = Math.max(0, ...((it.hi && it.hi.length) ? it.hi : [upperStart]).filter(Number.isFinite));   // 11/28: 기준점이 표시 창(28봉) 밖이면 hi=[] → -Infinity 무한 반복으로 화면 멈춤
@@ -1314,7 +1284,6 @@
       const c = i === n - 1 && it.live ? it.px : clB[i];   // 마감 봉은 정규장 종가로 판단
       if (c > up(i) * 1.01) { bk = i; break; }
     }
-    const upEnd = bk == null ? n : bk;
     const cw = Math.max(2, st * 0.6);
     rows.forEach((r, i) => { const [, o, h, l, c] = r, col = c >= o ? "var(--market-up)" : "var(--market-down)";
       s += `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}"/><rect x="${X(i) - cw / 2}" y="${Y(Math.max(o, c))}" width="${cw}" height="${Math.max(1, Math.abs(Y(o) - Y(c)))}" fill="${col}" rx="1"${i === n - 1 && it.live ? ' class="ch-live"' : ""}/>`; });
@@ -1336,10 +1305,10 @@
     const L = chLevels(rows, it.px), okCh = it.channel_valid !== false && it.channel_width_valid !== false;
     const inY = (v) => v != null && v <= ymax && v >= ymin;
     if (it.swing) {                                             // 11/30 티켓: 레버리지·인버스·채널 재설정 종목 전저점(지지)·전고점(저항) 수평선
-      const at = new Map(rows.map((r, i) => [r[0], i]));
+      const at = new Map(fullRows.map((r, i) => [r[0], i - offset]));
       [[it.swing.lows || [], "ch-hs"], [it.swing.highs || [], "ch-hr"]].forEach(([lst, k]) => lst.forEach(([d, v]) => {
         const i = at.get(d);
-        if (i != null && inY(v)) s += `<line x1="${X(i)}" x2="${W - M.r}" y1="${Y(v)}" y2="${Y(v)}" class="${k}" stroke-dasharray="2 3"><title>${k === "ch-hs" ? "전저점" : "전고점"} ${esc(d)} ${chFmt(cc, v)}</title></line>`;
+        if (i != null && inY(v)) s += `<line x1="${i < 0 ? M.l : X(i)}" x2="${W - M.r}" y1="${Y(v)}" y2="${Y(v)}" class="${k}" stroke-dasharray="2 3"><title>${k === "ch-hs" ? "전저점" : "전고점"} ${esc(d)} ${chFmt(cc, v)}</title></line>`;
       }));
     }
     let nh = null;
@@ -1359,7 +1328,7 @@
     s = s.replace(/<text x="([^"]+)" y="([^"]+)" class="ch-ax">[^<]*<\/text>/g, (m, x, y) => +x !== W - M.r + 5 ? m : tags.some((t) => Math.abs(t.y - (+y - 3)) < 12) ? "" : m);
     tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${chFmt(cc, t.v)}</text></g>`);
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·하락 채널·5일선">${s}</svg>
-      <p class="ch-leg">${bk != null ? `<i class="lo"></i>돌파한 상단(지지) <i class="lr"></i>돌파 뒤 고점(저항)` : `<i class="lr"></i>채널 상단`} <i class="ls"></i>채널 하단 <i class="lh"></i>수평 저항·지지 <i class="lp"></i>현재가 <i class="lm"></i>5일선${it.live ? " · 진행 중" : ""}</p>`;
+      <p class="ch-leg">${bk != null ? `<i class="lo"></i>돌파한 상단(지지) <i class="lr"></i>돌파 뒤 고점(저항)` : `<i class="lr"></i>채널 상단`} <i class="ls"></i>채널 하단 <i class="lp"></i>현재가 <i class="lm"></i>5일선${it.live ? " · 진행 중" : ""}</p>`;
   }
   function chMarketQuote(regular, cc) {
     // 11/28 운영자: 장 마감 뒤(넥장·애프터 거래 끝)엔 카드 현재가·등락 = 그날 정규장 종가·등락. 끝난 시간외 값(NXT 마지막 −0.06%)을
@@ -1684,7 +1653,7 @@
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${k}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span><small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "") : ""}</small></div>
-          ${chLvLine(it, units, horizontal)}${cx.notes}${chChart(it, units, horizontal)}</article>`;
+          ${cx.notes}${chChart(it, units, horizontal)}${chBaseRange(it)}</article>`;
       });
       html += `</div></div>`;
     });
