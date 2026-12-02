@@ -26,6 +26,7 @@ KST = timezone(timedelta(hours=9))
 STATE = keystore.state_dir() / "frgn_turn.json"
 MARKETS = {"kospi": ("1", "코스피 현물"), "fut": ("3", "코스피200 선물")}
 KEEP_UPDATES = 400
+DAILY_FLOW_HOUR, DAILY_FLOW_MINUTE = 16, 7
 
 
 def side_of(val: float | None, prev: str | None) -> str | None:
@@ -82,6 +83,7 @@ def _fetch(mkt_code: str, token, nh_quotes) -> tuple[str, float, float | None] |
 
 
 def _daily_flow(rows: list, now: datetime) -> dict | None:
+    final = now.replace(hour=DAILY_FLOW_HOUR, minute=DAILY_FLOW_MINUTE, second=0, microsecond=0)
     records = []
     for row in rows:
         raw_day = str(row.get("bsop_hour") or "")
@@ -89,7 +91,7 @@ def _daily_flow(rows: list, now: datetime) -> dict | None:
             day = datetime.strptime(raw_day, "%y/%m/%d").date()
         except ValueError:
             continue
-        if day > now.date() or (day == now.date() and now.hour * 100 + now.minute < 1540):
+        if day > now.date() or (day == now.date() and now < final):
             continue
         foreign = _amount(row.get("frgn_val"))
         institution = _amount(row.get("orgn_val"))
@@ -110,8 +112,10 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
         st = {"day": day}
     errs = []
     intraday = now.weekday() < 5 and 900 <= hm <= 1540
+    checked = st.get("daily_checked", 0)
+    final = now.replace(hour=DAILY_FLOW_HOUR, minute=DAILY_FLOW_MINUTE, second=0, microsecond=0)
     daily = not intraday and fetch is None and (
-        now.timestamp() - st.get("daily_checked", 0) >= 600
+        now.timestamp() - checked >= 600 or checked < final.timestamp() <= now.timestamp()
     )
     token = None
     if fetch is None and (intraday or daily):

@@ -538,14 +538,12 @@
       const intraday = nh?.day === day && nh[key]?.hour ? {...nh[key], day: nh.day} : null;
       const daily = nh?.daily?.[key];
       const data = daily?.day === day ? daily : intraday || daily || fallback;
-      const source = key === "fut" ? "" : data === fallback ? "Npay 증권" : "NH PLUG";
-      const stamp = dated(data?.day)
-        ? [data.day, data.hour ? data.hour.slice(0, 5) + " KST" : "", source, data.hour ? "장중 잠정" : ""].filter(Boolean).join(" · ")
-        : "집계 확인 중";
+      const stamp = data && data === daily ? "16:07경 KST" : data?.hour ? data.hour.slice(0, 5) + " KST" : "—";
+      const basis = dated(data?.day) ? data.day + (data === daily ? " 종가 기준 최종 집계" : data === intraday ? " 장중 잠정 집계" : "") : "집계 확인 중";
       const amount = (value) => dated(data?.day) && Number.isFinite(value)
         ? '<b class="' + cls(value) + '">' + (value > 0 ? "+" : "") + value.toLocaleString("ko-KR", {maximumFractionDigits: 2}) + '</b>'
         : '<span class="dim">—</span>';
-      return '<tr><th scope="row">' + label + '<br><small class="dim">' + esc(stamp) + '</small></th><td>' + amount(data?.val) + '</td><td>' + amount(data?.org) + '</td></tr>';
+      return '<tr><th scope="row">' + label + '<br><small class="dim" title="' + esc(basis) + '">' + esc(stamp) + '</small></th><td>' + amount(data?.val) + '</td><td>' + amount(data?.org) + '</td></tr>';
     };
     const fallback = dated(cashDay) ? {day: cashDay, val: cash.frgn, org: cash.org} : null;
     box.innerHTML = '<div class="fl-scroll"><table class="fl-t"><thead><tr><th scope="col">국내 수급 · 순매수(억 원)</th><th scope="col">외국인</th><th scope="col">기관</th></tr></thead><tbody>'
@@ -1120,7 +1118,7 @@
     return `<article class="ch-card ch-ipo${it.stage ? " t-" + tone : ""}" data-viewport-key="channel:${esc(it.code)}">
       <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b></div>${summary}${refLine}${chIpoDaily(it, cc)}
       ${graph}
-      ${last ? `<p class="fine">마지막 봉 · ${sessions[last[5]] || "정규장"} · ${kstDay(last[0]).slice(5)} ${hm(last[0])} · ${chFmt(cc, last[4])} · ${esc(last[6] || "Yahoo Finance")}</p>` : ""}</article>`;
+      ${last && it.code !== "ANT" ? `<p class="fine">마지막 봉 · ${sessions[last[5]] || "정규장"} · ${kstDay(last[0]).slice(5)} ${hm(last[0])} · ${chFmt(cc, last[4])} · ${esc(last[6] || "Yahoo Finance")}</p>` : ""}</article>`;
   }
   // 상장 초기 종목 일봉(상장일부터 전부): 캔들 · 5일선(5개부터) · 공모가 · 현재가 · 오늘 봉 단계 표시. 채널·추세선은 그리지 않음.
   function chIpoDaily(it, cc) {
