@@ -1057,12 +1057,12 @@
     //  단계 판정 전이면 회색(wk). 채널·추세선은 일봉이 chan_min(20)개 모이면 서버가 채널 카드로 자동 전환 — 그 전엔 안내만.
     const tone = it.stage ? ["", "s1", "s2", "up"][it.stage] : "wk";
     return `<article class="ch-card ch-ipo${it.stage ? " t-" + tone : ""}" data-viewport-key="channel:${esc(it.code)}">
-      <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b></div>${summary}${refLine}${chIpoDaily(it, cc, it.stage ? tone : null)}
+      <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b></div>${summary}${refLine}${chIpoDaily(it, cc)}
       <p class="ch-leg"><small class="ch-session">5분봉 · 한국시간 · 시간외는 음영</small></p>${graph}
       ${last ? `<p class="fine">마지막 봉 · ${sessions[last[5]] || "정규장"} · ${kstDay(last[0]).slice(5)} ${hm(last[0])} · ${chFmt(cc, last[4])} · ${esc(last[6] || "Yahoo Finance")}</p>` : ""}</article>`;
   }
   // 상장 초기 종목 일봉(상장일부터 전부): 캔들 · 5일선(5개부터) · 공모가 · 현재가 · 오늘 봉 단계 표시. 채널·추세선은 그리지 않음.
-  function chIpoDaily(it, cc, tone) {
+  function chIpoDaily(it, cc) {
     const rows = (it.rows || []).filter((r) => r.length >= 5 && r.slice(1, 5).every(Number.isFinite));
     if (!rows.length) return '<p class="fine">일봉 대기</p>';
     const n = rows.length, W = 640, H = 200, M = {l: 6, r: 74, t: 12, b: 20};
@@ -1082,7 +1082,6 @@
     if (it.ipo_px > 0) s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(it.ipo_px)}" y2="${Y(it.ipo_px)}" stroke="var(--sub)" stroke-dasharray="4 3"/><text class="ch-ax" x="${M.l + 2}" y="${Y(it.ipo_px) - 3}">공모가 ${chFmt(cc, it.ipo_px)}</text>`;
     const ty = Y(px);
     s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(px)}" y2="${Y(px)}" class="ch-pxl"/><g class="ch-tag t-px"><rect x="${W - M.r + 2}" y="${ty - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${ty + 4}">${chFmt(cc, px)}</text></g>`;
-    if (tone) { const lr = rows[n - 1]; s += `<g class="ch-mk ${tone}"><text x="${X(n - 1)}" y="${Math.min(H - M.b - 2, Y(lr[3]) + 14)}" text-anchor="middle">▲</text></g>`; }
     s += `<text class="ch-ax" x="${M.l}" y="${H - 5}">${esc(rows[0][0])}</text><text class="ch-ax" x="${X(n - 1)}" y="${H - 5}" text-anchor="middle">${esc(rows[n - 1][0])}</text>`;
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 상장 뒤 일봉 ${n}개·5일선·공모가">${s}</svg>
       <p class="ch-leg">일봉 ${n}개(상장일부터) · <i class="lm"></i>5일선${n < 5 ? "(일봉 5개부터)" : ""} · 점선 공모가 · <i class="lp"></i>현재가(정규장)</p>`;
@@ -1228,7 +1227,7 @@
     // 11/28: 마감 뒤 '종가'는 아래 큰 줄과 같아 빼고 전일 종가만
     return { cells: row(regular.live ? [cell("cx-cls", "전일 종가", chFmt(cc, close[4]), esc(close[0])), second] : [second]), notes: "" };
   }
-  function chChart(it, cc, sg, horizontal) {
+  function chChart(it, cc, horizontal) {
     const fullRows = it.rows || [];
     const offset = Math.max(0, fullRows.length - 28); // 약 40일, 28거래일
     if (offset) {
@@ -1290,11 +1289,6 @@
       if (c > up(i) * 1.01) { bk = i; break; }
     }
     const upEnd = bk == null ? n : bk;
-    if (it.channel_valid !== false) {
-      const bottom = [a0, ...(it.lower_path || []).map(p => p[0]).filter(i => i > a0 && i < n), n].reverse();
-      s += `<polygon class="ch-band" points="${X(a0)},${Y(up(a0))} ${X(n)},${Y(up(n))} ${bottom.map(i => `${X(i)},${Y(lo(i))}`).join(" ")}"/>`;
-      if (bk != null) s += `<polygon class="ch-band-old" points="${X(bk)},${Y(up(bk))} ${X(n)},${Y(up(n))} ${X(n)},${Y(lo(n))} ${X(bk)},${Y(lo(bk))}"/>`;
-    }
     const cw = Math.max(2, st * 0.6);
     rows.forEach((r, i) => { const [, o, h, l, c] = r, col = c >= o ? "var(--market-up)" : "var(--market-down)";
       s += `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}"/><rect x="${X(i) - cw / 2}" y="${Y(Math.max(o, c))}" width="${cw}" height="${Math.max(1, Math.abs(Y(o) - Y(c)))}" fill="${col}" rx="1"${i === n - 1 && it.live ? ' class="ch-live"' : ""}/>`; });
@@ -1338,11 +1332,6 @@
     for (let i = tags.length - 1; i >= 0; i--) { const lim = i === tags.length - 1 ? H - M.b + 6 : tags[i + 1].y - 15; if (tags[i].y > lim) tags[i].y = lim; }
     s = s.replace(/<text x="([^"]+)" y="([^"]+)" class="ch-ax">[^<]*<\/text>/g, (m, x, y) => +x !== W - M.r + 5 ? m : tags.some((t) => Math.abs(t.y - (+y - 3)) < 12) ? "" : m);
     tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${chFmt(cc, t.v)}</text></g>`);
-    if (sg && n) {                                            // 11/19 운영자: 오늘 봉에 돌파(빨강 ▲)·저항/하락(파랑 ▼) 표시
-      const lr = rows[n - 1], x = X(n - 1), up = sg.tone !== "dn";
-      const y = up ? Math.min(H - M.b - 2, Y(lr[3]) + 14) : Math.max(M.t + 12, Y(lr[2]) - 6);
-      s += `<g class="ch-mk ${sg.tone}"><text x="${x}" y="${y}" text-anchor="middle">${({up: "▲", s2: "▲", s1: "▲", dn: "▼", wk: "△"})[sg.tone]}</text></g>`;
-    }
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·하락 채널·5일선">${s}</svg>
       <p class="ch-leg">${bk != null ? `<i class="lo"></i>돌파한 상단(지지) <i class="lr"></i>돌파 뒤 고점(저항)` : `<i class="lr"></i>채널 상단`} <i class="ls"></i>채널 하단 <i class="lh"></i>수평 저항·지지 <i class="lp"></i>현재가 <i class="lm"></i>5일선${it.live ? " · 진행 중" : ""}</p>`;
   }
@@ -1497,10 +1486,41 @@
     }
     return {state: d.state, label: d.why || ""};
   }
+  function chResistance(it, h, pc, ma5p) {
+    // 11/20 운영자(마이크론): 채널 상단을 넘었다가 밀린 것과 5일선에 막힌 것을 구분
+    if (it.up_now > 0 && it.channel_width_valid !== false) {
+      // 11/20 운영자(엔비디아): 5일선과 채널 상단이 0.5% 안으로 겹치면 5일선 저항으로 부른다(채널 상단과 겹침 표시)
+      const ma5h = it.ma5 + (h - it.px) / 5, near = Math.abs(ma5h / it.up_now - 1) <= 0.005;   // 고가 때의 5일선(오늘 값이 고가였을 때)
+      if (h >= it.up_now * 1.01 && it.px < it.up_now) return near ? "5일선 돌파 실패(채널 상단과 겹침)" : "채널 상단 돌파 실패";
+      if (h >= it.up_now && it.px < it.up_now * 0.997) return near ? "5일선 저항(채널 상단과 겹침)" : "채널 상단 저항";
+    }
+    if (pc <= ma5p && h >= it.ma5 && it.px < it.ma5 * 0.997) return "5일선 저항";   // chan.py 저항 규칙과 같음
+    return "";
+  }
+
+  function chResistanceLowering(it, resistance) {
+    const rows = it.rows || [], last = rows.at(-1);
+    if (!resistance || !(last?.[1] > 0 && it.px < last[1])) return null;
+    const prevRows = rows.slice(0, -1), closes = chCl(it).slice(-6, -1);
+    const prev = it.intraday?.day === it.day ? it.intraday.stage_base : 0;
+    const base = prev || chStage({...it, rows: prevRows, px: closes.at(-1),
+      up_now: it.up_now - (it.su || 0), ma5: closes.reduce((a, b) => a + b, 0) / 5}).stage;
+    if (base <= 1) return null;
+    const eff = base - 1;
+    return {eff, label: `${resistance}·음봉 · ${base}→${eff}단계`};
+  }
+
   function chSigNow(it, cc, now) {
     const rows = it.rows || [], n = rows.length;
     if (it.stale || n < 6 || !(it.px > 0)) return null;
     const phase = chPhase(it, cc, now), sig = (tone, base) => ({tone, base, phase, label: phase + " · " + base});
+    const cl = chCl(it), ma5p = cl.slice(-6, -1).reduce((a, b) => a + b, 0) / 5, pc = cl[n - 2], h = rows[n - 1][2], open = rows[n - 1][1];
+    const resistance = it.channel_valid !== false && it.ma5 > 0 ? chResistance(it, h, pc, ma5p) : "";
+    const lowered = chResistanceLowering(it, resistance);
+    if (it.state === "하단 이탈") return sig("dn", "하락 시그널 · 채널 하단 이탈");
+    if (lowered) {
+      return {...sig(["", "s1", "s2"][lowered.eff], lowered.label), resistanceLowered: true};
+    }
     const stg = chStage(it);
     if (stg.stage) {
       // 12/1 운영자 'CIO 정한대로': 국내 장중 음봉(시가 −1%·10:00부터 30분 2회) → 표시 단계 −1(바닥 1, 하루 한 단계) — tools/intraday_dn.py 판정
@@ -1514,17 +1534,8 @@
       return {...sig(["", "s1", "s2", "up"][stg.stage], base + (it.live ? "(종가 확인 전)" : "") + tail),
         why: [...stg.why, ...(stg.next ? [`다음 저항 ${stg.nextDay || ""} ${chFmt(cc, stg.next)}`] : []), ...(tail ? [dn.label] : [])]};
     }
-    if (it.state === "하단 이탈") return sig("dn", "하락 시그널 · 채널 하단 이탈");
     if (it.channel_valid === false || !(it.ma5 > 0)) return null;
-    const cl = chCl(it), ma5p = cl.slice(-6, -1).reduce((a, b) => a + b, 0) / 5, pc = cl[n - 2], h = rows[n - 1][2], open = rows[n - 1][1];
-    // 11/20 운영자(마이크론): 채널 상단을 넘었다가 밀린 것과 5일선에 막힌 것을 구분
-    if (it.up_now > 0 && it.channel_width_valid !== false) {
-      // 11/20 운영자(엔비디아): 5일선과 채널 상단이 0.5% 안으로 겹치면 5일선 저항으로 부른다(채널 상단과 겹침 표시)
-      const ma5h = it.ma5 + (h - it.px) / 5, near = Math.abs(ma5h / it.up_now - 1) <= 0.005;   // 고가 때의 5일선(오늘 값이 고가였을 때)
-      if (h >= it.up_now * 1.01 && it.px < it.up_now) return sig("dn", near ? "5일선 돌파 실패(채널 상단과 겹침)" : "채널 상단 돌파 실패");
-      if (h >= it.up_now && it.px < it.up_now * 0.997) return sig("dn", near ? "5일선 저항(채널 상단과 겹침)" : "채널 상단 저항");
-    }
-    if (pc <= ma5p && h >= it.ma5 && it.px < it.ma5 * 0.997) return sig("dn", "5일선 저항");   // chan.py 저항 규칙과 같음
+    if (resistance) return sig("dn", resistance);
     // 정규장 값일 때만 '시가부터' 구분: 시가 때 5일선 = ma5 + (시가 − 현재가)/5
     const regular = !it.session || it.session === "정규장", openMa5 = it.ma5 + (open - it.px) / 5;
     if (pc > ma5p && it.px < it.ma5) return sig("dn", regular && open > 0 && open < openMa5 ? "시가부터 5일선 아래" : "하락 시그널 · 5일선 이탈");
@@ -1645,9 +1656,9 @@
         const cx = chCloseExt(regular, it, units) || {cells: "", notes: ""};
         // 11/28 운영자 "전에 했던 방식": ① 종목명 + 상태 색 네모 ② 종가 두 칸 나란히 ③ 현재가·등락 따로 한 줄 크게
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
-          <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b></div>
+          <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${k}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span><small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "") : ""}</small></div>
-          ${chLvLine(it, units, horizontal)}${cx.notes}${chChart(it, units, sgNow, horizontal)}</article>`;
+          ${chLvLine(it, units, horizontal)}${cx.notes}${chChart(it, units, horizontal)}</article>`;
       });
       html += `</div></div>`;
     });
