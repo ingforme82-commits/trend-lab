@@ -1278,9 +1278,24 @@
     // 11/28: 마감 뒤 '종가'는 아래 큰 줄과 같아 빼고 전일 종가만
     return { cells: row(regular.live ? [cell("cx-cls", "전일 종가", chFmt(cc, close[4]), esc(close[0])), second] : [second]), notes: "" };
   }
+  function chDisplayOffset(rows, now = new Date()) {
+    if (!rows.length) return 0;
+    const [lastMonth, lastDay] = rows.at(-1)[0].split("/").map(Number);
+    const year = now.getUTCFullYear() - (lastMonth > now.getUTCMonth() + 1 ? 1 : 0);
+    const cutoff = Date.UTC(year, lastMonth - 1, lastDay - 39);
+    let offset = rows.length - 1;
+    while (offset > 0) {
+      const [month, day] = rows[offset - 1][0].split("/").map(Number);
+      const rowYear = year - (month > lastMonth ? 1 : 0);
+      if (Date.UTC(rowYear, month - 1, day) < cutoff) break;
+      offset--;
+    }
+    return offset;
+  }
+
   function chChart(it, cc, horizontal) {
     const fullRows = it.rows || [], allCloses = chCl(it);
-    const offset = Math.max(0, fullRows.length - 40); // 최근 40거래일
+    const offset = chDisplayOffset(fullRows); // 마지막 일봉 포함 최근 40일
     if (offset) {
       const shift = (values) => (values || []).filter((i) => i >= offset).map((i) => i - offset);
       const oldLowerPath = it.lower_path || [];
