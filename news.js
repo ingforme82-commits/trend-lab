@@ -349,6 +349,14 @@
   }
 
   /* ── 작은 차트 카드: 변곡점 구간 색칠 + 그 직전 뉴스에만 빨간 점 ── */
+  function kq150ChartQuote() {
+    const group = (window.trlChan?.groups || []).find((g) => g.items?.some((row) => row.code === "229200") && !g.items.find((row) => row.code === "229200").awaiting);
+    const regular = group?.items.find((row) => row.code === "229200");
+    if (!regular) return null;
+    const quote = chMarketQuote(regular, group.cc);
+    return Number.isFinite(quote.px) && quote.px > 0 && Number.isFinite(quote.chg) && !quote.awaiting ? quote : null;
+  }
+
   function drawCharts() {
     const card = (s) => {
       if (s.rate) {
@@ -361,7 +369,9 @@
       }
       if (s.link) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="nc-f"><a href="${s.link}">${s.source} 원자료 보기</a></p></div>`;
       const c = rowsOf(s.k);
-      if (c.length < 2) return `<div class="nc" data-coin="${s.k}" role="button" tabindex="0"><p class="nc-n">${s.n}</p><p class="fine">${s.k === "srv:KQ150" ? "한국장 시세 대기" : ["srv:HSI", "srv:CSI300"].includes(s.k) ? "중국·홍콩 장 시세 대기" : s.k.startsWith("srv:") ? "미국장 시세 대기" : "시세 연결 대기 · 눌러서 차트 열기"}</p></div>`;
+      const etf = s.code === "KQ150" && seriesSources.KQ150 === "KODEX 코스닥150 ETF";
+      const title = etf ? "코스닥150 (KODEX ETF 기준)" : s.n;
+      if (c.length < 2) return `<div class="nc" data-coin="${s.k}" role="button" tabindex="0"><p class="nc-n">${title}</p><p class="fine">${s.k === "srv:KQ150" ? "한국장 시세 대기" : ["srv:HSI", "srv:CSI300"].includes(s.k) ? "중국·홍콩 장 시세 대기" : s.k.startsWith("srv:") ? "미국장 시세 대기" : "시세 연결 대기 · 눌러서 차트 열기"}</p></div>`;
       const W = 300, Hh = 76, t0 = c[0][0], t1 = c[c.length - 1][0];
       const vs = c.map((x) => x[1]), lo = Math.min(...vs), hi = Math.max(...vs), rg = hi - lo || 1;
       const X = (t) => Math.max(0, Math.min(W, ((t - t0) / (t1 - t0 || 1)) * W)), Y = (v) => Hh - 6 - ((v - lo) / rg) * (Hh - 12);
@@ -379,12 +389,17 @@
         return `<circle cx="${X(ts).toFixed(1)}" cy="${Y(c[i][1]).toFixed(1)}" r="3.2" class="nc-dot"/>`;
       }).join("");
       const line = sel && sel >= t0 && sel <= t1 ? `<line x1="${X(sel).toFixed(1)}" x2="${X(sel).toFixed(1)}" y1="0" y2="${Hh}" class="nc-sel"/>` : "";
-      const etf = s.code === "KQ150" && seriesSources.KQ150 === "KODEX 코스닥150 ETF";
-      const val = (s.u || "") + last.toLocaleString("ko-KR", { maximumFractionDigits: etf ? 0 : s.d, minimumFractionDigits: etf ? 0 : s.d }) + (etf ? "원" : s.suf || "");
-      const chTxt = s.bp ? `<b class="${cls(chg)}">${chg > 0 ? "+" : ""}${chg.toFixed(1)}bp</b>` : pct(chg);
-      return `<div class="nc" data-coin="${s.k}" role="button" tabindex="0"><div class="nc-h"><span class="nc-n">${etf ? "코스닥150 (KODEX ETF 기준)" : s.n}</span><span class="nc-v">${val}</span>${chTxt}</div>
+      const quote = etf ? kq150ChartQuote() : null;
+      const shownPx = quote?.px ?? last, shownChg = quote?.chg ?? chg;
+      const decimals = etf ? 0 : s.d;
+      const val = (s.u || "") + shownPx.toLocaleString("ko-KR", { maximumFractionDigits: decimals, minimumFractionDigits: decimals }) + (etf ? "원" : s.suf || "");
+      const chTxt = s.bp ? `<b class="${cls(shownChg)}">${shownChg > 0 ? "+" : ""}${shownChg.toFixed(1)}bp</b>` : pct(shownChg);
+      const priceBasis = quote
+        ? `${esc(quote.change_basis || "전일 정규장 종가")} 대비${quote.stale ? " · 마지막 시세" : ""} · 차트 ${md2(t1)} ${hm(t1)} KST까지`
+        : s.code === "KQ150" ? `24시간 창 내 등락 · 마지막 봉 ${md2(t1)} ${hm(t1)} KST` : "";
+      return `<div class="nc" data-coin="${s.k}" role="button" tabindex="0"><div class="nc-h"><span class="nc-n">${title}</span><span class="nc-v">${val}</span>${chTxt}</div>
         <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="nc-svg">${zones}<path d="${path}" class="nc-line ${chg >= 0 ? "up" : "down"}"/>${dots}${line}</svg>
-        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}최근 ${H}시간 · 누르면 1분봉${spread}</p></div>`;
+        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}최근 ${H}시간 · 누르면 1분봉${spread}</p>${priceBasis ? `<p class="nc-f">${priceBasis}</p>` : ""}</div>`;
     };
     const more = q("#newsCharts .nc-more")?.open ? " open" : "";
     q("#newsCharts").innerHTML = CARDS.map(card).join("") +
