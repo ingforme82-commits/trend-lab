@@ -530,9 +530,7 @@
     const time = hm(w.at) + " KST";
     if (w.sym === "TAIEX" && w.day) {
       if (!w.intraday) return w.day + " 공식 종가 · TWSE";
-      const local = new Date(w.at + 8 * 3600e3);
-      const end = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate(), 5, 30);
-      const current = Date.now() < end && Date.now() - w.at <= 900000;
+      const current = taiwanIntradayCurrent(w.at);
       return w.day + " " + time + (current ? " 장중" : " 마지막 장중값") + " · TWSE";
     }
     const zone = {"^N225": "Asia/Tokyo", "000001.SS": "Asia/Shanghai", "000300.SS": "Asia/Shanghai",
@@ -540,13 +538,11 @@
     const day = new Intl.DateTimeFormat("sv-SE", {timeZone: zone || "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"}).format(w.at);
     return day + " 현지 · " + time + " 기준";
   }
-  function taiwanAwaiting(day) {
-    const now = kst(Date.now());
-    return now.getDay() > 0 && now.getDay() < 6 &&
-      (now.getHours() < 10 || day !== kstDay(Date.now()).slice(5).replace("-", "/"));
-  }
-  function taiwanStatus() {
-    return kst(Date.now()).getHours() < 10 ? "개장 대기 · 10:00 KST" : "당일 시세 대기";
+  function taiwanIntradayCurrent(at, now = Date.now()) {
+    if (!Number.isFinite(at) || now - at < 0 || now - at > 900000) return false;
+    const local = new Date(at + 8 * 3600e3);
+    const end = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate(), 5, 30);
+    return now < end;
   }
   function drawMarketFlows() {
     const box = q("#marketFlows");
@@ -610,9 +606,6 @@
   function drawWorld() {
     const box = q("#worldGrid"); if (!box) return;
     box.innerHTML = worldQuotes().filter((w) => w.sym !== "GC=F" && !/\.(T|TW)$/.test(w.sym)).map((w) => {
-      if (w.sym === "TAIEX" && taiwanAwaiting(w.day?.slice(5).replace("-", "/"))) {
-        return `<div class="tick"><p class="t-name">대만 · 가권지수</p><p class="fine">${taiwanStatus()}</p></div>`;
-      }
       return `<div class="tick"><p class="t-name">${esc(w.region)} · ${esc(w.name)}</p><p class="t-px">${w.px.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}</p>
         <p class="t-ch ${cls(w.chg)}">${w.chg > 0 ? "▲" : w.chg < 0 ? "▼" : ""} ${w.chg > 0 ? "+" : ""}${w.chg.toFixed(2)}%</p>
         ${w.low != null && w.rebound != null ? `<p class="fine">장중 저점 ${w.low.toLocaleString("ko-KR")} · 저점 대비 +${w.rebound.toFixed(2)}%</p>` : ""}
@@ -1422,8 +1415,8 @@
     }
     if (cc === "tw" && it.code.endsWith(".TW")) {
       const quote = worldQuotes().find((row) => row.sym === it.code);
-      if (quote?.day && !taiwanAwaiting(quote.day)) {
-        const fresh = !quote.intraday || Date.now() - quote.at <= 900000;
+      if (quote?.day === kstDay(Date.now())) {
+        const fresh = !quote.intraday || taiwanIntradayCurrent(quote.at);
         if (fresh && quote.trend) {
           return {...quote.trend, stale: false};
         }
@@ -1433,8 +1426,8 @@
         }
       }
     }
-    if (cc === "tw" && taiwanAwaiting(it.day)) {
-      return {...it, awaiting: taiwanStatus(), chg: null, stale: true};
+    if (cc === "tw" && it.live && !taiwanIntradayCurrent(it.source_at)) {
+      return {...it, live: false, stale: true, awaiting: (it.day ? it.day + " " : "") + "마지막 장중값"};
     }
     // 11/28 운영자 "지난 것 최신으로": 추수감사절(11/26~27)·일본 11/26 임시 처리 삭제 — 휴장·조기 마감 안내는 index.html 장 일정 공지로
     return it;
