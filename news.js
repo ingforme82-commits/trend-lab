@@ -538,7 +538,7 @@
       const intraday = nh?.day === day && nh[key]?.hour ? {...nh[key], day: nh.day} : null;
       const daily = nh?.daily?.[key];
       const data = daily?.day === day ? daily : intraday || daily || fallback;
-      const source = data === fallback ? "Npay 증권" : "NH PLUG";
+      const source = key === "fut" ? "" : data === fallback ? "Npay 증권" : "NH PLUG";
       const stamp = dated(data?.day)
         ? [data.day, data.hour ? data.hour.slice(0, 5) + " KST" : "", source, data.hour ? "장중 잠정" : ""].filter(Boolean).join(" · ")
         : "집계 확인 중";
@@ -550,6 +550,31 @@
     const fallback = dated(cashDay) ? {day: cashDay, val: cash.frgn, org: cash.org} : null;
     box.innerHTML = '<div class="fl-scroll"><table class="fl-t"><thead><tr><th scope="col">국내 수급 · 순매수(억 원)</th><th scope="col">외국인</th><th scope="col">기관</th></tr></thead><tbody>'
       + line("kospi", "코스피 현물", fallback) + line("fut", "코스피200 선물", null) + '</tbody></table></div>';
+  }
+
+  function drawTreasurySpread() {
+    const box = q("#treasurySpread");
+    if (!box) return;
+    const rows = (window.trlUst?.spread_2m || []).filter(([day, value]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(value));
+    const source = '<a href="https://fred.stlouisfed.org/series/T10Y2Y">FRED</a>';
+    if (!rows.length) {
+      box.innerHTML = '<p class="tick-group">미국 국채 10년−2년 금리차</p><p class="fine">일별 자료 확인 중 · ' + source + '</p>';
+      return;
+    }
+    const values = rows.map(([, value]) => value), low = Math.min(0, ...values), high = Math.max(0, ...values);
+    const pad = Math.max(1, (high - low) * 0.08);
+    const x = (i) => 18 + 300 * i / Math.max(rows.length - 1, 1);
+    const y = (value) => 9 + (high + pad - value) / (high - low + 2 * pad) * 56;
+    const last = rows.length - 1, [day, value] = rows[last];
+    const signed = (number) => (number > 0 ? "+" : "") + number.toLocaleString("ko-KR", {maximumFractionDigits: 1});
+    const dots = rows.map((row, i) => `<circle cx="${x(i)}" cy="${y(row[1])}" r="${i === last ? 3 : 2}" fill="currentColor" ${i === last ? '' : 'opacity="0"'}><title>${row[0]} · ${signed(row[1])} bp</title></circle>`).join("");
+    box.innerHTML = `<p class="tick-group">미국 국채 10년−2년 금리차 <strong>${signed(value)} bp</strong></p>
+      <svg viewBox="0 0 338 78" role="img" aria-label="미국 국채 10년−2년 금리차 약 2개월 일별 추이" style="display:block;width:100%;max-width:680px;color:var(--navy)">
+        <line x1="18" x2="318" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
+        <text x="2" y="${y(0) + 3}" font-size="8" fill="currentColor">0</text>
+        <polyline points="${values.map((v, i) => `${x(i)},${y(v)}`).join(" ")}" stroke="currentColor" stroke-width="1.7" fill="none"/>${dots}
+        <text x="18" y="76" font-size="8" fill="currentColor">${rows[0][0].slice(5)}</text><text x="318" y="76" text-anchor="end" font-size="8" fill="currentColor">${day.slice(5)}</text>
+      </svg><p class="fine">${day} 관측 · 약 2개월 일별 · ${source}</p>`;
   }
 
   function drawWorld() {
@@ -1084,7 +1109,7 @@
     const tone = it.stage ? ["", "s1", "s2", "up"][it.stage] : "wk";
     return `<article class="ch-card ch-ipo${it.stage ? " t-" + tone : ""}" data-viewport-key="channel:${esc(it.code)}">
       <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b></div>${summary}${refLine}${chIpoDaily(it, cc)}
-      <p class="ch-leg"><small class="ch-session">5분봉 · 한국시간 · 시간외는 음영</small></p>${graph}
+      ${graph}
       ${last ? `<p class="fine">마지막 봉 · ${sessions[last[5]] || "정규장"} · ${kstDay(last[0]).slice(5)} ${hm(last[0])} · ${chFmt(cc, last[4])} · ${esc(last[6] || "Yahoo Finance")}</p>` : ""}</article>`;
   }
   // 상장 초기 종목 일봉(상장일부터 전부): 캔들 · 5일선(5개부터) · 공모가 · 현재가 · 오늘 봉 단계 표시. 채널·추세선은 그리지 않음.
@@ -1109,8 +1134,7 @@
     const ty = Y(px);
     s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(px)}" y2="${Y(px)}" class="ch-pxl"/><g class="ch-tag t-px"><rect x="${W - M.r + 2}" y="${ty - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${ty + 4}">${chFmt(cc, px)}</text></g>`;
     s += `<text class="ch-ax" x="${M.l}" y="${H - 5}">${esc(rows[0][0])}</text><text class="ch-ax" x="${X(n - 1)}" y="${H - 5}" text-anchor="middle">${esc(rows[n - 1][0])}</text>`;
-    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 상장 뒤 일봉 ${n}개·5일선·공모가">${s}</svg>
-      <p class="ch-leg">일봉 ${n}개(상장일부터) · <i class="lm"></i>5일선${n < 5 ? "(일봉 5개부터)" : ""} · 점선 공모가 · <i class="lp"></i>현재가(정규장)</p>`;
+    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 상장 뒤 일봉 ${n}개·5일선·공모가">${s}</svg>`;
   }
   // 최근 저점 두 곳에서 수평 지지선을 찾는다.
   function chHorizontalLower(rows) {
@@ -1225,8 +1249,8 @@
     return { cells: row(regular.live ? [cell("cx-cls", "전일 종가", chFmt(cc, close[4]), esc(close[0])), second] : [second]), notes: "" };
   }
   function chChart(it, cc, horizontal) {
-    const fullRows = it.rows || [];
-    const offset = Math.max(0, fullRows.length - 28); // 약 40일, 28거래일
+    const fullRows = it.rows || [], allCloses = chCl(it);
+    const offset = Math.max(0, fullRows.length - 40); // 최근 40거래일
     if (offset) {
       const shift = (values) => (values || []).filter((i) => i >= offset).map((i) => i - offset);
       const oldLowerPath = it.lower_path || [];
@@ -1287,7 +1311,10 @@
     const cw = Math.max(2, st * 0.6);
     rows.forEach((r, i) => { const [, o, h, l, c] = r, col = c >= o ? "var(--market-up)" : "var(--market-down)";
       s += `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}"/><rect x="${X(i) - cw / 2}" y="${Y(Math.max(o, c))}" width="${cw}" height="${Math.max(1, Math.abs(Y(o) - Y(c)))}" fill="${col}" rx="1"${i === n - 1 && it.live ? ' class="ch-live"' : ""}/>`; });
-    const cl5 = chCl(it), ma = rows.map((_, i) => i >= 4 ? cl5.slice(i - 4, i + 1).reduce((a, b) => a + b, 0) / 5 : null);   // 5일선 = 정규장 종가 기준
+    const cl5 = allCloses, ma = rows.map((_, i) => {
+      const end = offset + i + 1;
+      return end >= 5 ? cl5.slice(end - 5, end).reduce((a, b) => a + b, 0) / 5 : null;
+    });
     s += `<polyline class="ch-ma" points="${ma.map((v, i) => v == null ? "" : `${X(i)},${Y(v)}`).join(" ").trim()}"/>`;
     const rs = !!it.channel_reset;                              // 11/30 티켓: 쐐기·확산 채널은 선을 그리지 않는다
     if (rs) { /* 채널 재설정 필요 */ } else if (bk == null) s += `<line x1="${X(upperStart)}" y1="${Y(up(upperStart))}" x2="${X(n - 1)}" y2="${Y(up(n - 1))}" class="ch-res${it.upper_verified === false ? " ch-unverified" : ""}"/><line x1="${X(n - 1)}" y1="${Y(up(n - 1))}" x2="${X(n)}" y2="${Y(up(n))}" class="ch-res ch-dash${it.upper_verified === false ? " ch-unverified" : ""}"/>`;
@@ -1327,8 +1354,7 @@
     for (let i = tags.length - 1; i >= 0; i--) { const lim = i === tags.length - 1 ? H - M.b + 6 : tags[i + 1].y - 15; if (tags[i].y > lim) tags[i].y = lim; }
     s = s.replace(/<text x="([^"]+)" y="([^"]+)" class="ch-ax">[^<]*<\/text>/g, (m, x, y) => +x !== W - M.r + 5 ? m : tags.some((t) => Math.abs(t.y - (+y - 3)) < 12) ? "" : m);
     tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${chFmt(cc, t.v)}</text></g>`);
-    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·하락 채널·5일선">${s}</svg>
-      <p class="ch-leg">${bk != null ? `<i class="lo"></i>돌파한 상단(지지) <i class="lr"></i>돌파 뒤 고점(저항)` : `<i class="lr"></i>채널 상단`} <i class="ls"></i>채널 하단 <i class="lp"></i>현재가 <i class="lm"></i>5일선${it.live ? " · 진행 중" : ""}</p>`;
+    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·하락 채널·5일선">${s}</svg>`;
   }
   function chMarketQuote(regular, cc) {
     // 11/28 운영자: 장 마감 뒤(넥장·애프터 거래 끝)엔 카드 현재가·등락 = 그날 정규장 종가·등락. 끝난 시간외 값(NXT 마지막 −0.06%)을
@@ -1993,7 +2019,7 @@
   }
   // 속보 칸으로 이동: 즉시 이동 + 잠깐 고정(viewport.js go). 없으면 예전 방식
   const goNews = (el) => { const t = el || q("#news"); if (!t) return; if (window.trlViewport && window.trlViewport.go) window.trlViewport.go(t); else t.scrollIntoView({ block: "start" }); };
-  const redraw = () => (window.trlViewport ? window.trlViewport.update : (fn) => fn())(() => { if (full) drawCharts(); drawBrief(); drawChan(); drawTgSum(); drawHeroLive(); drawMarketFlows(); drawWorld(); drawSpot(); drawWatch(); drawSectors(); drawS7(); drawFlows(); if (full) { drawMoves(); drawTrend(); drawList(); } });
+  const redraw = () => (window.trlViewport ? window.trlViewport.update : (fn) => fn())(() => { if (full) drawCharts(); drawBrief(); drawChan(); drawTgSum(); drawHeroLive(); drawMarketFlows(); drawTreasurySpread(); drawWorld(); drawSpot(); drawWatch(); drawSectors(); drawS7(); drawFlows(); if (full) { drawMoves(); drawTrend(); drawList(); } });
   const setKw = (label, pat) => {
     try { kwFilter = { label, rx: new RegExp(pat, "i") }; } catch { kwFilter = null; }
     tag = "전체"; shown = 30; drawTrend(); drawList(); goNews();

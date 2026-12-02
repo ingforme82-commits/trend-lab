@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import math
 import time
@@ -306,6 +307,50 @@ def ust() -> dict:
             row["market_note"] = note
     _UST.update(t=datetime.now(timezone.utc).timestamp(), v=out)
     return out
+
+
+def _spread_rows(data: str, start: str, end: str) -> list[list]:
+    points = {}
+    for row in csv.DictReader(data.splitlines()):
+        day = row.get("observation_date") or row.get("DATE") or ""
+        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day) or not start <= day <= end:
+            continue
+        try:
+            value = float(row.get("T10Y2Y") or "")
+        except ValueError:
+            continue
+        if math.isfinite(value):
+            points[day] = round(value * 100, 1)
+    return [[day, points[day]] for day in sorted(points)]
+
+
+def treasury_spread() -> list[list]:
+    """FRED 10년−2년 금리차의 최근 약 두 달 일별 관측값 (bp)."""
+    import keystore
+
+    cache = keystore.state_dir() / "treasury_spread.json"
+    now = datetime.now(ZoneInfo("America/New_York"))
+    start, end = (now.date() - timedelta(days=61)).isoformat(), now.date().isoformat()
+    try:
+        saved = json.loads(cache.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        saved = {}
+    rows = [row for row in saved.get("rows", []) if start <= row[0] <= end]
+    if now.timestamp() - saved.get("checked", 0) < 3600:
+        return rows
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y&cosd={start}&coed={end}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=7) as response:
+            latest = _spread_rows(response.read().decode("utf-8-sig"), start, end)
+        if latest:
+            rows = latest
+    except (OSError, ValueError):
+        pass
+    try:
+        keystore.write_private(cache, json.dumps({"checked": now.timestamp(), "rows": rows}))
+    except OSError:
+        pass
+    return rows
 
 
 def us10y() -> dict:
