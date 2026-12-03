@@ -837,7 +837,7 @@ def build() -> dict:
         out["ust"] = ust()
         try:
             from market_extra import treasury_spread
-            out["ust"] = {**out["ust"], "spread_2m": treasury_spread()}
+            out["ust"] = {**out["ust"], "spread_10y": treasury_spread()}
         except Exception as e:  # noqa: BLE001
             log(f"미국 국채 금리차 건너뜀: {type(e).__name__}: {e}")
         try:                                              # 10년물 24시간 기록(변곡점용, 야후는 미국장 시간만 있음)
