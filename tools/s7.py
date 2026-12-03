@@ -191,13 +191,20 @@ def build() -> dict:
                      "pmcap": prev_mcap(_n(d.get("marketValueFullRaw")), px, diff, sg)})
     s = calc(rows, kprev, kpts, cache.get("tot") or 0)
 
-    # 코스피·코스닥 투자자 수급(네이버 통합, 억 원): 약 2분마다
+    nxt_close = now.replace(hour=20, minute=0, second=0, microsecond=0).timestamp()
+    nxt_session = now.weekday() < 5 and 800 <= hhmm < 2000
+    closing_window = now.weekday() < 5 and 2000 <= hhmm < 2020
+
+    # 20시 직후에는 캐시 대기 없이 장후 집계를 조회한다.
     for index_code, cache_key in (("KOSPI", "integ"), ("KOSDAQ", "integ_kosdaq")):
-        if t - (cache.get(cache_key) or {}).get("t", 0) > 110:
+        prior = (cache.get(cache_key) or {}).get("t", 0)
+        if t - prior > 110 or (closing_window and prior < nxt_close):
             try:
                 g = _get(f"https://m.stock.naver.com/api/index/{index_code}/integration")
                 dt, pt = g.get("dealTrendInfo") or {}, g.get("programTrendInfo") or {}
-                record = {"t": t, "day": dt.get("bizdate", ""), "ind": _n(dt.get("personalValue")),
+                if not dt.get("bizdate") or any(dt.get(key) in (None, "") for key in ("foreignValue", "institutionalValue")):
+                    continue
+                record = {"t": t, "day": dt["bizdate"], "ind": _n(dt.get("personalValue")),
                           "frgn": _n(dt.get("foreignValue")), "org": _n(dt.get("institutionalValue"))}
                 if index_code == "KOSPI":
                     record.update({"arb": _n(pt.get("indexDifferenceReal")), "nonarb": _n(pt.get("indexBiDifferenceReal")),
@@ -212,7 +219,13 @@ def build() -> dict:
     tr_c, wd_c = cache.setdefault("trend", {}), cache.setdefault("trader", {})
     trend_age = 300 if is_open else 600 if 1540 <= hhmm < 1900 else 1800
     need_tr = [c for c in S7 if c not in tr_c or t - tr_c[c].get("t", 0) > trend_age]
-    need_wd = [c for c in S7 if c not in wd_c or (t - wd_c[c].get("t", 0) > 120 and (is_open or wd_c[c].get("day") != today))]
+    need_wd = []
+    for code in S7:
+        prior = wd_c.get(code, {})
+        fetched = prior.get("t", 0)
+        due = t - fetched > (120 if nxt_session or closing_window else 600)
+        if not prior or (closing_window and fetched < nxt_close) or (due and (nxt_session or hhmm >= 2000 or prior.get("day") != today)):
+            need_wd.append(code)
 
     def safe(fn, c):
         try:
@@ -226,8 +239,8 @@ def build() -> dict:
         if items is not None:
             tr_c[c] = {"t": t, "items": items, "day": (items[0].get("localTradedAt") if items else "")}
     for c, data in wd.items():
-        if data is not None:
-            wd_c[c] = {"t": t, "data": data, "day": str(data[0].get("date", ""))[:10] if data else ""}
+        if data and str(data[0].get("date", ""))[:10] == today and (data[0].get("foreignTrader") or {}).get("netSales") not in (None, ""):
+            wd_c[c] = {"t": t, "data": data, "day": today}
     try:
         CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     except OSError:
