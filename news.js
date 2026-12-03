@@ -545,11 +545,16 @@
       const amount = (value) => dated(data?.day) && Number.isFinite(value)
         ? '<b class="' + cls(value) + '">' + (value > 0 ? "+" : "") + value.toLocaleString("ko-KR", {maximumFractionDigits: 2}) + '</b>'
         : '<span class="dim">—</span>';
-      return '<tr><th scope="row">' + label + '<br><small class="dim" title="' + esc(basis) + '">' + esc(stamp) + '</small></th><td>' + amount(data?.val) + '</td><td>' + amount(data?.org) + '</td></tr>';
+      const contracts = (value) => key !== "fut" ? "" : '<br><small class="dim">' + (
+        dated(data?.day) && Number.isSafeInteger(value)
+          ? (value > 0 ? "+" : "") + value.toLocaleString("ko-KR") + "계약"
+          : "계약 수 확인 중") + '</small>';
+      return '<tr><th scope="row">' + label + '<br><small class="dim" title="' + esc(basis) + '">' + esc(stamp) + '</small></th><td>' + amount(data?.val) + contracts(data?.frgn_qty) + '</td><td>' + amount(data?.org) + contracts(data?.org_qty) + '</td></tr>';
     };
     const fallback = dated(cashDay) ? {day: cashDay, val: cash.frgn, org: cash.org} : null;
     box.innerHTML = '<div class="fl-scroll"><table class="fl-t"><thead><tr><th scope="col">국내 수급 · 순매수(억 원)</th><th scope="col">외국인</th><th scope="col">기관</th></tr></thead><tbody>'
-      + line("kospi", "코스피 현물", fallback) + line("fut", "코스피200 선물", null) + '</tbody></table></div>';
+      + line("kospi", "코스피 현물", fallback) + line("fut", "코스피200 선물", null) + '</tbody></table></div>'
+      + '<p class="fine">현물 순매수는 주식 매수금액에서 매도금액을 뺀 값입니다. 선물 순매수 계약 수는 매수 계약에서 매도 계약을 뺀 값입니다. 외국인이 현물과 선물을 함께 순매수하면 상승을 뒷받침하는 수급으로 볼 수 있습니다. 현물 매수와 선물 매도가 엇갈리면 헤지나 차익거래가 섞였을 수 있어 코스피 방향은 지수 움직임과 함께 확인합니다.</p>';
   }
 
   // FRED T10Y2Y의 2026-11-30까지 공표된 관측값. 서버 피드가 오기 전 일주일만 표시한다.
