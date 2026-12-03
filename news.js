@@ -1812,10 +1812,21 @@
       ${(of.bls || []).length ? `<li><b>BLS 물가·고용</b> <small class="dim">${esc(of.bls[0].period)}</small><br>${of.bls.filter((x) => x.v != null).map((x) => `${esc(x.name)} ${x.v > 0 && x.unit.startsWith("천") ? "+" : ""}${x.v}${x.unit.startsWith("%") ? "%" : x.unit.startsWith("천") ? "천 명" : ""}`).join(" · ")}<br><small class="dim">물가는 전년 같은 달 대비, 고용은 전월 대비 증감</small></li>` : ""}
     </ul></div>` : "";
   }
+  function telegramMarketHtml(b) {
+    const cards = b?.telegram_market || [];
+    if (!cards.length || kstDay(b.at) !== kstDay(Date.now())) return "";
+    const story = (n) => `<b>${esc(n.text)}</b>${n.sub ? `<br>${esc(n.sub)}` : ""}<br><small class="dim">${hm(n.ts)} · ${esc(n.osrc ? n.osrc + " · " + n.src + " 경유" : n.src)}</small>`;
+    return `<div class="bcol"><h4>텔레그램 주요 이슈 <small class="dim">${hm(b.at)} KST 갱신</small></h4><ul class="bn">${cards.map((c) =>
+      `<li><h5>${esc(c.name)}</h5>${story(c.lead)}
+      ${c.related.length ? `<ul class="bn"><li><small class="dim">같은 주제의 보도·속보</small></li>${c.related.map((n) => `<li>${story(n)}</li>`).join("")}</ul>` : ""}
+      ${c.quotes.length ? `<p><small class="dim">관련 종목·지수 등락 · 전일 종가 대비</small><br>${c.quotes.map((r) => `${esc(r.name)} ${Number(r.px).toLocaleString("ko-KR")} ${esc(r.cur || "")} <b class="${cls(r.chg)}">${r.chg > 0 ? "+" : ""}${Number(r.chg).toFixed(2)}%</b> <small class="dim">${esc(kstDay(r.at))} ${hm(r.at)} KST${r.stale ? " 마지막 시세" : ""}${r.src ? " · " + esc(r.src) : ""}</small>`).join("<br>")}</p>` : ""}
+      ${c.move ? `<p>관련 속보에 연결된 변곡점 · ${esc(c.move.name)} ${fmtMove(c.move)} <small class="dim">${hm(c.move.start)}–${hm(c.move.end)} KST</small></p>` : ""}</li>`
+    ).join("")}</ul></div>`;
+  }
   function drawBrief() {
     const section = q("#brief"), box = q("#briefNow");
     if (!section || !box) return;
-    const html = briefHtml(brief);
+    const html = telegramMarketHtml(brief) + briefHtml(brief);
     section.hidden = !html;
     const link = q('nav a[href="#brief"]');
     if (link) link.hidden = !html;
