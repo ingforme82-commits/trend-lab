@@ -20,6 +20,31 @@
  "free": "커피 · 와이파이 · 사무실 이용 모두 무료",
  "spotlight": [
   {
+   "id": "PANW",
+   "name": "팔로 알토 네트웍스",
+   "market": "미국",
+   "yf": "PANW",
+   "kw": "팔로|Palo|\\bPANW\\b",
+   "kind": "⚡ 급등 대형주",
+   "reason": "12/3(목) 정규장 개장 후 30분 +14.95% · 시가총액 약 3,818억 달러 · 업종 소프트웨어",
+   "hl": "xyz:PANW",
+   "on": true,
+   "auto": true,
+   "since": "2026-12-04"
+  },
+  {
+   "id": "OKTA",
+   "name": "옥타",
+   "market": "미국",
+   "yf": "OKTA",
+   "kw": "옥타|Okta|\\bOKTA\\b",
+   "kind": "⚡ 급등 대형주",
+   "reason": "12/3(목) 정규장 개장 후 30분 +13.37% · 시가총액 약 417억 달러 · 업종 IT 서비스 및 컨설팅",
+   "on": true,
+   "auto": true,
+   "since": "2026-12-04"
+  },
+  {
    "id": "CBRS",
    "name": "세레브라스 시스템스",
    "market": "미국",
@@ -31,19 +56,6 @@
    "on": true,
    "auto": true,
    "since": "2026-12-02"
-  },
-  {
-   "id": "BE",
-   "name": "블룸 에너지",
-   "market": "미국",
-   "yf": "BE",
-   "kw": "블룸|Bloom|\\bBE\\b",
-   "kind": "⚡ 급등 대형주",
-   "reason": "12/1(화) 정규장 개장 후 30분 +17.32% · 시가총액 약 667억 달러 · 업종 중전기장비",
-   "on": true,
-   "auto": true,
-   "since": "2026-11-04",
-   "hl": "xyz:BE"
   },
   {
    "id": "STX",
@@ -72,11 +84,97 @@
    "since": "2026-12-01"
   },
   {
+   "id": "CYBER",
+   "name": "사이버보안",
+   "market": "미국",
+   "kw": "크라우드스트라이크|CrowdStrike|팔로알토|Palo Alto|지스케일러|Zscaler|포티넷|Fortinet|클라우드플레어|Cloudflare|옥타|Okta|사이버|해킹|cyber",
+   "members": {
+    "CRWD": "크라우드스트라이크",
+    "PANW": "팔로알토",
+    "ZS": "지스케일러",
+    "FTNT": "포티넷",
+    "NET": "클라우드플레어",
+    "OKTA": "옥타",
+    "S": "센티넬원"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +12.19%(전일 종가 대비) · 개장 후 +1.61% · 7종목 중 7종목 상승 · 최고 팔로알토 +15.04% · 관련 속보 12건(12시간) · 평균 2일 연속 상승",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:CRWD",
+   "since": "2026-11-03"
+  },
+  {
+   "id": "QUANTUM",
+   "name": "양자컴퓨팅",
+   "market": "미국",
+   "kw": "양자|퀀텀|quantum|아이온큐|IonQ|리게티|Rigetti|디웨이브|D-Wave",
+   "members": {
+    "IONQ": "아이온큐",
+    "RGTI": "리게티",
+    "QBTS": "디웨이브",
+    "QUBT": "퀀텀컴퓨팅"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +8.41%(전일 종가 대비) · 개장 후 +2.19% · 4종목 중 4종목 상승 · 최고 아이온큐 +12.37% · 관련 속보 15건(12시간) · 평균 6일 연속 상승",
+   "on": true,
+   "auto": true,
+   "since": "2026-11-11"
+  },
+  {
+   "id": "MEMORY",
+   "name": "메모리·스토리지",
+   "market": "미국",
+   "kw": "마이크론|Micron|샌디스크|SanDisk|웨스턴디지털|Western Digital|시게이트|Seagate|메모리|D램|DRAM|낸드|NAND|HBM",
+   "members": {
+    "MU": "마이크론",
+    "SNDK": "샌디스크",
+    "WDC": "웨스턴디지털",
+    "STX": "시게이트"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +3.48%(전일 종가 대비) · 개장 후 +0.84% · 4종목 중 3종목 상승 · 최고 샌디스크 +9.06% · 관련 속보 8건(12시간)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:MU",
+   "since": "2026-11-03"
+  },
+  {
+   "id": "SPACE",
+   "name": "우주",
+   "market": "미국",
+   "kw": "로켓랩|Rocket Lab|AST스페이스모바일|AST SpaceMobile|인튜이티브 머신스|Intuitive Machines|스페이스X|SpaceX|우주|space",
+   "members": {
+    "RKLB": "로켓랩",
+    "ASTS": "AST스페이스모바일",
+    "LUNR": "인튜이티브머신스",
+    "PL": "플래닛랩스",
+    "FLY": "파이어플라이"
+   },
+   "reason": "평균 6일 연속 상승 · 최근 5거래일 합계 +18.84%(일봉 종가 기준)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:RKLB",
+   "since": "2026-11-10",
+   "kind": "📈 연일 상승"
+  },
+  {
+   "id": "BE",
+   "name": "블룸 에너지",
+   "market": "미국",
+   "yf": "BE",
+   "kw": "블룸|Bloom|\\bBE\\b",
+   "kind": "⚡ 급등 대형주",
+   "reason": "12/1(화) 정규장 개장 후 30분 +17.32% · 시가총액 약 667억 달러 · 업종 중전기장비",
+   "on": false,
+   "auto": true,
+   "since": "2026-11-04",
+   "hl": "xyz:BE",
+   "until": "2026-12-04"
+  },
+  {
    "id": "NEOCLOUD",
    "name": "코어위브·네오클라우드",
    "market": "미국",
    "hl": "xyz:CRWV",
-   "on": true,
+   "on": false,
    "since": "2026-10-27",
    "kw": "코어위브|CoreWeave|CRWV|네오클라우드|neocloud|네비우스|Nebius|NBIS|IREN|아이렌",
    "reason": "미국 개장(23:30) 후 30분 · 평균 +8.22%(전일 종가 대비) · 개장 후 +5.63% · 4종목 중 4종목 상승 · 최고 네비우스 +11.06% · 관련 속보 2건(12시간) · 평균 3일 연속 상승",
@@ -86,7 +184,8 @@
     "IREN": "IREN",
     "CORZ": "코어사이언티픽"
    },
-   "auto": true
+   "auto": true,
+   "until": "2026-12-04"
   },
   {
    "id": "CRYPTO",
@@ -101,10 +200,11 @@
     "BMNR": "비트마인"
    },
    "reason": "미국 개장(23:30) 후 30분 · 평균 +7.63%(전일 종가 대비) · 개장 후 +1.61% · 5종목 중 5종목 상승 · 최고 스트래티지 +9.23% · 관련 속보 3건(12시간)",
-   "on": true,
+   "on": false,
    "auto": true,
    "hl": "xyz:COIN",
-   "since": "2026-10-31"
+   "since": "2026-10-31",
+   "until": "2026-12-04"
   },
   {
    "id": "POWER",
@@ -119,10 +219,11 @@
     "PWR": "콴타서비스"
    },
    "reason": "미국 개장(23:30) 후 30분 · 평균 +6.53%(전일 종가 대비) · 개장 후 +2.42% · 5종목 중 5종목 상승 · 최고 블룸에너지 +17.39% · 관련 속보 1건(12시간) · 평균 3일 연속 상승",
-   "on": true,
+   "on": false,
    "auto": true,
    "hl": "xyz:GEV",
-   "since": "2026-11-04"
+   "since": "2026-11-04",
+   "until": "2026-12-04"
   },
   {
    "id": "BIO",
@@ -137,11 +238,12 @@
     "VKTX": "바이킹"
    },
    "reason": "평균 6일 연속 상승 · 최근 5거래일 합계 +8.64%(일봉 종가 기준)",
-   "on": true,
+   "on": false,
    "auto": true,
    "hl": "xyz:LLY",
    "since": "2026-11-05",
-   "kind": "📈 연일 상승"
+   "kind": "📈 연일 상승",
+   "until": "2026-12-04"
   },
   {
    "id": "ITUB",
@@ -167,43 +269,6 @@
    "on": false,
    "auto": true,
    "since": "2026-11-28",
-   "until": "2026-12-02"
-  },
-  {
-   "id": "SPACE",
-   "name": "우주",
-   "market": "미국",
-   "kw": "로켓랩|Rocket Lab|AST스페이스모바일|AST SpaceMobile|인튜이티브 머신스|Intuitive Machines|스페이스X|SpaceX|우주|space",
-   "members": {
-    "RKLB": "로켓랩",
-    "ASTS": "AST스페이스모바일",
-    "LUNR": "인튜이티브머신스",
-    "PL": "플래닛랩스",
-    "FLY": "파이어플라이"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +6.80%(전일 종가 대비) · 개장 후 +6.39% · 5종목 중 5종목 상승 · 최고 인튜이티브머신스 +10.00% · 관련 속보 14건(12시간) · 평균 3일 연속 상승",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:RKLB",
-   "since": "2026-11-10",
-   "until": "2026-12-02"
-  },
-  {
-   "id": "MEMORY",
-   "name": "메모리·스토리지",
-   "market": "미국",
-   "kw": "마이크론|Micron|샌디스크|SanDisk|웨스턴디지털|Western Digital|시게이트|Seagate|메모리|D램|DRAM|낸드|NAND|HBM",
-   "members": {
-    "MU": "마이크론",
-    "SNDK": "샌디스크",
-    "WDC": "웨스턴디지털",
-    "STX": "시게이트"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +7.83%(전일 종가 대비) · 개장 후 +1.92% · 4종목 중 4종목 상승 · 최고 시게이트 +9.86% · 관련 속보 11건(12시간) · 평균 2일 연속 상승",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:MU",
-   "since": "2026-11-03",
    "until": "2026-12-02"
   },
   {
@@ -256,23 +321,6 @@
    "auto": true,
    "hl": "xyz:TSLA",
    "since": "2026-11-05",
-   "until": "2026-12-01"
-  },
-  {
-   "id": "QUANTUM",
-   "name": "양자컴퓨팅",
-   "market": "미국",
-   "kw": "양자|퀀텀|quantum|아이온큐|IonQ|리게티|Rigetti|디웨이브|D-Wave",
-   "members": {
-    "IONQ": "아이온큐",
-    "RGTI": "리게티",
-    "QBTS": "디웨이브",
-    "QUBT": "퀀텀컴퓨팅"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +3.20%(전일 종가 대비) · 개장 후 -1.93% · 4종목 중 4종목 상승 · 최고 아이온큐 +4.14% · 평균 2일 연속 상승",
-   "on": false,
-   "auto": true,
-   "since": "2026-11-11",
    "until": "2026-12-01"
   },
   {
@@ -442,27 +490,6 @@
    "on": false,
    "auto": true,
    "since": "2026-11-18",
-   "until": "2026-11-21"
-  },
-  {
-   "id": "CYBER",
-   "name": "사이버보안",
-   "market": "미국",
-   "kw": "크라우드스트라이크|CrowdStrike|팔로알토|Palo Alto|지스케일러|Zscaler|포티넷|Fortinet|클라우드플레어|Cloudflare|옥타|Okta|사이버|해킹|cyber",
-   "members": {
-    "CRWD": "크라우드스트라이크",
-    "PANW": "팔로알토",
-    "ZS": "지스케일러",
-    "FTNT": "포티넷",
-    "NET": "클라우드플레어",
-    "OKTA": "옥타",
-    "S": "센티넬원"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +6.37%(전일 종가 대비) · 개장 후 +2.66% · 7종목 중 7종목 상승 · 최고 지스케일러 +8.18% · 관련 속보 10건(12시간) · 평균 2일 연속 상승",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:CRWD",
-   "since": "2026-11-03",
    "until": "2026-11-21"
   },
   {
