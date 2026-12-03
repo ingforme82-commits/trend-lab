@@ -124,7 +124,7 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
     checked = st.get("daily_checked", 0)
     final = now.replace(hour=DAILY_FLOW_HOUR, minute=DAILY_FLOW_MINUTE, second=0, microsecond=0)
     daily = not intraday and fetch is None and (
-        now.timestamp() - checked >= 600 or checked < final.timestamp() <= now.timestamp() or not st.get("quantity_schema_checked")
+        now.timestamp() - checked >= 600 or checked < final.timestamp() <= now.timestamp()
     )
     token = None
     if fetch is None and (intraday or daily):
@@ -137,16 +137,10 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
 
     if daily:
         st["daily_checked"] = now.timestamp()
-        st["quantity_schema_checked"] = True
         if token:
             for mkt, (code, _) in MARKETS.items():
                 try:
-                    rows = _rows(code, token, nh_quotes, daily=True)
-                    record = _daily_flow(rows, now)
-                    if mkt == "fut" and record and (record["frgn_qty"] is None or record["org_qty"] is None):
-                        record["quantity_fields"] = sorted({key for row in rows for key in row
-                            if key.isascii() and key.replace("_", "").isalnum()
-                            and (key.startswith(("frgn_", "orgn_")) or "qty" in key or "vol" in key)})[:32]
+                    record = _daily_flow(_rows(code, token, nh_quotes, daily=True), now)
                 except Exception:  # noqa: BLE001
                     continue
                 if record:
