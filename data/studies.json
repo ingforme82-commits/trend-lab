@@ -161,18 +161,18 @@
   "reviews": [],
   "photos": [
    {
-    "src": "study/2026-10-26/01.jpg",
-    "thumb": "study/2026-10-26/t_01.jpg",
-    "caption": "함께 읽을 10권",
-    "time": "",
-    "date": "2026-10-19"
-   },
-   {
     "src": "study/2026-10-26/02.jpg",
     "thumb": "study/2026-10-26/t_02.jpg",
     "caption": "첫 독서 토론 참석자들",
     "time": "10:23",
     "date": "2026-10-26"
+   },
+   {
+    "src": "study/2026-10-26/01.jpg",
+    "thumb": "study/2026-10-26/t_01.jpg",
+    "caption": "함께 읽을 10권",
+    "time": "",
+    "date": "2026-10-19"
    },
    {
     "src": "study/2026-10-26/kostolany-cover.jpg",
@@ -183,7 +183,7 @@
    }
   ],
   "materials": [],
-  "cover": 2,
+  "cover": 0,
   "poster": {
    "src": "study/2026-10-26/poster.jpg",
    "thumb": "study/2026-10-26/t_poster.jpg"
