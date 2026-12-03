@@ -1165,7 +1165,8 @@
     return null;
   }
 
-  function chBaseRange(it) {
+  function chBaseRange(it, market) {
+    if (market === "kr" && it.lev?.inverse) return "";
     const base = it.lev?.base;
     if (!base || base.channel_valid === false || base.channel_reset || !(base.px > 0 && base.up_now > base.lo_now && base.lo_now > 0)) return "";
     const left = Math.min(base.lo_now, base.px), right = Math.max(base.up_now, base.px);
@@ -1706,7 +1707,7 @@
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${k}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span><small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "") : ""}</small></div>
-          ${cx.notes}${chChart(it, units, horizontal)}${chBaseRange(it)}</article>`;
+          ${cx.notes}${chChart(it, units, horizontal)}${chBaseRange(it, g.cc)}</article>`;
       });
       html += `</div></div>`;
     });
