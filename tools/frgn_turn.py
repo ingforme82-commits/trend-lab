@@ -63,6 +63,13 @@ def _amount(value) -> float | None:
     return amount / 100 if math.isfinite(amount) else None
 
 
+def _contracts(value) -> int | None:
+    try:
+        return int(str(value).strip().replace(",", ""))
+    except ValueError:
+        return None
+
+
 def _rows(mkt_code: str, token, nh_quotes, *, daily: bool = False) -> list:
     r = nh_quotes.request("/krfuture/quote/v1/tradingStatus", {"Input_0": {
         "market_cd": "KRX", "mrkt_cls_code": mkt_code, "cycle_cls_code": "2" if daily else "1",
@@ -70,7 +77,7 @@ def _rows(mkt_code: str, token, nh_quotes, *, daily: bool = False) -> list:
     return (r.get("Output_0") or []) if r.get("rsp_cd") == "00000" else []
 
 
-def _fetch(mkt_code: str, token, nh_quotes) -> tuple[str, float, float | None] | None:
+def _fetch(mkt_code: str, token, nh_quotes) -> tuple[str, float, float | None, int | None, int | None] | None:
     rows = _rows(mkt_code, token, nh_quotes)
     if not rows:
         return None
@@ -79,7 +86,8 @@ def _fetch(mkt_code: str, token, nh_quotes) -> tuple[str, float, float | None] |
     foreign = _amount(row.get("frgn_val"))
     if len(hour) != 8 or hour[2] != ":" or foreign is None:
         return None
-    return hour, foreign, _amount(row.get("orgn_val"))
+    return (hour, foreign, _amount(row.get("orgn_val")),
+            _contracts(row.get("frgn_qty")), _contracts(row.get("orgn_qty")))
 
 
 def _daily_flow(rows: list, now: datetime) -> dict | None:
@@ -96,7 +104,8 @@ def _daily_flow(rows: list, now: datetime) -> dict | None:
         foreign = _amount(row.get("frgn_val"))
         institution = _amount(row.get("orgn_val"))
         if foreign is not None and institution is not None:
-            records.append({"day": day.isoformat(), "val": foreign, "org": institution})
+            records.append({"day": day.isoformat(), "val": foreign, "org": institution,
+                            "frgn_qty": _contracts(row.get("frgn_qty")), "org_qty": _contracts(row.get("orgn_qty"))})
     return max(records, key=lambda record: record["day"], default=None)
 
 
@@ -151,6 +160,12 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
             ev = judge(st, mkt, hour, foreign, now.strftime("%H:%M:%S"))
             if institution and (institution[0] is not None or st[mkt].get("org_hour") != hour):
                 st[mkt].update(org=institution[0], org_hour=hour)
+            if mkt == "fut":
+                if len(institution) >= 3:
+                    st[mkt].update(frgn_qty=institution[1], org_qty=institution[2])
+                elif st[mkt].get("qty_hour") != hour:
+                    st[mkt].update(frgn_qty=None, org_qty=None)
+                st[mkt]["qty_hour"] = hour
             if ev and ev["kind"] == "turn_sell":
                 cross = f" · 네이버 {naver_kospi_frgn:+,.0f}억" if mkt == "kospi" and naver_kospi_frgn is not None else " · 출처 NH 1곳" if mkt == "fut" else ""
                 text = (f"🔄 외국인 {name} 순매도 전환({ev['n']}번째) — 오늘 누적 {ev['val']:+,.0f}억 "
@@ -175,6 +190,7 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
         m = st.get(mkt) or {}
         if m:
             out[mkt] = {"name": name, "hour": m.get("hour"), "val": m.get("val"), "org": m.get("org"), "side": m.get("side"), "at": m.get("at"),
+                        **({key: m.get(key) for key in ("frgn_qty", "org_qty")} if mkt == "fut" else {}),
                         "events": [{k: e[k] for k in ("kind", "hour", "val", "n")} for e in (m.get("events") or [])[-5:]]}
     return out
 
