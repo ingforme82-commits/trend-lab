@@ -1421,13 +1421,21 @@
       for (const i of [horizontal.first, horizontal.second]) s += `<circle cx="${X(i)}" cy="${Y(rows[i][3])}" r="3" fill="#d6a348"/>`;
     }
     if (inY(it.px)) s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(it.px)}" y2="${Y(it.px)}" class="ch-pxl"/>`;
-    // 오른쪽 가격표: 값이 그대로 보이게(겹치면 위아래로 벌림)
-    const tags = [[it.px, "t-px"], okCh && [it.up_now, bk != null ? "t-old" : "t-res"], nh && [nh.v, "t-res"], okCh && [it.lo_now, "t-sup"], L.res && [L.res.v, "t-hr"], L.sup && [L.sup.v, "t-hs"]]
-      .filter((t) => t && inY(t[0])).map(([v, k]) => ({v, k, y: Y(v)})).sort((a, b) => a.y - b.y);
+    // 표시 단위에서 같은 가격이면 현재가와 확인된 저항·지지 가격표를 우선한다.
+    const labels = new Set(), tags = [];
+    for (const level of [[it.px, "t-px"], nh && [nh.v, "t-res"], L.res && [L.res.v, "t-hr"], L.sup && [L.sup.v, "t-hs"],
+      okCh && [it.up_now, bk != null ? "t-old" : "t-res"], okCh && [it.lo_now, "t-sup"]]) {
+      if (!level || !inY(level[0])) continue;
+      const [value, k] = level, label = chFmt(cc, value);
+      if (labels.has(label)) continue;
+      labels.add(label);
+      tags.push({label, k, y: Y(value)});
+    }
+    tags.sort((a, b) => a.y - b.y);
     for (let i = 1; i < tags.length; i++) if (tags[i].y - tags[i - 1].y < 15) tags[i].y = tags[i - 1].y + 15;
     for (let i = tags.length - 1; i >= 0; i--) { const lim = i === tags.length - 1 ? H - M.b + 6 : tags[i + 1].y - 15; if (tags[i].y > lim) tags[i].y = lim; }
-    s = s.replace(/<text x="([^"]+)" y="([^"]+)" class="ch-ax">[^<]*<\/text>/g, (m, x, y) => +x !== W - M.r + 5 ? m : tags.some((t) => Math.abs(t.y - (+y - 3)) < 12) ? "" : m);
-    tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${chFmt(cc, t.v)}</text></g>`);
+    s = s.replace(/<text x="([^"]+)" y="([^"]+)" class="ch-ax">([^<]*)<\/text>/g, (m, x, y, label) => +x !== W - M.r + 5 ? m : tags.some((t) => Math.abs(t.y - (+y - 3)) < 12) || labels.has(label) ? "" : m);
+    tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${t.label}</text></g>`);
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·하락 채널·5일선">${s}</svg>`;
   }
   function chMarketQuote(regular, cc) {
