@@ -338,21 +338,29 @@
       + ((n.tags || []).some((t) => ["중동·유가", "연준·금리", "반도체", "AI·빅테크", "한국", "지수"].includes(t)) ? 1 : 0)
       + (featuredAnalysis(n) ? 6 : n.kind === "증권사 시황" || n.kind === "시황 분석" ? -2 : 0) - (/입찰|낙찰|응찰|Bid-to-Cover|\$거시경제/.test(n.text) ? 2 : 0);
     const now = Date.now();
-    let win = 1, recent = [];
-    for (const h of [1, 3, 12, 48, 24 * 7]) { win = h; recent = news.filter((n) => isRecent(n.ts, now, h)); if (recent.length >= 4) break; }
-    if (!recent.length) recent = news.filter((n) => Number.isFinite(n.ts) && n.ts <= now).sort((a, b) => b.ts - a.ts).slice(0, 12);
-    const analyses = news.filter((n) => featuredAnalysis(n) && isRecent(n.ts, now, 12))
-      .sort((a, b) => impScore(b) - impScore(a) || b.ts - a.ts);
-    const analysisPick = dedupe(analyses).slice(0, 3);
-    const ranked = recent.slice().sort((a, b) => score(b) - score(a) || b.ts - a.ts);
-    const pick = dedupe([...analysisPick, ...ranked]).slice(0, 12)
-      .sort((a, b) => score(b) - score(a) || b.ts - a.ts);
-    if (analysisPick.length) win = Math.max(win, 12);
-    const key = win + "|" + pick.map((n) => n.ts + (n.pivot ? "p" : "")).join(",");
-    if (!pick.length) { if (!box.querySelector(".tk-track")) box.hidden = true; return; }   // 새 목록이 없으면 이전 띠를 그대로 둔다
+    // 최근 소식부터 채우고, 새벽·휴장 중에는 빈 자리만 이전 기사로 채운다.
+    let pick = [];
+    for (const hours of [1, 3, 12, 48, 168]) {
+      const recent = news.filter((n) => isRecent(n.ts, now, hours));
+      const analyses = dedupe(recent.filter(featuredAnalysis)
+        .sort((a, b) => b.ts - a.ts || impScore(b) - impScore(a))).slice(0, 3);
+      const ranked = recent.sort((a, b) => score(b) - score(a) || b.ts - a.ts);
+      pick = dedupe([...pick, ...analyses, ...ranked]).slice(0, 12);
+      if (pick.length >= 4) break;
+    }
+    if (!pick.length) {
+      box.hidden = true;
+      tickerKey = "";
+      tickPending = null;
+      return;
+    }
+    const latest = Math.max(...pick.map((n) => n.ts));
+    const labelTime = isRecent(latest, now, 24) ? hm(latest) : `${md2(latest)} ${hm(latest)}`;
+    const lab = `📡<span class="tk-lt"> 주요 시황</span> <small>최신 ${labelTime} KST<span class="tk-lt"> · ${pick.length}건</span></small>`;
+    const key = lab + "|" + tickRow(pick);
     if (key === tickerKey) return;
     tickerKey = key;
-    const lab = `📡<span class="tk-lt"> 주요 시황</span> <small>${win < 24 ? `최근 ${win}시간` : win <= 48 ? `최근 ${win / 24}일` : "최근 소식"}<span class="tk-lt"> · ${pick.length}건 · 중복 없이</span></small>`;
+    box.hidden = false;
     const tr = box.querySelector(".tk-track");
     if (!tr) {                                             // 처음: 바로 흘리기 시작
       box.innerHTML = `<span class="tk-label">${lab}</span><div class="tk-view"><div class="tk-track tk-flow"></div></div>`;
@@ -365,7 +373,8 @@
     } else {
       pick.lab = lab;
       // 새 속보가 있거나 기존 항목이 만료되면 바로 반영한다.
-      const stale = !tickPick.shownAt || now - tickPick.shownAt >= 60000 || document.hidden || pick[0]?.ts !== tickPick[0]?.ts || tickPick.some((n) => !isRecent(n.ts, now, win));
+      const currentLatest = Math.max(...tickPick.map((n) => n.ts));
+      const stale = !tickPick.shownAt || now - tickPick.shownAt >= 60000 || document.hidden || latest > currentLatest || pick[0]?.ts !== tickPick[0]?.ts;
       if (stale) { tickPending = null; tickShow(pick); const l = box.querySelector(".tk-label"); if (l) l.innerHTML = lab; }
       else tickPending = pick;
     }
