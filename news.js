@@ -17,7 +17,6 @@
     { code: "UST2Y", n: "미 2년물 금리", rate: "2Y" },
     { code: "USDKRW", k: "srv:USDKRW", n: "원/달러", d: 1 },
     { code: "K200", k: "xyz:KR200", n: "코스피200", d: 2 },
-    { code: "KQ150", k: "srv:KQ150", n: "코스닥150", d: 2 },
   ];
   const MORE_CARDS = [
     { code: "GOLD", k: "xyz:GOLD", n: "금 무기한", d: 1, u: "$" },
@@ -28,7 +27,7 @@
     { code: "HY_OAS", n: "미국 하이일드 신용 스프레드", link: "https://fred.stlouisfed.org/series/BAMLH0A0HYM2", source: "FRED · 일별 종가" },
     { code: "REAL10Y", n: "미 10년물 실질금리", link: "https://fred.stlouisfed.org/series/DFII10", source: "FRED · 일별" },
   ];
-  const COIN = { NQ: "xyz:XYZ100", SP: "xyz:SP500", K200: "xyz:KR200", WTI: "xyz:CL", BRENT: "xyz:BRENTOIL", GOLD: "xyz:GOLD", US10Y: "srv:US10Y", DXY: "srv:DXY", VIX: "srv:VIX", BTC: "BTC", KQ150: "srv:KQ150", HSI: "srv:HSI", CSI300: "srv:CSI300", KOSPI: "srv:KOSPI", KOSDAQ: "srv:KOSDAQ", NVDA: "xyz:NVDA", SKHX: "xyz:SKHX", USDKRW: "srv:USDKRW" };
+  const COIN = { NQ: "xyz:XYZ100", SP: "xyz:SP500", K200: "xyz:KR200", WTI: "xyz:CL", BRENT: "xyz:BRENTOIL", GOLD: "xyz:GOLD", US10Y: "srv:US10Y", DXY: "srv:DXY", VIX: "srv:VIX", BTC: "BTC", HSI: "srv:HSI", CSI300: "srv:CSI300", KOSPI: "srv:KOSPI", KOSDAQ: "srv:KOSDAQ", NVDA: "xyz:NVDA", SKHX: "xyz:SKHX", USDKRW: "srv:USDKRW" };
   const CARD = Object.fromEntries([...CARDS, ...MORE_CARDS].map((s) => [s.code, s]));
   const REACT = ["NQ", "SP", "K200", "WTI"].map((c) => CARD[c]);   // 브라우저가 직접 받는 '이후' 변화(하이퍼리퀴드)
   const H = 24;
@@ -92,7 +91,7 @@
     const items = snapshot.items.filter(visible).map((item) => ({
       ...item, also: item.also?.filter(visible),
     }));
-    const moves = (snapshot.moves || []).map((move) => ({
+    const moves = (snapshot.moves || []).filter((move) => move.asset !== "KQ150").map((move) => ({
       ...move, items: move.items?.filter(visible),
     }));
     const topics = (snapshot.tgsum?.topics || []).map((topic) => ({
@@ -105,7 +104,7 @@
   }
   const newsText = (item) => englishNews && item.lang === "en" && typeof item.orig === "string" && item.orig.trim()
     ? item.orig : item.text;
-  let news = [], moves = [], series = {}, seriesSources = {}, notes = [], candles = {}, candles1 = {}, sel = null, tag = "전체", shown = 10;
+  let news = [], moves = [], series = {}, notes = [], candles = {}, candles1 = {}, sel = null, tag = "전체", shown = 10;
   // 속보 필터: 중요도·시간·검증·정렬(분류는 tag 칩)
   const flt = { imp: "all", hrs: 0, ver: "all", sort: "new" };
   // 시황 구분·검색(2026-11-21 UX): 분류는 태그·출처 종류·문장 속 단어로만 나눈다(새 중요도 계산 없음)
@@ -198,7 +197,7 @@
       const commit = () => {
       if (j.updated < (window.trlUpdated || 0)) return;
       const visible = publicNews(j);
-      news = visible.items.sort((a, b) => b.ts - a.ts); moves = visible.moves; series = j.series || {}; seriesSources = j.series_sources || {};
+      news = visible.items.sort((a, b) => b.ts - a.ts); moves = visible.moves; series = j.series || {};
       tgsum = { topics: visible.topics }; window.trlAuto = j.auto_issues || []; world = j.world || []; spot = j.spot || []; trend = j.trending || []; sectors = j.sectors || []; brief = j.brief || null;
 
       window.trlRtUrl = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(j.rt_url || "") ? j.rt_url : null; window.trlDow = j.dow || {}; window.trlTnx = j.us10y || {}; window.trlUst = j.ust || {}; window.trlKr = j.kr || {}; window.trlReg = j.reg || {}; momentum = j.momentum || null; flows = j.flows || null; s7 = normalizeS7(j); leaders = j.leaders || null; watch = j.watch || null; lev = j.lev || null; window.trlBrief = brief || {}; window.trlFlows = flows || {}; window.trlS7 = s7 || {}; window.trlLev = lev || {}; window.trlUpdated = j.updated || Date.now(); if (typeof window.loadTicks === "function" && !window.__tickRefreshed) { window.__tickRefreshed = true; window.loadTicks(); } if (typeof window.loadBand === "function" && !window.__pinNotice) window.loadBand(); window.trlSectors = sectors; window.trlWorld = world; window.trlSpot = spot; window.trlTrend = trend; window.trlNotesReady = true; window.trlChan = j.chan || null;
@@ -371,14 +370,6 @@
   }
 
   /* ── 작은 차트 카드: 변곡점 구간 색칠 + 그 직전 뉴스에만 빨간 점 ── */
-  function kq150ChartQuote() {
-    const group = (window.trlChan?.groups || []).find((g) => g.items?.some((row) => row.code === "229200") && !g.items.find((row) => row.code === "229200").awaiting);
-    const regular = group?.items.find((row) => row.code === "229200");
-    if (!regular) return null;
-    const quote = chMarketQuote(regular, group.cc);
-    return Number.isFinite(quote.px) && quote.px > 0 && Number.isFinite(quote.chg) && !quote.awaiting ? quote : null;
-  }
-
   function drawCharts() {
     const card = (s) => {
       if (s.rate) {
@@ -391,9 +382,8 @@
       }
       if (s.link) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="nc-f"><a href="${s.link}">${s.source} 원자료 보기</a></p></div>`;
       const c = rowsOf(s.k);
-      const etf = s.code === "KQ150" && seriesSources.KQ150 === "KODEX 코스닥150 ETF";
-      const title = etf ? "코스닥150 (KODEX ETF 기준)" : s.n;
-      if (c.length < 2) return `<div class="nc" data-coin="${s.k}" role="button" tabindex="0"><p class="nc-n">${title}</p><p class="fine">${s.k === "srv:KQ150" ? "한국장 시세 대기" : ["srv:HSI", "srv:CSI300"].includes(s.k) ? "중국·홍콩 장 시세 대기" : s.k.startsWith("srv:") ? "미국장 시세 대기" : "시세 연결 대기 · 눌러서 차트 열기"}</p></div>`;
+      const title = s.n;
+      if (c.length < 2) return `<div class="nc" data-coin="${s.k}" role="button" tabindex="0"><p class="nc-n">${title}</p><p class="fine">${["srv:HSI", "srv:CSI300"].includes(s.k) ? "중국·홍콩 장 시세 대기" : s.k.startsWith("srv:") ? "미국장 시세 대기" : "시세 연결 대기 · 눌러서 차트 열기"}</p></div>`;
       const W = 300, Hh = 76, t0 = c[0][0], t1 = c[c.length - 1][0];
       const vs = c.map((x) => x[1]), lo = Math.min(...vs), hi = Math.max(...vs), rg = hi - lo || 1;
       const X = (t) => Math.max(0, Math.min(W, ((t - t0) / (t1 - t0 || 1)) * W)), Y = (v) => Hh - 6 - ((v - lo) / rg) * (Hh - 12);
@@ -411,17 +401,11 @@
         return `<circle cx="${X(ts).toFixed(1)}" cy="${Y(c[i][1]).toFixed(1)}" r="3.2" class="nc-dot"/>`;
       }).join("");
       const line = sel && sel >= t0 && sel <= t1 ? `<line x1="${X(sel).toFixed(1)}" x2="${X(sel).toFixed(1)}" y1="0" y2="${Hh}" class="nc-sel"/>` : "";
-      const quote = etf ? kq150ChartQuote() : null;
-      const shownPx = quote?.px ?? last, shownChg = quote?.chg ?? chg;
-      const decimals = etf ? 0 : s.d;
-      const val = (s.u || "") + shownPx.toLocaleString("ko-KR", { maximumFractionDigits: decimals, minimumFractionDigits: decimals }) + (etf ? "원" : s.suf || "");
-      const chTxt = s.bp ? `<b class="${cls(shownChg)}">${shownChg > 0 ? "+" : ""}${shownChg.toFixed(1)}bp</b>` : pct(shownChg);
-      const priceBasis = quote
-        ? `${esc(quote.change_basis || "전일 정규장 종가")} 대비${quote.stale ? " · 마지막 시세" : ""} · 차트 ${md2(t1)} ${hm(t1)} KST까지`
-        : s.code === "KQ150" ? `24시간 창 내 등락 · 마지막 봉 ${md2(t1)} ${hm(t1)} KST` : "";
+      const val = (s.u || "") + last.toLocaleString("ko-KR", { maximumFractionDigits: s.d, minimumFractionDigits: s.d }) + (s.suf || "");
+      const chTxt = s.bp ? `<b class="${cls(chg)}">${chg > 0 ? "+" : ""}${chg.toFixed(1)}bp</b>` : pct(chg);
       return `<div class="nc" data-coin="${s.k}" role="button" tabindex="0"><div class="nc-h"><span class="nc-n">${title}</span><span class="nc-v">${val}</span>${chTxt}</div>
         <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="nc-svg">${zones}<path d="${path}" class="nc-line ${chg >= 0 ? "up" : "down"}"/>${dots}${line}</svg>
-        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}최근 ${H}시간 · 누르면 1분봉${spread}</p>${priceBasis ? `<p class="nc-f">${priceBasis}</p>` : ""}</div>`;
+        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}최근 ${H}시간 · 누르면 1분봉${spread}</p></div>`;
     };
     const more = q("#newsCharts .nc-more")?.open ? " open" : "";
     q("#newsCharts").innerHTML = CARDS.map(card).join("") +
@@ -429,7 +413,7 @@
   }
 
   /* ── 📊 변곡점 지수 반응표: 변곡점 구간마다 다른 지수·유가·금·금리가 같은 구간에 얼마나 움직였는지(사실 집계) ── */
-  const REACT_COLS = [["나스닥100", "나스닥100"], ["S&P500", "S&P500"], ["코스피200", "코스피200"], ["WTI", "WTI"], ["브렌트", "브렌트"], ["금", "금"], ["미 10년물 금리", "미 10년물"], ["달러인덱스", "달러"], ["VIX", "VIX"], ["비트코인", "비트코인"], ["코스닥150", "코스닥150"]];
+  const REACT_COLS = [["나스닥100", "나스닥100"], ["S&P500", "S&P500"], ["코스피200", "코스피200"], ["WTI", "WTI"], ["브렌트", "브렌트"], ["금", "금"], ["미 10년물 금리", "미 10년물"], ["달러인덱스", "달러"], ["VIX", "VIX"], ["비트코인", "비트코인"], ["코스닥", "코스닥"]];
   function drawMoveReact(recent) {
     const box = q("#moveReact"); if (!box) return;
     const seen = new Set(), rows = [];
@@ -1075,7 +1059,7 @@
       return best && {...best, n: touch(best.v, col)}; };
     return {res: pick(ph, 2, true), sup: pick(pl, 3, false), top: Math.max(...rows.slice(from).map((r) => r[2]))};
   }
-  const CH_HIDE = new Set(["YM=F"]);
+  const CH_HIDE = new Set(["YM=F", "229200"]);
   // 11/20 운영자 "이제 대장이 ANT와 엔비디아": 상장 초기 종목의 5분봉 종가 흐름
   function chIpoCard(it, cc) {
     const bars = (it.bars || []).filter((row) => row.length >= 5 && row[0] % 300000 === 0 && row.slice(0, 5).every(Number.isFinite));
@@ -1650,7 +1634,7 @@
       return row.trend.day === quoteDay;
     }).map((row) => ({cc: row.sym === "TAIEX" ? "tw" : "jp", country: row.region, sector: "대표 지수",
       index: true, items: [row.trend]}));
-    const allGroups = [...asiaGroups, ...(c?.groups || [])];
+    const allGroups = [...asiaGroups, ...(c?.groups || [])].filter((g) => g.items.some((it) => !CH_HIDE.has(it.code)));
     if (!allGroups.length) { box.hidden = true; return; }
     box.hidden = false;
     q("#chanRule").textContent = "돌파 관찰: 5일선 위·채널 상단 3% 이내 · 종가와 이후 지지 확인";
