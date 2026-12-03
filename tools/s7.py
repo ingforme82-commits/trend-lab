@@ -147,6 +147,84 @@ def public_flow(codes, today, now):
     return {"day": today, "programs": programs, "estimates": estimates}
 
 
+def _signed_shares(value) -> int | None:
+    try:
+        return int(str(value).replace(",", "").strip())
+    except ValueError:
+        return None
+
+
+def _integrated_investors(code: str, day: str, get) -> dict | None:
+    result = get("/uapi/domestic-stock/v1/quotations/investor-trade-by-stock-daily", "FHPTJ04160001", {
+        "FID_COND_MRKT_DIV_CODE": "UN", "FID_INPUT_ISCD": code, "FID_INPUT_DATE_1": day.replace("-", ""),
+        "FID_ORG_ADJ_PRC": "", "FID_ETC_CLS_CODE": "",
+    })
+    if result.get("rt_cd") != "0":
+        return None
+    rows = result.get("output2") or []
+    if isinstance(rows, dict):
+        rows = [rows]
+    for row in rows:
+        if str(row.get("stck_bsop_date", "")) != day.replace("-", ""):
+            continue
+        foreign = _signed_shares(row.get("frgn_ntby_qty"))
+        institution = _signed_shares(row.get("orgn_ntby_qty"))
+        if foreign is not None and institution is not None:
+            return {"day": day, "frgn_qty": foreign, "org_qty": institution}
+    return None
+
+
+def _integrated_hynix_broker(get) -> int | None:
+    quantities = []
+    for market in ("J", "NX"):
+        response = get("/uapi/domestic-stock/v1/quotations/inquire-member", "FHKST01010600", {
+            "FID_COND_MRKT_DIV_CODE": market, "FID_INPUT_ISCD": "000660",
+        })
+        if response.get("rt_cd") != "0":
+            return None
+        qty = _signed_shares((response.get("output") or {}).get("glob_ntby_qty"))
+        if qty is None:
+            return None
+        quantities.append(qty)
+    return sum(quantities)
+
+
+def _refresh_integrated(cache: dict, day: str, now: datetime) -> dict:
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) or 8 <= now.hour < 20:
+        return {}
+    today = now.date().isoformat()
+    if day > today or (day == today and (now.hour < 20 or now.weekday() >= 5)):
+        return {}
+    saved = cache.get("integrated_s7") or {}
+    if saved.get("day") != day:
+        saved = {"day": day, "rows": {}}
+    age = now.timestamp() - saved.get("checked", 0)
+    if age >= (300 if now.hour == 20 else 1200):
+        from kis import get
+
+        def investor(code):
+            try:
+                return code, _integrated_investors(code, day, get)
+            except Exception:  # noqa: BLE001
+                return code, None
+
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            for code, row in pool.map(investor, S7):
+                if row is not None:
+                    saved["rows"][code] = {**row, "checked_at": int(now.timestamp() * 1000)}
+        # The member quote has no trading date. Only accept it on the same trading day after NXT closes.
+        if day == today and now.hour >= 20:
+            try:
+                broker = _integrated_hynix_broker(get)
+                if broker is not None:
+                    saved["skhx_broker"] = {"day": day, "qty": broker, "checked_at": int(now.timestamp() * 1000)}
+            except Exception:  # noqa: BLE001
+                pass
+        saved["checked"] = now.timestamp()
+        cache["integrated_s7"] = saved
+    return saved
+
+
 def build() -> dict:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from flows import _trader, _trend, parse_trader, parse_trend
@@ -164,6 +242,7 @@ def build() -> dict:
     is_open = kd.get("marketStatus") == "OPEN"
 
     cache = _load()
+    integrated = _refresh_integrated(cache, kday, now)
     if cache.get("tot_day") != kday or not cache.get("tot"):
         try:
             cache["tot"], cache["tot_day"] = _total_prev(), kday
@@ -282,6 +361,11 @@ def build() -> dict:
             kwflow.merge(r, kw)
         r["inv"] = parse_trend((tr_c.get(r["code"]) or {}).get("items") or [], exclude_day=today if is_open else None)
         r["win"] = parse_trader((wd_c.get(r["code"]) or {}).get("data") or [], today, r["px"])
+        integrated_inv = (integrated.get("rows") or {}).get(r["code"])
+        if integrated_inv:
+            r["inv_integrated"] = integrated_inv
+        if r["code"] == "000660" and integrated.get("skhx_broker"):
+            r["win_integrated"] = integrated["skhx_broker"]
         if not r["prog"]:
             r["prog"] = (fallback.get("programs") or {}).get(r["code"])
         if not is_open and r["inv"] and r["inv"].get("day") == today:
