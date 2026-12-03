@@ -325,12 +325,12 @@ def _spread_rows(data: str, start: str, end: str) -> list[list]:
 
 
 def treasury_spread() -> list[list]:
-    """FRED 10년−2년 금리차의 최근 약 두 달 일별 관측값 (bp)."""
+    """FRED 10년−2년 금리차의 최근 약 10년 일별 관측값 (bp)."""
     import keystore
 
-    cache = keystore.state_dir() / "treasury_spread.json"
+    cache = keystore.state_dir() / "treasury_spread_10y.json"
     now = datetime.now(ZoneInfo("America/New_York"))
-    start, end = (now.date() - timedelta(days=61)).isoformat(), now.date().isoformat()
+    start, end = (now.date() - timedelta(days=3653)).isoformat(), now.date().isoformat()
     try:
         saved = json.loads(cache.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -342,7 +342,7 @@ def treasury_spread() -> list[list]:
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=7) as response:
             latest = _spread_rows(response.read().decode("utf-8-sig"), start, end)
-        if latest:
+        if len(latest) >= 2000:
             rows = latest
     except (OSError, ValueError):
         pass
