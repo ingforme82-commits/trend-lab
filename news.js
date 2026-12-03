@@ -1638,7 +1638,6 @@
     const allGroups = [...asiaGroups, ...(c?.groups || [])].filter((g) => g.items.some((it) => !CH_HIDE.has(it.code)));
     if (!allGroups.length) { box.hidden = true; return; }
     box.hidden = false;
-    q("#chanRule").textContent = "돌파 관찰: 5일선 위·채널 상단 3% 이내 · 종가와 이후 지지 확인";
     const sgBox = q("#chanSig"), liveItems = [];
     const live = allGroups.some((g) => g.items.some((it) => it.display ? it.display.live : it.live));
     const rtOn = Object.values(CH_RT).some((k) => { const r = ((window.trlRt || {}).q || {})[k]; return r && Date.now() - r.at < 15000; });
