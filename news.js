@@ -77,6 +77,16 @@
 
   const englishNews = new URLSearchParams(location.search).get("lang")?.toLowerCase() === "en";
   const sourceName = (item) => String(item.osrc || "").trim() || String(item.src || "").trim();
+  const ANALYSIS_CHANNELS = new Set(["카이에 드 마켓", "나쁜양파", "가치투자클럽"]);
+  function featuredAnalysis(item) {
+    if (item.kind !== "시황 분석" || !ANALYSIS_CHANNELS.has(String(item.src || "").trim()) ||
+        !(item.tags || []).some((tag) => tag !== "기타" && tag !== "시황")) return false;
+    const title = String(item.text || "").trim(), context = String(item.sub || "").trim();
+    const evidence = /실적|가이던스|수급|정책|수요|공급|스프레드|메모리|프라이싱|집계|발표|보고서|데이터|레터|전망|[0-9][\d,.]*\s*(?:%|bp|억|조|건)|\b(?:CPI|EPS|CAPEX|FOMC)\b/i;
+    const interpretation = /강세|약세|상승|하락|급락|급등|반등|회복|격차|증가|감소|배경|영향|위협|평가|기대|전환|유지|반영|이익|확보|우려|위험|주도|변화/;
+    return title.length >= 20 && evidence.test(title + " " + context) &&
+      (interpretation.test(title + " " + context) || context.length >= 24);
+  }
   function publicNews(snapshot) {
     const channels = new Set([
       ...Object.keys(snapshot.health?.tg?.by_src || {}),
@@ -85,6 +95,7 @@
     const channel = (name) => /^(telegram|텔레그램)$/i.test(name) || channels.has(name.toLowerCase());
     const visible = (item) => {
       const source = sourceName(item);
+      if (featuredAnalysis(item)) return true;
       if (channel(source)) return false;
       return Boolean(source || item.verify === "official") && (item.kind !== "텔레그램" || Boolean(String(item.osrc || "").trim()));
     };
@@ -311,7 +322,7 @@
   }
   // 📡 주요 시황: 끊김 없이 계속 흐른다. 목록은 한 번만 넣고(같은 소식이 한 화면에 두 번 안 보임), 새 소식은 한 바퀴가 끝날 때 바꿔 넣는다
   let tickPick = [], tickPending = null;
-  const tickRow = (pick) => pick.map((n) => `<a class="tk-i${n.pivot ? " hot" : ""}" href="${q("#news") ? "#news" : "index.html#news"}" data-ts="${n.ts}"><b>${hm(n.ts)}</b>${n.pivot ? "🔴 " : ""}${n.lang === "en" ? "🌐 " : ""}${esc(gist(newsText(n), 110))}${n.series_n > 1 ? ` <small>· 같은 발언 외 ${n.series_n - 1}건</small>` : ""}</a>`).join("");
+  const tickRow = (pick) => pick.map((n) => `<a class="tk-i${n.pivot ? " hot" : ""}" href="${q("#news") ? "#news" : "index.html#news"}" data-ts="${n.ts}"><b>${hm(n.ts)}</b>${n.pivot ? "🔴 " : ""}${n.lang === "en" ? "🌐 " : ""}${featuredAnalysis(n) ? "시황 해석 · " : ""}${esc(gist(newsText(n), 110))}${n.series_n > 1 ? ` <small>· 같은 발언 외 ${n.series_n - 1}건</small>` : ""}</a>`).join("");
   function tickShow(pick) {
     const box = q("#ticker"); if (!box) return;
     const tr = box.querySelector(".tk-track");
@@ -325,12 +336,18 @@
     // 최근 1시간 주요 뉴스를 우선 보여 주고, 뉴스가 적은 시간(주말·새벽)에는 범위를 넓혀 띠가 사라지지 않게 한다(11/29 운영자: "계속 상단에 나오게")
     const score = (n) => (n.pivot ? 8 : 0) + (n.hot ? 4 : 0) + (n.kind === "섹터 시세" ? 3 : 0)
       + ((n.tags || []).some((t) => ["중동·유가", "연준·금리", "반도체", "AI·빅테크", "한국", "지수"].includes(t)) ? 1 : 0)
-      - (n.kind === "증권사 시황" || n.kind === "시황 분석" ? 2 : 0) - (/입찰|낙찰|응찰|Bid-to-Cover|\$거시경제/.test(n.text) ? 2 : 0);
+      + (featuredAnalysis(n) ? 6 : n.kind === "증권사 시황" || n.kind === "시황 분석" ? -2 : 0) - (/입찰|낙찰|응찰|Bid-to-Cover|\$거시경제/.test(n.text) ? 2 : 0);
     const now = Date.now();
     let win = 1, recent = [];
     for (const h of [1, 3, 12, 48, 24 * 7]) { win = h; recent = news.filter((n) => isRecent(n.ts, now, h)); if (recent.length >= 4) break; }
     if (!recent.length) recent = news.filter((n) => Number.isFinite(n.ts) && n.ts <= now).sort((a, b) => b.ts - a.ts).slice(0, 12);
-    const pick = dedupe(recent.map((n) => [score(n), n]).sort((a, b) => b[0] - a[0] || b[1].ts - a[1].ts).map((x) => x[1])).slice(0, 12).sort((a, b) => b.ts - a.ts);
+    const analyses = news.filter((n) => featuredAnalysis(n) && isRecent(n.ts, now, 12))
+      .sort((a, b) => impScore(b) - impScore(a) || b.ts - a.ts);
+    const analysisPick = dedupe(analyses).slice(0, 3);
+    const ranked = recent.slice().sort((a, b) => score(b) - score(a) || b.ts - a.ts);
+    const pick = dedupe([...analysisPick, ...ranked]).slice(0, 12)
+      .sort((a, b) => score(b) - score(a) || b.ts - a.ts);
+    if (analysisPick.length) win = Math.max(win, 12);
     const key = win + "|" + pick.map((n) => n.ts + (n.pivot ? "p" : "")).join(",");
     if (!pick.length) { if (!box.querySelector(".tk-track")) box.hidden = true; return; }   // 새 목록이 없으면 이전 띠를 그대로 둔다
     if (key === tickerKey) return;
@@ -800,9 +817,14 @@
     const literal = text => Array.from(text, c => "\\^$.*+?()[]{}|".includes(c) ? "\\"+c : c).join("");
     for (const r of group.rows || []) if ((r.name || "").length >= 2) patterns.push(literal(r.name));
     if (group.name) patterns.push(literal(group.name));
+    if (!patterns.length) return "";
     let rx; try {rx=new RegExp(patterns.join("|"),"i");} catch {return "";}
-    const related = news.filter(n=>rx.test(n.text+" "+(n.orig || ""))).slice(0,3);
-    return related.length ? '<ul class="spot-news">'+related.map(n=>'<li><b>'+hm(n.ts)+'</b> '+esc(newsText(n))+'</li>').join("")+'</ul>' : "";
+    const now = Date.now();
+    const related = dedupe(news.filter((n) => isRecent(n.ts, now, 24) &&
+      rx.test([n.text, n.orig, n.sub].filter(Boolean).join(" ")))
+      .sort((a, b) => impScore(b) - impScore(a) || b.ts - a.ts)).slice(0, 3);
+    return related.length ? `<ul class="spot-news">${related.map((n) =>
+      `<li><b>${hm(n.ts)}</b> ${featuredAnalysis(n) ? "시황 해석 · " : ""}${esc(newsText(n))} <small class="dim">${esc(sourceName(n))}</small>${featuredAnalysis(n) && n.sub ? `<br><small>${esc(n.sub)}</small>` : ""}</li>`).join("")}</ul>` : "";
   }
   // 11/30 운영자: 표에서 빠진 구성 종목은 사유·등락·거래대금·시가총액을 같이(시가총액 큰 순, 서버 leaders.py pick_members)
   const ldOutOpen = new Set();                                   // 1분 갱신 때 펼친 칸이 접히지 않게
@@ -1218,7 +1240,7 @@
       it.upper_verified !== false && it.lower_verified !== false;
   }
   function chBaseRange(it, market) {
-    if ((market === "kr" || market === "us") && it.lev?.inverse) return "";
+    if (it.code === "NVDL" || ((market === "kr" || market === "us") && it.lev?.inverse)) return "";
     const base = it.lev?.base;
     if (!base || !chVerifiedChannel(base) || !(base.px > 0 && base.up_now > base.lo_now && base.lo_now > 0)) return "";
     const left = Math.min(base.lo_now, base.px), right = Math.max(base.up_now, base.px);
@@ -1994,8 +2016,9 @@
   const VER = { official: ["🏛 공식 발표", "v-ok"], multi: ["✔ 복수 출처", "v-ok"], single: ["단일 출처", "v-one"], unconfirmed: ["⚠ 미확인·보도 인용", "v-warn"] };
   const isStrat = (n) => n.kind === "증권사 시황" || n.kind === "시황 분석";
   // 중요도: 서버가 매긴 imp(0~100, 상 60↑·중 35↑) — 없으면 예전 계산
-  const impScore = (n) => n.imp != null ? n.imp : (n.pivot ? 8 : 0) + (n.hot ? 4 : 0) + (n.verify === "multi" ? 2 : 0) + (n.verify === "official" ? 3 : 0) + (n.nsrc || 1);
-  const isMajor = (n) => n.imp != null ? n.imp >= 60 : (n.pivot || n.hot || n.verify === "multi" || n.verify === "official" || n.kind === "섹터 시세");
+  const baseImpScore = (n) => n.imp != null ? n.imp : (n.pivot ? 8 : 0) + (n.hot ? 4 : 0) + (n.verify === "multi" ? 2 : 0) + (n.verify === "official" ? 3 : 0) + (n.nsrc || 1);
+  const impScore = (n) => baseImpScore(n) + (featuredAnalysis(n) ? 24 : 0);
+  const isMajor = (n) => featuredAnalysis(n) || (n.imp != null ? n.imp >= 60 : (n.pivot || n.hot || n.verify === "multi" || n.verify === "official" || n.kind === "섹터 시세"));
   const mktScore = (n) => { const w = windows(reactKey(n).k, n.ts); if (!w) return -1; const d = w.slice().reverse().find((x) => x.v != null); return d ? Math.abs(d.v) : -1; };
   function drawFilters() {
     const box = q("#newsFilt"); if (!box || box.dataset.ready) return;
