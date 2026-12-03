@@ -564,42 +564,75 @@
       + line("kospi", "코스피 현물", fallback) + line("fut", "코스피200 선물", null)
       + (cashAfter ? line("naver", "코스피 현물 · 장후 재조회", cashAfter) : "")
       + (kosdaqAfter ? line("naver", "코스닥 현물 · 장후 재조회", kosdaqAfter) : "") + '</tbody></table></div>'
-      + '<p class="fine">현물 순매수는 주식 매수금액에서 매도금액을 뺀 값입니다. 선물 순매수 계약 수는 매수 계약에서 매도 계약을 뺀 값입니다. 외국인이 현물과 선물을 함께 순매수하면 상승을 뒷받침하는 수급으로 볼 수 있습니다. 현물 매수와 선물 매도가 엇갈리면 헤지나 차익거래가 섞였을 수 있어 코스피 방향은 지수 움직임과 함께 확인합니다.</p>';
+     ;
   }
 
-  // FRED T10Y2Y의 2026-11-30까지 공표된 관측값. 서버 피드가 오기 전 일주일만 표시한다.
-  const TREASURY_SPREAD_INITIAL = [
-    ["2026-10-01",46], ["2026-10-02",45], ["2026-10-05",47], ["2026-10-06",48], ["2026-10-07",51], ["2026-10-08",47], ["2026-10-09",44], ["2026-10-13",42],
-    ["2026-10-14",37], ["2026-10-15",33], ["2026-10-16",35], ["2026-10-19",38], ["2026-10-20",33], ["2026-10-21",32], ["2026-10-22",31], ["2026-10-23",31],
-    ["2026-10-26",32], ["2026-10-27",29], ["2026-10-28",38], ["2026-10-29",37], ["2026-10-30",38], ["2026-11-02",32], ["2026-11-03",34], ["2026-11-04",32],
-    ["2026-11-05",38], ["2026-11-06",35], ["2026-11-09",32], ["2026-11-10",25], ["2026-11-12",24], ["2026-11-13",27], ["2026-11-16",29], ["2026-11-17",30],
-    ["2026-11-18",27], ["2026-11-19",28], ["2026-11-20",29], ["2026-11-23",29], ["2026-11-24",28], ["2026-11-25",24], ["2026-11-27",25], ["2026-11-30",19]
-  ];
+  function treasurySpreadTurns(rows) {
+    const extreme = (start, end, direction) => rows.reduce((best, [day, value], index) =>
+      day >= start && day <= end && (!best || direction * (value - best.value) > 0)
+        ? {day, value, index} : best, null);
+    const shallow = extreme("2019-08-01", "2019-09-30", -1);
+    const steep = extreme("2020-04-01", "2021-12-31", 1);
+    const deep = extreme("2022-06-01", "2024-07-31", -1);
+    const exit = rows.findIndex(([day, value], i) => day >= "2024-08-01" && day <= "2024-10-31" &&
+      value > 0 && rows[i - 1]?.[1] <= 0 && rows.slice(i, i + 10).length === 10 &&
+      rows.slice(i, i + 10).every(([, next]) => next > 0));
+    return [
+      shallow?.value < 0 && {...shallow, title: "2019년 단기 역전", note: "2년물이 잠시 10년물을 웃돌았습니다. 0선 근처에서 시작된 역전이라 지속 여부가 중요했던 구간입니다."},
+      steep && {...steep, title: "2020~2021년 금리차 확대", note: "팬데믹 이후 정책금리가 낮게 유지된 시기에 장단기 금리차가 넓어졌습니다."},
+      deep?.value < 0 && {...deep, title: "2022~2024년 역전 심화", note: "연준의 금리 인상 국면에 2년물이 10년물을 크게 웃돌았습니다. 표시한 값은 이 구간의 최저점입니다."},
+      exit >= 0 && {day: rows[exit][0], value: rows[exit][1], index: exit, title: "2024년 역전 해소", note: "금리차가 양수로 돌아선 뒤 10거래일 동안 양수를 유지한 시작점입니다. 같은 해 9월 연준은 기준금리를 인하했습니다."}
+    ].filter(Boolean);
+  }
+
+  let treasurySpreadHistory = [];
+  async function loadTreasurySpreadHistory() {
+    try {
+      const response = await fetch("data/treasury-spread-history.json", {signal: AbortSignal.timeout(8000)});
+      if (!response.ok) return;
+      const rows = await response.json();
+      if (!Array.isArray(rows)) return;
+      treasurySpreadHistory = rows;
+      drawTreasurySpread();
+    } catch { /* The live feed remains available. */ }
+  }
+
   function drawTreasurySpread() {
     const box = q("#treasurySpread");
     if (!box) return;
-    const live = window.trlUst?.spread_2m || [];
-    const initial = !live.length && kstDay(Date.now()) <= "2026-12-07";
-    const rows = (initial ? TREASURY_SPREAD_INITIAL : live).filter(([day, value]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(value));
-    const source = '<a href="https://fred.stlouisfed.org/series/T10Y2Y">FRED</a>';
+    const live = window.trlUst?.spread_10y || [];
+    const observations = new Map([...treasurySpreadHistory, ...live].filter(([day, value]) =>
+      /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(value)));
+    const sorted = [...observations].sort(([a], [b]) => a.localeCompare(b));
+    const cutoff = sorted.length ? new Date(Date.parse(sorted.at(-1)[0]) - 3653 * 86400000).toISOString().slice(0, 10) : "";
+    const rows = sorted.filter(([day]) => day >= cutoff);
+    const title = "미국 국채 10년−2년 금리차";
     if (!rows.length) {
-      box.innerHTML = '<p class="tick-group">미국 국채 10년−2년 금리차</p><p class="fine">일별 자료 확인 중 · ' + source + '</p>';
+      box.innerHTML = `<p class="tick-group">${title}</p><p class="fine">장기 일별 금리차 자료 확인 중</p>`;
       return;
     }
-    const values = rows.map(([, value]) => value), low = Math.min(0, ...values), high = Math.max(0, ...values);
-    const pad = Math.max(1, (high - low) * 0.08);
-    const x = (i) => 18 + 300 * i / Math.max(rows.length - 1, 1);
-    const y = (value) => 9 + (high + pad - value) / (high - low + 2 * pad) * 56;
+    const turns = treasurySpreadTurns(rows);
+    const values = rows.map(([, value]) => value);
+    const low = Math.min(0, ...values), high = Math.max(0, ...values);
+    const pad = Math.max(5, (high - low) * 0.1);
+    const x = (i) => 32 + 586 * i / Math.max(rows.length - 1, 1);
+    const y = (value) => 10 + (high + pad - value) / (high - low + 2 * pad) * 150;
     const last = rows.length - 1, [day, value] = rows[last];
-    const signed = (number) => (number > 0 ? "+" : "") + number.toLocaleString("ko-KR", {maximumFractionDigits: 1});
-    const dots = rows.map((row, i) => `<circle cx="${x(i)}" cy="${y(row[1])}" r="${i === last ? 3 : 2}" fill="currentColor" ${i === last ? '' : 'opacity="0"'}><title>${row[0]} · ${signed(row[1])} bp</title></circle>`).join("");
-    box.innerHTML = `<p class="tick-group">미국 국채 10년−2년 금리차 <strong>${signed(value)} bp</strong></p>
-      <svg viewBox="0 0 338 78" role="img" aria-label="미국 국채 10년−2년 금리차 약 2개월 일별 추이" style="display:block;width:100%;max-width:680px;color:var(--navy)">
-        <line x1="18" x2="318" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
-        <text x="2" y="${y(0) + 3}" font-size="8" fill="currentColor">0</text>
-        <polyline points="${values.map((v, i) => `${x(i)},${y(v)}`).join(" ")}" stroke="currentColor" stroke-width="1.7" fill="none"/>${dots}
-        <text x="18" y="76" font-size="8" fill="currentColor">${rows[0][0].slice(5)}</text><text x="318" y="76" text-anchor="end" font-size="8" fill="currentColor">${day.slice(5)}</text>
-      </svg><p class="fine">${day} 관측 · 약 2개월 일별 · ${source}${initial ? " · 공개 스냅샷" : ""}</p>`;
+    const signed = (n) => (n > 0 ? "+" : "") + n.toLocaleString("ko-KR", {maximumFractionDigits: 1});
+    const years = rows.map(([d], i) => [d.slice(0, 4), i]).filter(([yr, i]) =>
+      i === 0 || (Number(yr) % 2 === 0 && yr !== rows[i - 1][0].slice(0, 4) && x(i) - x(0) > 28));
+    const markers = turns.map(({day, value, index, title}, i) =>
+      `<g><title>${day} · ${title} · ${signed(value)}bp</title><circle cx="${x(index)}" cy="${y(value)}" r="5" fill="currentColor"/><text x="${x(index)}" y="${y(value) - 9}" fill="currentColor" font-size="12" text-anchor="middle">${i + 1}</text></g>`).join("");
+    const notes = turns.length ? `<ol class="fine">${turns.map(({day, value, title, note}, i) =>
+      `<li><b>${title} · ${signed(value)}bp</b> <small>(${day}${i ? ` · 직전 변곡점 대비 ${signed(value - turns[i - 1].value)}bp` : ""})</small> ${note}</li>`).join("")}</ol>` : "";
+    box.innerHTML = `<p class="tick-group">${title} <strong>${signed(value)}bp</strong> <small>${day}</small></p>
+      <svg viewBox="0 0 640 184" role="img" aria-label="미국 국채 10년−2년 금리차 장기 일별 추이와 주요 변곡점" style="display:block;width:100%;max-width:820px;color:var(--navy)">
+        <line x1="32" x2="618" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 4"/>
+        <text x="4" y="${y(0) + 4}" fill="currentColor" font-size="10">0bp</text>
+        <polyline points="${values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" stroke="currentColor" stroke-width="1.6" fill="none"/>
+        ${markers}<circle cx="${x(last)}" cy="${y(value)}" r="3" fill="currentColor"/>
+        ${years.map(([year, i]) => `<text x="${x(i)}" y="177" fill="currentColor" font-size="10" text-anchor="middle">${year}</text>`).join("")}
+      </svg>${notes}<p class="fine"><a href="https://fred.stlouisfed.org/series/T10Y2Y">일별 원자료</a> · <a href="https://www.federalreserve.gov/monetarypolicy/openmarket.htm">연준 기준금리 이력</a></p>`;
   }
 
   function drawWorld() {
@@ -1185,7 +1218,7 @@
       it.upper_verified !== false && it.lower_verified !== false;
   }
   function chBaseRange(it, market) {
-    if (market === "kr" && it.lev?.inverse) return "";
+    if ((market === "kr" || market === "us") && it.lev?.inverse) return "";
     const base = it.lev?.base;
     if (!base || !chVerifiedChannel(base) || !(base.px > 0 && base.up_now > base.lo_now && base.lo_now > 0)) return "";
     const left = Math.min(base.lo_now, base.px), right = Math.max(base.up_now, base.px);
@@ -2131,6 +2164,7 @@
   const refreshLive = async () => { if (document.hidden) return; await Promise.all([loadNews(), loadSessionQuotes()]); redraw(); };
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshLive(); });
   window.addEventListener("online", refreshLive);
+  loadTreasurySpreadHistory();
   setInterval(refreshLive, 60000);                 // 속보·변곡점 1분마다
   const refreshDirect = async () => {
     if (document.hidden || fastBusy) return;
