@@ -602,14 +602,17 @@
     ].filter(Boolean);
   }
 
-  let treasurySpreadHistory = [];
+  let treasurySpreadHistory = [], treasuryEquityHistory = [];
   async function loadTreasurySpreadHistory() {
     try {
-      const response = await fetch("data/treasury-spread-history.json", {signal: AbortSignal.timeout(8000)});
-      if (!response.ok) return;
-      const rows = await response.json();
-      if (!Array.isArray(rows)) return;
-      treasurySpreadHistory = rows;
+      const sources = ["data/treasury-spread-history.json", "data/treasury-equity-history.json"];
+      const [spread, equity] = await Promise.allSettled(sources.map(async (url) => {
+        const response = await fetch(url, {signal: AbortSignal.timeout(8000)});
+        if (!response.ok) throw Error("Historical observations unavailable");
+        return response.json();
+      }));
+      if (Array.isArray(spread.value)) treasurySpreadHistory = spread.value;
+      if (Array.isArray(equity.value)) treasuryEquityHistory = equity.value;
       drawTreasurySpread();
     } catch { /* The live feed remains available. */ }
   }
@@ -632,7 +635,22 @@
     const values = rows.map(([, value]) => value);
     const low = Math.min(0, ...values), high = Math.max(0, ...values);
     const pad = Math.max(5, (high - low) * 0.1);
-    const x = (i) => 32 + 586 * i / Math.max(rows.length - 1, 1);
+    const firstAt = Date.parse(rows[0][0]), elapsed = Date.parse(rows.at(-1)[0]) - firstAt || 1;
+    const xDate = (day) => 45 + 541 * (Date.parse(day) - firstAt) / elapsed;
+    const x = (i) => xDate(rows[i][0]);
+    const equity = treasuryEquityHistory.filter(([day, nasdaq, sp]) =>
+      day >= rows[0][0] && day <= rows.at(-1)[0] && nasdaq > 0 && sp > 0);
+    const startEquity = equity[0];
+    const equitySeries = startEquity ? [
+      {name: "나스닥 종합", color: "#a14914", points: equity.map(([d, n]) => [d, n / startEquity[1] * 100])},
+      {name: "S&P 500", color: "#087e79", points: equity.map(([d, , sp]) => [d, sp / startEquity[2] * 100])}
+    ] : [];
+    const equityTop = Math.max(100, ...equitySeries.flatMap((line) => line.points.map(([, v]) => v)));
+    const equityTick = Math.max(25, Math.ceil(equityTop / 400) * 25);
+    const equityMax = Math.ceil(equityTop / equityTick) * equityTick;
+    const yEquity = (v) => 160 - v / equityMax * 150;
+    const legend = equitySeries.length ? `<p class="fine"><b>— 금리차</b> (왼쪽 bp)${equitySeries.map((line) =>
+      ` · <b style="color:${line.color}">— ${line.name}</b>`).join("")} (오른쪽, ${startEquity[0]} 종가 = 100 · ${equity.at(-1)[0]} 종가까지)</p>` : "";
     const y = (value) => 10 + (high + pad - value) / (high - low + 2 * pad) * 150;
     const last = rows.length - 1, [day, value] = rows[last];
     const signed = (n) => (n > 0 ? "+" : "") + n.toLocaleString("ko-KR", {maximumFractionDigits: 1});
@@ -643,13 +661,15 @@
     const notes = turns.length ? `<ol class="fine">${turns.map(({day, value, title, note}, i) =>
       `<li><b>${title} · ${signed(value)}bp</b> <small>(${day}${i ? ` · 직전 변곡점 대비 ${signed(value - turns[i - 1].value)}bp` : ""})</small> ${note}</li>`).join("")}</ol>` : "";
     box.innerHTML = `<p class="tick-group">${title} <strong>${signed(value)}bp</strong> <small>${day}</small></p>
-      <svg viewBox="0 0 640 184" role="img" aria-label="미국 국채 10년−2년 금리차 장기 일별 추이와 주요 변곡점" style="display:block;width:100%;max-width:820px;color:var(--navy)">
-        <line x1="32" x2="618" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 4"/>
-        <text x="4" y="${y(0) + 4}" fill="currentColor" font-size="10">0bp</text>
+      <svg viewBox="0 0 640 184" role="img" aria-label="미국 국채 10년−2년 금리차, 나스닥 종합, S&P 500 장기 일별 비교" style="display:block;width:100%;max-width:820px;color:var(--navy)">
+        <line x1="45" x2="586" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 4"/>
+        ${[...new Set([0, low, high])].map((v) => `<text x="3" y="${y(v) + 3}" fill="currentColor" font-size="10">${signed(v)}bp</text>`).join("")}
         <polyline points="${values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" stroke="currentColor" stroke-width="1.6" fill="none"/>
+        ${equitySeries.map((line) => `<polyline points="${line.points.map(([d, v]) => `${xDate(d).toFixed(1)},${yEquity(v).toFixed(1)}`).join(" ")}" stroke="${line.color}" stroke-width="1.35" fill="none"/>`).join("")}
+        ${equitySeries.length ? [0, equityMax / 2, equityMax].map((v) => `<text x="595" y="${yEquity(v) + 3}" font-size="10" fill="currentColor">${v}</text>`).join("") : ""}
         ${markers}<circle cx="${x(last)}" cy="${y(value)}" r="3" fill="currentColor"/>
         ${years.map(([year, i]) => `<text x="${x(i)}" y="177" fill="currentColor" font-size="10" text-anchor="middle">${year}</text>`).join("")}
-      </svg>${notes}<p class="fine"><a href="https://fred.stlouisfed.org/series/T10Y2Y">일별 원자료</a> · <a href="https://www.federalreserve.gov/monetarypolicy/openmarket.htm">연준 기준금리 이력</a></p>`;
+      </svg>${legend}${notes}<p class="fine"><a href="https://fred.stlouisfed.org/series/T10Y2Y">금리차</a> · <a href="https://fred.stlouisfed.org/series/NASDAQCOM">나스닥 종합</a> · <a href="https://fred.stlouisfed.org/series/SP500">S&amp;P 500</a> · <a href="https://www.federalreserve.gov/monetarypolicy/openmarket.htm">연준 기준금리 이력</a></p>`;
   }
 
   function drawWorld() {
@@ -1823,6 +1843,11 @@
     if (sgBox) { sgBox.hidden = true; sgBox.innerHTML = ""; }   // 11/19 운영자: 위쪽 시그널 글 칸은 내림 — 카드 색·차트 표시로만
     // 11/17 운영자: 추세 기록 칸은 내림 — 그래프만 실시간으로
   }
+  function s7IntegratedShares(record, key) {
+    const value = record?.[key];
+    if (!Number.isSafeInteger(value)) return "";
+    return `<b class="${cls(value)}">${value > 0 ? "+" : ""}${value.toLocaleString("ko-KR")}주</b><small class="fl-k">KRX+NXT · 한투 · ${esc(record.day.slice(5))}</small>`;
+  }
   function s7Org(r) {
     if (s7?.open && r.est && r.est.org != null) return `${eokS(r.est.org)}<small class="fl-k">기관 장중 추정 · 한투 ${esc(r.est.round || "")}</small>`;
     if (s7?.open && r.est_kw && r.est_kw.org != null) return `${eokS(r.est_kw.org)}<small class="fl-k">기관 장중 추정 · 키움 ${esc(r.est_kw.hm || "")}</small>`;
@@ -1847,7 +1872,7 @@
     const partial = s7.reconcile, st = `${hm(s7.at)} 기준${s7.open ? " · 1분마다 갱신" : " · 장 마감"}${partial ? " · 일부 종목 시세 확인 중" : ""}`;
     const body = sortRows(s7.rows, "s7").map((r) => `<tr><td class="fl-n">${esc(r.name)}</td><td>${pct(r.chg)}</td>
       <td class="s7-c">${partial ? (r.indexUnverified ? '<span class="dim">대조 중</span>' : r.code === "005935" ? '<span class="dim">지수 미포함</span>' : '<span class="dim">재계산 중</span>') : r.w == null ? '<span class="dim">지수 미포함</span>' : `${pt(r.pts)}${bar(r.pts)}`}</td><td>${partial ? (r.code === "005935" ? "-" : '<span class="dim">대조 중</span>') : r.w == null ? "-" : r.w.toFixed(1) + "%"}</td>
-      <td>${r.val ? eok(r.val) : "-"}</td><td>${r.win ? eokS(r.win.amt) : "-"}</td><td>${invCell(r, "frgn")}</td><td>${s7Org(r)}</td>
+      <td>${r.val ? eok(r.val) : "-"}</td><td>${s7IntegratedShares(r.win_integrated, "qty") || (r.win ? eokS(r.win.amt) : "-")}</td><td>${s7IntegratedShares(r.inv_integrated, "frgn_qty") || invCell(r, "frgn")}</td><td>${s7IntegratedShares(r.inv_integrated, "org_qty") || s7Org(r)}</td>
       <td class="fl-5">${r.inv ? `${eokS(r.inv.frgn3 ?? r.inv.frgn5)} / ${eokS(r.inv.org3 ?? r.inv.org5)}` : "-"}</td><td>${s7Program(r)}</td></tr>`).join("");
     const orgRows = s7.rows.map((r) => {
       const value = s7.open
