@@ -1967,8 +1967,8 @@
     const t = tgsum; if (!t || !(t.topics || []).length) { box.hidden = true; return; }
     const lines = (ln) => `<li${ln.hot ? ' class="hot"' : ""}><span class="tg-t">${esc(gist(ln.text, 110))}</span>`
       + `<span class="tg-m">${hm(ln.last)} · ${ln.srcs.map(esc).join(" · ")}</span></li>`;
-    const open = box.querySelector("details")?.open ? " open" : "";
-    box.innerHTML = `<details${open}><summary class="tg-head">📰 주제별 뉴스</summary>`
+    const open = box.querySelector("details")?.open === false ? "" : " open";
+    box.innerHTML = `<details${open}><summary class="tg-head">📰 어제·오늘 주요 이슈</summary>`
       + `<div class="tg-grid">` + t.topics.map((tp) => `<div class="tg-card"><p class="tg-name">${esc(tp.name)}</p><ul>${tp.lines.map(lines).join("")}</ul></div>`).join("") + `</div></details>`;
     box.hidden = false;
   }
