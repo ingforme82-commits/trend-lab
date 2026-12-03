@@ -1279,6 +1279,44 @@
     {
       "cc": "cn",
       "country": "홍콩",
+      "sector": "항셍지수 인버스",
+      "display_only": true,
+      "inverse": true,
+      "items": [
+        [
+          "7500.HK",
+          "CSOP 항셍지수 일간 2배 인버스 (HK$)"
+        ]
+      ]
+    },
+    {
+      "cc": "cn",
+      "country": "홍콩",
+      "sector": "항셍테크 레버리지",
+      "display_only": true,
+      "items": [
+        [
+          "7226.HK",
+          "CSOP 항셍테크 일간 2배 레버리지 (HK$)"
+        ]
+      ]
+    },
+    {
+      "cc": "cn",
+      "country": "홍콩",
+      "sector": "항셍테크 인버스",
+      "display_only": true,
+      "inverse": true,
+      "items": [
+        [
+          "7552.HK",
+          "CSOP 항셍테크 일간 2배 인버스 (HK$)"
+        ]
+      ]
+    },
+    {
+      "cc": "cn",
+      "country": "홍콩",
       "sector": "반도체 파운드리",
       "items": [
         [
