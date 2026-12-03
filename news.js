@@ -1722,8 +1722,15 @@
     const hrK = (new Date().getUTCHours() + 9) % 24;
     const slot = hrK >= 8 && hrK < 20 ? ["kr", "us", "jp", "tw", "cn", "vix", "crypto"] : ["us", "kr", "jp", "tw", "cn", "vix", "crypto"];
     const cOrd = (cc) => slot.indexOf(cc === "kr_index" ? "kr" : cc);
-    const groups = allGroups.map((g, i) => ({g, i})).sort((a, b) => cOrd(a.g.cc) - cOrd(b.g.cc) || a.i - b.i).map((x) => x.g);
-    const pairs = new Map([["^N225", "1357.T"], ["^VIX", "BTC-USD"], ["^HSI", "7500.HK"], ["7226.HK", "7552.HK"]]);
+    const nvidiaCodes = ["NVDA", "NVDL"];
+    const nvidiaGroups = nvidiaCodes.flatMap((code) => allGroups.flatMap((g) => {
+      const item = g.cc === "us" && g.items.find((row) => row.code === code);
+      return item ? [{...g, sector: code === "NVDA" ? "엔비디아" : "엔비디아 2배 롱", items: [item]}] : [];
+    }));
+    const remainingGroups = allGroups.map((g) => g.cc === "us"
+      ? {...g, items: g.items.filter((it) => !nvidiaCodes.includes(it.code))} : g).filter((g) => g.items.length);
+    const groups = [...nvidiaGroups, ...remainingGroups].sort((a, b) => cOrd(a.cc) - cOrd(b.cc));
+    const pairs = new Map([["NVDA", "NVDL"], ["^N225", "1357.T"], ["^VIX", "BTC-USD"], ["^HSI", "7500.HK"], ["7226.HK", "7552.HK"]]);
     let pairEnd = null;
     groups.forEach((g, groupIndex) => {
       if (g.country !== lastC) { if (lastC) html += `</div>`; html += `<div class="ch-country"><p class="ch-ch">${chFlag(g)} ${esc(g.country)}${(window.trlMarketNoticesFor?.(g.cc === "kr_index" ? "kr" : g.cc) || []).map(({href,text}) => ` <a class="ch-holiday" href="${esc(href)}">${esc(text)}</a>`).join("")}</p>`; lastC = g.country; }
