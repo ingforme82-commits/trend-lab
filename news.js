@@ -1405,22 +1405,33 @@
     }
     const L = chLevels(rows, it.px);
     const inY = (v) => v != null && v <= ymax && v >= ymin;
-    if (it.swing) {                                             // 11/30 티켓: 레버리지·인버스·채널 재설정 종목 전저점(지지)·전고점(저항) 수평선
-      const at = new Map(fullRows.map((r, i) => [r[0], i - offset]));
-      [[it.swing.lows || [], "ch-hs"], [it.swing.highs || [], "ch-hr"]].forEach(([lst, k]) => lst.forEach(([d, v]) => {
-        const i = at.get(d);
-        if (i != null && inY(v)) s += `<line x1="${i < 0 ? M.l : X(i)}" x2="${W - M.r}" y1="${Y(v)}" y2="${Y(v)}" class="${k}" stroke-dasharray="2 3"><title>${k === "ch-hs" ? "전저점" : "전고점"} ${esc(d)} ${chFmt(cc, v)}</title></line>`;
-      }));
-    }
+    const drawnPrices = new Set();
+    const levelLine = (value, index, attrs, title = "") => {
+      if (!inY(value)) return false;
+      const price = chFmt(cc, value);
+      if (drawnPrices.has(price)) return false;
+      drawnPrices.add(price);
+      s += `<line x1="${index < 0 ? M.l : X(index)}" x2="${W - M.r}" y1="${Y(value)}" y2="${Y(value)}" ${attrs}>${title ? `<title>${esc(title)} ${price}</title>` : ""}</line>`;
+      return true;
+    };
     let nh = null;
     if (bk != null) { for (let i = bk; i < n; i++) if (!nh || rows[i][2] > nh.v) nh = {i, v: rows[i][2]}; if (nh && !(nh.v > it.px)) nh = null; }
-    if (nh && inY(nh.v)) s += `<line x1="${X(nh.i)}" x2="${W - M.r}" y1="${Y(nh.v)}" y2="${Y(nh.v)}" class="ch-res-new"><title>돌파 뒤 고점(새 저항) ${chFmt(cc, nh.v)}</title></line>`;
-    [[L.res, "ch-hr"], [L.sup, "ch-hs"]].forEach(([lv, k]) => { if (lv && inY(lv.v)) s += `<line x1="${X(lv.i)}" x2="${W - M.r}" y1="${Y(lv.v)}" y2="${Y(lv.v)}" class="${k}"/>`; });
-    if (horizontal && inY(horizontal.value)) {
-      s += `<line x1="${X(horizontal.first)}" x2="${W - M.r}" y1="${Y(horizontal.value)}" y2="${Y(horizontal.value)}" stroke="#d6a348" stroke-width="2" stroke-dasharray="5 3"><title>수평 하단 기준 ${chFmt(cc, horizontal.value)}</title></line>`;
+    if (horizontal && levelLine(horizontal.value, horizontal.first, 'stroke="#d6a348" stroke-width="2" stroke-dasharray="5 3"', "수평 하단 기준")) {
       for (const i of [horizontal.first, horizontal.second]) s += `<circle cx="${X(i)}" cy="${Y(rows[i][3])}" r="3" fill="#d6a348"/>`;
     }
-    if (inY(it.px)) s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(it.px)}" y2="${Y(it.px)}" class="ch-pxl"/>`;
+    if (nh) levelLine(nh.v, nh.i, 'class="ch-res-new"', "돌파 뒤 고점(새 저항)");
+    if (L.res) levelLine(L.res.v, L.res.i, 'class="ch-hr"', "전고점");
+    if (L.sup) levelLine(L.sup.v, L.sup.i, 'class="ch-hs"', "전저점");
+    if (it.swing) {
+      const at = new Map(fullRows.map((r, i) => [r[0], i - offset]));
+      for (const [levels, klass, label] of [[it.swing.lows, "ch-hs", "전저점"], [it.swing.highs, "ch-hr", "전고점"]]) {
+        for (const [day, value] of levels || []) {
+          const i = at.get(day);
+          if (i != null) levelLine(value, i, `class="${klass}" stroke-dasharray="2 3"`, `${label} ${day}`);
+        }
+      }
+    }
+    levelLine(it.px, -1, 'class="ch-pxl"');
     // 표시 단위에서 같은 가격이면 현재가와 확인된 저항·지지 가격표를 우선한다.
     const labels = new Set(), tags = [];
     for (const level of [[it.px, "t-px"], nh && [nh.v, "t-res"], L.res && [L.res.v, "t-hr"], L.sup && [L.sup.v, "t-hs"],
