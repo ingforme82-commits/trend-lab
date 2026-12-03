@@ -539,9 +539,9 @@
     const line = (key, label, fallback) => {
       const intraday = nh?.day === day && nh[key]?.hour ? {...nh[key], day: nh.day} : null;
       const daily = nh?.daily?.[key];
-      const data = daily?.day === day ? daily : intraday || daily || fallback;
+      const data = key === "naver" ? fallback : daily?.day === day ? daily : intraday || daily || fallback;
       const stamp = data && data === daily ? "16:07경 KST" : data?.hour ? data.hour.slice(0, 5) + " KST" : "—";
-      const basis = dated(data?.day) ? data.day + (data === daily ? " 종가 기준 최종 집계" : data === intraday ? " 장중 잠정 집계" : "") : "집계 확인 중";
+      const basis = dated(data?.day) ? data.day + (data === daily ? " 종가 기준 최종 집계" : data === intraday ? " 장중 잠정 집계" : key === "naver" ? " 네이버 장후 조회 · 거래소 범위 미확인" : "") : "집계 확인 중";
       const amount = (value) => dated(data?.day) && Number.isFinite(value)
         ? '<b class="' + cls(value) + '">' + (value > 0 ? "+" : "") + value.toLocaleString("ko-KR", {maximumFractionDigits: 2}) + '</b>'
         : '<span class="dim">—</span>';
@@ -552,8 +552,18 @@
       return '<tr><th scope="row">' + label + '<br><small class="dim" title="' + esc(basis) + '">' + esc(stamp) + '</small></th><td>' + amount(data?.val) + contracts(data?.frgn_qty) + '</td><td>' + amount(data?.org) + contracts(data?.org_qty) + '</td></tr>';
     };
     const fallback = dated(cashDay) ? {day: cashDay, val: cash.frgn, org: cash.org} : null;
+    const afterNxt = (row) => {
+      const observed = row?.flow_at, day = kstDay(Date.now());
+      if (!Number.isFinite(observed) || kstDay(observed) !== day || hm(observed) < "20:00" ||
+          String(row.flow_day).replace(/-/g, "") !== day.replace(/-/g, "") ||
+          !Number.isFinite(row.frgn) || !Number.isFinite(row.org)) return null;
+      return {day, hour: hm(observed), val: row.frgn, org: row.org};
+    };
+    const cashAfter = afterNxt(cash), kosdaqAfter = afterNxt(s7?.kosdaq);
     box.innerHTML = '<div class="fl-scroll"><table class="fl-t"><thead><tr><th scope="col">국내 수급 · 순매수(억 원)</th><th scope="col">외국인</th><th scope="col">기관</th></tr></thead><tbody>'
-      + line("kospi", "코스피 현물", fallback) + line("fut", "코스피200 선물", null) + '</tbody></table></div>'
+      + line("kospi", "코스피 현물", fallback) + line("fut", "코스피200 선물", null)
+      + (cashAfter ? line("naver", "코스피 현물 · 장후 재조회", cashAfter) : "")
+      + (kosdaqAfter ? line("naver", "코스닥 현물 · 장후 재조회", kosdaqAfter) : "") + '</tbody></table></div>'
       + '<p class="fine">현물 순매수는 주식 매수금액에서 매도금액을 뺀 값입니다. 선물 순매수 계약 수는 매수 계약에서 매도 계약을 뺀 값입니다. 외국인이 현물과 선물을 함께 순매수하면 상승을 뒷받침하는 수급으로 볼 수 있습니다. 현물 매수와 선물 매도가 엇갈리면 헤지나 차익거래가 섞였을 수 있어 코스피 방향은 지수 움직임과 함께 확인합니다.</p>';
   }
 
@@ -1170,10 +1180,14 @@
     return null;
   }
 
+  function chVerifiedChannel(it) {
+    return !it.channel_reset && it.channel_valid === true && it.channel_width_valid !== false &&
+      it.upper_verified !== false && it.lower_verified !== false;
+  }
   function chBaseRange(it, market) {
     if (market === "kr" && it.lev?.inverse) return "";
     const base = it.lev?.base;
-    if (!base || base.channel_valid === false || base.channel_reset || !(base.px > 0 && base.up_now > base.lo_now && base.lo_now > 0)) return "";
+    if (!base || !chVerifiedChannel(base) || !(base.px > 0 && base.up_now > base.lo_now && base.lo_now > 0)) return "";
     const left = Math.min(base.lo_now, base.px), right = Math.max(base.up_now, base.px);
     const x = (value) => 8 + 144 * (value - left) / (right - left);
     const cc = /^KOS/.test(base.code) ? "kr_index" : /^\d{6}$/.test(base.code) ? "kr" : "us";
@@ -1277,7 +1291,7 @@
   }
 
   function chChart(it, cc, horizontal) {
-    const fullRows = it.rows || [], allCloses = chCl(it);
+    const fullRows = it.rows || [], allCloses = chCl(it), okCh = chVerifiedChannel(it);
     const offset = chDisplayOffset(fullRows); // 마지막 일봉 포함 최근 40일
     if (offset) {
       const shift = (values) => (values || []).filter((i) => i >= offset).map((i) => i - offset);
@@ -1318,7 +1332,7 @@
       return it.lo_now + it.sl * (i - (n - 1));
     };
     let ymax = Math.max(...rows.map((r) => r[2])), ymin = Math.min(...rows.map((r) => r[3]));
-    ymin = Math.max(Math.min(ymin, lo(n)), ymin * 0.85);
+    if (okCh) ymin = Math.max(Math.min(ymin, lo(n)), ymin * 0.85);
     const pad = (ymax - ymin) * 0.05; ymax += pad; ymin -= pad;
     const pw = W - M.l - M.r, ph = H - M.t - M.b, st = pw / N, X = (i) => M.l + st * (i + 0.5), Y = (v) => M.t + (ymax - v) / (ymax - ymin) * ph;
     const cid = "cc" + it.code.replace(/\W/g, "");
@@ -1332,7 +1346,7 @@
     // 상단선을 '돌파한 상단 → 지지'(회색 점선)로 바꾸고, 새 저항은 돌파 뒤 최고가 수평선으로 그린다
     const clB = chCl(it), hiLast = Math.max(0, ...((it.hi && it.hi.length) ? it.hi : [upperStart]).filter(Number.isFinite));   // 11/28: 기준점이 표시 창(28봉) 밖이면 hi=[] → -Infinity 무한 반복으로 화면 멈춤
     let bk = null;
-    if (it.channel_valid !== false) for (let i = hiLast + 1; i < n; i++) {
+    if (okCh) for (let i = hiLast + 1; i < n; i++) {
       const c = i === n - 1 && it.live ? it.px : clB[i];   // 마감 봉은 정규장 종가로 판단
       if (c > up(i) * 1.01) { bk = i; break; }
     }
@@ -1344,20 +1358,19 @@
       return end >= 5 ? cl5.slice(end - 5, end).reduce((a, b) => a + b, 0) / 5 : null;
     });
     s += `<polyline class="ch-ma" points="${ma.map((v, i) => v == null ? "" : `${X(i)},${Y(v)}`).join(" ").trim()}"/>`;
-    const rs = !!it.channel_reset;                              // 11/30 티켓: 쐐기·확산 채널은 선을 그리지 않는다
-    if (rs) { /* 채널 재설정 필요 */ } else if (bk == null) s += `<line x1="${X(upperStart)}" y1="${Y(up(upperStart))}" x2="${X(n - 1)}" y2="${Y(up(n - 1))}" class="ch-res${it.upper_verified === false ? " ch-unverified" : ""}"/><line x1="${X(n - 1)}" y1="${Y(up(n - 1))}" x2="${X(n)}" y2="${Y(up(n))}" class="ch-res ch-dash${it.upper_verified === false ? " ch-unverified" : ""}"/>`;
-    else {
-      s += `<line x1="${X(upperStart)}" y1="${Y(up(upperStart))}" x2="${X(bk)}" y2="${Y(up(bk))}" class="ch-res${it.upper_verified === false ? " ch-unverified" : ""}"/>`
+    if (okCh && bk == null) s += `<line x1="${X(upperStart)}" y1="${Y(up(upperStart))}" x2="${X(n - 1)}" y2="${Y(up(n - 1))}" class="ch-res"/><line x1="${X(n - 1)}" y1="${Y(up(n - 1))}" x2="${X(n)}" y2="${Y(up(n))}" class="ch-res ch-dash"/>`;
+    else if (okCh) {
+      s += `<line x1="${X(upperStart)}" y1="${Y(up(upperStart))}" x2="${X(bk)}" y2="${Y(up(bk))}" class="ch-res"/>`
         + `<line x1="${X(bk)}" y1="${Y(up(bk))}" x2="${X(n)}" y2="${Y(up(n))}" class="ch-res-old"><title>돌파한 상단 → 지지 ${chFmt(cc, up(n - 1))}</title></line>`;
     }
     const supportPoints = [lowerStart, ...(it.lower_path || []).map(p => p[0]).filter(i => i > lowerStart && i < n - 1), n - 1];
-    if (!rs) s += `<polyline points="${supportPoints.map(i => `${X(i)},${Y(lo(i))}`).join(" ")}" fill="none" class="ch-sup${it.lower_verified === false ? " ch-unverified" : ""}"/><line x1="${X(n - 1)}" y1="${Y(lo(n - 1))}" x2="${X(n)}" y2="${Y(lo(n))}" class="ch-sup ch-dash${it.lower_verified === false ? " ch-unverified" : ""}"/>`;
+    if (okCh) s += `<polyline points="${supportPoints.map(i => `${X(i)},${Y(lo(i))}`).join(" ")}" fill="none" class="ch-sup"/><line x1="${X(n - 1)}" y1="${Y(lo(n - 1))}" x2="${X(n)}" y2="${Y(lo(n))}" class="ch-sup ch-dash"/>`;
     s += `</g>`;
-    if (!rs) {
+    if (okCh) {
       it.hi.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][2])}" r="3.5" class="ch-dot-r"/>`);
       it.lo.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][3])}" r="3.5" class="ch-dot-s"/>`);
     }
-    const L = chLevels(rows, it.px), okCh = it.channel_valid !== false && it.channel_width_valid !== false;
+    const L = chLevels(rows, it.px);
     const inY = (v) => v != null && v <= ymax && v >= ymin;
     if (it.swing) {                                             // 11/30 티켓: 레버리지·인버스·채널 재설정 종목 전저점(지지)·전고점(저항) 수평선
       const at = new Map(fullRows.map((r, i) => [r[0], i - offset]));
