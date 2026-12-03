@@ -149,10 +149,10 @@ for (const [, base] of CASES) for (const cc of ["kr", "kr_index", "us", "jp"]) f
   if (cc === "us" || cc === "jp") assert.equal(s.label.startsWith("장중"), live && (!session || session === "정규장"), s.label);
 }
 
-// ── 5) 화면 코드: 카드 상태 칸은 state 글자 그대로, #chanRule 그대로, 시그널 칸 꼬리 ' · 마지막' 중복 없음 ──
+// ── 5) 화면 코드: 카드 상태 칸은 state 글자 그대로, 시그널 칸 꼬리 ' · 마지막' 중복 없음 ──
 assert.ok(news.includes('<span class="ch-st s-${CH_ST[it.state] || "in"}">${esc(it.state)}</span>'), "카드 상태 칸 = state 그대로");
 assert.ok(news.includes('const CH_ST = {"돌파 확인": "ok", "돌파 시도(장중)": "try", "돌파 관찰·상단 근접": "near", "채널 위·5일선 아래": "warn", "채널 돌파·전고점 아래": "warn", "상단 근접": "near", "채널 안": "in", "하단 이탈": "bad"};'), "CH_ST 그대로");
-assert.ok(news.includes('q("#chanRule").textContent = "돌파 관찰: 5일선 위·채널 상단 3% 이내 · 종가와 이후 지지 확인";'), "#chanRule 그대로");
+assert.ok(!news.includes('#chanRule'), "차트 기준 안내는 표시하지 않음");
 assert.ok(!news.includes('${esc(now.label)}${it.live ? "" : " · 마지막"}'), "시그널 칸 ' · 마지막' 꼬리는 P 가 대신");
 assert.ok(news.includes("돌파 시도·확정") && !news.includes("돌파 시그널·확정"), "시그널 칸 머리 범례");
 assert.ok(!/경계선까지|채널 하단 근접/.test(news), "외부 패치 문구 없음");
