@@ -32,13 +32,13 @@ ASSETS = [
                                                    "연준·금리", "AI·빅테크")),
     ("WTI", "WTI", "hl", "xyz:CL", "pct", 1.00, ("중동·유가", "러·우")),
     ("BRENT", "브렌트", "hl", "xyz:BRENTOIL", "pct", 0.80, ("중동·유가", "러·우")),
-    ("GOLD", "금", "hl", "xyz:GOLD", "pct", 0.45, ("연준·금리", "중동·유가")),
+    ("GOLD", "금", "hl", "xyz:GOLD", "pct", 0.45, ("연준·금리", "중동·유가", "금")),
     # 11/20 운영자 "금리·달러 영향 더 잘": 24시간 실측(10분 최대 DXY 0.098%·10년물 2.3bp)보다 기준이 커서 하루 0건이던 문제 → 분포 상위 1% 수준으로
     ("US10Y", "미 10년물 금리", "yf", "^TNX", "bp", 2.5, ("연준·금리", "중동·유가")),
     ("DXY", "달러인덱스", "yf", "DX-Y.NYB", "pct", 0.08, ("연준·금리", "환율", "중동·유가")),
     # 11/30 운영자 "속보 지수에서 VIX·비트코인·코스닥150 시세 뉴스": 카드 시계열만 → 변곡점 감지·속보 연결까지
     ("VIX", "VIX", "yf", "^VIX", "pct", 3.0, ("지수", "연준·금리", "중동·유가", "러·우", "AI·빅테크")),
-    ("BTC", "비트코인", "hl", "BTC", "pct", 0.60, ("코인", "연준·금리")),
+    ("BTC", "비트코인", "hl", "BTC", "pct", 0.60, ("코인",)),
     ("KQ150", "코스닥150", "kw", "150", "pct", 0.60, ("한국", "반도체", "지수", "2차전지", "바이오", "AI·빅테크")),
 ]
 # 11/28 운영자 "추천대로": 화면 카드용 시계열만(변곡점 감지·속보 연결 안 함) — 원/달러(하이퍼리퀴드 xyz:KRW 는 봉 없음)·엔비디아·SK하이닉스 24시간
@@ -409,6 +409,18 @@ def _move_between(rows, t0, t1, unit):
     return round(_chg(a, b, unit), 2) if a and b else None
 
 
+# 환율 등 넓은 매크로 태그만으로 금·비트코인 기사를 연결하지 않는다.
+DIRECT_ASSET_NEWS = {
+    "BTC": re.compile(r"비트코인|가상자산|암호화폐|\b(?:bitcoin|BTC|crypto)\b", re.I),
+    "GOLD": re.compile(r"금값|금\s*(?:선물|현물|가격|시세)|국제\s*금|\b(?:gold|XAUUSD)\b", re.I),
+}
+
+
+def asset_news_relevant(asset: str, item: dict) -> bool:
+    pattern = DIRECT_ASSET_NEWS.get(asset)
+    return pattern is None or any(pattern.search(item.get(key) or "") for key in ("text", "orig", "sub"))
+
+
 def analyze(items: list[dict], *, sources: dict | None = None) -> tuple[list[dict], dict]:
     """변곡점 목록을 만들고, 직전 뉴스 후보에 pivot 표시를 단다. 반환: (moves, 5분 간격 시계열(금리·달러))"""
     data = {a[0]: fetch(a, sources=sources) if sources is not None and a[0] == "KQ150" else fetch(a)
@@ -461,7 +473,7 @@ def analyze(items: list[dict], *, sources: dict | None = None) -> tuple[list[dic
             if m["asset"] in KR_A and rg == "US" and not KR_GLOBAL_TAGS & set(it.get("tags", [])):
                 continue                                  # 코스피200: 미국 뉴스는 반도체·금리·AI 분야만(11/13 메가스피드·PPI 때 0건이던 문제)
             match = sum(t in rel for t in it.get("tags", []))
-            if -BEFORE <= dt <= after and match:          # 그 자산과 관련된 분야의 뉴스만 후보
+            if -BEFORE <= dt <= after and match and asset_news_relevant(m["asset"], it):          # 그 자산과 관련된 분야의 뉴스만 후보
                 score = 3 * match + (1 if it.get("hot") else 0) + (1 - abs(dt) / max(30, after)) + (1 if KEY_RX.search(it["text"]) else 0)
                 score += min(it.get("imp") or 0, 60) / 30          # 중요도 높은 뉴스 먼저(약한 기업 기사보다)
                 if m["asset"] in KR_A:
@@ -478,7 +490,7 @@ def analyze(items: list[dict], *, sources: dict | None = None) -> tuple[list[dic
             if len(picked) >= 3:
                 break
         m["news"] = [it["ts"] for it in picked]
-        m["items"] = [{**{k: it[k] for k in ("ts", "text", "src", "lang", "osrc") if k in it},
+        m["items"] = [{**{k: it[k] for k in ("ts", "text", "src", "lang", "osrc", "orig", "sub") if k in it},
                        "lag": round((it["ts"] - m["start"]) / 60000)} for it in picked]   # lag: 움직임 시작 대비 분(음수 = 뉴스가 먼저)
         for it in picked:
             it["pivot"] = True

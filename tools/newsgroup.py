@@ -44,9 +44,16 @@ NON_MARKET = re.compile(
     r"\bconcert\b|\bmovie\b|\bdrama\b|\bweather\b",
     re.I,
 )
+LOCAL_CRIME = re.compile(
+    r"살해|살인|흉기|강도\s*(?:혐의|사건)|성폭행|보이스피싱|\b(?:murder|homicide)\b", re.I
+)
+ECONOMIC_CRIME_CONTEXT = re.compile(
+    r"\b(?:shares|earnings|revenue|disclosure)\b|공시|상장사|주가|매출|영업이익|수주|"
+    r"금융당국|금감원|피해액\s*집계|보상\s*제도|보험금|보험\s*특약", re.I
+)
 MARKET_CONTEXT = re.compile(
     r"주가|주식|증시|실적|매출|영업이익|상장사|공시|수주|공급\s?계약|"
-    r"코스피|코스닥|시가총액|선물|금리|환율|유가|수출|반도체|중계권|"
+    r"코스피|코스닥|시가총액|선물|금리|환율|유가(?!족|증권)|수출|반도체|중계권|"
     r"\bstock price\b|\bstocks?\b|\bshares?\b|\bearnings\b|\brevenue\b|"
     r"\bmarket\b|\bindex\b|\bfutures?\b|\bcontract\b|\bexport\b|"
     r"\byield\b|\brate\b|\bcurrency\b|\boil\b|\bsemiconductor\b",
@@ -66,6 +73,8 @@ def market_item(item: dict) -> dict | None:
     """RSS·증권사·텔레그램·캐시 공통 정리. 입력과 시각·출처·가격은 바꾸지 않는다."""
     text = item.get("text", "")[:500] + " " + item.get("orig", "")[:500]
     if EXAM_SOCIAL.search(text) and not (COMPANY_LINK.search(text) and MARKET_LINK.search(text)):
+        return None
+    if LOCAL_CRIME.search(text) and not ECONOMIC_CRIME_CONTEXT.search(text):
         return None
     if NON_MARKET.search(text) and not MARKET_CONTEXT.search(text):
         return None

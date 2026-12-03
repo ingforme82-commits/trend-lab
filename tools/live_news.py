@@ -173,7 +173,7 @@ IDX_NAMES = (r"코스피|코스닥|KOSPI|KOSDAQ|니케이|닛케이|항셍(?:\s?
 NOT_ECON = "".join(f"(?<!{w})(?<!{w} )" for w in ("신뢰", "물가", "심리", "경기", "환경", "체감", "선행", "동행", "후행", "제조업",
                                                   "서비스업", "PMI", "BSI", "생산자물가", "소비자물가", "가격", "주택가격", "임금"))
 TAGS = [
-    ("중동·유가", r"이란|이스라엘|호르무즈|후티|사우디|카타르|레바논|헤즈볼라|유가|원유|WTI|브렌트|OPEC|오펙|천연가스|LNG|정유|핵무기|핵 활동|NPT|우라늄|"
+    ("중동·유가", r"이란|이스라엘|호르무즈|후티|사우디|카타르|레바논|헤즈볼라|유가(?!족|증권)|원유|WTI|브렌트|OPEC|오펙|천연가스|LNG|정유|핵무기|핵 활동|NPT|우라늄|"
                 r"\bIran|Israel|Hormuz|Houthi|Saudi|\boil\b|crude|Brent|OPEC|natural gas"),
     ("연준·금리", r"연준|Fed\b|FOMC|파월|금리|국채|채권|CPI|PCE|물가|고용지표|비농업|실업|재무부|바이백|달러|Treasury|yield|inflation|payroll|Powell|rate cut|rate hike"),
     ("AI·빅테크", r"앤스로픽|앤트로픽|Anthropic|OpenAI|오픈AI|엔비디아|NVIDIA|Nvidia|마이크로소프트|Microsoft|MSFT|알파벳|Alphabet|구글|Google|메타\s?플랫폼|Meta\b|"
@@ -186,6 +186,7 @@ TAGS = [
                  r"hack|breach|cyber\s?attack|cyber\s?security|cybersecurity|ransomware|시스코|Cisco|크라우드스트라이크|CrowdStrike|"
                  r"팔로알토|Palo Alto|지스케일러|Zscaler|옥타|Okta|클라우드플레어|Cloudflare|포티넷|Fortinet|데이터도그|Datadog|센티넬원|SentinelOne|"
                  r"루브릭|Rubrik|세일포인트|SailPoint"),
+    ("금", r"금값|금\s*(?:선물|현물|가격|시세)|국제\s*금|\b(?:gold|XAUUSD)\b"),
     ("코인", r"비트코인|이더리움|코인|암호화폐|가상자산|Coinbase|코인베이스|월렛|bitcoin|crypto|ether"),
     ("러·우", r"러시아|우크라|푸틴|젤렌스키|크렘린|스타링크|Russia|Ukrain|Putin|Kremlin"),
     ("한국", r"코스피|코스닥|한국|원/달러|원화|한은|KOSPI|Korea"),
@@ -318,6 +319,10 @@ def clean_line(text: str, with_sub: bool = False) -> tuple[str, str, str]:
     mo = re.search(r"\s*[—–]\s*([A-Za-z][\w .&']{1,30}|[가-힣][가-힣A-Za-z ]{1,14})$", h) or re.search(r":\s*([A-Z]{2,8})$", h)
     if mo:                                         # 끝의 '— Fox News', ': ISNA' 같은 원출처 꼬리 → 따로 보관
         orig, h = mo.group(1).strip(), h[:mo.start()]
+    if not orig:
+        mo = re.search(r"\s+-\s+(블룸버그|Bloomberg|로이터|Reuters|CNBC|연합뉴스)$", h, re.I)
+        if mo:
+            orig, h = mo.group(1), h[:mo.start()]
     h = h.strip(" -—:")
     sub = ""
     if with_sub:
@@ -325,6 +330,8 @@ def clean_line(text: str, with_sub: bool = False) -> tuple[str, str, str]:
             if len(r) >= 15 and r not in h:
                 sub = r[:120] + ("…" if len(r) > 120 else "")
                 break
+    if with_sub and len(h) > 140 and not sub:
+        sub = h[140:260].strip() + ("…" if len(h) > 260 else "")
     return h[:140] + ("…" if len(h) > 140 else ""), sub, orig
 
 
@@ -510,7 +517,7 @@ def from_telegram() -> list[dict]:
         if via:
             TG_STATS[CHANNELS[ch]]["media_" + via] = TG_STATS[CHANNELS[ch]].get("media_" + via, 0) + 1
         # 링크 제목·첨부 글자를 쓴 글은 그 제목+요약으로 주제를 판정(본문은 URL 문자열뿐이라 '기타'로 가던 것, 11/22 CTO 보완)
-        tg = tags_of(f"{h} {sub}" if via or linked or not text or len(text) <= len(h) else text)
+        tg = tags_of(f"{h} {sub}" if via or linked else URL_ANY.sub(" ", text) or f"{h} {sub}")
         # 시장 키워드가 없는 글도 싣는다('기타', 중요도 낮게) — 2026-10-28 운영자 요청
         ts = datetime.fromisoformat(posted).astimezone(timezone.utc)
         try:
@@ -1069,11 +1076,17 @@ def keep_move_news(moves: list[dict]) -> None:
         cache = json.loads(MOVE_NEWS.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         cache = {}
+    from moves import asset_news_relevant
+    policy = ng()
     for m in moves:
         prev = (cache.get(m.get("id")) or {}).get("items") or []
+        prev = [it for it in prev if (policy is None or policy.market_item(it) is not None)
+                and asset_news_relevant(m["asset"], it)]
         if not prev:
             if m.get("items"):
                 cache[m["id"]] = {"items": m["items"], "end": m["end"]}
+            else:
+                cache.pop(m["id"], None)
             continue
         seen, merged = set(), []
         for it in prev + (m.get("items") or []):
