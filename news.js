@@ -1673,8 +1673,16 @@
     const slot = hrK >= 8 && hrK < 20 ? ["kr", "us", "jp", "tw", "cn", "vix", "crypto"] : ["us", "kr", "jp", "tw", "cn", "vix", "crypto"];
     const cOrd = (cc) => slot.indexOf(cc === "kr_index" ? "kr" : cc);
     const groups = allGroups.map((g, i) => ({g, i})).sort((a, b) => cOrd(a.g.cc) - cOrd(b.g.cc) || a.i - b.i).map((x) => x.g);
-    groups.forEach((g) => {
+    const pairs = new Map([["^N225", "1357.T"], ["^VIX", "BTC-USD"]]);
+    let pairEnd = null;
+    groups.forEach((g, groupIndex) => {
       if (g.country !== lastC) { if (lastC) html += `</div>`; html += `<div class="ch-country"><p class="ch-ch">${chFlag(g)} ${esc(g.country)}${(window.trlMarketNoticesFor?.(g.cc === "kr_index" ? "kr" : g.cc) || []).map(({href,text}) => ` <a class="ch-holiday" href="${esc(href)}">${esc(text)}</a>`).join("")}</p>`; lastC = g.country; }
+      const next = groups[groupIndex + 1];
+      const partner = g.items.length === 1 && pairs.get(g.items[0].code);
+      if (partner && next?.country === g.country && next.items.length === 1 && next.items[0].code === partner) {
+        html += '<div class="ch-pair">';
+        pairEnd = next;
+      }
       const many = g.items.length > 1 && g.cc !== "kr_index";
       const items = g.items.filter((r) => !CH_HIDE.has(r.code)).map((regular) => ({regular, it: chMarketQuote(regular, g.cc)}));   // 11/19 운영자: 다우 선물 내림
       const rankable = ({it}) => Number.isFinite(it.chg) && !it.stale;
@@ -1710,6 +1718,7 @@
           ${cx.notes}${chChart(it, units, horizontal)}${chBaseRange(it, g.cc)}</article>`;
       });
       html += `</div></div>`;
+      if (g === pairEnd) { html += `</div>`; pairEnd = null; }
     });
     if (lastC) html += `</div>`;
     q("#chanBoard").innerHTML = html;
