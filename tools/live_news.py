@@ -840,13 +840,20 @@ def build() -> dict:
             out["ust"] = {**out["ust"], "spread_10y": treasury_spread()}
         except Exception as e:  # noqa: BLE001
             log(f"미국 국채 금리차 건너뜀: {type(e).__name__}: {e}")
-        try:                                              # 10년물 24시간 기록(변곡점용, 야후는 미국장 시간만 있음)
-            from moves import record_us10y
+        try:                                              # 국채 금리 분 단위 기록
+            from moves import record_us10y, record_yield, yield_series
             t10 = (out["ust"] or {}).get("10Y") or out["us10y"] or {}
             if not t10.get("stale"):
                 record_us10y(t10.get("px"), t10.get("at"))
+            quote_now = int(datetime.now(timezone.utc).timestamp() * 1000)
+            for maturity in ("2Y", "30Y"):
+                code = f"US{maturity}"
+                quote = (out["ust"] or {}).get(maturity) or {}
+                if not quote.get("stale"):
+                    record_yield(code, quote.get("px"), quote.get("at"))
+                out["series"][code] = yield_series(code, quote_now)
         except Exception as e:  # noqa: BLE001
-            log(f"10년물 기록 건너뜀: {type(e).__name__}: {e}")
+            log(f"국채 금리 기록 건너뜀: {type(e).__name__}: {e}")
         try:
             from official import build as official
             out["official"] = official()

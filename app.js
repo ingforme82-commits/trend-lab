@@ -31,6 +31,8 @@ const TICKS = [
   { k: "DRAM", n: "DRAM (메모리 ETF)", d: 2, u: "$", lev: true },
   { k: "SKHY", n: "SKHY (SK하이닉스 ADR)", d: 2, u: "$", lev: true },
   { k: "MU", n: "MU (마이크론)", d: 2, u: "$", lev: true },
+  { k: "US2Y", n: "미 2년물 금리", srv: "tnx", t: "2Y" },
+  { k: "US30Y", n: "미 30년물 금리", srv: "tnx", t: "30Y" },
 ];
 
 // 헤드라인 요약 전용 시세. 지수 반응의 장중 카드는 속보에서 표시한다.
@@ -43,16 +45,34 @@ const PULSE_QUOTES = [
 let lastPx = {};
 const pulseQuoteTiles = document.createElement("div");
 
+function treasuryTile(t) {
+  const U = window.trlUst || {};
+  const r = U[t.t] || (t.t === "10Y" ? window.trlTnx || {} : {});
+  const sp = t.t === "10Y" && U["2Y"] && r.px ? ` · 2년물과 차 ${Math.round((r.px - U["2Y"].px) * 100)}bp` : "";
+  const chart = t.t === "10Y" ? "" : `<button type="button" class="chip" data-yield-chart="${t.k}" aria-label="${t.n} 분 단위 차트">분봉 차트</button>`;
+  if (!r.px) return `<div class="tick" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">-</p><p class="fine">시세 확인 중</p>${chart}</div>`;
+  const c3 = r.bp > 0.05 ? "c-up" : r.bp < -0.05 ? "c-dn" : "c-fl";
+  const old = r.stale || !r.at || Date.now() - r.at > 30 * 60000;
+  const status = r.market_note || (old ? "시세 지연 · 마지막 값" : "최근 시세");
+  const stamp = r.at ? new Date(r.at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) + " KST" : "시각 미확인";
+  return `<div class="tick" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">${r.px.toFixed(3)}%</p><p class="t-ch ${c3}">${r.bp > 0 ? "▲" : r.bp < 0 ? "▼" : ""} ${r.bp > 0 ? "+" : ""}${r.bp.toFixed(1)}bp</p><p class="fine" style="margin:2px 0 0">전일 ${r.prev}%${sp}${" · " + esc(status)}</p><p class="fine">${esc(r.src || "출처 미확인")} · ${esc(stamp)}</p>${chart}</div>`;
+}
+
 async function loadTicks() {
   const putHTML = globalThis.trlViewport?.html || ((el, html) => { el.innerHTML = html; });
+  const map = {};
+  let marketReady = false;
   try {
     const r = await fetch("https://api.hyperliquid.xyz/info", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ type: "metaAndAssetCtxs", dex: "xyz" }),
+      signal: AbortSignal.timeout(8000),
     });
     const [meta, ctx] = await r.json();
-    const map = {};
     meta.universe.forEach((a, i) => { map[a.name.replace("xyz:", "")] = ctx[i]; });
+    marketReady = true;
+  } catch {}
+  try {
     const krw = map.KRW ? +map.KRW.markPx : null;
     const tiles = [...TICKS, ...PULSE_QUOTES].map((t) => {
       if (t.g) return `<p class="tick-group" role="heading" aria-level="3">${t.g}${t.sub ? ` <small>${t.sub}</small>` : ""}</p>`;
@@ -65,17 +85,7 @@ async function loadTicks() {
         const status = Date.now() - quote.at > 15 * 60000 ? "마지막 시세" : "지연 가능";
         return `<div class="tick" data-k="GC"><p class="t-name">${t.n}</p><p class="t-px">$${quote.px.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p><p class="t-ch ${c}">${quote.chg > 0 ? "+" : ""}${quote.chg.toFixed(2)}%</p><p class="fine">Yahoo Finance · ${stamp} KST · ${status}</p></div>`;
       }
-      if (t.srv === "tnx") {                              // 미 국채 2·10·30년 금리(CNBC, 없으면 야후): 수준은 %, 변화는 bp
-        const U = window.trlUst || {};
-        const r = U[t.t] || (t.t === "10Y" ? window.trlTnx || {} : {});
-        const sp = t.t === "10Y" && U["2Y"] && r.px ? ` · 2년물과 차 ${Math.round((r.px - U["2Y"].px) * 100)}bp` : "";
-        if (!r.px) return `<div class="tick"><p class="t-name">${t.n}</p><p class="t-px">-</p><p class="fine">불러오는 중</p></div>`;
-        const c3 = r.bp > 0.05 ? "c-up" : r.bp < -0.05 ? "c-dn" : "c-fl";
-        const old = r.stale || !r.at || Date.now() - r.at > 30 * 60000;
-        const status = r.market_note || (old ? "시세 지연 · 마지막 값" : "최근 시세");
-        const stamp = r.at ? new Date(r.at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) + " KST" : "시각 미확인";
-        return `<div class="tick" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">${r.px.toFixed(3)}%</p><p class="t-ch ${c3}">${r.bp > 0 ? "▲" : r.bp < 0 ? "▼" : ""} ${r.bp > 0 ? "+" : ""}${r.bp.toFixed(1)}bp</p><p class="fine" style="margin:2px 0 0">전일 ${r.prev}%${sp}${" · " + esc(status)}</p><p class="fine">${esc(r.src || "출처 미확인")} · ${esc(stamp)}</p></div>`;
-      }
+      if (t.srv === "tnx") return treasuryTile(t);
       if (t.fx) {                                         // 달러: CNBC(실패 시 야후) 24시간 환율 — 하이퍼리퀴드 환율 상품은 거래가 멈춰 쓰지 않음(11/16)
         const f = ((window.trlBrief || {}).futures || []).find((y) => y.name === t.fx && y.src !== "하이퍼리퀴드");
         if (!f) return `<div class="tick"><p class="t-name">${t.n}</p><p class="t-px">-</p><p class="fine">불러오는 중</p></div>`;
@@ -144,8 +154,16 @@ async function loadTicks() {
       const reg = rg ? `<p class="t-meta">정규장 ${sg(rg.chg)} ${rg.open ? "장중" : `마감 ${mdhm(rg.at)}`}</p>` : "";
       return `<div class="tick${flash}" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">${val}</p><p class="t-ch ${cls}">${ch > 0 ? "▲" : ch < 0 ? "▼" : ""} ${ch > 0 ? "+" : ""}${ch.toFixed(2)}% <small>24시간</small></p><p class="fine" style="margin:2px 0 0">기준 24시간 전 ${(t.u || "") + prev.toLocaleString("ko-KR", { minimumFractionDigits: t.d, maximumFractionDigits: t.d }) + (t.suf || "")}</p>${won}${reg}${meta}</div>`;
     });
-    pulseQuoteTiles.innerHTML = tiles.slice(TICKS.length).join("");
-    putHTML($("#tickGrid"), tiles.slice(0, TICKS.length).join(""));
+    if (marketReady || !window.trlTickAt) {
+      pulseQuoteTiles.innerHTML = tiles.slice(TICKS.length).join("");
+      putHTML($("#tickGrid"), tiles.slice(0, TICKS.length).join(""));
+    } else {
+      TICKS.filter((t) => t.srv === "tnx").forEach((t) => {
+        const card = $(`#tickGrid [data-k="${t.k}"]`);
+        if (card) card.outerHTML = treasuryTile(t);
+      });
+    }
+    if (!marketReady) throw new Error("market quotes unavailable");
     setTimeout(() => document.querySelectorAll(".tick.flash").forEach((e) => e.classList.remove("flash")), 900);
     const k = KST();
     window.trlTickAt = Date.now();
@@ -1003,6 +1021,10 @@ async function loadRt() {
 }
 setInterval(loadRt, 2000);
 
+$("#tickGrid").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-yield-chart]");
+  if (button) window.trlChart?.open({ coin: `srv:${button.dataset.yieldChart}`, news: [] });
+});
 loadHeadline(); loadTicks(); loadChecks(); loadEarnings(); loadStudies();
 setInterval(loadHeadline, 60000);   // 11/19 운영자: 주요 이슈도 1분마다(새 카드·관련 속보)
 setInterval(loadChecks, 60000);   // 체크포인트: 시각이 지나면 1분 안에 내림   // 블로그 분석 글 피드는 2026-10-28 운영자 결정으로 뺌

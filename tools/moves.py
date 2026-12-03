@@ -193,7 +193,7 @@ def fetch(asset, *, sources: dict | None = None) -> list[tuple[int, float]]:
         r = j["chart"]["result"][0]
         rows = [(t * 1000, c) for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if c]
         if code == "US10Y":
-            rows = _merge_hist(rows, _load_us10y())
+            rows = _merge_hist(rows, _load_yield_history())
         recent = [x for x in rows if x[0] >= now - 24 * 3600_000]
         if not recent and code in LAST_SESSION and rows:
             return [x for x in rows if x[0] >= rows[-1][0] - 24 * 3600_000]
@@ -221,32 +221,43 @@ def naver_index_minutes(code: str) -> list[tuple[int, float]]:
     return sorted(x for x in rows if x[0] >= cut)
 
 
-def _hist_path():
+def _hist_path(code: str = "US10Y"):
     import keystore
-    return keystore.state_dir() / "us10y_1m.json"
+    return keystore.state_dir() / f"{code.lower()}_1m.json"
 
 
-def _load_us10y() -> list[tuple[int, float]]:
+def _load_yield_history(code: str = "US10Y") -> list[tuple[int, float]]:
     try:
-        return [tuple(x) for x in json.loads(_hist_path().read_text(encoding="utf-8"))]
+        return [tuple(x) for x in json.loads(_hist_path(code).read_text(encoding="utf-8"))]
     except Exception:  # noqa: BLE001
         return []
 
 
 def record_us10y(px: float | None, at: int | None) -> None:
-    """live_news가 매분 받은 10년물 금리(CNBC, 24시간 거래)를 분 단위로 쌓는다(26시간 보관). 실패해도 수집은 계속."""
+    record_yield("US10Y", px, at)
+
+
+def record_yield(code: str, px: float | None, at: int | None) -> None:
+    """금리 시세를 원본 관측 시각 기준으로 분 단위 보관한다."""
+
     if not px or not at:
         return
     try:
         t = int(at) // 60_000 * 60_000
-        rows = {r[0]: r[1] for r in _load_us10y()}
+        rows = dict(_load_yield_history(code))
         rows[t] = float(px)
         cut = t - 26 * 3600_000
-        p = _hist_path()
+        p = _hist_path(code)
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(sorted([k, v] for k, v in rows.items() if k >= cut)), encoding="utf-8")
+        tmp = p.with_suffix(".tmp")
+        tmp.write_text(json.dumps(sorted([k, v] for k, v in rows.items() if k >= cut)), encoding="utf-8")
+        tmp.replace(p)
     except Exception:  # noqa: BLE001
         pass
+
+
+def yield_series(code: str, now_ms: int) -> list[list[int | float]]:
+    return [[t, px] for t, px in _load_yield_history(code) if now_ms - 24 * 3600_000 <= t <= now_ms]
 
 
 def _merge_hist(yahoo: list[tuple[int, float]], hist: list[tuple[int, float]]) -> list[tuple[int, float]]:

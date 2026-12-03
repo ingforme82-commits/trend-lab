@@ -14,8 +14,17 @@
   "highlights": [],
   "notes": [],
   "reviews": [],
-  "photos": [],
-  "materials": []
+  "photos": [
+   {
+    "src": "study/2026-12-28/graham-cover.jpg",
+    "thumb": "study/2026-12-28/t_graham-cover.jpg",
+    "caption": "선정 도서 준비 사진 — 현명한 투자자 앞표지",
+    "time": "",
+    "date": "2026-12-04"
+   }
+  ],
+  "materials": [],
+  "cover": 0
  },
  {
   "id": "2026-12-12",
@@ -51,6 +60,13 @@
   "reviews": [],
   "photos": [
    {
+    "src": "study/2026-11-30/01.jpg",
+    "thumb": "study/2026-11-30/t_01.jpg",
+    "caption": "제2회 독서 스터디 현장",
+    "time": "10:49",
+    "date": "2026-11-30"
+   },
+   {
     "src": "study/2026-11-30/mauboussin-front.jpg",
     "thumb": "study/2026-11-30/t_mauboussin-front.jpg",
     "caption": "선정 도서 준비 사진 — 운과 실력의 성공 방정식 앞표지",
@@ -63,13 +79,6 @@
     "caption": "선정 도서 준비 사진 — 운과 실력의 성공 방정식 뒤표지",
     "time": "",
     "date": "2026-11-08"
-   },
-   {
-    "src": "study/2026-11-30/01.jpg",
-    "thumb": "study/2026-11-30/t_01.jpg",
-    "caption": "제2회 독서 스터디 현장",
-    "time": "10:49",
-    "date": "2026-11-30"
    }
   ],
   "materials": [],

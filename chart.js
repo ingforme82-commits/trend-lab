@@ -8,6 +8,8 @@
     { k: "xyz:SKHX", n: "SK하이닉스", d: 2, u: "$" }, { k: "xyz:SMSN", n: "삼성전자", d: 2, u: "$" }, { k: "xyz:KORU", n: "KORU", d: 2, u: "$" }, { k: "xyz:SOXL", n: "SOXL", d: 2, u: "$" },
     { k: "xyz:CL", n: "WTI", d: 2, u: "$" }, { k: "xyz:BRENTOIL", n: "브렌트", d: 2, u: "$" },
     { k: "xyz:GOLD", n: "금", d: 1, u: "$" }, { k: "srv:USDKRW", n: "원/달러", d: 1 },
+    { k: "srv:US2Y", n: "미 2년물 금리", d: 3, bp: true, minuteQuotes: true },
+    { k: "srv:US30Y", n: "미 30년물 금리", d: 3, bp: true, minuteQuotes: true },
     { k: "srv:US10Y", n: "미 10년물 금리", d: 3, bp: true }, { k: "srv:DXY", n: "달러인덱스", d: 2 },
   ];
   // 변곡점 자산 코드(서버 news.json의 moves.asset)
@@ -79,7 +81,7 @@
       const code = coin.startsWith("srv:") ? coin.slice(4) : CODE[coin];
       const rows = (window.trlSeries?.[code] || []).filter(([t]) => t >= start);
       st.data = rows.map(([t, v]) => ({ t, o: v, h: v, l: v, c: v, v: 0 }));
-      st.interval = 5;
+      st.interval = COINS.find((c) => c.k === coin)?.minuteQuotes ? 0 : 5;
       return draw();
     };
     loadLinked();
@@ -168,7 +170,7 @@
     }
     const nt = Math.min(6, Math.floor(pw / 90));                     // 시간 눈금
     for (let i = 0; i <= nt; i++) { const t = t0 + ((t1 - t0) * i) / nt; s += `<text x="${X(t)}" y="${H - 8}" class="cm-ax" text-anchor="${i === 0 ? "start" : i === nt ? "end" : "middle"}">${hm(t)}</text>`; }
-    if (st.interval === 5) {
+    if (st.interval !== 1) {
       s += `<polyline fill="none" class="nc-line ${D.at(-1).c >= D[0].c ? "up" : "down"}" points="${D.map((x) => `${X(x.t)},${Y(x.c)}`).join(" ")}"/>`;
     } else D.forEach((x) => {                                       // 캔들 + 거래량
       const up = x.c >= x.o, cx = X(x.t), c = up ? "cm-up" : "cm-dn";
@@ -219,7 +221,7 @@
     } else {
       info = `최근 ${RANGES.find(([m]) => m === st.range)[1]} <b class="${cls(chg)}">${chgTxt(chg)}</b> · 색칠한 구간은 변곡점, 빨간 점(🔴)은 그 관련 뉴스입니다. 점을 누르면 그 뉴스 이후 변화를 보여 줍니다.`;
     }
-    root.querySelector("#cmTitle").innerHTML = `${meta.n} <span>${fmt(last)}</span> <b class="${cls(chg)}">${chgTxt(chg)}</b> <small>${st.interval === 5 ? "5분 간격" : "1분봉"}</small>`;
+    root.querySelector("#cmTitle").innerHTML = `${meta.n} <span>${fmt(last)}</span> <b class="${cls(chg)}">${chgTxt(chg)}</b> <small>${st.interval === 0 ? "분 단위 관측" : st.interval === 5 ? "5분 간격" : "1분봉"}</small>`;
     root.querySelector("#cmInfo").innerHTML = info;
     box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}<g id="cmHover"></g></svg>`;
     // 차트 구간의 속보 목록(누르면 선택)
@@ -244,7 +246,7 @@
     const prev = D[best - 1] ? D[best - 1].c : x.o, ch = (x.c / prev - 1) * 100;
     let since = "";
     if (st.sel) { let i = D.findIndex((y) => y.t > st.sel); i = i === -1 ? D.length - 1 : Math.max(0, i - 1); if (best >= i) since = `<br>속보 이후 <b class="${cls((x.c / D[i].c - 1) * 100)}">${pctTxt((x.c / D[i].c - 1) * 100)}</b>`; }
-    const price = st.interval === 5 ? f(x.c) : [x.o, x.h, x.l, x.c].map((value, i) => `${ohlc[i]} ${f(value)}`).join(" · ");
+    const price = st.interval !== 1 ? f(x.c) : [x.o, x.h, x.l, x.c].map((value, i) => `${ohlc[i]} ${f(value)}`).join(" · ");
     tip.innerHTML = `<b>${hm(x.t)}</b> ${price} <b class="${cls(ch)}">${pctTxt(ch)}</b>${since}`;
     tip.hidden = false;
   }
