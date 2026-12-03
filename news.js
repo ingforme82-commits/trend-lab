@@ -1107,7 +1107,7 @@
       return best && {...best, n: touch(best.v, col)}; };
     return {res: pick(ph, 2, true), sup: pick(pl, 3, false), top: Math.max(...rows.slice(from).map((r) => r[2]))};
   }
-  const CH_HIDE = new Set(["YM=F", "229200"]);
+  const CH_HIDE = new Set(["YM=F", "229200", "^SOX"]);
   // 11/20 운영자 "이제 대장이 ANT와 엔비디아": 상장 초기 종목의 5분봉 종가 흐름
   function chIpoCard(it, cc) {
     const bars = (it.bars || []).filter((row) => row.length >= 5 && row[0] % 300000 === 0 && row.slice(0, 5).every(Number.isFinite));
