@@ -1390,3 +1390,7 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 .term-sheet dl>div.on{background:var(--gold-bg);margin:0 -16px;padding:10px 16px}
 .term-sheet dt{font-weight:700}
 .term-sheet dd{margin:2px 0 0;color:var(--sub);font-size:14px;word-break:keep-all}
+
+/* 12/5 국내 수급 집계 범위 표시 */
+.fl-t .fl-basis{display:inline-block;margin-top:2px;font-size:10.5px;font-weight:700;color:var(--gold-d)}
+.fl-note{margin:8px 0 0;font-size:12px;color:var(--sub);word-break:keep-all;white-space:normal}

@@ -593,7 +593,11 @@
         dated(data?.day) && Number.isSafeInteger(value)
           ? '<b class="' + cls(value) + '">' + (value > 0 ? "+" : "") + value.toLocaleString("ko-KR") + '계약</b>'
           : "수량 응답 대기") + '</small>';
-      return '<tr><th scope="row">' + label + '<br><small class="dim" title="' + esc(basis) + '">' + esc(stamp) + '</small></th><td>' + amount(data?.val) + contracts(data?.frgn_qty) + '</td><td>' + amount(data?.org) + contracts(data?.org_qty) + '</td></tr>';
+      // 12/5 운영자: 증권사 앱 숫자와 다르다 → 집계 범위(KRX만·넥장 제외)와 단계(최종·잠정)를 숫자 옆에 바로 보이게
+      const scope = key === "fut" ? "KRX 파생시장" : key === "naver" || (data && data === fallback) ? "네이버 · 거래소 범위 미확인" : "KRX만 · 넥장(NXT) 제외";
+      const phase = data && data === daily ? "최종 집계" : data && data === intraday ? "장중 잠정" : "";
+      const scopeTag = dated(data?.day) ? '<br><small class="fl-basis"><span>' + esc(scope) + '</span>' + (phase ? ' · <span>' + esc(phase) + '</span>' : '') + '</small>' : '';
+      return '<tr><th scope="row">' + label + '<br><small class="dim" title="' + esc(basis) + '">' + esc(stamp) + '</small>' + scopeTag + '</th><td>' + amount(data?.val) + contracts(data?.frgn_qty) + '</td><td>' + amount(data?.org) + contracts(data?.org_qty) + '</td></tr>';
     };
     const fallback = dated(cashDay) ? {day: cashDay, val: cash.frgn, org: cash.org} : null;
     const afterNxt = (row) => {
@@ -608,6 +612,7 @@
       + line("kospi", "코스피 현물", fallback) + line("fut", "코스피200 선물", null)
       + (cashAfter ? line("naver", "코스피 현물 · 장후 재조회", cashAfter) : "")
       + (kosdaqAfter ? line("naver", "코스닥 현물 · 장후 재조회", kosdaqAfter) : "") + '</tbody></table></div>'
+      + '<p class="fl-note">현물 수급은 한국거래소(KRX) 체결분만 셉니다. 넥스트레이드(NXT)까지 합친 증권사 앱의 통합 수치와 다를 수 있습니다.</p>'
      ;
   }
 

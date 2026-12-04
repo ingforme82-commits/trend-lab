@@ -5369,6 +5369,72 @@ window.TRL_UI = {
 "id": "Hapus",
 "ar": "إزالة",
 "zh-hant": "移除"
+},
+"KRX 파생시장": {
+"en": "KRX derivatives",
+"ja": "KRXデリバティブ市場",
+"zh-hans": "KRX衍生品市场",
+"fr": "Dérivés KRX",
+"de": "KRX-Derivatemarkt",
+"vi": "Phái sinh KRX",
+"id": "Derivatif KRX",
+"ar": "مشتقات KRX",
+"zh-hant": "KRX衍生品市場"
+},
+"네이버 · 거래소 범위 미확인": {
+"en": "Naver · exchange scope unconfirmed",
+"ja": "ネイバー · 取引所範囲は未確認",
+"zh-hans": "Naver · 交易所范围未确认",
+"fr": "Naver · périmètre non confirmé",
+"de": "Naver · Börsenumfang unbestätigt",
+"vi": "Naver · chưa xác nhận phạm vi sàn",
+"id": "Naver · cakupan bursa belum pasti",
+"ar": "Naver · نطاق البورصة غير مؤكد",
+"zh-hant": "Naver · 交易所範圍未確認"
+},
+"KRX만 · 넥장(NXT) 제외": {
+"en": "KRX only · excl. Nextrade (NXT)",
+"ja": "KRXのみ · NXT除く",
+"zh-hans": "仅KRX · 不含NXT",
+"fr": "KRX uniquement · hors NXT",
+"de": "Nur KRX · ohne NXT",
+"vi": "Chỉ KRX · không gồm NXT",
+"id": "Hanya KRX · tanpa NXT",
+"ar": "KRX فقط · دون NXT",
+"zh-hant": "僅KRX · 不含NXT"
+},
+"최종 집계": {
+"en": "Final tally",
+"ja": "最終集計",
+"zh-hans": "最终统计",
+"fr": "Total définitif",
+"de": "Endgültige Zählung",
+"vi": "Số liệu chốt",
+"id": "Angka final",
+"ar": "الإحصاء النهائي",
+"zh-hant": "最終統計"
+},
+"장중 잠정": {
+"en": "Intraday provisional",
+"ja": "場中暫定",
+"zh-hans": "盘中初步",
+"fr": "Provisoire en séance",
+"de": "Vorläufig (Handelstag)",
+"vi": "Tạm tính trong phiên",
+"id": "Sementara intrahari",
+"ar": "مؤقت خلال الجلسة",
+"zh-hant": "盤中初步"
+},
+"현물 수급은 한국거래소(KRX) 체결분만 셉니다. 넥스트레이드(NXT)까지 합친 증권사 앱의 통합 수치와 다를 수 있습니다.": {
+"en": "Cash-market flows count Korea Exchange (KRX) trades only. They may differ from broker apps that combine KRX and Nextrade (NXT).",
+"ja": "現物の需給は韓国取引所(KRX)の約定分のみを集計します。ネクストレード(NXT)を合算した証券会社アプリの統合値とは異なる場合があります。",
+"zh-hans": "现货资金流向仅统计韩国交易所(KRX)成交。可能与合并Nextrade(NXT)的券商应用综合数据不同。",
+"fr": "Les flux au comptant ne comptent que les transactions de la Bourse de Corée (KRX). Ils peuvent différer des applis de courtiers qui ajoutent Nextrade (NXT).",
+"de": "Kassamarkt-Ströme zählen nur Abschlüsse der Korea Exchange (KRX). Sie können von Broker-Apps abweichen, die Nextrade (NXT) einrechnen.",
+"vi": "Dòng tiền thị trường cơ sở chỉ tính giao dịch trên Sở GDCK Hàn Quốc (KRX). Có thể khác số liệu hợp nhất KRX + Nextrade (NXT) trên ứng dụng công ty chứng khoán.",
+"id": "Arus pasar tunai hanya menghitung transaksi Bursa Korea (KRX). Bisa berbeda dari aplikasi sekuritas yang menggabungkan Nextrade (NXT).",
+"ar": "تدفقات السوق الفورية تحسب صفقات بورصة كوريا (KRX) فقط، وقد تختلف عن تطبيقات الوساطة التي تضم Nextrade ‏(NXT).",
+"zh-hant": "現貨資金流向僅統計韓國交易所(KRX)成交。可能與合併Nextrade(NXT)的券商應用綜合資料不同。"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
