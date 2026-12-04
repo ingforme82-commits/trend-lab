@@ -665,7 +665,8 @@
     const firstAt = Date.parse(rows[0][0]), elapsed = Date.parse(rows.at(-1)[0]) - firstAt || 1;
     const xDate = (day) => 45 + 541 * (Date.parse(day) - firstAt) / elapsed;
     const x = (i) => xDate(rows[i][0]);
-    const equity = treasuryEquityHistory.filter(([day, nasdaq, sp]) =>
+    const equityMap = new Map([...treasuryEquityHistory, ...(window.trlUst?.equity_10y || [])].map((r) => [r[0], r]));
+    const equity = [...equityMap.values()].sort((a, b) => a[0].localeCompare(b[0])).filter(([day, nasdaq, sp]) =>
       day >= rows[0][0] && day <= rows.at(-1)[0] && nasdaq > 0 && sp > 0);
     const startEquity = equity[0];
     const equitySeries = startEquity ? [

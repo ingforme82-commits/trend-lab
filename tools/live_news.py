@@ -840,6 +840,11 @@ def build() -> dict:
             out["ust"] = {**out["ust"], "spread_10y": treasury_spread()}
         except Exception as e:  # noqa: BLE001
             log(f"미국 국채 금리차 건너뜀: {type(e).__name__}: {e}")
+        try:                                              # 12/5: 금리차 차트의 나스닥·S&P500 도 매일 이어 붙이기(장기 파일은 12/2 고정)
+            from market_extra import equity_recent
+            out["ust"] = {**out["ust"], "equity_10y": equity_recent()}
+        except Exception as e:  # noqa: BLE001
+            log(f"금리차 차트 지수 건너뜀: {type(e).__name__}: {e}")
         try:                                              # 국채 금리 분 단위 기록
             from moves import record_us10y, record_yield, yield_series
             t10 = (out["ust"] or {}).get("10Y") or out["us10y"] or {}

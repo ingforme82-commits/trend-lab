@@ -346,11 +346,63 @@ def treasury_spread() -> list[list]:
             rows = latest
     except (OSError, ValueError):
         pass
+    # 12/5 운영자 '금리 변화 매일 업데이트(12/2 멈춤)': Oracle 에서 FRED 접속이 안 돼 rows 가 비었다(official.py 와 같은 사정).
+    # 재무부 공식 일별 수익률 곡선(FRED T10Y2Y 의 원자료, 같은 값)으로 FRED 에 없는 날을 채운다. 화면은 data/ 장기 파일과 합친다.
+    try:
+        have = {row[0] for row in rows}
+        rows = sorted(rows + [r for r in treasury_spread_official(now.year) if r[0] not in have and start <= r[0] <= end])
+    except Exception as e:  # noqa: BLE001
+        print(f"금리차 재무부 대체 실패: {type(e).__name__}")
     try:
         keystore.write_private(cache, json.dumps({"checked": now.timestamp(), "rows": rows}))
     except OSError:
         pass
     return rows
+
+
+def _treasury_rows(text: str) -> list[list]:
+    """재무부 daily-treasury-rates.csv → [[YYYY-MM-DD, 10년−2년 bp]] (FRED T10Y2Y 와 같은 소수 1자리 bp)."""
+    out = []
+    for row in csv.DictReader(text.splitlines()):
+        try:
+            day = datetime.strptime(row["Date"], "%m/%d/%Y").strftime("%Y-%m-%d")
+            v = round((float(row["10 Yr"]) - float(row["2 Yr"])) * 100, 1)
+        except (KeyError, ValueError):
+            continue
+        if math.isfinite(v):
+            out.append([day, v])
+    return sorted(out)
+
+
+def treasury_spread_official(year: int) -> list[list]:
+    rows = []
+    for yr in ((year - 1, year) if datetime.now().month == 1 else (year,)):
+        u = (f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{yr}/all"
+             f"?type=daily_treasury_yield_curve&field_tdr_date_value={yr}&page&_format=csv")
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
+            rows += _treasury_rows(r.read().decode("utf-8-sig", "replace"))
+    return rows
+
+
+def equity_recent() -> list[list]:
+    """data/treasury-equity-history.json(2016-12-05 종가=100, 12/2까지 고정) 뒤의 나스닥 종합·S&P500 일별 종가를 같은 기준으로 이어 붙인다.
+    야후 일봉 — 고정 파일 마지막 날 종가로 비율을 맞춘다. 정규장 마감 전 오늘 봉은 뺀다."""
+    hist = json.loads((ROOT / "data" / "treasury-equity-history.json").read_text(encoding="utf-8"))
+    last_day, last_n, last_s = hist[-1]
+    today = datetime.now(ZoneInfo("America/New_York"))
+    closes = {}
+    for sym in ("^IXIC", "^GSPC"):
+        u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?interval=1d&range=3mo"
+        r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=10).read())["chart"]["result"][0]
+        days = [datetime.fromtimestamp(t, ZoneInfo("America/New_York")).strftime("%Y-%m-%d") for t in r.get("timestamp") or []]
+        closes[sym] = {d: c for d, c in zip(days, r["indicators"]["quote"][0].get("close") or []) if c}
+    n, s = closes["^IXIC"], closes["^GSPC"]
+    if last_day not in n or last_day not in s:
+        return []
+    day = today.strftime("%Y-%m-%d")
+    closed = today.hour * 60 + today.minute >= 16 * 60 + 15            # 정규장 마감 뒤에만 오늘 종가를 넣는다
+    return [[d, round(last_n * n[d] / n[last_day], 2), round(last_s * s[d] / s[last_day], 2)]
+            for d in sorted(set(n) & set(s)) if last_day < d and (d < day or (closed and d == day))]
 
 
 def us10y() -> dict:
