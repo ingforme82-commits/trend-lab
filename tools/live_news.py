@@ -766,7 +766,7 @@ def build() -> dict:
             _alert("주도 섹터", ch["text"], ch["text"])
     except Exception as e:  # noqa: BLE001
         log(f"주도 섹터 건너뜀: {type(e).__name__}: {e}")
-    try:                                                  # 🔥 오늘 주도 섹터(자동, 11/17 운영자) — 15%↑ 2종목 이상·평균 +5% 이상 업종·테마만
+    try:                                                  # 🔥 오늘 주도 섹터(자동, 11/17 운영자) — 평균 +5% 이상 업종·테마만
         from hot_sectors import update as hot_update
         t_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
         for h in hot_update():                            # 속보 목록에는 아래(추세 판단 다음)에서 오늘 포착분을 매번 넣는다

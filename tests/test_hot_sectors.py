@@ -14,12 +14,12 @@ R = [{"code": "111110", "name": "가", "chg": 29.9, "val": 1e10}, {"code": "2222
 
 
 def test_pick_rules():
-    res = pick(G, M, R)
-    names = [x["name"] for x in res]
-    assert names[0] == "A" and res[0]["limit_n"] == 1 and res[0]["hot_n"] == 2
-    assert res[0]["also"] == ["D"]          # 같은 급등 종목 묶음은 합침
-    assert "B" in names                      # 평균 +5% 이상
-    assert "C" not in names                  # 14% 는 급등 아님, 150% 는 이상치(신규 상장 등)
+    assert [x["name"] for x in pick(G, M, R)] == ["B"]
+    eligible = [{**g, "avg": 5.0, "up": 6} if g["name"] in ("A", "D") else g for g in G]
+    res = pick(eligible, M, R)
+    assert [x["name"] for x in res] == ["B", "A"]
+    assert res[1]["limit_n"] == 1 and res[1]["hot_n"] == 2
+    assert res[1]["also"] == ["D"]
 
 
 def test_none_when_quiet():

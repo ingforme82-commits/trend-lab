@@ -74,6 +74,20 @@ def rising_groups(groups: list[dict]) -> list[dict]:
             and g.get("n", 0) > 0 and g.get("up", 0) / g["n"] >= 0.5]
 
 
+MIN_LEADER_GAIN = 5.0
+
+
+def strongest_groups(groups: list[dict]) -> list[dict]:
+    """당일 +5% 이상이고 구성 종목 절반 이상이 오른 그룹을 등락률순으로 반환한다."""
+    return sorted((g for g in rising_groups(groups) if g["chg"] >= MIN_LEADER_GAIN),
+                  key=lambda g: (-g["chg"], -g.get("score", 0)))
+
+
+def ranked_candidates(groups: list[dict]) -> list[dict]:
+    """표시 한도에 도달해도 수익률 상위 그룹을 우선 포함한다."""
+    return sorted(score(rising_groups(groups)), key=lambda g: (-g["chg"], -g["score"]))[:N_SHOW]
+
+
 def pick_members(rows: list[dict], extra: list[dict] | None = None) -> tuple[list[dict], dict | None]:
     """11/30 운영자 "주도 섹터에서 빠지는 종목은 이유와 거래대금·등락·시총을 같이": 거래대금 상위 N_MEM 만 표에 두고,
     나머지(거래대금 순위 밖·주식 아님·거래 없음)는 사유(why)와 함께 시가총액 큰 순으로 out 에 남긴다."""
@@ -157,8 +171,8 @@ def kr() -> dict:
         status = _get(f"{base}/industry/{ind[0]['no']}?page=1&pageSize=1").get("marketStatus", "") if ind else ""
     except Exception:  # noqa: BLE001
         pass
-    return {"industry": score(rising_groups([r for r in res if r["kind"] == "industry"]))[:N_SHOW],
-            "theme": score(rising_groups([r for r in res if r["kind"] == "theme"]))[:N_SHOW], "open": status == "OPEN"}
+    return {"industry": ranked_candidates([r for r in res if r["kind"] == "industry"]),
+            "theme": ranked_candidates([r for r in res if r["kind"] == "theme"]), "open": status == "OPEN"}
 
 
 def us() -> dict:
@@ -181,7 +195,7 @@ def us() -> dict:
         stocks.append({"sym": sym, "name": s.get("stockName"), "ind": (s.get("industryCodeType") or {}).get("industryGroupKor"),
                        "px": _n(s.get("closePriceRaw")), "chg": _chg(s), "val": _n(s.get("accumulatedTradingValueRaw")),
                        "mcap": _n(s.get("marketValueRaw")), "eng": s.get("stockNameEng") or ""})
-    return {"industry": score(rising_groups(us_groups(stocks)))[:N_SHOW], "open": status == "OPEN",
+    return {"industry": ranked_candidates(us_groups(stocks)), "open": status == "OPEN",
             "map": {s["sym"]: {"mcap": s["mcap"], "val": s["val"]} for s in stocks},
             "all": stocks}                                   # 시간대별 강세(tools/hourly.py)가 쓰는 전 종목 — news.json 에는 안 올림
 
@@ -259,7 +273,7 @@ def cn() -> dict:
             seen.add(r["sym"]); stocks.append(r)
         status = status or next((s.get("marketStatus") for s in ss if s.get("marketStatus") == "OPEN"), "")
     lim = sorted((r for r in stocks if r["limit_up"]), key=lambda r: -r["val"])
-    return {"industry": score(rising_groups(cn_groups(stocks, idle)))[:N_SHOW], "open": status == "OPEN",
+    return {"industry": ranked_candidates(cn_groups(stocks, idle)), "open": status == "OPEN",
             "limit_up": [{k: r[k] for k in ("sym", "name", "ind", "chg", "val", "ex")} for r in lim[:30]], "limit_up_n": len(lim),
             "basis": "네이버 해외 상하이·선전·홍콩 시총 상위 각 300 · 거래대금·시총 원화 환산 · 15분 지연"}
 
@@ -313,8 +327,11 @@ def changes(d: dict, now: datetime | None = None) -> list[dict]:
     for key, label, flag in (("kr.industry", "업종", "🇰🇷"), ("kr.theme", "테마", "🇰🇷"), ("us.industry", "업종", "🇺🇸")):
         m, k2 = key.split(".")
         blk = d.get(m) or {}
-        gs = blk.get(k2) or []
-        if not blk.get("open") or not gs:
+        if not blk.get("open"):
+            continue
+        gs = strongest_groups(blk.get(k2) or [])
+        if not gs:
+            st.setdefault(key, {"top1": None, "seen": []})
             continue
         top3 = [g["name"] for g in gs[:3]]
         prev = st.get(key) or {}

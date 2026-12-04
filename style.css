@@ -623,8 +623,23 @@ article.up{background:#fff;border:2px solid var(--gold);border-radius:18px;paddi
 .fl-t th:first-child,.fl-t td.fl-n{text-align:left;position:sticky;left:0;background:#fff}
 .fl-t td.fl-5{font-size:12px}
 .fl-t small.fl-k{display:block;font-size:10.5px;color:var(--sub)}
-.fl-chip small{font-size:11.5px;color:var(--sub);margin-left:2px}.fl-chip small b{font-weight:600}
-.flow-box .sc-panel{margin-top:8px}
+.fl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.fl-card{display:grid;gap:7px;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.fl-card:hover,.fl-card[aria-expanded="true"]{border-color:var(--gold-d)}
+.fl-card:focus-visible{outline:2px solid var(--gold-d);outline-offset:2px}
+.fl-card-head,.fl-card-summary{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.fl-card-head strong{font-size:16px;word-break:keep-all}
+.fl-chevron{color:var(--sub)}
+.fl-card[aria-expanded="true"] .fl-chevron{transform:rotate(180deg)}
+.fl-card-summary{flex-wrap:wrap;color:var(--sub);font-size:12px}
+.fl-card-summary span,.fl-metric>span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.fl-card-summary b{color:var(--ink)}
+.fl-breadth{height:4px;overflow:hidden;border-radius:4px;background:var(--line)}
+.fl-breadth span{display:block;height:100%;border-radius:inherit;background:var(--gold-d)}
+.fl-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+.fl-metric{display:grid;color:var(--sub);font-size:11px;line-height:1.4;word-break:keep-all}
+.fl-metric>span:last-child{font-size:14px;font-weight:700}
+.flow-box .fl-details{grid-column:1/-1;min-width:0;margin:0}
 .nw-xc{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink,#222)}.nw-xc b{font-size:11px;color:var(--sub);margin-right:4px}
 .arc-intro{grid-column:1/-1;margin:0 0 4px;font-size:14px;color:var(--sub);line-height:1.6}
 

@@ -17,25 +17,13 @@ function skhyMeta(px) {
   return `<p class="t-meta">원주 환산 $${par.toFixed(2)} (한국 ${Math.round(k.px).toLocaleString("ko-KR")}원 ÷10 ÷${(+fx.px).toFixed(1)}) · 프리미엄 <b>${prem > 0 ? "+" : ""}${prem.toFixed(1)}%</b></p>`;
 }
 
-const TICKS = [
-  { g: "🇰🇷 한국", sub: "코스피·대형주" },
+// 헤드라인·시황 요약에 필요한 시세만 사용한다.
+const PULSE_QUOTES = [
   { k: "KOSPI", n: "코스피", d: 2, krOnly: true },
   { k: "KOSDAQ", n: "KOSDAQ", d: 2, krOnly: true },
   { k: "KR200", n: "코스피200", d: 2 },
-  { k: "SMSN", n: "삼성전자", d: 2, u: "$", won: true },
-  { k: "EWY", n: "EWY (한국 ETF)", d: 2, u: "$" },  { g: "🇺🇸 미국", sub: "지수·반도체" },
   { k: "SP500", n: "S&P500", d: 1 },
   { k: "XYZ100", n: "나스닥100", d: 0 },
-  { k: "DOW", n: "다우존스", d: 0, srv: true },
-  { k: "SOXL", n: "SOXL (반도체 3배)", d: 2, u: "$" },
-  { k: "DRAM", n: "DRAM (메모리 ETF)", d: 2, u: "$", lev: true },
-  { k: "SKHY", n: "SKHY (SK하이닉스 ADR)", d: 2, u: "$", lev: true },
-  { k: "US2Y", n: "미 2년물 금리", srv: "tnx", t: "2Y" },
-  { k: "US30Y", n: "미 30년물 금리", srv: "tnx", t: "30Y" },
-];
-
-// 헤드라인 요약 전용 시세. 지수 반응의 장중 카드는 속보에서 표시한다.
-const PULSE_QUOTES = [
   { k: "KRW", n: "원/달러", d: 1, suf: "원", fx: "원/달러" },
   { k: "CL", n: "WTI 무기한", d: 2, u: "$" },
   { k: "GC", n: "금 선물 (COMEX GC)", d: 2 },
@@ -48,17 +36,15 @@ function treasuryTile(t) {
   const U = window.trlUst || {};
   const r = U[t.t] || (t.t === "10Y" ? window.trlTnx || {} : {});
   const sp = t.t === "10Y" && U["2Y"] && r.px ? ` · 2년물과 차 ${Math.round((r.px - U["2Y"].px) * 100)}bp` : "";
-  const chart = t.t === "10Y" ? "" : `<button type="button" class="chip" data-yield-chart="${t.k}" aria-label="${t.n} 분 단위 차트">분봉 차트</button>`;
-  if (!r.px) return `<div class="tick" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">-</p><p class="fine">시세 확인 중</p>${chart}</div>`;
+  if (!r.px) return `<div class="tick" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">-</p><p class="fine">시세 확인 중</p></div>`;
   const c3 = r.bp > 0.05 ? "c-up" : r.bp < -0.05 ? "c-dn" : "c-fl";
   const old = r.stale || !r.at || Date.now() - r.at > 30 * 60000;
   const status = r.market_note || (old ? "시세 지연 · 마지막 값" : "최근 시세");
   const stamp = r.at ? new Date(r.at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) + " KST" : "시각 미확인";
-  return `<div class="tick" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">${r.px.toFixed(3)}%</p><p class="t-ch ${c3}">${r.bp > 0 ? "▲" : r.bp < 0 ? "▼" : ""} ${r.bp > 0 ? "+" : ""}${r.bp.toFixed(1)}bp</p><p class="fine" style="margin:2px 0 0">전일 ${r.prev}%${sp}${" · " + esc(status)}</p><p class="fine">${esc(r.src || "출처 미확인")} · ${esc(stamp)}</p>${chart}</div>`;
+  return `<div class="tick" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">${r.px.toFixed(3)}%</p><p class="t-ch ${c3}">${r.bp > 0 ? "▲" : r.bp < 0 ? "▼" : ""} ${r.bp > 0 ? "+" : ""}${r.bp.toFixed(1)}bp</p><p class="fine" style="margin:2px 0 0">전일 ${r.prev}%${sp}${" · " + esc(status)}</p><p class="fine">${esc(r.src || "출처 미확인")} · ${esc(stamp)}</p></div>`;
 }
 
 async function loadTicks() {
-  const putHTML = globalThis.trlViewport?.html || ((el, html) => { el.innerHTML = html; });
   const map = {};
   let marketReady = false;
   try {
@@ -72,9 +58,7 @@ async function loadTicks() {
     marketReady = true;
   } catch {}
   try {
-    const krw = map.KRW ? +map.KRW.markPx : null;
-    const tiles = [...TICKS, ...PULSE_QUOTES].map((t) => {
-      if (t.g) return `<p class="tick-group" role="heading" aria-level="3">${t.g}${t.sub ? ` <small>${t.sub}</small>` : ""}</p>`;
+    const tiles = PULSE_QUOTES.map((t) => {
       if (t.k === "GC") {
         const quote = (window.trlWorld || []).find((item) => item.sym === "GC=F");
         const valid = quote && Number.isFinite(quote.px) && quote.px > 0 && Number.isFinite(quote.chg) && Number.isFinite(quote.at) && quote.at > 0;
@@ -92,41 +76,6 @@ async function loadTicks() {
         const nf = (v) => (+v).toLocaleString("ko-KR", { minimumFractionDigits: t.d, maximumFractionDigits: t.d }) + (t.suf || "");
         const stamp = f.at ? new Date(f.at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) + " KST" : "";
         return `<div class="tick" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">${nf(f.px)}</p><p class="t-ch ${cf}">${f.chg > 0 ? "▲" : f.chg < 0 ? "▼" : ""} ${f.chg > 0 ? "+" : ""}${(+f.chg).toFixed(2)}% <small>24시간 시장</small></p><p class="fine" style="margin:2px 0 0">기준 ${esc(f.base || "전일 종가")} ${f.ref != null ? nf(f.ref) : "-"}</p><p class="fine">${esc(f.src || "")}${stamp ? " · " + stamp : ""}</p></div>`;
-      }
-      if (t.lev) {                                        // DRAM 등: 하이퍼리퀴드에 없음 → 1분 시세(levetf, 야후) · 실시간은 loadRt 가 덮어씀
-        const x = ((window.trlLev || {}).items || []).find((y) => y.sym === t.k);
-        if (!x || x.px == null) return `<div class="tick" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">-</p><p class="fine">불러오는 중</p></div>`;
-        const cl = x.chg > 0.005 ? "c-up" : x.chg < -0.005 ? "c-dn" : "c-fl";
-        const ref = x.chg != null ? x.px / (1 + x.chg / 100) : null;
-        return `<div class="tick" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">$${(+x.px).toFixed(2)}</p><p class="t-ch ${cl}">${x.chg > 0 ? "▲" : x.chg < 0 ? "▼" : ""} ${x.chg > 0 ? "+" : ""}${(+x.chg).toFixed(2)}% <small>정규장</small></p><p class="fine" style="margin:2px 0 0">기준 전일 종가 ${ref ? "$" + ref.toFixed(2) : "-"}</p>${t.k === "DRAM" ? `<p class="t-meta">SK하이닉스·마이크론·삼성전자 비중 큼</p>` : ""}${t.k === "MU" ? `<p class="t-meta">미국 메모리 대장 — 삼성·하이닉스 업황 선행</p>` : ""}${t.k === "SKHY" ? skhyMeta(x.px) : ""}</div>`;
-      }
-      if (t.rt) {                                         // 실시간 체결 전용 칸(SK스퀘어): 마지막 체결이 15초 안이면 값, 아니면 안내
-        const r = ((window.trlRt || {}).q || {})[t.k];
-        if (r && r.px > 0 && r.ref > 0 && Date.now() - r.at < 15000) {
-          const c = r.chg > 0.005 ? "c-up" : r.chg < -0.005 ? "c-dn" : "c-fl";
-          return `<div class="tick" data-k="${t.k}" data-rt-at="${r.at}"><p class="t-name">${t.n}</p><p class="t-px">${Math.round(r.px).toLocaleString("ko-KR")}원</p><p class="t-ch ${c}">${r.chg > 0 ? "▲" : r.chg < 0 ? "▼" : ""} ${r.chg > 0 ? "+" : ""}${(+r.chg).toFixed(2)}% <small>${r.mk === "NXT" ? "넥스트레이드 체결" : "실시간 체결"}</small></p><p class="fine" style="margin:2px 0 0">기준 전일 종가 ${Math.round(r.ref).toLocaleString("ko-KR")}원</p></div>`;
-        }
-        const item = (window.trlChan?.groups || []).flatMap((group) => group.items || []).find((row) => row.code === "402340");
-        const nx = item?.nxt;
-        const age = Date.now() - nx?.at;
-        const hasNxt = Number.isFinite(nx?.px) && nx.px > 0 && age >= -60000 && age < 7 * 86400e3;
-        const stamp = hasNxt ? `${mdhm(nx.at)} KST` : "";
-        const basis = hasNxt && nx.session === "애프터" && Number.isFinite(item.krx_close) && item.krx_close > 0 && mdhm(nx.at).split(" ")[0] === String(item.krx_close_day || "").replace(/\b0(?=\d)/g, "") ? item.krx_close : null;
-        const chg = basis ? 100 * (nx.px / basis - 1) : null;
-        const tone = chg > 0.005 ? "c-up" : chg < -0.005 ? "c-dn" : "c-fl";
-        const label = hasNxt ? "NXT 마지막 체결" : "NXT 시세 없음";
-        return `<div class="tick" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">${hasNxt ? Math.round(nx.px).toLocaleString("ko-KR") + "원" : "—"}</p>${chg === null ? "" : `<p class="t-ch ${tone}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}% <small>KRX 종가 대비</small></p>`}<p class="fine">${label}${stamp ? " · " + stamp : ""}</p></div>`;
-
-      }
-      if (t.srv) {                                        // 다우존스: 사이트 속보 데이터(야후)에서 — 미국장엔 지수, 그 외엔 선물
-        const dw = window.trlDow || {};
-        const now = Date.now(), live = dw.idx && now - dw.idx.at < 20 * 60000;
-        const main = live ? dw.idx : (dw.fut || dw.idx);
-        if (!main) return `<div class="tick"><p class="t-name">${t.n}</p><p class="t-px">-</p><p class="fine">불러오는 중</p></div>`;
-        const c2 = main.chg > 0.005 ? "c-up" : main.chg < -0.005 ? "c-dn" : "c-fl";
-        const sub = live ? (dw.fut ? `선물 ${Math.round(dw.fut.px).toLocaleString("ko-KR")} (${dw.fut.chg > 0 ? "+" : ""}${dw.fut.chg}%)` : "지수")
-          : "미니 다우 선물 · 장외";
-        return `<div class="tick" data-k="DOW"><p class="t-name">${t.n}${live ? "" : " (선물)"}</p><p class="t-px">${Math.round(main.px).toLocaleString("ko-KR")}</p><p class="t-ch ${c2}">${main.chg > 0 ? "▲" : main.chg < 0 ? "▼" : ""} ${main.chg > 0 ? "+" : ""}${main.chg.toFixed(2)}%</p><p class="fine" style="margin:2px 0 0">${sub}</p></div>`;
       }
       const x = t.krOnly ? null : map[t.k];
       const kr = (window.trlKr || {})[t.k];
@@ -147,20 +96,16 @@ async function loadTicks() {
       const flash = lastPx[t.k] && lastPx[t.k] !== px ? " flash" : "";
       lastPx[t.k] = px;
       const val = (t.u || "") + px.toLocaleString("ko-KR", { minimumFractionDigits: t.d, maximumFractionDigits: t.d }) + (t.suf || "");
-      const won = t.won && krw ? `<p class="fine" style="margin:2px 0 0">원화 환산 약 ${(Math.round(px * krw / 100) * 100).toLocaleString("ko-KR")}원</p>` : "";
       // 정규장 기준(한국: 네이버 마감값, 미국: 야후) — 24시간 대비와 따로 표시
       const rg = kr && kr.px ? { chg: kr.chg, at: kr.at, open: kr.open, src: "한국거래소" } : (window.trlReg || {})[t.k] ? { ...(window.trlReg || {})[t.k], src: "정규장" } : null;
       const reg = rg ? `<p class="t-meta">정규장 ${sg(rg.chg)} ${rg.open ? "장중" : `마감 ${mdhm(rg.at)}`}</p>` : "";
-      return `<div class="tick${flash}" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">${val}</p><p class="t-ch ${cls}">${ch > 0 ? "▲" : ch < 0 ? "▼" : ""} ${ch > 0 ? "+" : ""}${ch.toFixed(2)}% <small>24시간</small></p><p class="fine" style="margin:2px 0 0">기준 24시간 전 ${(t.u || "") + prev.toLocaleString("ko-KR", { minimumFractionDigits: t.d, maximumFractionDigits: t.d }) + (t.suf || "")}</p>${won}${reg}${meta}</div>`;
+      return `<div class="tick${flash}" data-k="${t.k}"><p class="t-name">${t.n}</p><p class="t-px">${val}</p><p class="t-ch ${cls}">${ch > 0 ? "▲" : ch < 0 ? "▼" : ""} ${ch > 0 ? "+" : ""}${ch.toFixed(2)}% <small>24시간</small></p><p class="fine" style="margin:2px 0 0">기준 24시간 전 ${(t.u || "") + prev.toLocaleString("ko-KR", { minimumFractionDigits: t.d, maximumFractionDigits: t.d }) + (t.suf || "")}</p>${reg}${meta}</div>`;
     });
     if (marketReady || !window.trlTickAt) {
-      pulseQuoteTiles.innerHTML = tiles.slice(TICKS.length).join("");
-      putHTML($("#tickGrid"), tiles.slice(0, TICKS.length).join(""));
+      pulseQuoteTiles.innerHTML = tiles.join("");
     } else {
-      TICKS.filter((t) => t.srv === "tnx").forEach((t) => {
-        const card = $(`#tickGrid [data-k="${t.k}"]`);
-        if (card) card.outerHTML = treasuryTile(t);
-      });
+      const card = pulseQuoteTiles.querySelector('[data-k="US10Y"]');
+      if (card) card.outerHTML = treasuryTile(PULSE_QUOTES.find((t) => t.k === "US10Y"));
     }
     if (!marketReady) throw new Error("market quotes unavailable");
     setTimeout(() => document.querySelectorAll(".tick.flash").forEach((e) => e.classList.remove("flash")), 900);
@@ -178,7 +123,7 @@ async function loadTicks() {
 }
 
 /* ── Market Pulse · 현재 시장(2026-11-21 UX) ──
- * 숫자는 아래 시세 칸(#tickGrid)에 이미 그려진 값을 그대로 옮긴다 — 같은 출처·같은 기준, 새 계산·추정 없음.
+ * 요약은 위 시세 렌더러의 값과 기준을 사용한다.
  * 칸이 아직 없으면 '-'(불러오는 중)로 둔다. 장 상태는 한국 시간·뉴욕 시간 기준 시간표(휴장일은 한국거래소 응답이 있으면 그 값). */
 const PULSE = [["KOSPI", "코스피", "KR200"], ["KOSDAQ", "KOSDAQ"], ["XYZ100", "나스닥100"], ["SP500", "S&P500"], ["KRW", "원/달러"], ["CL", "WTI 원유"], ["GC", "COMEX GC"], ["US10Y", "미 10년물"]];
 function marketSessions(now = Date.now()) {
@@ -200,10 +145,9 @@ function marketSessions(now = Date.now()) {
   return [["🇰🇷 한국", krS, krOn], ["🇺🇸 미국", usS, usOn]];
 }
 function pulseItems() {
-  const grid = $("#tickGrid");
   const tile = (k) => {
     const selector = `.tick[data-k="${k}"]`;
-    return grid?.querySelector(selector) || pulseQuoteTiles.querySelector(selector);
+    return pulseQuoteTiles.querySelector(selector);
   };
   return PULSE.map(([k, n, alt]) => {
     const el = tile(k) || (alt && tile(alt));
@@ -978,12 +922,12 @@ function archCard(s, isNext, label) {
 const RT_NAMES = { KOSPI: "코스피", KR200: "코스피200", KOSDAQ: "코스닥", SOXL: "SOXL (반도체 3배)", DRAM: "DRAM (메모리 ETF)", SKHY: "SKHY (SK하이닉스 ADR)", MU: "MU (마이크론)", NVDA: "NVDA", KORU: "KORU (한국 3배)", SMSN: "삼성전자", SKHX: "SK하이닉스", SKSQ: "SK스퀘어" };
 let rtBusy = false;
 function expireRtRaw() {
-  document.querySelectorAll('.tick[data-rt-at]').forEach(el => {
+  for (const el of [...document.querySelectorAll('.tick[data-rt-at]'), ...pulseQuoteTiles.querySelectorAll('.tick[data-rt-at]')]) {
     if (Date.now() - Number(el.dataset.rtAt) > 15000) {
       const label = el.querySelector('.t-ch small');
       if (label) label.textContent = '수신 지연 · 마지막 값';
     }
-  });
+  }
 }
 function expireRt() {
   return globalThis.trlViewport ? globalThis.trlViewport.update(expireRtRaw) : expireRtRaw();
@@ -1004,7 +948,8 @@ async function loadRt() {
     const now = Date.now();
     Object.entries(j.q || {}).forEach(([k, r]) => {
       if (!Object.hasOwn(RT_NAMES, k) || !r || !Number.isFinite(r.px) || r.px <= 0 || !Number.isFinite(r.ref) || r.ref <= 0 || !Number.isFinite(r.chg) || !Number.isFinite(r.at) || r.at <= 0 || r.at > now + 1000 || now - r.at > 15000) return;
-      const el = document.querySelector(`.tick[data-k="${k}"]`);
+      const selector = `.tick[data-k="${k}"]`;
+      const el = document.querySelector(selector) || pulseQuoteTiles.querySelector(selector);
       if (!el) return;
       const c = r.chg > 0.005 ? "c-up" : r.chg < -0.005 ? "c-dn" : "c-fl";
       const won = k === "SMSN" || k === "SKHX" || k === "SKSQ";
@@ -1020,10 +965,6 @@ async function loadRt() {
 }
 setInterval(loadRt, 2000);
 
-$("#tickGrid").addEventListener("click", (event) => {
-  const button = event.target.closest("[data-yield-chart]");
-  if (button) window.trlChart?.open({ coin: `srv:${button.dataset.yieldChart}`, news: [] });
-});
 loadHeadline(); loadTicks(); loadChecks(); loadEarnings(); loadStudies();
 setInterval(loadHeadline, 60000);   // 11/19 운영자: 주요 이슈도 1분마다(새 카드·관련 속보)
 setInterval(loadChecks, 60000);   // 체크포인트: 시각이 지나면 1분 안에 내림   // 블로그 분석 글 피드는 2026-10-28 운영자 결정으로 뺌

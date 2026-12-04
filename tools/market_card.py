@@ -17,6 +17,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from leaders import strongest_groups
+
 ROOT = Path(__file__).resolve().parents[1]
 HEAD = ROOT / "data" / "headline.json"
 
@@ -190,7 +192,7 @@ def compose(d: dict, now_ms: int, idx: dict | None = None, mins: dict | None = N
                    + (f" — 시각이 겹친 뉴스: {n.get('src', '')} '{n['text'][:60]}'" if n else ""))
     kr = (d.get("leaders") or {}).get("kr") or {}
     for key, lab in (("industry", "주도 업종"), ("theme", "주도 테마")):
-        g = sorted(kr.get(key) or [], key=lambda x: -(x.get("chg") or 0))[:3]
+        g = strongest_groups(kr.get(key) or [])[:3]
         if g:
             pts.append(f"{lab}: " + " · ".join(f"{x['name']} {pc(x.get('chg'))}" for x in g))
     pts.append(f"{'마감 기준' if ph == '마감' else '장중 잠정 — 30분마다 갱신'} · 매수·매도 권유 아님")

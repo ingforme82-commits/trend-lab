@@ -3,9 +3,7 @@
 운영자 11/17: "주도섹터들도 자동으로 실시간 분석. 상한가 여러 개 간 종목군에서 보통 나오니까 적어도 15~20% 많이 있는 섹터.
 딱히 없으면 굳이 만들지 않아도 되고, 항상 생각했다가 주도 섹터가 5% 이상 오르는 섹터 전체 나오는 경우."
 
-조건(둘 중 하나, 구성 3종목 이상)
-- 15% 이상 오른 종목(상한가 포함)이 2개 이상
-- 업종·테마 평균 등락률 +5% 이상
+조건: 업종·테마 평균 등락률 +5% 이상, 구성 3종목 이상, 절반 이상 상승
 없으면 카드를 만들지 않는다. 처음 잡힌 업종·테마는 속보로 한 번 알린다(하루 한 번).
 데이터: 네이버 금융(상승률 상위 코스피·코스닥, 업종 79·테마 약 260 — 종목→업종·테마 묶음은 하루 한 번 받아 둔다).
 신규 상장 첫날 등 ±30% 를 넘는 값은 상한가 집계에서 뺀다. 사실·수치만, 매수·매도 권유 없음.
@@ -16,12 +14,15 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+from leaders import MIN_LEADER_GAIN
 
 KST = timezone(timedelta(hours=9))
 BASE = "https://m.stock.naver.com/api/stocks"
@@ -41,7 +42,7 @@ MAP = DIR / "hot_sectors_map.json"
 STATE = DIR / "hot_sectors_state.json"
 TAG = "🔥 오늘 주도 섹터(자동)"
 HOT, LIMIT, ABN = 15.0, 29.5, 30.5       # 15%↑ · 상한가(가격제한 30%, 호가 단위로 29.5% 이상) · 이상치
-MIN_HOT, MIN_AVG, MIN_N = 2, 5.0, 3
+MIN_N = 3
 
 
 def _get(url: str):
@@ -139,13 +140,12 @@ def pick(gs: list[dict], m: dict[str, list[str]], rs: list[dict]) -> list[dict]:
             hot.setdefault(k, []).append(r)
     out = []
     for k, g in byk.items():
-        if g["n"] < MIN_N:
+        if g["n"] < MIN_N or g["avg"] < MIN_LEADER_GAIN or g["up"] * 2 < g["n"]:
             continue
         hs = sorted(hot.get(k, []), key=lambda r: -r["chg"])
-        if len(hs) >= MIN_HOT or g["avg"] >= MIN_AVG:
-            out.append({**g, "key": k, "hot": hs, "hot_n": len(hs), "limit_n": sum(r["chg"] >= LIMIT for r in hs),
+        out.append({**g, "key": k, "hot": hs, "hot_n": len(hs), "limit_n": sum(r["chg"] >= LIMIT for r in hs),
                         "val": sum(r["val"] for r in hs)})
-    out.sort(key=lambda x: (-(x["hot_n"] + x["limit_n"]), -x["avg"]))          # 급등 종목 수(상한가는 두 번) → 평균
+    out.sort(key=lambda x: (-x["avg"], -x["hot_n"], -x["limit_n"]))
     merged: list[dict] = []
     for x in out:
         sig = tuple(sorted(r["code"] for r in x["hot"]))
@@ -205,7 +205,7 @@ def update(d: dict | None = None) -> list[dict]:
     for x in res:
         if x["key"] not in st["seen"]:
             st["seen"][x["key"]] = now.strftime("%H:%M")
-            ev = {"ts": int(time.time() * 1000), "text": f"🔥 주도 섹터 포착 — {line(x)}"}
+            ev = {"ts": int(time.time() * 1000), "avg": x["avg"], "text": f"🔥 주도 섹터 포착 — {line(x)}"}
             new.append(ev)
             st.setdefault("events", []).append(ev)
     st.update(at=int(time.time() * 1000), phase=ph, res=[{**x, "first": st["seen"][x["key"]]} for x in res][:8])
@@ -229,8 +229,15 @@ def events() -> list[dict]:
         for x in st.get("res") or []:
             h, m = map(int, (x.get("first") or "09:00").split(":"))
             ts = int(datetime.strptime(day, "%Y-%m-%d").replace(hour=h, minute=m, tzinfo=KST).timestamp() * 1000)
-            ev.append({"ts": ts, "text": f"🔥 주도 섹터 포착 — {line(x)}"})
-    return ev[-12:]
+            ev.append({"ts": ts, "avg": x["avg"], "text": f"🔥 주도 섹터 포착 — {line(x)}"})
+    def qualifies(event: dict) -> bool:
+        avg = event.get("avg")
+        if avg is None:
+            old = re.search(r"평균 ([+-]?\d+(?:\.\d+)?)%", event.get("text", ""))
+            avg = float(old[1]) if old else 0
+        return avg >= MIN_LEADER_GAIN
+
+    return [event for event in ev if qualifies(event)][-12:]
 
 
 def current() -> dict | None:
@@ -239,7 +246,8 @@ def current() -> dict | None:
         st = json.loads(STATE.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         return None
-    res = st.get("res") or []
+    res = sorted((x for x in st.get("res") or [] if x["avg"] >= MIN_LEADER_GAIN and x["up"] * 2 >= x["n"]),
+                 key=lambda x: -x["avg"])
     if not res or st.get("day") != datetime.now(KST).strftime("%Y-%m-%d"):
         return None
     at = datetime.fromtimestamp(st["at"] / 1000, KST)
@@ -249,7 +257,7 @@ def current() -> dict | None:
     return {"tag": TAG, "title": title, "when": f"{at:%m/%d %H시 %M분} 자동 갱신 · {'장중 실시간' if st.get('phase') == '장중' else '마감'}",
             "until": at.strftime("%Y-%m-%d"),
             "points": [f"{line(x)} (첫 포착 {x['first']})" for x in res]
-            + [f"조건: 15% 이상 오른 종목(상한가 포함) {MIN_HOT}개 이상 또는 평균 +{MIN_AVG:.0f}% 이상(구성 {MIN_N}종목 이상) · 매수·매도 권유 아님"],
+            + [f"조건: 평균 +{MIN_LEADER_GAIN:.0f}% 이상 · 구성 {MIN_N}종목 이상 · 절반 이상 상승 · 매수·매도 권유 아님"],
             "source": "네이버 금융 상승률 상위·업종·테마(트렌드랩 자동 집계)"}
 
 

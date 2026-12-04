@@ -35,10 +35,10 @@ class LeadersTest(unittest.TestCase):
         try:
             with mock.patch.object(leaders, "STATE", tmp):
                 now = datetime(2026, 10, 28, 10, 0, tzinfo=timezone(timedelta(hours=9)))
-                g = lambda n: {"name": n, "chg": 1.0, "up": 1, "n": 2, "score": 50}
+                g = lambda n: {"name": n, "chg": 5.0, "up": 1, "n": 2, "score": 50}
                 d1 = {"kr": {"open": True, "industry": [g("반도체"), g("기계"), g("조선")]}}
                 self.assertEqual(leaders.changes(d1, now), [])          # 첫 기록은 알림 없음
-                d2 = {"kr": {"open": True, "industry": [g("기계"), g("반도체"), g("방산")]}}
+                d2 = {"kr": {"open": True, "industry": [{**g("기계"), "chg": 7.0}, g("반도체"), g("방산"), {**g("은행"), "chg": 4.99}]}}
                 txt = [x["text"] for x in leaders.changes(d2, now)]
                 self.assertTrue(any("1위 → 기계" in t for t in txt))
                 self.assertTrue(any("새로 진입: 방산" in t for t in txt))
