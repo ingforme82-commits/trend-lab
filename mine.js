@@ -1,0 +1,165 @@
+/* mine.js — ⭐ 내 종목(12/5 운영자 "각자 자기 종목이 어딨냐고 물어봄 · 내용이 어렵다")
+ * 1) 검색(이름·줄임말·초성·코드) → ★로 담기 → 이 브라우저에만 저장(localStorage, 서버 전송 없음)
+ * 2) 종목마다 신호등(추세 위·경계·추세 아래)과 사실 한 줄 — 5일선·20일선·외국인 수급·캔들. 매수·매도 표현은 쓰지 않는다.
+ * 3) 📖 용어 사전 — 화면에 나오는 말을 한 줄로.
+ * 자료: news.js 가 채우는 window.trlChan(일봉) · trlSectors(섹터 시세) · trlFlows(국내 수급) — 'trl:news' 때 다시 그린다.
+ * 1단계 범위는 사이트가 이미 받는 종목(약 200개). 전 종목 조회는 2단계(Oracle 조회 API). */
+(() => {
+  "use strict";
+  const KEY = "trl.mine.v1";
+  const box = document.getElementById("mine");
+  if (!box) return;
+  const $ = (s) => box.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, 30) : []; } catch { return []; } };
+  const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* 사생활 보호 모드 등 — 화면에서만 */ } };
+  let mine = load();
+
+  // ── 줄임말 · 초성 ─────────────────────────────
+  const ALIAS = {
+    "삼전": "005930", "삼성": "005930", "삼성전자": "005930", "삼전우": "005935", "하닉": "000660", "닉스": "000660", "하이닉스": "000660", "sk하닉": "000660",
+    "스퀘어": "402340", "엔비": "NVDA", "엔비댜": "NVDA", "엔디비아": "NVDA", "마이크론": "MU", "티에스엠씨": "TSM", "대만반도체": "TSM", "앤트": "ANT", "클로드": "ANT",
+    "코스피": "KOSPI", "코스닥": "KOSDAQ", "레버리지": "122630", "인버스": "252670", "곱버스": "252670", "속슬": "SOXL", "삭슬": "SOXL", "솩스": "SOXS", "코루": "KORU",
+  };
+  const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+  const cho = (s) => [...s].map((c) => { const n = c.charCodeAt(0) - 0xac00; return n >= 0 && n < 11172 ? CHO[Math.floor(n / 588)] : c; }).join("");
+  const norm = (s) => String(s || "").toLowerCase().replace(/[\s·()\-_.]/g, "");
+
+  // ── 자료 합치기 ──────────────────────────────
+  function universe() {
+    const map = new Map();
+    const put = (code, v) => { if (!code) return; code = String(code).replace(/\.K[SQ]$/, ""); const o = map.get(code) || { code }; for (const [k, x] of Object.entries(v)) if (x != null && o[k] == null) o[k] = x; map.set(code, o); };
+    for (const g of (window.trlChan && window.trlChan.groups) || []) {
+      for (const it of g.items || []) put(it.code, { name: it.name, px: it.px, chg: it.chg, rows: it.rows, candle: it.candle && it.candle.name, cc: g.cc, day: it.day, chan: true });
+    }
+    for (const g of (window.trlFlows && window.trlFlows.groups) || []) {
+      for (const r of g.rows || []) put(r.code, { name: r.name, px: r.px, chg: r.chg, inv: r.inv, val: r.val, cc: "kr", sector: g.name });
+    }
+    for (const s of window.trlSectors || []) {
+      for (const r of s.rows || []) put(r.sym, { name: r.name, px: r.px, chg: r.chg, cur: r.cur, flags: r.flags, val: r.val, cc: r.cur === "USD" ? "us" : "kr", sector: s.name });
+    }
+    for (const o of map.values()) o.key = norm(o.name) + " " + norm(o.code) + " " + cho(norm(o.name));
+    return map;
+  }
+
+  // ── 사실 계산 ───────────────────────────────
+  function trend(o) {
+    const c = (o.rows || []).map((r) => +r[4]).filter((x) => x > 0);
+    if (c.length < 21) return null;
+    const ma = (n, end) => { const s = c.slice(end - n, end); return s.reduce((a, b) => a + b, 0) / n; };
+    const L = c.length, ma5 = ma(5, L), ma5p = ma(5, L - 1), ma20 = ma(20, L);
+    const above = c[L - 1] >= ma5;
+    let days = 0;
+    for (let i = L; i >= 6; i--) { if ((c[i - 1] >= ma(5, i)) === above) days++; else break; }
+    const state = above && ma5 >= ma5p ? "up" : !above && ma5 < ma5p ? "down" : "mid";
+    return { above, days, state, over20: c[L - 1] >= ma20, ma5, ma20 };
+  }
+    const price = (o) => o.px == null ? "—" : (o.cur === "USD" || o.cc === "us" ? "$" + (+o.px).toLocaleString("en-US", { maximumFractionDigits: 2 }) : (+o.px).toLocaleString("ko-KR", { maximumFractionDigits: 2 }));
+  const LIGHT = { up: ["추세 위", "lt-up"], mid: ["경계", "lt-mid"], down: ["추세 아래", "lt-down"] };
+
+  function facts(o, t) {
+    const f = [], term = (k, txt) => `<span class="term" data-term="${esc(k)}">${esc(txt)}</span>`;
+    if (t) {
+      f.push(term("5일선", `5일선 ${t.above ? "위" : "아래"} ${t.days}일째`));
+      f.push(term("20일선", `20일선 ${t.over20 ? "위" : "아래"}`));
+    }
+    const inv = o.inv, amt = (w) => Math.abs(Math.round(w / 1e8)).toLocaleString("ko-KR");
+    if (inv && inv.frgn != null) {
+      f.push(term("외국인 순매수", `외국인 오늘 ${amt(inv.frgn)}억 ${inv.frgn >= 0 ? "순매수" : "순매도"}`));
+      if (inv.frgn3 != null && inv.n3 > 1) f.push(term("외국인 순매수", `외국인 ${inv.n3}일 합계 ${amt(inv.frgn3)}억 ${inv.frgn3 >= 0 ? "순매수" : "순매도"}`));
+    }
+    if (o.candle) f.push(term("캔들", o.candle));
+    for (const x of o.flags || []) if (!/^[+-]\d/.test(x)) f.push(`<span>${esc(x)}</span>`);
+    return f.slice(0, 4);
+  }
+
+  // ── 그리기 ─────────────────────────────────
+  let U = new Map();
+  function card(code) {
+    const o = U.get(code);
+    if (!o) return `<article class="mine-card mine-none"><div class="mine-top"><b>${esc(code)}</b><button type="button" class="mine-x" data-del="${esc(code)}" aria-label="빼기">✕</button></div><p class="fine">아직 이 종목 자료가 없습니다. 전 종목 조회는 준비 중입니다.</p></article>`;
+    const t = trend(o), L = t ? LIGHT[t.state] : null;
+    const cls = o.chg > 0 ? "up" : o.chg < 0 ? "down" : "flat";
+    const chg = o.chg == null ? "" : `${o.chg > 0 ? "▲" : o.chg < 0 ? "▼" : ""}${Math.abs(o.chg).toFixed(2)}%`;
+    const spark = t ? sparkline((o.rows || []).slice(-20).map((r) => +r[4])) : "";
+    return `<article class="mine-card"><div class="mine-top"><b class="mine-name">${esc(o.name || code)}</b><span class="mine-code">${esc(code)}</span>
+      <button type="button" class="mine-x" data-del="${esc(code)}" aria-label="빼기">✕</button></div>
+      <div class="mine-px"><span class="mn">${price(o)}</span> <span class="${cls} mn">${chg}</span>
+      ${L ? `<span class="mine-light term ${L[1]}" data-term="추세 위·경계·추세 아래"><i></i>${L[0]}</span>` : `<span class="mine-light lt-none"><i></i>일봉 자료 없음</span>`}</div>
+      ${spark}<p class="mine-facts">${facts(o, t).join("<span class=\"mine-dot\"> · </span>") || "<span>오늘 등락만 확인됩니다.</span>"}</p></article>`;
+  }
+  function sparkline(c) {
+    if (c.length < 2) return "";
+    const lo = Math.min(...c), hi = Math.max(...c), w = 120, h = 28, k = hi > lo ? h / (hi - lo) : 0;
+    const pts = c.map((v, i) => `${(i * w / (c.length - 1)).toFixed(1)},${(h - (v - lo) * k).toFixed(1)}`).join(" ");
+    const col = "#5b6474";                                    // 20일 흐름 모양만 — 색은 오늘 등락(빨강·파랑)과 헷갈리지 않게 회색
+    return `<svg class="mine-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${col}" stroke-width="1.6" points="${pts}"/></svg>`;
+  }
+  const SUGGEST = ["005930", "000660", "NVDA", "KOSPI"];
+  function render() {
+    U = universe();
+    const list = $("#mineList");
+    if (!mine.length) {
+      list.innerHTML = `<p class="mine-empty">관심 종목 3개를 골라 보세요. 다음에 들어오면 여기 먼저 보입니다.</p><div class="mine-chips">${SUGGEST.filter((c) => U.has(c)).map((c) => `<button type="button" class="chip" data-add="${c}">＋ ${esc(U.get(c).name)}</button>`).join("")}</div>`;
+    } else list.innerHTML = `<div class="mine-grid">${mine.map(card).join("")}</div>`;
+  }
+  function hits(q) {
+    const n = norm(q); if (!n) return [];
+    const ali = ALIAS[n];
+    const out = [];
+    if (ali && U.has(ali)) out.push(U.get(ali));
+    for (const o of U.values()) { if (o !== U.get(ali) && o.key.includes(n)) out.push(o); if (out.length >= 8) break; }
+    return out;
+  }
+  function showHits() {
+    const ul = $("#mineHits"), q = $("#mineQ").value, h = hits(q);
+    ul.hidden = !q.trim();
+    ul.innerHTML = h.length ? h.map((o) => `<li><button type="button" data-add="${esc(o.code)}"><b>${esc(o.name)}</b> <span class="mine-code">${esc(o.code)}</span> <span class="${o.chg > 0 ? "up" : o.chg < 0 ? "down" : "flat"} mn">${o.chg == null ? "" : (o.chg > 0 ? "+" : "") + (+o.chg).toFixed(2) + "%"}</span>${mine.includes(o.code) ? " ★" : ""}</button></li>`).join("")
+      : `<li class="fine">사이트에서 받는 종목 중에는 없습니다. 전 종목 조회는 준비 중입니다.</li>`;
+  }
+  box.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-add]"), d = e.target.closest("[data-del]"), t = e.target.closest(".term");
+    if (a) { const c = a.dataset.add; if (!mine.includes(c)) { mine = [c, ...mine].slice(0, 30); save(mine); } $("#mineQ").value = ""; $("#mineHits").hidden = true; render(); }
+    else if (d) { mine = mine.filter((x) => x !== d.dataset.del); save(mine); render(); }
+    else if (t) openTerms(t.dataset.term);
+  });
+  $("#mineQ").addEventListener("input", showHits);
+  $("#mineQ").addEventListener("keydown", (e) => { if (e.key === "Enter") { const b = $("#mineHits button"); if (b) b.click(); } if (e.key === "Escape") $("#mineHits").hidden = true; });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".mine-search")) $("#mineHits").hidden = true; });
+  $("#mineTerms").addEventListener("click", () => openTerms());
+
+  // ── 📖 용어 사전 ──────────────────────────────
+  const TERMS = {
+    "5일선": "최근 5거래일 종가의 평균. 종가가 이 선 위면 단기 흐름이 위쪽, 아래면 아래쪽이라는 뜻입니다.",
+    "20일선": "최근 20거래일(약 한 달) 종가의 평균. 한 달 흐름의 기준선으로 봅니다.",
+    "이동평균선": "일정 기간 종가의 평균을 이은 선. 5일선·20일선·60일선처럼 기간을 붙여 부릅니다.",
+    "추세 위·경계·추세 아래": "추세 위 = 종가가 5일선 위이고 5일선이 오르는 중. 추세 아래 = 종가가 5일선 아래이고 5일선이 내리는 중. 그 사이는 경계. 사실 표시이며 매수·매도 신호가 아닙니다.",
+    "외국인 순매수": "외국인이 산 금액에서 판 금액을 뺀 값. +면 더 많이 샀고 −면 더 많이 팔았다는 뜻입니다.",
+    "캔들": "하루 가격을 시가·고가·저가·종가로 그린 막대. 장대양봉은 크게 오른 날, 장대음봉은 크게 내린 날입니다.",
+    "채널": "최근 고점들을 이은 윗선과 저점들을 이은 아랫선 사이의 길. 가격이 어느 쪽 끝에 있는지 봅니다.",
+    "거래대금": "그날 거래된 금액의 합. 평소보다 크면 관심과 돈이 몰렸다는 뜻입니다.",
+    "프로그램 매매": "컴퓨터가 정해진 조건으로 여러 종목을 한꺼번에 사고파는 것. 차익(선물과 현물 가격 차이 이용)과 비차익으로 나눕니다.",
+    "베이시스": "선물 가격 − 현물 가격. +(콘탱고)면 선물이 비싸고, −(백워데이션)면 선물이 쌉니다.",
+    "NXT(넥장)": "넥스트레이드. 한국거래소 밖의 대체거래소로 아침 8시~저녁 8시에 거래됩니다.",
+    "프리·애프터마켓": "정규장 전·후 시간외 거래. 거래가 적어 가격이 크게 움직일 수 있습니다.",
+    "오버나이트": "미국 정규장이 끝난 뒤 한국 낮 시간에 이어지는 미국 주식 거래(주간거래).",
+    "무기한 선물": "만기 없이 24시간 거래되는 선물(perp). 주말·밤에도 방향을 미리 볼 때 씁니다.",
+    "변곡점": "짧은 시간에 평소보다 크게 움직인 순간. 같은 시각 뉴스를 붙이지만 원인이라고 단정하지 않습니다.",
+  };
+  function openTerms(focus) {
+    let d = document.getElementById("termSheet");
+    if (!d) {
+      d = document.createElement("dialog"); d.id = "termSheet"; d.className = "term-sheet";
+      d.innerHTML = `<div class="ts-head"><b>📖 용어 사전</b><button type="button" class="mine-x" aria-label="닫기">✕</button></div><dl>${Object.entries(TERMS).map(([k, v]) => `<div data-k="${esc(k)}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+      d.addEventListener("click", (e) => { if (e.target === d || e.target.closest(".mine-x")) d.close(); });
+      document.body.appendChild(d);
+    }
+    d.querySelectorAll("[data-k]").forEach((x) => x.classList.toggle("on", x.dataset.k === focus));
+    try { d.showModal(); } catch { d.setAttribute("open", ""); }
+    const on = focus && d.querySelector(`[data-k="${CSS.escape(focus)}"]`); if (on) on.scrollIntoView({ block: "center" });
+  }
+
+  render();
+  window.addEventListener("trl:news", render);
+})();
