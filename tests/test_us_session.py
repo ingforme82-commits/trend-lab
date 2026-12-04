@@ -167,7 +167,9 @@ class ChanOvernight(unittest.TestCase):
         on = chan.ext_overnight("NVDA", now, c)
         self.assertEqual((on["px"], on["trade_date"], on["reference_only"]), (103.0, "2026-12-08", True))
         self.assertIsNone(chan.ext_overnight("NVDA", now, {"at": now.timestamp() - 400, "data": {"rows": [row]}}))   # 오래된 캐시
-        self.assertIsNone(chan.ext_overnight("NVDA", now, {"at": now.timestamp(), "data": {"rows": [{**row, "market_session": "AFTER"}]}}))
+        self.assertIsNone(chan.ext_overnight("NVDA", now, {"at": now.timestamp(), "data": {"rows": [{**row, "market_session": "REGULAR"}]}}))
+        pre = chan.ext_overnight("NVDA", now, {"at": now.timestamp(), "data": {"rows": [{**row, "market_session": "PRE", "sess": "pre"}]}})
+        self.assertEqual(pre["market_session"], "PRE")                     # 12/4: 프리마켓 NH 체결도 카드에
         self.assertIsNone(chan.ext_overnight("MU", now, c))
 
     def test_overnight_extra_fills_symbols_outside_board(self):
@@ -189,7 +191,7 @@ class ChanOvernight(unittest.TestCase):
             self.assertEqual(chan.ext_overnight("SOXS", now, extra)["px"], 150.0)
             chan.overnight_extra(["MRVL", "SOXS"], now, board, p, fake)
             self.assertEqual(len(asked), 2)                                 # 55초 캐시
-            self.assertEqual(chan.overnight_extra(["MRVL"], k(2026, 12, 8, 23, 0), board, p, fake), {})   # 정규장 시간에는 호출 안 함
+            self.assertEqual(chan.overnight_extra(["MRVL"], k(2026, 12, 9, 1, 0), board, p, fake), {})   # 정규장(동부 11:00)에는 호출 안 함
 
 
 class Sources(unittest.TestCase):

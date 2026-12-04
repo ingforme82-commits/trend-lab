@@ -6,7 +6,8 @@
 - 원인: `chan.ext_overnight()`가 `ext_board_cache.json`(시세판 BOARD 19종목 + 화제 종목)만 읽음. 채널 미국 종목 28개 중 MRVL·SOXS·ARM·SKHY·NVDL·SQQQ·KLAC 등 19개는 시세판에 없어서 오버나이트 값이 비고, 화면이 지난 애프터 값으로 대체됨.
 - 수정: `chan.overnight_extra()` — 오버나이트 세션일 때만, 시세판에 없는 채널 미국 종목을 같은 `extended.quote()`(NH 먼저·야후 대체)로 받아 `tools/chan_overnight_cache.json`(55초, git 제외)에 둔다. 표시용(reference_only)이며 채널·5일선 판정과 주문 재료에는 넣지 않는다(12/1 원칙 유지).
 - 오라클: `trl-autopull.timer`가 5분 안에 받아 다음 속보 갱신부터 적용. 확인 = live 브랜치 news.json `chan.groups[].items[]`에서 MRVL·SOXS의 `overnight.market_session == "OVERNIGHT"`.
-- NH 호출: 오버나이트 시간(한국 낮)에만 1분에 최대 19건이 추가되고, 기존 `nh_gap`(0.35초 간격·모의매매 주문 시간대 휴식)을 그대로 따른다. 호출 한도(IGW42902)가 나오면 그 종목만 야후로 대체된다.
+- 추가(같은 날 18:01 실측): 프리마켓 시작(18:00 KST) 뒤에도 카드가 애프터 마지막 체결(09:59)에 멈춤 — NH 시세판은 PRE 체결이 있는데 `ext_overnight()`가 OVERNIGHT만 받았기 때문. `EXT_LIVE_SESSIONS = OVERNIGHT·PRE·AFTER`로 넓혀 세 세션 모두 NH 체결을 같은 칸(필드 이름 overnight, 화면 표기는 세션명)에 붙인다.
+- NH 호출: 시간외 세션(오버나이트·프리·애프터)에만 1분에 최대 19건이 추가되고, 기존 `nh_gap`(0.35초 간격·모의매매 주문 시간대 휴식)을 그대로 따른다. 호출 한도(IGW42902)가 나오면 그 종목만 야후로 대체된다.
 - 남은 일(코덱스): ① 비공개 market-site 모의매매의 미국 UNIVERSE에 SOXS 포함 여부 확인·추가(5일선 저항 매도·돌파 매수, 미국 정규장 종가 판정) ② 카드의 '애프터마켓 마지막 체결' 시각에 날짜 표시 ③ `tests/test_i18n_ui.py`가 index.html 새 문구 11개로 실패 중.
 
 ## 2026-12-04 앤트로픽 종가·시간외 화면 인계

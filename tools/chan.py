@@ -943,22 +943,25 @@ def ext_overnight(code: str, now: datetime, cache: dict | None = None) -> dict |
     if not d or not 0 <= now.timestamp() - float(c.get("at") or 0) <= 300:
         return None
     r = next((x for x in d.get("rows") or [] if x.get("sym") == code), None)
-    if not r or r.get("market_session") != "OVERNIGHT" or not r.get("live") or not (r.get("px") or 0) > 0:
+    if not r or r.get("market_session") not in EXT_LIVE_SESSIONS or not r.get("live") or not (r.get("px") or 0) > 0:
         return None
     return {**{k: r.get(k) for k in OVERNIGHT_KEYS if k in r}, "reference_only": True}
 
 
 OVERNIGHT_EXTRA_TTL = 55
+# 12/4: 프리마켓(18:00 KST~)에도 NH 체결을 바로 붙인다. 야후 1분봉 프리마켓은 거래가 쌓이기 전까지 비어
+#   카드가 전날 '애프터마켓 마지막 체결'에 멈춰 있었다. 애프터마켓도 NH 값이 있으면 같은 칸에 쓴다. 필드 이름(overnight)은 화면 호환용.
+EXT_LIVE_SESSIONS = ("OVERNIGHT", "PRE", "AFTER")
 
 
 def overnight_extra(codes: list[str], now: datetime, board: dict | None = None, path: Path | None = None, fetch=None) -> dict:
     """12/4 운영자 '시간외 미국장 문제': 오버나이트(주간거래) 체결은 ext_board 시세판 19종목에만 있어서
     채널 카드의 나머지 미국 종목(MRVL·SOXS·ARM 등)은 오버나이트 중에도 '애프터마켓 마지막 체결(09:59)'에 멈춰 있었다.
     → 시세판에 없는 채널 미국 종목만 같은 extended.quote()(NH 먼저·야후 대체)로 받아 ext_board 캐시와 같은 모양으로 돌려준다.
-    오버나이트 세션일 때만 호출하고 55초 캐시. 표시용(reference_only) — 채널·5일선 판정에는 쓰지 않는다."""
+    오버나이트·프리·애프터 세션일 때만 호출하고 55초 캐시. 표시용(reference_only) — 채널·5일선 판정에는 쓰지 않는다."""
     path = path or Path(__file__).resolve().parent / "chan_overnight_cache.json"
     import us_session
-    if us_session.market_session(now.timestamp()) != "OVERNIGHT":
+    if us_session.market_session(now.timestamp()) not in EXT_LIVE_SESSIONS:
         return {}
     have = {r.get("sym") for r in ((board or {}).get("data") or {}).get("rows") or []}
     want = [c for c in codes if c not in have and not c.startswith("^") and not c.endswith("=F")]
