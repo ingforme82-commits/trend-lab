@@ -7,7 +7,7 @@
 - 전환 = 당일 누적 외국인 순매수 금액의 부호가 순매수(또는 장 시작 전 0) → 순매도(< 0)로 바뀐 순간. 금액 기준 없음.
   전환마다 1번(다시 순매수로 돌아갔다가 또 순매도가 되면 다시 1번), 같은 상태가 이어지면 다시 알리지 않는다.
 - 순매도 → 순매수 재전환은 기록·화면 표시만(알림 없음 — 운영자 지시는 '순매도 시').
-- 교차 확인: 코스피 현물은 네이버 지수 화면 외국인 값(s7 이 이미 받는 값)을 알림 문장에 함께 적는다. 선물은 NH 1곳.
+- 교차 확인: 코스피 현물은 네이버 지수 화면 외국인 값(s7 이 이미 받는 값)을 알림 문장에 함께 적는다. 선물은 NH 1곳. 계약 수는 동일 API의 수량 모드와 동일 집계 시각으로 결합한다.
 - 알림은 tools/tg_alert.py(켜진 PC 에서만 전송, 꺼져 있거나 Oracle 은 alert_outbox.log 기록만).
 - 단위: NH frgn_val = 백만원(12/1 12:44 NH 603,292 ↔ 네이버 +6,033억 일치) → 억 원 = /100.
 """
@@ -70,11 +70,24 @@ def _contracts(value) -> int | None:
         return None
 
 
-def _rows(mkt_code: str, token, nh_quotes, *, daily: bool = False) -> list:
+def _rows(mkt_code: str, token, nh_quotes, *, daily: bool = False, quantity: bool = False) -> list:
     r = nh_quotes.request("/krfuture/quote/v1/tradingStatus", {"Input_0": {
         "market_cd": "KRX", "mrkt_cls_code": mkt_code, "cycle_cls_code": "2" if daily else "1",
-        "opt_cls_code": "1", "cnt": "2" if daily else "1"}}, token)
+        "opt_cls_code": "2" if quantity else "1", "cnt": "2" if daily else "3" if quantity else "1"}}, token)
     return (r.get("Output_0") or []) if r.get("rsp_cd") == "00000" else []
+
+
+def _quantity_at(rows: list, stamp: str) -> tuple[int | None, int | None]:
+    # In quantity mode NH returns contracts in the same fields used for money in amount mode.
+    row = next((r for r in rows if r.get("bsop_hour") == stamp), {})
+    return _contracts(row.get("frgn_val")), _contracts(row.get("orgn_val"))
+
+
+def _quantity_rows(mkt_code: str, token, nh_quotes, *, daily: bool = False) -> list:
+    try:
+        return _rows(mkt_code, token, nh_quotes, daily=daily, quantity=True)
+    except Exception:  # noqa: BLE001 — retain the amount update when the second request fails.
+        return []
 
 
 def _fetch(mkt_code: str, token, nh_quotes) -> tuple[str, float, float | None, int | None, int | None] | None:
@@ -86,11 +99,11 @@ def _fetch(mkt_code: str, token, nh_quotes) -> tuple[str, float, float | None, i
     foreign = _amount(row.get("frgn_val"))
     if len(hour) != 8 or hour[2] != ":" or foreign is None:
         return None
-    return (hour, foreign, _amount(row.get("orgn_val")),
-            _contracts(row.get("frgn_qty")), _contracts(row.get("orgn_qty")))
+    foreign_qty, institution_qty = _quantity_at(_quantity_rows(mkt_code, token, nh_quotes), hour) if mkt_code == MARKETS["fut"][0] else (None, None)
+    return hour, foreign, _amount(row.get("orgn_val")), foreign_qty, institution_qty
 
 
-def _daily_flow(rows: list, now: datetime) -> dict | None:
+def _daily_flow(rows: list, now: datetime, quantity_rows: list | None = None) -> dict | None:
     final = now.replace(hour=DAILY_FLOW_HOUR, minute=DAILY_FLOW_MINUTE, second=0, microsecond=0)
     records = []
     for row in rows:
@@ -104,13 +117,14 @@ def _daily_flow(rows: list, now: datetime) -> dict | None:
         foreign = _amount(row.get("frgn_val"))
         institution = _amount(row.get("orgn_val"))
         if foreign is not None and institution is not None:
+            foreign_qty, institution_qty = _quantity_at(quantity_rows or [], raw_day)
             records.append({"day": day.isoformat(), "val": foreign, "org": institution,
-                            "frgn_qty": _contracts(row.get("frgn_qty")), "org_qty": _contracts(row.get("orgn_qty"))})
+                            "frgn_qty": foreign_qty, "org_qty": institution_qty})
     return max(records, key=lambda record: record["day"], default=None)
 
 
 def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, fetch=None, alert=None) -> dict:
-    """1회 갱신(s7.build 에서 매 회차). 정규장(09:00~15:40) 평일만 NH 2회 호출. 화면용 요약을 돌려준다."""
+    """장중에는 NH 금액과 선물 계약 수, 장후에는 거래일별 확정 집계를 조회한다."""
     now = now or datetime.now(KST)
     day, hm = now.strftime("%Y-%m-%d"), now.hour * 100 + now.minute
     try:
@@ -140,7 +154,9 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
         if token:
             for mkt, (code, _) in MARKETS.items():
                 try:
-                    record = _daily_flow(_rows(code, token, nh_quotes, daily=True), now)
+                    rows = _rows(code, token, nh_quotes, daily=True)
+                    quantities = _quantity_rows(code, token, nh_quotes, daily=True) if rows and mkt == "fut" else []
+                    record = _daily_flow(rows, now, quantities)
                 except Exception:  # noqa: BLE001
                     continue
                 if record:
@@ -161,10 +177,11 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
             if institution and (institution[0] is not None or st[mkt].get("org_hour") != hour):
                 st[mkt].update(org=institution[0], org_hour=hour)
             if mkt == "fut":
-                if len(institution) >= 3:
-                    st[mkt].update(frgn_qty=institution[1], org_qty=institution[2])
-                elif st[mkt].get("qty_hour") != hour:
+                if st[mkt].get("qty_hour") != hour:
                     st[mkt].update(frgn_qty=None, org_qty=None)
+                for key, value in zip(("frgn_qty", "org_qty"), institution[1:]):
+                    if value is not None:
+                        st[mkt][key] = value
                 st[mkt]["qty_hour"] = hour
             if ev and ev["kind"] == "turn_sell":
                 cross = f" · 네이버 {naver_kospi_frgn:+,.0f}억" if mkt == "kospi" and naver_kospi_frgn is not None else " · 출처 NH 1곳" if mkt == "fut" else ""

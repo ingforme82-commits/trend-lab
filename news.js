@@ -16,6 +16,7 @@
     { code: "DXY", k: "srv:DXY", n: "달러인덱스", d: 2 },
     { code: "USDKRW", k: "srv:USDKRW", n: "원/달러", d: 1 },
     { code: "K200", k: "xyz:KR200", n: "코스피200", d: 2 },
+    { code: "KOSDAQ", k: "srv:KOSDAQ", n: "코스닥", d: 2 },
     { code: "US2Y", k: "srv:US2Y", n: "미 2년물 금리", d: 3, suf: "%", bp: true, rate: "2Y" },
     { code: "US30Y", k: "srv:US30Y", n: "미 30년물 금리", d: 3, suf: "%", bp: true, rate: "30Y" },
   ];
@@ -424,7 +425,7 @@
       const cardStart = `<div class="nc" data-coin="${s.k}" role="button" tabindex="0">`;
       if (c.length < 2) {
         if (s.rate) return `${cardStart}<div class="nc-h"><span class="nc-n">${title}</span>${rateValue}${rateChange}</div><p class="nc-f">${rateSource}분 단위 자료 대기</p></div>`;
-        return `${cardStart}<p class="nc-n">${title}</p><p class="fine">${["srv:HSI", "srv:CSI300"].includes(s.k) ? "중국·홍콩 장 시세 대기" : s.k.startsWith("srv:") ? "미국장 시세 대기" : "시세 연결 대기 · 눌러서 차트 열기"}</p></div>`;
+        return `${cardStart}<p class="nc-n">${title}</p><p class="fine">${["srv:HSI", "srv:CSI300"].includes(s.k) ? "중국·홍콩 장 시세 대기" : s.code === "KOSDAQ" ? "코스닥 시세 대기" : s.k.startsWith("srv:") ? "미국장 시세 대기" : "시세 연결 대기 · 눌러서 차트 열기"}</p></div>`;
       }
       const W = 300, Hh = 76, t0 = c[0][0], t1 = c[c.length - 1][0];
       const vs = c.map((x) => x[1]), lo = Math.min(...vs), hi = Math.max(...vs), rg = hi - lo || 1;
@@ -447,7 +448,7 @@
       const chTxt = s.bp ? `<b class="${cls(chg)}">${chg > 0 ? "+" : ""}${chg.toFixed(1)}bp</b>` : pct(chg);
       return `${cardStart}<div class="nc-h"><span class="nc-n">${title}</span>${validRate ? rateValue + rateChange : `<span class="nc-v">${val}</span>${chTxt}`}</div>
         <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="nc-svg">${zones}<path d="${path}" class="nc-line ${chg >= 0 ? "up" : "down"}"/>${dots}${line}</svg>
-        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}${s.rate ? rateSource + "분 단위 차트 보기" : `최근 ${H}시간 · 누르면 1분봉${spread}`}</p></div>`;
+        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}${s.rate ? rateSource + "분 단위 차트 보기" : `최근 ${H}시간 · ${s.code === "KOSDAQ" ? "5분 추이 보기" : "누르면 1분봉"}${spread}`}</p></div>`;
     };
     const more = q("#newsCharts .nc-more")?.open ? " open" : "";
     q("#newsCharts").innerHTML = CARDS.map(card).join("") +
@@ -582,15 +583,16 @@
       const intraday = nh?.day === day && nh[key]?.hour ? {...nh[key], day: nh.day} : null;
       const daily = nh?.daily?.[key];
       const data = key === "naver" ? fallback : daily?.day === day ? daily : intraday || daily || fallback;
-      const stamp = data && data === daily ? "16:07경 KST" : data?.hour ? data.hour.slice(0, 5) + " KST" : "—";
+      const stamp = data && data === daily ? (daily.day === day ? "16:07경 KST" : `${daily.day} 마감`)
+        : data?.hour ? data.hour + " KST" : "—";
       const basis = dated(data?.day) ? data.day + (data === daily ? " 종가 기준 최종 집계" : data === intraday ? " 장중 잠정 집계" : key === "naver" ? " 네이버 장후 조회 · 거래소 범위 미확인" : "") : "집계 확인 중";
       const amount = (value) => dated(data?.day) && Number.isFinite(value)
         ? '<b class="' + cls(value) + '">' + (value > 0 ? "+" : "") + value.toLocaleString("ko-KR", {maximumFractionDigits: 2}) + '</b>'
         : '<span class="dim">—</span>';
       const contracts = (value) => key !== "fut" ? "" : '<br><small class="dim">' + (
         dated(data?.day) && Number.isSafeInteger(value)
-          ? (value > 0 ? "+" : "") + value.toLocaleString("ko-KR") + "계약"
-          : "계약 수 확인 중") + '</small>';
+          ? '<b class="' + cls(value) + '">' + (value > 0 ? "+" : "") + value.toLocaleString("ko-KR") + '계약</b>'
+          : "수량 응답 대기") + '</small>';
       return '<tr><th scope="row">' + label + '<br><small class="dim" title="' + esc(basis) + '">' + esc(stamp) + '</small></th><td>' + amount(data?.val) + contracts(data?.frgn_qty) + '</td><td>' + amount(data?.org) + contracts(data?.org_qty) + '</td></tr>';
     };
     const fallback = dated(cashDay) ? {day: cashDay, val: cash.frgn, org: cash.org} : null;
