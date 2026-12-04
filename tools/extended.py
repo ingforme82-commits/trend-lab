@@ -86,6 +86,14 @@ TRADER_BUSY = ((900, 920), (1058, 1106), (1428, 1436), (1505, 1522))
 def nh_gap(now: float) -> float | None:
     """NH 호출 간격(초). None 이면 지금은 NH를 쓰지 않는다.
     평일 한국장(08:50~15:40)에는 간격을 1초로 늘리고 모의매매 주문 시간대는 건너뛴다 — 호출 한도(IGW42902)를 나눠 쓰므로."""
+    # 12/5 운영자 '오라클 NH 호출 줄이기': 미국 정규장에는 NH 가 marketperiod_cls=1(NH_SESS 에 없음)이라 nh_quote 가 늘 None →
+    # 호출만 쓰고 야후로 넘어갔다. 같은 시간 PC 모의매매(같은 앱 키)가 IGW42902 를 12월 141번 맞음(전부 KST 23~06시) → 정규장엔 NH 를 부르지 않는다.
+    try:
+        import us_session
+        if us_session.market_session(now) == "REGULAR":
+            return None
+    except Exception:  # noqa: BLE001 — 세션 판단 실패는 기존 규칙대로
+        pass
     t = datetime.fromtimestamp(now, ZoneInfo("Asia/Seoul"))
     hm = t.hour * 100 + t.minute
     if t.weekday() < 5 and 850 <= hm <= 1540:

@@ -51,3 +51,16 @@ class ExtTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NhGapRegularSession(unittest.TestCase):
+    """12/5: 미국 정규장엔 NH 시세를 부르지 않는다(PC 모의매매와 호출 한도 공유)."""
+
+    def test_regular_session_skips_nh(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        from extended import nh_gap
+        reg = datetime(2026, 12, 4, 10, 55, tzinfo=ZoneInfo("America/New_York")).timestamp()   # KST 12/5 00:55
+        pre = datetime(2026, 12, 4, 8, 0, tzinfo=ZoneInfo("America/New_York")).timestamp()     # 프리장 KST 22:00
+        self.assertIsNone(nh_gap(reg))
+        self.assertEqual(nh_gap(pre), 0.35)
