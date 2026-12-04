@@ -948,6 +948,42 @@ def ext_overnight(code: str, now: datetime, cache: dict | None = None) -> dict |
     return {**{k: r.get(k) for k in OVERNIGHT_KEYS if k in r}, "reference_only": True}
 
 
+OVERNIGHT_EXTRA_TTL = 55
+
+
+def overnight_extra(codes: list[str], now: datetime, board: dict | None = None, path: Path | None = None, fetch=None) -> dict:
+    """12/4 운영자 '시간외 미국장 문제': 오버나이트(주간거래) 체결은 ext_board 시세판 19종목에만 있어서
+    채널 카드의 나머지 미국 종목(MRVL·SOXS·ARM 등)은 오버나이트 중에도 '애프터마켓 마지막 체결(09:59)'에 멈춰 있었다.
+    → 시세판에 없는 채널 미국 종목만 같은 extended.quote()(NH 먼저·야후 대체)로 받아 ext_board 캐시와 같은 모양으로 돌려준다.
+    오버나이트 세션일 때만 호출하고 55초 캐시. 표시용(reference_only) — 채널·5일선 판정에는 쓰지 않는다."""
+    path = path or Path(__file__).resolve().parent / "chan_overnight_cache.json"
+    import us_session
+    if us_session.market_session(now.timestamp()) != "OVERNIGHT":
+        return {}
+    have = {r.get("sym") for r in ((board or {}).get("data") or {}).get("rows") or []}
+    want = [c for c in codes if c not in have and not c.startswith("^") and not c.endswith("=F")]
+    if not want:
+        return {}
+    c = _load(path)
+    if 0 <= now.timestamp() - float(c.get("at") or 0) < OVERNIGHT_EXTRA_TTL and set(want) <= set(c.get("asked") or []):
+        return c
+    if fetch is None:
+        from extended import quote as fetch
+
+    def one(code):
+        try:
+            q = fetch(code)
+            return {"sym": code, **q} if q else None
+        except Exception:  # noqa: BLE001 — 한 종목 실패가 카드 전체를 막지 않게
+            return None
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as ex:
+        rows = [r for r in ex.map(one, want) if r]
+    out = {"at": now.timestamp(), "asked": want, "data": {"rows": rows}}
+    _save(path, out)
+    return out
+
+
 def _load(p: Path) -> dict:
     try:
         return json.loads(p.read_text(encoding="utf-8"))
@@ -1173,6 +1209,10 @@ def build(now: datetime | None = None) -> dict:
     session_quotes, session_errors = collect_sessions(c["groups"], now, session_cache_path)
     session_archive = (_load(session_cache_path).get("_history") or {})
     ext_cache = _load(Path(__file__).resolve().parent / "ext_board_cache.json")   # 12/1 오버나이트 표시용(판정 제외)
+    try:                                                        # 12/4: 시세판 밖 채널 미국 종목의 오버나이트도 받는다(표시용)
+        on_extra = overnight_extra([code for g in c["groups"] if g["cc"] == "us" for code, _ in g["items"]], now, ext_cache)
+    except Exception:  # noqa: BLE001
+        on_extra = {}
     groups, events = [], []
     contact_policy = json.dumps(c.get("contact_rules") or {}, sort_keys=True)
     log = _load(LOG); prev = log.get("last", {}) if log.get("contact_policy") == contact_policy else {}; hist = log.get("events", [])
@@ -1316,7 +1356,7 @@ def build(now: datetime | None = None) -> dict:
                 if "display" not in it and "after" not in it:
                     it["session_note"] = "통합·확장세션 OHLC 미확인 — 정규장 차트 표시"
                 if g["cc"] == "us" and not code.endswith("=F"):
-                    on = ext_overnight(code, now, ext_cache)
+                    on = ext_overnight(code, now, ext_cache) or (ext_overnight(code, now, on_extra) if on_extra else None)
                     if on:
                         it["overnight"] = on
             items.append(it)

@@ -170,6 +170,27 @@ class ChanOvernight(unittest.TestCase):
         self.assertIsNone(chan.ext_overnight("NVDA", now, {"at": now.timestamp(), "data": {"rows": [{**row, "market_session": "AFTER"}]}}))
         self.assertIsNone(chan.ext_overnight("MU", now, c))
 
+    def test_overnight_extra_fills_symbols_outside_board(self):
+        # 12/4 운영자: 시세판에 없는 채널 종목(MRVL·SOXS)이 오버나이트에도 애프터 마지막 체결에 멈추던 문제
+        import tempfile
+        from pathlib import Path
+        import chan
+        now = k(2026, 12, 8, 13, 0)
+        board = {"at": now.timestamp(), "data": {"rows": [{"sym": "NVDA"}]}}
+        asked = []
+
+        def fake(sym):
+            asked.append(sym)
+            return {"px": 150.0, "chg": -5.0, "base": 157.9, "live": True, "stale": False, "sess": "day", "market_session": "OVERNIGHT"}
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "c.json"
+            extra = chan.overnight_extra(["NVDA", "MRVL", "SOXS", "^SOX", "NQ=F"], now, board, p, fake)
+            self.assertEqual(sorted(asked), ["MRVL", "SOXS"])              # 시세판 종목·지수·선물은 다시 받지 않음
+            self.assertEqual(chan.ext_overnight("SOXS", now, extra)["px"], 150.0)
+            chan.overnight_extra(["MRVL", "SOXS"], now, board, p, fake)
+            self.assertEqual(len(asked), 2)                                 # 55초 캐시
+            self.assertEqual(chan.overnight_extra(["MRVL"], k(2026, 12, 8, 23, 0), board, p, fake), {})   # 정규장 시간에는 호출 안 함
+
 
 class Sources(unittest.TestCase):
     def test_kb_and_kis_mapping(self):
