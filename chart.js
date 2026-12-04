@@ -9,11 +9,12 @@
     { k: "xyz:CL", n: "WTI", d: 2, u: "$" }, { k: "xyz:BRENTOIL", n: "브렌트", d: 2, u: "$" },
     { k: "xyz:GOLD", n: "금", d: 1, u: "$" }, { k: "srv:USDKRW", n: "원/달러", d: 1 },
     { k: "srv:US2Y", n: "미 2년물 금리", d: 3, bp: true, minuteQuotes: true },
+    { k: "srv:KOSDAQ", n: "코스닥", d: 2 },
     { k: "srv:US30Y", n: "미 30년물 금리", d: 3, bp: true, minuteQuotes: true },
     { k: "srv:US10Y", n: "미 10년물 금리", d: 3, bp: true }, { k: "srv:DXY", n: "달러인덱스", d: 2 },
   ];
   // 변곡점 자산 코드(서버 news.json의 moves.asset)
-  const CODE = { "xyz:XYZ100": "NQ", "xyz:SP500": "SP", "xyz:KR200": "K200", "xyz:CL": "WTI", "xyz:BRENTOIL": "BRENT", "xyz:GOLD": "GOLD", "srv:US10Y": "US10Y", "srv:DXY": "DXY", "srv:VIX": "VIX", "BTC": "BTC", "srv:KQ150": "KQ150" };
+  const CODE = { "xyz:XYZ100": "NQ", "xyz:SP500": "SP", "xyz:KR200": "K200", "xyz:CL": "WTI", "xyz:BRENTOIL": "BRENT", "xyz:GOLD": "GOLD", "srv:US10Y": "US10Y", "srv:KOSDAQ": "KOSDAQ", "srv:DXY": "DXY", "srv:VIX": "VIX", "BTC": "BTC", "srv:KQ150": "KQ150" };
   const RANGES = [[60, "1시간"], [180, "3시간"], [360, "6시간"], [720, "12시간"], [1440, "24시간"]];
   const KAKAO = "https://invite.kakao.com/tc/p7OX5rMjd0";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

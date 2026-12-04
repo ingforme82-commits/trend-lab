@@ -30,7 +30,6 @@ const TICKS = [
   { k: "SOXL", n: "SOXL (반도체 3배)", d: 2, u: "$" },
   { k: "DRAM", n: "DRAM (메모리 ETF)", d: 2, u: "$", lev: true },
   { k: "SKHY", n: "SKHY (SK하이닉스 ADR)", d: 2, u: "$", lev: true },
-  { k: "MU", n: "MU (마이크론)", d: 2, u: "$", lev: true },
   { k: "US2Y", n: "미 2년물 금리", srv: "tnx", t: "2Y" },
   { k: "US30Y", n: "미 30년물 금리", srv: "tnx", t: "30Y" },
 ];
