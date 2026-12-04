@@ -89,6 +89,24 @@
   }
   const MIN_LEADER_GAIN = 5;
   const leaderGainInText = (text) => Number(String(text || "").match(/([+-]\d+(?:\.\d+)?)%/)?.[1]);
+  function publicAutoIssues(issues) {
+    return issues.flatMap((issue) => {
+      if (issue.tag === "🔥 오늘 주도 섹터(자동)") {
+        const points = (issue.points || []).filter((line) => /^(업종|테마) /.test(line) && leaderGainInText(line) >= MIN_LEADER_GAIN);
+        if (!points.length || !(leaderGainInText(issue.title) >= MIN_LEADER_GAIN)) return [];
+        const title = issue.title.replace(/ 외 \d+곳$/, "") + (points.length > 1 ? ` 외 ${points.length - 1}곳` : "");
+        return [{...issue, title, points}];
+      }
+      if (issue.tag !== "📊 오늘 시황(자동)") return [issue];
+      const points = (issue.points || []).flatMap((line) => {
+        const match = line.match(/^(주도 업종|주도 테마): (.+)$/);
+        if (!match) return [line];
+        const groups = match[2].split(" · ").filter((group) => leaderGainInText(group) >= MIN_LEADER_GAIN);
+        return groups.length ? [`${match[1]}: ${groups.join(" · ")}`] : [];
+      });
+      return [{...issue, points}];
+    });
+  }
   function publicNews(snapshot) {
     const channels = new Set([
       ...Object.keys(snapshot.health?.tg?.by_src || {}),
@@ -213,7 +231,7 @@
       if (j.updated < (window.trlUpdated || 0)) return;
       const visible = publicNews(j);
       news = visible.items.sort((a, b) => b.ts - a.ts); moves = visible.moves; series = j.series || {};
-      tgsum = { topics: visible.topics }; window.trlAuto = (j.auto_issues || []).filter((issue) => issue.tag !== "🔥 오늘 주도 섹터(자동)" || leaderGainInText(issue.title) >= MIN_LEADER_GAIN); world = j.world || []; spot = j.spot || []; trend = j.trending || []; sectors = j.sectors || []; brief = j.brief || null;
+      tgsum = { topics: visible.topics }; window.trlAuto = publicAutoIssues(j.auto_issues || []); world = j.world || []; spot = j.spot || []; trend = j.trending || []; sectors = j.sectors || []; brief = j.brief || null;
 
       window.trlRtUrl = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(j.rt_url || "") ? j.rt_url : null; window.trlDow = j.dow || {}; window.trlTnx = j.us10y || {}; window.trlUst = j.ust || {}; window.trlKr = j.kr || {}; window.trlReg = j.reg || {}; momentum = j.momentum || null; flows = j.flows || null; s7 = normalizeS7(j); leaders = j.leaders || null; watch = j.watch || null; lev = j.lev || null; window.trlBrief = brief || {}; window.trlFlows = flows || {}; window.trlS7 = s7 || {}; window.trlLev = lev || {}; window.trlUpdated = j.updated || Date.now(); if (typeof window.loadTicks === "function" && !window.__tickRefreshed) { window.__tickRefreshed = true; window.loadTicks(); } if (typeof window.loadBand === "function" && !window.__pinNotice) window.loadBand(); window.trlSectors = sectors; window.trlWorld = world; window.trlSpot = spot; window.trlTrend = trend; window.trlNotesReady = true; window.trlChan = j.chan || null;
       window.trlMoves = moves; window.trlSeries = series; window.trlNews = news;
