@@ -1,223 +1,347 @@
 /* i18n-ui.js — 사이트 고정 문구 번역표(2026-11-21). 자동 번역(구글)이 막히거나 틀려도 화면 글자가 한국어로 남지 않게 한다.
  * 키 = 한국어 문구(숫자는 {0},{1}… 자리표, 요일 (월)…(일)은 ({w})). zh-hant 는 zh-hans 를 OpenCC(s2twp)로 변환.
- * 새 고정 문구를 넣으면 여기에 6개 언어를 함께 추가한다 — tests/test_i18n_ui.py 가 빠진 문구를 잡는다. */
+ * 새 고정 문구를 넣으면 여기에 10개 언어(en·ja·zh-hans·zh-hant·fr·de·vi·id·ar)를 함께 추가한다(12/5 de·vi·id·ar 전체 추가) — tests/test_i18n_ui.py 가 빠진 문구를 잡는다. */
 window.TRL_UI = {
 "전일 KRX 종가": {
 "en": "Previous KRX close",
 "ja": "前日KRX終値",
 "zh-hans": "前一日KRX收盘价",
 "zh-hant": "前一日KRX收盤價",
-"fr": "Clôture KRX de la veille"
+"fr": "Clôture KRX de la veille",
+"de": "Vortägiger KRX-Schlusskurs",
+"vi": "Giá đóng cửa KRX phiên trước",
+"id": "Harga penutupan KRX sebelumnya",
+"ar": "إغلاق KRX السابق"
 },
 "기준가": {
 "en": "Base price",
 "ja": "基準価格",
 "zh-hans": "基准价",
 "zh-hant": "基準價",
-"fr": "Prix de référence"
+"fr": "Prix de référence",
+"de": "Referenzkurs",
+"vi": "Giá tham chiếu",
+"id": "Harga acuan",
+"ar": "السعر المرجعي"
 },
 "통합 종가": {
 "en": "Combined close",
 "ja": "統合終値",
 "zh-hans": "合并收盘价",
 "zh-hant": "合併收盤價",
-"fr": "Clôture consolidée"
+"fr": "Clôture consolidée",
+"de": "Kombinierter Schlusskurs",
+"vi": "Giá đóng cửa hợp nhất",
+"id": "Harga penutupan gabungan",
+"ar": "الإغلاق المجمّع"
 },
 "넥장 {0}시": {
 "en": "NXT {0}:00",
 "ja": "NXT {0}時",
 "zh-hans": "NXT {0}点",
 "zh-hant": "NXT {0}點",
-"fr": "NXT {0} h"
+"fr": "NXT {0} h",
+"de": "NXT {0}:00 Uhr",
+"vi": "NXT {0}:00",
+"id": "NXT pukul {0}:00",
+"ar": "NXT الساعة {0}:00"
 },
 "넥장 거래 없음(=KRX 종가)": {
 "en": "No NXT trading (= KRX close)",
 "ja": "NXT取引なし(=KRX終値)",
 "zh-hans": "NXT无成交(=KRX收盘价)",
 "zh-hant": "NXT無成交(=KRX收盤價)",
-"fr": "Pas d’échange NXT (= clôture KRX)"
+"fr": "Pas d’échange NXT (= clôture KRX)",
+"de": "Kein NXT-Handel (= KRX-Schluss)",
+"vi": "Không có giao dịch NXT (= giá đóng cửa KRX)",
+"id": "Tidak ada perdagangan NXT (= penutupan KRX)",
+"ar": "لا تداول في NXT (= إغلاق KRX)"
 },
 "KRX 종가 대비": {
 "en": "vs KRX close",
 "ja": "KRX終値比",
 "zh-hans": "较KRX收盘价",
 "zh-hant": "較KRX收盤價",
-"fr": "vs clôture KRX"
+"fr": "vs clôture KRX",
+"de": "ggü. KRX-Schluss",
+"vi": "so với giá đóng cửa KRX",
+"id": "vs penutupan KRX",
+"ar": "مقارنة بإغلاق KRX"
 },
 "KRX 기준가": {
 "en": "KRX base price",
 "ja": "KRX基準価格",
 "zh-hans": "KRX基准价",
 "zh-hant": "KRX基準價",
-"fr": "Prix de référence KRX"
+"fr": "Prix de référence KRX",
+"de": "KRX-Referenzkurs",
+"vi": "Giá tham chiếu KRX",
+"id": "Harga acuan KRX",
+"ar": "السعر المرجعي في KRX"
 },
 "등락은 KRX 기준": {
 "en": "Change vs KRX",
 "ja": "騰落はKRX基準",
 "zh-hans": "涨跌以KRX为准",
 "zh-hant": "漲跌以KRX為準",
-"fr": "Variation base KRX"
+"fr": "Variation base KRX",
+"de": "Veränderung ggü. KRX",
+"vi": "Biến động so với KRX",
+"id": "Perubahan vs KRX",
+"ar": "التغيّر مقارنة بـ KRX"
 },
 "통합": {
 "en": "Combined",
 "ja": "統合",
 "zh-hans": "合并",
 "zh-hant": "合併",
-"fr": "Consolidé"
+"fr": "Consolidé",
+"de": "Kombiniert",
+"vi": "Hợp nhất",
+"id": "Gabungan",
+"ar": "مجمّع"
 },
 "오늘 핵심": {
 "en": "Today's key issues",
 "ja": "今日の注目",
 "zh-hans": "今日要点",
 "zh-hant": "今日要點",
-"fr": "L’essentiel du jour"
+"fr": "L’essentiel du jour",
+"de": "Heute wichtig",
+"vi": "Điểm chính hôm nay",
+"id": "Isu utama hari ini",
+"ar": "أهم قضايا اليوم"
 },
 "시세": {
 "en": "Quotes",
 "ja": "相場",
 "zh-hans": "行情",
 "zh-hant": "行情",
-"fr": "Cours"
+"fr": "Cours",
+"de": "Kurse",
+"vi": "Giá",
+"id": "Harga",
+"ar": "الأسعار"
 },
 "브리핑": {
 "en": "Briefings",
 "ja": "ブリーフィング",
 "zh-hans": "简报",
 "zh-hant": "簡報",
-"fr": "Points de marché"
+"fr": "Points de marché",
+"de": "Briefings",
+"vi": "Bản tin",
+"id": "Ringkasan",
+"ar": "الموجزات"
 },
 "속보": {
 "en": "Breaking news",
 "ja": "速報",
 "zh-hans": "快讯",
 "zh-hant": "快訊",
-"fr": "Flash info"
+"fr": "Flash info",
+"de": "Eilmeldungen",
+"vi": "Tin nóng",
+"id": "Berita terkini",
+"ar": "أخبار عاجلة"
 },
 "추세 판단": {
 "en": "Trend signals",
 "ja": "トレンド判定",
 "zh-hans": "趋势判断",
 "zh-hant": "趨勢判斷",
-"fr": "Signaux de tendance"
+"fr": "Signaux de tendance",
+"de": "Trendsignale",
+"vi": "Tín hiệu xu hướng",
+"id": "Sinyal tren",
+"ar": "إشارات الاتجاه"
 },
 "소개": {
 "en": "About",
 "ja": "紹介",
 "zh-hans": "简介",
 "zh-hant": "簡介",
-"fr": "À propos"
+"fr": "À propos",
+"de": "Über uns",
+"vi": "Giới thiệu",
+"id": "Tentang",
+"ar": "من نحن"
 },
 "성향 테스트": {
 "en": "Style quiz",
 "ja": "スタイル診断",
 "zh-hans": "风格测试",
 "zh-hant": "風格測試",
-"fr": "Quiz de style"
+"fr": "Quiz de style",
+"de": "Stil-Test",
+"vi": "Bài kiểm tra phong cách",
+"id": "Kuis gaya",
+"ar": "اختبار الأسلوب"
 },
 "그룹 스터디": {
 "en": "Group study",
 "ja": "グループ勉強会",
 "zh-hans": "学习小组",
 "zh-hant": "學習小組",
-"fr": "Groupe d’étude"
+"fr": "Groupe d’étude",
+"de": "Gruppenstudium",
+"vi": "Nhóm học",
+"id": "Studi kelompok",
+"ar": "دراسة جماعية"
 },
 "아카이브": {
 "en": "Archive",
 "ja": "アーカイブ",
 "zh-hans": "存档",
 "zh-hant": "存檔",
-"fr": "Archives"
+"fr": "Archives",
+"de": "Archiv",
+"vi": "Lưu trữ",
+"id": "Arsip",
+"ar": "الأرشيف"
 },
 "커리큘럼": {
 "en": "Curriculum",
 "ja": "カリキュラム",
 "zh-hans": "课程",
 "zh-hant": "課程",
-"fr": "Programme"
+"fr": "Programme",
+"de": "Lehrplan",
+"vi": "Giáo trình",
+"id": "Kurikulum",
+"ar": "المنهج"
 },
 "오픈채팅": {
 "en": "Open chat",
 "ja": "オープンチャット",
 "zh-hans": "开放聊天室",
 "zh-hant": "開放聊天室",
-"fr": "Chat ouvert"
+"fr": "Chat ouvert",
+"de": "Offener Chat",
+"vi": "Nhóm chat mở",
+"id": "Obrolan terbuka",
+"ar": "الدردشة المفتوحة"
 },
 "블로그": {
 "en": "Blog",
 "ja": "ブログ",
 "zh-hans": "博客",
 "zh-hant": "部落格",
-"fr": "Blog"
+"fr": "Blog",
+"de": "Blog",
+"vi": "Blog",
+"id": "Blog",
+"ar": "المدوّنة"
 },
 "📲 앱 설치": {
 "en": "📲 Install app",
 "ja": "📲 アプリをインストール",
 "zh-hans": "📲 安装应用",
 "zh-hant": "📲 安裝應用",
-"fr": "📲 Installer l’app"
+"fr": "📲 Installer l’app",
+"de": "📲 App installieren",
+"vi": "📲 Cài ứng dụng",
+"id": "📲 Pasang aplikasi",
+"ar": "📲 تثبيت التطبيق"
 },
 "🔔 알림 받기": {
 "en": "🔔 Enable alerts",
 "ja": "🔔 通知を受け取る",
 "zh-hans": "🔔 接收通知",
 "zh-hant": "🔔 接收通知",
-"fr": "🔔 Activer les alertes"
+"fr": "🔔 Activer les alertes",
+"de": "🔔 Benachrichtigungen aktivieren",
+"vi": "🔔 Bật thông báo",
+"id": "🔔 Aktifkan notifikasi",
+"ar": "🔔 تفعيل التنبيهات"
 },
 "섹션 바로가기": {
 "en": "Section shortcuts",
 "ja": "セクションへ移動",
 "zh-hans": "版块导航",
 "zh-hant": "版塊導航",
-"fr": "Accès aux sections"
+"fr": "Accès aux sections",
+"de": "Direkt zu Abschnitten",
+"vi": "Đi nhanh tới mục",
+"id": "Pintasan bagian",
+"ar": "اختصارات الأقسام"
 },
 "언어 선택": {
 "en": "Language",
 "ja": "言語",
 "zh-hans": "语言",
 "zh-hant": "語言",
-"fr": "Langue"
+"fr": "Langue",
+"de": "Sprache",
+"vi": "Ngôn ngữ",
+"id": "Bahasa",
+"ar": "اللغة"
 },
 "카카오톡 오픈채팅 (새 창)": {
 "en": "KakaoTalk open chat (new window)",
 "ja": "カカオトーク・オープンチャット（新しいウィンドウ）",
 "zh-hans": "KakaoTalk 开放聊天室（新窗口）",
 "zh-hant": "KakaoTalk 開放聊天室（新視窗）",
-"fr": "Chat ouvert KakaoTalk (nouvelle fenêtre)"
+"fr": "Chat ouvert KakaoTalk (nouvelle fenêtre)",
+"de": "KakaoTalk Offener Chat (neues Fenster)",
+"vi": "Nhóm chat mở KakaoTalk (cửa sổ mới)",
+"id": "Obrolan terbuka KakaoTalk (jendela baru)",
+"ar": "دردشة KakaoTalk المفتوحة (نافذة جديدة)"
 },
 "모바일 주요 메뉴": {
 "en": "Main menu",
 "ja": "メインメニュー",
 "zh-hans": "主菜单",
 "zh-hant": "主選單",
-"fr": "Menu principal"
+"fr": "Menu principal",
+"de": "Hauptmenü",
+"vi": "Menu chính",
+"id": "Menu utama",
+"ar": "القائمة الرئيسية"
 },
 "시황": {
 "en": "Markets",
 "ja": "市況",
 "zh-hans": "市况",
 "zh-hant": "市況",
-"fr": "Marchés"
+"fr": "Marchés",
+"de": "Märkte",
+"vi": "Thị trường",
+"id": "Pasar",
+"ar": "الأسواق"
 },
 "리서치": {
 "en": "Research",
 "ja": "リサーチ",
 "zh-hans": "研究",
 "zh-hant": "研究",
-"fr": "Recherche"
+"fr": "Recherche",
+"de": "Research",
+"vi": "Nghiên cứu",
+"id": "Riset",
+"ar": "الأبحاث"
 },
 "스터디": {
 "en": "Study",
 "ja": "勉強会",
 "zh-hans": "学习",
 "zh-hant": "學習",
-"fr": "Étude"
+"fr": "Étude",
+"de": "Studium",
+"vi": "Học tập",
+"id": "Studi",
+"ar": "الدراسة"
 },
 "TRL 트렌드 리서치 랩 · 시황 · 리서치 · 추세추종": {
 "en": "Trend Research Lab · Markets · Research · Trend following",
 "ja": "TRL トレンド・リサーチ・ラボ · 市況 · リサーチ · トレンドフォロー",
 "zh-hans": "TRL 趋势研究实验室 · 市况 · 研究 · 趋势跟踪",
 "zh-hant": "TRL 趨勢研究實驗室 · 市況 · 研究 · 趨勢跟蹤",
-"fr": "Trend Research Lab · Marchés · Recherche · Suivi de tendance"
+"fr": "Trend Research Lab · Marchés · Recherche · Suivi de tendance",
+"de": "Trend Research Lab · Märkte · Research · Trendfolge",
+"vi": "Trend Research Lab · Thị trường · Nghiên cứu · Theo xu hướng",
+"id": "Trend Research Lab · Pasar · Riset · Mengikuti tren",
+"ar": "Trend Research Lab · الأسواق · الأبحاث · تتبّع الاتجاه"
 },
 "오늘 시장을": {
 "en": "Today's markets,",
@@ -235,35 +359,55 @@ window.TRL_UI = {
 "ja": "数字で確かめる",
 "zh-hans": "用数字来确认",
 "zh-hant": "用數字來確認",
-"fr": "vérifiés par les chiffres"
+"fr": "vérifiés par les chiffres",
+"de": "mit Zahlen geprüft",
+"vi": "kiểm chứng bằng số liệu",
+"id": "dicek dengan angka",
+"ar": "نتحقق منه بالأرقام"
 },
 "실시간 시세·속보·증권사 시황·추세 판단을 한 화면에서.": {
 "en": "Live quotes, breaking news, broker notes and trend signals in one place.",
 "ja": "リアルタイム相場・速報・証券会社の市況・トレンド判定をひとつの画面で。",
 "zh-hans": "实时行情、快讯、券商市况与趋势判断，一屏掌握。",
 "zh-hant": "實時行情、快訊、券商市況與趨勢判斷，一屏掌握。",
-"fr": "Cours en direct, flash info, notes de courtiers et signaux de tendance au même endroit."
+"fr": "Cours en direct, flash info, notes de courtiers et signaux de tendance au même endroit.",
+"de": "Live-Kurse, Eilmeldungen, Broker-Kommentare und Trendsignale an einem Ort.",
+"vi": "Giá trực tiếp, tin nóng, nhận định của công ty chứng khoán và tín hiệu xu hướng trên một màn hình.",
+"id": "Harga langsung, berita terkini, catatan sekuritas, dan sinyal tren dalam satu layar.",
+"ar": "أسعار مباشرة وأخبار عاجلة وتعليقات شركات الوساطة وإشارات الاتجاه في مكان واحد."
 },
 "의견보다 사실과 수치, 예측보다 흐름 확인.": {
 "en": "Facts and figures over opinions. Confirm the trend instead of predicting it.",
 "ja": "意見より事実と数字、予測より流れの確認。",
 "zh-hans": "事实与数据优先于观点，确认趋势而非预测。",
 "zh-hant": "事實與資料優先於觀點，確認趨勢而非預測。",
-"fr": "Des faits et des chiffres plutôt que des opinions. Confirmer la tendance plutôt que la prédire."
+"fr": "Des faits et des chiffres plutôt que des opinions. Confirmer la tendance plutôt que la prédire.",
+"de": "Fakten und Zahlen statt Meinungen. Den Trend bestätigen statt vorhersagen.",
+"vi": "Sự kiện và số liệu thay vì ý kiến. Xác nhận xu hướng thay vì dự đoán.",
+"id": "Fakta dan angka, bukan opini. Pastikan tren, bukan menebaknya.",
+"ar": "الحقائق والأرقام بدل الآراء. نتأكد من الاتجاه بدل التنبؤ به."
 },
 "오늘 시황 보기": {
 "en": "Today's market",
 "ja": "今日の市況を見る",
 "zh-hans": "查看今日市况",
 "zh-hant": "檢視今日市況",
-"fr": "Marchés du jour"
+"fr": "Marchés du jour",
+"de": "Heutige Marktlage",
+"vi": "Thị trường hôm nay",
+"id": "Pasar hari ini",
+"ar": "سوق اليوم"
 },
 "투자 스타일 테스트": {
 "en": "Style quiz",
 "ja": "投資スタイル診断",
 "zh-hans": "投资风格测试",
 "zh-hant": "投資風格測試",
-"fr": "Quiz de style"
+"fr": "Quiz de style",
+"de": "Stil-Test",
+"vi": "Bài kiểm tra phong cách",
+"id": "Kuis gaya",
+"ar": "اختبار الأسلوب"
 },
 "Market Pulse — 지금 시장 요약": {
 "en": "Market Pulse — market summary",
@@ -281,224 +425,352 @@ window.TRL_UI = {
 "ja": "{0} KST 時点 · {1}秒前",
 "zh-hans": "截至 {0} KST · {1}秒前",
 "zh-hant": "截至 {0} KST · {1}秒前",
-"fr": "À {0} KST · il y a {1} s"
+"fr": "À {0} KST · il y a {1} s",
+"de": "Stand {0} KST · vor {1} s",
+"vi": "Lúc {0} KST · {1} giây trước",
+"id": "Per {0} KST · {1} detik lalu",
+"ar": "حتى {0} بتوقيت كوريا · قبل {1} ث"
 },
 "{0} KST 기준 · {1}분 전": {
 "en": "As of {0} KST · {1} min ago",
 "ja": "{0} KST 時点 · {1}分前",
 "zh-hans": "截至 {0} KST · {1}分钟前",
 "zh-hant": "截至 {0} KST · {1}分鐘前",
-"fr": "À {0} KST · il y a {1} min"
+"fr": "À {0} KST · il y a {1} min",
+"de": "Stand {0} KST · vor {1} Min.",
+"vi": "Lúc {0} KST · {1} phút trước",
+"id": "Per {0} KST · {1} menit lalu",
+"ar": "حتى {0} بتوقيت كوريا · قبل {1} د"
 },
 "시세 불러오는 중": {
 "en": "Loading quotes",
 "ja": "相場を読み込み中",
 "zh-hans": "正在加载行情",
 "zh-hant": "正在載入行情",
-"fr": "Chargement des cours"
+"fr": "Chargement des cours",
+"de": "Kurse werden geladen",
+"vi": "Đang tải giá",
+"id": "Memuat harga",
+"ar": "جارٍ تحميل الأسعار"
 },
 "🇰🇷 한국": {
 "en": "🇰🇷 Korea",
 "ja": "🇰🇷 韓国",
 "zh-hans": "🇰🇷 韩国",
 "zh-hant": "🇰🇷 韓國",
-"fr": "🇰🇷 Corée"
+"fr": "🇰🇷 Corée",
+"de": "🇰🇷 Korea",
+"vi": "🇰🇷 Hàn Quốc",
+"id": "🇰🇷 Korea",
+"ar": "🇰🇷 كوريا"
 },
 "🇺🇸 미국": {
 "en": "🇺🇸 U.S.",
 "ja": "🇺🇸 米国",
 "zh-hans": "🇺🇸 美国",
 "zh-hant": "🇺🇸 美國",
-"fr": "🇺🇸 États-Unis"
+"fr": "🇺🇸 États-Unis",
+"de": "🇺🇸 USA",
+"vi": "🇺🇸 Mỹ",
+"id": "🇺🇸 AS",
+"ar": "🇺🇸 الولايات المتحدة"
 },
 "🌐 Macro": {
 "en": "🌐 Macro",
 "ja": "🌐 マクロ",
 "zh-hans": "🌐 宏观",
 "zh-hant": "🌐 宏觀",
-"fr": "🌐 Macro"
+"fr": "🌐 Macro",
+"de": "🌐 Makro",
+"vi": "🌐 Vĩ mô",
+"id": "🌐 Makro",
+"ar": "🌐 الاقتصاد الكلي"
 },
 "주말 휴장": {
 "en": "Closed (weekend)",
 "ja": "週末休場",
 "zh-hans": "周末休市",
 "zh-hant": "週末休市",
-"fr": "Fermé (week-end)"
+"fr": "Fermé (week-end)",
+"de": "Geschlossen (Wochenende)",
+"vi": "Nghỉ (cuối tuần)",
+"id": "Tutup (akhir pekan)",
+"ar": "مغلق (عطلة نهاية الأسبوع)"
 },
 "휴장": {
 "en": "Closed",
 "ja": "休場",
 "zh-hans": "休市",
 "zh-hant": "休市",
-"fr": "Fermé"
+"fr": "Fermé",
+"de": "Geschlossen",
+"vi": "Nghỉ giao dịch",
+"id": "Tutup",
+"ar": "مغلق"
 },
 "정규장 장중": {
 "en": "Regular session open",
 "ja": "通常取引中",
 "zh-hans": "常规交易中",
 "zh-hant": "常規交易中",
-"fr": "Séance régulière en cours"
+"fr": "Séance régulière en cours",
+"de": "Reguläre Sitzung läuft",
+"vi": "Phiên chính đang mở",
+"id": "Sesi reguler berjalan",
+"ar": "الجلسة الاعتيادية مفتوحة"
 },
 "NXT 프리마켓": {
 "en": "NXT pre-market",
 "ja": "NXT プレマーケット",
 "zh-hans": "NXT 盘前交易",
 "zh-hant": "NXT 盤前交易",
-"fr": "Préouverture NXT"
+"fr": "Préouverture NXT",
+"de": "NXT-Vorbörse",
+"vi": "NXT trước giờ",
+"id": "Pra-pasar NXT",
+"ar": "ما قبل افتتاح NXT"
 },
 "정규장 마감 · NXT 애프터": {
 "en": "Regular session closed · NXT after-hours",
 "ja": "通常取引終了 · NXT アフター",
 "zh-hans": "常规交易收盘 · NXT 盘后",
 "zh-hant": "常規交易收盤 · NXT 盤後",
-"fr": "Séance close · après-Bourse NXT"
+"fr": "Séance close · après-Bourse NXT",
+"de": "Reguläre Sitzung beendet · NXT-Nachbörse",
+"vi": "Phiên chính đã đóng · NXT sau giờ",
+"id": "Sesi reguler ditutup · Pasca-pasar NXT",
+"ar": "انتهت الجلسة الاعتيادية · ما بعد الإغلاق في NXT"
 },
 "장 시작 전": {
 "en": "Before the open",
 "ja": "取引開始前",
 "zh-hans": "开盘前",
 "zh-hant": "開盤前",
-"fr": "Avant l’ouverture"
+"fr": "Avant l’ouverture",
+"de": "Vor Handelsbeginn",
+"vi": "Trước giờ mở cửa",
+"id": "Sebelum pembukaan",
+"ar": "قبل الافتتاح"
 },
 "장 마감": {
 "en": "Closed",
 "ja": "取引終了",
 "zh-hans": "已收盘",
 "zh-hant": "已收盤",
-"fr": "Clôturé"
+"fr": "Clôturé",
+"de": "Handelsschluss",
+"vi": "Đã đóng cửa",
+"id": "Ditutup",
+"ar": "الإغلاق"
 },
 "프리마켓": {
 "en": "Pre-market",
 "ja": "プレマーケット",
 "zh-hans": "盘前交易",
 "zh-hant": "盤前交易",
-"fr": "Préouverture"
+"fr": "Préouverture",
+"de": "Vorbörse",
+"vi": "Trước giờ",
+"id": "Pra-pasar",
+"ar": "ما قبل الافتتاح"
 },
 "애프터마켓": {
 "en": "After-hours",
 "ja": "アフターマーケット",
 "zh-hans": "盘后交易",
 "zh-hant": "盤後交易",
-"fr": "Après-Bourse"
+"fr": "Après-Bourse",
+"de": "Nachbörse",
+"vi": "Sau giờ",
+"id": "Pasca-pasar",
+"ar": "ما بعد الإغلاق"
 },
 "넥장 거래 없음": {
 "en": "No NXT trades",
 "ja": "NXT取引なし",
 "zh-hans": "NXT无成交",
 "zh-hant": "NXT無成交",
-"fr": "Pas d’échanges NXT"
+"fr": "Pas d’échanges NXT",
+"de": "Kein NXT-Handel",
+"vi": "Không có giao dịch NXT",
+"id": "Tidak ada perdagangan NXT",
+"ar": "لا تداول في NXT"
 },
 "넥장 거래 없음(=KRX)": {
 "en": "No NXT trades (= KRX)",
 "ja": "NXT取引なし(=KRX)",
 "zh-hans": "NXT无成交(=KRX)",
 "zh-hant": "NXT無成交(=KRX)",
-"fr": "Pas d’échanges NXT (= KRX)"
+"fr": "Pas d’échanges NXT (= KRX)",
+"de": "Kein NXT-Handel (= KRX)",
+"vi": "Không có giao dịch NXT (= KRX)",
+"id": "Tidak ada perdagangan NXT (= KRX)",
+"ar": "لا تداول في NXT (= KRX)"
 },
 "애프터마켓 마지막 체결": {
 "en": "Last after-hours trade",
 "ja": "アフターマーケット最終約定",
 "zh-hans": "盘后最后成交",
 "zh-hant": "盤後最後成交",
-"fr": "Dernier cours après-Bourse"
+"fr": "Dernier cours après-Bourse",
+"de": "Letzter Nachbörsen-Handel",
+"vi": "Lệnh khớp cuối sau giờ",
+"id": "Transaksi terakhir pasca-pasar",
+"ar": "آخر صفقة بعد الإغلاق"
 },
 "정규장 종가 대비": {
 "en": "vs. regular close",
 "ja": "通常取引終値比",
 "zh-hans": "较常规交易收盘价",
 "zh-hant": "較常規交易收盤價",
-"fr": "vs clôture séance régulière"
+"fr": "vs clôture séance régulière",
+"de": "ggü. regulärem Schluss",
+"vi": "so với giá đóng cửa phiên chính",
+"id": "vs penutupan reguler",
+"ar": "مقارنة بالإغلاق الاعتيادي"
 },
 "정규장 종가": {
 "en": "Regular close",
 "ja": "通常取引終値",
 "zh-hans": "常规交易收盘价",
 "zh-hant": "常規交易收盤價",
-"fr": "Clôture séance régulière"
+"fr": "Clôture séance régulière",
+"de": "Regulärer Schluss",
+"vi": "Giá đóng cửa phiên chính",
+"id": "Penutupan reguler",
+"ar": "الإغلاق الاعتيادي"
 },
 "전일 정규장 종가": {
 "en": "Previous regular close",
 "ja": "前日通常取引終値",
 "zh-hans": "前一日常规交易收盘价",
 "zh-hant": "前一日常規交易收盤價",
-"fr": "Clôture régulière de la veille"
+"fr": "Clôture régulière de la veille",
+"de": "Vortägiger regulärer Schluss",
+"vi": "Giá đóng cửa phiên chính hôm trước",
+"id": "Penutupan reguler sebelumnya",
+"ar": "الإغلاق الاعتيادي السابق"
 },
 "전일 종가": {
 "en": "Previous close",
 "ja": "前日終値",
 "zh-hans": "前一日收盘价",
 "zh-hant": "前一日收盤價",
-"fr": "Clôture de la veille"
+"fr": "Clôture de la veille",
+"de": "Vortagesschluss",
+"vi": "Giá đóng cửa hôm trước",
+"id": "Penutupan sebelumnya",
+"ar": "الإغلاق السابق"
 },
 "전일 정산가": {
 "en": "Previous settlement",
 "ja": "前日清算値",
 "zh-hans": "前一日结算价",
 "zh-hant": "前一日結算價",
-"fr": "Règlement de la veille"
+"fr": "Règlement de la veille",
+"de": "Vortägiger Abrechnungskurs",
+"vi": "Giá thanh toán hôm trước",
+"id": "Harga penyelesaian sebelumnya",
+"ar": "سعر التسوية السابق"
 },
 "CME 선물": {
 "en": "CME futures",
 "ja": "CME先物",
 "zh-hans": "CME期货",
 "zh-hant": "CME期貨",
-"fr": "Contrats à terme CME"
+"fr": "Contrats à terme CME",
+"de": "CME-Futures",
+"vi": "Hợp đồng tương lai CME",
+"id": "Kontrak berjangka CME",
+"ar": "عقود CME الآجلة"
 },
 "거의 24시간 거래 · 현재가는 위 줄": {
 "en": "Trades almost 24 hours · current price on the line above",
 "ja": "ほぼ24時間取引 · 現在値は上の行",
 "zh-hans": "几乎24小时交易 · 现价见上一行",
 "zh-hant": "幾乎24小時交易 · 現價見上一行",
-"fr": "Cotation quasi 24 h · cours actuel sur la ligne ci-dessus"
+"fr": "Cotation quasi 24 h · cours actuel sur la ligne ci-dessus",
+"de": "Fast rund um die Uhr gehandelt · aktueller Kurs in der Zeile oben",
+"vi": "Giao dịch gần 24 giờ · giá hiện tại ở dòng trên",
+"id": "Diperdagangkan hampir 24 jam · harga saat ini di baris atas",
+"ar": "تُتداول على مدار 24 ساعة تقريبًا · السعر الحالي في السطر أعلاه"
 },
 "정규장 진행 중": {
 "en": "Regular session in progress",
 "ja": "通常取引中",
 "zh-hans": "常规交易进行中",
 "zh-hant": "常規交易進行中",
-"fr": "Séance régulière en cours"
+"fr": "Séance régulière en cours",
+"de": "Reguläre Sitzung läuft",
+"vi": "Phiên chính đang diễn ra",
+"id": "Sesi reguler berlangsung",
+"ar": "الجلسة الاعتيادية جارية"
 },
 "거래 없음": {
 "en": "No trades",
 "ja": "取引なし",
 "zh-hans": "无成交",
 "zh-hant": "無成交",
-"fr": "Aucun échange"
+"fr": "Aucun échange",
+"de": "Kein Handel",
+"vi": "Không có giao dịch",
+"id": "Tidak ada transaksi",
+"ar": "لا صفقات"
 },
 "시간외": {
 "en": "Extended hours",
 "ja": "時間外",
 "zh-hans": "盘外交易",
 "zh-hant": "盤外交易",
-"fr": "Hors séance"
+"fr": "Hors séance",
+"de": "Außerbörslich",
+"vi": "Ngoài giờ",
+"id": "Di luar jam",
+"ar": "خارج الجلسة"
 },
 "실시간 시세 전체 →": {
 "en": "All live quotes →",
 "ja": "リアルタイム相場をすべて見る →",
 "zh-hans": "查看全部实时行情 →",
 "zh-hant": "檢視全部實時行情 →",
-"fr": "Tous les cours en direct →"
+"fr": "Tous les cours en direct →",
+"de": "Alle Live-Kurse →",
+"vi": "Tất cả giá trực tiếp →",
+"id": "Semua harga langsung →",
+"ar": "كل الأسعار المباشرة ←"
 },
 "불러오는 중": {
 "en": "Loading",
 "ja": "読み込み中",
 "zh-hans": "加载中",
 "zh-hant": "載入中",
-"fr": "Chargement"
+"fr": "Chargement",
+"de": "Wird geladen",
+"vi": "Đang tải",
+"id": "Memuat",
+"ar": "جارٍ التحميل"
 },
 "불러오는 중…": {
 "en": "Loading…",
 "ja": "読み込み中…",
 "zh-hans": "加载中…",
 "zh-hant": "載入中…",
-"fr": "Chargement…"
+"fr": "Chargement…",
+"de": "Wird geladen…",
+"vi": "Đang tải…",
+"id": "Memuat…",
+"ar": "جارٍ التحميل…"
 },
 "다음 그룹 스터디": {
 "en": "Next group study",
 "ja": "次回のグループ勉強会",
 "zh-hans": "下一次学习小组",
 "zh-hant": "下一次學習小組",
-"fr": "Prochain groupe d’étude"
+"fr": "Prochain groupe d’étude",
+"de": "Nächstes Gruppenstudium",
+"vi": "Buổi học nhóm tiếp theo",
+"id": "Studi kelompok berikutnya",
+"ar": "الدراسة الجماعية القادمة"
 },
 "오늘 시장 · 시황": {
 "en": "Today's markets",
@@ -516,168 +788,264 @@ window.TRL_UI = {
 "ja": "今日の注目 → リアルタイム相場 → 速報の順に確認します。",
 "zh-hans": "按今日要点 → 实时行情 → 快讯的顺序查看。",
 "zh-hant": "按今日要點 → 實時行情 → 快訊的順序檢視。",
-"fr": "Dans l’ordre : l’essentiel du jour → cours en direct → flash info."
+"fr": "Dans l’ordre : l’essentiel du jour → cours en direct → flash info.",
+"de": "Reihenfolge: wichtige Themen → Live-Kurse → Eilmeldungen.",
+"vi": "Xem theo thứ tự: điểm chính → giá trực tiếp → tin nóng.",
+"id": "Urutan: isu utama → harga langsung → berita terkini.",
+"ar": "بالترتيب: أهم القضايا ← الأسعار المباشرة ← الأخبار العاجلة."
 },
 "리서치 · 추세 판단": {
 "en": "Research · Trend signals",
 "ja": "リサーチ · トレンド判定",
 "zh-hans": "研究 · 趋势判断",
 "zh-hant": "研究 · 趨勢判斷",
-"fr": "Recherche · Signaux de tendance"
+"fr": "Recherche · Signaux de tendance",
+"de": "Research · Trendsignale",
+"vi": "Nghiên cứu · Tín hiệu xu hướng",
+"id": "Riset · Sinyal tren",
+"ar": "الأبحاث · إشارات الاتجاه"
 },
 "추세 판단 차트, 이번 주 일정, 실적·IPO, 우리가 보는 기준.": {
 "en": "Trend charts, this week's calendar, earnings and IPOs, and the rules we follow.",
 "ja": "トレンド判定チャート、今週の日程、決算・IPO、私たちの判断基準。",
 "zh-hans": "趋势判断图表、本周日程、财报与IPO，以及我们的判断标准。",
 "zh-hant": "趨勢判斷圖表、本週日程、財報與IPO，以及我們的判斷標準。",
-"fr": "Graphiques de tendance, calendrier de la semaine, résultats et IPO, et nos critères."
+"fr": "Graphiques de tendance, calendrier de la semaine, résultats et IPO, et nos critères.",
+"de": "Trendcharts, Termine dieser Woche, Quartalszahlen und IPOs sowie unsere Regeln.",
+"vi": "Biểu đồ xu hướng, lịch tuần này, báo cáo lợi nhuận, IPO và các nguyên tắc chúng tôi dùng.",
+"id": "Grafik tren, jadwal pekan ini, laporan laba dan IPO, serta aturan yang kami pakai.",
+"ar": "رسوم الاتجاه وجدول هذا الأسبوع والنتائج والاكتتابات والقواعد التي نتبعها."
 },
 "테스트 · 그룹 스터디 · 아카이브": {
 "en": "Quiz · Group study · Archive",
 "ja": "診断 · グループ勉強会 · アーカイブ",
 "zh-hans": "测试 · 学习小组 · 存档",
 "zh-hant": "測試 · 學習小組 · 存檔",
-"fr": "Quiz · Groupe d’étude · Archives"
+"fr": "Quiz · Groupe d’étude · Archives",
+"de": "Test · Gruppenstudium · Archiv",
+"vi": "Bài kiểm tra · Nhóm học · Lưu trữ",
+"id": "Kuis · Studi kelompok · Arsip",
+"ar": "الاختبار · الدراسة الجماعية · الأرشيف"
 },
 "나의 투자 스타일을 점검하고, 오프라인 그룹 스터디 기록을 봅니다.": {
 "en": "Check your investing style and browse our in-person group study records.",
 "ja": "自分の投資スタイルを点検し、オフライン勉強会の記録を見ます。",
 "zh-hans": "检查自己的投资风格，浏览线下学习小组记录。",
 "zh-hant": "檢查自己的投資風格，瀏覽線下學習小組記錄。",
-"fr": "Évaluez votre style d’investissement et parcourez les comptes rendus de nos séances en présentiel."
+"fr": "Évaluez votre style d’investissement et parcourez les comptes rendus de nos séances en présentiel.",
+"de": "Prüfen Sie Ihren Anlagestil und sehen Sie die Protokolle unserer Präsenz-Gruppenstudien.",
+"vi": "Kiểm tra phong cách đầu tư và xem lại các buổi học nhóm trực tiếp.",
+"id": "Cek gaya investasi Anda dan lihat catatan studi kelompok tatap muka.",
+"ar": "تعرّف على أسلوبك الاستثماري وتصفّح سجلات دراستنا الجماعية الحضورية."
 },
 "📌 오늘 핵심": {
 "en": "📌 Today's key issues",
 "ja": "📌 今日の注目",
 "zh-hans": "📌 今日要点",
 "zh-hant": "📌 今日要點",
-"fr": "📌 L’essentiel du jour"
+"fr": "📌 L’essentiel du jour",
+"de": "📌 Heute wichtig",
+"vi": "📌 Điểm chính hôm nay",
+"id": "📌 Isu utama hari ini",
+"ar": "📌 أهم قضايا اليوم"
 },
 "주요 이슈 · 운영자 정리": {
 "en": "Key issues · curated by the operator",
 "ja": "主要イシュー · 運営者まとめ",
 "zh-hans": "主要议题 · 运营者整理",
 "zh-hant": "主要議題 · 運營者整理",
-"fr": "Sujets clés · sélection de l’éditeur"
+"fr": "Sujets clés · sélection de l’éditeur",
+"de": "Wichtige Themen · vom Betreiber zusammengestellt",
+"vi": "Vấn đề chính · do người vận hành tổng hợp",
+"id": "Isu utama · dirangkum operator",
+"ar": "أهم القضايا · من إعداد المشرف"
 },
 "{0}-{1}-{2} {3} 정리": {
 "en": "Updated {0}-{1}-{2} {3}",
 "ja": "{0}-{1}-{2} {3} 更新",
 "zh-hans": "{0}-{1}-{2} {3} 整理",
 "zh-hant": "{0}-{1}-{2} {3} 整理",
-"fr": "Mis à jour le {0}-{1}-{2} {3}"
+"fr": "Mis à jour le {0}-{1}-{2} {3}",
+"de": "Aktualisiert {0}-{1}-{2} {3}",
+"vi": "Cập nhật {0}-{1}-{2} {3}",
+"id": "Diperbarui {0}-{1}-{2} {3}",
+"ar": "تحديث {0}-{1}-{2} {3}"
 },
 "메인": {
 "en": "Main",
 "ja": "メイン",
 "zh-hans": "要闻",
 "zh-hant": "要聞",
-"fr": "À la une"
+"fr": "À la une",
+"de": "Start",
+"vi": "Trang chính",
+"id": "Utama",
+"ar": "الرئيسية"
 },
 "공시·보도에 나온 사실과 수치만 정리했습니다. 투자 권유가 아닙니다.": {
 "en": "Only facts and figures from filings and news reports. Not investment advice.",
 "ja": "開示・報道に出た事実と数字だけをまとめています。投資勧誘ではありません。",
 "zh-hans": "仅整理公告与报道中的事实和数据，不构成投资建议。",
 "zh-hant": "僅整理公告與報道中的事實和資料，不構成投資建議。",
-"fr": "Uniquement des faits et chiffres issus des publications et de la presse. Ce n’est pas un conseil en investissement."
+"fr": "Uniquement des faits et chiffres issus des publications et de la presse. Ce n’est pas un conseil en investissement.",
+"de": "Nur Fakten und Zahlen aus Meldungen und Berichten. Keine Anlageberatung.",
+"vi": "Chỉ tổng hợp sự kiện và số liệu từ công bố, báo chí. Không phải khuyến nghị đầu tư.",
+"id": "Hanya fakta dan angka dari keterbukaan informasi dan berita. Bukan saran investasi.",
+"ar": "حقائق وأرقام من الإفصاحات والأخبار فقط. ليست نصيحة استثمارية."
 },
 "더 보기 +{0}": {
 "en": "Show more +{0}",
 "ja": "もっと見る +{0}",
 "zh-hans": "查看更多 +{0}",
 "zh-hant": "檢視更多 +{0}",
-"fr": "Voir plus +{0}"
+"fr": "Voir plus +{0}",
+"de": "Mehr anzeigen +{0}",
+"vi": "Xem thêm +{0}",
+"id": "Lihat lagi +{0}",
+"ar": "عرض المزيد +{0}"
 },
 "더 보기": {
 "en": "Show more",
 "ja": "もっと見る",
 "zh-hans": "查看更多",
 "zh-hant": "檢視更多",
-"fr": "Voir plus"
+"fr": "Voir plus",
+"de": "Mehr anzeigen",
+"vi": "Xem thêm",
+"id": "Lihat lagi",
+"ar": "عرض المزيد"
 },
 "접기": {
 "en": "Show less",
 "ja": "閉じる",
 "zh-hans": "收起",
 "zh-hant": "收起",
-"fr": "Réduire"
+"fr": "Réduire",
+"de": "Weniger anzeigen",
+"vi": "Thu gọn",
+"id": "Tutup",
+"ar": "عرض أقل"
 },
 "펼쳐 보기 ▾": {
 "en": "Expand ▾",
 "ja": "展開する ▾",
 "zh-hans": "展开 ▾",
 "zh-hant": "展開 ▾",
-"fr": "Développer ▾"
+"fr": "Développer ▾",
+"de": "Aufklappen ▾",
+"vi": "Mở rộng ▾",
+"id": "Buka ▾",
+"ar": "توسيع ▾"
 },
 "실시간 시세": {
 "en": "Live quotes",
 "ja": "リアルタイム相場",
 "zh-hans": "实时行情",
 "zh-hant": "實時行情",
-"fr": "Cours en direct"
+"fr": "Cours en direct",
+"de": "Live-Kurse",
+"vi": "Giá trực tiếp",
+"id": "Harga langsung",
+"ar": "الأسعار المباشرة"
 },
 "칸마다 기준(전일 종가·{0}시간 전 등)을 숫자로 적습니다. 실시간 체결은 {1}초, 나머지는 {2}초마다 갱신.": {
 "en": "Each tile shows its baseline (previous close, {0} hours ago, etc.). Live trades refresh every {1}s, the rest every {2}s.",
 "ja": "各欄に基準（前日終値・{0}時間前など）を数字で示します。リアルタイム約定は{1}秒、その他は{2}秒ごとに更新。",
 "zh-hans": "每格都注明基准（前日收盘价、{0}小时前等）。实时成交每{1}秒更新，其余每{2}秒更新。",
 "zh-hant": "每格都註明基準（前日收盤價、{0}小時前等）。實時成交每{1}秒更新，其餘每{2}秒更新。",
-"fr": "Chaque case indique sa référence (clôture de la veille, il y a {0} h, etc.). Transactions en direct actualisées toutes les {1} s, le reste toutes les {2} s."
+"fr": "Chaque case indique sa référence (clôture de la veille, il y a {0} h, etc.). Transactions en direct actualisées toutes les {1} s, le reste toutes les {2} s.",
+"de": "Jede Kachel nennt ihre Basis (Vortagesschluss, vor {0} Std. usw.). Live-Trades alle {1} s, der Rest alle {2} s aktualisiert.",
+"vi": "Mỗi ô ghi rõ mốc so sánh (giá đóng cửa hôm trước, {0} giờ trước…). Giao dịch trực tiếp cập nhật mỗi {1} giây, phần còn lại mỗi {2} giây.",
+"id": "Tiap kotak mencantumkan acuannya (penutupan sebelumnya, {0} jam lalu, dll.). Transaksi langsung diperbarui tiap {1} detik, sisanya tiap {2} detik.",
+"ar": "كل خانة تذكر أساس المقارنة (الإغلاق السابق، قبل {0} ساعات، إلخ). الصفقات المباشرة تُحدَّث كل {1} ث، والباقي كل {2} ث."
 },
 "마지막 업데이트": {
 "en": "Last updated",
 "ja": "最終更新",
 "zh-hans": "最后更新",
 "zh-hant": "最後更新",
-"fr": "Dernière mise à jour"
+"fr": "Dernière mise à jour",
+"de": "Zuletzt aktualisiert",
+"vi": "Cập nhật lần cuối",
+"id": "Terakhir diperbarui",
+"ar": "آخر تحديث"
 },
 "({0}초 전)": {
 "en": "({0}s ago)",
 "ja": "（{0}秒前）",
 "zh-hans": "（{0}秒前）",
 "zh-hant": "（{0}秒前）",
-"fr": "(il y a {0} s)"
+"fr": "(il y a {0} s)",
+"de": "(vor {0} s)",
+"vi": "({0} giây trước)",
+"id": "({0} detik lalu)",
+"ar": "(قبل {0} ث)"
 },
 "({0}분 전)": {
 "en": "({0} min ago)",
 "ja": "（{0}分前）",
 "zh-hans": "（{0}分钟前）",
 "zh-hant": "（{0}分鐘前）",
-"fr": "(il y a {0} min)"
+"fr": "(il y a {0} min)",
+"de": "(vor {0} Min.)",
+"vi": "({0} phút trước)",
+"id": "({0} menit lalu)",
+"ar": "(قبل {0} د)"
 },
 "· 하이퍼리퀴드 {0}시간 선물 실시간": {
 "en": "· Hyperliquid {0}-hour futures, live",
 "ja": "· Hyperliquid {0}時間先物リアルタイム",
 "zh-hans": "· Hyperliquid {0}小时期货实时",
 "zh-hant": "· Hyperliquid {0}小時期貨實時",
-"fr": "· Contrats à terme Hyperliquid {0} h, en direct"
+"fr": "· Contrats à terme Hyperliquid {0} h, en direct",
+"de": "· Hyperliquid {0}-Stunden-Futures, live",
+"vi": "· Hợp đồng tương lai {0} giờ Hyperliquid, trực tiếp",
+"id": "· Kontrak berjangka {0} jam Hyperliquid, langsung",
+"ar": "· عقود Hyperliquid الآجلة على مدار {0} ساعة، مباشر"
 },
 "시세를 새로 받지 못했습니다": {
 "en": "Could not refresh quotes",
 "ja": "相場を更新できませんでした",
 "zh-hans": "未能刷新行情",
 "zh-hant": "未能重新整理行情",
-"fr": "Impossible d’actualiser les cours"
+"fr": "Impossible d’actualiser les cours",
+"de": "Kurse konnten nicht aktualisiert werden",
+"vi": "Không cập nhật được giá",
+"id": "Gagal memperbarui harga",
+"ar": "تعذّر تحديث الأسعار"
 },
 "· 마지막 업데이트": {
 "en": "· Last updated",
 "ja": "· 最終更新",
 "zh-hans": "· 最后更新",
 "zh-hant": "· 最後更新",
-"fr": "· Dernière mise à jour"
+"fr": "· Dernière mise à jour",
+"de": "· Zuletzt aktualisiert",
+"vi": "· Cập nhật lần cuối",
+"id": "· Terakhir diperbarui",
+"ar": "· آخر تحديث"
 },
 "값 표시 중": {
 "en": "values shown",
 "ja": "の値を表示中",
 "zh-hans": "的数值",
 "zh-hant": "的數值",
-"fr": "valeurs affichées"
+"fr": "valeurs affichées",
+"de": "Werte angezeigt",
+"vi": "đang hiển thị giá trị",
+"id": "nilai ditampilkan",
+"ar": "القيم المعروضة"
 },
 "시세를 불러오지 못했습니다. 잠시 후 다시 시도합니다.": {
 "en": "Could not load quotes. Retrying shortly.",
 "ja": "相場を読み込めませんでした。しばらくして再試行します。",
 "zh-hans": "未能加载行情，稍后将重试。",
 "zh-hant": "未能載入行情，稍後將重試。",
-"fr": "Impossible de charger les cours. Nouvel essai sous peu."
+"fr": "Impossible de charger les cours. Nouvel essai sous peu.",
+"de": "Kurse konnten nicht geladen werden. Neuer Versuch in Kürze.",
+"vi": "Không tải được giá. Sẽ thử lại sau ít phút.",
+"id": "Gagal memuat harga. Akan dicoba lagi sebentar lagi.",
+"ar": "تعذّر تحميل الأسعار. ستتم إعادة المحاولة قريبًا."
 },
 "현재 시장": {
 "en": "Market now",
@@ -706,91 +1074,143 @@ window.TRL_UI = {
 "ja": "KOSPI",
 "zh-hans": "KOSPI",
 "zh-hant": "KOSPI",
-"fr": "KOSPI"
+"fr": "KOSPI",
+"de": "KOSPI",
+"vi": "KOSPI",
+"id": "KOSPI",
+"ar": "KOSPI"
 },
 "코스피200": {
 "en": "KOSPI 200",
 "ja": "KOSPI200",
 "zh-hans": "KOSPI200",
 "zh-hant": "KOSPI200",
-"fr": "KOSPI 200"
+"fr": "KOSPI 200",
+"de": "KOSPI 200",
+"vi": "KOSPI 200",
+"id": "KOSPI 200",
+"ar": "KOSPI 200"
 },
 "나스닥100": {
 "en": "Nasdaq-100",
 "ja": "ナスダック100",
 "zh-hans": "纳斯达克100",
 "zh-hant": "納斯達克100",
-"fr": "Nasdaq-100"
+"fr": "Nasdaq-100",
+"de": "Nasdaq-100",
+"vi": "Nasdaq-100",
+"id": "Nasdaq-100",
+"ar": "Nasdaq-100"
 },
 "원/달러": {
 "en": "USD/KRW",
 "ja": "ウォン/ドル",
 "zh-hans": "韩元/美元",
 "zh-hant": "韓元/美元",
-"fr": "USD/KRW"
+"fr": "USD/KRW",
+"de": "USD/KRW",
+"vi": "USD/KRW",
+"id": "USD/KRW",
+"ar": "USD/KRW"
 },
 "WTI 원유": {
 "en": "WTI crude",
 "ja": "WTI原油",
 "zh-hans": "WTI原油",
 "zh-hant": "WTI原油",
-"fr": "Pétrole WTI"
+"fr": "Pétrole WTI",
+"de": "WTI-Rohöl",
+"vi": "Dầu thô WTI",
+"id": "Minyak mentah WTI",
+"ar": "خام WTI"
 },
 "미 10년물": {
 "en": "U.S. 10-year",
 "ja": "米10年債",
 "zh-hans": "美国10年期国债",
 "zh-hant": "美國10年期國債",
-"fr": "Taux US 10 ans"
+"fr": "Taux US 10 ans",
+"de": "US-10-Jahres-Rendite",
+"vi": "Lợi suất 10 năm Mỹ",
+"id": "Obligasi AS 10 tahun",
+"ar": "عائد السندات الأمريكية لأجل 10 سنوات"
 },
 "코스피·대형주·한국 ETF({0}시간 프록시 포함)": {
 "en": "KOSPI, large caps and Korea ETFs (incl. {0}-hour proxies)",
 "ja": "KOSPI・大型株・韓国ETF（{0}時間プロキシを含む）",
 "zh-hans": "KOSPI、大盘股与韩国ETF（含{0}小时代理指标）",
 "zh-hant": "KOSPI、大盤股與韓國ETF（含{0}小時代理指標）",
-"fr": "KOSPI, grandes capitalisations et ETF coréens (y compris indicateurs {0} h)"
+"fr": "KOSPI, grandes capitalisations et ETF coréens (y compris indicateurs {0} h)",
+"de": "KOSPI, Large Caps und Korea-ETFs (inkl. {0}-Stunden-Proxys)",
+"vi": "KOSPI, cổ phiếu vốn hóa lớn và ETF Hàn Quốc (gồm chỉ báo thay thế {0} giờ)",
+"id": "KOSPI, saham berkapitalisasi besar dan ETF Korea (termasuk proksi {0} jam)",
+"ar": "KOSPI والأسهم الكبرى وصناديق كوريا المتداولة (بما فيها مؤشرات بديلة على مدار {0} ساعة)"
 },
 "지수·반도체": {
 "en": "Indexes and chips",
 "ja": "指数・半導体",
 "zh-hans": "指数与半导体",
 "zh-hant": "指數與半導體",
-"fr": "Indices et semi-conducteurs"
+"fr": "Indices et semi-conducteurs",
+"de": "Indizes und Chips",
+"vi": "Chỉ số và bán dẫn",
+"id": "Indeks dan cip",
+"ar": "المؤشرات وأشباه الموصلات"
 },
 "환율·원자재·금리": {
 "en": "FX, commodities and rates",
 "ja": "為替・コモディティ・金利",
 "zh-hans": "汇率、大宗商品与利率",
 "zh-hant": "匯率、大宗商品與利率",
-"fr": "Change, matières premières et taux"
+"fr": "Change, matières premières et taux",
+"de": "Devisen, Rohstoffe und Zinsen",
+"vi": "Tỷ giá, hàng hóa và lãi suất",
+"id": "Valas, komoditas dan suku bunga",
+"ar": "العملات والسلع والفائدة"
 },
 "📊 출처 점수판": {
 "en": "📊 Source scoreboard",
 "ja": "📊 情報源スコア",
 "zh-hans": "📊 数据源评分",
 "zh-hant": "📊 資料來源評分",
-"fr": "📊 Tableau des sources"
+"fr": "📊 Tableau des sources",
+"de": "📊 Quellen-Rangliste",
+"vi": "📊 Bảng điểm nguồn dữ liệu",
+"id": "📊 Papan skor sumber",
+"ar": "📊 لوحة تقييم المصادر"
 },
 "— 어디 값을 먼저 쓰는지(성공률·일치율·응답 시간·신선도로 자동 조정)": {
 "en": "— which source we use first (auto-ranked by success rate, agreement, response time and freshness)",
 "ja": "— どの値を優先するか（成功率・一致率・応答時間・鮮度で自動調整）",
 "zh-hans": "— 优先采用哪个来源（按成功率、一致率、响应时间与新鲜度自动调整）",
 "zh-hant": "— 優先採用哪個來源（按成功率、一致率、響應時間與新鮮度自動調整）",
-"fr": "— la source utilisée en priorité (classement automatique selon le taux de réussite, la concordance, le temps de réponse et la fraîcheur)"
+"fr": "— la source utilisée en priorité (classement automatique selon le taux de réussite, la concordance, le temps de réponse et la fraîcheur)",
+"de": "— welche Quelle zuerst genutzt wird (automatisch nach Erfolgsquote, Übereinstimmung, Antwortzeit und Aktualität)",
+"vi": "— nguồn nào được dùng trước (tự điều chỉnh theo tỷ lệ thành công, độ khớp, thời gian phản hồi và độ mới)",
+"id": "— sumber mana yang dipakai lebih dulu (otomatis menurut tingkat keberhasilan, kecocokan, waktu respons dan kebaruan)",
+"ar": "— أي مصدر يُستخدم أولًا (ترتيب تلقائي حسب نسبة النجاح والتطابق وزمن الاستجابة والحداثة)"
 },
 "해외 지수": {
 "en": "Global indexes",
 "ja": "海外指数",
 "zh-hans": "海外指数",
 "zh-hant": "海外指數",
-"fr": "Indices mondiaux"
+"fr": "Indices mondiaux",
+"de": "Globale Indizes",
+"vi": "Chỉ số thế giới",
+"id": "Indeks global",
+"ar": "المؤشرات العالمية"
 },
 "정규장 시세({0}분 갱신) · 대만은 {1}시간 ETF": {
 "en": "Regular-session prices (updated every {0} min) · Taiwan via a {1}-hour ETF",
 "ja": "通常取引の相場（{0}分ごと更新）· 台湾は{1}時間ETF",
 "zh-hans": "常规交易时段行情（每{0}分钟更新）· 台湾为{1}小时ETF",
 "zh-hant": "常規交易時段行情（每{0}分鐘更新）· 臺灣為{1}小時ETF",
-"fr": "Cours de séance (mis à jour toutes les {0} min) · Taïwan via un ETF {1} h"
+"fr": "Cours de séance (mis à jour toutes les {0} min) · Taïwan via un ETF {1} h",
+"de": "Kurse der regulären Sitzung (alle {0} Min. aktualisiert) · Taiwan über einen {1}-Stunden-ETF",
+"vi": "Giá phiên chính (cập nhật mỗi {0} phút) · Đài Loan qua ETF {1} giờ",
+"id": "Harga sesi reguler (diperbarui tiap {0} menit) · Taiwan lewat ETF {1} jam",
+"ar": "أسعار الجلسة الاعتيادية (تحديث كل {0} دقائق) · تايوان عبر صندوق متداول على مدار {1} ساعة"
 },
 "📋 시장 브리핑": {
 "en": "📋 Market briefing",
@@ -808,35 +1228,55 @@ window.TRL_UI = {
 "ja": "速報 · 指数の反応",
 "zh-hans": "实时快讯 · 指数反应",
 "zh-hant": "實時快訊 · 指數反應",
-"fr": "Flash info · Réaction des indices"
+"fr": "Flash info · Réaction des indices",
+"de": "Eilmeldungen · Indexreaktion",
+"vi": "Tin nóng · Phản ứng chỉ số",
+"id": "Berita terkini · Reaksi indeks",
+"ar": "أخبار عاجلة · رد فعل المؤشرات"
 },
 "{0}분마다 갱신 · 속보를 누르면 {1}분봉 차트가 열립니다.": {
 "en": "Updated every {0} min · Tap a headline to open the {1}-minute chart.",
 "ja": "{0}分ごと更新 · 速報を押すと{1}分足チャートが開きます。",
 "zh-hans": "每{0}分钟更新 · 点击快讯可打开{1}分钟K线图。",
 "zh-hant": "每{0}分鐘更新 · 點選快訊可開啟{1}分鐘K線圖。",
-"fr": "Mise à jour toutes les {0} min · Touchez un titre pour ouvrir le graphique {1} min."
+"fr": "Mise à jour toutes les {0} min · Touchez un titre pour ouvrir le graphique {1} min.",
+"de": "Alle {0} Min. aktualisiert · Tippen Sie auf eine Meldung, um den {1}-Minuten-Chart zu öffnen.",
+"vi": "Cập nhật mỗi {0} phút · Chạm vào tin để mở biểu đồ nến {1} phút.",
+"id": "Diperbarui tiap {0} menit · Ketuk berita untuk membuka grafik {1} menit.",
+"ar": "تحديث كل {0} دقائق · اضغط على الخبر لفتح رسم {1} دقيقة."
 },
 "갱신 지연": {
 "en": "Update delayed",
 "ja": "更新遅延",
 "zh-hans": "更新延迟",
 "zh-hant": "更新延遲",
-"fr": "Mise à jour retardée"
+"fr": "Mise à jour retardée",
+"de": "Aktualisierung verzögert",
+"vi": "Cập nhật chậm",
+"id": "Pembaruan tertunda",
+"ar": "تأخر التحديث"
 },
 "{0}시간 넘게 새 글 없음": {
 "en": "No new posts for over {0} h",
 "ja": "{0}時間以上新着なし",
 "zh-hans": "超过{0}小时无新帖",
 "zh-hant": "超過{0}小時無新帖",
-"fr": "Aucun nouveau message depuis plus de {0} h"
+"fr": "Aucun nouveau message depuis plus de {0} h",
+"de": "Seit über {0} Std. keine neuen Beiträge",
+"vi": "Không có bài mới hơn {0} giờ",
+"id": "Tidak ada kiriman baru selama lebih dari {0} jam",
+"ar": "لا منشورات جديدة منذ أكثر من {0} ساعات"
 },
 "수집 실패": {
 "en": "Collection failed",
 "ja": "収集失敗",
 "zh-hans": "采集失败",
 "zh-hant": "採集失敗",
-"fr": "Échec de la collecte"
+"fr": "Échec de la collecte",
+"de": "Abruf fehlgeschlagen",
+"vi": "Thu thập thất bại",
+"id": "Pengumpulan gagal",
+"ar": "فشل الجمع"
 },
 "📍 시장을 움직인 순간": {
 "en": "📍 Moments that moved the market",
@@ -854,210 +1294,330 @@ window.TRL_UI = {
 "ja": "急変・主要価格帯の通過と原油の累積騰落（WTI {0}・{1}時間 ±{2}%、ブレント {3}時間 ±{4}%・{5}時間 ±{6}%）を確認します。関連ニュースは開始{7}分前から、急変区間は最大{8}分、累積区間は終了までつなげます。赤い点（🔴）はこのニュースにだけ付きます。時刻が重なるという意味で、因果関係を断定しません。💡 解説は運営者が書いたものです。",
 "zh-hans": "跟踪急剧波动、关键价位突破及油价累计涨跌（WTI {0}·{1}小时 ±{2}%，布伦特 {3}小时 ±{4}%·{5}小时 ±{6}%）。相关新闻从开始前{7}分钟起关联，急变区间最长{8}分钟，累计区间至结束为止。红点（🔴）只标在这些新闻上，仅表示时间重叠，不代表因果关系。💡 解读由运营者撰写。",
 "zh-hant": "跟蹤急劇波動、關鍵價位突破及油價累計漲跌（WTI {0}·{1}小時 ±{2}%，布倫特 {3}小時 ±{4}%·{5}小時 ±{6}%）。相關新聞從開始前{7}分鐘起關聯，急變區間最長{8}分鐘，累計區間至結束為止。紅點（🔴）只標在這些新聞上，僅表示時間重疊，不代表因果關係。💡 解讀由運營者撰寫。",
-"fr": "Nous suivons les mouvements brusques, les seuils de prix clés et les variations cumulées du pétrole (WTI ±{2} % sur {0}–{1} h ; Brent ±{4} % sur {3} h et ±{6} % sur {5} h). Les actualités sont rattachées à partir de {7} min avant le début — jusqu’à {8} min pour les mouvements brusques, et jusqu’à la fin pour les mouvements cumulés. Le point rouge (🔴) ne marque que ces titres. Il signale une coïncidence dans le temps, pas une causalité. 💡 Les notes sont rédigées par l’éditeur."
+"fr": "Nous suivons les mouvements brusques, les seuils de prix clés et les variations cumulées du pétrole (WTI ±{2} % sur {0}–{1} h ; Brent ±{4} % sur {3} h et ±{6} % sur {5} h). Les actualités sont rattachées à partir de {7} min avant le début — jusqu’à {8} min pour les mouvements brusques, et jusqu’à la fin pour les mouvements cumulés. Le point rouge (🔴) ne marque que ces titres. Il signale une coïncidence dans le temps, pas une causalité. 💡 Les notes sont rédigées par l’éditeur.",
+"de": "Wir verfolgen starke Bewegungen, wichtige Kursmarken und kumulierte Ölpreisbewegungen (WTI ±{2} % über {0}–{1} Std.; Brent ±{4} % über {3} Std. und ±{6} % über {5} Std.). Meldungen werden ab {7} Min. vor Beginn verknüpft — bei starken Bewegungen bis zu {8} Min., bei kumulierten bis zum Ende. Der rote Punkt (🔴) markiert nur diese Meldungen. Er bedeutet zeitliche Überschneidung, keine Ursache. 💡 Notizen schreibt der Betreiber.",
+"vi": "Chúng tôi theo dõi biến động mạnh, các mốc giá quan trọng và biến động tích lũy của giá dầu (WTI ±{2}% trong {0}–{1} giờ; Brent ±{4}% trong {3} giờ và ±{6}% trong {5} giờ). Tin liên quan được gắn từ {7} phút trước khi bắt đầu — tối đa {8} phút với biến động mạnh, đến hết đoạn với biến động tích lũy. Chấm đỏ (🔴) chỉ gắn cho các tin này. Nó chỉ có nghĩa là trùng thời điểm, không khẳng định quan hệ nhân quả. 💡 Phần diễn giải do người vận hành tự viết.",
+"id": "Kami memantau gerakan tajam, level harga penting dan pergerakan kumulatif minyak (WTI ±{2}% dalam {0}–{1} jam; Brent ±{4}% dalam {3} jam dan ±{6}% dalam {5} jam). Berita terkait ditautkan mulai {7} menit sebelum awal — maksimal {8} menit untuk gerakan tajam, hingga akhir untuk gerakan kumulatif. Titik merah (🔴) hanya untuk berita ini. Artinya waktunya bersamaan, bukan sebab-akibat. 💡 Catatan ditulis oleh operator.",
+"ar": "نتابع التحركات الحادة ومستويات الأسعار المهمة والتحركات التراكمية للنفط (WTI ±{2}% خلال {0}–{1} ساعات؛ برنت ±{4}% خلال {3} ساعات و±{6}% خلال {5} ساعات). تُربط الأخبار ابتداءً من {7} دقائق قبل البداية — حتى {8} دقيقة للتحركات الحادة، وحتى النهاية للتحركات التراكمية. النقطة الحمراء (🔴) تُوضع على هذه الأخبار فقط، وتعني تزامن التوقيت لا علاقة سببية. 💡 الملاحظات يكتبها المشرف."
 },
 "전체 속보": {
 "en": "All breaking news",
 "ja": "すべての速報",
 "zh-hans": "全部快讯",
 "zh-hant": "全部快訊",
-"fr": "Toutes les infos"
+"fr": "Toutes les infos",
+"de": "Alle Eilmeldungen",
+"vi": "Tất cả tin nóng",
+"id": "Semua berita terkini",
+"ar": "كل الأخبار العاجلة"
 },
 "속보 검색": {
 "en": "Search news",
 "ja": "速報を検索",
 "zh-hans": "搜索快讯",
 "zh-hant": "搜尋快訊",
-"fr": "Rechercher"
+"fr": "Rechercher",
+"de": "Meldungen durchsuchen",
+"vi": "Tìm tin",
+"id": "Cari berita",
+"ar": "البحث في الأخبار"
 },
 "속보 검색 — 예: 엔비디아, 금리, 유가": {
 "en": "Search news — e.g. Nvidia, rates, oil",
 "ja": "速報を検索 — 例：エヌビディア、金利、原油",
 "zh-hans": "搜索快讯 — 例如：英伟达、利率、油价",
 "zh-hant": "搜尋快訊 — 例如：英偉達、利率、油價",
-"fr": "Rechercher — ex. Nvidia, taux, pétrole"
+"fr": "Rechercher — ex. Nvidia, taux, pétrole",
+"de": "Meldungen durchsuchen — z. B. Nvidia, Zinsen, Öl",
+"vi": "Tìm tin — ví dụ: Nvidia, lãi suất, giá dầu",
+"id": "Cari berita — mis. Nvidia, suku bunga, minyak",
+"ar": "ابحث في الأخبار — مثل Nvidia، الفائدة، النفط"
 },
 "시황 구분": {
 "en": "News categories",
 "ja": "市況の区分",
 "zh-hans": "市况分类",
 "zh-hant": "市況分類",
-"fr": "Catégories"
+"fr": "Catégories",
+"de": "Nachrichtenkategorien",
+"vi": "Phân loại tin",
+"id": "Kategori berita",
+"ar": "فئات الأخبار"
 },
 "전체": {
 "en": "All",
 "ja": "すべて",
 "zh-hans": "全部",
 "zh-hant": "全部",
-"fr": "Tout"
+"fr": "Tout",
+"de": "Alle",
+"vi": "Tất cả",
+"id": "Semua",
+"ar": "الكل"
 },
 "모든 속보": {
 "en": "All headlines",
 "ja": "すべての速報",
 "zh-hans": "全部快讯",
 "zh-hant": "全部快訊",
-"fr": "Tous les titres"
+"fr": "Tous les titres",
+"de": "Alle Meldungen",
+"vi": "Mọi tin",
+"id": "Semua berita",
+"ar": "كل العناوين"
 },
 "아침 시황": {
 "en": "Morning notes",
 "ja": "朝の市況",
 "zh-hans": "早间市况",
 "zh-hant": "早間市況",
-"fr": "Notes du matin"
+"fr": "Notes du matin",
+"de": "Morgennotizen",
+"vi": "Nhận định buổi sáng",
+"id": "Catatan pagi",
+"ar": "ملاحظات الصباح"
 },
 "국내장": {
 "en": "Korea",
 "ja": "韓国市場",
 "zh-hans": "韩国市场",
 "zh-hant": "韓國市場",
-"fr": "Corée"
+"fr": "Corée",
+"de": "Korea",
+"vi": "Hàn Quốc",
+"id": "Korea",
+"ar": "كوريا"
 },
 "미국장": {
 "en": "U.S.",
 "ja": "米国市場",
 "zh-hans": "美国市场",
 "zh-hant": "美國市場",
-"fr": "États-Unis"
+"fr": "États-Unis",
+"de": "USA",
+"vi": "Mỹ",
+"id": "AS",
+"ar": "الولايات المتحدة"
 },
 "매크로": {
 "en": "Macro",
 "ja": "マクロ",
 "zh-hans": "宏观",
 "zh-hant": "宏觀",
-"fr": "Macro"
+"fr": "Macro",
+"de": "Makro",
+"vi": "Vĩ mô",
+"id": "Makro",
+"ar": "الاقتصاد الكلي"
 },
 "증권사 리서치": {
 "en": "Broker research",
 "ja": "証券会社リサーチ",
 "zh-hans": "券商研究",
 "zh-hant": "券商研究",
-"fr": "Recherche des courtiers"
+"fr": "Recherche des courtiers",
+"de": "Broker-Research",
+"vi": "Báo cáo công ty chứng khoán",
+"id": "Riset sekuritas",
+"ar": "أبحاث شركات الوساطة"
 },
 "증권사 시황·시황 분석 중 {0}~{1}시(한국 시간)에 올라온 글": {
 "en": "Broker notes and market commentary posted {0}:00–{1}:00 KST",
 "ja": "証券会社の市況・市況分析のうち{0}〜{1}時（韓国時間）の投稿",
 "zh-hans": "券商市况与市况分析中于{0}~{1}点（韩国时间）发布的内容",
 "zh-hant": "券商市況與市況分析中於{0}~{1}點（韓國時間）釋出的內容",
-"fr": "Notes de courtiers et analyses publiées entre {0} h et {1} h (heure de Séoul)"
+"fr": "Notes de courtiers et analyses publiées entre {0} h et {1} h (heure de Séoul)",
+"de": "Broker-Kommentare und Marktanalysen von {0}:00–{1}:00 Uhr KST",
+"vi": "Nhận định và phân tích thị trường của công ty chứng khoán đăng từ {0}:00–{1}:00 (giờ Hàn Quốc)",
+"id": "Catatan sekuritas dan analisis pasar yang diunggah pukul {0}.00–{1}.00 KST",
+"ar": "تعليقات شركات الوساطة وتحليلات السوق المنشورة بين {0}:00 و{1}:00 بتوقيت كوريا"
 },
 "'한국' 태그 또는 코스피·코스닥·외국인·한국거래소 등 국내 시장 단어가 든 글": {
 "en": "Tagged 'Korea' or mentioning KOSPI, KOSDAQ, foreign investors, the Korea Exchange, etc.",
 "ja": "「韓国」タグ、またはKOSPI・KOSDAQ・外国人・韓国取引所など国内市場の語を含む投稿",
 "zh-hans": "带“韩国”标签，或含KOSPI、KOSDAQ、外资、韩国交易所等国内市场词语的内容",
 "zh-hant": "帶“韓國”標籤，或含KOSPI、KOSDAQ、外資、韓國交易所等國內市場詞語的內容",
-"fr": "Étiquetés « Corée » ou mentionnant KOSPI, KOSDAQ, investisseurs étrangers, Bourse de Corée, etc."
+"fr": "Étiquetés « Corée » ou mentionnant KOSPI, KOSDAQ, investisseurs étrangers, Bourse de Corée, etc.",
+"de": "Mit Tag „Korea\" oder Begriffen wie KOSPI, KOSDAQ, Auslandsinvestoren, Korea Exchange",
+"vi": "Gắn thẻ \"Hàn Quốc\" hoặc có từ như KOSPI, KOSDAQ, nhà đầu tư nước ngoài, Sở GDCK Hàn Quốc",
+"id": "Bertag 'Korea' atau memuat kata seperti KOSPI, KOSDAQ, investor asing, Bursa Korea",
+"ar": "بوسم «كوريا» أو تذكر KOSPI أو KOSDAQ أو المستثمرين الأجانب أو بورصة كوريا وغيرها"
 },
 "해외 뉴스·영문 기사, 'AI·빅테크' 태그, 나스닥·S&P·뉴욕증시 등 미국 시장 단어가 든 글": {
 "en": "Global and English-language news, the 'AI & Big Tech' tag, or mentions of Nasdaq, S&P, Wall Street, etc.",
 "ja": "海外ニュース・英文記事、「AI・ビッグテック」タグ、ナスダック・S&P・NY市場など米国市場の語を含む投稿",
 "zh-hans": "海外新闻与英文报道、“AI·科技巨头”标签，或含纳斯达克、标普、纽约股市等美国市场词语的内容",
 "zh-hant": "海外新聞與英文報道、“AI·科技巨頭”標籤，或含納斯達克、標普、紐約股市等美國市場詞語的內容",
-"fr": "Infos internationales et en anglais, étiquette « IA & Big Tech », ou mentions du Nasdaq, du S&P, de Wall Street, etc."
+"fr": "Infos internationales et en anglais, étiquette « IA & Big Tech », ou mentions du Nasdaq, du S&P, de Wall Street, etc.",
+"de": "Auslands- und englischsprachige Nachrichten, Tag „KI & Big Tech\" oder Begriffe wie Nasdaq, S&P, Wall Street",
+"vi": "Tin quốc tế, bài tiếng Anh, thẻ \"AI & Big Tech\" hoặc có từ như Nasdaq, S&P, Phố Wall",
+"id": "Berita luar negeri dan berbahasa Inggris, tag 'AI & Big Tech', atau kata seperti Nasdaq, S&P, Wall Street",
+"ar": "أخبار دولية وبالإنجليزية، أو وسم «الذكاء الاصطناعي والتقنية الكبرى»، أو ذكر ناسداك وS&P ووول ستريت وغيرها"
 },
 "'연준·금리'·'중동·유가'·'환율'·'러·우' 태그 또는 금리·물가·환율·유가 단어가 든 글": {
 "en": "Tagged Fed & rates, Middle East & oil, FX or Russia–Ukraine, or mentioning rates, inflation, FX or oil",
 "ja": "「FRB・金利」「中東・原油」「為替」「ロシア・ウクライナ」タグ、または金利・物価・為替・原油の語を含む投稿",
 "zh-hans": "带“美联储·利率”“中东·油价”“汇率”“俄乌”标签，或含利率、物价、汇率、油价词语的内容",
 "zh-hant": "帶“美聯儲·利率”“中東·油價”“匯率”“俄烏”標籤，或含利率、物價、匯率、油價詞語的內容",
-"fr": "Étiquetés Fed & taux, Moyen-Orient & pétrole, change ou Russie–Ukraine, ou mentionnant taux, inflation, change ou pétrole"
+"fr": "Étiquetés Fed & taux, Moyen-Orient & pétrole, change ou Russie–Ukraine, ou mentionnant taux, inflation, change ou pétrole",
+"de": "Tags „Fed & Zinsen\", „Nahost & Öl\", „Devisen\", „Russland–Ukraine\" oder Begriffe wie Zinsen, Inflation, Wechselkurs, Öl",
+"vi": "Thẻ \"Fed & lãi suất\", \"Trung Đông & dầu\", \"Tỷ giá\", \"Nga–Ukraine\" hoặc có từ lãi suất, lạm phát, tỷ giá, giá dầu",
+"id": "Tag 'The Fed & suku bunga', 'Timur Tengah & minyak', 'Valas', 'Rusia–Ukraina', atau kata suku bunga, inflasi, kurs, minyak",
+"ar": "وسوم «الفيدرالي والفائدة» و«الشرق الأوسط والنفط» و«العملات» و«روسيا–أوكرانيا»، أو ذكر الفائدة والتضخم والصرف والنفط"
 },
 "증권사 시황·시황 분석 채널 글": {
 "en": "Posts from broker and market-commentary channels",
 "ja": "証券会社の市況・市況分析チャンネルの投稿",
 "zh-hans": "券商市况与市况分析频道内容",
 "zh-hant": "券商市況與市況分析頻道內容",
-"fr": "Messages des canaux de courtiers et d’analyse"
+"fr": "Messages des canaux de courtiers et d’analyse",
+"de": "Beiträge aus Broker- und Marktkommentar-Kanälen",
+"vi": "Bài từ kênh nhận định thị trường của công ty chứng khoán",
+"id": "Kiriman dari kanal sekuritas dan komentar pasar",
+"ar": "منشورات من قنوات شركات الوساطة وتعليقات السوق"
 },
 "{0}건 중 {1}건 표시": {
 "en": "Showing {1} of {0}",
 "ja": "{0}件中{1}件を表示",
 "zh-hans": "共{0}条，显示{1}条",
 "zh-hant": "共{0}條，顯示{1}條",
-"fr": "{1} sur {0} affichés"
+"fr": "{1} sur {0} affichés",
+"de": "{1} von {0} angezeigt",
+"vi": "Hiển thị {1}/{0} tin",
+"id": "Menampilkan {1} dari {0}",
+"ar": "عرض {1} من {0}"
 },
 "{0}건": {
 "en": "{0} items",
 "ja": "{0}件",
 "zh-hans": "{0}条",
 "zh-hant": "{0}條",
-"fr": "{0} éléments"
+"fr": "{0} éléments",
+"de": "{0} Einträge",
+"vi": "{0} tin",
+"id": "{0} item",
+"ar": "{0} عنصر"
 },
 "중요도": {
 "en": "Importance",
 "ja": "重要度",
 "zh-hans": "重要性",
 "zh-hant": "重要性",
-"fr": "Importance"
+"fr": "Importance",
+"de": "Wichtigkeit",
+"vi": "Mức độ quan trọng",
+"id": "Tingkat kepentingan",
+"ar": "الأهمية"
 },
 "주요만": {
 "en": "Major only",
 "ja": "主要のみ",
 "zh-hans": "仅重要",
 "zh-hant": "僅重要",
-"fr": "Majeurs uniquement"
+"fr": "Majeurs uniquement",
+"de": "Nur wichtige",
+"vi": "Chỉ tin quan trọng",
+"id": "Hanya yang utama",
+"ar": "الرئيسية فقط"
 },
 "시간": {
 "en": "Time",
 "ja": "時間",
 "zh-hans": "时间",
 "zh-hant": "時間",
-"fr": "Période"
+"fr": "Période",
+"de": "Zeitraum",
+"vi": "Thời gian",
+"id": "Waktu",
+"ar": "الوقت"
 },
 "{0}시간": {
 "en": "{0} h",
 "ja": "{0}時間",
 "zh-hans": "{0}小时",
 "zh-hant": "{0}小時",
-"fr": "{0} h"
+"fr": "{0} h",
+"de": "{0} Std.",
+"vi": "{0} giờ",
+"id": "{0} jam",
+"ar": "{0} س"
 },
 "검증": {
 "en": "Verification",
 "ja": "検証",
 "zh-hans": "核实",
 "zh-hant": "核實",
-"fr": "Vérification"
+"fr": "Vérification",
+"de": "Prüfung",
+"vi": "Kiểm chứng",
+"id": "Verifikasi",
+"ar": "التحقق"
 },
 "공식·복수 출처만": {
 "en": "Official or multiple sources only",
 "ja": "公式・複数ソースのみ",
 "zh-hans": "仅官方或多来源",
 "zh-hant": "僅官方或多來源",
-"fr": "Sources officielles ou multiples"
+"fr": "Sources officielles ou multiples",
+"de": "Nur offizielle oder mehrere Quellen",
+"vi": "Chỉ nguồn chính thức hoặc nhiều nguồn",
+"id": "Hanya sumber resmi atau beberapa sumber",
+"ar": "مصادر رسمية أو متعددة فقط"
 },
 "미확인 제외": {
 "en": "Exclude unconfirmed",
 "ja": "未確認を除外",
 "zh-hans": "排除未经证实",
 "zh-hant": "排除未經證實",
-"fr": "Exclure les non confirmés"
+"fr": "Exclure les non confirmés",
+"de": "Unbestätigte ausblenden",
+"vi": "Bỏ tin chưa xác nhận",
+"id": "Tanpa yang belum terkonfirmasi",
+"ar": "استبعاد غير المؤكد"
 },
 "미확인만": {
 "en": "Unconfirmed only",
 "ja": "未確認のみ",
 "zh-hans": "仅未经证实",
 "zh-hant": "僅未經證實",
-"fr": "Non confirmés uniquement"
+"fr": "Non confirmés uniquement",
+"de": "Nur unbestätigte",
+"vi": "Chỉ tin chưa xác nhận",
+"id": "Hanya yang belum terkonfirmasi",
+"ar": "غير المؤكد فقط"
 },
 "정렬": {
 "en": "Sort",
 "ja": "並べ替え",
 "zh-hans": "排序",
 "zh-hant": "排序",
-"fr": "Tri"
+"fr": "Tri",
+"de": "Sortierung",
+"vi": "Sắp xếp",
+"id": "Urutkan",
+"ar": "الترتيب"
 },
 "최신순": {
 "en": "Newest",
 "ja": "新しい順",
 "zh-hans": "最新",
 "zh-hant": "最新",
-"fr": "Plus récents"
+"fr": "Plus récents",
+"de": "Neueste",
+"vi": "Mới nhất",
+"id": "Terbaru",
+"ar": "الأحدث"
 },
 "중요도순": {
 "en": "Importance",
 "ja": "重要度順",
 "zh-hans": "按重要性",
 "zh-hant": "按重要性",
-"fr": "Par importance"
+"fr": "Par importance",
+"de": "Wichtigkeit",
+"vi": "Theo mức quan trọng",
+"id": "Kepentingan",
+"ar": "حسب الأهمية"
 },
 "시장 반응순": {
 "en": "Market reaction",
@@ -1075,714 +1635,1122 @@ window.TRL_UI = {
 "ja": "指数の反応は報道{0}分前の価格からの変化で、時間的な前後関係を示すだけで因果関係を意味しません。",
 "zh-hans": "指数反应为相对报道前{0}分钟价格的变化，仅表示时间先后，不代表因果关系。",
 "zh-hant": "指數反應為相對報道前{0}分鐘價格的變化，僅表示時間先後，不代表因果關係。",
-"fr": "La réaction des indices correspond à la variation depuis le cours {0} min avant l’information. Elle indique la chronologie, pas une causalité."
+"fr": "La réaction des indices correspond à la variation depuis le cours {0} min avant l’information. Elle indique la chronologie, pas une causalité.",
+"de": "Die Indexreaktion ist die Veränderung ggü. dem Kurs {0} Min. vor der Meldung. Sie zeigt nur die zeitliche Abfolge, keine Ursache.",
+"vi": "Phản ứng chỉ số là mức thay đổi so với giá {0} phút trước khi có tin. Chỉ thể hiện thứ tự thời gian, không có nghĩa là quan hệ nhân quả.",
+"id": "Reaksi indeks adalah perubahan dari harga {0} menit sebelum berita. Hanya urutan waktu, bukan sebab-akibat.",
+"ar": "رد فعل المؤشر هو التغير مقارنة بالسعر قبل {0} دقائق من الخبر، ويعكس التوقيت فقط لا السببية."
 },
 "조건에 맞는 속보가 없습니다.": {
 "en": "No headlines match these filters.",
 "ja": "条件に合う速報はありません。",
 "zh-hans": "没有符合条件的快讯。",
 "zh-hant": "沒有符合條件的快訊。",
-"fr": "Aucun titre ne correspond à ces filtres."
+"fr": "Aucun titre ne correspond à ces filtres.",
+"de": "Keine Meldungen für diese Filter.",
+"vi": "Không có tin phù hợp với bộ lọc.",
+"id": "Tidak ada berita yang cocok.",
+"ar": "لا توجد أخبار تطابق هذه المرشحات."
 },
 "매매 권유가 아닙니다.": {
 "en": "Not a recommendation to buy or sell.",
 "ja": "売買を勧めるものではありません。",
 "zh-hans": "不构成买卖建议。",
 "zh-hant": "不構成買賣建議。",
-"fr": "Ceci n’est pas une recommandation d’achat ou de vente."
+"fr": "Ceci n’est pas une recommandation d’achat ou de vente.",
+"de": "Keine Kauf- oder Verkaufsempfehlung.",
+"vi": "Không phải khuyến nghị mua hay bán.",
+"id": "Bukan rekomendasi beli atau jual.",
+"ar": "ليست توصية بالشراء أو البيع."
 },
 "📐 추세 판단": {
 "en": "📐 Trend signals",
 "ja": "📐 トレンド判定",
 "zh-hans": "📐 趋势判断",
 "zh-hant": "📐 趨勢判斷",
-"fr": "📐 Signaux de tendance"
+"fr": "📐 Signaux de tendance",
+"de": "📐 Trendsignale",
+"vi": "📐 Tín hiệu xu hướng",
+"id": "📐 Sinyal tren",
+"ar": "📐 إشارات الاتجاه"
 },
 "상단선": {
 "en": "the upper line",
 "ja": "上限線",
 "zh-hans": "上沿线",
 "zh-hant": "上沿線",
-"fr": "la ligne haute"
+"fr": "la ligne haute",
+"de": "der oberen Linie",
+"vi": "đường trên",
+"id": "garis atas",
+"ar": "الخط العلوي"
 },
 "이번 주 체크포인트": {
 "en": "This week's checkpoints",
 "ja": "今週のチェックポイント",
 "zh-hans": "本周关注点",
 "zh-hant": "本週關注點",
-"fr": "Points à surveiller cette semaine"
+"fr": "Points à surveiller cette semaine",
+"de": "Checkpunkte dieser Woche",
+"vi": "Mốc cần theo dõi tuần này",
+"id": "Titik pantau pekan ini",
+"ar": "نقاط المتابعة هذا الأسبوع"
 },
 "시황 글에서 반복해서 확인하는 일정입니다.": {
 "en": "Dates we keep checking in our market notes.",
 "ja": "市況レポートで繰り返し確認する日程です。",
 "zh-hans": "市况文章中反复确认的日程。",
 "zh-hant": "市況文章中反覆確認的日程。",
-"fr": "Les échéances que nous suivons dans nos notes de marché."
+"fr": "Les échéances que nous suivons dans nos notes de marché.",
+"de": "Termine, die wir in unseren Marktnotizen immer wieder prüfen.",
+"vi": "Các lịch chúng tôi thường xuyên theo dõi trong nhận định thị trường.",
+"id": "Jadwal yang terus kami cek di catatan pasar.",
+"ar": "مواعيد نتابعها باستمرار في ملاحظاتنا عن السوق."
 },
 "미국 주요 실적·IPO 일정": {
 "en": "Major U.S. earnings and IPO calendar",
 "ja": "米国の主要決算・IPO日程",
 "zh-hans": "美国主要财报与IPO日程",
 "zh-hant": "美國主要財報與IPO日程",
-"fr": "Calendrier des résultats et IPO américains"
+"fr": "Calendrier des résultats et IPO américains",
+"de": "Wichtige US-Quartalszahlen und IPO-Termine",
+"vi": "Lịch công bố lợi nhuận và IPO lớn của Mỹ",
+"id": "Jadwal laba dan IPO utama AS",
+"ar": "جدول أهم النتائج والاكتتابات الأمريكية"
 },
 "실적은 Finnhub·야후 교차 확인 · 주요 IPO는 회사·거래소 공식 일정 · 확정 시각과 미정 구분": {
 "en": "Earnings cross-checked with Finnhub and Yahoo · Major IPOs from company and exchange schedules · Confirmed and unconfirmed times marked separately",
 "ja": "決算はFinnhub・Yahooで照合 · 主要IPOは会社・取引所の公式日程 · 確定時刻と未定を区別",
 "zh-hans": "财报经 Finnhub 与雅虎交叉核对 · 主要IPO依公司及交易所官方日程 · 区分已确定与未定时间",
 "zh-hant": "財報經 Finnhub 與雅虎交叉核對 · 主要IPO依公司及交易所官方日程 · 區分已確定與未定時間",
-"fr": "Résultats recoupés avec Finnhub et Yahoo · IPO majeures selon les calendriers officiels des sociétés et des Bourses · Horaires confirmés et non confirmés distingués"
+"fr": "Résultats recoupés avec Finnhub et Yahoo · IPO majeures selon les calendriers officiels des sociétés et des Bourses · Horaires confirmés et non confirmés distingués",
+"de": "Quartalszahlen mit Finnhub und Yahoo abgeglichen · Wichtige IPOs aus offiziellen Unternehmens- und Börsenterminen · Bestätigte und offene Zeiten getrennt gekennzeichnet",
+"vi": "Lợi nhuận đối chiếu Finnhub và Yahoo · IPO lớn theo lịch chính thức của công ty và sàn · Ghi riêng giờ đã xác nhận và chưa xác nhận",
+"id": "Laba dicek silang dengan Finnhub dan Yahoo · IPO utama dari jadwal resmi perusahaan dan bursa · Waktu pasti dan belum pasti ditandai terpisah",
+"ar": "النتائج مطابَقة مع Finnhub وYahoo · الاكتتابات الكبرى من الجداول الرسمية للشركات والبورصات · تمييز الأوقات المؤكدة وغير المؤكدة"
 },
 "· 실적 {0}-{1}-{2} {3} 기준": {
 "en": "· Earnings as of {0}-{1}-{2} {3}",
 "ja": "· 決算 {0}-{1}-{2} {3} 時点",
 "zh-hans": "· 财报截至 {0}-{1}-{2} {3}",
 "zh-hant": "· 財報截至 {0}-{1}-{2} {3}",
-"fr": "· Résultats au {0}-{1}-{2} {3}"
+"fr": "· Résultats au {0}-{1}-{2} {3}",
+"de": "· Quartalszahlen Stand {0}-{1}-{2} {3}",
+"vi": "· Lợi nhuận tính đến {0}-{1}-{2} {3}",
+"id": "· Laba per {0}-{1}-{2} {3}",
+"ar": "· النتائج حتى {0}-{1}-{2} {3}"
 },
 " · IPO는 회사·거래소 공식 일정": {
 "en": " · IPOs from official company and exchange schedules",
 "ja": " · IPOは会社・取引所の公式日程",
 "zh-hans": " · IPO依公司及交易所官方日程",
 "zh-hant": " · IPO依公司及交易所官方日程",
-"fr": " · IPO selon les calendriers officiels"
+"fr": " · IPO selon les calendriers officiels",
+"de": " · IPOs aus offiziellen Unternehmens- und Börsenterminen",
+"vi": " · IPO theo lịch chính thức của công ty và sàn",
+"id": " · IPO dari jadwal resmi perusahaan dan bursa",
+"ar": " · الاكتتابات من الجداول الرسمية للشركات والبورصات"
 },
 "우리가 보는 것": {
 "en": "What we watch",
 "ja": "私たちが見るもの",
 "zh-hans": "我们关注什么",
 "zh-hant": "我們關注什麼",
-"fr": "Ce que nous suivons"
+"fr": "Ce que nous suivons",
+"de": "Worauf wir achten",
+"vi": "Chúng tôi theo dõi gì",
+"id": "Yang kami pantau",
+"ar": "ما نراقبه"
 },
 "매일 같은 기준으로, 같은 순서로 확인합니다.": {
 "en": "Every day, with the same rules and in the same order.",
 "ja": "毎日、同じ基準・同じ順序で確認します。",
 "zh-hans": "每天按同样的标准、同样的顺序确认。",
 "zh-hant": "每天按同樣的標準、同樣的順序確認。",
-"fr": "Chaque jour, avec les mêmes critères et dans le même ordre."
+"fr": "Chaque jour, avec les mêmes critères et dans le même ordre.",
+"de": "Jeden Tag nach denselben Regeln und in derselben Reihenfolge.",
+"vi": "Mỗi ngày, cùng tiêu chí và cùng thứ tự.",
+"id": "Setiap hari, dengan aturan dan urutan yang sama.",
+"ar": "كل يوم، بالقواعد نفسها وبالترتيب نفسه."
 },
 "운영자": {
 "en": "Operator",
 "ja": "運営者",
 "zh-hans": "运营者",
 "zh-hant": "運營者",
-"fr": "Éditeur"
+"fr": "Éditeur",
+"de": "Betreiber",
+"vi": "Người vận hành",
+"id": "Operator",
+"ar": "المشرف"
 },
 "추세추종 리서치 랩(TRL)을 운영합니다. 시장 흐름을 숫자로 매일 정리하고, 매달 서울 양재에서 오프라인 그룹 스터디와 독서 토론을 엽니다.": {
 "en": "Runs Trend Research Lab (TRL). Summarizes market moves with numbers every day and hosts monthly in-person group studies and book discussions in Yangjae, Seoul.",
 "ja": "トレンドフォロー・リサーチ・ラボ（TRL）を運営。市場の流れを毎日数字で整理し、毎月ソウル・良才でオフラインの勉強会と読書会を開いています。",
 "zh-hans": "运营趋势跟踪研究实验室（TRL）。每天用数字整理市场走势，每月在首尔良才举办线下学习小组和读书会。",
 "zh-hant": "運營趨勢跟蹤研究實驗室（TRL）。每天用數字整理市場走勢，每月在首爾良才舉辦線下學習小組和讀書會。",
-"fr": "Anime le Trend Research Lab (TRL). Résume chaque jour les mouvements du marché en chiffres et organise chaque mois des groupes d’étude et des discussions de lecture en présentiel à Yangjae, à Séoul."
+"fr": "Anime le Trend Research Lab (TRL). Résume chaque jour les mouvements du marché en chiffres et organise chaque mois des groupes d’étude et des discussions de lecture en présentiel à Yangjae, à Séoul.",
+"de": "Betreibt das Trend Research Lab (TRL). Fasst Marktbewegungen täglich in Zahlen zusammen und veranstaltet monatlich Präsenz-Gruppenstudien und Buchdiskussionen in Yangjae, Seoul.",
+"vi": "Vận hành Trend Research Lab (TRL). Mỗi ngày tổng hợp diễn biến thị trường bằng số liệu, mỗi tháng tổ chức buổi học nhóm trực tiếp và thảo luận sách tại Yangjae, Seoul.",
+"id": "Mengelola Trend Research Lab (TRL). Merangkum pergerakan pasar dengan angka setiap hari dan setiap bulan mengadakan studi kelompok tatap muka serta diskusi buku di Yangjae, Seoul.",
+"ar": "يدير مختبر Trend Research Lab ‏(TRL). يلخّص حركة السوق بالأرقام يوميًا، وينظّم شهريًا دراسات جماعية حضورية ونقاشات كتب في يانغجاي، سيول."
 },
 "📝 블로그": {
 "en": "📝 Blog",
 "ja": "📝 ブログ",
 "zh-hans": "📝 博客",
 "zh-hant": "📝 部落格",
-"fr": "📝 Blog"
+"fr": "📝 Blog",
+"de": "📝 Blog",
+"vi": "📝 Blog",
+"id": "📝 Blog",
+"ar": "📝 المدوّنة"
 },
 "💬 오픈채팅": {
 "en": "💬 Open chat",
 "ja": "💬 オープンチャット",
 "zh-hans": "💬 开放聊天室",
 "zh-hant": "💬 開放聊天室",
-"fr": "💬 Chat ouvert"
+"fr": "💬 Chat ouvert",
+"de": "💬 Offener Chat",
+"vi": "💬 Nhóm chat mở",
+"id": "💬 Obrolan terbuka",
+"ar": "💬 الدردشة المفتوحة"
 },
 "추세를 따른다": {
 "en": "Follow the trend",
 "ja": "トレンドに従う",
 "zh-hans": "顺势而为",
 "zh-hant": "順勢而為",
-"fr": "Suivre la tendance"
+"fr": "Suivre la tendance",
+"de": "Dem Trend folgen",
+"vi": "Theo xu hướng",
+"id": "Ikuti tren",
+"ar": "اتبع الاتجاه"
 },
 "바닥과 꼭지를 맞히기보다, 이미 시작된 흐름 안에 있는지를 확인합니다.": {
 "en": "Instead of calling tops and bottoms, we check whether a move is already under way.",
 "ja": "底と天井を当てるより、すでに始まった流れの中にいるかを確認します。",
 "zh-hans": "与其猜测顶底，不如确认是否已身处已开始的趋势之中。",
 "zh-hant": "與其猜測頂底，不如確認是否已身處已開始的趨勢之中。",
-"fr": "Plutôt que de deviner les sommets et les creux, nous vérifions si un mouvement est déjà en cours."
+"fr": "Plutôt que de deviner les sommets et les creux, nous vérifions si un mouvement est déjà en cours.",
+"de": "Statt Hochs und Tiefs zu erraten, prüfen wir, ob eine Bewegung bereits läuft.",
+"vi": "Thay vì đoán đỉnh và đáy, chúng tôi xem liệu xu hướng đã bắt đầu chưa.",
+"id": "Alih-alih menebak puncak dan dasar, kami cek apakah tren sudah berjalan.",
+"ar": "بدل تخمين القمم والقيعان، نتحقق مما إذا كانت الحركة قد بدأت بالفعل."
 },
 "{0}일선과 Envelope": {
 "en": "{0}-day MA and Envelope",
 "ja": "{0}日移動平均線とエンベロープ",
 "zh-hans": "{0}日均线与包络线",
 "zh-hant": "{0}日均線與包絡線",
-"fr": "MM {0} jours et enveloppe"
+"fr": "MM {0} jours et enveloppe",
+"de": "{0}-Tage-Linie und Envelope",
+"vi": "Đường {0} ngày và Envelope",
+"id": "MA {0} hari dan Envelope",
+"ar": "متوسط {0} أيام وEnvelope"
 },
 "반등이 진짜인지는 {0}일선 회복과 유지로, 과열과 이탈은 이동평균 위아래 띠로 봅니다.": {
 "en": "A rebound is real when price reclaims and holds the {0}-day MA; overheating and breakdowns show up in the bands around the moving average.",
 "ja": "反発が本物かは{0}日線の回復と維持で、過熱と離脱は移動平均の上下のバンドで見ます。",
 "zh-hans": "反弹是否真实，看能否收复并守住{0}日均线；过热与跌破则看均线上下的通道。",
 "zh-hant": "反彈是否真實，看能否收復並守住{0}日均線；過熱與跌破則看均線上下的通道。",
-"fr": "Un rebond est réel lorsque le cours reprend et tient la MM {0} jours ; la surchauffe et les cassures se lisent dans les bandes autour de la moyenne mobile."
+"fr": "Un rebond est réel lorsque le cours reprend et tient la MM {0} jours ; la surchauffe et les cassures se lisent dans les bandes autour de la moyenne mobile.",
+"de": "Eine Erholung ist echt, wenn der Kurs die {0}-Tage-Linie zurückerobert und hält; Überhitzung und Ausbrüche zeigen die Bänder um den gleitenden Durchschnitt.",
+"vi": "Nhịp hồi là thật khi giá lấy lại và giữ được đường {0} ngày; quá nóng hay gãy xu hướng thể hiện ở dải bao quanh đường trung bình.",
+"id": "Rebound dianggap nyata bila harga merebut kembali dan bertahan di atas MA {0} hari; kepanasan dan jebolnya tren terlihat dari pita di sekitar rata-rata bergerak.",
+"ar": "يكون الارتداد حقيقيًا عندما يستعيد السعر متوسط {0} أيام ويثبت فوقه؛ ويظهر التشبّع والكسر في النطاقات المحيطة بالمتوسط المتحرك."
 },
 "밤사이 프록시": {
 "en": "Overnight proxies",
 "ja": "夜間のプロキシ",
 "zh-hans": "隔夜代理指标",
 "zh-hant": "隔夜代理指標",
-"fr": "Indicateurs de la nuit"
+"fr": "Indicateurs de la nuit",
+"de": "Nacht-Proxys",
+"vi": "Chỉ báo qua đêm",
+"id": "Proksi semalam",
+"ar": "المؤشرات الليلية"
 },
 "야간선물·EWY·코스피{0} 무기한 선물·유가·금리로 다음 날 한국장을 미리 점검합니다.": {
 "en": "Night futures, EWY, KOSPI {0} perpetuals, oil and rates preview the next Korean session.",
 "ja": "夜間先物・EWY・KOSPI{0}無期限先物・原油・金利で翌日の韓国市場を事前に点検します。",
 "zh-hans": "通过夜盘期货、EWY、KOSPI{0}永续合约、油价和利率预判次日韩国市场。",
 "zh-hant": "透過夜盤期貨、EWY、KOSPI{0}永續合約、油價和利率預判次日韓國市場。",
-"fr": "Contrats de nuit, EWY, contrats perpétuels KOSPI {0}, pétrole et taux donnent un aperçu de la séance coréenne suivante."
+"fr": "Contrats de nuit, EWY, contrats perpétuels KOSPI {0}, pétrole et taux donnent un aperçu de la séance coréenne suivante.",
+"de": "Nachtfutures, EWY, KOSPI-{0}-Perpetuals, Öl und Zinsen geben einen Ausblick auf die nächste Korea-Sitzung.",
+"vi": "Hợp đồng tương lai đêm, EWY, hợp đồng vĩnh cửu KOSPI {0}, giá dầu và lãi suất giúp xem trước phiên Hàn Quốc hôm sau.",
+"id": "Kontrak berjangka malam, EWY, kontrak perpetual KOSPI {0}, minyak dan suku bunga memberi gambaran sesi Korea berikutnya.",
+"ar": "العقود الآجلة الليلية وEWY وعقود KOSPI {0} الدائمة والنفط والفائدة تعطي لمحة عن جلسة كوريا التالية."
 },
 "사실과 수치만": {
 "en": "Facts and figures only",
 "ja": "事実と数字だけ",
 "zh-hans": "只讲事实与数据",
 "zh-hant": "只講事實與資料",
-"fr": "Des faits et des chiffres"
+"fr": "Des faits et des chiffres",
+"de": "Nur Fakten und Zahlen",
+"vi": "Chỉ sự kiện và số liệu",
+"id": "Hanya fakta dan angka",
+"ar": "حقائق وأرقام فقط"
 },
 "매수·매도 권유 없이 숫자와 일정, 출처를 남깁니다. 판단은 각자의 규칙으로.": {
 "en": "We record numbers, dates and sources without buy or sell calls. Decisions follow your own rules.",
 "ja": "売買の勧誘なしに数字・日程・出典を残します。判断は各自のルールで。",
 "zh-hans": "不做买卖建议，只记录数字、日程和出处。判断请依自己的规则。",
 "zh-hant": "不做買賣建議，只記錄數字、日程和出處。判斷請依自己的規則。",
-"fr": "Nous consignons chiffres, dates et sources, sans recommandation d’achat ou de vente. À chacun ses règles."
+"fr": "Nous consignons chiffres, dates et sources, sans recommandation d’achat ou de vente. À chacun ses règles.",
+"de": "Wir dokumentieren Zahlen, Termine und Quellen ohne Kauf- oder Verkaufsempfehlungen. Entscheidungen folgen Ihren eigenen Regeln.",
+"vi": "Chúng tôi ghi lại số liệu, lịch và nguồn, không khuyến nghị mua bán. Quyết định theo nguyên tắc của mỗi người.",
+"id": "Kami mencatat angka, jadwal dan sumber tanpa ajakan beli atau jual. Keputusan mengikuti aturan Anda sendiri.",
+"ar": "نوثّق الأرقام والمواعيد والمصادر دون توصيات بالشراء أو البيع. القرار وفق قواعدك أنت."
 },
 "자가 점검 · 약 {0}분": {
 "en": "Self-check · about {0} min",
 "ja": "セルフチェック · 約{0}分",
 "zh-hans": "自我检测 · 约{0}分钟",
 "zh-hant": "自我檢測 · 約{0}分鐘",
-"fr": "Auto-évaluation · environ {0} min"
+"fr": "Auto-évaluation · environ {0} min",
+"de": "Selbsttest · ca. {0} Min.",
+"vi": "Tự đánh giá · khoảng {0} phút",
+"id": "Cek diri · sekitar {0} menit",
+"ar": "تقييم ذاتي · حوالي {0} دقائق"
 },
 "나의 투자 스타일 테스트": {
 "en": "Find your investing style",
 "ja": "私の投資スタイル診断",
 "zh-hans": "我的投资风格测试",
 "zh-hant": "我的投資風格測試",
-"fr": "Découvrez votre style d’investissement"
+"fr": "Découvrez votre style d’investissement",
+"de": "Finden Sie Ihren Anlagestil",
+"vi": "Bài kiểm tra phong cách đầu tư",
+"id": "Kenali gaya investasi Anda",
+"ar": "اكتشف أسلوبك الاستثماري"
 },
 "{0}개 질문에 답하면": {
 "en": "Answer {0} questions to see your",
 "ja": "{0}個の質問に答えると、",
 "zh-hans": "回答{0}个问题，即可看到你的",
 "zh-hant": "回答{0}個問題，即可看到你的",
-"fr": "Répondez à {0} questions pour découvrir votre"
+"fr": "Répondez à {0} questions pour découvrir votre",
+"de": "Beantworten Sie {0} Fragen und sehen Sie Ihren",
+"vi": "Trả lời {0} câu hỏi để xem",
+"id": "Jawab {0} pertanyaan untuk melihat",
+"ar": "أجب عن {0} أسئلة لتعرف"
 },
 "투자 스타일": {
 "en": "investing style",
 "ja": "投資スタイル",
 "zh-hans": "投资风格",
 "zh-hant": "投資風格",
-"fr": "style d’investissement"
+"fr": "style d’investissement",
+"de": "Anlagestil",
+"vi": "phong cách đầu tư",
+"id": "gaya investasi",
+"ar": "أسلوبك الاستثماري"
 },
 "위험 감수 수준": {
 "en": "risk tolerance",
 "ja": "リスク許容度",
 "zh-hans": "风险承受水平",
 "zh-hant": "風險承受水平",
-"fr": "tolérance au risque"
+"fr": "tolérance au risque",
+"de": "Ihre Risikobereitschaft",
+"vi": "mức chấp nhận rủi ro",
+"id": "toleransi risiko",
+"ar": "مدى تحمّلك للمخاطر"
 },
 ", 그리고": {
 "en": ", and",
 "ja": "、そして",
 "zh-hans": "，以及",
 "zh-hant": "，以及",
-"fr": ", et"
+"fr": ", et",
+"de": " und",
+"vi": " và",
+"id": ", dan",
+"ar": "، و"
 },
 "조심하면 좋은 매매 습관": {
 "en": "habits to watch",
 "ja": "気をつけたい売買の癖",
 "zh-hans": "需要注意的交易习惯",
 "zh-hant": "需要注意的交易習慣",
-"fr": "habitudes à surveiller"
+"fr": "habitudes à surveiller",
+"de": "Gewohnheiten, auf die Sie achten sollten",
+"vi": "thói quen giao dịch nên chú ý",
+"id": "kebiasaan yang perlu diwaspadai",
+"ar": "عادات تداول يجدر الانتباه لها"
 },
 "을 보여 드립니다.": {
 "en": ".",
 "ja": "をお見せします。",
 "zh-hans": "。",
 "zh-hant": "。",
-"fr": "."
+"fr": ".",
+"de": ".",
+"vi": ".",
+"id": ".",
+"ar": "."
 },
 "답변은 이 브라우저 안에서만 계산되고 어디에도 저장·전송되지 않습니다.": {
 "en": "Your answers are calculated only in this browser and are never stored or sent anywhere.",
 "ja": "回答はこのブラウザ内だけで計算され、どこにも保存・送信されません。",
 "zh-hans": "答案只在本浏览器内计算，不会保存或发送到任何地方。",
 "zh-hant": "答案只在本瀏覽器內計算，不會儲存或傳送到任何地方。",
-"fr": "Vos réponses sont calculées uniquement dans ce navigateur et ne sont ni enregistrées ni envoyées."
+"fr": "Vos réponses sont calculées uniquement dans ce navigateur et ne sont ni enregistrées ni envoyées.",
+"de": "Ihre Antworten werden nur in diesem Browser berechnet und nirgends gespeichert oder gesendet.",
+"vi": "Câu trả lời chỉ được tính trong trình duyệt này, không lưu hay gửi đi đâu.",
+"id": "Jawaban hanya dihitung di peramban ini dan tidak disimpan atau dikirim ke mana pun.",
+"ar": "تُحسب إجاباتك في هذا المتصفح فقط ولا تُحفظ أو تُرسل إلى أي مكان."
 },
 "종목이나 상품을 추천하지 않는 교육용 자기 점검입니다.": {
 "en": "An educational self-check that does not recommend any security or product.",
 "ja": "銘柄や商品を推奨しない教育用のセルフチェックです。",
 "zh-hans": "这是不推荐任何股票或产品的教育性自我检测。",
 "zh-hant": "這是不推薦任何股票或產品的教育性自我檢測。",
-"fr": "Une auto-évaluation pédagogique qui ne recommande aucun titre ni produit."
+"fr": "Une auto-évaluation pédagogique qui ne recommande aucun titre ni produit.",
+"de": "Ein Lern-Selbsttest ohne Empfehlung von Wertpapieren oder Produkten.",
+"vi": "Bài tự đánh giá mang tính giáo dục, không khuyến nghị cổ phiếu hay sản phẩm nào.",
+"id": "Cek diri edukatif yang tidak merekomendasikan saham atau produk apa pun.",
+"ar": "تقييم ذاتي تعليمي لا يوصي بأي ورقة مالية أو منتج."
 },
 "테스트 시작": {
 "en": "Start quiz",
 "ja": "診断をはじめる",
 "zh-hans": "开始测试",
 "zh-hant": "開始測試",
-"fr": "Commencer le quiz"
+"fr": "Commencer le quiz",
+"de": "Test starten",
+"vi": "Bắt đầu",
+"id": "Mulai kuis",
+"ar": "ابدأ الاختبار"
 },
 "← 이전 질문": {
 "en": "← Previous question",
 "ja": "← 前の質問",
 "zh-hans": "← 上一题",
 "zh-hant": "← 上一題",
-"fr": "← Question précédente"
+"fr": "← Question précédente",
+"de": "← Vorherige Frage",
+"vi": "← Câu trước",
+"id": "← Pertanyaan sebelumnya",
+"ar": "→ السؤال السابق"
 },
 "오프라인 그룹 스터디 · 서울 양재": {
 "en": "In-person group study · Yangjae, Seoul",
 "ja": "オフライン勉強会 · ソウル良才",
 "zh-hans": "线下学习小组 · 首尔良才",
 "zh-hant": "線下學習小組 · 首爾良才",
-"fr": "Groupe d’étude en présentiel · Yangjae, Séoul"
+"fr": "Groupe d’étude en présentiel · Yangjae, Séoul",
+"de": "Präsenz-Gruppenstudium · Yangjae, Seoul",
+"vi": "Học nhóm trực tiếp · Yangjae, Seoul",
+"id": "Studi kelompok tatap muka · Yangjae, Seoul",
+"ar": "دراسة جماعية حضورية · يانغجاي، سيول"
 },
 "한국어 진행": {
 "en": "Held in Korean",
 "ja": "韓国語で進行",
 "zh-hans": "韩语进行",
 "zh-hant": "韓語進行",
-"fr": "En coréen"
+"fr": "En coréen",
+"de": "Auf Koreanisch",
+"vi": "Tổ chức bằng tiếng Hàn",
+"id": "Berbahasa Korea",
+"ar": "باللغة الكورية"
 },
 "다가오는 그룹 스터디": {
 "en": "Upcoming group studies",
 "ja": "これからのグループ勉強会",
 "zh-hans": "即将举行的学习小组",
 "zh-hant": "即將舉行的學習小組",
-"fr": "Prochains groupes d’étude"
+"fr": "Prochains groupes d’étude",
+"de": "Kommende Gruppenstudien",
+"vi": "Các buổi học nhóm sắp tới",
+"id": "Studi kelompok mendatang",
+"ar": "الدراسات الجماعية القادمة"
 },
 "강의만 듣고 끝나는 모임이 아니라, 각자 차트와 매매 기록을 가져와 발표하고 서로 피드백하는 그룹 스터디입니다. 매달 두 번 — 차트로 배우는 정기 스터디, 책으로 생각을 넓히는 독서 토론.": {
 "en": "Not just a lecture: members bring their own charts and trading records, present them and give each other feedback. Twice a month — a regular chart study and a book discussion.",
 "ja": "講義を聞くだけの集まりではなく、各自がチャートと売買記録を持ち寄って発表し、互いにフィードバックする勉強会です。毎月2回 — チャートで学ぶ定例勉強会と、本で視野を広げる読書会。",
 "zh-hans": "这不是只听讲座的聚会，而是各自带来图表和交易记录进行发表、互相反馈的学习小组。每月两次——用图表学习的定期学习会，以及用书籍拓宽思路的读书会。",
 "zh-hant": "這不是隻聽講座的聚會，而是各自帶來圖表和交易記錄進行發表、互相反饋的學習小組。每月兩次——用圖表學習的定期學習會，以及用書籍拓寬思路的讀書會。",
-"fr": "Pas seulement un cours : chacun apporte ses graphiques et son historique de transactions, les présente et reçoit les retours du groupe. Deux fois par mois — une séance régulière sur les graphiques et une discussion autour d’un livre."
+"fr": "Pas seulement un cours : chacun apporte ses graphiques et son historique de transactions, les présente et reçoit les retours du groupe. Deux fois par mois — une séance régulière sur les graphiques et une discussion autour d’un livre.",
+"de": "Keine reine Vorlesung: Mitglieder bringen eigene Charts und Handelsprotokolle mit, präsentieren sie und geben einander Feedback. Zweimal im Monat — ein Chart-Studium und eine Buchdiskussion.",
+"vi": "Không chỉ nghe giảng: mỗi thành viên mang biểu đồ và nhật ký giao dịch của mình để trình bày và góp ý cho nhau. Mỗi tháng hai buổi — học biểu đồ định kỳ và thảo luận sách.",
+"id": "Bukan sekadar kuliah: anggota membawa grafik dan catatan transaksi sendiri, mempresentasikannya dan saling memberi masukan. Dua kali sebulan — studi grafik rutin dan diskusi buku.",
+"ar": "ليست محاضرة فقط: يحضر الأعضاء رسومهم وسجلات تداولهم ويعرضونها ويتبادلون الملاحظات. مرتان شهريًا — دراسة رسوم بيانية دورية ونقاش كتاب."
 },
 "그룹 스터디는 이렇게 진행합니다": {
 "en": "How a group study works",
 "ja": "勉強会の進め方",
 "zh-hans": "学习小组的进行方式",
 "zh-hant": "學習小組的進行方式",
-"fr": "Déroulement d’une séance"
+"fr": "Déroulement d’une séance",
+"de": "So läuft ein Gruppenstudium ab",
+"vi": "Một buổi học nhóm diễn ra thế nào",
+"id": "Cara studi kelompok berjalan",
+"ar": "كيف تسير الدراسة الجماعية"
 },
 "처음 오시는 분은 아래 '나의 투자 스타일 테스트'를 먼저 해 보고, 결과를 오픈채팅방에 올려 주세요. 스터디에서 서로의 스타일과 습관을 함께 점검합니다.": {
 "en": "If you're new, take the investing style quiz below first and share your result in the open chat. At the study we review each other's styles and habits.",
 "ja": "初めての方は下の「私の投資スタイル診断」を先に受け、結果をオープンチャットに投稿してください。勉強会で互いのスタイルと癖を一緒に点検します。",
 "zh-hans": "初次参加者请先完成下方的“我的投资风格测试”，并把结果发到开放聊天室。我们会在学习会上一起检查彼此的风格和习惯。",
 "zh-hant": "初次參加者請先完成下方的“我的投資風格測試”，並把結果發到開放聊天室。我們會在學習會上一起檢查彼此的風格和習慣。",
-"fr": "Si vous êtes nouveau, faites d’abord le quiz de style ci-dessous et partagez votre résultat dans le chat ouvert. Lors de la séance, nous passons en revue les styles et habitudes de chacun."
+"fr": "Si vous êtes nouveau, faites d’abord le quiz de style ci-dessous et partagez votre résultat dans le chat ouvert. Lors de la séance, nous passons en revue les styles et habitudes de chacun.",
+"de": "Neu hier? Machen Sie zuerst den Anlagestil-Test unten und teilen Sie Ihr Ergebnis im offenen Chat. Beim Studium besprechen wir gemeinsam Stile und Gewohnheiten.",
+"vi": "Nếu bạn mới tham gia, hãy làm bài kiểm tra phong cách đầu tư bên dưới trước rồi chia sẻ kết quả trong nhóm chat mở. Tại buổi học, chúng ta cùng xem lại phong cách và thói quen của nhau.",
+"id": "Baru bergabung? Kerjakan dulu kuis gaya investasi di bawah dan bagikan hasilnya di obrolan terbuka. Saat studi kita meninjau gaya dan kebiasaan masing-masing.",
+"ar": "إن كنت جديدًا، أجرِ اختبار الأسلوب الاستثماري أدناه أولًا وشارك نتيجتك في الدردشة المفتوحة. في الدراسة نراجع أساليب بعضنا وعاداتنا."
 },
 "내 스타일·조심할 습관 확인 후 결과 공유": {
 "en": "Check your style and habits to watch, then share the result",
 "ja": "自分のスタイル・注意すべき癖を確認して結果を共有",
 "zh-hans": "确认自己的风格与需注意的习惯后分享结果",
 "zh-hant": "確認自己的風格與需注意的習慣後分享結果",
-"fr": "Découvrez votre style et vos habitudes à surveiller, puis partagez le résultat"
+"fr": "Découvrez votre style et vos habitudes à surveiller, puis partagez le résultat",
+"de": "Stil und Gewohnheiten prüfen, dann Ergebnis teilen",
+"vi": "Xem phong cách, thói quen cần chú ý rồi chia sẻ kết quả",
+"id": "Cek gaya dan kebiasaan, lalu bagikan hasilnya",
+"ar": "تحقق من أسلوبك وعاداتك ثم شارك النتيجة"
 },
 "미니 특강": {
 "en": "Mini lecture",
 "ja": "ミニ講義",
 "zh-hans": "迷你讲座",
 "zh-hant": "迷你講座",
-"fr": "Mini-conférence"
+"fr": "Mini-conférence",
+"de": "Mini-Vortrag",
+"vi": "Bài giảng ngắn",
+"id": "Kuliah mini",
+"ar": "محاضرة قصيرة"
 },
 "지난 주제 복습 → 이번 달 주제": {
 "en": "Review last topic → this month's topic",
 "ja": "前回のテーマの復習 → 今月のテーマ",
 "zh-hans": "复习上次主题 → 本月主题",
 "zh-hant": "複習上次主題 → 本月主題",
-"fr": "Révision du thème précédent → thème du mois"
+"fr": "Révision du thème précédent → thème du mois",
+"de": "Wiederholung des letzten Themas → Thema des Monats",
+"vi": "Ôn chủ đề trước → chủ đề tháng này",
+"id": "Ulas topik lalu → topik bulan ini",
+"ar": "مراجعة الموضوع السابق ← موضوع هذا الشهر"
 },
 "케이스 발표": {
 "en": "Case presentations",
 "ja": "ケース発表",
 "zh-hans": "案例发表",
 "zh-hant": "案例發表",
-"fr": "Présentations de cas"
+"fr": "Présentations de cas",
+"de": "Fallvorstellungen",
+"vi": "Trình bày tình huống",
+"id": "Presentasi kasus",
+"ar": "عرض الحالات"
 },
 "각자 차트·매매 기록을 같은 양식으로 발표": {
 "en": "Each member presents charts and trades in the same format",
 "ja": "各自がチャート・売買記録を同じ様式で発表",
 "zh-hans": "每人用相同格式发表图表与交易记录",
 "zh-hant": "每人用相同格式發表圖表與交易記錄",
-"fr": "Chacun présente ses graphiques et transactions selon le même format"
+"fr": "Chacun présente ses graphiques et transactions selon le même format",
+"de": "Jedes Mitglied präsentiert Charts und Trades im gleichen Format",
+"vi": "Mỗi người trình bày biểu đồ và giao dịch theo cùng mẫu",
+"id": "Tiap anggota mempresentasikan grafik dan transaksi dengan format sama",
+"ar": "يعرض كل عضو رسومه وصفقاته بالتنسيق نفسه"
 },
 "피드백·복기": {
 "en": "Feedback and review",
 "ja": "フィードバック・振り返り",
 "zh-hans": "反馈与复盘",
 "zh-hant": "反饋與覆盤",
-"fr": "Retours et débriefing"
+"fr": "Retours et débriefing",
+"de": "Feedback und Rückblick",
+"vi": "Góp ý và nhìn lại",
+"id": "Masukan dan evaluasi",
+"ar": "ملاحظات ومراجعة"
 },
 "질의응답, 다음 달까지 실천할 규칙 한 가지": {
 "en": "Q&A, plus one rule to practice before next month",
 "ja": "質疑応答、来月までに実践するルールを一つ",
 "zh-hans": "问答，以及下月前要实践的一条规则",
 "zh-hant": "問答，以及下月前要實踐的一條規則",
-"fr": "Questions-réponses et une règle à appliquer d’ici le mois prochain"
+"fr": "Questions-réponses et une règle à appliquer d’ici le mois prochain",
+"de": "Fragen und Antworten sowie eine Regel zum Üben bis zum nächsten Monat",
+"vi": "Hỏi đáp và một nguyên tắc thực hành đến tháng sau",
+"id": "Tanya jawab dan satu aturan untuk dipraktikkan hingga bulan depan",
+"ar": "أسئلة وأجوبة، وقاعدة واحدة للتطبيق حتى الشهر القادم"
 },
 "🧭 투자 스타일 테스트 하러 가기": {
 "en": "🧭 Take the style quiz",
 "ja": "🧭 投資スタイル診断へ",
 "zh-hans": "🧭 去做投资风格测试",
 "zh-hant": "🧭 去做投資風格測試",
-"fr": "🧭 Faire le quiz de style"
+"fr": "🧭 Faire le quiz de style",
+"de": "🧭 Zum Stil-Test",
+"vi": "🧭 Làm bài kiểm tra phong cách",
+"id": "🧭 Ikuti kuis gaya",
+"ar": "🧭 إلى اختبار الأسلوب"
 },
 "💬 카카오톡으로 참여하기": {
 "en": "💬 Join on KakaoTalk",
 "ja": "💬 カカオトークで参加する",
 "zh-hans": "💬 通过 KakaoTalk 参加",
 "zh-hant": "💬 透過 KakaoTalk 參加",
-"fr": "💬 Rejoindre sur KakaoTalk"
+"fr": "💬 Rejoindre sur KakaoTalk",
+"de": "💬 Über KakaoTalk mitmachen",
+"vi": "💬 Tham gia qua KakaoTalk",
+"id": "💬 Gabung lewat KakaoTalk",
+"ar": "💬 انضم عبر KakaoTalk"
 },
 "스터디 아카이브": {
 "en": "Study archive",
 "ja": "勉強会アーカイブ",
 "zh-hans": "学习存档",
 "zh-hant": "學習存檔",
-"fr": "Archives des séances"
+"fr": "Archives des séances",
+"de": "Studienarchiv",
+"vi": "Lưu trữ buổi học",
+"id": "Arsip studi",
+"ar": "أرشيف الدراسة"
 },
 "{0}년 {1}월부터 이어온 그룹 스터디의 기록입니다. 카드를 누르면 그날의 사진과 내용을 볼 수 있습니다.": {
 "en": "Records of our group studies since {1}/{0}. Tap a card to see that day's photos and notes.",
 "ja": "{0}年{1}月から続くグループ勉強会の記録です。カードを押すとその日の写真と内容を見られます。",
 "zh-hans": "自{0}年{1}月以来的学习小组记录。点击卡片可查看当天的照片和内容。",
 "zh-hant": "自{0}年{1}月以來的學習小組記錄。點選卡片可檢視當天的照片和內容。",
-"fr": "Comptes rendus de nos groupes d’étude depuis {1}/{0}. Touchez une fiche pour voir les photos et les notes du jour."
+"fr": "Comptes rendus de nos groupes d’étude depuis {1}/{0}. Touchez une fiche pour voir les photos et les notes du jour.",
+"de": "Protokolle unserer Gruppenstudien seit {1}/{0}. Tippen Sie auf eine Karte, um Fotos und Notizen des Tages zu sehen.",
+"vi": "Ghi chép các buổi học nhóm từ tháng {1}/{0}. Chạm vào thẻ để xem ảnh và nội dung hôm đó.",
+"id": "Catatan studi kelompok sejak {1}/{0}. Ketuk kartu untuk melihat foto dan catatan hari itu.",
+"ar": "سجلات دراساتنا الجماعية منذ {1}/{0}. اضغط على بطاقة لرؤية صور وملاحظات ذلك اليوم."
 },
 "마지막 기록 {0}월 {1}일({w})": {
 "en": "Last record: {w}, {0}/{1}",
 "ja": "最終記録 {0}月{1}日（{w}）",
 "zh-hans": "最后记录 {0}月{1}日（{w}）",
 "zh-hant": "最後記錄 {0}月{1}日（{w}）",
-"fr": "Dernier compte rendu : {w} {1}/{0}"
+"fr": "Dernier compte rendu : {w} {1}/{0}",
+"de": "Letzter Eintrag: {w}, {1}.{0}.",
+"vi": "Ghi chép gần nhất: {w}, {1}/{0}",
+"id": "Catatan terakhir: {w}, {1}/{0}",
+"ar": "آخر سجل: {w}، {1}/{0}"
 },
 "교육용 멘트 게시판": {
 "en": "Educational notes",
 "ja": "教育用メッセージ掲示板",
 "zh-hans": "教育寄语板",
 "zh-hant": "教育寄語板",
-"fr": "Notes pédagogiques"
+"fr": "Notes pédagogiques",
+"de": "Lernnotizen",
+"vi": "Bảng ghi chú giáo dục",
+"id": "Catatan edukasi",
+"ar": "ملاحظات تعليمية"
 },
 "매매 원칙을 돌아보는 글": {
 "en": "Notes on trading principles",
 "ja": "売買の原則を振り返る文",
 "zh-hans": "回顾交易原则的文章",
 "zh-hant": "回顧交易原則的文章",
-"fr": "Retour sur les principes de trading"
+"fr": "Retour sur les principes de trading",
+"de": "Notizen zu Handelsprinzipien",
+"vi": "Bài nhìn lại nguyên tắc giao dịch",
+"id": "Catatan tentang prinsip trading",
+"ar": "ملاحظات حول مبادئ التداول"
 },
 "투자 과정과 계좌 관리를 돕는 교육 문구를 기록합니다.": {
 "en": "Educational notes on the investing process and account management.",
 "ja": "投資の過程と口座管理に役立つ教育用の文を記録します。",
 "zh-hans": "记录有助于投资过程与账户管理的教育性文字。",
 "zh-hant": "記錄有助於投資過程與賬戶管理的教育性文字。",
-"fr": "Des notes pédagogiques sur le processus d’investissement et la gestion de compte."
+"fr": "Des notes pédagogiques sur le processus d’investissement et la gestion de compte.",
+"de": "Lernnotizen zum Anlageprozess und zur Depotführung.",
+"vi": "Ghi chú giáo dục về quá trình đầu tư và quản lý tài khoản.",
+"id": "Catatan edukasi tentang proses investasi dan pengelolaan rekening.",
+"ar": "ملاحظات تعليمية حول عملية الاستثمار وإدارة الحساب."
 },
 "마지막 등록 {0}년 {1}월 {2}일({w})": {
 "en": "Last posted: {w}, {0}/{1}/{2}",
 "ja": "最終登録 {0}年{1}月{2}日（{w}）",
 "zh-hans": "最后发布 {0}年{1}月{2}日（{w}）",
 "zh-hant": "最後釋出 {0}年{1}月{2}日（{w}）",
-"fr": "Dernière publication : {w} {2}/{1}/{0}"
+"fr": "Dernière publication : {w} {2}/{1}/{0}",
+"de": "Zuletzt veröffentlicht: {w}, {2}.{1}.{0}",
+"vi": "Đăng gần nhất: {w}, {2}/{1}/{0}",
+"id": "Terakhir diunggah: {w}, {2}/{1}/{0}",
+"ar": "آخر نشر: {w}، {2}/{1}/{0}"
 },
 "교육용 멘트를 불러오는 중…": {
 "en": "Loading educational notes…",
 "ja": "教育用メッセージを読み込み中…",
 "zh-hans": "正在加载教育寄语…",
 "zh-hant": "正在載入教育寄語…",
-"fr": "Chargement des notes…"
+"fr": "Chargement des notes…",
+"de": "Lernnotizen werden geladen…",
+"vi": "Đang tải ghi chú giáo dục…",
+"id": "Memuat catatan edukasi…",
+"ar": "جارٍ تحميل الملاحظات التعليمية…"
 },
 "연간 커리큘럼": {
 "en": "Annual curriculum",
 "ja": "年間カリキュラム",
 "zh-hans": "年度课程",
 "zh-hant": "年度課程",
-"fr": "Programme annuel"
+"fr": "Programme annuel",
+"de": "Jahreslehrplan",
+"vi": "Giáo trình cả năm",
+"id": "Kurikulum tahunan",
+"ar": "المنهج السنوي"
 },
 "독서 토론 선정 도서 {0}권": {
 "en": "{0} books for our book discussions",
 "ja": "読書会の選定図書{0}冊",
 "zh-hans": "读书会精选书目{0}本",
 "zh-hant": "讀書會精選書目{0}本",
-"fr": "{0} livres pour nos discussions"
+"fr": "{0} livres pour nos discussions",
+"de": "{0} Bücher für unsere Buchdiskussionen",
+"vi": "{0} cuốn sách cho buổi thảo luận",
+"id": "{0} buku untuk diskusi buku",
+"ar": "{0} كتب لنقاشات الكتب"
 },
 "조영근 추세추종 리서치 랩 | Trend Research Lab": {
 "en": "Cho Young-geun Trend Research Lab | Trend Research Lab",
 "ja": "チョ・ヨングン トレンドフォロー・リサーチ・ラボ | Trend Research Lab",
 "zh-hans": "赵英根趋势跟踪研究实验室 | Trend Research Lab",
 "zh-hant": "趙英根趨勢跟蹤研究實驗室 | Trend Research Lab",
-"fr": "Trend Research Lab de Cho Young-geun | Trend Research Lab"
+"fr": "Trend Research Lab de Cho Young-geun | Trend Research Lab",
+"de": "Cho Young-geun Trend Research Lab | Trend Research Lab",
+"vi": "Cho Young-geun Trend Research Lab | Trend Research Lab",
+"id": "Cho Young-geun Trend Research Lab | Trend Research Lab",
+"ar": "Cho Young-geun Trend Research Lab | Trend Research Lab"
 },
 "본 사이트와 그룹 스터디는 교육 목적이며, 특정 종목을 추천하지 않고 수익을 보장하지 않습니다. 게시된 내용은 투자 참고용이며 투자 판단의 최종 책임은 본인에게 있습니다.": {
 "en": "This site and our group studies are for education only. We do not recommend specific securities or guarantee returns. Content is for reference; you are solely responsible for your investment decisions.",
 "ja": "本サイトと勉強会は教育目的であり、特定の銘柄を推奨せず、収益を保証しません。掲載内容は投資の参考用で、投資判断の最終責任はご本人にあります。",
 "zh-hans": "本网站和学习小组仅用于教育目的，不推荐特定股票，也不保证收益。所载内容仅供投资参考，投资决定的最终责任由本人承担。",
 "zh-hant": "本網站和學習小組僅用於教育目的，不推薦特定股票，也不保證收益。所載內容僅供投資參考，投資決定的最終責任由本人承擔。",
-"fr": "Ce site et nos groupes d’étude ont une vocation pédagogique. Nous ne recommandons aucun titre et ne garantissons aucun rendement. Les contenus sont fournis à titre indicatif ; vous êtes seul responsable de vos décisions d’investissement."
+"fr": "Ce site et nos groupes d’étude ont une vocation pédagogique. Nous ne recommandons aucun titre et ne garantissons aucun rendement. Les contenus sont fournis à titre indicatif ; vous êtes seul responsable de vos décisions d’investissement.",
+"de": "Diese Website und unsere Gruppenstudien dienen nur der Bildung. Wir empfehlen keine bestimmten Wertpapiere und garantieren keine Renditen. Die Inhalte dienen als Referenz; für Ihre Anlageentscheidungen sind allein Sie verantwortlich.",
+"vi": "Trang web và các buổi học nhóm chỉ nhằm mục đích giáo dục, không khuyến nghị mã cổ phiếu cụ thể và không đảm bảo lợi nhuận. Nội dung chỉ để tham khảo; trách nhiệm cuối cùng về quyết định đầu tư thuộc về bạn.",
+"id": "Situs dan studi kelompok ini hanya untuk edukasi. Kami tidak merekomendasikan efek tertentu dan tidak menjamin keuntungan. Konten hanya sebagai referensi; keputusan investasi sepenuhnya tanggung jawab Anda.",
+"ar": "هذا الموقع ودراساتنا الجماعية لأغراض تعليمية فقط. لا نوصي بأوراق مالية محددة ولا نضمن العوائد. المحتوى للاسترشاد، وأنت وحدك المسؤول عن قراراتك الاستثمارية."
 },
 "익명 방문 집계 · 최근 {0}분 활성 브라우저 기준 · 이름·계좌 정보 수집 없음": {
 "en": "Anonymous visit count · browsers active in the last {0} min · no names or account details collected",
 "ja": "匿名の訪問集計 · 直近{0}分間に動いたブラウザ基準 · 氏名・口座情報は収集しません",
 "zh-hans": "匿名访问统计 · 以最近{0}分钟活跃的浏览器为准 · 不收集姓名或账户信息",
 "zh-hant": "匿名訪問統計 · 以最近{0}分鐘活躍的瀏覽器為準 · 不收集姓名或賬戶資訊",
-"fr": "Comptage anonyme des visites · navigateurs actifs au cours des {0} dernières minutes · aucun nom ni information de compte collectés"
+"fr": "Comptage anonyme des visites · navigateurs actifs au cours des {0} dernières minutes · aucun nom ni information de compte collectés",
+"de": "Anonyme Besuchszählung · in den letzten {0} Min. aktive Browser · keine Namen oder Kontodaten",
+"vi": "Thống kê lượt truy cập ẩn danh · trình duyệt hoạt động trong {0} phút gần nhất · không thu thập tên hay thông tin tài khoản",
+"id": "Hitungan kunjungan anonim · peramban aktif dalam {0} menit terakhir · tanpa nama atau data rekening",
+"ar": "عدّ زيارات مجهول · المتصفحات النشطة خلال آخر {0} دقائق · لا نجمع أسماء أو بيانات حسابات"
 },
 "이 브라우저 집계 끄기": {
 "en": "Stop counting this browser",
 "ja": "このブラウザの集計をオフにする",
 "zh-hans": "停止统计此浏览器",
 "zh-hant": "停止統計此瀏覽器",
-"fr": "Ne plus compter ce navigateur"
+"fr": "Ne plus compter ce navigateur",
+"de": "Diesen Browser nicht mehr zählen",
+"vi": "Không đếm trình duyệt này",
+"id": "Jangan hitung peramban ini",
+"ar": "إيقاف عدّ هذا المتصفح"
 },
 "이 브라우저 집계 켜기": {
 "en": "Count this browser again",
 "ja": "このブラウザの集計をオンにする",
 "zh-hans": "重新统计此浏览器",
 "zh-hant": "重新統計此瀏覽器",
-"fr": "Compter à nouveau ce navigateur"
+"fr": "Compter à nouveau ce navigateur",
+"de": "Diesen Browser wieder zählen",
+"vi": "Đếm lại trình duyệt này",
+"id": "Hitung lagi peramban ini",
+"ar": "إعادة عدّ هذا المتصفح"
 },
 "아이폰: 사파리 아래쪽 공유 버튼(□↑) → '홈 화면에 추가'를 누르면 TRL 앱이 설치됩니다.": {
 "en": "iPhone: in Safari, tap the Share button (□↑) at the bottom → 'Add to Home Screen' to install the TRL app.",
 "ja": "iPhone：Safari下部の共有ボタン（□↑）→「ホーム画面に追加」でTRLアプリがインストールされます。",
 "zh-hans": "iPhone：点击 Safari 底部的分享按钮（□↑）→“添加到主屏幕”即可安装 TRL 应用。",
 "zh-hant": "iPhone：點選 Safari 底部的分享按鈕（□↑）→“新增到主螢幕”即可安裝 TRL 應用。",
-"fr": "iPhone : dans Safari, touchez le bouton Partager (□↑) en bas → « Sur l’écran d’accueil » pour installer l’app TRL."
+"fr": "iPhone : dans Safari, touchez le bouton Partager (□↑) en bas → « Sur l’écran d’accueil » pour installer l’app TRL.",
+"de": "iPhone: In Safari unten auf Teilen (□↑) → „Zum Home-Bildschirm\" tippen, um die TRL-App zu installieren.",
+"vi": "iPhone: trong Safari, chạm nút Chia sẻ (□↑) ở dưới → \"Thêm vào MH chính\" để cài ứng dụng TRL.",
+"id": "iPhone: di Safari, ketuk tombol Bagikan (□↑) di bawah → 'Tambah ke Layar Utama' untuk memasang aplikasi TRL.",
+"ar": "آيفون: في سفاري اضغط زر المشاركة (□↑) بالأسفل ← «إضافة إلى الشاشة الرئيسية» لتثبيت تطبيق TRL."
 },
 "브라우저 메뉴(⋮) → '앱 설치' 또는 '홈 화면에 추가'를 누르세요.": {
 "en": "Open the browser menu (⋮) → 'Install app' or 'Add to Home screen'.",
 "ja": "ブラウザのメニュー（⋮）→「アプリをインストール」または「ホーム画面に追加」を押してください。",
 "zh-hans": "打开浏览器菜单（⋮）→“安装应用”或“添加到主屏幕”。",
 "zh-hant": "開啟瀏覽器選單（⋮）→“安裝應用”或“新增到主螢幕”。",
-"fr": "Ouvrez le menu du navigateur (⋮) → « Installer l’app » ou « Ajouter à l’écran d’accueil »."
+"fr": "Ouvrez le menu du navigateur (⋮) → « Installer l’app » ou « Ajouter à l’écran d’accueil ».",
+"de": "Öffnen Sie das Browsermenü (⋮) → „App installieren\" oder „Zum Startbildschirm hinzufügen\".",
+"vi": "Mở menu trình duyệt (⋮) → \"Cài đặt ứng dụng\" hoặc \"Thêm vào màn hình chính\".",
+"id": "Buka menu peramban (⋮) → 'Instal aplikasi' atau 'Tambahkan ke Layar utama'.",
+"ar": "افتح قائمة المتصفح (⋮) ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»."
 },
 "아이폰은 먼저 '홈 화면에 추가'로 TRL 앱을 설치한 뒤, 그 앱에서 '알림 받기'를 눌러 주세요.": {
 "en": "On iPhone, first install the TRL app with 'Add to Home Screen', then tap 'Enable alerts' inside the app.",
 "ja": "iPhoneは先に「ホーム画面に追加」でTRLアプリをインストールし、そのアプリで「通知を受け取る」を押してください。",
 "zh-hans": "iPhone 请先用“添加到主屏幕”安装 TRL 应用，再在应用中点击“接收通知”。",
 "zh-hant": "iPhone 請先用“新增到主螢幕”安裝 TRL 應用，再在應用中點選“接收通知”。",
-"fr": "Sur iPhone, installez d’abord l’app TRL via « Sur l’écran d’accueil », puis touchez « Activer les alertes » dans l’app."
+"fr": "Sur iPhone, installez d’abord l’app TRL via « Sur l’écran d’accueil », puis touchez « Activer les alertes » dans l’app.",
+"de": "Auf dem iPhone zuerst die TRL-App über „Zum Home-Bildschirm\" installieren und dann in der App auf „Benachrichtigungen aktivieren\" tippen.",
+"vi": "Trên iPhone, hãy cài ứng dụng TRL bằng \"Thêm vào MH chính\" trước, rồi chạm \"Bật thông báo\" trong ứng dụng.",
+"id": "Di iPhone, pasang dulu aplikasi TRL lewat 'Tambah ke Layar Utama', lalu ketuk 'Aktifkan notifikasi' di aplikasi.",
+"ar": "على آيفون، ثبّت تطبيق TRL أولًا عبر «إضافة إلى الشاشة الرئيسية»، ثم اضغط «تفعيل التنبيهات» داخل التطبيق."
 },
 "알림이 꺼져 있습니다. 휴대폰 설정에서 TRL(또는 브라우저) 알림을 허용해 주세요.": {
 "en": "Notifications are off. Allow notifications for TRL (or your browser) in your phone settings.",
 "ja": "通知がオフです。スマートフォンの設定でTRL（またはブラウザ）の通知を許可してください。",
 "zh-hans": "通知已关闭。请在手机设置中允许 TRL（或浏览器）的通知。",
 "zh-hant": "通知已關閉。請在手機設定中允許 TRL（或瀏覽器）的通知。",
-"fr": "Les notifications sont désactivées. Autorisez-les pour TRL (ou votre navigateur) dans les réglages du téléphone."
+"fr": "Les notifications sont désactivées. Autorisez-les pour TRL (ou votre navigateur) dans les réglages du téléphone.",
+"de": "Benachrichtigungen sind aus. Erlauben Sie sie für TRL (oder Ihren Browser) in den Telefoneinstellungen.",
+"vi": "Thông báo đang tắt. Hãy cho phép thông báo của TRL (hoặc trình duyệt) trong cài đặt điện thoại.",
+"id": "Notifikasi mati. Izinkan notifikasi TRL (atau peramban) di pengaturan ponsel.",
+"ar": "التنبيهات متوقفة. اسمح بتنبيهات TRL (أو المتصفح) من إعدادات هاتفك."
 },
 "← 스터디 아카이브": {
 "en": "← Study archive",
 "ja": "← 勉強会アーカイブ",
 "zh-hans": "← 学习存档",
 "zh-hant": "← 學習存檔",
-"fr": "← Archives des séances"
+"fr": "← Archives des séances",
+"de": "← Studienarchiv",
+"vi": "← Lưu trữ buổi học",
+"id": "← Arsip studi",
+"ar": "→ أرشيف الدراسة"
 },
 "📈 추세추종 정기 스터디 · {0}회": {
 "en": "📈 Trend-following study · Session {0}",
 "ja": "📈 トレンドフォロー定例勉強会 · 第{0}回",
 "zh-hans": "📈 趋势跟踪定期学习会 · 第{0}次",
 "zh-hant": "📈 趨勢跟蹤定期學習會 · 第{0}次",
-"fr": "📈 Séance régulière de suivi de tendance · n° {0}"
+"fr": "📈 Séance régulière de suivi de tendance · n° {0}",
+"de": "📈 Trendfolge-Studium · Sitzung {0}",
+"vi": "📈 Buổi học theo xu hướng · Buổi {0}",
+"id": "📈 Studi rutin mengikuti tren · Sesi {0}",
+"ar": "📈 دراسة تتبّع الاتجاه · الجلسة {0}"
 },
 "📚 독서 토론 · {0}회": {
 "en": "📚 Book discussion · Session {0}",
 "ja": "📚 読書会 · 第{0}回",
 "zh-hans": "📚 读书会 · 第{0}次",
 "zh-hant": "📚 讀書會 · 第{0}次",
-"fr": "📚 Discussion de lecture · n° {0}"
+"fr": "📚 Discussion de lecture · n° {0}",
+"de": "📚 Buchdiskussion · Sitzung {0}",
+"vi": "📚 Thảo luận sách · Buổi {0}",
+"id": "📚 Diskusi buku · Sesi {0}",
+"ar": "📚 نقاش كتاب · الجلسة {0}"
 },
 "{0}년 {1}월 {2}일({w}) 오전 {3}시": {
 "en": "{w}, {1}/{2}/{0}, {3} a.m.",
 "ja": "{0}年{1}月{2}日（{w}）午前{3}時",
 "zh-hans": "{0}年{1}月{2}日（{w}）上午{3}点",
 "zh-hant": "{0}年{1}月{2}日（{w}）上午{3}點",
-"fr": "{w} {2}/{1}/{0}, {3} h"
+"fr": "{w} {2}/{1}/{0}, {3} h",
+"de": "{w}, {2}.{1}.{0}, {3} Uhr vormittags",
+"vi": "{w}, {2}/{1}/{0}, {3} giờ sáng",
+"id": "{w}, {2}/{1}/{0}, pukul {3} pagi",
+"ar": "{w}، {2}/{1}/{0}، الساعة {3} صباحًا"
 },
 "{0}년 {1}월 {2}일({w}) 오후 {3}시": {
 "en": "{w}, {1}/{2}/{0}, {3} p.m.",
 "ja": "{0}年{1}月{2}日（{w}）午後{3}時",
 "zh-hans": "{0}年{1}月{2}日（{w}）下午{3}点",
 "zh-hant": "{0}年{1}月{2}日（{w}）下午{3}點",
-"fr": "{w} {2}/{1}/{0}, {3} h (après-midi)"
+"fr": "{w} {2}/{1}/{0}, {3} h (après-midi)",
+"de": "{w}, {2}.{1}.{0}, {3} Uhr nachmittags",
+"vi": "{w}, {2}/{1}/{0}, {3} giờ chiều",
+"id": "{w}, {2}/{1}/{0}, pukul {3} siang",
+"ar": "{w}، {2}/{1}/{0}، الساعة {3} مساءً"
 },
 "{0}년 {1}월 {2}일({w})": {
 "en": "{w}, {1}/{2}/{0}",
 "ja": "{0}年{1}月{2}日（{w}）",
 "zh-hans": "{0}年{1}月{2}日（{w}）",
 "zh-hant": "{0}年{1}月{2}日（{w}）",
-"fr": "{w} {2}/{1}/{0}"
+"fr": "{w} {2}/{1}/{0}",
+"de": "{w}, {2}.{1}.{0}",
+"vi": "{w}, {2}/{1}/{0}",
+"id": "{w}, {2}/{1}/{0}",
+"ar": "{w}، {2}/{1}/{0}"
 },
 "📍 서울 양재시민의숲역 베델회관 {0}층": {
 "en": "📍 Bethel Hall, {0}th floor, near Yangjae Citizen's Forest Station, Seoul",
 "ja": "📍 ソウル 良才市民の森駅 ベテル会館{0}階",
 "zh-hans": "📍 首尔良才市民之林站 伯特利会馆{0}楼",
 "zh-hant": "📍 首爾良才市民之林站 伯特利會館{0}樓",
-"fr": "📍 Bethel Hall, {0}e étage, près de la station Yangjae Citizen’s Forest, Séoul"
+"fr": "📍 Bethel Hall, {0}e étage, près de la station Yangjae Citizen’s Forest, Séoul",
+"de": "📍 Bethel-Halle, {0}. Stock, Station Yangjae Citizen's Forest, Seoul",
+"vi": "📍 Tòa Bethel, tầng {0}, ga Yangjae Citizen's Forest, Seoul",
+"id": "📍 Gedung Bethel lantai {0}, Stasiun Yangjae Citizen's Forest, Seoul",
+"ar": "📍 قاعة بيثيل، الطابق {0}، محطة Yangjae Citizen's Forest، سيول"
 },
 "📷 사진 {0}장": {
 "en": "📷 {0} photos",
 "ja": "📷 写真{0}枚",
 "zh-hans": "📷 照片{0}张",
 "zh-hant": "📷 照片{0}張",
-"fr": "📷 {0} photos"
+"fr": "📷 {0} photos",
+"de": "📷 {0} Fotos",
+"vi": "📷 {0} ảnh",
+"id": "📷 {0} foto",
+"ar": "📷 {0} صور"
 },
 "현장 사진": {
 "en": "Photos",
 "ja": "現場写真",
 "zh-hans": "现场照片",
 "zh-hant": "現場照片",
-"fr": "Photos"
+"fr": "Photos",
+"de": "Fotos",
+"vi": "Ảnh tại buổi học",
+"id": "Foto",
+"ar": "الصور"
 },
 "촬영 시각 순": {
 "en": "In order taken",
 "ja": "撮影時刻順",
 "zh-hans": "按拍摄时间",
 "zh-hant": "按拍攝時間",
-"fr": "Par ordre de prise de vue"
+"fr": "Par ordre de prise de vue",
+"de": "In Aufnahmereihenfolge",
+"vi": "Theo thứ tự chụp",
+"id": "Urut waktu pengambilan",
+"ar": "بترتيب التصوير"
 },
 "자료": {
 "en": "Materials",
 "ja": "資料",
 "zh-hans": "资料",
 "zh-hant": "資料",
-"fr": "Documents"
+"fr": "Documents",
+"de": "Materialien",
+"vi": "Tài liệu",
+"id": "Materi",
+"ar": "المواد"
 },
 "← 이전 정기 스터디": {
 "en": "← Previous study",
 "ja": "← 前回の定例勉強会",
 "zh-hans": "← 上一次定期学习会",
 "zh-hant": "← 上一次定期學習會",
-"fr": "← Séance précédente"
+"fr": "← Séance précédente",
+"de": "← Vorheriges Studium",
+"vi": "← Buổi học trước",
+"id": "← Studi sebelumnya",
+"ar": "→ الدراسة السابقة"
 },
 "다음 정기 스터디 →": {
 "en": "Next study →",
 "ja": "次回の定例勉強会 →",
 "zh-hans": "下一次定期学习会 →",
 "zh-hant": "下一次定期學習會 →",
-"fr": "Séance suivante →"
+"fr": "Séance suivante →",
+"de": "Nächstes Studium →",
+"vi": "Buổi học sau →",
+"id": "Studi berikutnya →",
+"ar": "الدراسة التالية ←"
 },
 "← 이전 독서 토론": {
 "en": "← Previous book discussion",
 "ja": "← 前回の読書会",
 "zh-hans": "← 上一次读书会",
 "zh-hant": "← 上一次讀書會",
-"fr": "← Discussion précédente"
+"fr": "← Discussion précédente",
+"de": "← Vorherige Buchdiskussion",
+"vi": "← Thảo luận sách trước",
+"id": "← Diskusi buku sebelumnya",
+"ar": "→ نقاش الكتاب السابق"
 },
 "다음 독서 토론 →": {
 "en": "Next book discussion →",
 "ja": "次回の読書会 →",
 "zh-hans": "下一次读书会 →",
 "zh-hant": "下一次讀書會 →",
-"fr": "Discussion suivante →"
+"fr": "Discussion suivante →",
+"de": "Nächste Buchdiskussion →",
+"vi": "Thảo luận sách sau →",
+"id": "Diskusi buku berikutnya →",
+"ar": "نقاش الكتاب التالي ←"
 },
 "추세추종 정기 스터디은 매월 둘째 주 토요일 오전 {0}시 열립니다. 일정 안내와 참여 신청은 카카오톡 오픈채팅에서 받습니다.": {
 "en": "The trend-following study meets on the second Saturday of each month at {0} a.m. Schedules and sign-ups are handled in the KakaoTalk open chat.",
 "ja": "トレンドフォロー定例勉強会は毎月第2土曜日の午前{0}時に開きます。日程案内と参加申込はカカオトークのオープンチャットで受け付けます。",
 "zh-hans": "趋势跟踪定期学习会于每月第二个星期六上午{0}点举行。日程通知和报名请通过 KakaoTalk 开放聊天室。",
 "zh-hant": "趨勢跟蹤定期學習會於每月第二個星期六上午{0}點舉行。日程通知和報名請透過 KakaoTalk 開放聊天室。",
-"fr": "La séance de suivi de tendance a lieu le deuxième samedi de chaque mois à {0} h. Calendrier et inscriptions via le chat ouvert KakaoTalk."
+"fr": "La séance de suivi de tendance a lieu le deuxième samedi de chaque mois à {0} h. Calendrier et inscriptions via le chat ouvert KakaoTalk.",
+"de": "Das Trendfolge-Studium findet am zweiten Samstag jedes Monats um {0} Uhr statt. Termine und Anmeldung im KakaoTalk-Chat.",
+"vi": "Buổi học theo xu hướng diễn ra vào thứ Bảy tuần thứ hai mỗi tháng lúc {0} giờ sáng. Lịch và đăng ký qua nhóm chat mở KakaoTalk.",
+"id": "Studi rutin mengikuti tren diadakan setiap Sabtu kedua tiap bulan pukul {0} pagi. Jadwal dan pendaftaran lewat obrolan terbuka KakaoTalk.",
+"ar": "تُعقد دراسة تتبّع الاتجاه يوم السبت الثاني من كل شهر الساعة {0} صباحًا. المواعيد والتسجيل عبر دردشة KakaoTalk المفتوحة."
 },
 "💬 오픈채팅 참여하기": {
 "en": "💬 Join the open chat",
 "ja": "💬 オープンチャットに参加",
 "zh-hans": "💬 加入开放聊天室",
 "zh-hant": "💬 加入開放聊天室",
-"fr": "💬 Rejoindre le chat ouvert"
+"fr": "💬 Rejoindre le chat ouvert",
+"de": "💬 Dem offenen Chat beitreten",
+"vi": "💬 Tham gia nhóm chat mở",
+"id": "💬 Gabung obrolan terbuka",
+"ar": "💬 انضم إلى الدردشة المفتوحة"
 },
 "본 그룹 스터디는 교육 목적이며, 특정 종목을 추천하지 않고 수익을 보장하지 않습니다. 사진 게시를 원하지 않으시면 오픈채팅으로 알려 주세요. 바로 내리겠습니다.": {
 "en": "This group study is for education only. We do not recommend specific securities or guarantee returns. If you'd rather not appear in a photo, tell us in the open chat and we'll take it down right away.",
 "ja": "本勉強会は教育目的であり、特定の銘柄を推奨せず、収益を保証しません。写真の掲載を望まない方はオープンチャットでお知らせください。すぐに削除します。",
 "zh-hans": "本学习小组仅用于教育目的，不推荐特定股票，也不保证收益。如不希望照片被发布，请在开放聊天室告知，我们会立即删除。",
 "zh-hant": "本學習小組僅用於教育目的，不推薦特定股票，也不保證收益。如不希望照片被髮布，請在開放聊天室告知，我們會立即刪除。",
-"fr": "Ce groupe d’étude a une vocation pédagogique. Nous ne recommandons aucun titre et ne garantissons aucun rendement. Si vous ne souhaitez pas apparaître sur une photo, dites-le-nous dans le chat ouvert et nous la retirerons aussitôt."
+"fr": "Ce groupe d’étude a une vocation pédagogique. Nous ne recommandons aucun titre et ne garantissons aucun rendement. Si vous ne souhaitez pas apparaître sur une photo, dites-le-nous dans le chat ouvert et nous la retirerons aussitôt.",
+"de": "Dieses Gruppenstudium dient nur der Bildung. Wir empfehlen keine bestimmten Wertpapiere und garantieren keine Renditen. Wenn Sie nicht auf Fotos erscheinen möchten, sagen Sie es uns im offenen Chat – wir entfernen sie sofort.",
+"vi": "Buổi học nhóm chỉ nhằm mục đích giáo dục, không khuyến nghị mã cổ phiếu cụ thể và không đảm bảo lợi nhuận. Nếu không muốn ảnh của mình được đăng, hãy báo trong nhóm chat mở, chúng tôi sẽ gỡ ngay.",
+"id": "Studi kelompok ini hanya untuk edukasi. Kami tidak merekomendasikan efek tertentu dan tidak menjamin keuntungan. Jika tidak ingin fotonya ditampilkan, beri tahu kami di obrolan terbuka dan akan segera kami hapus.",
+"ar": "هذه الدراسة الجماعية لأغراض تعليمية فقط. لا نوصي بأوراق مالية محددة ولا نضمن العوائد. إن لم ترغب في ظهورك في الصور فأخبرنا في الدردشة المفتوحة وسنحذفها فورًا."
 },
 "닫기": {
 "en": "Close",
 "ja": "閉じる",
 "zh-hans": "关闭",
 "zh-hant": "關閉",
-"fr": "Fermer"
+"fr": "Fermer",
+"de": "Schließen",
+"vi": "Đóng",
+"id": "Tutup",
+"ar": "إغلاق"
 },
 "이전": {
 "en": "Previous",
 "ja": "前へ",
 "zh-hans": "上一张",
 "zh-hant": "上一張",
-"fr": "Précédent"
+"fr": "Précédent",
+"de": "Zurück",
+"vi": "Trước",
+"id": "Sebelumnya",
+"ar": "السابق"
 },
 "다음": {
 "en": "Next",
 "ja": "次へ",
 "zh-hans": "下一张",
 "zh-hant": "下一張",
-"fr": "Suivant"
+"fr": "Suivant",
+"de": "Weiter",
+"vi": "Tiếp",
+"id": "Berikutnya",
+"ar": "التالي"
 },
 "{0}/{1}({w}) {2} KST": {
 "en": "{w} {0}/{1} {2} KST",
 "ja": "{0}/{1}（{w}）{2} KST",
 "zh-hans": "{0}/{1}（{w}）{2} KST",
 "zh-hant": "{0}/{1}（{w}）{2} KST",
-"fr": "{w} {1}/{0} {2} KST"
+"fr": "{w} {1}/{0} {2} KST",
+"de": "{w} {1}.{0}. {2} KST",
+"vi": "{w} {1}/{0} {2} KST",
+"id": "{w} {1}/{0} {2} KST",
+"ar": "{w} {1}/{0} {2} بتوقيت كوريا"
 },
 "{0}/{1}({w}) 미국 장전 · 한국 {2}/{3} 밤 {4}~{5}시": {
 "en": "{w} {0}/{1} U.S. pre-market · Korea {2}/{3}, {4}:00–{5}:00",
 "ja": "{0}/{1}（{w}）米国 寄り付き前 · 韓国 {2}/{3} 夜{4}〜{5}時",
 "zh-hans": "{0}/{1}（{w}）美国盘前 · 韩国 {2}/{3} 晚{4}~{5}点",
 "zh-hant": "{0}/{1}（{w}）美國盤前 · 韓國 {2}/{3} 晚{4}~{5}點",
-"fr": "{w} {1}/{0} avant l’ouverture US · Corée {3}/{2}, {4} h–{5} h"
+"fr": "{w} {1}/{0} avant l’ouverture US · Corée {3}/{2}, {4} h–{5} h",
+"de": "{w} {1}.{0}. US-Vorbörse · Korea {3}.{2}., {4}:00–{5}:00 Uhr",
+"vi": "{w} {1}/{0} trước giờ Mỹ · Hàn Quốc {3}/{2}, {4}:00–{5}:00 tối",
+"id": "{w} {1}/{0} pra-pasar AS · Korea {3}/{2}, pukul {4}.00–{5}.00 malam",
+"ar": "{w} {1}/{0} قبل افتتاح السوق الأمريكية · كوريا {3}/{2}، {4}:00–{5}:00 ليلًا"
 },
 "{0}/{1}({w}) 미국 장마감 뒤 · 한국 {2}/{3} {4}시 이후": {
 "en": "{w} {0}/{1} after the U.S. close · Korea {2}/{3}, after {4}:00",
 "ja": "{0}/{1}（{w}）米国 引け後 · 韓国 {2}/{3} {4}時以降",
 "zh-hans": "{0}/{1}（{w}）美国收盘后 · 韩国 {2}/{3} {4}点以后",
 "zh-hant": "{0}/{1}（{w}）美國收盤後 · 韓國 {2}/{3} {4}點以後",
-"fr": "{w} {1}/{0} après la clôture US · Corée {3}/{2}, après {4} h"
+"fr": "{w} {1}/{0} après la clôture US · Corée {3}/{2}, après {4} h",
+"de": "{w} {1}.{0}. nach US-Börsenschluss · Korea {3}.{2}., ab {4}:00 Uhr",
+"vi": "{w} {1}/{0} sau khi Mỹ đóng cửa · Hàn Quốc {3}/{2}, sau {4}:00",
+"id": "{w} {1}/{0} setelah penutupan AS · Korea {3}/{2}, setelah pukul {4}.00",
+"ar": "{w} {1}/{0} بعد إغلاق السوق الأمريكية · كوريا {3}/{2}، بعد الساعة {4}:00"
 },
 "{0}/{1}({w}) 미국 · 발표 시각 미정": {
 "en": "{w} {0}/{1} U.S. · time not confirmed",
 "ja": "{0}/{1}（{w}）米国 · 発表時刻未定",
 "zh-hans": "{0}/{1}（{w}）美国 · 发布时间未定",
 "zh-hant": "{0}/{1}（{w}）美國 · 釋出時間未定",
-"fr": "{w} {1}/{0} US · heure non confirmée"
+"fr": "{w} {1}/{0} US · heure non confirmée",
+"de": "{w} {1}.{0}. USA · Uhrzeit nicht bestätigt",
+"vi": "{w} {1}/{0} Mỹ · chưa xác nhận giờ",
+"id": "{w} {1}/{0} AS · waktu belum pasti",
+"ar": "{w} {1}/{0} الولايات المتحدة · الموعد غير مؤكد"
 },
 "예상 EPS ${0} · 매출 ${1}B": {
 "en": "Est. EPS ${0} · Revenue ${1}B",
 "ja": "予想EPS ${0} · 売上高 ${1}B",
 "zh-hans": "预期EPS ${0} · 营收 ${1}B",
 "zh-hant": "預期EPS ${0} · 營收 ${1}B",
-"fr": "BPA estimé ${0} · CA ${1} Md"
+"fr": "BPA estimé ${0} · CA ${1} Md",
+"de": "Erw. EPS ${0} · Umsatz ${1} Mrd.",
+"vi": "EPS dự kiến ${0} · Doanh thu ${1} tỷ",
+"id": "Perk. EPS ${0} · Pendapatan ${1} M",
+"ar": "ربحية السهم المتوقعة ${0} · الإيرادات ${1} مليار"
 },
 "예상 EPS ${0} · 매출 ${1}M": {
 "en": "Est. EPS ${0} · Revenue ${1}M",
 "ja": "予想EPS ${0} · 売上高 ${1}M",
 "zh-hans": "预期EPS ${0} · 营收 ${1}M",
 "zh-hant": "預期EPS ${0} · 營收 ${1}M",
-"fr": "BPA estimé ${0} · CA ${1} M"
+"fr": "BPA estimé ${0} · CA ${1} M",
+"de": "Erw. EPS ${0} · Umsatz ${1} Mio.",
+"vi": "EPS dự kiến ${0} · Doanh thu ${1} triệu",
+"id": "Perk. EPS ${0} · Pendapatan ${1} jt",
+"ar": "ربحية السهم المتوقعة ${0} · الإيرادات ${1} مليون"
 },
 "⚠ 출처 다름 — 회사 확정 {0}-{1}-{2} · Finnhub {3}-{4}-{5}": {
 "en": "⚠ Sources differ — company confirmed {0}-{1}-{2} · Finnhub {3}-{4}-{5}",
 "ja": "⚠ 情報源で相違 — 会社確定 {0}-{1}-{2} · Finnhub {3}-{4}-{5}",
 "zh-hans": "⚠ 来源不一致 — 公司确认 {0}-{1}-{2} · Finnhub {3}-{4}-{5}",
 "zh-hant": "⚠ 來源不一致 — 公司確認 {0}-{1}-{2} · Finnhub {3}-{4}-{5}",
-"fr": "⚠ Sources divergentes — confirmé par la société le {0}-{1}-{2} · Finnhub {3}-{4}-{5}"
+"fr": "⚠ Sources divergentes — confirmé par la société le {0}-{1}-{2} · Finnhub {3}-{4}-{5}",
+"de": "⚠ Quellen weichen ab — Unternehmen bestätigt {0}-{1}-{2} · Finnhub {3}-{4}-{5}",
+"vi": "⚠ Các nguồn khác nhau — công ty xác nhận {0}-{1}-{2} · Finnhub {3}-{4}-{5}",
+"id": "⚠ Sumber berbeda — perusahaan mengonfirmasi {0}-{1}-{2} · Finnhub {3}-{4}-{5}",
+"ar": "⚠ اختلاف المصادر — الشركة أكدت {0}-{1}-{2} · Finnhub {3}-{4}-{5}"
 },
 "주요 이슈": {
 "en": "Key issue",
 "ja": "主要イシュー",
 "zh-hans": "主要议题",
 "zh-hant": "主要議題",
-"fr": "Sujet clé"
+"fr": "Sujet clé",
+"de": "Wichtiges Thema",
+"vi": "Vấn đề chính",
+"id": "Isu utama",
+"ar": "قضية رئيسية"
 },
 "출처": {
 "en": "Source",
 "ja": "出典",
 "zh-hans": "来源",
 "zh-hant": "來源",
-"fr": "Source"
+"fr": "Source",
+"de": "Quelle",
+"vi": "Nguồn",
+"id": "Sumber",
+"ar": "المصدر"
 },
 "24시간": {
 "en": "24 h",
 "ja": "24時間",
 "zh-hans": "24小时",
 "zh-hant": "24小時",
-"fr": "24 h"
+"fr": "24 h",
+"de": "24 Std.",
+"vi": "24 giờ",
+"id": "24 jam",
+"ar": "24 ساعة"
 },
 "24시간 시장": {
 "en": "24-hour market",
@@ -1800,966 +2768,2354 @@ window.TRL_UI = {
 "ja": "韓国プロキシ",
 "zh-hans": "韩国代理指标",
 "zh-hant": "韓國代理指標",
-"fr": "Indicateurs Corée"
+"fr": "Indicateurs Corée",
+"de": "Korea-Proxys",
+"vi": "Chỉ báo thay thế Hàn Quốc",
+"id": "Proksi Korea",
+"ar": "مؤشرات كوريا البديلة"
 },
 "알리바바": {
 "en": "Alibaba",
 "ja": "アリババ",
 "zh-hans": "阿里巴巴",
 "zh-hant": "阿里巴巴",
-"fr": "Alibaba"
+"fr": "Alibaba",
+"de": "Alibaba",
+"vi": "Alibaba",
+"id": "Alibaba",
+"ar": "Alibaba"
 },
 "월마트": {
 "en": "Walmart",
 "ja": "ウォルマート",
 "zh-hans": "沃尔玛",
 "zh-hant": "沃爾瑪",
-"fr": "Walmart"
+"fr": "Walmart",
+"de": "Walmart",
+"vi": "Walmart",
+"id": "Walmart",
+"ar": "Walmart"
 },
 "인튜이트": {
 "en": "Intuit",
 "ja": "インテュイット",
 "zh-hans": "财捷",
 "zh-hant": "財捷",
-"fr": "Intuit"
+"fr": "Intuit",
+"de": "Intuit",
+"vi": "Intuit",
+"id": "Intuit",
+"ar": "Intuit"
 },
 "키사이트": {
 "en": "Keysight",
 "ja": "キーサイト",
 "zh-hans": "是德科技",
 "zh-hant": "是德科技",
-"fr": "Keysight"
+"fr": "Keysight",
+"de": "Keysight",
+"vi": "Keysight",
+"id": "Keysight",
+"ar": "Keysight"
 },
 "아나로그디바이스": {
 "en": "Analog Devices",
 "ja": "アナログ・デバイセズ",
 "zh-hans": "亚德诺半导体",
 "zh-hant": "亞德諾半導體",
-"fr": "Analog Devices"
+"fr": "Analog Devices",
+"de": "Analog Devices",
+"vi": "Analog Devices",
+"id": "Analog Devices",
+"ar": "Analog Devices"
 },
 "워크데이": {
 "en": "Workday",
 "ja": "ワークデイ",
 "zh-hans": "Workday",
 "zh-hant": "Workday",
-"fr": "Workday"
+"fr": "Workday",
+"de": "Workday",
+"vi": "Workday",
+"id": "Workday",
+"ar": "Workday"
 },
 "오토데스크": {
 "en": "Autodesk",
 "ja": "オートデスク",
 "zh-hans": "欧特克",
 "zh-hant": "歐特克",
-"fr": "Autodesk"
+"fr": "Autodesk",
+"de": "Autodesk",
+"vi": "Autodesk",
+"id": "Autodesk",
+"ar": "Autodesk"
 },
 "베스트바이": {
 "en": "Best Buy",
 "ja": "ベスト・バイ",
 "zh-hans": "百思买",
 "zh-hant": "百思買",
-"fr": "Best Buy"
+"fr": "Best Buy",
+"de": "Best Buy",
+"vi": "Best Buy",
+"id": "Best Buy",
+"ar": "Best Buy"
 },
 "델": {
 "en": "Dell",
 "ja": "デル",
 "zh-hans": "戴尔",
 "zh-hant": "戴爾",
-"fr": "Dell"
+"fr": "Dell",
+"de": "Dell",
+"vi": "Dell",
+"id": "Dell",
+"ar": "Dell"
 },
 "디어": {
 "en": "Deere",
 "ja": "ディア",
 "zh-hans": "迪尔",
 "zh-hant": "迪爾",
-"fr": "Deere"
+"fr": "Deere",
+"de": "Deere",
+"vi": "Deere",
+"id": "Deere",
+"ar": "Deere"
 },
 "크라우드스트라이크": {
 "en": "CrowdStrike",
 "ja": "クラウドストライク",
 "zh-hans": "CrowdStrike",
 "zh-hant": "CrowdStrike",
-"fr": "CrowdStrike"
+"fr": "CrowdStrike",
+"de": "CrowdStrike",
+"vi": "CrowdStrike",
+"id": "CrowdStrike",
+"ar": "CrowdStrike"
 },
 "몽고DB": {
 "en": "MongoDB",
 "ja": "MongoDB",
 "zh-hans": "MongoDB",
 "zh-hant": "MongoDB",
-"fr": "MongoDB"
+"fr": "MongoDB",
+"de": "MongoDB",
+"vi": "MongoDB",
+"id": "MongoDB",
+"ar": "MongoDB"
 },
 "마벨": {
 "en": "Marvell",
 "ja": "マーベル",
 "zh-hans": "迈威尔科技",
 "zh-hant": "邁威爾科技",
-"fr": "Marvell"
+"fr": "Marvell",
+"de": "Marvell",
+"vi": "Marvell",
+"id": "Marvell",
+"ar": "Marvell"
 },
 "넷앱": {
 "en": "NetApp",
 "ja": "ネットアップ",
 "zh-hans": "NetApp",
 "zh-hant": "NetApp",
-"fr": "NetApp"
+"fr": "NetApp",
+"de": "NetApp",
+"vi": "NetApp",
+"id": "NetApp",
+"ar": "NetApp"
 },
 "옥타": {
 "en": "Okta",
 "ja": "オクタ",
 "zh-hans": "Okta",
 "zh-hant": "Okta",
-"fr": "Okta"
+"fr": "Okta",
+"de": "Okta",
+"vi": "Okta",
+"id": "Okta",
+"ar": "Okta"
 },
 "세일즈포스": {
 "en": "Salesforce",
 "ja": "セールスフォース",
 "zh-hans": "赛富时",
 "zh-hant": "賽富時",
-"fr": "Salesforce"
+"fr": "Salesforce",
+"de": "Salesforce",
+"vi": "Salesforce",
+"id": "Salesforce",
+"ar": "Salesforce"
 },
 "스노우플레이크": {
 "en": "Snowflake",
 "ja": "スノーフレイク",
 "zh-hans": "Snowflake",
 "zh-hant": "Snowflake",
-"fr": "Snowflake"
+"fr": "Snowflake",
+"de": "Snowflake",
+"vi": "Snowflake",
+"id": "Snowflake",
+"ar": "Snowflake"
 },
 "지스케일러": {
 "en": "Zscaler",
 "ja": "ゼットスケーラー",
 "zh-hans": "Zscaler",
 "zh-hant": "Zscaler",
-"fr": "Zscaler"
+"fr": "Zscaler",
+"de": "Zscaler",
+"vi": "Zscaler",
+"id": "Zscaler",
+"ar": "Zscaler"
 },
 "시놉시스": {
 "en": "Synopsys",
 "ja": "シノプシス",
 "zh-hans": "新思科技",
 "zh-hant": "新思科技",
-"fr": "Synopsys"
+"fr": "Synopsys",
+"de": "Synopsys",
+"vi": "Synopsys",
+"id": "Synopsys",
+"ar": "Synopsys"
 },
 "어도비": {
 "en": "Adobe",
 "ja": "アドビ",
 "zh-hans": "Adobe",
 "zh-hant": "Adobe",
-"fr": "Adobe"
+"fr": "Adobe",
+"de": "Adobe",
+"vi": "Adobe",
+"id": "Adobe",
+"ar": "Adobe"
 },
 "브로드컴": {
 "en": "Broadcom",
 "ja": "ブロードコム",
 "zh-hans": "博通",
 "zh-hant": "博通",
-"fr": "Broadcom"
+"fr": "Broadcom",
+"de": "Broadcom",
+"vi": "Broadcom",
+"id": "Broadcom",
+"ar": "Broadcom"
 },
 "나이키": {
 "en": "Nike",
 "ja": "ナイキ",
 "zh-hans": "耐克",
 "zh-hant": "耐克",
-"fr": "Nike"
+"fr": "Nike",
+"de": "Nike",
+"vi": "Nike",
+"id": "Nike",
+"ar": "Nike"
 },
 "로우스": {
 "en": "Lowe's",
 "ja": "ロウズ",
 "zh-hans": "劳氏",
 "zh-hant": "勞氏",
-"fr": "Lowe’s"
+"fr": "Lowe’s",
+"de": "Lowe's",
+"vi": "Lowe's",
+"id": "Lowe's",
+"ar": "Lowe's"
 },
 "룰루레몬": {
 "en": "Lululemon",
 "ja": "ルルレモン",
 "zh-hans": "lululemon",
 "zh-hant": "lululemon",
-"fr": "Lululemon"
+"fr": "Lululemon",
+"de": "Lululemon",
+"vi": "Lululemon",
+"id": "Lululemon",
+"ar": "Lululemon"
 },
 "마이크론": {
 "en": "Micron",
 "ja": "マイクロン",
 "zh-hans": "美光",
 "zh-hant": "美光",
-"fr": "Micron"
+"fr": "Micron",
+"de": "Micron",
+"vi": "Micron",
+"id": "Micron",
+"ar": "Micron"
 },
 "시에나": {
 "en": "Ciena",
 "ja": "シエナ",
 "zh-hans": "Ciena",
 "zh-hant": "Ciena",
-"fr": "Ciena"
+"fr": "Ciena",
+"de": "Ciena",
+"vi": "Ciena",
+"id": "Ciena",
+"ar": "Ciena"
 },
 "액센츄어": {
 "en": "Accenture",
 "ja": "アクセンチュア",
 "zh-hans": "埃森哲",
 "zh-hant": "埃森哲",
-"fr": "Accenture"
+"fr": "Accenture",
+"de": "Accenture",
+"vi": "Accenture",
+"id": "Accenture",
+"ar": "Accenture"
 },
 "엔비디아": {
 "en": "Nvidia",
 "ja": "エヌビディア",
 "zh-hans": "英伟达",
 "zh-hant": "英偉達",
-"fr": "Nvidia"
+"fr": "Nvidia",
+"de": "Nvidia",
+"vi": "Nvidia",
+"id": "Nvidia",
+"ar": "Nvidia"
 },
 "오라클": {
 "en": "Oracle",
 "ja": "オラクル",
 "zh-hans": "甲骨文",
 "zh-hant": "甲骨文",
-"fr": "Oracle"
+"fr": "Oracle",
+"de": "Oracle",
+"vi": "Oracle",
+"id": "Oracle",
+"ar": "Oracle"
 },
 "코스트코": {
 "en": "Costco",
 "ja": "コストコ",
 "zh-hans": "好市多",
 "zh-hant": "好市多",
-"fr": "Costco"
+"fr": "Costco",
+"de": "Costco",
+"vi": "Costco",
+"id": "Costco",
+"ar": "Costco"
 },
 "타깃": {
 "en": "Target",
 "ja": "ターゲット",
 "zh-hans": "塔吉特",
 "zh-hant": "塔吉特",
-"fr": "Target"
+"fr": "Target",
+"de": "Target",
+"vi": "Target",
+"id": "Target",
+"ar": "Target"
 },
 "팔로알토": {
 "en": "Palo Alto Networks",
 "ja": "パロアルトネットワークス",
 "zh-hans": "派拓网络",
 "zh-hant": "派拓網路",
-"fr": "Palo Alto Networks"
+"fr": "Palo Alto Networks",
+"de": "Palo Alto Networks",
+"vi": "Palo Alto Networks",
+"id": "Palo Alto Networks",
+"ar": "Palo Alto Networks"
 },
 "페덱스": {
 "en": "FedEx",
 "ja": "フェデックス",
 "zh-hans": "联邦快递",
 "zh-hant": "聯邦快遞",
-"fr": "FedEx"
+"fr": "FedEx",
+"de": "FedEx",
+"vi": "FedEx",
+"id": "FedEx",
+"ar": "FedEx"
 },
 "홈디포": {
 "en": "Home Depot",
 "ja": "ホーム・デポ",
 "zh-hans": "家得宝",
 "zh-hant": "家得寶",
-"fr": "Home Depot"
+"fr": "Home Depot",
+"de": "Home Depot",
+"vi": "Home Depot",
+"id": "Home Depot",
+"ar": "Home Depot"
 },
 "AI 서버": {
 "en": "AI servers",
 "ja": "AIサーバー",
 "zh-hans": "AI服务器",
 "zh-hant": "AI伺服器",
-"fr": "Serveurs IA"
+"fr": "Serveurs IA",
+"de": "KI-Server",
+"vi": "Máy chủ AI",
+"id": "Server AI",
+"ar": "خوادم الذكاء الاصطناعي"
 },
 "AI 인프라·클라우드": {
 "en": "AI infrastructure & cloud",
 "ja": "AIインフラ・クラウド",
 "zh-hans": "AI基础设施与云",
 "zh-hant": "AI基礎設施與雲",
-"fr": "Infrastructure IA et cloud"
+"fr": "Infrastructure IA et cloud",
+"de": "KI-Infrastruktur & Cloud",
+"vi": "Hạ tầng AI & đám mây",
+"id": "Infrastruktur AI & cloud",
+"ar": "بنية الذكاء الاصطناعي والسحابة"
 },
 "IT 서비스": {
 "en": "IT services",
 "ja": "ITサービス",
 "zh-hans": "IT服务",
 "zh-hant": "IT服務",
-"fr": "Services informatiques"
+"fr": "Services informatiques",
+"de": "IT-Dienstleistungen",
+"vi": "Dịch vụ CNTT",
+"id": "Layanan TI",
+"ar": "خدمات تقنية المعلومات"
 },
 "광통신": {
 "en": "Optical networking",
 "ja": "光通信",
 "zh-hans": "光通信",
 "zh-hant": "光通訊",
-"fr": "Réseaux optiques"
+"fr": "Réseaux optiques",
+"de": "Optische Netze",
+"vi": "Mạng quang",
+"id": "Jaringan optik",
+"ar": "الشبكات البصرية"
 },
 "반도체": {
 "en": "Semiconductors",
 "ja": "半導体",
 "zh-hans": "半导体",
 "zh-hant": "半導體",
-"fr": "Semi-conducteurs"
+"fr": "Semi-conducteurs",
+"de": "Halbleiter",
+"vi": "Bán dẫn",
+"id": "Semikonduktor",
+"ar": "أشباه الموصلات"
 },
 "반도체 설계 SW": {
 "en": "Chip design software",
 "ja": "半導体設計ソフト",
 "zh-hans": "芯片设计软件",
 "zh-hant": "晶片設計軟體",
-"fr": "Logiciels de conception de puces"
+"fr": "Logiciels de conception de puces",
+"de": "Chipdesign-Software",
+"vi": "Phần mềm thiết kế chip",
+"id": "Perangkat lunak desain cip",
+"ar": "برمجيات تصميم الرقائق"
 },
 "반도체 장비": {
 "en": "Chip equipment",
 "ja": "半導体製造装置",
 "zh-hans": "半导体设备",
 "zh-hant": "半導體裝置",
-"fr": "Équipements pour semi-conducteurs"
+"fr": "Équipements pour semi-conducteurs",
+"de": "Chip-Ausrüstung",
+"vi": "Thiết bị bán dẫn",
+"id": "Peralatan cip",
+"ar": "معدات الرقائق"
 },
 "보안": {
 "en": "Security",
 "ja": "セキュリティ",
 "zh-hans": "网络安全",
 "zh-hant": "網路安全",
-"fr": "Cybersécurité"
+"fr": "Cybersécurité",
+"de": "Sicherheit",
+"vi": "Bảo mật",
+"id": "Keamanan",
+"ar": "الأمن"
 },
 "산업재": {
 "en": "Industrials",
 "ja": "資本財",
 "zh-hans": "工业",
 "zh-hant": "工業",
-"fr": "Industrie"
+"fr": "Industrie",
+"de": "Industrie",
+"vi": "Công nghiệp",
+"id": "Industri",
+"ar": "الصناعات"
 },
 "소비": {
 "en": "Consumer",
 "ja": "消費",
 "zh-hans": "消费",
 "zh-hant": "消費",
-"fr": "Consommation"
+"fr": "Consommation",
+"de": "Konsum",
+"vi": "Tiêu dùng",
+"id": "Konsumer",
+"ar": "الاستهلاك"
 },
 "소프트웨어": {
 "en": "Software",
 "ja": "ソフトウェア",
 "zh-hans": "软件",
 "zh-hant": "軟體",
-"fr": "Logiciels"
+"fr": "Logiciels",
+"de": "Software",
+"vi": "Phần mềm",
+"id": "Perangkat lunak",
+"ar": "البرمجيات"
 },
 "스토리지": {
 "en": "Storage",
 "ja": "ストレージ",
 "zh-hans": "存储",
 "zh-hant": "儲存",
-"fr": "Stockage"
+"fr": "Stockage",
+"de": "Speicher",
+"vi": "Lưu trữ",
+"id": "Penyimpanan",
+"ar": "التخزين"
 },
 "운송": {
 "en": "Transportation",
 "ja": "運輸",
 "zh-hans": "运输",
 "zh-hant": "運輸",
-"fr": "Transport"
+"fr": "Transport",
+"de": "Transport",
+"vi": "Vận tải",
+"id": "Transportasi",
+"ar": "النقل"
 },
 "중국": {
 "en": "China",
 "ja": "中国",
 "zh-hans": "中国",
 "zh-hant": "中國",
-"fr": "Chine"
+"fr": "Chine",
+"de": "China",
+"vi": "Trung Quốc",
+"id": "Tiongkok",
+"ar": "الصين"
 },
 "{0}원": {
 "en": "₩{0}",
 "ja": "{0}ウォン",
 "zh-hans": "{0}韩元",
 "zh-hant": "{0}韓元",
-"fr": "{0} ₩"
+"fr": "{0} ₩",
+"de": "{0} ₩",
+"vi": "{0} ₩",
+"id": "₩{0}",
+"ar": "{0} وون"
 },
 "속보 갱신 {0} KST": {
 "en": "News updated {0} KST",
 "ja": "速報更新 {0} KST",
 "zh-hans": "快讯更新 {0} KST",
 "zh-hant": "快訊更新 {0} KST",
-"fr": "Infos mises à jour à {0} KST"
+"fr": "Infos mises à jour à {0} KST",
+"de": "Meldungen aktualisiert {0} KST",
+"vi": "Tin cập nhật lúc {0} KST",
+"id": "Berita diperbarui {0} KST",
+"ar": "تحديث الأخبار {0} بتوقيت كوريا"
 },
 "{0}초 전": {
 "en": "{0}s ago",
 "ja": "{0}秒前",
 "zh-hans": "{0}秒前",
 "zh-hant": "{0}秒前",
-"fr": "il y a {0} s"
+"fr": "il y a {0} s",
+"de": "vor {0} s",
+"vi": "{0} giây trước",
+"id": "{0} detik lalu",
+"ar": "قبل {0} ث"
 },
 "{0}분 전": {
 "en": "{0} min ago",
 "ja": "{0}分前",
 "zh-hans": "{0}分钟前",
 "zh-hant": "{0}分鐘前",
-"fr": "il y a {0} min"
+"fr": "il y a {0} min",
+"de": "vor {0} Min.",
+"vi": "{0} phút trước",
+"id": "{0} menit lalu",
+"ar": "قبل {0} د"
 },
 "{0}시간 전": {
 "en": "{0} h ago",
 "ja": "{0}時間前",
 "zh-hans": "{0}小时前",
 "zh-hant": "{0}小時前",
-"fr": "il y a {0} h"
+"fr": "il y a {0} h",
+"de": "vor {0} Std.",
+"vi": "{0} giờ trước",
+"id": "{0} jam lalu",
+"ar": "قبل {0} س"
 },
 "{0}일 전": {
 "en": "{0} days ago",
 "ja": "{0}日前",
 "zh-hans": "{0}天前",
 "zh-hant": "{0}天前",
-"fr": "il y a {0} j"
+"fr": "il y a {0} j",
+"de": "vor {0} Tagen",
+"vi": "{0} ngày trước",
+"id": "{0} hari lalu",
+"ar": "قبل {0} أيام"
 },
 "방금": {
 "en": "Just now",
 "ja": "たった今",
 "zh-hans": "刚刚",
 "zh-hant": "剛剛",
-"fr": "À l’instant"
+"fr": "À l’instant",
+"de": "Gerade eben",
+"vi": "Vừa xong",
+"id": "Baru saja",
+"ar": "الآن"
 },
 "텔레 최신 {0}": {
 "en": "Latest Telegram {0}",
 "ja": "テレグラム最新 {0}",
 "zh-hans": "Telegram 最新 {0}",
 "zh-hant": "Telegram 最新 {0}",
-"fr": "Dernier Telegram {0}"
+"fr": "Dernier Telegram {0}",
+"de": "Neueste Telegram-Meldung {0}",
+"vi": "Telegram mới nhất {0}",
+"id": "Telegram terbaru {0}",
+"ar": "أحدث تيليغرام {0}"
 },
 "해외 기사 자동 번역 {0}건": {
 "en": "{0} foreign articles auto-translated",
 "ja": "海外記事の自動翻訳 {0}件",
 "zh-hans": "海外报道自动翻译{0}条",
 "zh-hant": "海外報道自動翻譯{0}條",
-"fr": "{0} articles étrangers traduits automatiquement"
+"fr": "{0} articles étrangers traduits automatiquement",
+"de": "{0} Auslandsartikel automatisch übersetzt",
+"vi": "{0} bài báo nước ngoài được dịch tự động",
+"id": "{0} artikel asing diterjemahkan otomatis",
+"ar": "ترجمة آلية لـ {0} مقالات أجنبية"
 },
 "{0} 기준": {
 "en": "As of {0}",
 "ja": "{0} 時点",
 "zh-hans": "截至 {0}",
 "zh-hant": "截至 {0}",
-"fr": "À {0}"
+"fr": "À {0}",
+"de": "Stand {0}",
+"vi": "Tính đến {0}",
+"id": "Per {0}",
+"ar": "حتى {0}"
 },
 "{0}분마다": {
 "en": "Every {0} min",
 "ja": "{0}分ごと",
 "zh-hans": "每{0}分钟",
 "zh-hant": "每{0}分鐘",
-"fr": "Toutes les {0} min"
+"fr": "Toutes les {0} min",
+"de": "Alle {0} Min.",
+"vi": "Mỗi {0} phút",
+"id": "Tiap {0} menit",
+"ar": "كل {0} دقائق"
 },
 "순서 미국·한국·일본": {
 "en": "Order: U.S., Korea, Japan",
 "ja": "順序 米国・韓国・日本",
 "zh-hans": "顺序：美国、韩国、日本",
 "zh-hant": "順序：美國、韓國、日本",
-"fr": "Ordre : États-Unis, Corée, Japon"
+"fr": "Ordre : États-Unis, Corée, Japon",
+"de": "Reihenfolge: USA, Korea, Japan",
+"vi": "Thứ tự: Mỹ, Hàn Quốc, Nhật Bản",
+"id": "Urutan: AS, Korea, Jepang",
+"ar": "الترتيب: الولايات المتحدة، كوريا، اليابان"
 },
 "돌파 관찰: {0}일선 위·채널 상단 {1}% 이내": {
 "en": "Breakout watch: above the {0}-day MA and within {1}% of the channel top",
 "ja": "ブレイク観察：{0}日線より上・チャネル上限まで{1}%以内",
 "zh-hans": "突破观察：位于{0}日均线上方且距通道上沿{1}%以内",
 "zh-hant": "突破觀察：位於{0}日均線上方且距通道上沿{1}%以內",
-"fr": "Surveillance de cassure : au-dessus de la MM {0} jours et à moins de {1} % du haut du canal"
+"fr": "Surveillance de cassure : au-dessus de la MM {0} jours et à moins de {1} % du haut du canal",
+"de": "Ausbruch im Blick: über der {0}-Tage-Linie und höchstens {1} % unter der Kanaloberkante",
+"vi": "Theo dõi bứt phá: trên đường {0} ngày và cách cạnh trên kênh trong vòng {1}%",
+"id": "Pantau tembus: di atas MA {0} hari dan dalam {1}% dari batas atas kanal",
+"ar": "مراقبة الاختراق: فوق متوسط {0} أيام وعلى بُعد {1}% أو أقل من أعلى القناة"
 },
 "종가와 이후 지지 확인": {
 "en": "confirm with the close and later support",
 "ja": "終値とその後の支持を確認",
 "zh-hans": "以收盘价及之后的支撑确认",
 "zh-hant": "以收盤價及之後的支撐確認",
-"fr": "à confirmer par la clôture et le support suivant"
+"fr": "à confirmer par la clôture et le support suivant",
+"de": "mit Schlusskurs und späterer Unterstützung bestätigen",
+"vi": "xác nhận bằng giá đóng cửa và hỗ trợ sau đó",
+"id": "konfirmasi dengan harga penutupan dan support berikutnya",
+"ar": "التأكيد بسعر الإغلاق والدعم اللاحق"
 },
 "채널 = 직전 고점 {0}개를 이은 상단선과 직전 저점 {1}개를 이은 하단선": {
 "en": "Channel = upper line through the last {0} highs and lower line through the last {1} lows",
 "ja": "チャネル＝直近高値{0}つを結んだ上限線と直近安値{1}つを結んだ下限線",
 "zh-hans": "通道 = 连接最近{0}个高点的上沿线与连接最近{1}个低点的下沿线",
 "zh-hant": "通道 = 連線最近{0}個高點的上沿線與連線最近{1}個低點的下沿線",
-"fr": "Canal = ligne haute reliant les {0} derniers sommets et ligne basse reliant les {1} derniers creux"
+"fr": "Canal = ligne haute reliant les {0} derniers sommets et ligne basse reliant les {1} derniers creux",
+"de": "Kanal = obere Linie durch die letzten {0} Hochs und untere Linie durch die letzten {1} Tiefs",
+"vi": "Kênh = đường trên nối {0} đỉnh gần nhất và đường dưới nối {1} đáy gần nhất",
+"id": "Kanal = garis atas melalui {0} puncak terakhir dan garis bawah melalui {1} dasar terakhir",
+"ar": "القناة = خط علوي عبر آخر {0} قمم وخط سفلي عبر آخر {1} قيعان"
 },
 "돌파 확인 = 종가가": {
 "en": "Breakout confirmed = close above",
 "ja": "ブレイク確認＝終値が",
 "zh-hans": "突破确认 = 收盘价位于",
 "zh-hant": "突破確認 = 收盤價位於",
-"fr": "Cassure confirmée = clôture au-dessus de"
+"fr": "Cassure confirmée = clôture au-dessus de",
+"de": "Ausbruch bestätigt = Schluss über",
+"vi": "Bứt phá xác nhận = giá đóng cửa trên",
+"id": "Tembus terkonfirmasi = penutupan di atas",
+"ar": "تأكيد الاختراق = إغلاق فوق"
 },
 "위이면서 {0}일선 위": {
 "en": "and above the {0}-day MA",
 "ja": "より上かつ{0}日線より上",
 "zh-hans": "上方，且高于{0}日均线",
 "zh-hant": "上方，且高於{0}日均線",
-"fr": "et au-dessus de la MM {0} jours"
+"fr": "et au-dessus de la MM {0} jours",
+"de": "und über der {0}-Tage-Linie",
+"vi": "và trên đường {0} ngày",
+"id": "dan di atas MA {0} hari",
+"ar": "وفوق متوسط {0} أيام"
 },
 "수평 저항·지지 = 현재가 바로 위·아래의 스윙 고점·저점(좌우 {0}봉 기준)": {
 "en": "Horizontal resistance/support = nearest swing high/low above and below the price ({0} bars each side)",
 "ja": "水平抵抗・支持＝現在値のすぐ上・下のスイング高値・安値（左右{0}本基準）",
 "zh-hans": "水平阻力/支撑 = 现价上方与下方最近的波段高点/低点（左右各{0}根K线）",
 "zh-hant": "水平阻力/支撐 = 現價上方與下方最近的波段高點/低點（左右各{0}根K線）",
-"fr": "Résistance/support horizontal = plus proche sommet/creux de swing au-dessus et au-dessous du cours ({0} bougies de chaque côté)"
+"fr": "Résistance/support horizontal = plus proche sommet/creux de swing au-dessus et au-dessous du cours ({0} bougies de chaque côté)",
+"de": "Horizontaler Widerstand/Unterstützung = nächstes Swing-Hoch/-Tief über und unter dem Kurs ({0} Kerzen je Seite)",
+"vi": "Kháng cự/hỗ trợ ngang = đỉnh/đáy dao động gần nhất trên và dưới giá (mỗi bên {0} nến)",
+"id": "Resisten/support horizontal = puncak/dasar ayunan terdekat di atas dan di bawah harga ({0} batang tiap sisi)",
+"ar": "المقاومة/الدعم الأفقي = أقرب قمة/قاع تأرجح فوق السعر وتحته ({0} شموع لكل جانب)"
 },
 "그래프는 {0}분마다 갱신(진행 중인 봉 포함)": {
 "en": "Charts refresh every {0} min (including the bar in progress)",
 "ja": "グラフは{0}分ごとに更新（進行中の足を含む）",
 "zh-hans": "图表每{0}分钟更新（含进行中的K线）",
 "zh-hant": "圖表每{0}分鐘更新（含進行中的K線）",
-"fr": "Graphiques actualisés toutes les {0} min (bougie en cours comprise)"
+"fr": "Graphiques actualisés toutes les {0} min (bougie en cours comprise)",
+"de": "Charts alle {0} Min. aktualisiert (inkl. laufender Kerze)",
+"vi": "Biểu đồ cập nhật mỗi {0} phút (gồm nến đang chạy)",
+"id": "Grafik diperbarui tiap {0} menit (termasuk batang berjalan)",
+"ar": "تحديث الرسوم كل {0} دقائق (بما فيها الشمعة الجارية)"
 },
 "사실과 숫자를 정리한 자료이며 매수·매도 권유가 아닙니다.": {
 "en": "A summary of facts and figures, not a recommendation to buy or sell.",
 "ja": "事実と数字をまとめた資料であり、売買の勧誘ではありません。",
 "zh-hans": "本资料仅整理事实与数据，不构成买卖建议。",
 "zh-hant": "本資料僅整理事實與資料，不構成買賣建議。",
-"fr": "Synthèse de faits et de chiffres, pas une recommandation d’achat ou de vente."
+"fr": "Synthèse de faits et de chiffres, pas une recommandation d’achat ou de vente.",
+"de": "Eine Zusammenfassung von Fakten und Zahlen, keine Kauf- oder Verkaufsempfehlung.",
+"vi": "Tài liệu tổng hợp sự kiện và số liệu, không phải khuyến nghị mua bán.",
+"id": "Ringkasan fakta dan angka, bukan rekomendasi beli atau jual.",
+"ar": "ملخص لحقائق وأرقام، وليس توصية بالشراء أو البيع."
 },
 "이용약관": {
 "en": "Terms",
 "ja": "利用規約",
 "zh-hans": "使用条款",
 "zh-hant": "使用條款",
-"fr": "Conditions d’utilisation"
+"fr": "Conditions d’utilisation",
+"de": "Nutzungsbedingungen",
+"vi": "Điều khoản sử dụng",
+"id": "Ketentuan penggunaan",
+"ar": "شروط الاستخدام"
 },
 "문의": {
 "en": "Contact",
 "ja": "お問い合わせ",
 "zh-hans": "联系",
 "zh-hant": "聯絡",
-"fr": "Contact"
+"fr": "Contact",
+"de": "Kontakt",
+"vi": "Liên hệ",
+"id": "Kontak",
+"ar": "اتصل بنا"
 },
 "돌파 확인 = 종가가 상단선 +{0}% 위이면서 {1}일선 위": {
 "en": "Breakout confirmed = close at least {0}% above the upper line and above the {1}-day MA",
 "ja": "ブレイク確認＝終値が上限線より+{0}%以上かつ{1}日線より上",
 "zh-hans": "突破确认 = 收盘价高于上沿线+{0}%且高于{1}日均线",
 "zh-hant": "突破確認 = 收盤價高於上沿線+{0}%且高於{1}日均線",
-"fr": "Cassure confirmée = clôture au moins {0} % au-dessus de la ligne haute et au-dessus de la MM {1} jours"
+"fr": "Cassure confirmée = clôture au moins {0} % au-dessus de la ligne haute et au-dessus de la MM {1} jours",
+"de": "Ausbruch bestätigt = Schluss mindestens {0} % über der oberen Linie und über der {1}-Tage-Linie",
+"vi": "Bứt phá xác nhận = giá đóng cửa cao hơn đường trên ít nhất {0}% và trên đường {1} ngày",
+"id": "Tembus terkonfirmasi = penutupan minimal {0}% di atas garis atas dan di atas MA {1} hari",
+"ar": "تأكيد الاختراق = إغلاق أعلى من الخط العلوي بـ{0}% على الأقل وفوق متوسط {1} أيام"
 },
 "장중": {
 "en": "Intraday",
 "ja": "ザラ場",
 "zh-hans": "盘中",
 "zh-hant": "盤中",
-"fr": "En séance"
+"fr": "En séance",
+"de": "Intraday",
+"vi": "Trong phiên",
+"id": "Intrahari",
+"ar": "خلال الجلسة"
 },
 "장중(정규장)": {
 "en": "Intraday (regular session)",
 "ja": "ザラ場(通常取引)",
 "zh-hans": "盘中(常规时段)",
 "zh-hant": "盤中(正常交易時段)",
-"fr": "En séance (régulière)"
+"fr": "En séance (régulière)",
+"de": "Intraday (reguläre Sitzung)",
+"vi": "Trong phiên (phiên chính)",
+"id": "Intrahari (sesi reguler)",
+"ar": "خلال الجلسة (الجلسة الاعتيادية)"
 },
 "장중(NXT 프리)": {
 "en": "Intraday (NXT pre-market)",
 "ja": "ザラ場(NXTプレ)",
 "zh-hans": "盘中(NXT盘前)",
 "zh-hant": "盤中(NXT盤前)",
-"fr": "En séance (préouverture NXT)"
+"fr": "En séance (préouverture NXT)",
+"de": "Intraday (NXT-Vorbörse)",
+"vi": "Trong phiên (NXT trước giờ)",
+"id": "Intrahari (pra-pasar NXT)",
+"ar": "خلال الجلسة (ما قبل افتتاح NXT)"
 },
 "장중(NXT 애프터)": {
 "en": "Intraday (NXT after-hours)",
 "ja": "ザラ場(NXTアフター)",
 "zh-hans": "盘中(NXT盘后)",
 "zh-hant": "盤中(NXT盤後)",
-"fr": "En séance (après-Bourse NXT)"
+"fr": "En séance (après-Bourse NXT)",
+"de": "Intraday (NXT-Nachbörse)",
+"vi": "Trong phiên (NXT sau giờ)",
+"id": "Intrahari (pasca-pasar NXT)",
+"ar": "خلال الجلسة (ما بعد إغلاق NXT)"
 },
 "종가": {
 "en": "Close",
 "ja": "終値",
 "zh-hans": "收盘价",
 "zh-hant": "收盤價",
-"fr": "Clôture"
+"fr": "Clôture",
+"de": "Schluss",
+"vi": "Đóng cửa",
+"id": "Penutupan",
+"ar": "الإغلاق"
 },
 "프리": {
 "en": "Pre-market",
 "ja": "プレ",
 "zh-hans": "盘前",
 "zh-hant": "盤前",
-"fr": "Préouverture"
+"fr": "Préouverture",
+"de": "Vorbörse",
+"vi": "Trước giờ",
+"id": "Pra-pasar",
+"ar": "ما قبل الافتتاح"
 },
 "애프터": {
 "en": "After-hours",
 "ja": "アフター",
 "zh-hans": "盘后",
 "zh-hant": "盤後",
-"fr": "Après-Bourse"
+"fr": "Après-Bourse",
+"de": "Nachbörse",
+"vi": "Sau giờ",
+"id": "Pasca-pasar",
+"ar": "ما بعد الإغلاق"
 },
 "선물": {
 "en": "Futures",
 "ja": "先物",
 "zh-hans": "期货",
 "zh-hant": "期貨",
-"fr": "Contrats à terme"
+"fr": "Contrats à terme",
+"de": "Futures",
+"vi": "Hợp đồng tương lai",
+"id": "Berjangka",
+"ar": "العقود الآجلة"
 },
 "NXT 프리 마지막 체결": {
 "en": "NXT pre-market last trade",
 "ja": "NXTプレ最終約定",
 "zh-hans": "NXT盘前最后成交",
 "zh-hant": "NXT盤前最後成交",
-"fr": "Dernière transaction en préouverture NXT"
+"fr": "Dernière transaction en préouverture NXT",
+"de": "Letzter NXT-Vorbörsen-Handel",
+"vi": "Lệnh khớp cuối NXT trước giờ",
+"id": "Transaksi terakhir pra-pasar NXT",
+"ar": "آخر صفقة قبل افتتاح NXT"
 },
 "NXT 애프터 마지막 체결": {
 "en": "NXT after-hours last trade",
 "ja": "NXTアフター最終約定",
 "zh-hans": "NXT盘后最后成交",
 "zh-hant": "NXT盤後最後成交",
-"fr": "Dernière transaction après-Bourse NXT"
+"fr": "Dernière transaction après-Bourse NXT",
+"de": "Letzter NXT-Nachbörsen-Handel",
+"vi": "Lệnh khớp cuối NXT sau giờ",
+"id": "Transaksi terakhir pasca-pasar NXT",
+"ar": "آخر صفقة بعد إغلاق NXT"
 },
 "프리 마지막 체결": {
 "en": "Pre-market last trade",
 "ja": "プレ最終約定",
 "zh-hans": "盘前最后成交",
 "zh-hant": "盤前最後成交",
-"fr": "Dernière transaction en préouverture"
+"fr": "Dernière transaction en préouverture",
+"de": "Letzter Vorbörsen-Handel",
+"vi": "Lệnh khớp cuối trước giờ",
+"id": "Transaksi terakhir pra-pasar",
+"ar": "آخر صفقة قبل الافتتاح"
 },
 "애프터 마지막 체결": {
 "en": "After-hours last trade",
 "ja": "アフター最終約定",
 "zh-hans": "盘后最后成交",
 "zh-hant": "盤後最後成交",
-"fr": "Dernière transaction après-Bourse"
+"fr": "Dernière transaction après-Bourse",
+"de": "Letzter Nachbörsen-Handel",
+"vi": "Lệnh khớp cuối sau giờ",
+"id": "Transaksi terakhir pasca-pasar",
+"ar": "آخر صفقة بعد الإغلاق"
 },
 "선물 마지막 체결": {
 "en": "Futures last trade",
 "ja": "先物最終約定",
 "zh-hans": "期货最后成交",
 "zh-hant": "期貨最後成交",
-"fr": "Dernière transaction sur contrats à terme"
+"fr": "Dernière transaction sur contrats à terme",
+"de": "Letzter Futures-Handel",
+"vi": "Lệnh khớp cuối hợp đồng tương lai",
+"id": "Transaksi berjangka terakhir",
+"ar": "آخر صفقة في العقود الآجلة"
 },
 "돌파 확정": {
 "en": "Breakout confirmed",
 "ja": "ブレイク確定",
 "zh-hans": "突破确认",
 "zh-hant": "突破確認",
-"fr": "Cassure confirmée"
+"fr": "Cassure confirmée",
+"de": "Ausbruch bestätigt",
+"vi": "Bứt phá xác nhận",
+"id": "Tembus terkonfirmasi",
+"ar": "اختراق مؤكد"
 },
 "돌파 시도(종가 확인 전)": {
 "en": "Breakout attempt (before close confirmation)",
 "ja": "ブレイク試行(終値確認前)",
 "zh-hans": "突破尝试(收盘确认前)",
 "zh-hant": "突破嘗試(收盤確認前)",
-"fr": "Tentative de cassure (avant confirmation à la clôture)"
+"fr": "Tentative de cassure (avant confirmation à la clôture)",
+"de": "Ausbruchsversuch (vor Bestätigung durch Schluss)",
+"vi": "Thử bứt phá (chưa xác nhận bằng giá đóng cửa)",
+"id": "Upaya tembus (sebelum konfirmasi penutupan)",
+"ar": "محاولة اختراق (قبل تأكيد الإغلاق)"
 },
 "하락 시그널": {
 "en": "Downside watch",
 "ja": "下落の観察",
 "zh-hans": "下跌观察",
 "zh-hant": "下跌觀察",
-"fr": "Surveillance baissière"
+"fr": "Surveillance baissière",
+"de": "Abwärtssignal",
+"vi": "Tín hiệu giảm",
+"id": "Sinyal turun",
+"ar": "إشارة هبوط"
 },
 "채널 하단 이탈": {
 "en": "Channel floor breakdown",
 "ja": "チャネル下限割れ",
 "zh-hans": "跌破通道下沿",
 "zh-hant": "跌破通道下緣",
-"fr": "Cassure du bas du canal"
+"fr": "Cassure du bas du canal",
+"de": "Bruch der Kanalunterkante",
+"vi": "Thủng cạnh dưới kênh",
+"id": "Jebol batas bawah kanal",
+"ar": "كسر أسفل القناة"
 },
 "채널 상단 돌파 실패": {
 "en": "Failed at channel ceiling",
 "ja": "チャネル上限ブレイク失敗",
 "zh-hans": "通道上沿突破失败",
 "zh-hant": "通道上緣突破失敗",
-"fr": "Échec de cassure du haut du canal"
+"fr": "Échec de cassure du haut du canal",
+"de": "An der Kanaloberkante gescheitert",
+"vi": "Không vượt được cạnh trên kênh",
+"id": "Gagal di batas atas kanal",
+"ar": "فشل عند أعلى القناة"
 },
 "{0}일선 돌파 실패(채널 상단과 겹침)": {
 "en": "Failed at {0}-day MA (overlaps channel ceiling)",
 "ja": "{0}日線ブレイク失敗(チャネル上限と重なる)",
 "zh-hans": "{0}日均线突破失败(与通道上沿重叠)",
 "zh-hant": "{0}日均線突破失敗(與通道上緣重疊)",
-"fr": "Échec de cassure de la MM {0} jours (proche du haut du canal)"
+"fr": "Échec de cassure de la MM {0} jours (proche du haut du canal)",
+"de": "An der {0}-Tage-Linie gescheitert (fällt mit Kanaloberkante zusammen)",
+"vi": "Không vượt được đường {0} ngày (trùng cạnh trên kênh)",
+"id": "Gagal di MA {0} hari (berimpit dengan batas atas kanal)",
+"ar": "فشل عند متوسط {0} أيام (يتطابق مع أعلى القناة)"
 },
 "채널 상단 저항": {
 "en": "Channel ceiling resistance",
 "ja": "チャネル上限の抵抗",
 "zh-hans": "通道上沿阻力",
 "zh-hant": "通道上緣壓力",
-"fr": "Résistance en haut du canal"
+"fr": "Résistance en haut du canal",
+"de": "Widerstand an der Kanaloberkante",
+"vi": "Kháng cự ở cạnh trên kênh",
+"id": "Resisten batas atas kanal",
+"ar": "مقاومة أعلى القناة"
 },
 "{0}일선 저항(채널 상단과 겹침)": {
 "en": "{0}-day MA resistance (overlaps channel ceiling)",
 "ja": "{0}日線の抵抗(チャネル上限と重なる)",
 "zh-hans": "{0}日均线阻力(与通道上沿重叠)",
 "zh-hant": "{0}日均線壓力(與通道上緣重疊)",
-"fr": "Résistance de la MM {0} jours (proche du haut du canal)"
+"fr": "Résistance de la MM {0} jours (proche du haut du canal)",
+"de": "Widerstand an der {0}-Tage-Linie (fällt mit Kanaloberkante zusammen)",
+"vi": "Kháng cự đường {0} ngày (trùng cạnh trên kênh)",
+"id": "Resisten MA {0} hari (berimpit dengan batas atas kanal)",
+"ar": "مقاومة متوسط {0} أيام (يتطابق مع أعلى القناة)"
 },
 "{0}일선 저항": {
 "en": "{0}-day MA resistance",
 "ja": "{0}日線の抵抗",
 "zh-hans": "{0}日均线阻力",
 "zh-hant": "{0}日均線壓力",
-"fr": "Résistance de la MM {0} jours"
+"fr": "Résistance de la MM {0} jours",
+"de": "Widerstand an der {0}-Tage-Linie",
+"vi": "Kháng cự đường {0} ngày",
+"id": "Resisten MA {0} hari",
+"ar": "مقاومة متوسط {0} أيام"
 },
 "{0}일선 이탈": {
 "en": "{0}-day MA breakdown",
 "ja": "{0}日線割れ",
 "zh-hans": "跌破{0}日均线",
 "zh-hant": "跌破{0}日均線",
-"fr": "Cassure de la MM {0} jours"
+"fr": "Cassure de la MM {0} jours",
+"de": "Bruch der {0}-Tage-Linie",
+"vi": "Thủng đường {0} ngày",
+"id": "Jebol MA {0} hari",
+"ar": "كسر متوسط {0} أيام"
 },
 "시가부터 {0}일선 아래": {
 "en": "Below {0}-day MA since the open",
 "ja": "寄り付きから{0}日線の下",
 "zh-hans": "开盘起低于{0}日均线",
 "zh-hant": "開盤起低於{0}日均線",
-"fr": "Sous la MM {0} jours depuis l’ouverture"
+"fr": "Sous la MM {0} jours depuis l’ouverture",
+"de": "Seit Eröffnung unter der {0}-Tage-Linie",
+"vi": "Dưới đường {0} ngày từ lúc mở cửa",
+"id": "Di bawah MA {0} hari sejak pembukaan",
+"ar": "تحت متوسط {0} أيام منذ الافتتاح"
 },
 "{0}일선 위로(돌파 전)": {
 "en": "Back above {0}-day MA (pre-breakout)",
 "ja": "{0}日線の上へ(ブレイク前)",
 "zh-hans": "回到{0}日均线上方(突破前)",
 "zh-hant": "回到{0}日均線上方(突破前)",
-"fr": "Repasse au-dessus de la MM {0} jours (avant cassure)"
+"fr": "Repasse au-dessus de la MM {0} jours (avant cassure)",
+"de": "Wieder über der {0}-Tage-Linie (vor Ausbruch)",
+"vi": "Trở lại trên đường {0} ngày (trước bứt phá)",
+"id": "Kembali di atas MA {0} hari (sebelum tembus)",
+"ar": "عاد فوق متوسط {0} أيام (قبل الاختراق)"
 },
 "시가부터 {0}일선 위(돌파 전)": {
 "en": "Above {0}-day MA since the open (pre-breakout)",
 "ja": "寄り付きから{0}日線の上(ブレイク前)",
 "zh-hans": "开盘起高于{0}日均线(突破前)",
 "zh-hant": "開盤起高於{0}日均線(突破前)",
-"fr": "Au-dessus de la MM {0} jours depuis l’ouverture (avant cassure)"
+"fr": "Au-dessus de la MM {0} jours depuis l’ouverture (avant cassure)",
+"de": "Seit Eröffnung über der {0}-Tage-Linie (vor Ausbruch)",
+"vi": "Trên đường {0} ngày từ lúc mở cửa (trước bứt phá)",
+"id": "Di atas MA {0} hari sejak pembukaan (sebelum tembus)",
+"ar": "فوق متوسط {0} أيام منذ الافتتاح (قبل الاختراق)"
 },
 "돌파 시도·확정": {
 "en": "Breakout attempt · confirmed",
 "ja": "ブレイク試行・確定",
 "zh-hans": "突破尝试·确认",
 "zh-hant": "突破嘗試·確認",
-"fr": "Tentative · cassure confirmée"
+"fr": "Tentative · cassure confirmée",
+"de": "Ausbruchsversuch · bestätigt",
+"vi": "Thử bứt phá · xác nhận",
+"id": "Upaya tembus · terkonfirmasi",
+"ar": "محاولة اختراق · مؤكد"
 },
 "📲 TRL 앱 설치": {
 "en": "📲 Install the TRL app",
 "ja": "📲 TRLアプリをインストール",
 "zh-hans": "📲 安装 TRL 应用",
 "zh-hant": "📲 安裝 TRL 應用",
-"fr": "📲 Installer l’app TRL"
+"fr": "📲 Installer l’app TRL",
+"de": "📲 TRL-App installieren",
+"vi": "📲 Cài ứng dụng TRL",
+"id": "📲 Pasang aplikasi TRL",
+"ar": "📲 تثبيت تطبيق TRL"
 },
 "📲 외부 브라우저에서 설치할 수 있습니다": {
 "en": "📲 Install from an external browser",
 "ja": "📲 外部ブラウザでインストールできます",
 "zh-hans": "📲 请在外部浏览器中安装",
 "zh-hant": "📲 請在外部瀏覽器中安裝",
-"fr": "📲 Installez depuis un navigateur externe"
+"fr": "📲 Installez depuis un navigateur externe",
+"de": "📲 Installation über einen externen Browser möglich",
+"vi": "📲 Có thể cài từ trình duyệt bên ngoài",
+"id": "📲 Bisa dipasang dari peramban eksternal",
+"ar": "📲 يمكن التثبيت من متصفح خارجي"
 },
 "지금 화면은 앱 안의 브라우저라 바로 설치되지 않습니다.": {
 "en": "This page is open in an in-app browser, so it can't be installed directly.",
 "ja": "この画面はアプリ内ブラウザのため、直接インストールできません。",
 "zh-hans": "当前页面在应用内浏览器中打开，无法直接安装。",
 "zh-hant": "目前頁面在應用程式內瀏覽器中開啟，無法直接安裝。",
-"fr": "Cette page est ouverte dans un navigateur intégré : l’installation directe est impossible."
+"fr": "Cette page est ouverte dans un navigateur intégré : l’installation directe est impossible.",
+"de": "Diese Seite ist in einem In-App-Browser geöffnet und kann nicht direkt installiert werden.",
+"vi": "Trang này đang mở trong trình duyệt của ứng dụng nên không cài trực tiếp được.",
+"id": "Halaman ini terbuka di peramban dalam aplikasi, jadi tidak bisa langsung dipasang.",
+"ar": "هذه الصفحة مفتوحة في متصفح داخل تطبيق، لذا لا يمكن تثبيتها مباشرة."
 },
 "오른쪽 아래(또는 위) ⋯ 메뉴 → 'Safari로 열기'(다른 브라우저로 열기)를 누르세요.": {
 "en": "Tap the ⋯ menu (bottom or top right) → 'Open in Safari' (open in another browser).",
 "ja": "右下（または右上）の⋯メニュー →「Safariで開く」（別のブラウザで開く）を押してください。",
 "zh-hans": "点击右下（或右上）的⋯菜单 →“在 Safari 中打开”（用其他浏览器打开）。",
 "zh-hant": "點選右下（或右上）的⋯選單 →「在 Safari 中開啟」（用其他瀏覽器開啟）。",
-"fr": "Touchez le menu ⋯ (en bas ou en haut à droite) → « Ouvrir dans Safari » (ouvrir dans un autre navigateur)."
+"fr": "Touchez le menu ⋯ (en bas ou en haut à droite) → « Ouvrir dans Safari » (ouvrir dans un autre navigateur).",
+"de": "Tippen Sie auf das ⋯-Menü (unten oder oben rechts) → „In Safari öffnen\" (in anderem Browser öffnen).",
+"vi": "Chạm menu ⋯ (góc dưới hoặc trên bên phải) → \"Mở bằng Safari\" (mở bằng trình duyệt khác).",
+"id": "Ketuk menu ⋯ (kanan bawah atau atas) → 'Buka di Safari' (buka di peramban lain).",
+"ar": "اضغط قائمة ⋯ (أسفل أو أعلى اليمين) ← «فتح في سفاري» (فتح في متصفح آخر)."
 },
 "아래 버튼으로 크롬에서 연 뒤 다시 '📲 앱 설치'를 누르세요.": {
 "en": "Open it in Chrome with the button below, then tap '📲 Install app' again.",
 "ja": "下のボタンでChromeで開き、もう一度「📲 アプリをインストール」を押してください。",
 "zh-hans": "用下方按钮在 Chrome 中打开后，再点击“📲 安装应用”。",
 "zh-hant": "用下方按鈕在 Chrome 中開啟後，再點選「📲 安裝應用」。",
-"fr": "Ouvrez la page dans Chrome avec le bouton ci-dessous, puis touchez à nouveau « 📲 Installer l’app »."
+"fr": "Ouvrez la page dans Chrome avec le bouton ci-dessous, puis touchez à nouveau « 📲 Installer l’app ».",
+"de": "Mit der Schaltfläche unten in Chrome öffnen und dann erneut auf „📲 App installieren\" tippen.",
+"vi": "Mở bằng Chrome với nút bên dưới, rồi chạm lại \"📲 Cài ứng dụng\".",
+"id": "Buka di Chrome dengan tombol di bawah, lalu ketuk lagi '📲 Pasang aplikasi'.",
+"ar": "افتحها في Chrome بالزر أدناه، ثم اضغط «📲 تثبيت التطبيق» مجددًا."
 },
 "Safari에서 공유 버튼(□↑) → '홈 화면에 추가'를 누르면 설치됩니다.": {
 "en": "In Safari, tap Share (□↑) → 'Add to Home Screen' to install.",
 "ja": "Safariで共有ボタン（□↑）→「ホーム画面に追加」を押すとインストールされます。",
 "zh-hans": "在 Safari 中点击分享按钮（□↑）→“添加到主屏幕”即可安装。",
 "zh-hant": "在 Safari 中點選分享按鈕（□↑）→「加入主畫面」即可安裝。",
-"fr": "Dans Safari, touchez Partager (□↑) → « Sur l’écran d’accueil » pour installer."
+"fr": "Dans Safari, touchez Partager (□↑) → « Sur l’écran d’accueil » pour installer.",
+"de": "In Safari auf Teilen (□↑) → „Zum Home-Bildschirm\" tippen, um zu installieren.",
+"vi": "Trong Safari, chạm Chia sẻ (□↑) → \"Thêm vào MH chính\" để cài.",
+"id": "Di Safari, ketuk Bagikan (□↑) → 'Tambah ke Layar Utama' untuk memasang.",
+"ar": "في سفاري اضغط مشاركة (□↑) ← «إضافة إلى الشاشة الرئيسية» للتثبيت."
 },
 "크롬 메뉴(⋮) → '앱 설치' 또는 '홈 화면에 추가'로도 설치됩니다.": {
 "en": "You can also install via Chrome menu (⋮) → 'Install app' or 'Add to Home screen'.",
 "ja": "Chromeのメニュー（⋮）→「アプリをインストール」または「ホーム画面に追加」でもインストールできます。",
 "zh-hans": "也可以通过 Chrome 菜单（⋮）→“安装应用”或“添加到主屏幕”安装。",
 "zh-hant": "也可以透過 Chrome 選單（⋮）→「安裝應用程式」或「加到主畫面」安裝。",
-"fr": "Vous pouvez aussi passer par le menu Chrome (⋮) → « Installer l’app » ou « Ajouter à l’écran d’accueil »."
+"fr": "Vous pouvez aussi passer par le menu Chrome (⋮) → « Installer l’app » ou « Ajouter à l’écran d’accueil ».",
+"de": "Auch über das Chrome-Menü (⋮) → „App installieren\" oder „Zum Startbildschirm hinzufügen\" möglich.",
+"vi": "Cũng có thể cài qua menu Chrome (⋮) → \"Cài đặt ứng dụng\" hoặc \"Thêm vào màn hình chính\".",
+"id": "Bisa juga lewat menu Chrome (⋮) → 'Instal aplikasi' atau 'Tambahkan ke Layar utama'.",
+"ar": "يمكن التثبيت أيضًا من قائمة Chrome ‏(⋮) ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»."
 },
 "주소창 옆 공유 버튼(□↑)을 누르세요.": {
 "en": "Tap the Share button (□↑) next to the address bar.",
 "ja": "アドレスバー横の共有ボタン（□↑）を押してください。",
 "zh-hans": "点击地址栏旁的分享按钮（□↑）。",
 "zh-hant": "點選網址列旁的分享按鈕（□↑）。",
-"fr": "Touchez le bouton Partager (□↑) à côté de la barre d’adresse."
+"fr": "Touchez le bouton Partager (□↑) à côté de la barre d’adresse.",
+"de": "Tippen Sie auf Teilen (□↑) neben der Adressleiste.",
+"vi": "Chạm nút Chia sẻ (□↑) cạnh thanh địa chỉ.",
+"id": "Ketuk tombol Bagikan (□↑) di samping bilah alamat.",
+"ar": "اضغط زر المشاركة (□↑) بجوار شريط العنوان."
 },
 "'홈 화면에 추가'를 누르면 TRL 앱이 설치됩니다.": {
 "en": "Tap 'Add to Home Screen' to install the TRL app.",
 "ja": "「ホーム画面に追加」を押すとTRLアプリがインストールされます。",
 "zh-hans": "点击“添加到主屏幕”即可安装 TRL 应用。",
 "zh-hant": "點選「加入主畫面」即可安裝 TRL 應用。",
-"fr": "Touchez « Sur l’écran d’accueil » pour installer l’app TRL."
+"fr": "Touchez « Sur l’écran d’accueil » pour installer l’app TRL.",
+"de": "Auf „Zum Home-Bildschirm\" tippen, um die TRL-App zu installieren.",
+"vi": "Chạm \"Thêm vào MH chính\" để cài ứng dụng TRL.",
+"id": "Ketuk 'Tambah ke Layar Utama' untuk memasang aplikasi TRL.",
+"ar": "اضغط «إضافة إلى الشاشة الرئيسية» لتثبيت تطبيق TRL."
 },
 "메뉴에 없으면 Safari로 열어서 같은 방법으로 설치하세요.": {
 "en": "If it's not in the menu, open the page in Safari and do the same.",
 "ja": "メニューにない場合は、Safariで開いて同じ方法でインストールしてください。",
 "zh-hans": "如果菜单中没有，请在 Safari 中打开并按相同方法安装。",
 "zh-hant": "如果選單中沒有，請在 Safari 中開啟並以相同方式安裝。",
-"fr": "Si l’option n’apparaît pas, ouvrez la page dans Safari et procédez de la même façon."
+"fr": "Si l’option n’apparaît pas, ouvrez la page dans Safari et procédez de la même façon.",
+"de": "Falls es nicht im Menü steht, öffnen Sie die Seite in Safari und gehen Sie gleich vor.",
+"vi": "Nếu không thấy trong menu, hãy mở trang bằng Safari và làm tương tự.",
+"id": "Jika tidak ada di menu, buka halaman di Safari dan lakukan hal yang sama.",
+"ar": "إن لم يظهر في القائمة، افتح الصفحة في سفاري واتبع الخطوات نفسها."
 },
 "아래쪽(또는 위쪽) 공유 버튼(□↑)을 누르세요.": {
 "en": "Tap the Share button (□↑) at the bottom (or top).",
 "ja": "下部（または上部）の共有ボタン（□↑）を押してください。",
 "zh-hans": "点击底部（或顶部）的分享按钮（□↑）。",
 "zh-hant": "點選底部（或頂部）的分享按鈕（□↑）。",
-"fr": "Touchez le bouton Partager (□↑) en bas (ou en haut)."
+"fr": "Touchez le bouton Partager (□↑) en bas (ou en haut).",
+"de": "Tippen Sie unten (oder oben) auf Teilen (□↑).",
+"vi": "Chạm nút Chia sẻ (□↑) ở dưới (hoặc trên).",
+"id": "Ketuk tombol Bagikan (□↑) di bawah (atau atas).",
+"ar": "اضغط زر المشاركة (□↑) بالأسفل (أو بالأعلى)."
 },
 "목록을 올려 '홈 화면에 추가'를 누르세요.": {
 "en": "Scroll the list and tap 'Add to Home Screen'.",
 "ja": "リストをスクロールして「ホーム画面に追加」を押してください。",
 "zh-hans": "向上滑动列表，点击“添加到主屏幕”。",
 "zh-hant": "向上滑動清單，點選「加入主畫面」。",
-"fr": "Faites défiler la liste et touchez « Sur l’écran d’accueil »."
+"fr": "Faites défiler la liste et touchez « Sur l’écran d’accueil ».",
+"de": "Liste nach oben schieben und auf „Zum Home-Bildschirm\" tippen.",
+"vi": "Vuốt danh sách lên và chạm \"Thêm vào MH chính\".",
+"id": "Geser daftar ke atas dan ketuk 'Tambah ke Layar Utama'.",
+"ar": "مرّر القائمة واضغط «إضافة إلى الشاشة الرئيسية»."
 },
 "'추가'를 누르면 홈 화면에 TRL 아이콘이 생깁니다.": {
 "en": "Tap 'Add' and the TRL icon appears on your home screen.",
 "ja": "「追加」を押すとホーム画面にTRLアイコンが表示されます。",
 "zh-hans": "点击“添加”后，主屏幕上会出现 TRL 图标。",
 "zh-hant": "點選「新增」後，主畫面上會出現 TRL 圖示。",
-"fr": "Touchez « Ajouter » : l’icône TRL apparaît sur l’écran d’accueil."
+"fr": "Touchez « Ajouter » : l’icône TRL apparaît sur l’écran d’accueil.",
+"de": "Auf „Hinzufügen\" tippen – das TRL-Symbol erscheint auf dem Home-Bildschirm.",
+"vi": "Chạm \"Thêm\" và biểu tượng TRL sẽ xuất hiện trên màn hình chính.",
+"id": "Ketuk 'Tambah' dan ikon TRL muncul di layar utama.",
+"ar": "اضغط «إضافة» فتظهر أيقونة TRL على الشاشة الرئيسية."
 },
 "아래쪽 메뉴(≡)를 누르세요.": {
 "en": "Tap the menu (≡) at the bottom.",
 "ja": "下部のメニュー（≡）を押してください。",
 "zh-hans": "点击底部菜单（≡）。",
 "zh-hant": "點選底部選單（≡）。",
-"fr": "Touchez le menu (≡) en bas."
+"fr": "Touchez le menu (≡) en bas.",
+"de": "Tippen Sie unten auf das Menü (≡).",
+"vi": "Chạm menu (≡) ở dưới.",
+"id": "Ketuk menu (≡) di bawah.",
+"ar": "اضغط القائمة (≡) بالأسفل."
 },
 "'현재 페이지 추가' → '홈 화면'을 누르면 TRL 앱이 설치됩니다.": {
 "en": "Tap 'Add page to' → 'Home screen' to install the TRL app.",
 "ja": "「ページを追加」→「ホーム画面」を押すとTRLアプリがインストールされます。",
 "zh-hans": "点击“添加页面至”→“主屏幕”即可安装 TRL 应用。",
 "zh-hant": "點選「新增頁面至」→「主畫面」即可安裝 TRL 應用。",
-"fr": "Touchez « Ajouter la page à » → « Écran d’accueil » pour installer l’app TRL."
+"fr": "Touchez « Ajouter la page à » → « Écran d’accueil » pour installer l’app TRL.",
+"de": "„Seite hinzufügen zu\" → „Startbildschirm\" tippen, um die TRL-App zu installieren.",
+"vi": "Chạm \"Thêm trang vào\" → \"Màn hình chính\" để cài ứng dụng TRL.",
+"id": "Ketuk 'Tambahkan halaman ke' → 'Layar utama' untuk memasang aplikasi TRL.",
+"ar": "اضغط «إضافة الصفحة إلى» ← «الشاشة الرئيسية» لتثبيت تطبيق TRL."
 },
 "주소창에 설치 아이콘(⤓)이 보이면 그것을 눌러도 됩니다.": {
 "en": "If you see an install icon (⤓) in the address bar, you can tap it instead.",
 "ja": "アドレスバーにインストールアイコン（⤓）があれば、それを押してもかまいません。",
 "zh-hans": "如果地址栏中有安装图标（⤓），也可以直接点击。",
 "zh-hant": "如果網址列中有安裝圖示（⤓），也可以直接點選。",
-"fr": "Si une icône d’installation (⤓) apparaît dans la barre d’adresse, vous pouvez aussi la toucher."
+"fr": "Si une icône d’installation (⤓) apparaît dans la barre d’adresse, vous pouvez aussi la toucher.",
+"de": "Wenn in der Adressleiste ein Installationssymbol (⤓) erscheint, können Sie auch darauf tippen.",
+"vi": "Nếu thấy biểu tượng cài đặt (⤓) trên thanh địa chỉ, bạn cũng có thể chạm vào đó.",
+"id": "Jika ada ikon instal (⤓) di bilah alamat, Anda juga bisa mengetuknya.",
+"ar": "إن ظهرت أيقونة التثبيت (⤓) في شريط العنوان يمكنك الضغط عليها بدلًا من ذلك."
 },
 "오른쪽 위 메뉴(⋮)를 누르세요.": {
 "en": "Tap the menu (⋮) at the top right.",
 "ja": "右上のメニュー（⋮）を押してください。",
 "zh-hans": "点击右上角菜单（⋮）。",
 "zh-hant": "點選右上角選單（⋮）。",
-"fr": "Touchez le menu (⋮) en haut à droite."
+"fr": "Touchez le menu (⋮) en haut à droite.",
+"de": "Tippen Sie oben rechts auf das Menü (⋮).",
+"vi": "Chạm menu (⋮) ở góc trên bên phải.",
+"id": "Ketuk menu (⋮) di kanan atas.",
+"ar": "اضغط القائمة (⋮) أعلى اليمين."
 },
 "'앱 설치' 또는 '홈 화면에 추가'를 누르세요.": {
 "en": "Tap 'Install app' or 'Add to Home screen'.",
 "ja": "「アプリをインストール」または「ホーム画面に追加」を押してください。",
 "zh-hans": "点击“安装应用”或“添加到主屏幕”。",
 "zh-hant": "點選「安裝應用程式」或「加到主畫面」。",
-"fr": "Touchez « Installer l’app » ou « Ajouter à l’écran d’accueil »."
+"fr": "Touchez « Installer l’app » ou « Ajouter à l’écran d’accueil ».",
+"de": "Auf „App installieren\" oder „Zum Startbildschirm hinzufügen\" tippen.",
+"vi": "Chạm \"Cài đặt ứng dụng\" hoặc \"Thêm vào màn hình chính\".",
+"id": "Ketuk 'Instal aplikasi' atau 'Tambahkan ke Layar utama'.",
+"ar": "اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»."
 },
 "설치하면 홈 화면에 TRL 아이콘이 생깁니다.": {
 "en": "Once installed, the TRL icon appears on your home screen.",
 "ja": "インストールするとホーム画面にTRLアイコンが表示されます。",
 "zh-hans": "安装后，主屏幕上会出现 TRL 图标。",
 "zh-hant": "安裝後，主畫面上會出現 TRL 圖示。",
-"fr": "Une fois installée, l’icône TRL apparaît sur l’écran d’accueil."
+"fr": "Une fois installée, l’icône TRL apparaît sur l’écran d’accueil.",
+"de": "Nach der Installation erscheint das TRL-Symbol auf dem Startbildschirm.",
+"vi": "Sau khi cài, biểu tượng TRL sẽ xuất hiện trên màn hình chính.",
+"id": "Setelah terpasang, ikon TRL muncul di layar utama.",
+"ar": "بعد التثبيت تظهر أيقونة TRL على الشاشة الرئيسية."
 },
 "주소창 오른쪽의 설치 아이콘(⊕ 또는 ⤓)을 누르세요.": {
 "en": "Click the install icon (⊕ or ⤓) on the right of the address bar.",
 "ja": "アドレスバー右側のインストールアイコン（⊕ または ⤓）を押してください。",
 "zh-hans": "点击地址栏右侧的安装图标（⊕ 或 ⤓）。",
 "zh-hant": "點選網址列右側的安裝圖示（⊕ 或 ⤓）。",
-"fr": "Cliquez sur l’icône d’installation (⊕ ou ⤓) à droite de la barre d’adresse."
+"fr": "Cliquez sur l’icône d’installation (⊕ ou ⤓) à droite de la barre d’adresse.",
+"de": "Klicken Sie rechts in der Adressleiste auf das Installationssymbol (⊕ oder ⤓).",
+"vi": "Nhấp biểu tượng cài đặt (⊕ hoặc ⤓) bên phải thanh địa chỉ.",
+"id": "Klik ikon instal (⊕ atau ⤓) di kanan bilah alamat.",
+"ar": "انقر أيقونة التثبيت (⊕ أو ⤓) يمين شريط العنوان."
 },
 "아이콘이 없으면 브라우저 메뉴(⋮ 또는 …) → '앱' → 'TRL 설치'를 누르세요.": {
 "en": "If there's no icon, open the browser menu (⋮ or …) → 'Apps' → 'Install TRL'.",
 "ja": "アイコンがない場合は、ブラウザのメニュー（⋮ または …）→「アプリ」→「TRLをインストール」を押してください。",
 "zh-hans": "如果没有图标，请打开浏览器菜单（⋮ 或 …）→“应用”→“安装 TRL”。",
 "zh-hant": "如果沒有圖示，請開啟瀏覽器選單（⋮ 或 …）→「應用程式」→「安裝 TRL」。",
-"fr": "Sans icône, ouvrez le menu du navigateur (⋮ ou …) → « Applications » → « Installer TRL »."
+"fr": "Sans icône, ouvrez le menu du navigateur (⋮ ou …) → « Applications » → « Installer TRL ».",
+"de": "Ohne Symbol: Browsermenü (⋮ oder …) → „Apps\" → „TRL installieren\".",
+"vi": "Nếu không có biểu tượng, mở menu trình duyệt (⋮ hoặc …) → \"Ứng dụng\" → \"Cài đặt TRL\".",
+"id": "Jika tidak ada ikon, buka menu peramban (⋮ atau …) → 'Aplikasi' → 'Instal TRL'.",
+"ar": "إن لم توجد أيقونة، افتح قائمة المتصفح (⋮ أو …) ← «التطبيقات» ← «تثبيت TRL»."
 },
 "휴대폰에서는 trlab.net 에 들어가 같은 버튼을 누르면 됩니다.": {
 "en": "On a phone, open trlab.net and tap the same button.",
 "ja": "スマートフォンでは trlab.net を開いて同じボタンを押してください。",
 "zh-hans": "在手机上打开 trlab.net，点击同一个按钮即可。",
 "zh-hant": "在手機上開啟 trlab.net，點選同一個按鈕即可。",
-"fr": "Sur téléphone, ouvrez trlab.net et touchez le même bouton."
+"fr": "Sur téléphone, ouvrez trlab.net et touchez le même bouton.",
+"de": "Auf dem Handy trlab.net öffnen und dieselbe Schaltfläche tippen.",
+"vi": "Trên điện thoại, vào trlab.net và chạm cùng nút này.",
+"id": "Di ponsel, buka trlab.net dan ketuk tombol yang sama.",
+"ar": "على الهاتف، افتح trlab.net واضغط الزر نفسه."
 },
 "외부 브라우저로 열기": {
 "en": "Open in external browser",
 "ja": "外部ブラウザで開く",
 "zh-hans": "在外部浏览器中打开",
 "zh-hant": "在外部瀏覽器中開啟",
-"fr": "Ouvrir dans un navigateur externe"
+"fr": "Ouvrir dans un navigateur externe",
+"de": "In externem Browser öffnen",
+"vi": "Mở bằng trình duyệt ngoài",
+"id": "Buka di peramban eksternal",
+"ar": "فتح في متصفح خارجي"
 },
 "크롬으로 열기": {
 "en": "Open in Chrome",
 "ja": "Chromeで開く",
 "zh-hans": "在 Chrome 中打开",
 "zh-hant": "在 Chrome 中開啟",
-"fr": "Ouvrir dans Chrome"
+"fr": "Ouvrir dans Chrome",
+"de": "In Chrome öffnen",
+"vi": "Mở bằng Chrome",
+"id": "Buka di Chrome",
+"ar": "فتح في Chrome"
 },
 "앱 마켓 없이 홈 화면에 바로 설치되며, 설치 후에는 앱처럼 전체 화면으로 열립니다.": {
 "en": "Installs straight to your home screen without an app store, and opens full-screen like an app.",
 "ja": "アプリストアを使わずにホーム画面へ直接インストールでき、インストール後はアプリのように全画面で開きます。",
 "zh-hans": "无需应用商店即可直接安装到主屏幕，安装后会像应用一样全屏打开。",
 "zh-hant": "無需應用程式商店即可直接安裝到主畫面，安裝後會像應用程式一樣全螢幕開啟。",
-"fr": "S’installe directement sur l’écran d’accueil, sans boutique d’applications, et s’ouvre en plein écran comme une app."
+"fr": "S’installe directement sur l’écran d’accueil, sans boutique d’applications, et s’ouvre en plein écran comme une app.",
+"de": "Wird ohne App-Store direkt auf dem Startbildschirm installiert und öffnet sich danach im Vollbild wie eine App.",
+"vi": "Cài thẳng lên màn hình chính, không cần kho ứng dụng; sau khi cài sẽ mở toàn màn hình như một ứng dụng.",
+"id": "Terpasang langsung di layar utama tanpa toko aplikasi, dan terbuka layar penuh seperti aplikasi.",
+"ar": "يُثبَّت مباشرة على الشاشة الرئيسية دون متجر تطبيقات، ويفتح بملء الشاشة كتطبيق."
 },
 "최근 {0}일": {
 "en": "Past {0} days",
 "ja": "直近{0}日",
 "zh-hans": "过去{0}天",
 "zh-hant": "過去 {0} 天",
-"fr": "{0} derniers jours"
+"fr": "{0} derniers jours",
+"de": "Letzte {0} Tage",
+"vi": "{0} ngày gần đây",
+"id": "{0} hari terakhir",
+"ar": "آخر {0} أيام"
 },
 "최근 소식": {
 "en": "Latest news",
 "ja": "最新ニュース",
 "zh-hans": "最新消息",
 "zh-hant": "最新消息",
-"fr": "Dernières actualités"
+"fr": "Dernières actualités",
+"de": "Neueste Meldungen",
+"vi": "Tin mới nhất",
+"id": "Berita terbaru",
+"ar": "آخر الأخبار"
 },
 "앱 설치": {
 "en": "Install app",
 "ja": "アプリをインストール",
 "zh-hans": "安装应用",
 "zh-hant": "安裝應用",
-"fr": "Installer l’app"
+"fr": "Installer l’app",
+"de": "App installieren",
+"vi": "Cài ứng dụng",
+"id": "Pasang aplikasi",
+"ar": "تثبيت التطبيق"
 },
 "추세": {
 "en": "Trend",
 "ja": "トレンド",
 "zh-hans": "趋势",
 "zh-hant": "趨勢",
-"fr": "Tendance"
+"fr": "Tendance",
+"de": "Trend",
+"vi": "Xu hướng",
+"id": "Tren",
+"ar": "الاتجاه"
 },
 "추세 흐름": {
 "en": "Trend flow",
 "ja": "トレンドの流れ",
 "zh-hans": "趋势走向",
 "zh-hant": "趨勢走向",
-"fr": "Dynamique de tendance"
+"fr": "Dynamique de tendance",
+"de": "Trendverlauf",
+"vi": "Diễn biến xu hướng",
+"id": "Alur tren",
+"ar": "مسار الاتجاه"
 },
 "📐 추세 흐름": {
 "en": "📐 Trend flow",
 "ja": "📐 トレンドの流れ",
 "zh-hans": "📐 趋势走向",
 "zh-hant": "📐 趨勢走向",
-"fr": "📐 Dynamique de tendance"
+"fr": "📐 Dynamique de tendance",
+"de": "📐 Trendverlauf",
+"vi": "📐 Diễn biến xu hướng",
+"id": "📐 Alur tren",
+"ar": "📐 مسار الاتجاه"
 },
 "속보/지수": {
 "en": "News/Indices",
 "ja": "速報/指数",
 "zh-hans": "快讯/指数",
 "zh-hant": "快訊/指數",
-"fr": "Flash/Indices"
+"fr": "Flash/Indices",
+"de": "Meldungen/Indizes",
+"vi": "Tin nóng/Chỉ số",
+"id": "Berita/Indeks",
+"ar": "الأخبار/المؤشرات"
 },
 "속보를 불러오지 못했습니다.": {
 "en": "Could not load breaking news.",
 "ja": "速報を読み込めませんでした。",
 "zh-hans": "无法加载快讯。",
 "zh-hant": "無法載入快訊。",
-"fr": "Impossible de charger les flashs."
+"fr": "Impossible de charger les flashs.",
+"de": "Eilmeldungen konnten nicht geladen werden.",
+"vi": "Không tải được tin nóng.",
+"id": "Gagal memuat berita terkini.",
+"ar": "تعذّر تحميل الأخبار العاجلة."
 },
 "종합시세": {
 "en": "Market overview",
 "ja": "総合相場",
 "zh-hans": "综合行情",
 "zh-hant": "綜合行情",
-"fr": "Vue d’ensemble du marché"
+"fr": "Vue d’ensemble du marché",
+"de": "Marktüberblick",
+"vi": "Tổng quan thị trường",
+"id": "Ikhtisar pasar",
+"ar": "نظرة عامة على السوق"
 },
 "국내 투자자별 순매수": {
 "en": "Korea net buying by investor type",
 "ja": "国内投資家別の純買い",
 "zh-hans": "韩国按投资者类别净买入",
 "zh-hant": "韓國按投資者類別淨買入",
-"fr": "Achats nets par type d’investisseur (Corée)"
+"fr": "Achats nets par type d’investisseur (Corée)",
+"de": "Korea: Nettokäufe nach Anlegergruppe",
+"vi": "Mua ròng theo nhóm nhà đầu tư (Hàn Quốc)",
+"id": "Beli bersih per jenis investor (Korea)",
+"ar": "صافي الشراء حسب فئة المستثمر (كوريا)"
 },
 "미국 국채 장단기 금리차": {
 "en": "US Treasury yield spread (long–short)",
 "ja": "米国債の長短金利差",
 "zh-hans": "美国国债长短期利差",
 "zh-hant": "美國國債長短期利差",
-"fr": "Écart de taux long-court des bons du Trésor US"
+"fr": "Écart de taux long-court des bons du Trésor US",
+"de": "Zinsdifferenz US-Staatsanleihen (lang–kurz)",
+"vi": "Chênh lệch lợi suất trái phiếu Mỹ dài–ngắn hạn",
+"id": "Selisih imbal hasil obligasi AS (panjang–pendek)",
+"ar": "فارق عوائد سندات الخزانة الأمريكية (طويل–قصير)"
 },
 "현지 거래일 · 시세 기준 시각은 한국시간": {
 "en": "Local trading day · quote times in Korea time (KST)",
 "ja": "現地の取引日 · 相場の基準時刻は韓国時間",
 "zh-hans": "当地交易日 · 行情时间为韩国时间",
 "zh-hant": "當地交易日 · 行情時間為韓國時間",
-"fr": "Jour de bourse local · heures de cotation en heure de Corée"
+"fr": "Jour de bourse local · heures de cotation en heure de Corée",
+"de": "Lokaler Handelstag · Kurszeiten in koreanischer Zeit (KST)",
+"vi": "Ngày giao dịch địa phương · giờ giá theo giờ Hàn Quốc (KST)",
+"id": "Hari perdagangan lokal · waktu harga dalam waktu Korea (KST)",
+"ar": "يوم التداول المحلي · أوقات الأسعار بتوقيت كوريا"
 },
 "트렌드 리서치 랩 그룹 스터디": {
 "en": "Trend Research Lab group study",
 "ja": "トレンドリサーチラボ グループスタディ",
 "zh-hans": "趋势研究实验室小组学习",
 "zh-hant": "趨勢研究實驗室小組學習",
-"fr": "Étude de groupe Trend Research Lab"
+"fr": "Étude de groupe Trend Research Lab",
+"de": "Trend Research Lab Gruppenstudium",
+"vi": "Nhóm học Trend Research Lab",
+"id": "Studi kelompok Trend Research Lab",
+"ar": "دراسة Trend Research Lab الجماعية"
 },
 "정기 차트 스터디와 독서 토론": {
 "en": "Regular chart study and book discussion",
 "ja": "定期チャートスタディと読書討論",
 "zh-hans": "定期图表学习与读书讨论",
 "zh-hant": "定期圖表學習與讀書討論",
-"fr": "Étude de graphiques régulière et club de lecture"
+"fr": "Étude de graphiques régulière et club de lecture",
+"de": "Regelmäßiges Chart-Studium und Buchdiskussion",
+"vi": "Học biểu đồ định kỳ và thảo luận sách",
+"id": "Studi grafik rutin dan diskusi buku",
+"ar": "دراسة رسوم دورية ونقاش كتب"
+},
+"시세 연결 대기 · 눌러서 차트 열기": {
+"en": "Waiting for quotes · tap to open chart",
+"ja": "相場の接続待ち · タップでチャート表示",
+"zh-hans": "等待行情连接 · 点击打开图表",
+"fr": "En attente des cours · touchez pour ouvrir le graphique",
+"de": "Warte auf Kurse · tippen für Chart",
+"vi": "Đang chờ giá · chạm để mở biểu đồ",
+"id": "Menunggu harga · ketuk untuk buka grafik",
+"ar": "بانتظار الأسعار · اضغط لفتح الرسم",
+"zh-hant": "等待行情連線 · 點選開啟圖表"
+},
+"미국장 시세 대기": {
+"en": "Waiting for U.S. quotes",
+"ja": "米国市場の相場待ち",
+"zh-hans": "等待美股行情",
+"fr": "En attente des cours US",
+"de": "Warte auf US-Kurse",
+"vi": "Đang chờ giá thị trường Mỹ",
+"id": "Menunggu harga pasar AS",
+"ar": "بانتظار أسعار السوق الأمريكية",
+"zh-hant": "等待美股行情"
+},
+"코스닥 시세 대기": {
+"en": "Waiting for KOSDAQ quotes",
+"ja": "KOSDAQ相場待ち",
+"zh-hans": "等待KOSDAQ行情",
+"fr": "En attente des cours KOSDAQ",
+"de": "Warte auf KOSDAQ-Kurse",
+"vi": "Đang chờ giá KOSDAQ",
+"id": "Menunggu harga KOSDAQ",
+"ar": "بانتظار أسعار KOSDAQ",
+"zh-hant": "等待KOSDAQ行情"
+},
+"중국·홍콩 장 시세 대기": {
+"en": "Waiting for China/Hong Kong quotes",
+"ja": "中国・香港市場の相場待ち",
+"zh-hans": "等待中国·香港行情",
+"fr": "En attente des cours Chine/Hong Kong",
+"de": "Warte auf Kurse China/Hongkong",
+"vi": "Đang chờ giá Trung Quốc/Hồng Kông",
+"id": "Menunggu harga Tiongkok/Hong Kong",
+"ar": "بانتظار أسعار الصين/هونغ كونغ",
+"zh-hant": "等待中國·香港行情"
+},
+"분 단위 자료 대기": {
+"en": "Waiting for minute data",
+"ja": "分足データ待ち",
+"zh-hans": "等待分钟数据",
+"fr": "En attente des données minute",
+"de": "Warte auf Minutendaten",
+"vi": "Đang chờ dữ liệu theo phút",
+"id": "Menunggu data per menit",
+"ar": "بانتظار بيانات الدقيقة",
+"zh-hant": "等待分鐘資料"
+},
+"VIX 공포지수": {
+"en": "VIX fear index",
+"ja": "VIX恐怖指数",
+"zh-hans": "VIX恐慌指数",
+"fr": "Indice de la peur VIX",
+"de": "VIX-Angstindex",
+"vi": "Chỉ số sợ hãi VIX",
+"id": "Indeks ketakutan VIX",
+"ar": "مؤشر الخوف VIX",
+"zh-hant": "VIX恐慌指數"
+},
+"WTI 무기한": {
+"en": "WTI perpetual",
+"ja": "WTI無期限先物",
+"zh-hans": "WTI永续合约",
+"fr": "WTI perpétuel",
+"de": "WTI Perpetual",
+"vi": "WTI vĩnh cửu",
+"id": "WTI perpetual",
+"ar": "WTI الدائم",
+"zh-hant": "WTI永續合約"
+},
+"금 무기한": {
+"en": "Gold perpetual",
+"ja": "金 無期限先物",
+"zh-hans": "黄金永续合约",
+"fr": "Or perpétuel",
+"de": "Gold Perpetual",
+"vi": "Vàng vĩnh cửu",
+"id": "Emas perpetual",
+"ar": "الذهب الدائم",
+"zh-hant": "黃金永續合約"
+},
+"달러인덱스": {
+"en": "Dollar index",
+"ja": "ドル指数",
+"zh-hans": "美元指数",
+"fr": "Indice du dollar",
+"de": "Dollar-Index",
+"vi": "Chỉ số đô la",
+"id": "Indeks dolar",
+"ar": "مؤشر الدولار",
+"zh-hant": "美元指數"
+},
+"비트코인": {
+"en": "Bitcoin",
+"ja": "ビットコイン",
+"zh-hans": "比特币",
+"fr": "Bitcoin",
+"de": "Bitcoin",
+"vi": "Bitcoin",
+"id": "Bitcoin",
+"ar": "بيتكوين",
+"zh-hant": "比特幣"
+},
+"항셍지수": {
+"en": "Hang Seng Index",
+"ja": "ハンセン指数",
+"zh-hans": "恒生指数",
+"fr": "Indice Hang Seng",
+"de": "Hang-Seng-Index",
+"vi": "Chỉ số Hang Seng",
+"id": "Indeks Hang Seng",
+"ar": "مؤشر هانغ سنغ",
+"zh-hant": "恒生指數"
+},
+"코스닥": {
+"en": "KOSDAQ",
+"ja": "KOSDAQ",
+"zh-hans": "KOSDAQ",
+"fr": "KOSDAQ",
+"de": "KOSDAQ",
+"vi": "KOSDAQ",
+"id": "KOSDAQ",
+"ar": "KOSDAQ",
+"zh-hant": "KOSDAQ"
+},
+"나스닥 종합": {
+"en": "Nasdaq Composite",
+"ja": "ナスダック総合",
+"zh-hans": "纳斯达克综合指数",
+"fr": "Nasdaq Composite",
+"de": "Nasdaq Composite",
+"vi": "Nasdaq Composite",
+"id": "Nasdaq Composite",
+"ar": "مؤشر ناسداك المركب",
+"zh-hant": "納斯達克綜合指數"
+},
+"미 {0}년물 금리": {
+"en": "U.S. {0}-year yield",
+"ja": "米{0}年債利回り",
+"zh-hans": "美国{0}年期国债收益率",
+"fr": "Taux US à {0} ans",
+"de": "US-Rendite {0} Jahre",
+"vi": "Lợi suất {0} năm Mỹ",
+"id": "Imbal hasil AS {0} tahun",
+"ar": "عائد السندات الأمريكية لأجل {0} سنوات",
+"zh-hant": "美國{0}年期國債收益率"
+},
+"미 {0}년물 실질금리": {
+"en": "U.S. {0}-year real yield",
+"ja": "米{0}年実質金利",
+"zh-hans": "美国{0}年期实际利率",
+"fr": "Taux réel US à {0} ans",
+"de": "US-Realzins {0} Jahre",
+"vi": "Lợi suất thực {0} năm Mỹ",
+"id": "Imbal hasil riil AS {0} tahun",
+"ar": "العائد الحقيقي الأمريكي لأجل {0} سنوات",
+"zh-hant": "美國{0}年期實際利率"
+},
+"미국 하이일드 신용 스프레드": {
+"en": "U.S. high-yield credit spread",
+"ja": "米ハイイールド信用スプレッド",
+"zh-hans": "美国高收益债信用利差",
+"fr": "Écart de crédit high yield US",
+"de": "US-Hochzins-Kreditspread",
+"vi": "Chênh lệch tín dụng lợi suất cao Mỹ",
+"id": "Selisih kredit high yield AS",
+"ar": "فارق ائتمان السندات عالية العائد الأمريكية",
+"zh-hant": "美國高收益債信用利差"
+},
+"더 보기 · 원자재·해외 지수·신용 및 금리 참고": {
+"en": "More · commodities, global indexes, credit and rates",
+"ja": "もっと見る · 商品・海外指数・信用・金利",
+"zh-hans": "更多 · 大宗商品、海外指数、信用与利率",
+"fr": "Plus · matières premières, indices mondiaux, crédit et taux",
+"de": "Mehr · Rohstoffe, Auslandsindizes, Kredit und Zinsen",
+"vi": "Xem thêm · hàng hóa, chỉ số quốc tế, tín dụng và lãi suất",
+"id": "Lainnya · komoditas, indeks global, kredit dan suku bunga",
+"ar": "المزيد · السلع والمؤشرات العالمية والائتمان والفائدة",
+"zh-hant": "更多 · 大宗商品、海外指數、信用與利率"
+},
+"속보 전체 →": {
+"en": "All breaking news →",
+"ja": "速報をすべて見る →",
+"zh-hans": "全部快讯 →",
+"fr": "Tous les flashs →",
+"de": "Alle Eilmeldungen →",
+"vi": "Tất cả tin nóng →",
+"id": "Semua berita terkini →",
+"ar": "كل الأخبار العاجلة ←",
+"zh-hant": "全部快訊 →"
+},
+"한국어": {
+"en": "Korean",
+"ja": "韓国語",
+"zh-hans": "韩语",
+"fr": "Coréen",
+"de": "Koreanisch",
+"vi": "Tiếng Hàn",
+"id": "Bahasa Korea",
+"ar": "الكورية",
+"zh-hant": "韓語"
+},
+"외국인": {
+"en": "Foreigners",
+"ja": "外国人",
+"zh-hans": "外资",
+"fr": "Étrangers",
+"de": "Ausländer",
+"vi": "Nước ngoài",
+"id": "Asing",
+"ar": "الأجانب",
+"zh-hant": "外資"
+},
+"기관": {
+"en": "Institutions",
+"ja": "機関",
+"zh-hans": "机构",
+"fr": "Institutionnels",
+"de": "Institutionelle",
+"vi": "Tổ chức",
+"id": "Institusi",
+"ar": "المؤسسات",
+"zh-hant": "機構"
+},
+"국내 수급 · 순매수(억 원)": {
+"en": "Korea flows · net buying (₩100M)",
+"ja": "国内需給 · 純買い(億ウォン)",
+"zh-hans": "韩国资金流向 · 净买入(亿韩元)",
+"fr": "Flux Corée · achats nets (100 M₩)",
+"de": "Korea-Ströme · Nettokäufe (100 Mio. ₩)",
+"vi": "Dòng tiền Hàn Quốc · mua ròng (trăm triệu won)",
+"id": "Arus Korea · beli bersih (100 jt won)",
+"ar": "تدفقات كوريا · صافي الشراء (100 مليون وون)",
+"zh-hant": "韓國資金流向 · 淨買入(億韓元)"
+},
+"코스피 현물": {
+"en": "KOSPI cash",
+"ja": "KOSPI現物",
+"zh-hans": "KOSPI现货",
+"fr": "KOSPI au comptant",
+"de": "KOSPI Kassa",
+"vi": "KOSPI giao ngay",
+"id": "KOSPI tunai",
+"ar": "KOSPI الفوري",
+"zh-hant": "KOSPI現貨"
+},
+"코스피{0} 선물": {
+"en": "KOSPI {0} futures",
+"ja": "KOSPI{0}先物",
+"zh-hans": "KOSPI{0}期货",
+"fr": "Contrats à terme KOSPI {0}",
+"de": "KOSPI-{0}-Futures",
+"vi": "Hợp đồng tương lai KOSPI {0}",
+"id": "Berjangka KOSPI {0}",
+"ar": "عقود KOSPI {0} الآجلة",
+"zh-hant": "KOSPI{0}期貨"
+},
+"금리차": {
+"en": "Yield spread",
+"ja": "金利差",
+"zh-hans": "利差",
+"fr": "Écart de taux",
+"de": "Zinsdifferenz",
+"vi": "Chênh lệch lãi suất",
+"id": "Selisih suku bunga",
+"ar": "فارق العائد",
+"zh-hant": "利差"
+},
+"— 금리차": {
+"en": "— Yield spread",
+"ja": "— 金利差",
+"zh-hans": "— 利差",
+"fr": "— Écart de taux",
+"de": "— Zinsdifferenz",
+"vi": "— Chênh lệch lãi suất",
+"id": "— Selisih suku bunga",
+"ar": "— فارق العائد",
+"zh-hant": "— 利差"
+},
+"— 나스닥 종합": {
+"en": "— Nasdaq Composite",
+"ja": "— ナスダック総合",
+"zh-hans": "— 纳斯达克综合指数",
+"fr": "— Nasdaq Composite",
+"de": "— Nasdaq Composite",
+"vi": "— Nasdaq Composite",
+"id": "— Nasdaq Composite",
+"ar": "— مؤشر ناسداك المركب",
+"zh-hant": "— 納斯達克綜合指數"
+},
+"수량 응답 대기": {
+"en": "Waiting for volume data",
+"ja": "数量データ待ち",
+"zh-hans": "等待数量数据",
+"fr": "En attente des quantités",
+"de": "Warte auf Mengendaten",
+"vi": "Đang chờ dữ liệu khối lượng",
+"id": "Menunggu data jumlah",
+"ar": "بانتظار بيانات الكمية",
+"zh-hant": "等待數量資料"
+},
+"집계 확인 중": {
+"en": "Checking totals",
+"ja": "集計確認中",
+"zh-hans": "正在核对统计",
+"fr": "Vérification des totaux",
+"de": "Zählung wird geprüft",
+"vi": "Đang kiểm tra số liệu",
+"id": "Memeriksa total",
+"ar": "جارٍ التحقق من الإجمالي",
+"zh-hant": "正在核對統計"
+},
+"최근 {0}시간 데이터에서 새 변곡점이 확인되지 않았습니다.": {
+"en": "No new turning point in the last {0} hours of data.",
+"ja": "直近{0}時間のデータで新たな変曲点は確認されていません。",
+"zh-hans": "最近{0}小时的数据中未发现新的拐点。",
+"fr": "Aucun nouveau point d’inflexion dans les {0} dernières heures.",
+"de": "Keine neuen Wendepunkte in den Daten der letzten {0} Stunden.",
+"vi": "Không có điểm đảo chiều mới trong dữ liệu {0} giờ gần nhất.",
+"id": "Tidak ada titik balik baru dalam data {0} jam terakhir.",
+"ar": "لا نقاط تحوّل جديدة في بيانات آخر {0} ساعة.",
+"zh-hant": "最近{0}小時的資料中未發現新的拐點。"
+},
+"핵심 뉴스 최대 {0}개": {
+"en": "Up to {0} key headlines",
+"ja": "主要ニュース最大{0}件",
+"zh-hans": "最多{0}条重点新闻",
+"fr": "Jusqu’à {0} titres clés",
+"de": "Bis zu {0} wichtige Meldungen",
+"vi": "Tối đa {0} tin chính",
+"id": "Hingga {0} berita utama",
+"ar": "حتى {0} من أهم العناوين",
+"zh-hant": "最多{0}條重點新聞"
+},
+"📰 메인 뉴스": {
+"en": "📰 Top news",
+"ja": "📰 メインニュース",
+"zh-hans": "📰 主要新闻",
+"fr": "📰 À la une",
+"de": "📰 Top-Meldungen",
+"vi": "📰 Tin chính",
+"id": "📰 Berita utama",
+"ar": "📰 أهم الأخبار",
+"zh-hant": "📰 主要新聞"
+},
+"🔴 변곡점 뉴스": {
+"en": "🔴 Turning-point news",
+"ja": "🔴 変曲点ニュース",
+"zh-hans": "🔴 拐点新闻",
+"fr": "🔴 Actualités des points d’inflexion",
+"de": "🔴 Wendepunkt-Meldungen",
+"vi": "🔴 Tin điểm đảo chiều",
+"id": "🔴 Berita titik balik",
+"ar": "🔴 أخبار نقاط التحوّل",
+"zh-hant": "🔴 拐點新聞"
+},
+"📊 시황·전략": {
+"en": "📊 Markets & strategy",
+"ja": "📊 市況・戦略",
+"zh-hans": "📊 行情·策略",
+"fr": "📊 Marchés et stratégie",
+"de": "📊 Markt & Strategie",
+"vi": "📊 Thị trường & chiến lược",
+"id": "📊 Pasar & strategi",
+"ar": "📊 السوق والاستراتيجية",
+"zh-hant": "📊 行情·策略"
+},
+"예정": {
+"en": "Upcoming",
+"ja": "予定",
+"zh-hans": "预定",
+"fr": "À venir",
+"de": "Geplant",
+"vi": "Sắp diễn ra",
+"id": "Mendatang",
+"ar": "قادم",
+"zh-hant": "預定"
+},
+"완료": {
+"en": "Done",
+"ja": "完了",
+"zh-hans": "已完成",
+"fr": "Terminé",
+"de": "Abgeschlossen",
+"vi": "Đã xong",
+"id": "Selesai",
+"ar": "مكتمل",
+"zh-hant": "已完成"
+},
+"다음 회차": {
+"en": "Next session",
+"ja": "次回",
+"zh-hans": "下一期",
+"fr": "Prochaine séance",
+"de": "Nächste Sitzung",
+"vi": "Buổi tiếp theo",
+"id": "Sesi berikutnya",
+"ar": "الجلسة التالية",
+"zh-hant": "下一期"
+},
+"정기 스터디": {
+"en": "Regular study",
+"ja": "定期スタディ",
+"zh-hans": "定期学习",
+"fr": "Étude régulière",
+"de": "Regelmäßiges Studium",
+"vi": "Buổi học định kỳ",
+"id": "Studi rutin",
+"ar": "الدراسة الدورية",
+"zh-hant": "定期學習"
+},
+"독서 토론": {
+"en": "Book discussion",
+"ja": "読書討論",
+"zh-hans": "读书讨论",
+"fr": "Club de lecture",
+"de": "Buchdiskussion",
+"vi": "Thảo luận sách",
+"id": "Diskusi buku",
+"ar": "نقاش الكتب",
+"zh-hant": "讀書討論"
+},
+"선정 도서": {
+"en": "Selected books",
+"ja": "選定図書",
+"zh-hans": "入选书目",
+"fr": "Livres choisis",
+"de": "Ausgewählte Bücher",
+"vi": "Sách được chọn",
+"id": "Buku pilihan",
+"ar": "الكتب المختارة",
+"zh-hant": "入選書目"
+},
+"함께한 기간": {
+"en": "Time together",
+"ja": "ともに歩んだ期間",
+"zh-hans": "一起走过的时间",
+"fr": "Temps passé ensemble",
+"de": "Gemeinsame Zeit",
+"vi": "Thời gian đồng hành",
+"id": "Waktu bersama",
+"ar": "مدة المشاركة",
+"zh-hant": "一起走過的時間"
+},
+"💬 참여 신청": {
+"en": "💬 Sign up",
+"ja": "💬 参加申し込み",
+"zh-hans": "💬 报名参加",
+"fr": "💬 S’inscrire",
+"de": "💬 Anmelden",
+"vi": "💬 Đăng ký tham gia",
+"id": "💬 Daftar",
+"ar": "💬 التسجيل",
+"zh-hant": "💬 報名參加"
+},
+"📈 정기 스터디": {
+"en": "📈 Regular study",
+"ja": "📈 定期スタディ",
+"zh-hans": "📈 定期学习",
+"fr": "📈 Étude régulière",
+"de": "📈 Regelmäßiges Studium",
+"vi": "📈 Buổi học định kỳ",
+"id": "📈 Studi rutin",
+"ar": "📈 الدراسة الدورية",
+"zh-hant": "📈 定期學習"
+},
+"📚 독서 토론": {
+"en": "📚 Book discussion",
+"ja": "📚 読書討論",
+"zh-hans": "📚 读书讨论",
+"fr": "📚 Club de lecture",
+"de": "📚 Buchdiskussion",
+"vi": "📚 Thảo luận sách",
+"id": "📚 Diskusi buku",
+"ar": "📚 نقاش الكتب",
+"zh-hant": "📚 讀書討論"
+},
+"📈 정기 스터디 {0}회": {
+"en": "📈 Regular study #{0}",
+"ja": "📈 定期スタディ 第{0}回",
+"zh-hans": "📈 定期学习 第{0}期",
+"fr": "📈 Étude régulière n° {0}",
+"de": "📈 Regelmäßiges Studium Nr. {0}",
+"vi": "📈 Buổi học định kỳ số {0}",
+"id": "📈 Studi rutin ke-{0}",
+"ar": "📈 الدراسة الدورية رقم {0}",
+"zh-hant": "📈 定期學習 第{0}期"
+},
+"📚 독서 토론 {0}회": {
+"en": "📚 Book discussion #{0}",
+"ja": "📚 読書討論 第{0}回",
+"zh-hans": "📚 读书讨论 第{0}期",
+"fr": "📚 Club de lecture n° {0}",
+"de": "📚 Buchdiskussion Nr. {0}",
+"vi": "📚 Thảo luận sách số {0}",
+"id": "📚 Diskusi buku ke-{0}",
+"ar": "📚 نقاش الكتب رقم {0}",
+"zh-hant": "📚 讀書討論 第{0}期"
+},
+"📈 정기 스터디 {0}회 · {1}/{2}({w})": {
+"en": "📈 Regular study #{0} · {w} {1}/{2}",
+"ja": "📈 定期スタディ 第{0}回 · {1}/{2}({w})",
+"zh-hans": "📈 定期学习 第{0}期 · {1}/{2}（{w}）",
+"fr": "📈 Étude régulière n° {0} · {w} {2}/{1}",
+"de": "📈 Regelmäßiges Studium Nr. {0} · {w} {2}.{1}.",
+"vi": "📈 Buổi học định kỳ số {0} · {w} {2}/{1}",
+"id": "📈 Studi rutin ke-{0} · {w} {2}/{1}",
+"ar": "📈 الدراسة الدورية رقم {0} · {w} {2}/{1}",
+"zh-hant": "📈 定期學習 第{0}期 · {1}/{2}（{w}）"
+},
+"📚 독서 토론 {0}회 · {1}/{2}({w})": {
+"en": "📚 Book discussion #{0} · {w} {1}/{2}",
+"ja": "📚 読書討論 第{0}回 · {1}/{2}({w})",
+"zh-hans": "📚 读书讨论 第{0}期 · {1}/{2}（{w}）",
+"fr": "📚 Club de lecture n° {0} · {w} {2}/{1}",
+"de": "📚 Buchdiskussion Nr. {0} · {w} {2}.{1}.",
+"vi": "📚 Thảo luận sách số {0} · {w} {2}/{1}",
+"id": "📚 Diskusi buku ke-{0} · {w} {2}/{1}",
+"ar": "📚 نقاش الكتب رقم {0} · {w} {2}/{1}",
+"zh-hant": "📚 讀書討論 第{0}期 · {1}/{2}（{w}）"
+},
+"{0}월 {1}일({w})": {
+"en": "{w}, {0}/{1}",
+"ja": "{0}月{1}日({w})",
+"zh-hans": "{0}月{1}日（{w}）",
+"fr": "{w} {1}/{0}",
+"de": "{w}, {1}.{0}.",
+"vi": "{w}, {1}/{0}",
+"id": "{w}, {1}/{0}",
+"ar": "{w}، {1}/{0}",
+"zh-hant": "{0}月{1}日（{w}）"
+},
+"{0}월 {1}일({w}) 예정": {
+"en": "{w}, {0}/{1} · upcoming",
+"ja": "{0}月{1}日({w})予定",
+"zh-hans": "{0}月{1}日（{w}）预定",
+"fr": "{w} {1}/{0} · à venir",
+"de": "{w}, {1}.{0}. · geplant",
+"vi": "{w}, {1}/{0} · sắp diễn ra",
+"id": "{w}, {1}/{0} · mendatang",
+"ar": "{w}، {1}/{0} · قادم",
+"zh-hant": "{0}月{1}日（{w}）預定"
+},
+"{0}월 {1}일({w}) 완료": {
+"en": "{w}, {0}/{1} · done",
+"ja": "{0}月{1}日({w})完了",
+"zh-hans": "{0}月{1}日（{w}）已完成",
+"fr": "{w} {1}/{0} · terminé",
+"de": "{w}, {1}.{0}. · abgeschlossen",
+"vi": "{w}, {1}/{0} · đã xong",
+"id": "{w}, {1}/{0} · selesai",
+"ar": "{w}، {1}/{0} · مكتمل",
+"zh-hant": "{0}月{1}日（{w}）已完成"
+},
+"{0}월 {1}일({w}) · 베델회관 {2}층": {
+"en": "{w}, {0}/{1} · Bethel Hall, floor {2}",
+"ja": "{0}月{1}日({w}) · ベテル会館{2}階",
+"zh-hans": "{0}月{1}日（{w}） · 伯特利会馆{2}楼",
+"fr": "{w} {1}/{0} · Bethel Hall, {2}e étage",
+"de": "{w}, {1}.{0}. · Bethel-Halle, {2}. Stock",
+"vi": "{w}, {1}/{0} · Tòa Bethel tầng {2}",
+"id": "{w}, {1}/{0} · Gedung Bethel lantai {2}",
+"ar": "{w}، {1}/{0} · قاعة بيثيل، الطابق {2}",
+"zh-hant": "{0}月{1}日（{w}） · 伯特利會館{2}樓"
+},
+"{0}월 {1}일({w}) 오전 {2}시 · 베델회관 {3}층": {
+"en": "{w}, {0}/{1}, {2} a.m. · Bethel Hall, floor {3}",
+"ja": "{0}月{1}日({w}) 午前{2}時 · ベテル会館{3}階",
+"zh-hans": "{0}月{1}日（{w}）上午{2}点 · 伯特利会馆{3}楼",
+"fr": "{w} {1}/{0}, {2} h · Bethel Hall, {3}e étage",
+"de": "{w}, {1}.{0}., {2} Uhr · Bethel-Halle, {3}. Stock",
+"vi": "{w}, {1}/{0}, {2} giờ sáng · Tòa Bethel tầng {3}",
+"id": "{w}, {1}/{0}, pukul {2} pagi · Gedung Bethel lantai {3}",
+"ar": "{w}، {1}/{0}، الساعة {2} صباحًا · قاعة بيثيل، الطابق {3}",
+"zh-hant": "{0}月{1}日（{w}）上午{2}點 · 伯特利會館{3}樓"
+},
+"{0}년차": {
+"en": "Year {0}",
+"ja": "{0}年目",
+"zh-hans": "第{0}年",
+"fr": "Année {0}",
+"de": "Jahr {0}",
+"vi": "Năm thứ {0}",
+"id": "Tahun ke-{0}",
+"ar": "السنة {0}",
+"zh-hant": "第{0}年"
+},
+"{0}장": {
+"en": "{0} photos",
+"ja": "{0}枚",
+"zh-hans": "{0}张",
+"fr": "{0} photos",
+"de": "{0} Fotos",
+"vi": "{0} ảnh",
+"id": "{0} foto",
+"ar": "{0} صور",
+"zh-hant": "{0}張"
+},
+"{0}회": {
+"en": "#{0}",
+"ja": "第{0}回",
+"zh-hans": "第{0}期",
+"fr": "n° {0}",
+"de": "Nr. {0}",
+"vi": "Buổi {0}",
+"id": "Ke-{0}",
+"ar": "رقم {0}",
+"zh-hant": "第{0}期"
+},
+"{0}일선": {
+"en": "{0}-day MA",
+"ja": "{0}日線",
+"zh-hans": "{0}日均线",
+"fr": "MM {0} jours",
+"de": "{0}-Tage-Linie",
+"vi": "Đường {0} ngày",
+"id": "MA {0} hari",
+"ar": "متوسط {0} أيام",
+"zh-hant": "{0}日均線"
+},
+"D-{0} · 다음 스터디": {
+"en": "D-{0} · next study",
+"ja": "D-{0} · 次回スタディ",
+"zh-hans": "D-{0} · 下次学习",
+"fr": "J-{0} · prochaine étude",
+"de": "Noch {0} Tage · nächstes Studium",
+"vi": "D-{0} · buổi học tiếp theo",
+"id": "D-{0} · studi berikutnya",
+"ar": "بعد {0} أيام · الدراسة القادمة",
+"zh-hant": "D-{0} · 下次學習"
+},
+"FRED · 일별 원자료 보기": {
+"en": "FRED · view daily source data",
+"ja": "FRED · 日次の元データを見る",
+"zh-hans": "FRED · 查看每日原始数据",
+"fr": "FRED · voir les données journalières",
+"de": "FRED · tägliche Rohdaten ansehen",
+"vi": "FRED · xem dữ liệu gốc hằng ngày",
+"id": "FRED · lihat data harian asli",
+"ar": "FRED · عرض البيانات اليومية الأصلية",
+"zh-hant": "FRED · 檢視每日原始資料"
+},
+"FRED · 일별 종가 원자료 보기": {
+"en": "FRED · view daily closing data",
+"ja": "FRED · 日次終値の元データを見る",
+"zh-hans": "FRED · 查看每日收盘原始数据",
+"fr": "FRED · voir les clôtures journalières",
+"de": "FRED · tägliche Schlusskurse ansehen",
+"vi": "FRED · xem dữ liệu giá đóng cửa hằng ngày",
+"id": "FRED · lihat data penutupan harian",
+"ar": "FRED · عرض بيانات الإغلاق اليومية",
+"zh-hant": "FRED · 檢視每日收盤原始資料"
+},
+"연준 기준금리 이력": {
+"en": "Fed funds rate history",
+"ja": "FRB政策金利の推移",
+"zh-hans": "美联储基准利率历史",
+"fr": "Historique du taux directeur de la Fed",
+"de": "Verlauf des Fed-Leitzinses",
+"vi": "Lịch sử lãi suất cơ bản Fed",
+"id": "Riwayat suku bunga acuan The Fed",
+"ar": "تاريخ سعر الفائدة الفيدرالي",
+"zh-hant": "美聯儲基準利率歷史"
+},
+"☕ 커피 · 와이파이 · 사무실 이용 모두 무료": {
+"en": "☕ Coffee, Wi-Fi and office use all free",
+"ja": "☕ コーヒー・Wi-Fi・オフィス利用すべて無料",
+"zh-hans": "☕ 咖啡、Wi-Fi、办公室使用全部免费",
+"fr": "☕ Café, Wi-Fi et bureau gratuits",
+"de": "☕ Kaffee, WLAN und Büronutzung kostenlos",
+"vi": "☕ Cà phê, Wi-Fi, văn phòng đều miễn phí",
+"id": "☕ Kopi, Wi-Fi dan ruang kantor gratis",
+"ar": "☕ القهوة والواي فاي واستخدام المكتب مجانًا",
+"zh-hant": "☕ 咖啡、Wi-Fi、辦公室使用全部免費"
+},
+"👥 카카오톡 오픈채팅 {0}명+ · 참가비 무료 · 교육 목적 그룹 스터디": {
+"en": "👥 KakaoTalk open chat {0}+ members · free to join · educational group study",
+"ja": "👥 カカオトーク・オープンチャット{0}名以上 · 参加無料 · 教育目的のグループスタディ",
+"zh-hans": "👥 KakaoTalk开放聊天 {0}人以上 · 免费参加 · 教育目的的小组学习",
+"fr": "👥 Chat ouvert KakaoTalk {0}+ membres · participation gratuite · étude de groupe éducative",
+"de": "👥 KakaoTalk-Chat mit {0}+ Mitgliedern · Teilnahme kostenlos · Lern-Gruppenstudium",
+"vi": "👥 Nhóm chat mở KakaoTalk {0}+ thành viên · miễn phí tham gia · học nhóm vì mục đích giáo dục",
+"id": "👥 Obrolan terbuka KakaoTalk {0}+ anggota · gratis · studi kelompok edukatif",
+"ar": "👥 دردشة KakaoTalk المفتوحة +{0} عضو · المشاركة مجانية · دراسة جماعية تعليمية",
+"zh-hant": "👥 KakaoTalk開放聊天 {0}人以上 · 免費參加 · 教育目的的小組學習"
+},
+"📐 TRL 추세 판단 기준": {
+"en": "📐 TRL trend rules",
+"ja": "📐 TRLのトレンド判断基準",
+"zh-hans": "📐 TRL趋势判断标准",
+"fr": "📐 Critères de tendance TRL",
+"de": "📐 TRL-Trendkriterien",
+"vi": "📐 Tiêu chí xu hướng TRL",
+"id": "📐 Kriteria tren TRL",
+"ar": "📐 معايير الاتجاه في TRL",
+"zh-hant": "📐 TRL趨勢判斷標準"
+},
+"📅 다음 주 미국 지표": {
+"en": "📅 Next week’s U.S. data",
+"ja": "📅 来週の米国指標",
+"zh-hans": "📅 下周美国经济指标",
+"fr": "📅 Indicateurs US de la semaine prochaine",
+"de": "📅 US-Daten nächste Woche",
+"vi": "📅 Chỉ số Mỹ tuần tới",
+"id": "📅 Data AS pekan depan",
+"ar": "📅 بيانات أمريكية الأسبوع المقبل",
+"zh-hant": "📅 下週美國經濟指標"
+},
+"양재시민의숲역 베델회관 {0}층": {
+"en": "Bethel Hall, floor {0}, Yangjae Citizen’s Forest Station",
+"ja": "良才市民の森駅 ベテル会館{0}階",
+"zh-hans": "良才市民之林站 伯特利会馆{0}楼",
+"fr": "Bethel Hall, {0}e étage, station Yangjae Citizen’s Forest",
+"de": "Bethel-Halle, {0}. Stock, Station Yangjae Citizen’s Forest",
+"vi": "Tòa Bethel tầng {0}, ga Yangjae Citizen’s Forest",
+"id": "Gedung Bethel lantai {0}, Stasiun Yangjae Citizen’s Forest",
+"ar": "قاعة بيثيل، الطابق {0}، محطة Yangjae Citizen’s Forest",
+"zh-hant": "良才市民之林站 伯特利會館{0}樓"
+},
+"매월 둘째 주 토요일 오전 {0}시 · 지난 주제 연결 복습 → 본 주제 강의 → 실차트 적용 → 케이스 발표 및 Q&A": {
+"en": "Second Saturday of each month, {0} a.m. · review of last topic → main lecture → live chart practice → case presentations and Q&A",
+"ja": "毎月第2土曜日 午前{0}時 · 前回の復習 → 本題の講義 → 実チャートで実践 → ケース発表とQ&A",
+"zh-hans": "每月第二个周六上午{0}点 · 复习上期主题 → 本期讲解 → 实盘图表应用 → 案例发表与问答",
+"fr": "Deuxième samedi du mois, {0} h · révision du dernier thème → cours principal → mise en pratique sur graphiques réels → présentations de cas et questions",
+"de": "Zweiter Samstag im Monat, {0} Uhr · Wiederholung → Hauptthema → Anwendung an echten Charts → Fallvorstellungen und Fragen",
+"vi": "Thứ Bảy tuần thứ hai mỗi tháng, {0} giờ sáng · ôn chủ đề trước → bài giảng chính → áp dụng biểu đồ thực → trình bày tình huống và hỏi đáp",
+"id": "Sabtu kedua tiap bulan, pukul {0} pagi · ulas topik lalu → materi utama → praktik grafik nyata → presentasi kasus dan tanya jawab",
+"ar": "السبت الثاني من كل شهر، الساعة {0} صباحًا · مراجعة الموضوع السابق ← المحاضرة الرئيسية ← تطبيق على رسوم حقيقية ← عرض الحالات وأسئلة وأجوبة",
+"zh-hant": "每月第二個週六上午{0}點 · 複習上期主題 → 本期講解 → 實盤圖表應用 → 案例發表與問答"
+},
+"추세추종 정기 스터디 · 매월 둘째 주 토요일 오전 {0}시": {
+"en": "Trend-following study · second Saturday of each month, {0} a.m.",
+"ja": "トレンドフォロー定期スタディ · 毎月第2土曜日 午前{0}時",
+"zh-hans": "趋势跟踪定期学习 · 每月第二个周六上午{0}点",
+"fr": "Étude suivi de tendance · deuxième samedi du mois, {0} h",
+"de": "Trendfolge-Studium · zweiter Samstag im Monat, {0} Uhr",
+"vi": "Học theo xu hướng định kỳ · thứ Bảy tuần thứ hai mỗi tháng, {0} giờ sáng",
+"id": "Studi rutin mengikuti tren · Sabtu kedua tiap bulan, pukul {0} pagi",
+"ar": "دراسة تتبّع الاتجاه · السبت الثاني من كل شهر، الساعة {0} صباحًا",
+"zh-hant": "趨勢跟蹤定期學習 · 每月第二個週六上午{0}點"
+},
+"성장주 발굴 독서 토론 · 매월 마지막 주 월요일 오전 {0}시": {
+"en": "Growth-stock book discussion · last Monday of each month, {0} a.m.",
+"ja": "成長株発掘の読書討論 · 毎月最終月曜日 午前{0}時",
+"zh-hans": "成长股发掘读书讨论 · 每月最后一个周一上午{0}点",
+"fr": "Club de lecture valeurs de croissance · dernier lundi du mois, {0} h",
+"de": "Buchdiskussion Wachstumsaktien · letzter Montag im Monat, {0} Uhr",
+"vi": "Thảo luận sách tìm cổ phiếu tăng trưởng · thứ Hai cuối tháng, {0} giờ sáng",
+"id": "Diskusi buku saham bertumbuh · Senin terakhir tiap bulan, pukul {0} pagi",
+"ar": "نقاش كتب أسهم النمو · آخر يوم اثنين من كل شهر، الساعة {0} صباحًا",
+"zh-hant": "成長股發掘讀書討論 · 每月最後一個週一上午{0}點"
+},
+"{0}/{1} 정리 · 시각은 한국 기준": {
+"en": "Updated {0}/{1} · times in Korea time",
+"ja": "{0}/{1}まとめ · 時刻は韓国時間",
+"zh-hans": "{0}/{1}整理 · 时间为韩国时间",
+"fr": "Mise à jour {1}/{0} · heures de Corée",
+"de": "Stand {1}.{0}. · Zeiten in koreanischer Zeit",
+"vi": "Cập nhật {1}/{0} · giờ Hàn Quốc",
+"id": "Diperbarui {1}/{0} · waktu Korea",
+"ar": "تحديث {1}/{0} · الأوقات بتوقيت كوريا",
+"zh-hant": "{0}/{1}整理 · 時間為韓國時間"
+},
+"{0}/{1} 기준 정리 · 교육용 관찰 기준": {
+"en": "As of {0}/{1} · educational observation rules",
+"ja": "{0}/{1}時点 · 教育用の観察基準",
+"zh-hans": "截至{0}/{1} · 教育用观察标准",
+"fr": "Au {1}/{0} · critères d’observation pédagogiques",
+"de": "Stand {1}.{0}. · Beobachtungskriterien zu Lernzwecken",
+"vi": "Tính đến {1}/{0} · tiêu chí quan sát cho mục đích giáo dục",
+"id": "Per {1}/{0} · kriteria pengamatan edukatif",
+"ar": "حتى {1}/{0} · معايير ملاحظة تعليمية",
+"zh-hant": "截至{0}/{1} · 教育用觀察標準"
+},
+"{0}/{1} 주말 · 한국 종가 + {2}시간 시세": {
+"en": "{0}/{1} weekend · Korea close + {2}-hour quotes",
+"ja": "{0}/{1} 週末 · 韓国終値+{2}時間相場",
+"zh-hans": "{0}/{1} 周末 · 韩国收盘价+{2}小时行情",
+"fr": "Week-end du {1}/{0} · clôture Corée + cours {2} h",
+"de": "Wochenende {1}.{0}. · Korea-Schluss + {2}-Stunden-Kurse",
+"vi": "Cuối tuần {1}/{0} · giá đóng cửa Hàn Quốc + giá {2} giờ",
+"id": "Akhir pekan {1}/{0} · penutupan Korea + harga {2} jam",
+"ar": "عطلة {1}/{0} · إغلاق كوريا + أسعار {2} ساعة",
+"zh-hant": "{0}/{1} 週末 · 韓國收盤價+{2}小時行情"
+},
+"가치 투자 성장 스토리": {
+"en": "Value investing growth story",
+"ja": "バリュー投資の成長ストーリー",
+"zh-hans": "价值投资成长故事",
+"fr": "Parcours en investissement value",
+"de": "Value-Investing-Wachstumsgeschichte",
+"vi": "Hành trình đầu tư giá trị",
+"id": "Kisah perjalanan investasi nilai",
+"ar": "قصة النمو في الاستثمار القيمي",
+"zh-hant": "價值投資成長故事"
+},
+"📒 가치 투자 성장 스토리": {
+"en": "📒 Value investing growth story",
+"ja": "📒 バリュー投資の成長ストーリー",
+"zh-hans": "📒 价值投资成长故事",
+"fr": "📒 Parcours en investissement value",
+"de": "📒 Value-Investing-Wachstumsgeschichte",
+"vi": "📒 Hành trình đầu tư giá trị",
+"id": "📒 Kisah perjalanan investasi nilai",
+"ar": "📒 قصة النمو في الاستثمار القيمي",
+"zh-hant": "📒 價值投資成長故事"
+},
+"마지막 기록 {0}년 {1}월 {2}일({w})": {
+"en": "Last record: {w}, {1}/{2}/{0}",
+"ja": "最終記録 {0}年{1}月{2}日({w})",
+"zh-hans": "最后记录 {0}年{1}月{2}日（{w}）",
+"fr": "Dernier compte rendu : {w} {2}/{1}/{0}",
+"de": "Letzter Eintrag: {w}, {2}.{1}.{0}",
+"vi": "Ghi chép gần nhất: {w}, {2}/{1}/{0}",
+"id": "Catatan terakhir: {w}, {2}/{1}/{0}",
+"ar": "آخر سجل: {w}، {2}/{1}/{0}",
+"zh-hant": "最後記錄 {0}年{1}月{2}日（{w}）"
+},
+"🅿️ 토·일 무료 / 평일 {0}~{1} 최초 {2}분 무료, 이후 {3}분당 {4}원 · 평일 이용 시 {5}층 주차장이 만차면 인근 공영주차장 이용 가능": {
+"en": "🅿️ Free on weekends / weekdays {0}–{1}: first {2} min free, then ₩{4} per {3} min · If the floor-{5} lot is full on weekdays, use nearby public parking",
+"ja": "🅿️ 土日無料 / 平日{0}〜{1} 最初の{2}分無料、以降{3}分ごとに{4}ウォン · 平日に{5}階駐車場が満車の場合は近くの公営駐車場を利用可",
+"zh-hans": "🅿️ 周六日免费 / 工作日{0}~{1} 前{2}分钟免费，之后每{3}分钟{4}韩元 · 工作日{5}楼停车场满时可用附近公共停车场",
+"fr": "🅿️ Gratuit le week-end / en semaine {0}–{1} : {2} premières minutes gratuites, puis {4} ₩ par {3} min · Si le parking du niveau {5} est plein en semaine, parkings publics à proximité",
+"de": "🅿️ Am Wochenende kostenlos / werktags {0}–{1}: erste {2} Min. frei, danach {4} ₩ pro {3} Min. · Ist der Parkplatz im {5}. Stock werktags voll, öffentliche Parkplätze in der Nähe nutzen",
+"vi": "🅿️ Thứ Bảy, Chủ Nhật miễn phí / ngày thường {0}–{1} miễn phí {2} phút đầu, sau đó {4} won mỗi {3} phút · Ngày thường nếu bãi tầng {5} hết chỗ có thể dùng bãi công cộng gần đó",
+"id": "🅿️ Gratis Sabtu–Minggu / hari kerja {0}–{1} gratis {2} menit pertama, lalu {4} won per {3} menit · Jika parkir lantai {5} penuh di hari kerja, gunakan parkir umum terdekat",
+"ar": "🅿️ مجاني السبت والأحد / أيام الأسبوع {0}–{1}: أول {2} دقيقة مجانًا ثم {4} وون لكل {3} دقيقة · إن امتلأ موقف الطابق {5} أيام الأسبوع يمكن استخدام المواقف العامة القريبة",
+"zh-hant": "🅿️ 週六日免費 / 工作日{0}~{1} 前{2}分鐘免費，之後每{3}分鐘{4}韓元 · 工作日{5}樓停車場滿時可用附近公共停車場"
 }
 };
-window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun."}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar."}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer."}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu."}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven."}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam."}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim."}};
+window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

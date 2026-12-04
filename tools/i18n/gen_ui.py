@@ -1,3 +1,4 @@
+# ⚠ 12/4 주의: i18n-ui.js 에는 이 생성기에 없는 항목(de·vi·id·ar, 추가 문구)이 있다 — 다시 생성하면 지워진다. 새 문구는 i18n-ui.js 에 직접 넣는다.
 # 사용: python tools/i18n/gen_ui.py  (ui_dict.py 를 고친 뒤 i18n-ui.js 를 다시 만든다 · pip install opencc-python-reimplemented)
 import json, opencc, re, sys, importlib
 sys.path.insert(0,str(__import__("pathlib").Path(__file__).resolve().parent)); import ui_dict

@@ -1,6 +1,6 @@
 """고정 문구 번역표(i18n-ui.js) 점검 — 2026-11-21 운영자: '한 글자도 빠짐없이, 중국어·일본어 등도 모두'.
 
-1) 표의 모든 문구에 6개 화면 언어(en·ja·zh-hans·zh-hant·fr) 번역이 있고, 숫자 자리표 {0}…·요일 {w}가 원문과 같은지
+1) 표의 모든 문구에 10개 화면 언어(en·ja·zh-hans·zh-hant·fr·de·vi·id·ar) 번역이 있고, 숫자 자리표 {0}…·요일 {w}가 원문과 같은지
 2) index.html·study.html 에 직접 쓴 한국어 문구(스크립트·translate=no 밖)가 모두 표에 있는지
    → 새 문구를 HTML 에 넣고 번역을 안 넣으면 이 테스트가 깨진다. 화면에서 동적으로 만드는 문구는 tests/browser_i18n_check.py 가 본다.
 """
@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LANGS = ("en", "ja", "zh-hans", "zh-hant", "fr")
+LANGS = ("en", "ja", "zh-hans", "zh-hant", "fr", "de", "vi", "id", "ar")   # 12/5 운영자: 메뉴 10개 언어 모두 고정 번역
 NUMBER = re.compile(r"\d+(?:[.,:]\d+)*")
 HANGUL = re.compile(r"[가-힣]")
 
