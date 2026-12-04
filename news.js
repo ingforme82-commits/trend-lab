@@ -1185,6 +1185,49 @@
     return {res: pick(ph, 2, true), sup: pick(pl, 3, false), top: Math.max(...rows.slice(from).map((r) => r[2]))};
   }
   const CH_HIDE = new Set(["YM=F", "229200", "^SOX"]);
+  function antSessionPrices(it, cc) {
+    const ny = new Intl.DateTimeFormat("sv-SE", {timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"});
+    const nyClock = new Intl.DateTimeFormat("en-GB", {timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hourCycle: "h23"});
+    const bars = (it.bars || []).filter((bar) => Number.isFinite(bar[0]) && bar[0] > 0 &&
+      Number.isFinite(bar[4]) && bar[4] > 0 && ["reg", "pre", "post"].includes(bar[5])).sort((a, b) => a[0] - b[0]);
+    const latest = bars.at(-1);
+    const extended = bars.findLast((bar) => bar[5] !== "reg");
+    const closeFor = (bar) => {
+      const day = ny.format(bar[0]);
+      const includeToday = bar[5] === "post";
+      const inScope = (at) => includeToday ? ny.format(at) === day : ny.format(at) < day;
+      const regular = bars.findLast((row) => row[5] === "reg" && inScope(row[0]));
+      const official = Number.isFinite(it.source_at) && it.source_at > 0 && Number.isFinite(it.px) && it.px > 0 &&
+        inScope(it.source_at) && nyClock.format(it.source_at) >= "16:00" &&
+        (!regular || ny.format(it.source_at) >= ny.format(regular[0]));
+      return official ? {px: it.px, at: it.source_at, source: "Yahoo Finance"} :
+        regular ? {px: regular[4], at: regular[0], source: regular[6] || "Yahoo Finance", interval: true} : null;
+    };
+    const finished = latest?.[5] === "reg" && it.source_at > 0 &&
+      ny.format(it.source_at) === ny.format(latest[0]) && nyClock.format(it.source_at) >= "16:00";
+    const close = latest ? closeFor(finished ? [...latest.slice(0, 5), "post"] : latest) : null;
+    const base = extended ? closeFor(extended) : null;
+    const stamp = (at) => `${kstDay(at).slice(5).replace("-", "/")} ${hm(at)} KST`;
+    const amount = (px, ref) => {
+      if (!(ref > 0)) return "";
+      const pct = (px / ref - 1) * 100;
+      return `<b class="${cls(pct)}">${pct > 0 ? "+" : ""}${pct.toFixed(2)}%</b>`;
+    };
+    const cell = (kind, label, price, change, meta, basis = "") => `<div class="cx ${kind}"><span class="cx-l">${label}</span>
+      <strong class="cx-v">${price > 0 ? chFmt(cc, price) : "—"}</strong>${change}
+      <span class="cx-s">${meta}</span>${basis ? `<span class="cx-s">${basis}</span>` : ""}</div>`;
+    const regular = cell("cx-cls", close?.interval ? "정규장 마지막 5분봉" : "정규장 종가", close?.px,
+      amount(close?.px, close && !close.interval && close.at === it.source_at ? it.prev_close : null),
+      close ? `${ny.format(close.at)} 뉴욕 거래일 · ${esc(close.source)}` : "정규장 종가 확인 중");
+    const after = cell("cx-ext", extended ? `시간외 · ${extended[5] === "post" ? "애프터마켓" : "프리마켓"}` : "시간외",
+      extended?.[4], extended && base ? amount(extended[4], base.px) : "",
+      extended ? `마지막 기록 ${stamp(extended[0])} · ${esc(extended[6] || "Yahoo Finance")}` : "시간외 기록 없음",
+      extended ? (base ? `${ny.format(base.at).slice(5).replace("-", "/")} ${base.interval ? "정규장 마지막 5분봉" : "정규장 종가"} ${chFmt(cc, base.px)} 대비`
+        : "같은 세션 기준 종가 확인 중") : "");
+    const live = latest?.[5] === "reg" && !finished ? cell("cx-live", "정규장 · 마지막 5분봉", latest[4],
+      close ? amount(latest[4], close.px) : "", `${stamp(latest[0])} · ${esc(latest[6] || "Yahoo Finance")}`) : "";
+    return `<div class="cx-row ch-ant-prices">${regular}${after}${live}</div>`;
+  }
   // 11/20 운영자 "이제 대장이 ANT와 엔비디아": 상장 초기 종목의 5분봉 종가 흐름
   function chIpoCard(it, cc) {
     const bars = (it.bars || []).filter((row) => row.length >= 5 && row[0] % 300000 === 0 && row.slice(0, 5).every(Number.isFinite));
@@ -1219,7 +1262,8 @@
     const refLine = refs.length && px > 0 ? `<p class="ch-lv">${refs.map(([name, v]) => `<span>${name} <b>${chFmt(cc, v)}</b> <small>${px >= v ? "+" : "−"}${Math.abs((px / v - 1) * 100).toFixed(1)}%</small></span>`).join("")}</p>` : "";
     const last = bars.at(-1);
     let summary = "";
-    if (last) {
+    if (it.code === "ANT") summary = antSessionPrices(it, cc);
+    else if (last) {
       const session = last[5] || "reg";
       const et = new Intl.DateTimeFormat("en-CA", {
         timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
@@ -1240,8 +1284,8 @@
     //  단계 판정 전이면 회색(wk). 채널·추세선은 일봉이 chan_min(20)개 모이면 서버가 채널 카드로 자동 전환 — 그 전엔 안내만.
     const tone = it.stage ? ["", "s1", "s2", "up"][it.stage] : "wk";
     return `<article class="ch-card ch-ipo${it.stage ? " t-" + tone : ""}" data-viewport-key="channel:${esc(it.code)}">
-      <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b></div>${summary}${refLine}${chIpoDaily(it, cc)}
-      ${graph}
+      <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b></div>${summary}${refLine}${it.code === "ANT" ? '<p class="ch-ant-chart-label">정규장 일봉</p>' : ""}${chIpoDaily(it, cc)}
+      ${it.code === "ANT" ? '<p class="ch-ant-chart-label">정규장·시간외 5분봉 <small>음영은 시간외</small></p>' : ""}${graph}
       ${last && it.code !== "ANT" ? `<p class="fine">마지막 봉 · ${sessions[last[5]] || "정규장"} · ${kstDay(last[0]).slice(5)} ${hm(last[0])} · ${chFmt(cc, last[4])} · ${esc(last[6] || "Yahoo Finance")}</p>` : ""}</article>`;
   }
   // 상장 초기 종목 일봉(상장일부터 전부): 캔들 · 5일선(5개부터) · 공모가 · 현재가 · 오늘 봉 단계 표시. 채널·추세선은 그리지 않음.
@@ -1249,7 +1293,7 @@
     const rows = (it.rows || []).filter((r) => r.length >= 5 && r.slice(1, 5).every(Number.isFinite));
     if (!rows.length) return '<p class="fine">일봉 대기</p>';
     const n = rows.length, W = 640, H = 200, M = {l: 6, r: 74, t: 12, b: 20};
-    const px = it.px > 0 ? it.px : rows[n - 1][4];
+    const px = it.code !== "ANT" && it.px > 0 ? it.px : rows[n - 1][4];
     const ma = rows.map((_, i) => i >= 4 ? rows.slice(i - 4, i + 1).reduce((a, r) => a + r[4], 0) / 5 : null);
     const vals = [...rows.flatMap((r) => [r[2], r[3]]), it.ipo_px, px].filter((v) => v > 0);
     const hi = Math.max(...vals), lo = Math.min(...vals), pad = (hi - lo) * 0.08 || 1;

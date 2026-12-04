@@ -1340,3 +1340,13 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 .ch-base-low{fill:#0f8a7e}
 .ch-base-high{fill:#b7791f}
 .ch-base-price{fill:var(--navy);stroke:var(--bg);stroke-width:1.5}
+
+
+.ch-ant-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.ch-ant-prices>.cx{padding:8px 10px;gap:3px;line-height:1.35}
+.ch-ant-prices .cx-l{font-size:12px;word-break:keep-all}
+.ch-ant-prices .cx-v{font-size:clamp(17px,4.6vw,23px);white-space:nowrap}
+.ch-ant-prices .cx-s{overflow-wrap:anywhere}
+.ch-ant-prices>.cx-live{grid-column:1/-1}
+.ch-ant-chart-label{margin:9px 0 0;font-size:12px;font-weight:700;color:var(--sub)}
+.ch-ant-chart-label small{margin-left:6px;font-weight:400}
