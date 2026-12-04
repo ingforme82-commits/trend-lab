@@ -2683,6 +2683,83 @@ window.TRL_UI = {
 "zh-hans": "安装应用",
 "zh-hant": "安裝應用",
 "fr": "Installer l’app"
+},
+"추세": {
+"en": "Trend",
+"ja": "トレンド",
+"zh-hans": "趋势",
+"zh-hant": "趨勢",
+"fr": "Tendance"
+},
+"추세 흐름": {
+"en": "Trend flow",
+"ja": "トレンドの流れ",
+"zh-hans": "趋势走向",
+"zh-hant": "趨勢走向",
+"fr": "Dynamique de tendance"
+},
+"📐 추세 흐름": {
+"en": "📐 Trend flow",
+"ja": "📐 トレンドの流れ",
+"zh-hans": "📐 趋势走向",
+"zh-hant": "📐 趨勢走向",
+"fr": "📐 Dynamique de tendance"
+},
+"속보/지수": {
+"en": "News/Indices",
+"ja": "速報/指数",
+"zh-hans": "快讯/指数",
+"zh-hant": "快訊/指數",
+"fr": "Flash/Indices"
+},
+"속보를 불러오지 못했습니다.": {
+"en": "Could not load breaking news.",
+"ja": "速報を読み込めませんでした。",
+"zh-hans": "无法加载快讯。",
+"zh-hant": "無法載入快訊。",
+"fr": "Impossible de charger les flashs."
+},
+"종합시세": {
+"en": "Market overview",
+"ja": "総合相場",
+"zh-hans": "综合行情",
+"zh-hant": "綜合行情",
+"fr": "Vue d’ensemble du marché"
+},
+"국내 투자자별 순매수": {
+"en": "Korea net buying by investor type",
+"ja": "国内投資家別の純買い",
+"zh-hans": "韩国按投资者类别净买入",
+"zh-hant": "韓國按投資者類別淨買入",
+"fr": "Achats nets par type d’investisseur (Corée)"
+},
+"미국 국채 장단기 금리차": {
+"en": "US Treasury yield spread (long–short)",
+"ja": "米国債の長短金利差",
+"zh-hans": "美国国债长短期利差",
+"zh-hant": "美國國債長短期利差",
+"fr": "Écart de taux long-court des bons du Trésor US"
+},
+"현지 거래일 · 시세 기준 시각은 한국시간": {
+"en": "Local trading day · quote times in Korea time (KST)",
+"ja": "現地の取引日 · 相場の基準時刻は韓国時間",
+"zh-hans": "当地交易日 · 行情时间为韩国时间",
+"zh-hant": "當地交易日 · 行情時間為韓國時間",
+"fr": "Jour de bourse local · heures de cotation en heure de Corée"
+},
+"트렌드 리서치 랩 그룹 스터디": {
+"en": "Trend Research Lab group study",
+"ja": "トレンドリサーチラボ グループスタディ",
+"zh-hans": "趋势研究实验室小组学习",
+"zh-hant": "趨勢研究實驗室小組學習",
+"fr": "Étude de groupe Trend Research Lab"
+},
+"정기 차트 스터디와 독서 토론": {
+"en": "Regular chart study and book discussion",
+"ja": "定期チャートスタディと読書討論",
+"zh-hans": "定期图表学习与读书讨论",
+"zh-hant": "定期圖表學習與讀書討論",
+"fr": "Étude de graphiques régulière et club de lecture"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun."}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar."}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer."}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu."}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven."}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam."}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim."}};

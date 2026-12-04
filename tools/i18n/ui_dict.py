@@ -302,3 +302,16 @@ UI += [
 UI += [
 ("돌파 확인 = 종가가 상단선 +{0}% 위이면서 {1}일선 위","Breakout confirmed = close at least {0}% above the upper line and above the {1}-day MA","ブレイク確認＝終値が上限線より+{0}%以上かつ{1}日線より上","突破确认 = 收盘价高于上沿线+{0}%且高于{1}日均线","Cassure confirmée = clôture au moins {0} % au-dessus de la ligne haute et au-dessus de la MM {1} jours"),
 ]
+UI += [   # 12/4 운영자 "진행": index.html 새 문구 11개(tests/test_i18n_ui 실패분)
+("추세","Trend","トレンド","趋势","Tendance"),
+("추세 흐름","Trend flow","トレンドの流れ","趋势走向","Dynamique de tendance"),
+("📐 추세 흐름","📐 Trend flow","📐 トレンドの流れ","📐 趋势走向","📐 Dynamique de tendance"),
+("속보/지수","News/Indices","速報/指数","快讯/指数","Flash/Indices"),
+("속보를 불러오지 못했습니다.","Could not load breaking news.","速報を読み込めませんでした。","无法加载快讯。","Impossible de charger les flashs."),
+("종합시세","Market overview","総合相場","综合行情","Vue d’ensemble du marché"),
+("국내 투자자별 순매수","Korea net buying by investor type","国内投資家別の純買い","韩国按投资者类别净买入","Achats nets par type d’investisseur (Corée)"),
+("미국 국채 장단기 금리차","US Treasury yield spread (long–short)","米国債の長短金利差","美国国债长短期利差","Écart de taux long-court des bons du Trésor US"),
+("현지 거래일 · 시세 기준 시각은 한국시간","Local trading day · quote times in Korea time (KST)","現地の取引日 · 相場の基準時刻は韓国時間","当地交易日 · 行情时间为韩国时间","Jour de bourse local · heures de cotation en heure de Corée"),
+("트렌드 리서치 랩 그룹 스터디","Trend Research Lab group study","トレンドリサーチラボ グループスタディ","趋势研究实验室小组学习","Étude de groupe Trend Research Lab"),
+("정기 차트 스터디와 독서 토론","Regular chart study and book discussion","定期チャートスタディと読書討論","定期图表学习与读书讨论","Étude de graphiques régulière et club de lecture"),
+]
