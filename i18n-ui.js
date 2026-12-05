@@ -11777,6 +11777,42 @@ window.TRL_UI = {
 "id": "Catatan belajar pribadi operator dari studi investasi nilai di Telegram yang diikutinya sejak {1}/{0}, diurutkan menurut tanggal berfoto. Wajah peserta selain operator disamarkan.",
 "ar": "ملاحظات دراسة شخصية للمشرف من مجموعة دراسة الاستثمار القيمي على تيليغرام التي يشارك فيها منذ {1}/{0}، مرتبة حسب تواريخ الصور. وُشّحت وجوه المشاركين باستثناء المشرف.",
 "zh-hant": "這是運營者自{0}年{1}月起參加的Telegram價值投資學習小組的個人學習記錄，按有照片的日期整理。除運營者外，參與者面部均已打碼。"
+},
+"눌러서 전체 보기": {
+"_mt": 1,
+"en": "Tap to see all",
+"ja": "押して全体を見る",
+"zh-hans": "点按即可查看全部",
+"zh-hant": "點按即可檢視全部",
+"fr": "Appuyez pour tout voir",
+"de": "Tippen Sie, um alle anzuzeigen",
+"vi": "Nhấn để xem tất cả",
+"id": "Ketuk untuk melihat semuanya",
+"ar": "انقر لرؤية الكل"
+},
+"바이오": {
+"_mt": 1,
+"en": "bio",
+"ja": "バイオ",
+"zh-hans": "生物",
+"zh-hant": "生物",
+"fr": "biographie",
+"de": "Bio",
+"vi": "sinh học",
+"id": "bio",
+"ar": "bio"
+},
+"코인": {
+"_mt": 1,
+"en": "coin",
+"ja": "コイン",
+"zh-hans": "硬币",
+"zh-hant": "硬幣",
+"fr": "pièce de monnaie",
+"de": "Münze",
+"vi": "đồng xu",
+"id": "koin",
+"ar": "عملة"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
