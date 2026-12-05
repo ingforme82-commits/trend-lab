@@ -12856,6 +12856,42 @@ window.TRL_UI = {
 "vi": "Telegram",
 "id": "Telegram",
 "ar": "تيليجرام"
+},
+"김치터미널 · ✔ 복수 출처": {
+"_mt": 1,
+"en": "Kimchi Terminal · ✔ Multiple sources",
+"ja": "キムチターミナル・✔復讐ソース",
+"zh-hans": "泡菜终端 · ✔ 多种来源",
+"zh-hant": "泡菜終端 · ✔ 多種來源",
+"fr": "Kimchi Terminal · ✔ Sources multiples",
+"de": "Kimchi-Terminal · ✔ Mehrere Quellen",
+"vi": "Trạm Kimchi · ✔ Nhiều nguồn",
+"id": "Terminal Kimchi · ✔ Berbagai sumber",
+"ar": "محطة الكيمتشي · ✔ مصادر متعددة"
+},
+"속보 이란의 아라그치(Araghchi)는 미국의 전쟁 목표가 실패했다고 말하고 협상된 해결책을 촉구합니다": {
+"_mt": 1,
+"en": "BREAKING NEWS Iran's Araghchi says US war goals have failed and calls for negotiated solution",
+"ja": "速報イランのアラグチは、アメリカの戦争目標が失敗したと話し、交渉された解決策を促します",
+"zh-hans": "突发新闻伊朗阿拉格奇表示美国的战争目标已经失败并呼吁通过谈判解决问题",
+"zh-hant": "突發新聞伊朗阿拉格奇表示美國的戰爭目標已經失敗並呼籲透過談判解決問題",
+"fr": "DERNIÈRES NOUVELLES L'Iranien Araghchi déclare que les objectifs de guerre américains ont échoué et appelle à une solution négociée",
+"de": "AKTUELLE NACHRICHTEN Der Iraner Araghchi sagt, die Kriegsziele der USA seien gescheitert und fordert eine Verhandlungslösung",
+"vi": "TIN TỨC Araghchi của Iran nói rằng các mục tiêu chiến tranh của Mỹ đã thất bại và kêu gọi giải pháp thương lượng",
+"id": "BREAKING NEWS Araghchi dari Iran mengatakan tujuan perang AS telah gagal dan menyerukan solusi yang dinegosiasikan",
+"ar": "عاجل عراقجي يقول إن أهداف الحرب الأمريكية قد فشلت ويدعو إلى حل تفاوضي"
+},
+"알자지라": {
+"_mt": 1,
+"en": "aljazeera",
+"ja": "アルザジラ",
+"zh-hans": "半岛电视台",
+"zh-hant": "半島電視臺",
+"fr": "aljazeera",
+"de": "aljazeera",
+"vi": "aljazeera",
+"id": "aljazeera",
+"ar": "الجزيرة"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
