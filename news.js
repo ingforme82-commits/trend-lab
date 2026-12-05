@@ -1761,7 +1761,7 @@
     const rows = it.rows || [], last = rows.at(-1);
     if (!resistance || !(last?.[1] > 0 && it.px < last[1])) return null;
     const prevRows = rows.slice(0, -1), closes = chCl(it).slice(-6, -1);
-    const prev = it.intraday?.day === it.day ? it.intraday.stage_base : 0;
+    const prev = it.intraday && it.intraday.day === it.day ? it.intraday.stage_base || 0 : 0;
     const base = prev || chStage({...it, rows: prevRows, px: closes.at(-1),
       up_now: it.up_now - (it.su || 0), ma5: closes.reduce((a, b) => a + b, 0) / 5}).stage;
     if (base <= 1) return null;

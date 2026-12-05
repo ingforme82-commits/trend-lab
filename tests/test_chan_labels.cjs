@@ -68,8 +68,9 @@ function mk({prev = 100, o = 100, h, l = 95, px, ...rest}) {
 }
 const CASES = [
   // [이름, 항목, 기대 base 글자, 색]
-  ["돌파 확인", mk({px: 120, ma5: 104, state: "돌파 확인"}), "돌파 확정", "up"],
-  ["돌파 시도(장중)", mk({px: 120, ma5: 104, state: "돌파 시도(장중)"}), "돌파 시도(종가 확인 전)", "up"],
+  // 12/1 03795e91a 운영자: 돌파 확정·시도 → 3단계 분할 매수 신호(1단계 주황 s1·2단계 연한 빨강 s2·3단계 빨강 up), 장중이면 '(종가 확인 전)'
+  ["3단계 상승 전환", mk({px: 120, ma5: 104, up_now: 110}), "3단계 · 상승 전환 확정", "up"],
+  ["1단계 채널 탈출", mk({px: 100.5, ma5: 99.5, up_now: 99}), "1단계 · 하락 채널 탈출", "s1"],
   ["하단 이탈", mk({px: 78, ma5: 96, state: "하단 이탈"}), "하락 시그널 · 채널 하단 이탈", "dn"],
   // 고가 ≥ 상단×1.01 뒤 상단 아래 — 5일선(고가 때)·상단 0.5% 밖/안
   ["상단 돌파 실패", mk({px: 108, h: 112, ma5: 101, up_now: 110}), "채널 상단 돌파 실패", "dn"],
@@ -107,14 +108,15 @@ for (const [name, base, want, tone] of CASES) {
     const s = chSigNow(it, cc, t);
     // 시간외 값에서는 '시가부터' 구분을 하지 않는다 — 기대 글자도 그에 맞춘다
     const ext = it.session && it.session !== "정규장";
-    const w = ext ? want.replace("시가부터 5일선 아래", "하락 시그널 · 5일선 이탈").replace("시가부터 5일선 위(돌파 전)", "5일선 위로(돌파 전)") : want;
+    const w0 = /^\d단계 · /.test(want) && it.live ? want + "(종가 확인 전)" : want;
+    const w = ext ? w0.replace("시가부터 5일선 아래", "하락 시그널 · 5일선 이탈").replace("시가부터 5일선 위(돌파 전)", "5일선 위로(돌파 전)") : w0;
     assert.ok(s, `${name} / ${pn}: 신호 없음`);
     assert.equal(s.base, w, `${name} / ${pn}`);
     assert.equal(s.tone, tone, `${name} / ${pn}: 색`);
     const wantP = base.session ? chPhase(it, cc, t) : P;      // 케이스 자체가 시간외 값이면 그 세션 기준 시점(1번에서 따로 확인)
     assert.equal(s.phase, wantP, `${name} / ${pn}: 시점`);
     assert.equal(s.label, wantP + " · " + w, `${name} / ${pn}: 글자`);
-    if (tone === "up") assert.ok(/^돌파 (확정|시도)/.test(s.base), "빨강(up)은 돌파 확정·시도만");
+    if (["up", "s1", "s2"].includes(tone)) assert.ok(/^\d단계 · /.test(s.base), "빨강·주황 계열은 단계 신호만");
     n++;
   }
 }
@@ -134,14 +136,14 @@ assert.equal(chSigNow({...nearFloor, live: false}, "us"), null);
 assert.equal(chSigNow(mk({px: 100, h: 100.5, ma5: 100.2}), "kr", T.krReg), null);
 
 // ── 4) 전체 탐색: 마감·지연·장외 시간에는 어떤 신호에도 '장중'이 없다, 금지 문구 없음 ──
-const ALLOWED = new Set(["돌파 확정", "돌파 시도(종가 확인 전)", "하락 시그널 · 채널 하단 이탈", "채널 상단 돌파 실패", "5일선 돌파 실패(채널 상단과 겹침)",
+const ALLOWED = new Set(["1단계 · 하락 채널 탈출", "2단계 · 강한 반등", "3단계 · 상승 전환 확정", "하락 시그널 · 채널 하단 이탈", "채널 상단 돌파 실패", "5일선 돌파 실패(채널 상단과 겹침)",
   "채널 상단 저항", "5일선 저항(채널 상단과 겹침)", "5일선 저항", "하락 시그널 · 5일선 이탈", "시가부터 5일선 아래", "5일선 위로(돌파 전)", "시가부터 5일선 위(돌파 전)"]);
 const SESS = [undefined, "정규장", "NXT 프리", "NXT 애프터", "프리마켓", "애프터마켓", "선물 24시간"];
 let swept = 0;
 for (const [, base] of CASES) for (const cc of ["kr", "kr_index", "us", "jp"]) for (const session of SESS) for (const live of [true, false]) for (const t of Object.values(T)) {
   const s = chSigNow({...base, session, live}, cc, t);
   if (!s) continue; swept++;
-  assert.ok(ALLOWED.has(s.base), s.base);
+  assert.ok(ALLOWED.has(s.base.replace(/\(종가 확인 전\)$/, "")), s.base);
   assert.ok(!/근접|도달 후/.test(s.label), s.label);
   const krOpen = (cc === "kr" || cc === "kr_index") && (t === T.krReg || t === T.krPre || t === T.krAft);
   if (!live) assert.ok(!s.label.includes("장중"), `마감 값에 장중: ${s.label}`);
@@ -150,8 +152,8 @@ for (const [, base] of CASES) for (const cc of ["kr", "kr_index", "us", "jp"]) f
 }
 
 // ── 5) 화면 코드: 카드 상태 칸은 state 글자 그대로, 시그널 칸 꼬리 ' · 마지막' 중복 없음 ──
-assert.ok(news.includes('<span class="ch-st s-${CH_ST[it.state] || "in"}">${esc(it.state)}</span>'), "카드 상태 칸 = state 그대로");
-assert.ok(news.includes('const CH_ST = {"돌파 확인": "ok", "돌파 시도(장중)": "try", "돌파 관찰·상단 근접": "near", "채널 위·5일선 아래": "warn", "채널 돌파·전고점 아래": "warn", "상단 근접": "near", "채널 안": "in", "하단 이탈": "bad"};'), "CH_ST 그대로");
+// a862ca888: 추세 카드에서 판단 글자(state 칸·CH_ST) 제거 — 다시 붙지 않게
+assert.ok(!news.includes('class="ch-st') && !news.includes("const CH_ST ="), "카드에 state 판단 글자 없음");
 assert.ok(!news.includes('#chanRule'), "차트 기준 안내는 표시하지 않음");
 assert.ok(!news.includes('${esc(now.label)}${it.live ? "" : " · 마지막"}'), "시그널 칸 ' · 마지막' 꼬리는 P 가 대신");
 assert.ok(news.includes("돌파 시도·확정") && !news.includes("돌파 시그널·확정"), "시그널 칸 머리 범례");
