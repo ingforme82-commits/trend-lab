@@ -12175,6 +12175,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Iran \"F-{0} của Không quân Hoa Kỳ đã bắn hạ một chiếc F-{1} khác... Hỏa lực thiện chiến\"",
 "id": "Berita Terkini Iran \"F-{0} Angkatan Udara AS menembak jatuh F-{1} lainnya... Tembakan ramah bersahabat\"",
 "ar": "الأخبار العاجلة إيران \"أسقطت القوات الجوية الأمريكية من طراز F-{0} طائرة أخرى من طراز F-{1}... نيران صديقة\""
+},
+"익명 방문 집계 · 이 브라우저의 임의 번호와 유입 경로 분류만(이름·계좌·주소 수집 없음)": {
+"_mt": 1,
+"en": "Anonymous visit counting · Random number and funnel classification from this browser only (no name, account, or address collection)",
+"ja": "匿名訪問集計・このブラウザの任意番号と流入経路分類のみ（名前・口座・住所収集なし）",
+"zh-hans": "匿名访问计数·仅来自此浏览器的随机数和漏斗分类（不收集姓名、帐户或地址）",
+"zh-hant": "匿名訪問計數·僅來自此瀏覽器的隨機數和漏斗分類（不收集姓名、帳戶或地址）",
+"fr": "Comptage des visites anonymes · Classification des nombres aléatoires et des entonnoirs à partir de ce navigateur uniquement (pas de collecte de nom, de compte ou d'adresse)",
+"de": "Anonyme Besuchszählung · Zufällige Zahlen- und Trichterklassifizierung nur über diesen Browser (keine Namens-, Konto- oder Adresserfassung)",
+"vi": "Đếm lượt truy cập ẩn danh · Chỉ phân loại kênh và số ngẫu nhiên từ trình duyệt này (không thu thập tên, tài khoản hoặc địa chỉ)",
+"id": "Penghitungan kunjungan anonim · Nomor acak dan klasifikasi corong hanya dari browser ini (tidak ada kumpulan nama, akun, atau alamat)",
+"ar": "حساب الزيارات المجهولة · رقم عشوائي وتصنيف مسار التحويل من هذا المتصفح فقط (بدون اسم أو حساب أو مجموعة عنوان)"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
