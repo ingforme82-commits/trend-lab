@@ -11813,6 +11813,248 @@ window.TRL_UI = {
 "vi": "đồng xu",
 "id": "koin",
 "ar": "عملة"
+},
+"2기 · 추세추종 독서 토론 선정 도서 10권": {
+"en": "Season 2 · Trend-following book discussion: 10 selected books",
+"ja": "第2期・トレンドフォロー読書会 選定図書10冊",
+"zh-hans": "第2期 · 趋势跟踪读书会 精选图书10本",
+"zh-hant": "第2期 · 趨勢跟蹤讀書會 精選圖書10本",
+"fr": "Saison 2 · Club de lecture suivi de tendance : 10 livres choisis",
+"de": "Staffel 2 · Trendfolge-Lesekreis: 10 ausgewählte Bücher",
+"vi": "Kỳ 2 · Thảo luận sách theo xu hướng: 10 cuốn chọn lọc",
+"id": "Musim 2 · Diskusi buku trend following: 10 buku pilihan",
+"ar": "الموسم 2 · نقاش كتب تتبّع الاتجاه: 10 كتب مختارة"
+},
+"가치 투자 10권 다음, 2027년 8월부터 매월 마지막 주 월요일 오전 10시": {
+"en": "After the 10 value-investing books · from August 2027, last Monday of each month, 10 AM",
+"ja": "バリュー投資10冊の後、2027年8月から毎月最終月曜日 午前10時",
+"zh-hans": "价值投资10本之后，自2027年8月起每月最后一个周一上午10点",
+"zh-hant": "價值投資10本之後，自2027年8月起每月最後一個週一上午10點",
+"fr": "Après les 10 livres d'investissement value · dès août 2027, dernier lundi du mois à 10 h",
+"de": "Nach den 10 Value-Büchern · ab August 2027 jeden letzten Montag im Monat, 10 Uhr",
+"vi": "Sau 10 cuốn đầu tư giá trị · từ tháng 8/2027, thứ Hai cuối mỗi tháng, 10 giờ sáng",
+"id": "Setelah 10 buku investasi nilai · mulai Agustus 2027, Senin terakhir tiap bulan, pukul 10.00",
+"ar": "بعد كتب الاستثمار القيمي العشرة · ابتداءً من أغسطس 2027، آخر يوم اثنين من كل شهر، الساعة 10 صباحًا"
+},
+"어느 주식투자자의 회상": {
+"en": "Reminiscences of a Stock Operator",
+"ja": "欲望と幻想の市場 ― 伝説の投機王リバモア",
+"zh-hans": "股票作手回忆录",
+"zh-hant": "股票作手回憶錄",
+"fr": "Reminiscences of a Stock Operator",
+"de": "Reminiscences of a Stock Operator",
+"vi": "Reminiscences of a Stock Operator",
+"id": "Reminiscences of a Stock Operator",
+"ar": "Reminiscences of a Stock Operator"
+},
+"제시 리버모어의 주식 매매하는 법": {
+"en": "How to Trade in Stocks",
+"ja": "リバモアの株式投資術",
+"zh-hans": "股票大作手操盘术",
+"zh-hant": "股票大作手操盤術",
+"fr": "How to Trade in Stocks",
+"de": "How to Trade in Stocks",
+"vi": "How to Trade in Stocks",
+"id": "How to Trade in Stocks",
+"ar": "How to Trade in Stocks"
+},
+"나는 주식투자로 250만불을 벌었다": {
+"en": "How I Made $2,000,000 in the Stock Market",
+"ja": "私は株で200万ドル儲けた",
+"zh-hans": "我如何在股市赚了200万",
+"zh-hant": "我如何在股市賺了200萬",
+"fr": "How I Made $2,000,000 in the Stock Market",
+"de": "How I Made $2,000,000 in the Stock Market",
+"vi": "How I Made $2,000,000 in the Stock Market",
+"id": "How I Made $2,000,000 in the Stock Market",
+"ar": "How I Made $2,000,000 in the Stock Market"
+},
+"최고의 주식 최적의 타이밍": {
+"en": "How to Make Money in Stocks",
+"ja": "オニールの成長株発掘法",
+"zh-hans": "笑傲股市",
+"zh-hant": "笑傲股市",
+"fr": "How to Make Money in Stocks",
+"de": "How to Make Money in Stocks",
+"vi": "How to Make Money in Stocks",
+"id": "How to Make Money in Stocks",
+"ar": "How to Make Money in Stocks"
+},
+"초수익 성장주 투자": {
+"en": "Trade Like a Stock Market Wizard",
+"ja": "ミネルヴィニの成長株投資法",
+"zh-hans": "股票魔法师",
+"zh-hant": "股票魔法師",
+"fr": "Trade Like a Stock Market Wizard",
+"de": "Trade Like a Stock Market Wizard",
+"vi": "Trade Like a Stock Market Wizard",
+"id": "Trade Like a Stock Market Wizard",
+"ar": "Trade Like a Stock Market Wizard"
+},
+"시장의 마법사들": {
+"en": "Market Wizards",
+"ja": "マーケットの魔術師",
+"zh-hans": "金融怪杰",
+"zh-hant": "金融怪傑",
+"fr": "Market Wizards",
+"de": "Market Wizards",
+"vi": "Market Wizards",
+"id": "Market Wizards",
+"ar": "Market Wizards"
+},
+"추세추종전략": {
+"en": "Trend Following",
+"ja": "トレンドフォロー大全",
+"zh-hans": "趋势跟踪",
+"zh-hant": "趨勢跟蹤",
+"fr": "Trend Following",
+"de": "Trend Following",
+"vi": "Trend Following",
+"id": "Trend Following",
+"ar": "Trend Following"
+},
+"터틀의 방식": {
+"en": "Way of the Turtle",
+"ja": "タートル流投資の魔術",
+"zh-hans": "海龟交易法则",
+"zh-hant": "海龜交易法則",
+"fr": "Way of the Turtle",
+"de": "Way of the Turtle",
+"vi": "Way of the Turtle",
+"id": "Way of the Turtle",
+"ar": "Way of the Turtle"
+},
+"주식시장에서 살아남는 심리투자 법칙": {
+"en": "Trading for a Living",
+"ja": "投資苑",
+"zh-hans": "以交易为生",
+"zh-hant": "以交易為生",
+"fr": "Trading for a Living",
+"de": "Trading for a Living",
+"vi": "Trading for a Living",
+"id": "Trading for a Living",
+"ar": "Trading for a Living"
+},
+"빅 숏": {
+"en": "The Big Short",
+"ja": "世紀の空売り",
+"zh-hans": "大空头",
+"zh-hant": "大賣空",
+"fr": "The Big Short",
+"de": "The Big Short",
+"vi": "The Big Short",
+"id": "The Big Short",
+"ar": "The Big Short"
+},
+"에드윈 르페브르": {
+"en": "Edwin Lefèvre",
+"ja": "エドウィン・ルフェーブル",
+"zh-hans": "埃德温·勒菲弗",
+"zh-hant": "埃德溫·勒菲弗",
+"fr": "Edwin Lefèvre",
+"de": "Edwin Lefèvre",
+"vi": "Edwin Lefèvre",
+"id": "Edwin Lefèvre",
+"ar": "Edwin Lefèvre"
+},
+"제시 리버모어": {
+"en": "Jesse Livermore",
+"ja": "ジェシー・リバモア",
+"zh-hans": "杰西·利弗莫尔",
+"zh-hant": "傑西·利弗莫爾",
+"fr": "Jesse Livermore",
+"de": "Jesse Livermore",
+"vi": "Jesse Livermore",
+"id": "Jesse Livermore",
+"ar": "Jesse Livermore"
+},
+"니콜라스 다비스": {
+"en": "Nicolas Darvas",
+"ja": "ニコラス・ダーバス",
+"zh-hans": "尼古拉斯·达瓦斯",
+"zh-hant": "尼古拉斯·達瓦斯",
+"fr": "Nicolas Darvas",
+"de": "Nicolas Darvas",
+"vi": "Nicolas Darvas",
+"id": "Nicolas Darvas",
+"ar": "Nicolas Darvas"
+},
+"윌리엄 오닐": {
+"en": "William J. O'Neil",
+"ja": "ウィリアム・オニール",
+"zh-hans": "威廉·欧奈尔",
+"zh-hant": "威廉·歐奈爾",
+"fr": "William J. O'Neil",
+"de": "William J. O'Neil",
+"vi": "William J. O'Neil",
+"id": "William J. O'Neil",
+"ar": "William J. O'Neil"
+},
+"마크 미너비니": {
+"en": "Mark Minervini",
+"ja": "マーク・ミネルヴィニ",
+"zh-hans": "马克·米勒维尼",
+"zh-hant": "馬克·米勒維尼",
+"fr": "Mark Minervini",
+"de": "Mark Minervini",
+"vi": "Mark Minervini",
+"id": "Mark Minervini",
+"ar": "Mark Minervini"
+},
+"잭 슈웨거": {
+"en": "Jack D. Schwager",
+"ja": "ジャック・D・シュワッガー",
+"zh-hans": "杰克·施瓦格",
+"zh-hant": "傑克·施瓦格",
+"fr": "Jack D. Schwager",
+"de": "Jack D. Schwager",
+"vi": "Jack D. Schwager",
+"id": "Jack D. Schwager",
+"ar": "Jack D. Schwager"
+},
+"마이클 코벨": {
+"en": "Michael Covel",
+"ja": "マイケル・コベル",
+"zh-hans": "迈克尔·卡沃尔",
+"zh-hant": "邁克爾·卡沃爾",
+"fr": "Michael Covel",
+"de": "Michael Covel",
+"vi": "Michael Covel",
+"id": "Michael Covel",
+"ar": "Michael Covel"
+},
+"커티스 페이스": {
+"en": "Curtis Faith",
+"ja": "カーティス・フェイス",
+"zh-hans": "柯蒂斯·费思",
+"zh-hant": "柯蒂斯·費思",
+"fr": "Curtis Faith",
+"de": "Curtis Faith",
+"vi": "Curtis Faith",
+"id": "Curtis Faith",
+"ar": "Curtis Faith"
+},
+"알렉산더 엘더": {
+"en": "Alexander Elder",
+"ja": "アレキサンダー・エルダー",
+"zh-hans": "亚历山大·埃尔德",
+"zh-hant": "亞歷山大·埃爾德",
+"fr": "Alexander Elder",
+"de": "Alexander Elder",
+"vi": "Alexander Elder",
+"id": "Alexander Elder",
+"ar": "Alexander Elder"
+},
+"마이클 루이스": {
+"en": "Michael Lewis",
+"ja": "マイケル・ルイス",
+"zh-hans": "迈克尔·刘易斯",
+"zh-hant": "邁克爾·劉易斯",
+"fr": "Michael Lewis",
+"de": "Michael Lewis",
+"vi": "Michael Lewis",
+"id": "Michael Lewis",
+"ar": "Michael Lewis"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
