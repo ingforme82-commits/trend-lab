@@ -6,8 +6,8 @@
 
 - GET /tr?lang=xx : 그 언어로 번역해 둔 틀 전부({원문: 번역}) — 첫 화면에서 한 번 받는다.
 - POST /tr {"lang","q":[...]} : 캐시에 있으면 바로, 없으면 시간 예산 안에서 구글로 번역해 돌려준다. 못 한 것은 null(브라우저가 나중에 다시 묻는다).
-- 구글 호출은 이 서버의 속보 번역과 같은 IP 한도를 쓰므로 느리게: 호출 간격 1.5초, 시간당 120회, 429·403 이면 10분 쉼.
-- 아무 글이나 보내 한도를 쓰지 못하게: 허용 언어만, 한 글 300자, 한 요청 40개, 한 IP 10분에 새 글 400개, 언어당 저장 30,000개.
+- 구글 호출은 이 서버의 속보 번역과 같은 IP 한도를 쓰므로 느리게: 호출 간격 1.5초, 시간당 300회(묶음 25문장), 429·403 이면 10분 쉼. 첫 채움 뒤에는 캐시라 호출이 거의 없다.
+- 아무 글이나 보내 한도를 쓰지 못하게: 허용 언어만, 한 글 300자, 한 요청 40개, 한 IP 10분에 새 글 2,000개(한 화면 약 1,300개), 언어당 저장 30,000개.
 """
 from __future__ import annotations
 
@@ -25,8 +25,8 @@ LANGS = {"en": "en", "ja": "ja", "zh-hans": "zh-CN", "zh-hant": "zh-TW", "fr": "
 GOOGLE = "https://translate.googleapis.com/translate_a/single"
 MAX_TEXT, MAX_Q, MAX_STORE = 300, 40, 30000
 BATCH_ITEMS, BATCH_URL = 25, 6000
-GAP, HOURLY, PAUSE = 1.5, 120, 600
-IP_WINDOW, IP_NEW = 600, 400
+GAP, HOURLY, PAUSE = 1.5, 300, 600
+IP_WINDOW, IP_NEW = 600, 2000
 DEADLINE = 8.0
 WANTED = re.compile(r"[가-힣]|[A-Za-z]{2,}")
 
