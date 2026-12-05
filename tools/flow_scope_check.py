@@ -6,6 +6,7 @@
   python3 tools/flow_scope_check.py               # 직전 거래일
   python3 tools/flow_scope_check.py 20261204      # 날짜 지정
   python3 tools/flow_scope_check.py --raw         # 응답 첫 줄 필드를 더 길게(키·토큰은 원래 응답에 없음)
+  키움은 등록한 IP(노트북)에서만 열린다 → PC: python tools\flow_scope_check.py 20261204
 
 증권사마다 '거래소 구분' 파라미터 이름이 다르고 문서가 자주 바뀌어서, 알려진 후보 값을 하나씩 넣어 보고
 성공 여부·메시지·코스피 외국인/기관 값으로 보이는 필드를 그대로 보여 준다. 판정은 사람이 표를 보고 한다.
@@ -41,8 +42,10 @@ FIELDS = ("frgn", "orgn", "org", "for", "frg", "inst", "invr", "prsn", "ntby", "
 
 
 def pick(row: dict) -> str:
-    """외국인·기관·개인·순매수로 보이는 필드만 골라 짧게."""
+    """외국인·기관·개인·순매수로 보이는 필드만 골라 짧게. 금액 필드(pbmn·amt)가 있으면 그것만(12/5: 한투가 수량을 먼저 보여 줘 금액이 잘렸다)."""
     keep = {k: v for k, v in row.items() if any(f in k.lower() for f in FIELDS)}
+    money = {k: v for k, v in keep.items() if any(m in k.lower() for m in ("pbmn", "amt", "_val"))}
+    keep = money or keep
     return json.dumps(keep or row, ensure_ascii=False)[:WIDTH]
 
 
