@@ -184,7 +184,7 @@ let tx = null;
 $("#lb").addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
 $("#lb").addEventListener("touchend", (e) => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) openLb(cur + (dx < 0 ? 1 : -1)); tx = null; });
 </script>
-<script src="i18n-ui.js?v=202612051819-auto" defer></script>
+<script src="i18n-ui.js?v=202612052000-auto" defer></script>
 <script src="localize.js?v=20261205-relay" defer></script>
 <script src="gtranslate.js?v=20261121-lang9" defer></script>
 </body>

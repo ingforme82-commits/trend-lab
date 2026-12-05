@@ -12641,6 +12641,30 @@ window.TRL_UI = {
 "vi": "📈Chỉ số/Giá dầu ({0}Hợp đồng tương lai thời gian):",
 "id": "📈Indeks/Harga Minyak ({0}Waktu Berjangka):",
 "ar": "📈المؤشرات/أسعار النفط ({0}العقود الآجلة للوقت):"
+},
+"로이터": {
+"_mt": 1,
+"en": "Reuters",
+"ja": "ロイター",
+"zh-hans": "路透社",
+"zh-hant": "路透社",
+"fr": "Reuters",
+"de": "Reuters",
+"vi": "Reuters",
+"id": "Reuters",
+"ar": "رويترز"
+},
+"속보 호르무즈 교란으로 카타르 노스필드 확장 지연": {
+"_mt": 1,
+"en": "Breaking News Qatar North Field expansion delayed due to Hormuz disturbance",
+"ja": "速報ホルムズ妨害によるカタールノースフィールド拡張遅延",
+"zh-hans": "突发新闻 卡塔尔北油田扩建因霍尔木兹骚乱而推迟",
+"zh-hant": "突發新聞 卡達北油田擴建因霍爾木茲騷亂而推遲",
+"fr": "Dernières nouvelles L’expansion du champ nord du Qatar retardée en raison des perturbations d’Ormuz",
+"de": "Aktuelle Nachrichten: Erweiterung des Katar-Nordfeldes verzögert sich aufgrund der Unruhen in Hormuz",
+"vi": "Tin nóng Việc mở rộng mỏ Bắc Qatar bị trì hoãn do nhiễu loạn Hormuz",
+"id": "Berita Terkini Perluasan Lapangan Utara Qatar tertunda karena gangguan Hormuz",
+"ar": "عاجل تأجيل توسعة حقل شمال قطر بسبب اضطراب هرمز"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
