@@ -58,7 +58,7 @@ class T(unittest.TestCase):
             ]},
         ]
         result = frgn_turn._fetch("3", object(), api)
-        self.assertEqual(result, ("11:29:00", 3045.59, -1400.06, 1234, -650))
+        self.assertEqual(result, ("11:29:00", 3045.59, -1400.06, 1234, -650, None))   # 12/5: 끝에 개인(응답에 없으면 None)
         self.assertEqual([call.args[1]["Input_0"]["opt_cls_code"] for call in api.request.call_args_list], ["1", "2"])
 
     def test_stale_quantity_response_does_not_fill_new_amount_slot(self):
@@ -67,7 +67,7 @@ class T(unittest.TestCase):
             {"rsp_cd": "00000", "Output_0": [{"bsop_hour": "11:29:30", "frgn_val": "100", "orgn_val": "-100"}]},
             {"rsp_cd": "00000", "Output_0": [{"bsop_hour": "11:29:00", "frgn_val": "1", "orgn_val": "-1"}]},
         ]
-        self.assertEqual(frgn_turn._fetch("3", object(), api), ("11:29:30", 1.0, -1.0, None, None))
+        self.assertEqual(frgn_turn._fetch("3", object(), api), ("11:29:30", 1.0, -1.0, None, None, None))
 
     def test_closed_market_no_call(self):
         with mock.patch.object(frgn_turn, "STATE", Path(self._tmp()) / "ft.json"):
@@ -88,10 +88,10 @@ if __name__ == "__main__":
 class CombineNxt(unittest.TestCase):
     def test_krx_plus_nxt_matches_broker_app_1204(self):
         # 12/5 운영자: 증권사 앱(통합) 외국인 -1,436,278 · 기관 340,356(백만 원) = NH KRX + NH NXT
-        d = {"kospi": {"day": "2026-12-04", "val": -10103.33, "org": 5657.36},
-             "kospi_nxt": {"day": "2026-12-04", "val": -4259.44, "org": -2253.80}}
+        d = {"kospi": {"day": "2026-12-04", "val": -10103.33, "org": 5657.36, "ind": -5068.64},
+             "kospi_nxt": {"day": "2026-12-04", "val": -4259.44, "org": -2253.80, "ind": 6979.34}}
         frgn_turn.combine_daily(d)
-        self.assertEqual(d["kospi_all"], {"day": "2026-12-04", "val": -14362.77, "org": 3403.56})
+        self.assertEqual(d["kospi_all"], {"day": "2026-12-04", "val": -14362.77, "org": 3403.56, "ind": 1910.70})   # 앱 개인 191,071백만
         d["kospi_nxt"]["day"] = "2026-12-03"                    # 날짜가 다르면 합치지 않는다
         frgn_turn.combine_daily(d)
         self.assertNotIn("kospi_all", d)
@@ -102,4 +102,5 @@ class CombineNxt(unittest.TestCase):
         before = datetime(2026, 12, 4, 19, 50, tzinfo=frgn_turn.KST)
         after = datetime(2026, 12, 4, 20, 10, tzinfo=frgn_turn.KST)
         self.assertIsNone(frgn_turn._daily_flow(rows, before, final_hm=(20, 7)))
-        self.assertEqual(frgn_turn._daily_flow(rows, after, final_hm=(20, 7))["val"], -4259.44)
+        got = frgn_turn._daily_flow([{**rows[0], "prsn_val": "697934"}], after, final_hm=(20, 7))
+        self.assertEqual((got["val"], got["ind"]), (-4259.44, 6979.34))

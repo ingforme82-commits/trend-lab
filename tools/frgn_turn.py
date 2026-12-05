@@ -93,7 +93,7 @@ def _quantity_rows(mkt_code: str, token, nh_quotes, *, daily: bool = False) -> l
         return []
 
 
-def _fetch(mkt_code: str, token, nh_quotes) -> tuple[str, float, float | None, int | None, int | None] | None:
+def _fetch(mkt_code: str, token, nh_quotes) -> tuple[str, float, float | None, int | None, int | None, float | None] | None:
     rows = _rows(mkt_code, token, nh_quotes)
     if not rows:
         return None
@@ -103,7 +103,7 @@ def _fetch(mkt_code: str, token, nh_quotes) -> tuple[str, float, float | None, i
     if len(hour) != 8 or hour[2] != ":" or foreign is None:
         return None
     foreign_qty, institution_qty = _quantity_at(_quantity_rows(mkt_code, token, nh_quotes), hour) if mkt_code == MARKETS["fut"][0] else (None, None)
-    return hour, foreign, _amount(row.get("orgn_val")), foreign_qty, institution_qty
+    return hour, foreign, _amount(row.get("orgn_val")), foreign_qty, institution_qty, _amount(row.get("prsn_val"))
 
 
 def _daily_flow(rows: list, now: datetime, quantity_rows: list | None = None, final_hm: tuple[int, int] | None = None) -> dict | None:
@@ -122,7 +122,7 @@ def _daily_flow(rows: list, now: datetime, quantity_rows: list | None = None, fi
         institution = _amount(row.get("orgn_val"))
         if foreign is not None and institution is not None:
             foreign_qty, institution_qty = _quantity_at(quantity_rows or [], raw_day)
-            records.append({"day": day.isoformat(), "val": foreign, "org": institution,
+            records.append({"day": day.isoformat(), "val": foreign, "org": institution, "ind": _amount(row.get("prsn_val")),   # 12/5 개인도
                             "frgn_qty": foreign_qty, "org_qty": institution_qty})
     return max(records, key=lambda record: record["day"], default=None)
 
@@ -131,7 +131,8 @@ def combine_daily(d: dict) -> None:
     """KRX·NXT 가 같은 거래일이면 통합(KRX+NXT) = 두 값의 합. 한쪽만 있으면 통합은 지운다(섞인 날짜 방지)."""
     krx, nxt = d.get("kospi"), d.get("kospi_nxt")
     if krx and nxt and krx.get("day") == nxt.get("day") and None not in (krx.get("val"), krx.get("org"), nxt.get("val"), nxt.get("org")):
-        d["kospi_all"] = {"day": krx["day"], "val": round(krx["val"] + nxt["val"], 2), "org": round(krx["org"] + nxt["org"], 2)}
+        d["kospi_all"] = {"day": krx["day"], "val": round(krx["val"] + nxt["val"], 2), "org": round(krx["org"] + nxt["org"], 2),
+                          "ind": round(krx["ind"] + nxt["ind"], 2) if None not in (krx.get("ind"), nxt.get("ind")) else None}
     else:
         d.pop("kospi_all", None)
 
@@ -180,7 +181,7 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
             except Exception:  # noqa: BLE001
                 nxt = None
             if nxt:
-                st.setdefault("daily", {})["kospi_nxt"] = {k: nxt[k] for k in ("day", "val", "org")}
+                st.setdefault("daily", {})["kospi_nxt"] = {k: nxt.get(k) for k in ("day", "val", "org", "ind")}
     combine_daily(st.get("daily") or {})
 
     if intraday:
@@ -194,9 +195,13 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
                 errs.append(f"{name} 응답 없음")
                 continue
             hour, foreign, *institution = got
+            individual = institution[3] if len(institution) > 3 else None        # 12/5: (org, frgn_qty, org_qty, 개인)
+            institution = institution[:3]
             ev = judge(st, mkt, hour, foreign, now.strftime("%H:%M:%S"))
             if institution and (institution[0] is not None or st[mkt].get("org_hour") != hour):
                 st[mkt].update(org=institution[0], org_hour=hour)
+            if individual is not None or st[mkt].get("ind_hour") != hour:
+                st[mkt].update(ind=individual, ind_hour=hour)
             if mkt == "fut":
                 if st[mkt].get("qty_hour") != hour:
                     st[mkt].update(frgn_qty=None, org_qty=None)
@@ -227,7 +232,7 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
     for mkt, (_, name) in MARKETS.items():
         m = st.get(mkt) or {}
         if m:
-            out[mkt] = {"name": name, "hour": m.get("hour"), "val": m.get("val"), "org": m.get("org"), "side": m.get("side"), "at": m.get("at"),
+            out[mkt] = {"name": name, "hour": m.get("hour"), "val": m.get("val"), "org": m.get("org"), "ind": m.get("ind"), "side": m.get("side"), "at": m.get("at"),
                         **({key: m.get(key) for key in ("frgn_qty", "org_qty")} if mkt == "fut" else {}),
                         "events": [{k: e[k] for k in ("kind", "hour", "val", "n")} for e in (m.get("events") or [])[-5:]]}
     return out

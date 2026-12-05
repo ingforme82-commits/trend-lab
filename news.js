@@ -599,20 +599,20 @@
         : key === "naver" || (data && data === fallback) ? "네이버 · 거래소 범위 미확인" : "KRX만 · 넥장(NXT) 제외";
       const phase = data && data === daily ? "최종 집계" : data && data === intraday ? "장중 잠정" : "";
       const scopeTag = dated(data?.day) ? '<br><small class="fl-basis"><span>' + esc(scope) + '</span>' + (phase ? ' · <span>' + esc(phase) + '</span>' : '') + '</small>' : '';
-      return '<tr><th scope="row">' + label + '<br><small class="dim" title="' + esc(basis) + '">' + esc(stamp) + '</small>' + scopeTag + '</th><td>' + amount(data?.val) + contracts(data?.frgn_qty) + '</td><td>' + amount(data?.org) + contracts(data?.org_qty) + '</td></tr>';
+      return '<tr><th scope="row">' + label + '<br><small class="dim" title="' + esc(basis) + '">' + esc(stamp) + '</small>' + scopeTag + '</th><td>' + amount(data?.val) + contracts(data?.frgn_qty) + '</td><td>' + amount(data?.org) + contracts(data?.org_qty) + '</td><td>' + amount(data?.ind) + '</td></tr>';   // 12/5 운영자: 외국인·기관·개인 순
     };
-    const fallback = dated(cashDay) ? {day: cashDay, val: cash.frgn, org: cash.org} : null;
+    const fallback = dated(cashDay) ? {day: cashDay, val: cash.frgn, org: cash.org, ind: cash.ind} : null;
     const afterNxt = (row) => {
       const observed = row?.flow_at, day = kstDay(Date.now());
       if (!Number.isFinite(observed) || kstDay(observed) !== day || hm(observed) < "20:00" ||
           String(row.flow_day).replace(/-/g, "") !== day.replace(/-/g, "") ||
           !Number.isFinite(row.frgn) || !Number.isFinite(row.org)) return null;
-      return {day, hour: hm(observed), val: row.frgn, org: row.org};
+      return {day, hour: hm(observed), val: row.frgn, org: row.org, ind: row.ind};
     };
     const cashAfter = afterNxt(cash), kosdaqAfter = afterNxt(s7?.kosdaq);
     // 12/5: KRX 확정과 같은 거래일의 넥장·통합이 있을 때만 두 줄을 더한다(날짜 섞임 방지)
     const nxtRows = nh?.daily?.kospi_all && nh.daily.kospi_all.day === nh?.daily?.kospi?.day && nh.daily.kospi_nxt?.day === nh.daily.kospi.day;
-    box.innerHTML = '<div class="fl-scroll"><table class="fl-t"><thead><tr><th scope="col">국내 수급 · 순매수(억 원)</th><th scope="col">외국인</th><th scope="col">기관</th></tr></thead><tbody>'
+    box.innerHTML = '<div class="fl-scroll"><table class="fl-t"><thead><tr><th scope="col">국내 수급 · 순매수(억 원)</th><th scope="col">외국인</th><th scope="col">기관</th><th scope="col">개인</th></tr></thead><tbody>'
       + line("kospi", "코스피 현물", fallback)
       + (nxtRows ? line("kospi_nxt", "코스피 현물 · 넥장", null) + line("kospi_all", "코스피 현물 · 통합", null) : "")
       + line("fut", "코스피200 선물", null)
