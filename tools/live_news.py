@@ -48,6 +48,12 @@ MAX_STRAT = 80
 MAX_ITEMS = 500
 PER_SOURCE = {"김치터미널": 250}         # 출처별 최대 건수(나머지 출처는 PER_DEFAULT) — 2026-10-28 모든 채널 새 글 싣기로 늘림
 PER_DEFAULT = 80
+KIMCHI_MIN_IMP = 35       # 12/5 운영자: 김치터미널은 비중 있는 것(중요도 '중' 이상)·다른 출처와 겹친 것·변곡점 원인·속보성만
+
+
+def keep_kimchi(it: dict) -> bool:
+    return (it.get("src") != "김치터미널" or (it.get("imp") or 0) >= KIMCHI_MIN_IMP or (it.get("nsrc") or 1) >= 2
+            or bool(it.get("pivot")) or bool(it.get("hot")))
 
 # 텔레그램 채널 → 사이트에 보일 출처 이름
 CHANNELS = {
@@ -935,6 +941,7 @@ def build() -> dict:
         importance(out["items"])
         from newsgroup import series                      # 🧹 같은 발언자·기관 연속 속보는 한 줄로(맥클럼 기자회견 등)
         out["items"] = series(out["items"])
+        out["items"] = [it for it in out["items"] if keep_kimchi(it)]
         try:                                              # 🔎 묶이지 않고 남은 연속 앞머리 → tools/dupcheck.log (시간당 같은 열쇠는 한 번)
             from newsgroup import dup_report
             dl = Path(__file__).resolve().parent / "dupcheck.log"
@@ -1093,12 +1100,19 @@ def keep_move_news(moves: list[dict]) -> None:
     from moves import asset_news_relevant
     policy = ng()
     for m in moves:
-        prev = (cache.get(m.get("id")) or {}).get("items") or []
+        old = cache.get(m.get("id")) or {}
+        an, seen_a = [], set()                         # 12/5: 변곡점에 붙은 분석 글도 같은 방식으로 유지(최대 2편)
+        for it in (old.get("analysis") or []) + (m.get("analysis") or []):
+            if it["text"] not in seen_a and asset_news_relevant(m["asset"], it):
+                seen_a.add(it["text"])
+                an.append(it)
+        m["analysis"] = an[:2]
+        prev = old.get("items") or []
         prev = [it for it in prev if (policy is None or policy.market_item(it) is not None)
                 and asset_news_relevant(m["asset"], it)]
         if not prev:
-            if m.get("items"):
-                cache[m["id"]] = {"items": m["items"], "end": m["end"]}
+            if m.get("items") or m["analysis"]:
+                cache[m["id"]] = {"items": m.get("items") or [], "analysis": m["analysis"], "end": m["end"]}
             else:
                 cache.pop(m["id"], None)
             continue
@@ -1109,7 +1123,7 @@ def keep_move_news(moves: list[dict]) -> None:
                 merged.append(it)
         m["items"] = merged[:3]
         m["news"] = [it["ts"] for it in m["items"]]
-        cache[m["id"]] = {"items": m["items"], "end": m["end"]}
+        cache[m["id"]] = {"items": m["items"], "analysis": m["analysis"], "end": m["end"]}
     cut = (datetime.now(timezone.utc).timestamp() - 3 * 86400) * 1000
     cache = {k: v for k, v in cache.items() if v.get("end", 0) >= cut}
     try:

@@ -117,6 +117,9 @@ def group_moments(moves: list[dict], gap_min: int = 6) -> None:
 SIGMA = 4.0
 BEFORE, AFTER = 15, 3   # 변곡점 기준 뉴스 찾는 범위(분) — 움직임이 이어지는 동안(최대 AFTER_MAX분)도 본다
 AFTER_MAX = 45   # 11/14: 길게 이어진 하락 중간의 원인 뉴스(11/13 말레이시아 발표 33분 뒤)도 보이게
+# 12/5 운영자 "분석 글은 변곡점에 더 많이 남게": 시황 분석·증권사 시황은 원인 뉴스 칸과 따로, 변곡점 1시간 전 ~ 4시간 뒤 글 중
+# 같은 분야 2편을 m['analysis'] 로 붙이고 pivot 표시(중요도 +35)를 단다. 분석은 보통 움직임 뒤에 나오므로 뒤쪽 범위를 길게.
+ANALYSIS_BEFORE, ANALYSIS_AFTER, ANALYSIS_N = 60, 240, 2
 # 주요 가격대(이 단위의 배수를 3분 넘게 넘어서 유지하면 '가격대 돌파'로 기록)
 LEVEL_STEP = {"WTI": 5, "BRENT": 5, "GOLD": 100, "NQ": 1000, "SP": 100, "K200": 50, "US10Y": 0.1, "DXY": 1}
 LEVEL_HOLD = 3          # 분
@@ -503,6 +506,22 @@ def analyze(items: list[dict], *, sources: dict | None = None) -> tuple[list[dic
         m["news"] = [it["ts"] for it in picked]
         m["items"] = [{**{k: it[k] for k in ("ts", "text", "src", "lang", "osrc", "orig", "sub") if k in it},
                        "lag": round((it["ts"] - m["start"]) / 60000)} for it in picked]   # lag: 움직임 시작 대비 분(음수 = 뉴스가 먼저)
+        acands = []
+        for it in items:
+            if it.get("kind") not in ("시황 분석", "증권사 시황"):
+                continue
+            dt = (it["ts"] - m["start"]) / 60000
+            if not -ANALYSIS_BEFORE <= dt <= ANALYSIS_AFTER or (m["asset"] in US_A and region(it) == "KR"):
+                continue
+            match = sum(t in rel for t in it.get("tags", []))
+            if match and asset_news_relevant(m["asset"], it):
+                sc = 2 * match + (2 if it.get("kind") == "시황 분석" else 0) + (1 - abs(dt) / ANALYSIS_AFTER) + min(it.get("imp") or 0, 60) / 30
+                acands.append((sc, it))
+        acands.sort(key=lambda x: -x[0])
+        apicked = [it for _, it in acands[:ANALYSIS_N]]
+        m["analysis"] = [{**{k: it[k] for k in ("ts", "text", "src", "lang", "orig", "sub", "kind") if k in it},
+                          "lag": round((it["ts"] - m["start"]) / 60000)} for it in apicked]
+        picked = picked + apicked
         for it in picked:
             it["pivot"] = True
             unit = "bp" if m["unit"] == "bp" else "%"

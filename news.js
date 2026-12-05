@@ -506,6 +506,9 @@
         if (!seenTs.has(n.ts + n.text)) { seenTs.add(n.ts + n.text); ns.push({ ...n, _a: x.name }); }
       }
       ns.sort((a, b) => b.ts - a.ts);
+      // 12/5 운영자: 분석 글(시황 분석·증권사 시황)은 원인 뉴스와 따로, 변곡점 1시간 전~4시간 뒤 같은 분야 글을 남긴다(moves.py analysis)
+      const seenA = new Set(), as = [];
+      for (const x of ms) for (const a of (x.analysis || [])) if (!seenA.has(a.ts + a.text)) { seenA.add(a.ts + a.text); as.push(a); }
       const inGrp = new Set(ms.map((x) => x.name));
       // 11/20 운영자: 같은 구간 반응은 자산별 평소 기준 대비 크기 순(m.rx) — 금리·달러·유가 반응이 묻히지 않게. 1배 이상이면 '동반'
       const rxList = m.rx ? m.rx.filter(([k]) => !inGrp.has(k)).slice(0, 4) : Object.entries(m.others || {}).filter(([k]) => !inGrp.has(k)).slice(0, 4);
@@ -519,6 +522,7 @@
         ${others || a30 ? `<p class="mv-o">${others ? `같은 구간 ${others}` : ""}${others ? a30 : a30.replace(/^ · /, "")}</p>` : ""}
         ${ns.length ? `<ul class="mv-n">${ns.slice(0, 4).map((n) => `<li class="mv-ni" data-ts="${n.ts}" role="button" tabindex="0"><span class="mv-dot"></span><b>${hm(n.ts)}</b> ${n.lang === "en" ? "🌐 " : ""}${esc(newsText(n))} <small>${esc(sourceName(n))}${co.length ? ` · ${esc(n._a)} 쪽` : ""}${n.lag != null ? ` · <b class="mv-lag">${n.lag < 0 ? `움직임 ${-n.lag}분 전` : n.lag === 0 ? "움직임과 같은 분" : `가격이 먼저 움직이고 ${n.lag}분 뒤`}</b>` : ""}</small></li>`).join("")}</ul>`
           : `<p class="mv-none">시작 전 15분부터 확인한 구간에 연결할 관련 뉴스가 없습니다. 원인은 확인되지 않았습니다.</p>`}
+        ${as.length ? `<p class="mv-o"><b>📝 이 변곡점을 다룬 분석</b></p><ul class="mv-n">${as.slice(0, 3).map((n) => `<li class="mv-ni" data-ts="${n.ts}" role="button" tabindex="0"><span class="mv-dot"></span><b>${hm(n.ts)}</b> ${esc(newsText(n))} <small>${esc(sourceName(n))}${n.lag != null ? ` · <b class="mv-lag">${n.lag < 0 ? `움직임 ${-n.lag}분 전` : `움직임 ${n.lag}분 뒤`}</b>` : ""}</small></li>`).join("")}</ul>` : ""}
         ${nt ? `<div class="mv-note"><b>💡 ${esc(nt.title)}</b><p>${esc(nt.text)}</p></div>` : ""}
       </article>`;
     }).join("");
