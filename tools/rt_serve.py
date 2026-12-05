@@ -2,6 +2,7 @@
 
 GitHub 를 거치면 몇 분 늦는다 → Oracle 서버 → (Cloudflare 터널 https) → 사이트가 2초마다 직접 받는다.
 - 공개 시세 GET /rt, 게시 검증을 통과한 공개 뉴스·채널·5일선 GET /news, 익명 집계 POST /presence만 받는다. 키·계좌·주문 정보는 내보내지 않는다.
+- 12/5 방문 집계에 새 창(세션)·유입 채널·사람 표시·재방문 추가(visitor_stats.py, 본문 512바이트까지).
 - 12/5 화면 문구 번역 중계 GET·POST /tr(ui_translate.py, 상태는 GET /tr?lang=_stats · 12/5 한도 조정). ui_translate.py 만 바꾸면 autopull 이 재시작하지 않으니 이 파일도 함께 고친다.
 - 터널 주소(https://….trycloudflare.com)는 rt_url.txt 에 적고, live_news 가 news.json 'rt_url' 로 싣는다(주소가 바뀌어도 사이트가 따라감).
 - 비용 0: Cloudflare 무료 빠른 터널(계정·도메인 불필요). 고정 주소가 필요하면 도메인(연 1~2만 원) — 운영자 확인 뒤.
@@ -83,7 +84,7 @@ class H(BaseHTTPRequestHandler):
             return
         try:
             size = int(self.headers.get('Content-Length', '0'))
-            if not 0 < size <= 256:
+            if not 0 < size <= 512:
                 self.send_error(413)
                 return
             self.connection.settimeout(5)

@@ -67,6 +67,52 @@ class VisitorTests(unittest.TestCase):
         self.assertNotIn('a' * 32, data)
         self.assertNotIn('private', data)
 
+    def beat2(self, browser='a', session='d', src='direct', human=1, at=NOW, page=None):
+        stats.heartbeat(self.db, {'browser': browser * 32, 'page': (page or session) * 32, 'session': session * 32,
+                                  'src': src, 'human': human}, at)
+
+    def test_v2_payload_validation(self):
+        ok = {'browser': 'a' * 32, 'page': 'b' * 32, 'session': 'c' * 32, 'src': 'blog', 'human': 1}
+        self.assertTrue(stats.valid(ok))
+        self.assertFalse(stats.valid({**ok, 'src': 'https://evil.example/?q=x'}))
+        self.assertFalse(stats.valid({**ok, 'human': True}))
+        self.assertFalse(stats.valid({**ok, 'extra': 1}))
+
+    def test_windows_channels_humans_and_returns(self):
+        day = 86400
+        self.beat2('a', 'd', 'blog')                       # 1일: a 블로그로 들어와 클릭
+        self.beat2('a', 'd', 'blog', at=NOW + 30)          # 같은 창 신호 — 방문 1회
+        self.beat2('b', 'e', 'direct', human=0)            # b 는 클릭·스크롤 없음 → 사람 아님
+        self.beat2('a', 'f', 'naver', at=NOW + 2 * day)    # 3일: a 다시 옴(재방문), 새 창
+        self.beat2('c', '0', 'kakao', at=NOW + 2 * day)    # 3일: c 처음
+        self.beat2('c', '0', 'kakao', human=0, at=NOW + 2 * day + 30)   # 사람 표시는 꺼지지 않음
+        r = stats.channels(self.db, 14, NOW + 2 * day + 60)
+        d1, d3 = r['days']
+        self.assertEqual((d1['windows'], d1['human_windows'], d1['new'], d1['returning']), (2, 1, 1, 0))
+        self.assertEqual(d1['sources'], {'blog': 1})
+        self.assertEqual((d3['windows'], d3['human_windows'], d3['new'], d3['returning']), (2, 2, 1, 1))
+        self.assertEqual(d3['sources'], {'naver': 1, 'kakao': 1})
+        self.assertEqual(r['return_rate_30d'], {'new_browsers': 2, 'came_back': 1})
+
+    def test_v2_body_accepted_by_route(self):
+        previous = rt_serve.VISITORS
+        rt_serve.VISITORS = self.db
+        server = ThreadingHTTPServer(('127.0.0.1', 0), rt_serve.H)
+        worker = threading.Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            body = json.dumps({'browser': 'a' * 32, 'page': 'b' * 32, 'session': 'c' * 32, 'src': 'google', 'human': 1}).encode()
+            req = urllib.request.Request(f'http://127.0.0.1:{server.server_port}/presence', data=body,
+                                         headers={'Origin': 'https://trlab.net', 'Content-Type': 'text/plain'})
+            with urllib.request.urlopen(req) as response:
+                self.assertEqual(response.status, 204)
+        finally:
+            server.shutdown()
+            server.server_close()
+            worker.join()
+            rt_serve.VISITORS = previous
+        self.assertEqual(stats.channels(self.db, 1, NOW)['days'][0]['sources'], {'google': 1})
+
     def test_public_route_only_accepts_origin_and_shape(self):
         previous = rt_serve.VISITORS
         rt_serve.VISITORS = self.db
