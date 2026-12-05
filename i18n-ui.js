@@ -12893,6 +12893,105 @@ window.TRL_UI = {
 "id": "aljazeera",
 "ar": "الجزيرة"
 },
-"{0}단계": {"en": "Stage {0}", "ja": "第{0}段階", "zh-hans": "第{0}阶段", "zh-hant": "第{0}階段", "fr": "Étape {0}", "de": "Stufe {0}", "vi": "Giai đoạn {0}", "id": "Tahap {0}", "ar": "المرحلة {0}"}, "하락 채널 탈출": {"en": "Exit from falling channel", "ja": "下落チャネル脱出", "zh-hans": "脱离下降通道", "zh-hant": "脫離下降通道", "fr": "Sortie du canal baissier", "de": "Ausbruch aus dem Abwärtskanal", "vi": "Thoát kênh giảm", "id": "Keluar dari kanal turun", "ar": "الخروج من القناة الهابطة"}, "강한 반등": {"en": "Strong rebound", "ja": "力強い反発", "zh-hans": "强劲反弹", "zh-hant": "強勁反彈", "fr": "Rebond marqué", "de": "Starke Erholung", "vi": "Hồi phục mạnh", "id": "Rebound kuat", "ar": "ارتداد قوي"}, "상승 전환 확정": {"en": "Uptrend confirmed", "ja": "上昇転換確定", "zh-hans": "确认转为上涨", "zh-hant": "確認轉為上漲", "fr": "Retournement haussier confirmé", "de": "Aufwärtswende bestätigt", "vi": "Xác nhận chuyển sang tăng", "id": "Pembalikan naik terkonfirmasi", "ar": "تأكيد التحول إلى الصعود"}, "하락 채널 탈출(종가 확인 전)": {"en": "Exit from falling channel (before close confirmation)", "ja": "下落チャネル脱出(終値確認前)", "zh-hans": "脱离下降通道(收盘确认前)", "zh-hant": "脫離下降通道(收盤確認前)", "fr": "Sortie du canal baissier (avant confirmation à la clôture)", "de": "Ausbruch aus dem Abwärtskanal (vor Bestätigung durch Schluss)", "vi": "Thoát kênh giảm (chưa xác nhận bằng giá đóng cửa)", "id": "Keluar dari kanal turun (sebelum konfirmasi penutupan)", "ar": "الخروج من القناة الهابطة (قبل تأكيد الإغلاق)"}, "강한 반등(종가 확인 전)": {"en": "Strong rebound (before close confirmation)", "ja": "力強い反発(終値確認前)", "zh-hans": "强劲反弹(收盘确认前)", "zh-hant": "強勁反彈(收盤確認前)", "fr": "Rebond marqué (avant confirmation à la clôture)", "de": "Starke Erholung (vor Bestätigung durch Schluss)", "vi": "Hồi phục mạnh (chưa xác nhận bằng giá đóng cửa)", "id": "Rebound kuat (sebelum konfirmasi penutupan)", "ar": "ارتداد قوي (قبل تأكيد الإغلاق)"}, "상승 전환 확정(종가 확인 전)": {"en": "Uptrend confirmed (before close confirmation)", "ja": "上昇転換確定(終値確認前)", "zh-hans": "确认转为上涨(收盘确认前)", "zh-hant": "確認轉為上漲(收盤確認前)", "fr": "Retournement haussier confirmé (avant confirmation à la clôture)", "de": "Aufwärtswende bestätigt (vor Bestätigung durch Schluss)", "vi": "Xác nhận chuyển sang tăng (chưa xác nhận bằng giá đóng cửa)", "id": "Pembalikan naik terkonfirmasi (sebelum konfirmasi penutupan)", "ar": "تأكيد التحول إلى الصعود (قبل تأكيد الإغلاق)"}, "{0}차 상승 중 → {1}": {"en": "Up-leg {0} in progress → {1}", "ja": "{0}次上昇中 → {1}", "zh-hans": "第{0}波上涨中 → {1}", "zh-hant": "第{0}波上漲中 → {1}", "fr": "Vague de hausse n°{0} en cours → {1}", "de": "Aufwärtswelle {0} läuft → {1}", "vi": "Đang tăng đợt {0} → {1}", "id": "Kenaikan gelombang {0} berlangsung → {1}", "ar": "موجة الصعود {0} جارية → {1}"}
+"{0}단계": {
+"en": "Stage {0}",
+"ja": "第{0}段階",
+"zh-hans": "第{0}阶段",
+"zh-hant": "第{0}階段",
+"fr": "Étape {0}",
+"de": "Stufe {0}",
+"vi": "Giai đoạn {0}",
+"id": "Tahap {0}",
+"ar": "المرحلة {0}"
+},
+"하락 채널 탈출": {
+"en": "Exit from falling channel",
+"ja": "下落チャネル脱出",
+"zh-hans": "脱离下降通道",
+"zh-hant": "脫離下降通道",
+"fr": "Sortie du canal baissier",
+"de": "Ausbruch aus dem Abwärtskanal",
+"vi": "Thoát kênh giảm",
+"id": "Keluar dari kanal turun",
+"ar": "الخروج من القناة الهابطة"
+},
+"강한 반등": {
+"en": "Strong rebound",
+"ja": "力強い反発",
+"zh-hans": "强劲反弹",
+"zh-hant": "強勁反彈",
+"fr": "Rebond marqué",
+"de": "Starke Erholung",
+"vi": "Hồi phục mạnh",
+"id": "Rebound kuat",
+"ar": "ارتداد قوي"
+},
+"상승 전환 확정": {
+"en": "Uptrend confirmed",
+"ja": "上昇転換確定",
+"zh-hans": "确认转为上涨",
+"zh-hant": "確認轉為上漲",
+"fr": "Retournement haussier confirmé",
+"de": "Aufwärtswende bestätigt",
+"vi": "Xác nhận chuyển sang tăng",
+"id": "Pembalikan naik terkonfirmasi",
+"ar": "تأكيد التحول إلى الصعود"
+},
+"하락 채널 탈출(종가 확인 전)": {
+"en": "Exit from falling channel (before close confirmation)",
+"ja": "下落チャネル脱出(終値確認前)",
+"zh-hans": "脱离下降通道(收盘确认前)",
+"zh-hant": "脫離下降通道(收盤確認前)",
+"fr": "Sortie du canal baissier (avant confirmation à la clôture)",
+"de": "Ausbruch aus dem Abwärtskanal (vor Bestätigung durch Schluss)",
+"vi": "Thoát kênh giảm (chưa xác nhận bằng giá đóng cửa)",
+"id": "Keluar dari kanal turun (sebelum konfirmasi penutupan)",
+"ar": "الخروج من القناة الهابطة (قبل تأكيد الإغلاق)"
+},
+"강한 반등(종가 확인 전)": {
+"en": "Strong rebound (before close confirmation)",
+"ja": "力強い反発(終値確認前)",
+"zh-hans": "强劲反弹(收盘确认前)",
+"zh-hant": "強勁反彈(收盤確認前)",
+"fr": "Rebond marqué (avant confirmation à la clôture)",
+"de": "Starke Erholung (vor Bestätigung durch Schluss)",
+"vi": "Hồi phục mạnh (chưa xác nhận bằng giá đóng cửa)",
+"id": "Rebound kuat (sebelum konfirmasi penutupan)",
+"ar": "ارتداد قوي (قبل تأكيد الإغلاق)"
+},
+"상승 전환 확정(종가 확인 전)": {
+"en": "Uptrend confirmed (before close confirmation)",
+"ja": "上昇転換確定(終値確認前)",
+"zh-hans": "确认转为上涨(收盘确认前)",
+"zh-hant": "確認轉為上漲(收盤確認前)",
+"fr": "Retournement haussier confirmé (avant confirmation à la clôture)",
+"de": "Aufwärtswende bestätigt (vor Bestätigung durch Schluss)",
+"vi": "Xác nhận chuyển sang tăng (chưa xác nhận bằng giá đóng cửa)",
+"id": "Pembalikan naik terkonfirmasi (sebelum konfirmasi penutupan)",
+"ar": "تأكيد التحول إلى الصعود (قبل تأكيد الإغلاق)"
+},
+"{0}차 상승 중 → {1}": {
+"en": "Up-leg {0} in progress → {1}",
+"ja": "{0}次上昇中 → {1}",
+"zh-hans": "第{0}波上涨中 → {1}",
+"zh-hant": "第{0}波上漲中 → {1}",
+"fr": "Vague de hausse n°{0} en cours → {1}",
+"de": "Aufwärtswelle {0} läuft → {1}",
+"vi": "Đang tăng đợt {0} → {1}",
+"id": "Kenaikan gelombang {0} berlangsung → {1}",
+"ar": "موجة الصعود {0} جارية → {1}"
+},
+"AI 컴퓨팅 비용·수요": {
+"_mt": 1,
+"en": "AI computing cost/demand",
+"ja": "AIコンピューティング費用・需要",
+"zh-hans": "AI计算成本/需求",
+"zh-hant": "AI計算成本/需求",
+"fr": "Coût/demande de calcul de l’IA",
+"de": "Kosten/Bedarf für KI-Computing",
+"vi": "Chi phí/nhu cầu điện toán AI",
+"id": "Biaya/permintaan komputasi AI",
+"ar": "تكلفة/طلب حوسبة الذكاء الاصطناعي"
+}
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
