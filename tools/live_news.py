@@ -370,7 +370,12 @@ URL_ANY = re.compile(r"https?://\S+")
 DOMAIN_ONLY = re.compile(r"[\w.\-]+\.(?:com|co\.kr|kr|net|io)", re.I)
 # 2단계(11/22 운영자 A안): 사진 글자(무료 Tesseract)는 '요약하는 고잉'·시황 채널, PDF 는 시황·전략 채널만(증권사 리포트 채널 제외)
 OCR_CHANNELS = {"one_going"} | BROKER_STRAT | ANALYSIS
+# 12/6 운영자 "사진·PDF·링크도 분석 — 텔레그램 내용 매우 중요": 속보 채널(김치터미널·실시간 주식뉴스) 밖 모든 채널의 사진·PDF 를 읽는다.
+# 목표가·투자의견이 첨부 글자에 있으면 STOCKREC 로 그대로 뺀다(리포트 전문은 싣지 않고 제목 + 한 줄만).
 PDF_CHANNELS = set(BROKER_STRAT)
+MEDIA_SKIP = {"KimchiTerminal", "realtime_stock_news"}   # 하루 수백 건 속보 — 수집기도 글자만 받는다
+OCR_CHANNELS = set(CHANNELS) - MEDIA_SKIP
+PDF_CHANNELS = set(CHANNELS) - MEDIA_SKIP
 MEDIA_STATS: dict = {}
 RUN_T0 = time.monotonic()        # 이번 1분 회차 시작(사진·PDF 처리 시간 예산 계산용)
 RUN_LIMIT_S = 45                 # 회차 시작 뒤 이만큼 지났으면 사진·PDF 처리는 다음 회차로(1분 갱신이 55초를 넘지 않게)
@@ -414,6 +419,9 @@ def prep_media() -> None:
             rows = _tg_rows(con, (datetime.now(timezone.utc) - timedelta(hours=KEEP_H_STRAT)).isoformat())
         finally:
             con.close()
+        if os.environ.get("TRL_NET_OFF"):                 # Oracle: 글자 꺼내기는 tools/tg_enrich.py 가 앞 단계에서 한다(12/6)
+            MEDIA_STATS.update({"skip": "앞 단계(tg_enrich)에서 처리"})
+            return
         cands = []
         for ch, _, text, _, mtype, path in rows:          # 최신 글 먼저
             k = media_kind(ch, mtype) if path else None

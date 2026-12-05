@@ -11,13 +11,15 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import time
 import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
-CACHE = Path(__file__).resolve().parent / "linktitle_cache.json"
+# 12/6: Oracle 은 코드 복사본이 바뀔 때마다 새 폴더라 결과가 사라졌다 → TRL_CACHE_DIR 이 있으면 그곳(고정 폴더)
+CACHE = Path(os.environ["TRL_CACHE_DIR"]) / "linktitle_cache.json" if os.environ.get("TRL_CACHE_DIR") else Path(__file__).resolve().parent / "linktitle_cache.json"
 BUDGET = 12
 RETRY_MIN = 15
 MAX_TRY = 5
@@ -75,6 +77,8 @@ def title_for(url: str) -> tuple[str, str] | None:
     if isinstance(v, list) and v:
         return (v[0], v[1])
     if v != "∅" and not _due(v, now):
+        return None
+    if os.environ.get("TRL_NET_OFF"):              # 사이트 만들기 단계(인터넷 막힘): 저장된 제목만, 실패 기록도 남기지 않음
         return None
     if _state["left"] <= 0 or not url.startswith(("http://", "https://")):
         return None

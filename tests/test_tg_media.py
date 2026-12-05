@@ -213,10 +213,12 @@ class Media(Base):
         self.assertEqual(ln.from_telegram(), [])
         self.assertEqual(ln.TG_STATS["요약하는 고잉"]["stockrec"], 1)
 
-    def test_report_channel_photo_not_ocr(self):
-        self.assertIsNone(ln.media_kind("YoungTiger_stock", "photo"))
-        self.assertIsNone(ln.media_kind("YoungTiger_stock", "pdf"))          # 증권사 리포트 PDF 채널 제외
-        self.assertIsNone(ln.media_kind("one_going", "pdf"))
+    def test_media_channels_all_but_fast_news(self):
+        # 12/6 운영자 "사진·PDF도 분석": 속보 채널(김치터미널·실시간 주식뉴스)만 빼고 모두 대상. 목표가·투자의견은 STOCKREC 로 그대로 뺀다.
+        self.assertIsNone(ln.media_kind("KimchiTerminal", "photo"))
+        self.assertIsNone(ln.media_kind("realtime_stock_news", "pdf"))
+        self.assertEqual(ln.media_kind("YoungTiger_stock", "photo"), "ocr")
+        self.assertEqual(ln.media_kind("kiwoom_semibat", "pdf"), "pdf")
         self.assertEqual(ln.media_kind("HANAStrategy", "pdf"), "pdf")
         self.assertEqual(ln.media_kind("HANAStrategy", "photo"), "ocr")
 

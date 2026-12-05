@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import sqlite3
@@ -18,7 +19,7 @@ import subprocess
 import time
 from pathlib import Path
 
-CACHE_DB = Path(__file__).resolve().parent / "media_text.sqlite3"
+CACHE_DB = Path(os.environ["TRL_CACHE_DIR"]) / "media_text.sqlite3" if os.environ.get("TRL_CACHE_DIR") else Path(__file__).resolve().parent / "media_text.sqlite3"
 
 # ── 회차당 처리 한도(보수적 기본값 — 근거는 티켓 인수인계, CTO 확인 필요) ──
 MAX_OCR_PER_RUN = 2        # 사진 OCR 장수/회차
