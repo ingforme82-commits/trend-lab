@@ -26,6 +26,7 @@ LANGS = {"en": "en", "ja": "ja", "zh-hans": "zh-CN", "zh-hant": "zh-TW", "fr": "
 PH = re.compile(r"\{(?:\d+|w)\}")
 SEP = "\n"
 BATCH_CHARS = 1500
+FAILS = 0
 
 
 def load() -> tuple[str, dict]:
@@ -54,15 +55,20 @@ def restore(s: str, toks: list[str]) -> str:
 
 def gtx(text: str, tl: str) -> str:
     q = urllib.parse.urlencode({"client": "gtx", "sl": "ko", "tl": tl, "dt": "t", "q": text})
-    for wait in (0, 2, 6, 15):
+    global FAILS
+    if FAILS >= 6:                                         # 12/5 Actions 첫 실행이 25분 넘게 걸림 → 연속 실패면 바로 포기(다음 실행 때 이어서)
+        raise RuntimeError("번역 서버 응답 없음")
+    for wait in (0, 2):
         time.sleep(wait)
         try:
             with urllib.request.urlopen(urllib.request.Request("https://translate.googleapis.com/translate_a/single?" + q,
                                                                headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
                 j = json.loads(r.read())
+            FAILS = 0
             return "".join(seg[0] for seg in j[0] if seg and seg[0])
         except Exception:  # noqa: BLE001
             continue
+    FAILS += 1
     raise RuntimeError("번역 요청 실패")
 
 
@@ -83,6 +89,9 @@ def translate_all(keys: list[str], tl: str) -> dict[str, str]:
         if len(res) != len(chunk):                     # 줄 수가 어긋나면 하나씩
             res = []
             for c in chunk:
+                if FAILS >= 6:
+                    res.append("")
+                    continue
                 try:
                     res.append(gtx(c, tl))
                 except RuntimeError:
@@ -122,8 +131,9 @@ def main() -> None:
             if L not in e:
                 e[L] = v
                 added += 1
-        print(f"  {L}: {len(got)}/{len(need[L])}")
-    save(src, ui)
+        print(f"  {L}: {len(got)}/{len(need[L])}", flush=True)
+        save(src, ui)                                      # 언어마다 저장 — 중간에 멈춰도 받은 만큼은 남는다
+        src, _ = load()
     print(f"넣은 번역 {added}개 → i18n-ui.js")
 
 
