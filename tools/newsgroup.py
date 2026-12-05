@@ -32,15 +32,28 @@ EXAM_SOCIAL = re.compile(
 MARKET_LINK = re.compile(r"실적|매출|영업이익|공급\s*계약|수주|공시|주가|주식|상장사|earnings|revenue|shares|contract", re.I)
 COMPANY_LINK = re.compile(r"삼성전자|하이닉스|엔비디아|Nvidia|Meta\b|메타|Apple\b|애플|Google\b|구글|[가-힣A-Za-z]+\s*\([A-Z]{2,5}\)|\b(?:NVDA|META|AAPL|GOOGL)\b", re.I)
 
-# 시장 밖 기사(스포츠·연예·날씨) — 시장 단서가 없을 때만 뺀다.
-# 11/29: 02:55 커밋에서 한글이 '??'로 깨져 정규식 오류 → newsgroup import 실패로 속보 갱신이 02:57에 멈췄던 것을 복구
+# 경기 기사에서는 선수 계약·승률·이적 시장도 흔하다. 기업·산업 관련 단서를 별도로 본다.
+SPORTS = re.compile(
+    r"스포츠|야구|축구|농구|배구|골프|태권도|올림픽|월드컵|K리그|"
+    r"\b(?:WKBL|KBL|KBO|APBC|V리그|NBA|WNBA|MLB|NFL|NHL|FIFA|UEFA|UFC)\b|"
+    r"홈런|투수|마운드|리바운드|데뷔전|국가대표|"
+    r"\d+\s*점\s*(?:차|을)?\s*(?:완승|대승|승리|패배)|"
+    r"\b(?:sports?|baseball|football|soccer|basketball|volleyball|golf|olympics?|world cup|scored \d+ points)\b",
+    re.I,
+)
+SPORTS_ECONOMY = re.compile(
+    r"주가|증시|시가총액|상장사|영업이익|순이익|매출|중계권|"
+    r"분기\s*실적|실적\s*(?:발표|전망)|기업\s*공시|스폰서십|후원\s*계약|경제\s*효과|"
+    r"\b(?:stock price|shares (?:rise|fall|jump|drop)|market cap|quarterly earnings|"
+    r"revenue|operating profit|broadcast(?:ing)? rights|media rights|sponsorship|economic impact)\b",
+    re.I,
+)
+
+# 시장 밖 기사(연예·날씨·문화)는 시장 단서가 없을 때 뺀다.
 NON_MARKET = re.compile(
-    r"야구|축구|농구|배구|골프|KBO|K리그|프로야구|올림픽|월드컵|"
-    r"e스포츠|연예|아이돌|예능|드라마|콘서트|팬미팅|열애|결혼식|"
-    r"홈런|투수|타자|감독\s?경질|국가대표|"
-    r"날씨|기온|미세먼지|폭설|한파 특보|"
-    r"\bbaseball\b|\bfootball\b|\bsoccer\b|\bbasketball\b|\bgolf\b|"
-    r"\bsports?\b|\bcelebrity\b|\bactor\b|\bactress\b|\bsinger\b|"
+    r"연예|아이돌|예능|드라마|콘서트|팬미팅|열애|결혼식|무형유산|"
+    r"작사.*작곡|날씨|기온|미세먼지|폭설|한파 특보|"
+    r"\bcelebrity\b|\bactor\b|\bactress\b|\bsinger\b|"
     r"\bconcert\b|\bmovie\b|\bdrama\b|\bweather\b",
     re.I,
 )
@@ -75,6 +88,8 @@ def market_item(item: dict) -> dict | None:
     if EXAM_SOCIAL.search(text) and not (COMPANY_LINK.search(text) and MARKET_LINK.search(text)):
         return None
     if LOCAL_CRIME.search(text) and not ECONOMIC_CRIME_CONTEXT.search(text):
+        return None
+    if SPORTS.search(text) and not SPORTS_ECONOMY.search(text):
         return None
     if NON_MARKET.search(text) and not MARKET_CONTEXT.search(text):
         return None
