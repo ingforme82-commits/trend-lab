@@ -1,0 +1,34 @@
+name: symbols sync (⭐ 내 종목 전 종목 검색표)
+# 12/5 운영자 "테슬라가 안 보임" — 국내 코스피·코스닥·ETF + 미국 시가총액 10억 달러 이상·주요 ETF 목록을 data/symbols.json 으로.
+# 한 곳이 실패하면 지난 값을 그대로 둔다(tools/build_symbols.py). 바뀐 경우만 main 에 올린다.
+on:
+  schedule:
+    - cron: '23 21 * * *'        # 매일 06:23 KST (전날 상장·상장폐지 반영)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/build_symbols.py', '.github/workflows/symbols-sync.yml']
+permissions:
+  contents: write
+concurrency:
+  group: symbols-sync
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: 목록 만들기
+        run: python tools/build_symbols.py
+      - name: 올리기(바뀐 경우만)
+        run: |
+          python -c "import json;d=json.load(open('data/symbols.json'));assert d['n']['us']>500;print(d['n'])"
+          git diff --quiet -- data/symbols.json && { echo "변경 없음"; exit 0; }
+          git config user.name "trl-symbols-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/symbols.json
+          git commit -m "symbols: 전 종목 검색표 갱신 ($(TZ=Asia/Seoul date +%m-%d))"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

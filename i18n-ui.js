@@ -12665,6 +12665,83 @@ window.TRL_UI = {
 "vi": "Tin nóng Việc mở rộng mỏ Bắc Qatar bị trì hoãn do nhiễu loạn Hormuz",
 "id": "Berita Terkini Perluasan Lapangan Utara Qatar tertunda karena gangguan Hormuz",
 "ar": "عاجل تأجيل توسعة حقل شمال قطر بسبب اضطراب هرمز"
+},
+"일봉을 불러오는 중입니다.": {
+"en": "Loading daily bars…",
+"ja": "日足を読み込み中です。",
+"zh-hans": "正在加载日线…",
+"zh-hant": "正在載入日線…",
+"fr": "Chargement des cours journaliers…",
+"de": "Tageskurse werden geladen…",
+"vi": "Đang tải dữ liệu ngày…",
+"id": "Memuat data harian…",
+"ar": "جارٍ تحميل البيانات اليومية…"
+},
+"지금은 이 종목 일봉을 받지 못했습니다. 잠시 뒤 다시 확인합니다.": {
+"en": "Couldn't get daily bars for this stock right now. Will check again shortly.",
+"ja": "現在この銘柄の日足を取得できませんでした。しばらくして再確認します。",
+"zh-hans": "暂时无法获取该股票的日线，稍后会再次确认。",
+"zh-hant": "暫時無法獲取該股票的日線，稍後會再次確認。",
+"fr": "Impossible d'obtenir les cours journaliers pour le moment. Nouvel essai bientôt.",
+"de": "Tageskurse derzeit nicht verfügbar. Wir prüfen gleich erneut.",
+"vi": "Hiện chưa lấy được dữ liệu ngày của mã này. Sẽ kiểm tra lại sau.",
+"id": "Data harian saham ini belum bisa diambil. Akan dicek lagi sebentar lagi.",
+"ar": "تعذّر جلب البيانات اليومية لهذا السهم الآن. سنعيد المحاولة قريبًا."
+},
+"{0}/{1} 종가 기준": {
+"en": "As of {0}/{1} close",
+"ja": "{0}/{1} 終値基準",
+"zh-hans": "以{0}/{1}收盘价为准",
+"zh-hant": "以{0}/{1}收盤價為準",
+"fr": "Clôture du {0}/{1}",
+"de": "Schlusskurs {0}/{1}",
+"vi": "Theo giá đóng cửa {0}/{1}",
+"id": "Per penutupan {0}/{1}",
+"ar": "حسب إغلاق {0}/{1}"
+},
+"일봉 불러오는 중": {
+"en": "Loading daily bars",
+"ja": "日足読み込み中",
+"zh-hans": "日线加载中",
+"zh-hant": "日線載入中",
+"fr": "Chargement",
+"de": "Wird geladen",
+"vi": "Đang tải",
+"id": "Memuat",
+"ar": "جارٍ التحميل"
+},
+"찾는 종목이 없습니다. 종목명이나 코드(예: {0}, TSLA)로 찾아 보세요.": {
+"en": "No match. Try a name or code (e.g. {0}, TSLA).",
+"ja": "該当する銘柄がありません。銘柄名やコード（例：{0}、TSLA）で検索してください。",
+"zh-hans": "没有找到该股票。请用名称或代码（例：{0}、TSLA）搜索。",
+"zh-hant": "沒有找到該股票。請用名稱或程式碼（例：{0}、TSLA）搜尋。",
+"fr": "Aucun résultat. Essayez un nom ou un code (ex. {0}, TSLA).",
+"de": "Kein Treffer. Name oder Kürzel versuchen (z. B. {0}, TSLA).",
+"vi": "Không tìm thấy. Hãy thử tên hoặc mã (vd: {0}, TSLA).",
+"id": "Tidak ditemukan. Coba nama atau kode (mis. {0}, TSLA).",
+"ar": "لا توجد نتيجة. جرّب الاسم أو الرمز (مثل {0} وTSLA)."
+},
+"종목 목록을 불러오는 중입니다.": {
+"en": "Loading the stock list…",
+"ja": "銘柄リストを読み込み中です。",
+"zh-hans": "正在加载股票列表…",
+"zh-hant": "正在載入股票列表…",
+"fr": "Chargement de la liste des titres…",
+"de": "Aktienliste wird geladen…",
+"vi": "Đang tải danh sách mã…",
+"id": "Memuat daftar saham…",
+"ar": "جارٍ تحميل قائمة الأسهم…"
+},
+"미국": {
+"en": "US",
+"ja": "米国",
+"zh-hans": "美国",
+"zh-hant": "美國",
+"fr": "États-Unis",
+"de": "USA",
+"vi": "Mỹ",
+"id": "AS",
+"ar": "الولايات المتحدة"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

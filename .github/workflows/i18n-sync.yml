@@ -5,7 +5,7 @@ name: i18n sync (화면 한국어 → 10개 언어 자동 번역표)
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'study.html', '*.js', 'data/**', 'tools/i18n/**', '.github/workflows/i18n-sync.yml']
+    paths: ['index.html', 'study.html', '*.js', 'data/**', '!data/symbols.json', 'tools/i18n/**', '.github/workflows/i18n-sync.yml']
   schedule:
     - cron: '17 18 * * *'        # 매일 03:17 KST (속보·시세 문구 변화 반영)
   workflow_dispatch:

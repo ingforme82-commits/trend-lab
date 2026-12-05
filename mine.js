@@ -3,7 +3,9 @@
  * 2) 종목마다 신호등(추세 위·경계·추세 아래)과 사실 한 줄 — 5일선·20일선·외국인 수급·캔들. 매수·매도 표현은 쓰지 않는다.
  * 3) 📖 용어 사전 — 화면에 나오는 말을 한 줄로.
  * 자료: news.js 가 채우는 window.trlChan(일봉) · trlSectors(섹터 시세) · trlFlows(국내 수급) — 'trl:news' 때 다시 그린다.
- * 1단계 범위는 사이트가 이미 받는 종목(약 200개). 전 종목 조회는 2단계(Oracle 조회 API). */
+ * 1단계 범위는 사이트가 이미 받는 종목(약 200개).
+ * 2단계(12/5 "테슬라가 안 보임 · 일봉 없는 종목도"): 검색은 data/symbols.json(국내 전 종목·ETF + 미국 주요 종목, 검색창을 누를 때 한 번 받음),
+ *   일봉이 없는 종목은 Oracle /q(daily_q.py)에서 최근 60일 종가를 받아 같은 방식으로 계산한다. 받은 값은 '○/○ 종가 기준'으로 표시. */
 (() => {
   "use strict";
   const KEY = "trl.mine.v1";
@@ -15,6 +17,44 @@
   const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, 30) : []; } catch { return []; } };
   const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* 사생활 보호 모드 등 — 화면에서만 */ } };
   let mine = load();
+
+  // ── 전 종목 검색표 · 일봉 조회(2단계) ─────────────
+  let SYM = null, symLoading = null;
+  const MKT = { ks: "코스피", kq: "코스닥", etf: "ETF", us: "미국" };
+  function loadSym() {
+    if (SYM || symLoading) return symLoading;
+    symLoading = fetch("data/symbols.json", { cache: "force-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+      SYM = new Map();
+      for (const [code, name, mkt, alt] of (d && d.s) || []) SYM.set(code, { code, name, mkt, alt, cc: mkt === "us" ? "us" : "kr", key: norm(name) + " " + norm(code) + " " + norm(alt) + " " + cho(norm(name)) });
+      render(); if ($("#mineQ").value.trim()) showHits();
+    }).catch(() => { SYM = new Map(); });
+    return symLoading;
+  }
+  const Q = new Map();                                   // code → {rows, d, src} | "wait" | {fail: 시각}
+  function needQ(code) {
+    const o = U.get(code), q = Q.get(code);
+    if (o && (o.rows || []).length >= 21) return false;
+    if (q === "wait" || (q && q.rows && q.rows.length)) return false;
+    return !(q && q.fail && Date.now() - q.fail < 60000);
+  }
+  function loadQ() {
+    const base = window.trlRtUrl; if (!base) return;
+    for (const code of mine.filter(needQ).slice(0, 8)) {
+      Q.set(code, "wait");
+      fetch(`${base}/q?code=${encodeURIComponent(code)}`, { mode: "cors" }).then((r) => r.ok ? r.json() : null)
+        .then((j) => { Q.set(code, j && (j.rows || []).length >= 2 ? j : { fail: Date.now() }); render(); })
+        .catch(() => { Q.set(code, { fail: Date.now() }); render(); });
+    }
+  }
+  function withQ(code, o) {                              // 사이트 자료에 일봉이 없으면 조회한 일봉을 붙인다
+    const q = Q.get(code);
+    if (!q || !q.rows || !q.rows.length) return o;
+    const s = SYM && SYM.get(code), rows = q.rows, L = rows.length;
+    if (o && (o.rows || []).length >= 21) return o;
+    if (o) return { ...o, rows, qd: q.d };
+    const c = +rows[L - 1][4], p = L > 1 ? +rows[L - 2][4] : null;
+    return { code, name: s ? s.name : code, px: c, chg: p ? (c / p - 1) * 100 : null, cc: q.cc || (s && s.cc), cur: (q.cc || (s && s.cc)) === "us" ? "USD" : null, rows, qd: q.d, closeOnly: true };
+  }
 
   // ── 줄임말 · 초성 ─────────────────────────────
   const ALIAS = {
@@ -77,8 +117,8 @@
   // ── 그리기 ─────────────────────────────────
   let U = new Map();
   function card(code) {
-    const o = U.get(code);
-    if (!o) return `<article class="mine-card mine-none"><div class="mine-top"><b>${esc(code)}</b><button type="button" class="mine-x" data-del="${esc(code)}" aria-label="빼기">✕</button></div><p class="fine">아직 이 종목 자료가 없습니다. 전 종목 조회는 준비 중입니다.</p></article>`;
+    const o = withQ(code, U.get(code)), s = SYM && SYM.get(code), q = Q.get(code);
+    if (!o) return `<article class="mine-card mine-none"><div class="mine-top"><b class="mine-name">${esc(s ? s.name : code)}</b><span class="mine-code">${esc(code)}</span><button type="button" class="mine-x" data-del="${esc(code)}" aria-label="빼기">✕</button></div><p class="fine">${q === "wait" || (!q && window.trlRtUrl) ? "일봉을 불러오는 중입니다." : "지금은 이 종목 일봉을 받지 못했습니다. 잠시 뒤 다시 확인합니다."}</p></article>`;
     const t = trend(o), L = t ? LIGHT[t.state] : null;
     const cls = o.chg > 0 ? "up" : o.chg < 0 ? "down" : "flat";
     const chg = o.chg == null ? "" : `${o.chg > 0 ? "▲" : o.chg < 0 ? "▼" : ""}${Math.abs(o.chg).toFixed(2)}%`;
@@ -86,8 +126,8 @@
     return `<article class="mine-card"><div class="mine-top"><b class="mine-name">${esc(o.name || code)}</b><span class="mine-code">${esc(code)}</span>
       <button type="button" class="mine-x" data-del="${esc(code)}" aria-label="빼기">✕</button></div>
       <div class="mine-px"><span class="mn">${price(o)}</span> <span class="${cls} mn">${chg}</span>
-      ${L ? `<span class="mine-light term ${L[1]}" data-term="추세 위·경계·추세 아래"><i></i>${L[0]}</span>` : `<span class="mine-light lt-none"><i></i>일봉 자료 없음</span>`}</div>
-      ${spark}<p class="mine-facts">${facts(o, t).join("<span class=\"mine-dot\"> · </span>") || "<span>오늘 등락만 확인됩니다.</span>"}</p></article>`;
+      ${L ? `<span class="mine-light term ${L[1]}" data-term="추세 위·경계·추세 아래"><i></i>${L[0]}</span>` : `<span class="mine-light lt-none"><i></i>${q === "wait" ? "일봉 불러오는 중" : "일봉 자료 없음"}</span>`}</div>
+      ${o.qd ? `<p class="mine-asof fine">${esc(o.qd.slice(5).replace("-", "/"))} 종가 기준</p>` : ""}${spark}<p class="mine-facts">${facts(o, t).join("<span class=\"mine-dot\"> · </span>") || "<span>오늘 등락만 확인됩니다.</span>"}</p></article>`;
   }
   function sparkline(c) {
     if (c.length < 2) return "";
@@ -103,6 +143,8 @@
     if (!mine.length) {
       list.innerHTML = `<p class="mine-empty">관심 종목 3개를 골라 보세요. 다음에 들어오면 여기 먼저 보입니다.</p><div class="mine-chips">${SUGGEST.filter((c) => U.has(c)).map((c) => `<button type="button" class="chip" data-add="${c}">＋ ${esc(U.get(c).name)}</button>`).join("")}</div>`;
     } else list.innerHTML = `<div class="mine-grid">${mine.map(card).join("")}</div>`;
+    if (mine.some((c) => !U.has(c)) && !SYM) loadSym();
+    if (mine.some(needQ)) setTimeout(loadQ, 0);
   }
   function hits(q) {
     const n = norm(q); if (!n) return [];
@@ -110,13 +152,20 @@
     const out = [];
     if (ali && U.has(ali)) out.push(U.get(ali));
     for (const o of U.values()) { if (o !== U.get(ali) && o.key.includes(n)) out.push(o); if (out.length >= 8) break; }
+    if (SYM && out.length < 8) {                         // 전 종목 — 코드·이름 앞부분이 맞는 것 먼저
+      const seen = new Set(out.map((o) => o.code)), more = [];
+      for (const o of SYM.values()) if (!seen.has(o.code) && o.key.includes(n)) { more.push(o); if (more.length >= 200) break; }
+      const rank = (o) => (norm(o.code) === n ? 0 : norm(o.name).startsWith(n) || norm(o.code).startsWith(n) ? 1 : 2);
+      more.sort((a, b) => rank(a) - rank(b));
+      out.push(...more.slice(0, 8 - out.length));
+    }
     return out;
   }
   function showHits() {
     const ul = $("#mineHits"), q = $("#mineQ").value, h = hits(q);
     ul.hidden = !q.trim();
-    ul.innerHTML = h.length ? h.map((o) => `<li><button type="button" data-add="${esc(o.code)}"><b>${esc(o.name)}</b> <span class="mine-code">${esc(o.code)}</span> <span class="${o.chg > 0 ? "up" : o.chg < 0 ? "down" : "flat"} mn">${o.chg == null ? "" : (o.chg > 0 ? "+" : "") + (+o.chg).toFixed(2) + "%"}</span>${mine.includes(o.code) ? " ★" : ""}</button></li>`).join("")
-      : `<li class="fine">사이트에서 받는 종목 중에는 없습니다. 전 종목 조회는 준비 중입니다.</li>`;
+    ul.innerHTML = h.length ? h.map((o) => `<li><button type="button" data-add="${esc(o.code)}"><b>${esc(o.name)}</b> <span class="mine-code">${esc(o.code)}</span> ${o.mkt ? `<span class="mine-mkt">${esc(MKT[o.mkt] || "")}</span>` : `<span class="${o.chg > 0 ? "up" : o.chg < 0 ? "down" : "flat"} mn">${o.chg == null ? "" : (o.chg > 0 ? "+" : "") + (+o.chg).toFixed(2) + "%"}</span>`}${mine.includes(o.code) ? " ★" : ""}</button></li>`).join("")
+      : `<li class="fine">${SYM ? "찾는 종목이 없습니다. 종목명이나 코드(예: 005930, TSLA)로 찾아 보세요." : "종목 목록을 불러오는 중입니다."}</li>`;
   }
   box.addEventListener("click", (e) => {
     const a = e.target.closest("[data-add]"), d = e.target.closest("[data-del]"), t = e.target.closest(".term");
@@ -124,7 +173,8 @@
     else if (d) { mine = mine.filter((x) => x !== d.dataset.del); save(mine); render(); }
     else if (t) openTerms(t.dataset.term);
   });
-  $("#mineQ").addEventListener("input", showHits);
+  $("#mineQ").addEventListener("input", () => { loadSym(); showHits(); });
+  $("#mineQ").addEventListener("focus", loadSym, { once: true });
   $("#mineQ").addEventListener("keydown", (e) => { if (e.key === "Enter") { const b = $("#mineHits button"); if (b) b.click(); } if (e.key === "Escape") $("#mineHits").hidden = true; });
   document.addEventListener("click", (e) => { if (!e.target.closest(".mine-search")) $("#mineHits").hidden = true; });
   $("#mineTerms").addEventListener("click", () => openTerms());

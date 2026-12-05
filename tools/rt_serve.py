@@ -4,6 +4,7 @@ GitHub 를 거치면 몇 분 늦는다 → Oracle 서버 → (Cloudflare 터널 
 - 공개 시세 GET /rt, 게시 검증을 통과한 공개 뉴스·채널·5일선 GET /news, 익명 집계 POST /presence만 받는다. 키·계좌·주문 정보는 내보내지 않는다.
 - 12/5 방문 집계에 새 창(세션)·유입 채널·사람 표시·재방문 추가(visitor_stats.py, 본문 512바이트까지).
 - 12/5 화면 문구 번역 중계 GET·POST /tr(ui_translate.py, 상태는 GET /tr?lang=_stats · 12/5 한도 조정). ui_translate.py 만 바꾸면 autopull 이 재시작하지 않으니 이 파일도 함께 고친다.
+- 12/5 ⭐ 내 종목 일봉 조회 GET /q?code=TSLA(daily_q.py — 사이트 주소에서 온 요청만, 10분 저장·접속당 한도). daily_q.py 만 바꾸면 재시작이 안 되니 이 파일도 함께 고친다.
 - 터널 주소(https://….trycloudflare.com)는 rt_url.txt 에 적고, live_news 가 news.json 'rt_url' 로 싣는다(주소가 바뀌어도 사이트가 따라감).
 - 비용 0: Cloudflare 무료 빠른 터널(계정·도메인 불필요). 고정 주소가 필요하면 도메인(연 1~2만 원) — 운영자 확인 뒤.
 
@@ -29,6 +30,7 @@ import keystore  # noqa: E402
 import visitor_stats  # noqa: E402
 import fast_feed  # noqa: E402
 import ui_translate  # noqa: E402
+import daily_q  # noqa: E402
 
 RT = keystore.state_dir() / "rt.json"
 URL_FILE = keystore.state_dir() / "rt_url.txt"
@@ -111,6 +113,23 @@ class H(BaseHTTPRequestHandler):
             body = json.dumps(ui_translate.table(lang), ensure_ascii=False).encode('utf-8')
             self.send_response(200)
             self._tr_headers(None, 'public, max-age=120')
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if self.path.split('?')[0] == '/q':
+            origin = self.headers.get('Origin')
+            if origin not in visitor_stats.ORIGINS:
+                self.send_error(403)
+                return
+            code = parse_qs(urlsplit(self.path).query).get('code', [''])[0]
+            ip = self.headers.get('CF-Connecting-IP') or self.client_address[0]
+            try:
+                out = daily_q.get(code, ip)
+            except Exception:
+                out = {'code': code[:12], 'rows': []}
+            body = json.dumps(out, ensure_ascii=False).encode('utf-8')
+            self.send_response(200)
+            self._tr_headers(origin, 'private, max-age=300')
             self.end_headers()
             self.wfile.write(body)
             return
