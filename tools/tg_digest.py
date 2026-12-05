@@ -19,6 +19,7 @@ TG_KINDS = ("텔레그램", "시황 분석", "증권사 시황")
 NEWS_KINDS = ("뉴스", "해외 뉴스")              # 국내외 모든 매체(RSS)
 FAST_SRC = {"김치터미널", "실시간 주식뉴스"}     # 속보 채널(김치터미널 포함 — 운영자 11/13: 항상 같이 본다)
 WIN_FAST, WIN_SLOW = 3, 18
+WIN_SLOW_WIDE, WIDEN_MIN = 72, 20   # 18시간 안 채널 글이 20건 미만이면 72시간(12/6 운영자: 텔레그램 내용 중요)
 KST = timezone(timedelta(hours=9))
 KR_CLOSE = (15, 30)                              # 한국 정규장 마감(KST)
 CHAT = re.compile(r"ㅋㅋ|ㅎㅎ|ㅠㅠ|^.{0,30}[?？]\s*$")   # 잡담 한 줄은 빼기
@@ -101,13 +102,20 @@ def build(items: list[dict], now_ms: int, db_path=None, names: dict[str, str] | 
           polled_ms: int | None = None) -> dict:
     def fast(i: dict) -> bool:                       # 속보성(뉴스·속보 채널) 3시간, 리서치·시황 방 18시간
         return i.get("kind") in NEWS_KINDS or i.get("src") in FAST_SRC
-    pick = []
-    for i in items:
-        if i.get("kind") not in TG_KINDS + NEWS_KINDS or not i.get("text") or CHAT.search(i["text"]):
-            continue
-        if now_ms - i["ts"] > (WIN_FAST if fast(i) else WIN_SLOW) * 3600e3:
-            continue
-        pick.append(dict(i, text=re.sub(r"^\s*<\s*", "", i["text"])))
+    def take(slow_h: float) -> list[dict]:
+        out = []
+        for i in items:
+            if i.get("kind") not in TG_KINDS + NEWS_KINDS or not i.get("text") or CHAT.search(i["text"]):
+                continue
+            if now_ms - i["ts"] > (WIN_FAST if fast(i) else slow_h) * 3600e3:
+                continue
+            out.append(dict(i, text=re.sub(r"^\s*<\s*", "", i["text"])))
+        return out
+    slow_h = WIN_SLOW
+    pick = take(slow_h)
+    if sum(1 for i in pick if i.get("kind") in TG_KINDS) < WIDEN_MIN:   # 주말·새벽: 리서치·시황 방은 72시간까지 넓힌다(12/6)
+        slow_h = WIN_SLOW_WIDE
+        pick = take(slow_h)
     by: dict[str, list[dict]] = {}
     for it in pick:
         by.setdefault((it.get("tags") or ["기타"])[0], []).append(it)
@@ -119,7 +127,7 @@ def build(items: list[dict], now_ms: int, db_path=None, names: dict[str, str] | 
     topics.sort(key=lambda t: (t["name"] == "기타", -t["ch"], -t["n"]))
     tg = [i for i in pick if i.get("kind") in TG_KINDS]
     nw = [i for i in pick if i.get("kind") in NEWS_KINDS]
-    out = {"at": now_ms, "win_fast": WIN_FAST, "win_slow": WIN_SLOW, "n": len(pick),
+    out = {"at": now_ms, "win_fast": WIN_FAST, "win_slow": slow_h, "n": len(pick),
            "ch": len({i["src"] for i in pick}), "tg_n": len(tg), "tg_ch": len({i["src"] for i in tg}),
            "news_n": len(nw), "news_ch": len({i["src"] for i in nw}), "topics": topics[:TOPICS_MAX]}
     if polled_ms:

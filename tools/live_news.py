@@ -44,7 +44,8 @@ NO_WINDOW = 0x08000000 if os.name == "nt" else 0     # 예약 실행 때 검은 
 
 KEEP_H = 30
 KEEP_H_STRAT = 48          # 증권사 시황·분석 글은 아침·마감에 몰려 있어 더 길게
-MAX_STRAT = 80
+KEEP_H_TG = 72             # 12/6 운영자 "텔레그램 내용도 매우 중요 — 모든 글을": 김치터미널 밖 채널은 72시간(금요일 글이 주말에 빠지지 않게)
+MAX_STRAT = 160            # 12/6: 80건 한도가 꽉 차 새 글이 밀려나던 것
 MAX_ITEMS = 500
 PER_SOURCE = {"김치터미널": 250}         # 출처별 최대 건수(나머지 출처는 PER_DEFAULT) — 2026-10-28 모든 채널 새 글 싣기로 늘림
 PER_DEFAULT = 80
@@ -444,7 +445,7 @@ def from_telegram() -> list[dict]:
         return []
     con = sqlite3.connect(str(DB))
     try:
-        rows = _tg_rows(con, (datetime.now(timezone.utc) - timedelta(hours=KEEP_H_STRAT)).isoformat())
+        rows = _tg_rows(con, (datetime.now(timezone.utc) - timedelta(hours=KEEP_H_TG)).isoformat())
     finally:
         con.close()                                    # 닫지 않으면 Windows 에서 DB 파일이 잠긴 채 남는다
     cut = datetime.now(timezone.utc) - timedelta(hours=KEEP_H)
@@ -457,8 +458,8 @@ def from_telegram() -> list[dict]:
         s[why] = s.get(why, 0) + 1
 
     for ch, posted, text, collected, mtype, mpath in sorted(rows, key=lambda r: r[1]):
-        if ch not in BROKER_STRAT and ch not in ANALYSIS and datetime.fromisoformat(posted) < cut:
-            continue                                   # 시황·전략 글만 48시간, 나머지는 30시간
+        if ch == "KimchiTerminal" and datetime.fromisoformat(posted) < cut:
+            continue                                   # 김치터미널(하루 500건 넘음)만 30시간, 나머지 채널은 72시간(12/6)
         TG_STATS.setdefault(CHANNELS[ch], {"read": 0, "kept": 0})["read"] += 1
         text = text or ""
         mk = media_kind(ch, mtype) if mpath else None

@@ -119,11 +119,12 @@
       if (item.kind === "주도 섹터" && item.src === "트렌드랩 자동 집계" &&
           !(leaderGainInText(item.text) >= MIN_LEADER_GAIN)) return false;
       if (featuredAnalysis(item)) return true;
-      if (channel(source)) return false;
-      return Boolean(source || item.verify === "official") && (item.kind !== "텔레그램" || Boolean(String(item.osrc || "").trim()));
+      // 12/6 운영자 "텔레그램 내용들도 trlab에서 매우 중요" — 채널 글도 싣는다(서버가 목표가·투자의견·홍보·너무 짧은 글은 이미 뺌). 출처 옆에 '텔레그램' 표시.
+      return Boolean(source || item.verify === "official");
     };
+    const mark = (item) => ({ ...item, tgch: !String(item.osrc || "").trim() && channel(String(item.src || "").trim()) });
     const items = snapshot.items.filter(visible).map((item) => ({
-      ...item, also: item.also?.filter(visible),
+      ...mark(item), also: item.also?.filter(visible).map(mark),
     }));
     const moves = (snapshot.moves || []).filter((move) => move.asset !== "KQ150").map((move) => ({
       ...move, items: move.items?.filter(visible),
@@ -131,7 +132,7 @@
     const topics = (snapshot.tgsum?.topics || []).map((topic) => ({
       ...topic,
       lines: (topic.lines || []).map((line) => ({
-        ...line, srcs: (line.srcs || []).filter((name) => typeof name === "string" && name.trim() && !channel(name.trim())),
+        ...line, srcs: (line.srcs || []).filter((name) => typeof name === "string" && name.trim()),
       })).filter((line) => line.srcs.length),
     })).filter((topic) => topic.lines.length);
     return { items, moves, topics };
@@ -2230,7 +2231,7 @@
         <div class="nw-t"><b>${hm(n.ts)}</b><span>${ago(n.ts)}</span></div>
         <div class="nw-b"><p class="nw-txt${n.kind === "섹터 시세" ? " sector" : ""}">${n.pivot ? "🔴 " : ""}${hit(esc(newsText(n)))}</p>${n.sub ? `<p class="nw-sub">${hit(esc(n.sub))}</p>` : ""}${pv}
           <p class="nw-m">${n.tags.map((t) => `<span class="nw-tag">${esc(t)}</span>`).join("")}${isStrat(n) ? `<span class="nw-tag strat">${esc(n.kind)}</span>` : ""}${v}${xc}${tr}
-          <span class="nw-src">${esc(sourceName(n))}</span> <button type="button" class="chip nw-chart-open">차트 보기</button></p>
+          <span class="nw-src">${esc(sourceName(n))}${n.tgch ? ` <small class="nw-tg">텔레그램</small>` : ""}</span> <button type="button" class="chip nw-chart-open">차트 보기</button></p>
           ${xcl}${also}${n.series_n > 1 ? `<details class="nw-ser" data-ser="${n.ts}"${serOpen.has(String(n.ts)) ? " open" : ""}><summary>🧹 같은 ${esc(n.series_key)} 발언·발표 ${n.series_n - 1}건 더(2시간 안 연속, 한 줄로 묶음)</summary><ul>${(n.series || []).map((x) => `<li><b>${hm(x.ts)}</b> ${esc(x.text)}</li>`).join("")}</ul></details>` : ""}</div></li>`;
     }).join("") || `<li class="empty">조건에 맞는 속보가 없습니다.</li>`;
     q("#newsMore").hidden = list.length <= shown;
