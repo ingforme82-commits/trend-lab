@@ -31,6 +31,8 @@ jobs:
       - name: 빠진 언어 채우기
         run: |
           [ -s /tmp/missing.tsv ] || { echo "빠진 문구 없음"; exit 0; }
+          export TRL_RELAY=$(curl -s https://raw.githubusercontent.com/ingforme82-commits/trend-lab/live/news.json | python -c "import json,sys;print(json.load(sys.stdin).get('rt_url') or '')")
+          echo "중계: ${TRL_RELAY:-없음(구글 직접)}"
           timeout 20m python tools/i18n/autofill.py /tmp/missing.tsv || echo "일부만 채움(다음 실행 때 이어서)"
           node --check i18n-ui.js
           python -m unittest tests.test_i18n_ui

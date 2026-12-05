@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import time
@@ -72,6 +73,40 @@ def gtx(text: str, tl: str) -> str:
     raise RuntimeError("번역 요청 실패")
 
 
+RELAY = os.environ.get("TRL_RELAY", "").rstrip("/")     # 12/5: Oracle 번역 중계(/tr, 코덱스 0d19c71) — Actions IP 는 구글이 바로 막아서 중계로 받는다
+
+
+def relay_all(keys: list[str], lang: str) -> dict[str, str]:
+    """Oracle /tr 에 40개씩 묻는다(서버가 구글 호출 간격·시간당 한도를 지킴). 못 받은 건 다음 실행 때 다시."""
+    out: dict[str, str] = {}
+    prot = {k: protect(k) for k in keys if len(protect(k)[0]) <= 300}
+    todo = list(prot)
+    for _ in range(12):                                   # 요청마다 서버가 8초 안에 되는 만큼만 번역 → 여러 번 돈다
+        if not todo:
+            break
+        before = len(out)
+        for i in range(0, len(todo), 40):
+            part = todo[i:i + 40]
+            body = json.dumps({"lang": lang, "q": [prot[k][0] for k in part]}).encode()
+            try:
+                req = urllib.request.Request(RELAY + "/tr", body, {"Content-Type": "application/json", "Origin": "https://trlab.net",
+                                                                   "User-Agent": "trl-i18n-sync"}, method="POST")
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    got = json.loads(r.read()).get("t") or []
+            except Exception:  # noqa: BLE001
+                got = []
+            for k, v in zip(part, got):
+                if isinstance(v, str) and v.strip():
+                    t = restore(v.strip(), prot[k][1])
+                    if sorted(PH.findall(t)) == sorted(PH.findall(k)):
+                        out[k] = t
+            time.sleep(1.0)
+        todo = [k for k in todo if k not in out]
+        if len(out) == before:
+            time.sleep(20)
+    return out
+
+
 def translate_all(keys: list[str], tl: str) -> dict[str, str]:
     out: dict[str, str] = {}
     prot = [protect(k) for k in keys]
@@ -125,7 +160,10 @@ def main() -> None:
     for L, tl in LANGS.items():
         if not need[L]:
             continue
-        got = translate_all(need[L], tl)
+        got = relay_all(need[L], L) if RELAY else {}
+        rest = [k for k in need[L] if k not in got]
+        if rest and FAILS < 6:
+            got.update(translate_all(rest, tl))
         for k, v in got.items():
             e = ui.setdefault(k, {"_mt": 1})
             if L not in e:
