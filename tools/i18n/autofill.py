@@ -141,6 +141,27 @@ def translate_all(keys: list[str], tl: str) -> dict[str, str]:
     return out
 
 
+PENDING = ROOT / "tools" / "i18n" / "pending.json"   # 9개 언어가 다 모이기 전 중간 저장(다음 실행이 이어서) — 번역표에는 다 모인 것만 올린다
+
+
+def good(k: str, v: str) -> bool:
+    return bool(v) and not re.search(r"[가-힣]", v) and sorted(PH.findall(v)) == sorted(PH.findall(k))
+
+
+def promote(ui: dict, pend: dict) -> int:
+    """9개 언어가 다 모이고 자리표·한글 검사를 통과한 항목만 번역표로 옮긴다(tests/test_i18n_ui 기준과 같음)."""
+    n = 0
+    for k in list(pend):
+        e = pend[k]
+        have = ui.get(k, {})
+        merged = {L: have.get(L) or e.get(L) for L in LANGS}
+        if all(good(k, v or "") for v in merged.values()):
+            ui[k] = {**({"_mt": 1} if k not in ui else {}), **have, **{L: v for L, v in merged.items() if L not in have}}
+            del pend[k]
+            n += 1
+    return n
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dry = "--dry-run" in sys.argv
@@ -152,11 +173,24 @@ def main() -> None:
         if k and re.search(r"[가-힣]", k) and len(k) <= 600:
             keys.append(k)
     src, ui = load()
-    need = {L: [k for k in keys if L not in ui.get(k, {})] for L in LANGS}
-    print("채울 항목:", {L: len(v) for L, v in need.items()})
-    if dry or not any(need.values()):
+    try:
+        pend = json.loads(PENDING.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pend = {}
+    pend = {k: v for k, v in pend.items() if k in keys and k not in ui}        # 화면에서 사라진 문구는 버린다
+    need = {L: [k for k in keys if L not in ui.get(k, {}) and not good(k, pend.get(k, {}).get(L, ""))] for L in LANGS}
+    print("채울 항목:", {L: len(v) for L, v in need.items()}, flush=True)
+    if dry:
         return
-    added = 0
+
+    def flush() -> None:
+        nonlocal src
+        moved = promote(ui, pend)
+        save(src, ui)
+        src, _ = load()
+        PENDING.write_text(json.dumps(pend, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+        print(f"    번역표로 옮김 {moved} · 대기 {len(pend)}", flush=True)
+
     for L, tl in LANGS.items():
         if not need[L]:
             continue
@@ -165,14 +199,11 @@ def main() -> None:
         if rest and FAILS < 6:
             got.update(translate_all(rest, tl))
         for k, v in got.items():
-            e = ui.setdefault(k, {"_mt": 1})
-            if L not in e:
-                e[L] = v
-                added += 1
+            if good(k, v):
+                pend.setdefault(k, {})[L] = v
         print(f"  {L}: {len(got)}/{len(need[L])}", flush=True)
-        save(src, ui)                                      # 언어마다 저장 — 중간에 멈춰도 받은 만큼은 남는다
-        src, _ = load()
-    print(f"넣은 번역 {added}개 → i18n-ui.js")
+        flush()
+    flush()
 
 
 if __name__ == "__main__":

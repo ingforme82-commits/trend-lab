@@ -24,5 +24,16 @@ class T(unittest.TestCase):
         self.assertEqual(autofill.translate_all(["추세 {0}"], "en"), {})
 
 
+    def test_only_complete_entries_reach_the_table(self):
+        ui = {"기존": {L: "x" for L in autofill.LANGS}}
+        pend = {"추세 {0}": {L: f"T{{0}}{L}" for L in autofill.LANGS}, "반쪽": {"en": "half"}}
+        pend["추세 {0}"]["ar"] = "اتجاه"                     # 자리표가 빠진 언어가 있으면 보류
+        self.assertEqual(autofill.promote(ui, pend), 0)
+        pend["추세 {0}"]["ar"] = "اتجاه {0}"
+        self.assertEqual(autofill.promote(ui, pend), 1)
+        self.assertEqual(ui["추세 {0}"]["_mt"], 1)
+        self.assertIn("반쪽", pend)                          # 9개 언어가 다 모이기 전에는 대기
+
+
 if __name__ == "__main__":
     unittest.main()

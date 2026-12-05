@@ -17,7 +17,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,17 +33,19 @@ jobs:
           [ -s /tmp/missing.tsv ] || { echo "빠진 문구 없음"; exit 0; }
           export TRL_RELAY=$(curl -s https://raw.githubusercontent.com/ingforme82-commits/trend-lab/live/news.json | python -c "import json,sys;print(json.load(sys.stdin).get('rt_url') or '')")
           echo "중계: ${TRL_RELAY:-없음(구글 직접)}"
-          timeout 20m python tools/i18n/autofill.py /tmp/missing.tsv || echo "일부만 채움(다음 실행 때 이어서)"
+          timeout 38m python tools/i18n/autofill.py /tmp/missing.tsv || echo "일부만 채움(다음 실행 때 이어서)"
           node --check i18n-ui.js
           python -m unittest tests.test_i18n_ui
       - name: 올리기(바뀐 경우만)
         run: |
-          git diff --quiet -- i18n-ui.js && { echo "변경 없음"; exit 0; }
+          git add -N tools/i18n/pending.json 2>/dev/null || true
+          git diff --quiet -- i18n-ui.js tools/i18n/pending.json && { echo "변경 없음"; exit 0; }
           stamp=$(TZ=Asia/Seoul date +%Y%m%d%H%M)
           sed -i -E "s/i18n-ui\.js\?v=[A-Za-z0-9_-]+/i18n-ui.js?v=${stamp}-auto/g" index.html study.html
           STAMP=$stamp python -c "import os,re,pathlib;p=pathlib.Path('sw.js');s=p.read_text(encoding='utf-8');p.write_text(re.sub(r'const VERSION = \"([^\"]+?)(?:-i18n[0-9]+)?\";',lambda m:'const VERSION = \"'+m.group(1)+'-i18n'+os.environ['STAMP']+'\";',s,count=1),encoding='utf-8')"
           git config user.name "trl-i18n-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add i18n-ui.js index.html study.html sw.js
+          git diff --quiet -- i18n-ui.js && git checkout -- index.html study.html sw.js 2>/dev/null || true   # 번역표가 그대로면 캐시 버전은 올리지 않는다
+          git add i18n-ui.js index.html study.html sw.js tools/i18n/pending.json
           git commit -m "i18n: 화면 한국어 자동 번역표 보강 (${stamp})"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
