@@ -73,7 +73,8 @@ def run(db: Path, now: float | None = None) -> dict:
         if k and ln._thin(text or ""):
             cands.append((k, path))
     left = BUDGET_S - (time.monotonic() - t0)
-    media_text.MAX_OCR_PER_RUN, media_text.MAX_PDF_PER_RUN, media_text.BUDGET_S = 6, 4, max(left, 0)
+    media_text.MAX_OCR_PER_RUN, media_text.MAX_PDF_PER_RUN, media_text.BUDGET_S = 3, 4, max(left, 0)
+    media_text.OCR_TIMEOUT_S, media_text.MAX_TRY = 25, 4     # 12/6 Oracle: kor+eng 한 장이 8초를 넘겨 전부 실패하던 것
     out["media"] = media_text.process(cands, left) if cands and left > 2 else {"cands": len(cands)}
     out["media_cands"] = len(cands)
     out["took_s"] = round(time.monotonic() - t0, 1)

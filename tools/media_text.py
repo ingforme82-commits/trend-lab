@@ -98,8 +98,9 @@ def _size(path: str) -> int | None:
 
 def ocr_image(path: str, timeout: float) -> str:
     exe = _status.get("exe") or shutil.which("tesseract")
+    env = {**os.environ, "OMP_THREAD_LIMIT": "1"}    # 작은 서버에서 여러 스레드가 오히려 느림(12/6 Oracle 8초 초과)
     done = subprocess.run([exe, path, "stdout", "-l", "kor+eng"], capture_output=True, timeout=max(1.0, timeout),
-                          creationflags=NO_WINDOW)
+                          creationflags=NO_WINDOW, env=env)
     if done.returncode != 0:
         raise RuntimeError(f"tesseract 종료코드 {done.returncode}")
     return done.stdout.decode("utf-8", "replace")
