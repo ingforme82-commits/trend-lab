@@ -72,6 +72,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $o push -Message "무엇을 
 - `live_news.py`는 newsgroup이 깨져도 묶기·분류 없이 갱신을 계속한다(`ng()`·`ng_group()`, 로그에 '⚠ newsgroup 불러오기 실패').
 - 갱신 멈춤 확인: live 브랜치 마지막 커밋 시각(`속보 갱신 MM-DD HH:MM`)과 news.json `runtime.source_revision`. 멈춘 시각 직전 main 커밋부터 의심한다.
 
+## 🌐 번역 자동 연동 (2026-12-05 운영자 "추가되는 것들도 항상 연동")
+- 화면에 한국어를 새로 넣으면(문구·data/*.json 내용·JS로 그리는 칸) 같은 커밋에서 `i18n-ui.js` 에 9개 언어(en·ja·zh-hans·zh-hant·fr·de·vi·id·ar)를 함께 넣는다. 숫자는 `{0}`, 요일은 `({w})` 키.
+- 빠뜨려도 GitHub Actions `i18n-sync` 가 main 변경 때·매일 03:17 KST 에 화면을 열어 찾고(`tools/i18n/scan_missing.py`) 빠진 언어만 기계 번역으로 채워 올린다(`tools/i18n/autofill.py`, `"_mt": 1` 표시). 사람 번역은 덮어쓰지 않는다 — 고칠 때는 값을 고치고 `_mt` 를 지운다.
+- 속보·텔레그램·브리핑 기사 문장은 매분 바뀌므로 번역표에 넣지 않고 화면 자동번역에 맡긴다.
+- `tools/i18n/gen_ui.py` 로 다시 생성하지 않는다(de·vi·id·ar·자동 보강분이 지워진다).
+
 ## 반드시 지킬 것
 0. **블로그 분석 글·시황 리포트는 사이트에서 뺐습니다(2026-10-28 운영자 결정).** `publish.py`는 꺼져 있고, posts/·report.js·블로그 CTA 도구(make_cta·make_intro·txt2html)는 지웠습니다. 다시 넣지 않습니다.
 1. **답변·문구는 한국어.** 사이트 문구는 쉬운 말로 씁니다.

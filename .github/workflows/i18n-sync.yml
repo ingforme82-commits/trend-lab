@@ -1,0 +1,47 @@
+name: i18n sync (화면 한국어 → 10개 언어 자동 번역표)
+# 12/5 운영자: "한글 남아 있는 부분 다 찾아서 모든 언어로 번역 · 시스템에 추가되는 것들도 항상 연동".
+# 화면을 실제로 열어 번역표(i18n-ui.js)에 없는 한국어를 찾고(tools/i18n/scan_missing.py),
+# 빠진 언어만 기계 번역으로 채워(tools/i18n/autofill.py, 사람 번역은 덮어쓰지 않음) main 에 올린다.
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'study.html', '*.js', 'data/**', 'tools/i18n/**', '.github/workflows/i18n-sync.yml']
+  schedule:
+    - cron: '17 18 * * *'        # 매일 03:17 KST (속보·시세 문구 변화 반영)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: i18n-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: 도구 설치
+        run: |
+          python -m pip install -q playwright opencc-python-reimplemented
+          [ -x /usr/bin/google-chrome ] || python -m playwright install --with-deps chromium
+      - name: 화면에서 번역 안 된 한국어 찾기
+        run: python tools/i18n/scan_missing.py --out /tmp/missing.tsv || true
+      - name: 빠진 언어 채우기
+        run: |
+          [ -s /tmp/missing.tsv ] || { echo "빠진 문구 없음"; exit 0; }
+          python tools/i18n/autofill.py /tmp/missing.tsv
+          node --check i18n-ui.js
+          python -m unittest tests.test_i18n_ui
+      - name: 올리기(바뀐 경우만)
+        run: |
+          git diff --quiet -- i18n-ui.js && { echo "변경 없음"; exit 0; }
+          stamp=$(TZ=Asia/Seoul date +%Y%m%d%H%M)
+          sed -i -E "s/i18n-ui\.js\?v=[A-Za-z0-9_-]+/i18n-ui.js?v=${stamp}-auto/g" index.html study.html
+          STAMP=$stamp python -c "import os,re,pathlib;p=pathlib.Path('sw.js');s=p.read_text(encoding='utf-8');p.write_text(re.sub(r'const VERSION = \"([^\"]+?)(?:-i18n[0-9]+)?\";',lambda m:'const VERSION = \"'+m.group(1)+'-i18n'+os.environ['STAMP']+'\";',s,count=1),encoding='utf-8')"
+          git config user.name "trl-i18n-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add i18n-ui.js index.html study.html sw.js
+          git commit -m "i18n: 화면 한국어 자동 번역표 보강 (${stamp})"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

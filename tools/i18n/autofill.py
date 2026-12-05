@@ -1,0 +1,131 @@
+"""번역표 자동 채우기 — scan_missing 이 찾은 한국어 문구를 9개 언어로 기계 번역해 i18n-ui.js 에 넣는다 (12/5 운영자 "추가되는 것들도 항상 연동").
+
+  python tools/i18n/scan_missing.py --out /tmp/missing.tsv
+  python tools/i18n/autofill.py /tmp/missing.tsv            # 빠진 언어만 채움(사람이 넣은 번역은 절대 덮어쓰지 않음)
+  python tools/i18n/autofill.py /tmp/missing.tsv --dry-run  # 무엇을 넣을지 개수만
+
+- 번역은 사이트가 화면에서 쓰던 것과 같은 구글 번역(gtx)을 미리 받아 두는 것 — 화면에서 요청이 몰려 막혀도(429) 한국어가 남지 않게.
+- {0}·{w} 같은 자리표시가 번역 뒤에도 그대로 있는지 확인하고, 다르면 그 언어는 넣지 않는다(틀린 숫자 자리 방지).
+- 기계 번역으로 넣은 항목은 "_mt": 1 표시. 사람이 고치면 그 표시만 지우면 된다.
+- GitHub Actions(i18n-sync)가 main 변경 때와 매일 한 번 돌린다. 키·토큰 필요 없음.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+UI_FILE = ROOT / "i18n-ui.js"
+LANGS = {"en": "en", "ja": "ja", "zh-hans": "zh-CN", "zh-hant": "zh-TW", "fr": "fr", "de": "de", "vi": "vi", "id": "id", "ar": "ar"}
+PH = re.compile(r"\{(?:\d+|w)\}")
+SEP = "\n"
+BATCH_CHARS = 1500
+
+
+def load() -> tuple[str, dict]:
+    src = UI_FILE.read_text(encoding="utf-8")
+    body = src.split("window.TRL_UI = ", 1)[1].split(";\nwindow.TRL_WEEK", 1)[0]
+    return src, json.loads(body)
+
+
+def save(src: str, ui: dict) -> None:
+    head, rest = src.split("window.TRL_UI = ", 1)
+    tail = rest.split(";\nwindow.TRL_WEEK", 1)[1]
+    UI_FILE.write_text(head + "window.TRL_UI = " + json.dumps(ui, ensure_ascii=False, indent=0) + ";\nwindow.TRL_WEEK" + tail, encoding="utf-8")
+
+
+def protect(s: str) -> tuple[str, list[str]]:
+    toks: list[str] = []
+    def sub(m):
+        toks.append(m.group(0))
+        return f"[{len(toks) - 1}]"
+    return PH.sub(sub, s), toks
+
+
+def restore(s: str, toks: list[str]) -> str:
+    return re.sub(r"\[\s*(\d+)\s*\]", lambda m: toks[int(m.group(1))] if int(m.group(1)) < len(toks) else m.group(0), s)
+
+
+def gtx(text: str, tl: str) -> str:
+    q = urllib.parse.urlencode({"client": "gtx", "sl": "ko", "tl": tl, "dt": "t", "q": text})
+    for wait in (0, 2, 6, 15):
+        time.sleep(wait)
+        try:
+            with urllib.request.urlopen(urllib.request.Request("https://translate.googleapis.com/translate_a/single?" + q,
+                                                               headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
+                j = json.loads(r.read())
+            return "".join(seg[0] for seg in j[0] if seg and seg[0])
+        except Exception:  # noqa: BLE001
+            continue
+    raise RuntimeError("번역 요청 실패")
+
+
+def translate_all(keys: list[str], tl: str) -> dict[str, str]:
+    out: dict[str, str] = {}
+    prot = [protect(k) for k in keys]
+    i = 0
+    while i < len(keys):
+        j, size = i, 0
+        while j < len(keys) and (j == i or size + len(prot[j][0]) < BATCH_CHARS):
+            size += len(prot[j][0]) + 1
+            j += 1
+        chunk = [prot[n][0].replace("\n", " ") for n in range(i, j)]
+        try:
+            res = gtx(SEP.join(chunk), tl).split(SEP)
+        except RuntimeError:
+            res = []
+        if len(res) != len(chunk):                     # 줄 수가 어긋나면 하나씩
+            res = []
+            for c in chunk:
+                try:
+                    res.append(gtx(c, tl))
+                except RuntimeError:
+                    res.append("")
+                time.sleep(0.25)
+        for n, r in zip(range(i, j), res):
+            t = restore(r.strip(), prot[n][1])
+            if t and sorted(PH.findall(t)) == sorted(PH.findall(keys[n])):
+                out[keys[n]] = t
+        i = j
+        time.sleep(0.4)
+    return out
+
+
+def main() -> None:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    dry = "--dry-run" in sys.argv
+    if not args:
+        sys.exit(__doc__)
+    keys = []
+    for line in Path(args[0]).read_text(encoding="utf-8").splitlines():
+        k = line.split("\t", 1)[0].strip()
+        if k and re.search(r"[가-힣]", k) and len(k) <= 600:
+            keys.append(k)
+    src, ui = load()
+    need = {L: [k for k in keys if L not in ui.get(k, {})] for L in LANGS}
+    print("채울 항목:", {L: len(v) for L, v in need.items()})
+    if dry or not any(need.values()):
+        return
+    added = 0
+    for L, tl in LANGS.items():
+        if not need[L]:
+            continue
+        got = translate_all(need[L], tl)
+        for k, v in got.items():
+            e = ui.setdefault(k, {"_mt": 1})
+            if L not in e:
+                e[L] = v
+                added += 1
+        print(f"  {L}: {len(got)}/{len(need[L])}")
+    save(src, ui)
+    print(f"넣은 번역 {added}개 → i18n-ui.js")
+
+
+if __name__ == "__main__":
+    main()
