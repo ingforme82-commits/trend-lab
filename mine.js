@@ -83,6 +83,19 @@
     return map;
   }
 
+  // 담기 익명 집계(운영자 전용, 12/5) — 종목코드 하나만. '이 브라우저 집계 끄기'를 누른 경우 보내지 않는다.
+  function pick(code) {
+    const base = window.trlRtUrl;
+    let off = false; try { off = localStorage.getItem("trl-analytics-off") === "1"; } catch { /* 저장 불가 */ }
+    if (!base || off) return;
+    try { fetch(`${base}/pick`, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ code }) }).catch(() => {}); } catch { /* 무시 */ }
+  }
+  function toast(msg) {
+    let t = document.getElementById("mineToast");
+    if (!t) { t = document.createElement("div"); t.id = "mineToast"; t.className = "mine-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 1800);
+  }
+
   // ── 사실 계산 ───────────────────────────────
   function trend(o) {
     const c = (o.rows || []).map((r) => +r[4]).filter((x) => x > 0);
@@ -123,7 +136,7 @@
     const cls = o.chg > 0 ? "up" : o.chg < 0 ? "down" : "flat";
     const chg = o.chg == null ? "" : `${o.chg > 0 ? "▲" : o.chg < 0 ? "▼" : ""}${Math.abs(o.chg).toFixed(2)}%`;
     const spark = t ? sparkline((o.rows || []).slice(-20).map((r) => +r[4])) : "";
-    return `<article class="mine-card"><div class="mine-top"><b class="mine-name">${esc(o.name || code)}</b><span class="mine-code">${esc(code)}</span>
+    return `<article class="mine-card"><div class="mine-top"><b class="mine-name"><span class="mine-star" aria-hidden="true">★</span>${esc(o.name || code)}</b><span class="mine-code">${esc(code)}</span>
       <button type="button" class="mine-x" data-del="${esc(code)}" aria-label="빼기">✕</button></div>
       <div class="mine-px"><span class="mn">${price(o)}</span> <span class="${cls} mn">${chg}</span>
       ${L ? `<span class="mine-light term ${L[1]}" data-term="추세 위·경계·추세 아래"><i></i>${L[0]}</span>` : `<span class="mine-light lt-none"><i></i>${q === "wait" ? "일봉 불러오는 중" : "일봉 자료 없음"}</span>`}</div>
@@ -164,12 +177,17 @@
   function showHits() {
     const ul = $("#mineHits"), q = $("#mineQ").value, h = hits(q);
     ul.hidden = !q.trim();
-    ul.innerHTML = h.length ? h.map((o) => `<li><button type="button" data-add="${esc(o.code)}"><b>${esc(o.name)}</b> <span class="mine-code">${esc(o.code)}</span> ${o.mkt ? `<span class="mine-mkt">${esc(MKT[o.mkt] || "")}</span>` : `<span class="${o.chg > 0 ? "up" : o.chg < 0 ? "down" : "flat"} mn">${o.chg == null ? "" : (o.chg > 0 ? "+" : "") + (+o.chg).toFixed(2) + "%"}</span>`}${mine.includes(o.code) ? " ★" : ""}</button></li>`).join("")
+    ul.innerHTML = h.length ? h.map((o) => `<li><button type="button" data-add="${esc(o.code)}"><b>${esc(o.name)}</b> <span class="mine-code">${esc(o.code)}</span> ${o.mkt ? `<span class="mine-mkt">${esc(MKT[o.mkt] || "")}</span>` : `<span class="${o.chg > 0 ? "up" : o.chg < 0 ? "down" : "flat"} mn">${o.chg == null ? "" : (o.chg > 0 ? "+" : "") + (+o.chg).toFixed(2) + "%"}</span>`}<span class="mine-addtag${mine.includes(o.code) ? " on" : ""}">${mine.includes(o.code) ? "★ 담김" : "＋ 담기"}</span></button></li>`).join("")
       : `<li class="fine">${SYM ? "찾는 종목이 없습니다. 종목명이나 코드(예: 005930, TSLA)로 찾아 보세요." : "종목 목록을 불러오는 중입니다."}</li>`;
   }
   box.addEventListener("click", (e) => {
     const a = e.target.closest("[data-add]"), d = e.target.closest("[data-del]"), t = e.target.closest(".term");
-    if (a) { const c = a.dataset.add; if (!mine.includes(c)) { mine = [c, ...mine].slice(0, 30); save(mine); } $("#mineQ").value = ""; $("#mineHits").hidden = true; render(); }
+    if (a) {
+      const c = a.dataset.add, fresh = !mine.includes(c);
+      if (fresh) { mine = [c, ...mine].slice(0, 30); save(mine); pick(c); }
+      $("#mineQ").value = ""; $("#mineHits").hidden = true; render();
+      toast(fresh ? "★ 내 종목에 담았습니다" : "이미 담은 종목입니다");
+    }
     else if (d) { mine = mine.filter((x) => x !== d.dataset.del); save(mine); render(); }
     else if (t) openTerms(t.dataset.term);
   });

@@ -5128,17 +5128,6 @@ window.TRL_UI = {
 "ar": "⭐ أسهمي",
 "zh-hant": "⭐ 我的股票"
 },
-"종목을 검색해 담으면 다음에도 맨 위에 보입니다. 이 휴대폰에만 저장됩니다.": {
-"en": "Search and add stocks to see them at the top next time. Saved only on this phone.",
-"ja": "銘柄を検索して追加すると、次回も一番上に表示されます。この端末にだけ保存されます。",
-"zh-hans": "搜索并添加股票，下次会显示在最上方。仅保存在这部手机上。",
-"fr": "Recherchez et ajoutez des valeurs pour les retrouver en haut la prochaine fois. Enregistré uniquement sur ce téléphone.",
-"de": "Aktien suchen und hinzufügen – beim nächsten Mal stehen sie oben. Nur auf diesem Handy gespeichert.",
-"vi": "Tìm và thêm cổ phiếu để lần sau thấy ngay trên cùng. Chỉ lưu trên điện thoại này.",
-"id": "Cari dan tambahkan saham agar muncul paling atas lain kali. Hanya disimpan di ponsel ini.",
-"ar": "ابحث عن الأسهم وأضفها لتظهر في الأعلى في المرة القادمة. تُحفظ على هذا الهاتف فقط.",
-"zh-hant": "搜尋並新增股票，下次會顯示在最上方。僅儲存在這部手機上。"
-},
 "📖 용어 사전": {
 "en": "📖 Glossary",
 "ja": "📖 用語集",
@@ -12077,18 +12066,6 @@ window.TRL_UI = {
 "id": "Berita Terkini Iran \"F-{0} Angkatan Udara AS menembak jatuh F-{1} lainnya... Tembakan ramah bersahabat\"",
 "ar": "الأخبار العاجلة إيران \"أسقطت القوات الجوية الأمريكية من طراز F-{0} طائرة أخرى من طراز F-{1}... نيران صديقة\""
 },
-"익명 방문 집계 · 이 브라우저의 임의 번호와 유입 경로 분류만(이름·계좌·주소 수집 없음)": {
-"_mt": 1,
-"en": "Anonymous visit counting · Random number and funnel classification from this browser only (no name, account, or address collection)",
-"ja": "匿名訪問集計・このブラウザの任意番号と流入経路分類のみ（名前・口座・住所収集なし）",
-"zh-hans": "匿名访问计数·仅来自此浏览器的随机数和漏斗分类（不收集姓名、帐户或地址）",
-"zh-hant": "匿名訪問計數·僅來自此瀏覽器的隨機數和漏斗分類（不收集姓名、帳戶或地址）",
-"fr": "Comptage des visites anonymes · Classification des nombres aléatoires et des entonnoirs à partir de ce navigateur uniquement (pas de collecte de nom, de compte ou d'adresse)",
-"de": "Anonyme Besuchszählung · Zufällige Zahlen- und Trichterklassifizierung nur über diesen Browser (keine Namens-, Konto- oder Adresserfassung)",
-"vi": "Đếm lượt truy cập ẩn danh · Chỉ phân loại kênh và số ngẫu nhiên từ trình duyệt này (không thu thập tên, tài khoản hoặc địa chỉ)",
-"id": "Penghitungan kunjungan anonim · Nomor acak dan klasifikasi corong hanya dari browser ini (tidak ada kumpulan nama, akun, atau alamat)",
-"ar": "حساب الزيارات المجهولة · رقم عشوائي وتصنيف مسار التحويل من هذا المتصفح فقط (بدون اسم أو حساب أو مجموعة عنوان)"
-},
 "새로운 시장의 마법사들": {
 "en": "The New Market Wizards",
 "ja": "新マーケットの魔術師",
@@ -12778,6 +12755,72 @@ window.TRL_UI = {
 "vi": "KRX+NXT · Hantu · {0}-{1}",
 "id": "KRX+NXT · Hantu · {0}-{1}",
 "ar": "KRX+NXT · هانتو · {0}-{1}"
+},
+"종목을 검색해 ＋ 담기를 누르면 ★ 내 종목에 들어가 다음에도 맨 위에 보입니다. 목록은 이 휴대폰에만 저장됩니다.": {
+"en": "Search a stock and tap ＋ Add to put it in ★ My Stocks — it stays at the top next time. The list is saved only on this phone.",
+"ja": "銘柄を検索して＋追加を押すと★マイ銘柄に入り、次回も一番上に表示されます。リストはこのスマホにのみ保存されます。",
+"zh-hans": "搜索股票并点击＋添加，即可放入★我的股票，下次也会显示在最上方。列表只保存在这部手机上。",
+"zh-hant": "搜尋股票並點選＋新增，即可放入★我的股票，下次也會顯示在最上方。列表只儲存在這部手機上。",
+"fr": "Cherchez un titre et touchez ＋ Ajouter pour le mettre dans ★ Mes titres — il restera en haut la prochaine fois. La liste n'est enregistrée que sur ce téléphone.",
+"de": "Aktie suchen und ＋ Hinzufügen tippen – sie landet in ★ Meine Aktien und steht beim nächsten Mal oben. Die Liste wird nur auf diesem Handy gespeichert.",
+"vi": "Tìm mã và chạm ＋ Thêm để đưa vào ★ Mã của tôi — lần sau sẽ hiện ở trên cùng. Danh sách chỉ lưu trên điện thoại này.",
+"id": "Cari saham lalu ketuk ＋ Tambah agar masuk ke ★ Saham Saya — lain kali tetap di paling atas. Daftar hanya disimpan di ponsel ini.",
+"ar": "ابحث عن سهم واضغط ＋ إضافة لوضعه في ★ أسهمي — سيظهر في الأعلى في المرة القادمة. تُحفظ القائمة على هذا الهاتف فقط."
+},
+"익명 방문 집계 · 이 브라우저의 임의 번호와 유입 경로 분류, ★ 담은 종목코드 횟수만(이름·계좌·주소 수집 없음)": {
+"en": "Anonymous visit stats · only this browser's random ID, referral category and counts of ★ added stock codes (no names, accounts or addresses)",
+"ja": "匿名の訪問集計・このブラウザのランダム番号、流入経路の分類、★追加した銘柄コードの回数のみ（氏名・口座・住所は収集しません）",
+"zh-hans": "匿名访问统计 · 仅记录此浏览器的随机编号、来源分类及★添加的股票代码次数（不收集姓名、账户、地址）",
+"zh-hant": "匿名訪問統計 · 僅記錄此瀏覽器的隨機編號、來源分類及★新增的股票程式碼次數（不收集姓名、賬戶、地址）",
+"fr": "Statistiques de visite anonymes · uniquement l'identifiant aléatoire de ce navigateur, la catégorie de provenance et le nombre de codes ★ ajoutés (ni nom, ni compte, ni adresse)",
+"de": "Anonyme Besuchsstatistik · nur Zufalls-ID dieses Browsers, Herkunftskategorie und Anzahl ★ hinzugefügter Aktienkürzel (keine Namen, Konten oder Adressen)",
+"vi": "Thống kê truy cập ẩn danh · chỉ số ngẫu nhiên của trình duyệt, loại nguồn truy cập và số lần ★ thêm mã (không thu thập tên, tài khoản, địa chỉ)",
+"id": "Statistik kunjungan anonim · hanya nomor acak browser ini, kategori asal kunjungan, dan jumlah kode saham ★ yang ditambahkan (tanpa nama, rekening, alamat)",
+"ar": "إحصاءات زيارات مجهولة · فقط رقم عشوائي لهذا المتصفح وتصنيف مصدر الزيارة وعدد رموز الأسهم ★ المضافة (لا أسماء ولا حسابات ولا عناوين)"
+},
+"★ 내 종목에 담았습니다": {
+"en": "★ Added to My Stocks",
+"ja": "★ マイ銘柄に追加しました",
+"zh-hans": "★ 已添加到我的股票",
+"zh-hant": "★ 已新增到我的股票",
+"fr": "★ Ajouté à Mes titres",
+"de": "★ Zu Meine Aktien hinzugefügt",
+"vi": "★ Đã thêm vào Mã của tôi",
+"id": "★ Ditambahkan ke Saham Saya",
+"ar": "★ أُضيف إلى أسهمي"
+},
+"이미 담은 종목입니다": {
+"en": "Already in My Stocks",
+"ja": "すでに追加済みの銘柄です",
+"zh-hans": "已添加过该股票",
+"zh-hant": "已新增過該股票",
+"fr": "Déjà dans Mes titres",
+"de": "Bereits in Meine Aktien",
+"vi": "Mã này đã được thêm",
+"id": "Sudah ada di Saham Saya",
+"ar": "موجود بالفعل في أسهمي"
+},
+"＋ 담기": {
+"en": "＋ Add",
+"ja": "＋ 追加",
+"zh-hans": "＋ 添加",
+"zh-hant": "＋ 新增",
+"fr": "＋ Ajouter",
+"de": "＋ Hinzufügen",
+"vi": "＋ Thêm",
+"id": "＋ Tambah",
+"ar": "＋ إضافة"
+},
+"★ 담김": {
+"en": "★ Added",
+"ja": "★ 追加済み",
+"zh-hans": "★ 已添加",
+"zh-hant": "★ 已新增",
+"fr": "★ Ajouté",
+"de": "★ Hinzugefügt",
+"vi": "★ Đã thêm",
+"id": "★ Ditambahkan",
+"ar": "★ مضاف"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

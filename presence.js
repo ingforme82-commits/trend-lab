@@ -70,7 +70,7 @@
   const note = document.createElement("div");
   note.style.cssText = "font-size:11px;margin:10px auto;text-align:center;color:inherit";
   const label = document.createElement("span");
-  label.textContent = "익명 방문 집계 · 이 브라우저의 임의 번호와 유입 경로 분류만(이름·계좌·주소 수집 없음) ";
+  label.textContent = "익명 방문 집계 · 이 브라우저의 임의 번호와 유입 경로 분류, ★ 담은 종목코드 횟수만(이름·계좌·주소 수집 없음) ";
   const toggle = document.createElement("button");
   toggle.type = "button";
   const updateLabel = () => { toggle.textContent = read("trl-analytics-off") === "1" ? "이 브라우저 집계 켜기" : "이 브라우저 집계 끄기"; };
