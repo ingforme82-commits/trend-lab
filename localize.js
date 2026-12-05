@@ -112,6 +112,41 @@
     return (data[0] || []).map((part) => part[0] || "").join("");
   }
 
+  /* ── 12/5 서버 번역 중계: Oracle(rt_serve /tr)이 구글에 대신 묻고, 모든 방문자가 같은 번역을 함께 쓴다.
+   * 브라우저마다 구글에 직접 1,000문장 넘게 묻다가 429로 막혀 추세 판단·차트 칸이 한국어로 남던 문제(운영자 PC 465번 전부 실패).
+   * 중계가 안 닿을 때(주소 없음·오류)만 예전처럼 구글에 직접 묻는다. */
+  const relayBase = () => (typeof window.trlRtUrl === "string" && /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(window.trlRtUrl)) ? window.trlRtUrl : null;
+  let relayDown = 0;
+  async function relayCall(texts) {
+    const base = relayBase();
+    if (!base || Date.now() < relayDown) return null;
+    try {
+      const response = await fetch(base + "/tr", {
+        method: "POST", body: JSON.stringify({ lang: language, q: texts }),
+        credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw Error("relay " + response.status);
+      const data = await response.json();
+      if (!Array.isArray(data.t)) throw Error("relay shape");
+      return data.t;
+    } catch {
+      relayDown = Date.now() + 60000;   // 1분 동안은 직접 번역으로
+      return null;
+    }
+  }
+  (async () => {                        // 서버에 쌓인 번역표를 처음 한 번 받아 둔다(새 문구만 따로 묻게)
+    for (let i = 0; i < 60 && !relayBase(); i++) await new Promise((r) => setTimeout(r, 1000));
+    const base = relayBase();
+    if (!base) return;
+    try {
+      const response = await fetch(base + "/tr?lang=" + encodeURIComponent(language), { credentials: "omit", signal: AbortSignal.timeout(15000) });
+      const table = await response.json();
+      let added = 0;
+      for (const [k, v] of Object.entries(table || {})) if (typeof v === "string" && v && !cache.get(k)) { cache.set(k, v); added++; }
+      if (added) enqueue(document.body);   // 이미 실패해 한국어로 남은 칸을 다시 훑는다
+    } catch { /* 중계는 선택 사항 */ }
+  })();
+
   function take() {
     const first = queue.shift();
     const batch = [first];
@@ -157,7 +192,7 @@
       const batch = take();
       lastStart = Date.now();
       running++;
-      call(batch[0].sl, batch.map((item) => item.text).join("\n")).then((output) => {
+      const direct = (output) => {
         const lines = output.split("\n").map((line) => line.trim());
         while (lines.length > batch.length && lines[lines.length - 1] === "") lines.pop();
         if (lines.length !== batch.length || lines.some((line) => !line)) {
@@ -166,6 +201,16 @@
           return;
         }
         batch.forEach((item, i) => settle(item, lines[i]));
+      };
+      relayCall(batch.map((item) => item.text)).then((relayed) => {
+        if (!relayed) return call(batch[0].sl, batch.map((item) => item.text).join("\n")).then(direct);   // 중계가 안 닿을 때만 직접
+        let missed = 0;
+        batch.forEach((item, i) => {
+          const out = typeof relayed[i] === "string" ? relayed[i].trim() : "";
+          if (out) settle(item, out);
+          else { missed++; retry(item, true); }
+        });
+        if (missed) cooldown = Math.max(cooldown, Date.now() + 15000);   // 서버가 아직 못 한 문장은 15초 뒤 다시
       }).catch((error) => {
         batch.forEach((item) => retry(item, error.limited));
       }).finally(() => {

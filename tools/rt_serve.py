@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import keystore  # noqa: E402
 import visitor_stats  # noqa: E402
 import fast_feed  # noqa: E402
+import ui_translate  # noqa: E402
 
 RT = keystore.state_dir() / "rt.json"
 URL_FILE = keystore.state_dir() / "rt_url.txt"
@@ -34,7 +35,44 @@ VISITORS = keystore.state_dir() / 'visitors.sqlite3'
 
 
 class H(BaseHTTPRequestHandler):
+    def _tr_headers(self, origin: str | None, cache: str = 'no-store') -> None:
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Access-Control-Allow-Origin', origin or '*')
+        self.send_header('Vary', 'Origin')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Cache-Control', cache)
+
+    def _tr_post(self):
+        """12/5 화면 문구 번역 중계(ui_translate.py). 사이트 주소에서 온 요청만, 본문 32KB 이하."""
+        origin = self.headers.get('Origin')
+        if origin not in visitor_stats.ORIGINS:
+            self.send_error(403)
+            return
+        try:
+            size = int(self.headers.get('Content-Length', '0'))
+            if not 0 < size <= 32768:
+                self.send_error(413)
+                return
+            self.connection.settimeout(5)
+            payload = json.loads(self.rfile.read(size))
+            ip = self.headers.get('CF-Connecting-IP') or self.client_address[0]
+            out = ui_translate.translate(str(payload.get('lang')), payload.get('q'), ip)
+        except (ValueError, UnicodeError, AttributeError):
+            self.send_error(400)
+            return
+        except Exception:
+            self.send_error(503)
+            return
+        body = json.dumps({'t': out}, ensure_ascii=False).encode('utf-8')
+        self.send_response(200)
+        self._tr_headers(origin)
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_POST(self):  # noqa: N802
+        if self.path == '/tr':
+            self._tr_post()
+            return
         if self.path != '/presence':
             self.send_error(404)
             return
@@ -66,6 +104,14 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):  # noqa: N802
+        if self.path.split('?')[0] == '/tr':
+            lang = parse_qs(urlsplit(self.path).query).get('lang', [''])[0]
+            body = json.dumps(ui_translate.table(lang), ensure_ascii=False).encode('utf-8')
+            self.send_response(200)
+            self._tr_headers(None, 'public, max-age=120')
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if self.path.split('?')[0] == '/news':
             try:
                 body, etag = fast_feed.read_public()
