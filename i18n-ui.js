@@ -11535,6 +11535,248 @@ window.TRL_UI = {
 "vi": "TIN TỨC Trump bảo vệ Jensen Huang, một ngày sau khi Giám đốc điều hành Nvidia phát biểu trước Quốc hội",
 "id": "BREAKING NEWS Trump membela Jensen Huang, sehari setelah CEO Nvidia berbicara di depan Kongres",
 "ar": "أخبار عاجلة يدافع ترامب عن جنسن هوانغ، بعد يوم من حديث الرئيس التنفيذي لشركة Nvidia أمام الكونجرس"
+},
+"CSOP 항셍지수 일간 {0}배 인버스 (HK$) 일봉·하락 채널·{1}일선": {
+"en": "CSOP Hang Seng Index Daily {0}x Inverse (HK$) daily · falling channel · {1}-day MA",
+"ja": "CSOPハンセン指数日間{0}倍インバース（HK $） 日足・下降チャネル・{1}日線",
+"zh-hans": "南方东英恒生指数每日 {0}x 反向（港元） 日线·下降通道·{1}日均线",
+"fr": "Indice CSOP Hang Seng quotidien {0}x Inverse (HK$) journalier · canal baissier · MM {1} j",
+"de": "CSOP Hang Seng Index Daily {0}x Inverse (HK$) Tageskerzen · fallender Kanal · {1}-Tage-Linie",
+"vi": "Chỉ số Hang Seng CSOP hàng ngày {0}x nghịch đảo (HK$) nến ngày · kênh giảm · đường {1} ngày",
+"id": "Indeks Hang Seng CSOP Harian {0}x Terbalik (HK$) harian · kanal turun · MA {1} hari",
+"ar": "مؤشر CSOP Hang Seng اليومي {0}x معكوس (دولار هونج كونج) يومي · قناة هابطة · متوسط {1} أيام",
+"zh-hant": "南方東英恒生指數每日 {0}x 反向（港元） 日線·下降通道·{1}日均線"
+},
+"CSOP 항셍테크 일간 {0}배 인버스 (HK$) 일봉·하락 채널·{1}일선": {
+"en": "CSOP Hang Seng Tech Daily {0}x Inverse (HK$) daily · falling channel · {1}-day MA",
+"ja": "CSOP ハンサンテック 日刊{0}船インバース (HK$) 日足・下降チャネル・{1}日線",
+"zh-hans": "南方东英恒生科技日报 {0}x 反向（港元） 日线·下降通道·{1}日均线",
+"fr": "CSOP Hang Seng Tech Quotidien {0}x Inverse (HK$) journalier · canal baissier · MM {1} j",
+"de": "CSOP Hang Seng Tech Daily {0}x Inverse (HK$) Tageskerzen · fallender Kanal · {1}-Tage-Linie",
+"vi": "CSOP Hang Seng Tech Daily {0}x Nghịch đảo (HK$) nến ngày · kênh giảm · đường {1} ngày",
+"id": "CSOP Hang Seng Tech Harian {0}x Terbalik (HK$) harian · kanal turun · MA {1} hari",
+"ar": "CSOP Hang Seng Tech Daily {0}x معكوس (دولار هونج كونج) يومي · قناة هابطة · متوسط {1} أيام",
+"zh-hant": "南方東英恒生科技日報 {0}x 反向（港元） 日線·下降通道·{1}日均線"
+},
+"CXMT 창신메모리 (상하이·위안) 일봉·하락 채널·{0}일선": {
+"en": "CXMT Changshin Memory (Shanghai/Yuan) daily · falling channel · {0}-day MA",
+"ja": "CXMT創新メモリ（上海・慰安） 日足・下降チャネル・{0}日線",
+"zh-hans": "长鑫存储长信存储器（上海/元） 日线·下降通道·{0}日均线",
+"fr": "Mémoire CXMT Changshin (Shanghai/Yuan) journalier · canal baissier · MM {0} j",
+"de": "CXMT Changshin Memory (Shanghai/Yuan) Tageskerzen · fallender Kanal · {0}-Tage-Linie",
+"vi": "Bộ nhớ CXMT Changshin (Thượng Hải/Nhân dân tệ) nến ngày · kênh giảm · đường {0} ngày",
+"id": "Memori CXMT Changshin (Shanghai/Yuan) harian · kanal turun · MA {0} hari",
+"ar": "ذاكرة CXMT تشانغشين (شنغهاي/يوان) يومي · قناة هابطة · متوسط {0} أيام",
+"zh-hant": "長鑫儲存長信儲存器（上海/元） 日線·下降通道·{0}日均線"
+},
+"Cathay 가권 {0}X 일봉·하락 채널·{1}일선": {
+"en": "Cathay Authorization {0}X daily · falling channel · {1}-day MA",
+"ja": "Cathay 仮巻 {0}X 日足・下降チャネル・{1}日線",
+"zh-hans": "国泰授权 {0}X 日线·下降通道·{1}日均线",
+"fr": "Autorisation Cathay {0}X journalier · canal baissier · MM {1} j",
+"de": "Cathay-Autorisierung {0}X Tageskerzen · fallender Kanal · {1}-Tage-Linie",
+"vi": "Ủy quyền của Cathay {0}X nến ngày · kênh giảm · đường {1} ngày",
+"id": "Otorisasi Cathay {0}X harian · kanal turun · MA {1} hari",
+"ar": "ترخيص كاثي {0}X يومي · قناة هابطة · متوسط {1} أيام",
+"zh-hant": "國泰授權 {0}X 日線·下降通道·{1}日均線"
+},
+"Fubon 가권 {0}X 일봉·하락 채널·{1}일선": {
+"en": "Fubon Authorization {0}X daily · falling channel · {1}-day MA",
+"ja": "フーボン仮巻{0}X 日足・下降チャネル・{1}日線",
+"zh-hans": "富邦授权 {0}X 日线·下降通道·{1}日均线",
+"fr": "Autorisation Fubon {0}X journalier · canal baissier · MM {1} j",
+"de": "Fubon-Autorisierung {0}X Tageskerzen · fallender Kanal · {1}-Tage-Linie",
+"vi": "Ủy quyền Fubon {0}X nến ngày · kênh giảm · đường {1} ngày",
+"id": "Otorisasi Fubon {0}X harian · kanal turun · MA {1} hari",
+"ar": "ترخيص فوبون {0}X يومي · قناة هابطة · متوسط {1} أيام",
+"zh-hant": "富邦授權 {0}X 日線·下降通道·{1}日均線"
+},
+"KODEX {0}선물인버스{1}X 일봉·하락 채널·{2}일선": {
+"en": "KODEX {0}Futures Inverse{1}X daily · falling channel · {2}-day MA",
+"ja": "KODEX {0}ギフトインバース{1} X 日足・下降チャネル・{2}日線",
+"zh-hans": "KODEX {0}期货反向{1}X 日线·下降通道·{2}日均线",
+"fr": "KODEX {0}Futures inversées{1}X journalier · canal baissier · MM {2} j",
+"de": "KODEX {0}Futures Inverse{1}X Tageskerzen · fallender Kanal · {2}-Tage-Linie",
+"vi": "KODEX {0}Hợp đồng tương lai{1}X nến ngày · kênh giảm · đường {2} ngày",
+"id": "KODEX {0}Pembalikan Berjangka{1}X harian · kanal turun · MA {2} hari",
+"ar": "كوديكس {0}معكوس العقود الآجلة{1}X يومي · قناة هابطة · متوسط {2} أيام",
+"zh-hant": "KODEX {0}期貨反向{1}X 日線·下降通道·{2}日均線"
+},
+"KODEX 레버리지 일봉·하락 채널·{0}일선": {
+"en": "KODEX Leverage daily · falling channel · {0}-day MA",
+"ja": "KODEXレバレッジ 日足・下降チャネル・{0}日線",
+"zh-hans": "KODEX 杠杆 日线·下降通道·{0}日均线",
+"fr": "Effet de levier KODEX journalier · canal baissier · MM {0} j",
+"de": "KODEX-Hebel Tageskerzen · fallender Kanal · {0}-Tage-Linie",
+"vi": "Đòn bẩy KODEX nến ngày · kênh giảm · đường {0} ngày",
+"id": "Pengungkit KODEX harian · kanal turun · MA {0} hari",
+"ar": "الرافعة المالية كوديكس يومي · قناة هابطة · متوسط {0} أيام",
+"zh-hant": "KODEX 槓桿 日線·下降通道·{0}日均線"
+},
+"KODEX 코스닥{0} 레버리지 일봉·하락 채널·{1}일선": {
+"en": "KODEX KOSDAQ{0} Leverage daily · falling channel · {1}-day MA",
+"ja": "KODEX コスダック{0} レバレッジ 日足・下降チャネル・{1}日線",
+"zh-hans": "KODEX 科斯达克{0} 杠杆 日线·下降通道·{1}日均线",
+"fr": "KODEX KOSDAQ{0} Effet de levier journalier · canal baissier · MM {1} j",
+"de": "KODEX KOSDAQ{0} Hebelwirkung Tageskerzen · fallender Kanal · {1}-Tage-Linie",
+"vi": "Đòn bẩy KODEX KOSDAQ{0} nến ngày · kênh giảm · đường {1} ngày",
+"id": "KODEX KOSDAQ{0} Pengungkit harian · kanal turun · MA {1} hari",
+"ar": "كوديكس كوسداق{0} الرافعة المالية يومي · قناة هابطة · متوسط {1} أيام",
+"zh-hant": "KODEX 科斯達克{0} 槓桿 日線·下降通道·{1}日均線"
+},
+"NEXT FUNDS 닛케이 더블인버스 {0}X 일봉·하락 채널·{1}일선": {
+"en": "NEXT FUNDS Nikkei Double Inverse {0}X daily · falling channel · {1}-day MA",
+"ja": "NEXT FUNDS 日経ダブルインバース {0}X 日足・下降チャネル・{1}日線",
+"zh-hans": "下一个基金日经双反 {0}X 日线·下降通道·{1}日均线",
+"fr": "PROCHAINS FONDS Nikkei Double Inverse {0}X journalier · canal baissier · MM {1} j",
+"de": "NÄCHSTE FONDS Nikkei Double Inverse {0}X Tageskerzen · fallender Kanal · {1}-Tage-Linie",
+"vi": "QUỸ TIẾP THEO Nikkei Double Inverse {0}X nến ngày · kênh giảm · đường {1} ngày",
+"id": "DANA BERIKUTNYA Nikkei Double Inverse {0}X harian · kanal turun · MA {1} hari",
+"ar": "الصناديق التالية Nikkei Double Inverse {0}X يومي · قناة هابطة · متوسط {1} أيام",
+"zh-hant": "下一個基金日經雙反 {0}X 日線·下降通道·{1}日均線"
+},
+"TIGER {0}선물인버스{1}X 일봉·하락 채널·{2}일선": {
+"en": "TIGER {0} Futures Inverse {1} daily · falling channel · {2}-day MA",
+"ja": "TIGER {0}ギフトインバース{1} X 日足・下降チャネル・{2}日線",
+"zh-hans": "TIGER {0} 期货反向 {1} 日线·下降通道·{2}日均线",
+"fr": "TIGRE {0} Futures Inverse {1} journalier · canal baissier · MM {2} j",
+"de": "TIGER {0} Futures Inverse {1} Tageskerzen · fallender Kanal · {2}-Tage-Linie",
+"vi": "TIGER {0} Tương lai nghịch đảo {1} nến ngày · kênh giảm · đường {2} ngày",
+"id": "TIGER {0} Pembalikan Berjangka {1} harian · kanal turun · MA {2} hari",
+"ar": "TIGER {0} معكوس العقود الآجلة {1} يومي · قناة هابطة · متوسط {2} أيام",
+"zh-hant": "TIGER {0} 期貨反向 {1} 日線·下降通道·{2}日均線"
+},
+"삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·하락 채널·{2}일선": {
+"en": "Samsung Inverse {0}X KOSDAQ{1} Futures ETN daily · falling channel · {2}-day MA",
+"ja": "サムスンインバース{0}Xコスダック{1}ギフトETN 日足・下降チャネル・{2}日線",
+"zh-hans": "三星逆 {0}X KOSDAQ{1} 期货 ETN 日线·下降通道·{2}日均线",
+"fr": "Samsung Inverse {0}X KOSDAQ{1} Futures ETN journalier · canal baissier · MM {2} j",
+"de": "Samsung Inverse {0}X KOSDAQ{1} Futures ETN Tageskerzen · fallender Kanal · {2}-Tage-Linie",
+"vi": "Samsung Nghịch đảo {0}X KOSDAQ{1} Hợp đồng tương lai ETN nến ngày · kênh giảm · đường {2} ngày",
+"id": "Samsung Inverse {0}X KOSDAQ{1} ETN Berjangka harian · kanal turun · MA {2} hari",
+"ar": "سامسونج معكوس {0} X KOSDAQ {1} العقود الآجلة ETN يومي · قناة هابطة · متوسط {2} أيام",
+"zh-hant": "三星逆 {0}X KOSDAQ{1} 期貨 ETN 日線·下降通道·{2}日均線"
+},
+"상해종합지수 (pt) 일봉·하락 채널·{0}일선": {
+"en": "Shanghai Composite Index (pt) daily · falling channel · {0}-day MA",
+"ja": "上海総合指数（pt） 日足・下降チャネル・{0}日線",
+"zh-hans": "上证综合指数（点） 日线·下降通道·{0}日均线",
+"fr": "Indice composite de Shanghai (pt) journalier · canal baissier · MM {0} j",
+"de": "Shanghai Composite Index (pt) Tageskerzen · fallender Kanal · {0}-Tage-Linie",
+"vi": "Chỉ số tổng hợp Thượng Hải (pt) nến ngày · kênh giảm · đường {0} ngày",
+"id": "Indeks Komposit Shanghai (pt) harian · kanal turun · MA {0} hari",
+"ar": "مؤشر شنغهاي المركب (نقطة) يومي · قناة هابطة · متوسط {0} أيام",
+"zh-hant": "上證綜合指數（點） 日線·下降通道·{0}日均線"
+},
+"CSOP 항셍테크 일간 {0}배 레버리지 (HK$)": {
+"en": "CSOP Hang Seng TECH Daily {0}x Leveraged (HK$)",
+"ja": "CSOP ハンセンテック デイリー{0}倍レバレッジ (HK$)",
+"zh-hans": "南方东英恒生科技每日{0}倍杠杆 (HK$)",
+"fr": "CSOP Hang Seng TECH quotidien levier {0}x (HK$)",
+"de": "CSOP Hang Seng TECH Daily {0}x Hebel (HK$)",
+"vi": "CSOP Hang Seng TECH đòn bẩy {0}x hằng ngày (HK$)",
+"id": "CSOP Hang Seng TECH Harian Leverage {0}x (HK$)",
+"ar": "CSOP Hang Seng TECH رافعة يومية {0}x (HK$)",
+"zh-hant": "南方東英恒生科技每日{0}倍槓桿 (HK$)"
+},
+"{0} · 미국 시장 마감 요약 · 김치터미널 경유": {
+"en": "{0} · US market close summary · via Kimchi Terminal",
+"ja": "{0} · 米国市場引け要約 · キムチターミナル経由",
+"zh-hans": "{0} · 美股收盘摘要 · 经Kimchi Terminal",
+"fr": "{0} · Résumé de clôture US · via Kimchi Terminal",
+"de": "{0} · US-Schlusszusammenfassung · über Kimchi Terminal",
+"vi": "{0} · Tóm tắt phiên Mỹ · qua Kimchi Terminal",
+"id": "{0} · Ringkasan penutupan AS · via Kimchi Terminal",
+"ar": "{0} · ملخص إغلاق السوق الأمريكية · عبر Kimchi Terminal",
+"zh-hant": "{0} · 美股收盤摘要 · 經Kimchi Terminal"
+},
+"{0}-{1}-{2} 주 · 백만 배럴 · 전주 대비": {
+"en": "Week of {0}-{1}-{2} · million barrels · vs prior week",
+"ja": "{0}-{1}-{2}週 · 百万バレル · 前週比",
+"zh-hans": "{0}-{1}-{2}当周 · 百万桶 · 较上周",
+"fr": "Semaine du {0}-{1}-{2} · millions de barils · vs semaine préc.",
+"de": "Woche {0}-{1}-{2} · Mio. Barrel · ggü. Vorwoche",
+"vi": "Tuần {0}-{1}-{2} · triệu thùng · so với tuần trước",
+"id": "Pekan {0}-{1}-{2} · juta barel · vs pekan lalu",
+"ar": "أسبوع {0}-{1}-{2} · مليون برميل · مقارنة بالأسبوع السابق",
+"zh-hant": "{0}-{1}-{2}當週 · 百萬桶 · 較上週"
+},
+"{0}년−{1}년 {2}bp · {3}년−{4}개월 {5}bp": {
+"en": "{0}y−{1}y {2}bp · {3}y−{4}m {5}bp",
+"ja": "{0}年−{1}年 {2}bp · {3}年−{4}か月 {5}bp",
+"zh-hans": "{0}年−{1}年 {2}bp · {3}年−{4}个月 {5}bp",
+"fr": "{0} a−{1} a {2} pb · {3} a−{4} m {5} pb",
+"de": "{0}J−{1}J {2} Bp · {3}J−{4}M {5} Bp",
+"vi": "{0} năm−{1} năm {2}bp · {3} năm−{4} tháng {5}bp",
+"id": "{0}th−{1}th {2}bp · {3}th−{4}bln {5}bp",
+"ar": "{0}س−{1}س {2} ن.أ · {3}س−{4}ش {5} ن.أ",
+"zh-hant": "{0}年−{1}年 {2}bp · {3}年−{4}個月 {5}bp"
+},
+"돌파 뒤 고점(새 저항) ₩{0}": {
+"en": "Post-breakout high (new resistance) ₩{0}",
+"ja": "突破後の高値(新たな抵抗) ₩{0}",
+"zh-hans": "突破后高点（新阻力）₩{0}",
+"fr": "Plus-haut après cassure (nouvelle résistance) {0} ₩",
+"de": "Hoch nach Ausbruch (neuer Widerstand) {0} ₩",
+"vi": "Đỉnh sau bứt phá (kháng cự mới) ₩{0}",
+"id": "Puncak setelah tembus (resisten baru) ₩{0}",
+"ar": "القمة بعد الاختراق (مقاومة جديدة) {0} وون",
+"zh-hant": "突破後高點（新阻力）₩{0}"
+},
+"코스닥{0} (KODEX 코스닥{1} ETF 기준) · 현재 ₩{2} · 하단 ₩{3} · 상단 ₩{4}": {
+"en": "KOSDAQ {0} (KODEX KOSDAQ {1} ETF) · now ₩{2} · lower ₩{3} · upper ₩{4}",
+"ja": "KOSDAQ{0}(KODEX KOSDAQ{1} ETF基準) · 現在 ₩{2} · 下限 ₩{3} · 上限 ₩{4}",
+"zh-hans": "KOSDAQ{0}（以KODEX KOSDAQ{1} ETF为准）· 当前 ₩{2} · 下轨 ₩{3} · 上轨 ₩{4}",
+"fr": "KOSDAQ {0} (ETF KODEX KOSDAQ {1}) · actuel {2} ₩ · bas {3} ₩ · haut {4} ₩",
+"de": "KOSDAQ {0} (KODEX KOSDAQ {1} ETF) · aktuell {2} ₩ · unten {3} ₩ · oben {4} ₩",
+"vi": "KOSDAQ {0} (theo ETF KODEX KOSDAQ {1}) · hiện tại ₩{2} · dưới ₩{3} · trên ₩{4}",
+"id": "KOSDAQ {0} (ETF KODEX KOSDAQ {1}) · kini ₩{2} · bawah ₩{3} · atas ₩{4}",
+"ar": "KOSDAQ {0} (صندوق KODEX KOSDAQ {1}) · الآن {2} وون · الأسفل {3} وون · الأعلى {4} وون",
+"zh-hant": "KOSDAQ{0}（以KODEX KOSDAQ{1} ETF為準）· 當前 ₩{2} · 下軌 ₩{3} · 上軌 ₩{4}"
+},
+"글로벌 증시 · {0}년차 주제 심화 순환": {
+"en": "Global markets · year {0} deep-dive rotation",
+"ja": "グローバル株式 · {0}年目のテーマ深化サイクル",
+"zh-hans": "全球股市 · 第{0}年主题深化轮动",
+"fr": "Marchés mondiaux · cycle d’approfondissement, année {0}",
+"de": "Globale Märkte · Vertiefungsrunde Jahr {0}",
+"vi": "Thị trường toàn cầu · vòng chuyên sâu năm thứ {0}",
+"id": "Pasar global · putaran pendalaman tahun ke-{0}",
+"ar": "الأسواق العالمية · دورة تعمّق للسنة {0}",
+"zh-hant": "全球股市 · 第{0}年主題深化輪動"
+},
+"🗓️ {0}년 {1}월 {2}일({w}) 오전 {3}시": {
+"en": "🗓️ {w}, {1}/{2}/{0}, {3} a.m.",
+"ja": "🗓️ {0}年{1}月{2}日({w}) 午前{3}時",
+"zh-hans": "🗓️ {0}年{1}月{2}日（{w}）上午{3}点",
+"fr": "🗓️ {w} {2}/{1}/{0}, {3} h",
+"de": "🗓️ {w}, {2}.{1}.{0}, {3} Uhr",
+"vi": "🗓️ {w}, {2}/{1}/{0}, {3} giờ sáng",
+"id": "🗓️ {w}, {2}/{1}/{0}, pukul {3} pagi",
+"ar": "🗓️ {w}، {2}/{1}/{0}، الساعة {3} صباحًا",
+"zh-hant": "🗓️ {0}年{1}月{2}日（{w}）上午{3}點"
+},
+"종목 중앙값 {0} · 확산도 {1} · 상승 {2}% · 거래대금 가속도(QQQ 대비) ×{3} · 나스닥{4} 대비 상대강도 · 마지막 정규장 기준": {
+"en": "Median {0} · breadth {1} · up {2}% · turnover acceleration (vs QQQ) ×{3} · relative strength vs Nasdaq {4} · last regular session",
+"ja": "銘柄中央値 {0} · 広がり {1} · 上昇 {2}% · 売買代金加速度(QQQ比) ×{3} · ナスダック{4}比相対強度 · 直近通常取引基準",
+"zh-hans": "个股中位数 {0} · 扩散度 {1} · 上涨 {2}% · 成交额加速度（相对QQQ）×{3} · 相对纳斯达克{4}强度 · 以最近常规交易为准",
+"fr": "Médiane {0} · diffusion {1} · hausse {2} % · accélération des volumes (vs QQQ) ×{3} · force relative vs Nasdaq {4} · dernière séance",
+"de": "Median {0} · Breite {1} · steigend {2} % · Umsatzbeschleunigung (vs. QQQ) ×{3} · relative Stärke vs. Nasdaq {4} · letzte reguläre Sitzung",
+"vi": "Trung vị {0} · độ lan tỏa {1} · tăng {2}% · gia tốc giá trị GD (so với QQQ) ×{3} · sức mạnh tương đối so với Nasdaq {4} · phiên chính gần nhất",
+"id": "Median {0} · sebaran {1} · naik {2}% · akselerasi nilai transaksi (vs QQQ) ×{3} · kekuatan relatif vs Nasdaq {4} · sesi reguler terakhir",
+"ar": "الوسيط {0} · الاتساع {1} · صاعد {2}% · تسارع التداول (مقابل QQQ) ×{3} · القوة النسبية مقابل ناسداك {4} · آخر جلسة اعتيادية",
+"zh-hant": "個股中位數 {0} · 擴散度 {1} · 上漲 {2}% · 成交額加速度（相對QQQ）×{3} · 相對納斯達克{4}強度 · 以最近常規交易為準"
+},
+"운영자가 {0}년 {1}월부터 참여해 온 텔레그램 가치투자 스터디의 개인 공부 기록입니다. 사진이 남아 있는 날짜 순으로 모았습니다. 운영자를 제외한 참석자 얼굴은 모두 모자이크 처리했습니다.": {
+"en": "The operator’s personal study notes from a Telegram value-investing study he has joined since {1}/{0}, arranged by the dates with photos. All attendees’ faces except the operator’s are blurred.",
+"ja": "運営者が{0}年{1}月から参加しているテレグラムのバリュー投資スタディの個人学習記録です。写真が残る日付順にまとめました。運営者以外の参加者の顔はすべてモザイク処理しています。",
+"zh-hans": "这是运营者自{0}年{1}月起参加的Telegram价值投资学习小组的个人学习记录，按有照片的日期整理。除运营者外，参与者面部均已打码。",
+"fr": "Notes d’étude personnelles de l’animateur, issues d’un groupe d’investissement value sur Telegram suivi depuis {1}/{0}, classées par dates avec photos. Les visages des participants, hors animateur, sont floutés.",
+"de": "Persönliche Lernnotizen des Betreibers aus einer Telegram-Value-Investing-Gruppe, an der er seit {1}/{0} teilnimmt, nach Fotodaten geordnet. Gesichter aller Teilnehmer außer dem Betreiber sind verpixelt.",
+"vi": "Ghi chép học tập cá nhân của người vận hành từ nhóm học đầu tư giá trị trên Telegram tham gia từ tháng {1}/{0}, xếp theo ngày có ảnh. Khuôn mặt người tham gia trừ người vận hành đều được làm mờ.",
+"id": "Catatan belajar pribadi operator dari studi investasi nilai di Telegram yang diikutinya sejak {1}/{0}, diurutkan menurut tanggal berfoto. Wajah peserta selain operator disamarkan.",
+"ar": "ملاحظات دراسة شخصية للمشرف من مجموعة دراسة الاستثمار القيمي على تيليغرام التي يشارك فيها منذ {1}/{0}، مرتبة حسب تواريخ الصور. وُشّحت وجوه المشاركين باستثناء المشرف.",
+"zh-hant": "這是運營者自{0}年{1}月起參加的Telegram價值投資學習小組的個人學習記錄，按有照片的日期整理。除運營者外，參與者面部均已打碼。"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
