@@ -673,16 +673,14 @@ async function loadStudies() {
     const bookItems = (arr, start = 1) => arr.map((b, i) => {
       const st = b.study && sById[b.study];
       const tag = st ? (upcoming.includes(st) ? `<em class="cur-next">${fmtD(st.date)}${st.confirmed ? "" : " 예정"}</em>` : `<em class="cur-done">${fmtD(st.date)} 완료</em>`)
-        : b.plan ? `<em class="bk-sel">${fmtD(b.plan)} 예정</em>` : `<em class="bk-sel">선정 도서</em>`;
+        : b.study === "" && arr !== books.books ? `<em class="bk-sel">후보</em>` : `<em class="bk-sel">선정 도서</em>`;
       const body = `<span class="bk-n">${start + i}</span><span class="bk-t"><b>${esc(b.title)}</b><small>${esc(b.author)}</small></span>${tag}`;
       return `<li>${st ? `<a href="study.html?id=${encodeURIComponent(st.id)}">${body}</a>` : `<div>${body}</div>`}</li>`;
     }).join("");
     $("#bookList").innerHTML = bookItems(books.books);
-    if (books.next && $("#bookNext")) {          // 2기 추세추종 도서(12/5 운영자: 가치 투자 10권 다음)
-      $("#bookNextTitle").textContent = books.next.title;
-      $("#bookNextSub").textContent = books.next.rule;
-      $("#bookNextList").innerHTML = bookItems(books.next.books, books.next.start_no || 1);
-      $("#bookNext").hidden = false;
+    if ($("#bookMore")) {                         // 2기·3기 후보(12/5 운영자: 접어 두고 읽어 보며 확정)
+      $("#bookMore").innerHTML = (books.more || []).map((g) => `<details class="books-next"><summary><b>${esc(g.title)}</b><small>${esc(g.rule)}</small></summary>`
+        + `<ol class="books">${bookItems(g.books, g.start_no || 1)}</ol></details>`).join("");
     }
   } catch (e) { console.error(e); }
 }

@@ -11814,28 +11814,6 @@ window.TRL_UI = {
 "id": "koin",
 "ar": "عملة"
 },
-"2기 · 추세추종 독서 토론 선정 도서 10권": {
-"en": "Season 2 · Trend-following book discussion: 10 selected books",
-"ja": "第2期・トレンドフォロー読書会 選定図書10冊",
-"zh-hans": "第2期 · 趋势跟踪读书会 精选图书10本",
-"zh-hant": "第2期 · 趨勢跟蹤讀書會 精選圖書10本",
-"fr": "Saison 2 · Club de lecture suivi de tendance : 10 livres choisis",
-"de": "Staffel 2 · Trendfolge-Lesekreis: 10 ausgewählte Bücher",
-"vi": "Kỳ 2 · Thảo luận sách theo xu hướng: 10 cuốn chọn lọc",
-"id": "Musim 2 · Diskusi buku trend following: 10 buku pilihan",
-"ar": "الموسم 2 · نقاش كتب تتبّع الاتجاه: 10 كتب مختارة"
-},
-"가치 투자 10권 다음, 2027년 8월부터 매월 마지막 주 월요일 오전 10시": {
-"en": "After the 10 value-investing books · from August 2027, last Monday of each month, 10 AM",
-"ja": "バリュー投資10冊の後、2027年8月から毎月最終月曜日 午前10時",
-"zh-hans": "价值投资10本之后，自2027年8月起每月最后一个周一上午10点",
-"zh-hant": "價值投資10本之後，自2027年8月起每月最後一個週一上午10點",
-"fr": "Après les 10 livres d'investissement value · dès août 2027, dernier lundi du mois à 10 h",
-"de": "Nach den 10 Value-Büchern · ab August 2027 jeden letzten Montag im Monat, 10 Uhr",
-"vi": "Sau 10 cuốn đầu tư giá trị · từ tháng 8/2027, thứ Hai cuối mỗi tháng, 10 giờ sáng",
-"id": "Setelah 10 buku investasi nilai · mulai Agustus 2027, Senin terakhir tiap bulan, pukul 10.00",
-"ar": "بعد كتب الاستثمار القيمي العشرة · ابتداءً من أغسطس 2027، آخر يوم اثنين من كل شهر، الساعة 10 صباحًا"
-},
 "어느 주식투자자의 회상": {
 "en": "Reminiscences of a Stock Operator",
 "ja": "欲望と幻想の市場 ― 伝説の投機王リバモア",
@@ -12176,6 +12154,193 @@ window.TRL_UI = {
 "vi": "How to Trade in Stocks",
 "id": "How to Trade in Stocks",
 "ar": "How to Trade in Stocks"
+},
+"2기 · 추세추종 독서 토론 후보 도서 10권": {
+"en": "Season 2 · Trend-following book discussion: 10 candidate books",
+"ja": "第2期・トレンドフォロー読書会 候補図書10冊",
+"zh-hans": "第2期 · 趋势跟踪读书会 候选图书10本",
+"zh-hant": "第2期 · 趨勢跟蹤讀書會 候選圖書10本",
+"fr": "Saison 2 · Club de lecture suivi de tendance : 10 livres candidats",
+"de": "Staffel 2 · Trendfolge-Lesekreis: 10 Kandidaten",
+"vi": "Kỳ 2 · Thảo luận sách theo xu hướng: 10 cuốn dự kiến",
+"id": "Musim 2 · Diskusi buku trend following: 10 buku kandidat",
+"ar": "الموسم 2 · نقاش كتب تتبّع الاتجاه: 10 كتب مرشحة"
+},
+"가치 투자 10권 다음 · 11~20회 · 읽어 보며 확정": {
+"en": "After the 10 value-investing books · sessions 11–20 · to be finalized after reading",
+"ja": "バリュー投資10冊の後・第11〜20回・読みながら確定",
+"zh-hans": "价值投资10本之后 · 第11~20期 · 边读边确定",
+"zh-hant": "價值投資10本之後 · 第11~20期 · 邊讀邊確定",
+"fr": "Après les 10 livres value · séances 11 à 20 · choix final après lecture",
+"de": "Nach den 10 Value-Büchern · Termine 11–20 · Auswahl nach dem Lesen",
+"vi": "Sau 10 cuốn đầu tư giá trị · buổi 11–20 · chốt sau khi đọc",
+"id": "Setelah 10 buku investasi nilai · sesi 11–20 · ditetapkan setelah dibaca",
+"ar": "بعد كتب الاستثمار القيمي العشرة · الجلسات 11–20 · يُحسم الاختيار بعد القراءة"
+},
+"3기 · 추세추종 독서 토론 후보 도서": {
+"en": "Season 3 · Trend-following book discussion: candidate books",
+"ja": "第3期・トレンドフォロー読書会 候補図書",
+"zh-hans": "第3期 · 趋势跟踪读书会 候选图书",
+"zh-hant": "第3期 · 趨勢跟蹤讀書會 候選圖書",
+"fr": "Saison 3 · Club de lecture suivi de tendance : livres candidats",
+"de": "Staffel 3 · Trendfolge-Lesekreis: Kandidaten",
+"vi": "Kỳ 3 · Thảo luận sách theo xu hướng: sách dự kiến",
+"id": "Musim 3 · Diskusi buku trend following: buku kandidat",
+"ar": "الموسم 3 · نقاش كتب تتبّع الاتجاه: كتب مرشحة"
+},
+"2기 다음 · 21회부터 · 읽어 보며 확정": {
+"en": "After season 2 · from session 21 · to be finalized after reading",
+"ja": "第2期の後・第21回から・読みながら確定",
+"zh-hans": "第2期之后 · 第21期起 · 边读边确定",
+"zh-hant": "第2期之後 · 第21期起 · 邊讀邊確定",
+"fr": "Après la saison 2 · dès la séance 21 · choix final après lecture",
+"de": "Nach Staffel 2 · ab Termin 21 · Auswahl nach dem Lesen",
+"vi": "Sau kỳ 2 · từ buổi 21 · chốt sau khi đọc",
+"id": "Setelah musim 2 · mulai sesi 21 · ditetapkan setelah dibaca",
+"ar": "بعد الموسم 2 · ابتداءً من الجلسة 21 · يُحسم الاختيار بعد القراءة"
+},
+"후보": {
+"en": "Candidate",
+"ja": "候補",
+"zh-hans": "候选",
+"zh-hant": "候選",
+"fr": "Candidat",
+"de": "Kandidat",
+"vi": "Dự kiến",
+"id": "Kandidat",
+"ar": "مرشح"
+},
+"주식투자 리스타트": {
+"en": "Restart Your Stock Investing",
+"ja": "株式投資リスタート",
+"zh-hans": "股票投资重新开始",
+"zh-hant": "股票投資重新開始",
+"fr": "Redémarrer en Bourse",
+"de": "Neustart an der Börse",
+"vi": "Khởi động lại đầu tư cổ phiếu",
+"id": "Memulai Ulang Investasi Saham",
+"ar": "إعادة البدء في الاستثمار بالأسهم"
+},
+"대형주 추세추종 투자법칙": {
+"en": "Trend-Following Rules for Large-Cap Stocks",
+"ja": "大型株トレンドフォロー投資の法則",
+"zh-hans": "大盘股趋势跟踪投资法则",
+"zh-hant": "大盤股趨勢跟蹤投資法則",
+"fr": "Règles du suivi de tendance sur les grandes capitalisations",
+"de": "Trendfolge-Regeln für Large Caps",
+"vi": "Nguyên tắc đầu tư theo xu hướng cổ phiếu vốn hóa lớn",
+"id": "Kaidah Trend Following Saham Berkapitalisasi Besar",
+"ar": "قواعد تتبّع الاتجاه في الأسهم الكبرى"
+},
+"추세추종 매수매도 바이블": {
+"en": "The Trend-Following Buy & Sell Bible",
+"ja": "トレンドフォロー売買バイブル",
+"zh-hans": "趋势跟踪买卖圣经",
+"zh-hant": "趨勢跟蹤買賣聖經",
+"fr": "La bible achat-vente du suivi de tendance",
+"de": "Die Kauf- und Verkaufsbibel der Trendfolge",
+"vi": "Kinh thánh mua bán theo xu hướng",
+"id": "Kitab Beli-Jual Trend Following",
+"ar": "دليل الشراء والبيع لتتبّع الاتجاه"
+},
+"초수익 모멘텀 투자": {
+"en": "Momentum Masters",
+"ja": "モメンタム・マスターズ",
+"zh-hans": "动量大师",
+"zh-hant": "動量大師",
+"fr": "Momentum Masters",
+"de": "Momentum Masters",
+"vi": "Momentum Masters",
+"id": "Momentum Masters",
+"ar": "Momentum Masters"
+},
+"추세추종 투자전략": {
+"en": "The Trend Following Mindset",
+"ja": "トレンドフォロー・マインドセット",
+"zh-hans": "趋势跟踪心法",
+"zh-hant": "趨勢跟蹤心法",
+"fr": "The Trend Following Mindset",
+"de": "The Trend Following Mindset",
+"vi": "The Trend Following Mindset",
+"id": "The Trend Following Mindset",
+"ar": "The Trend Following Mindset"
+},
+"추세 매매의 대가들": {
+"en": "Trend Following Masters",
+"ja": "トレンドフォローの達人たち",
+"zh-hans": "趋势交易大师",
+"zh-hant": "趨勢交易大師",
+"fr": "Trend Following Masters",
+"de": "Trend Following Masters",
+"vi": "Trend Following Masters",
+"id": "Trend Following Masters",
+"ar": "Trend Following Masters"
+},
+"추세 매매 절대지식": {
+"en": "Essential Knowledge of Trend Trading",
+"ja": "トレンド売買の絶対知識",
+"zh-hans": "趋势交易必备知识",
+"zh-hant": "趨勢交易必備知識",
+"fr": "Le savoir essentiel du trading de tendance",
+"de": "Grundwissen Trendhandel",
+"vi": "Kiến thức cốt lõi về giao dịch xu hướng",
+"id": "Pengetahuan Inti Trading Tren",
+"ar": "المعرفة الأساسية لتداول الاتجاه"
+},
+"systrader79": {
+"en": "systrader79",
+"ja": "systrader79",
+"zh-hans": "systrader79",
+"zh-hant": "systrader79",
+"fr": "systrader79",
+"de": "systrader79",
+"vi": "systrader79",
+"id": "systrader79",
+"ar": "systrader79"
+},
+"이종호(전황)": {
+"en": "Lee Jong-ho (Jeonhwang)",
+"ja": "イ・ジョンホ（チョンファン）",
+"zh-hans": "李钟浩（战况）",
+"zh-hant": "李鍾浩（戰況）",
+"fr": "Lee Jong-ho (Jeonhwang)",
+"de": "Lee Jong-ho (Jeonhwang)",
+"vi": "Lee Jong-ho (Jeonhwang)",
+"id": "Lee Jong-ho (Jeonhwang)",
+"ar": "Lee Jong-ho (Jeonhwang)"
+},
+"올투": {
+"en": "Alltoo",
+"ja": "Alltoo",
+"zh-hans": "Alltoo",
+"zh-hant": "Alltoo",
+"fr": "Alltoo",
+"de": "Alltoo",
+"vi": "Alltoo",
+"id": "Alltoo",
+"ar": "Alltoo"
+},
+"마크 미너비니 외": {
+"en": "Mark Minervini et al.",
+"ja": "マーク・ミネルヴィニ他",
+"zh-hans": "马克·米勒维尼 等",
+"zh-hant": "馬克·米勒維尼 等",
+"fr": "Mark Minervini et al.",
+"de": "Mark Minervini u. a.",
+"vi": "Mark Minervini và cộng sự",
+"id": "Mark Minervini dkk.",
+"ar": "مارك مينرفيني وآخرون"
+},
+"브렌트 펜폴드": {
+"en": "Brent Penfold",
+"ja": "ブレント・ペンフォールド",
+"zh-hans": "布伦特·彭福尔德",
+"zh-hant": "布倫特·彭福爾德",
+"fr": "Brent Penfold",
+"de": "Brent Penfold",
+"vi": "Brent Penfold",
+"id": "Brent Penfold",
+"ar": "Brent Penfold"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
