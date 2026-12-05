@@ -27,6 +27,7 @@ STATE = keystore.state_dir() / "frgn_turn.json"
 MARKETS = {"kospi": ("1", "코스피 현물"), "fut": ("3", "코스피200 선물")}
 KEEP_UPDATES = 400
 DAILY_FLOW_HOUR, DAILY_FLOW_MINUTE = 16, 7
+NXT_FLOW_HOUR, NXT_FLOW_MINUTE = 20, 7          # 12/5: 넥스트레이드는 20:00 마감 → 20:07 이후 확정으로 본다
 
 
 def side_of(val: float | None, prev: str | None) -> str | None:
@@ -70,9 +71,11 @@ def _contracts(value) -> int | None:
         return None
 
 
-def _rows(mkt_code: str, token, nh_quotes, *, daily: bool = False, quantity: bool = False) -> list:
+def _rows(mkt_code: str, token, nh_quotes, *, daily: bool = False, quantity: bool = False, market: str = "KRX") -> list:
+    # 12/5 Oracle 실측(flow_scope_check): market_cd=NXT 는 넥스트레이드만, UN·SOR·ALL 은 KRX 와 같은 값(통합 아님)
+    #   → 증권사 앱의 '통합' = KRX + NXT 를 직접 더한다(12/4 외국인 -10,103.33 + -4,259.44 = -14,362.77억, 앱과 일치).
     r = nh_quotes.request("/krfuture/quote/v1/tradingStatus", {"Input_0": {
-        "market_cd": "KRX", "mrkt_cls_code": mkt_code, "cycle_cls_code": "2" if daily else "1",
+        "market_cd": market, "mrkt_cls_code": mkt_code, "cycle_cls_code": "2" if daily else "1",
         "opt_cls_code": "2" if quantity else "1", "cnt": "2" if daily else "3" if quantity else "1"}}, token)
     return (r.get("Output_0") or []) if r.get("rsp_cd") == "00000" else []
 
@@ -103,8 +106,9 @@ def _fetch(mkt_code: str, token, nh_quotes) -> tuple[str, float, float | None, i
     return hour, foreign, _amount(row.get("orgn_val")), foreign_qty, institution_qty
 
 
-def _daily_flow(rows: list, now: datetime, quantity_rows: list | None = None) -> dict | None:
-    final = now.replace(hour=DAILY_FLOW_HOUR, minute=DAILY_FLOW_MINUTE, second=0, microsecond=0)
+def _daily_flow(rows: list, now: datetime, quantity_rows: list | None = None, final_hm: tuple[int, int] | None = None) -> dict | None:
+    hh, mm = final_hm or (DAILY_FLOW_HOUR, DAILY_FLOW_MINUTE)
+    final = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
     records = []
     for row in rows:
         raw_day = str(row.get("bsop_hour") or "")
@@ -121,6 +125,15 @@ def _daily_flow(rows: list, now: datetime, quantity_rows: list | None = None) ->
             records.append({"day": day.isoformat(), "val": foreign, "org": institution,
                             "frgn_qty": foreign_qty, "org_qty": institution_qty})
     return max(records, key=lambda record: record["day"], default=None)
+
+
+def combine_daily(d: dict) -> None:
+    """KRX·NXT 가 같은 거래일이면 통합(KRX+NXT) = 두 값의 합. 한쪽만 있으면 통합은 지운다(섞인 날짜 방지)."""
+    krx, nxt = d.get("kospi"), d.get("kospi_nxt")
+    if krx and nxt and krx.get("day") == nxt.get("day") and None not in (krx.get("val"), krx.get("org"), nxt.get("val"), nxt.get("org")):
+        d["kospi_all"] = {"day": krx["day"], "val": round(krx["val"] + nxt["val"], 2), "org": round(krx["org"] + nxt["org"], 2)}
+    else:
+        d.pop("kospi_all", None)
 
 
 def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, fetch=None, alert=None) -> dict:
@@ -161,6 +174,14 @@ def update(naver_kospi_frgn: float | None = None, now: datetime | None = None, f
                     continue
                 if record:
                     st.setdefault("daily", {})[mkt] = record
+            try:                                              # 코스피 현물 넥스트레이드(NXT)분 — 20:07 이후 확정
+                nxt = _daily_flow(_rows(MARKETS["kospi"][0], token, nh_quotes, daily=True, market="NXT"), now,
+                                  final_hm=(NXT_FLOW_HOUR, NXT_FLOW_MINUTE))
+            except Exception:  # noqa: BLE001
+                nxt = None
+            if nxt:
+                st.setdefault("daily", {})["kospi_nxt"] = {k: nxt[k] for k in ("day", "val", "org")}
+    combine_daily(st.get("daily") or {})
 
     if intraday:
         for mkt, (code, name) in MARKETS.items():

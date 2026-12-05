@@ -5435,6 +5435,83 @@ window.TRL_UI = {
 "id": "Arus pasar tunai hanya menghitung transaksi Bursa Korea (KRX). Bisa berbeda dari aplikasi sekuritas yang menggabungkan Nextrade (NXT).",
 "ar": "تدفقات السوق الفورية تحسب صفقات بورصة كوريا (KRX) فقط، وقد تختلف عن تطبيقات الوساطة التي تضم Nextrade ‏(NXT).",
 "zh-hant": "現貨資金流向僅統計韓國交易所(KRX)成交。可能與合併Nextrade(NXT)的券商應用綜合資料不同。"
+},
+"코스피 현물 · 넥장": {
+"en": "KOSPI cash · Nextrade",
+"ja": "KOSPI現物 · NXT",
+"zh-hans": "KOSPI现货 · NXT",
+"fr": "KOSPI comptant · Nextrade",
+"de": "KOSPI Kassa · Nextrade",
+"vi": "KOSPI giao ngay · Nextrade",
+"id": "KOSPI tunai · Nextrade",
+"ar": "KOSPI الفوري · Nextrade",
+"zh-hant": "KOSPI現貨 · NXT"
+},
+"코스피 현물 · 통합": {
+"en": "KOSPI cash · combined",
+"ja": "KOSPI現物 · 統合",
+"zh-hans": "KOSPI现货 · 合并",
+"fr": "KOSPI comptant · combiné",
+"de": "KOSPI Kassa · gesamt",
+"vi": "KOSPI giao ngay · hợp nhất",
+"id": "KOSPI tunai · gabungan",
+"ar": "KOSPI الفوري · مجمّع",
+"zh-hant": "KOSPI現貨 · 合併"
+},
+"넥장(NXT)만": {
+"en": "Nextrade (NXT) only",
+"ja": "NXTのみ",
+"zh-hans": "仅NXT",
+"fr": "NXT uniquement",
+"de": "Nur NXT",
+"vi": "Chỉ NXT",
+"id": "Hanya NXT",
+"ar": "NXT فقط",
+"zh-hant": "僅NXT"
+},
+"KRX+NXT 통합 · 증권사 앱 기준": {
+"en": "KRX+NXT combined · same as broker apps",
+"ja": "KRX+NXT統合 · 証券会社アプリと同じ基準",
+"zh-hans": "KRX+NXT合并 · 与券商应用同口径",
+"fr": "KRX+NXT combinés · comme les applis de courtiers",
+"de": "KRX+NXT gesamt · wie Broker-Apps",
+"vi": "KRX+NXT hợp nhất · giống ứng dụng công ty chứng khoán",
+"id": "KRX+NXT gabungan · sama dengan aplikasi sekuritas",
+"ar": "KRX+NXT مجمّع · مثل تطبيقات الوساطة",
+"zh-hant": "KRX+NXT合併 · 與券商應用同口徑"
+},
+"통합 = KRX + 넥스트레이드(NXT). 증권사 앱의 코스피 투자자별 숫자와 같은 기준입니다.": {
+"en": "Combined = KRX + Nextrade (NXT), the same basis as KOSPI investor figures in broker apps.",
+"ja": "統合 = KRX + ネクストレード(NXT)。証券会社アプリのKOSPI投資家別の数値と同じ基準です。",
+"zh-hans": "合并 = KRX + Nextrade(NXT)，与券商应用中KOSPI按投资者数据口径相同。",
+"fr": "Combiné = KRX + Nextrade (NXT), même base que les chiffres par investisseur du KOSPI dans les applis de courtiers.",
+"de": "Gesamt = KRX + Nextrade (NXT), gleiche Basis wie die KOSPI-Anlegerzahlen in Broker-Apps.",
+"vi": "Hợp nhất = KRX + Nextrade (NXT), cùng cơ sở với số liệu nhà đầu tư KOSPI trên ứng dụng công ty chứng khoán.",
+"id": "Gabungan = KRX + Nextrade (NXT), sama dengan angka investor KOSPI di aplikasi sekuritas.",
+"ar": "المجمّع = KRX + Nextrade ‏(NXT)، على الأساس نفسه لأرقام مستثمري KOSPI في تطبيقات الوساطة.",
+"zh-hant": "合併 = KRX + Nextrade(NXT)，與券商應用中KOSPI按投資者資料口徑相同。"
+},
+"{0}:{1}경 KST": {
+"en": "around {0}:{1} KST",
+"ja": "{0}:{1}頃 KST",
+"zh-hans": "约{0}:{1} KST",
+"zh-hant": "約{0}:{1} KST",
+"fr": "vers {0} h {1} KST",
+"de": "gegen {0}:{1} Uhr KST",
+"vi": "khoảng {0}:{1} KST",
+"id": "sekitar {0}.{1} KST",
+"ar": "نحو {0}:{1} بتوقيت كوريا"
+},
+"{0}-{1}-{2} 마감": {
+"en": "{0}-{1}-{2} close",
+"ja": "{0}-{1}-{2} 終了",
+"zh-hans": "{0}-{1}-{2} 收盘",
+"zh-hant": "{0}-{1}-{2} 收盤",
+"fr": "clôture du {0}-{1}-{2}",
+"de": "Schluss {0}-{1}-{2}",
+"vi": "đóng cửa {0}-{1}-{2}",
+"id": "penutupan {0}-{1}-{2}",
+"ar": "إغلاق {0}-{1}-{2}"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

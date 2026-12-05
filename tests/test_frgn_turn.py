@@ -83,3 +83,23 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CombineNxt(unittest.TestCase):
+    def test_krx_plus_nxt_matches_broker_app_1204(self):
+        # 12/5 운영자: 증권사 앱(통합) 외국인 -1,436,278 · 기관 340,356(백만 원) = NH KRX + NH NXT
+        d = {"kospi": {"day": "2026-12-04", "val": -10103.33, "org": 5657.36},
+             "kospi_nxt": {"day": "2026-12-04", "val": -4259.44, "org": -2253.80}}
+        frgn_turn.combine_daily(d)
+        self.assertEqual(d["kospi_all"], {"day": "2026-12-04", "val": -14362.77, "org": 3403.56})
+        d["kospi_nxt"]["day"] = "2026-12-03"                    # 날짜가 다르면 합치지 않는다
+        frgn_turn.combine_daily(d)
+        self.assertNotIn("kospi_all", d)
+
+    def test_nxt_daily_waits_until_2007(self):
+        from datetime import datetime
+        rows = [{"bsop_hour": "26/12/04", "frgn_val": "-425944", "orgn_val": "-225380"}]
+        before = datetime(2026, 12, 4, 19, 50, tzinfo=frgn_turn.KST)
+        after = datetime(2026, 12, 4, 20, 10, tzinfo=frgn_turn.KST)
+        self.assertIsNone(frgn_turn._daily_flow(rows, before, final_hm=(20, 7)))
+        self.assertEqual(frgn_turn._daily_flow(rows, after, final_hm=(20, 7))["val"], -4259.44)
