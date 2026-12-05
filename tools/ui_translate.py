@@ -38,6 +38,7 @@ _calls: list[float] = []
 _last = 0.0
 _pause_until = 0.0
 _ip: dict[str, list[float]] = {}
+STATS = {"calls": 0, "ok": 0, "shape": 0, "limited": 0, "error": 0, "capped": 0}   # GET /tr?lang=_stats
 
 
 def _store() -> Path:
@@ -66,7 +67,12 @@ def _save() -> None:
     tmp.replace(p)
 
 
-def table(lang: str) -> dict[str, str]:
+def table(lang: str) -> dict:
+    if lang == "_stats":
+        with _lock:
+            sizes = {k: len(v) for k, v in _load().items()}
+        return {**STATS, "sizes": sizes, "hour_calls": len([t for t in _calls if time.time() - t < 3600]),
+                "paused_s": max(0, int(_pause_until - time.time()))}
     if lang not in LANGS:
         return {}
     with _lock:
@@ -105,23 +111,34 @@ def _run_batch(sl: str, tl: str, batch: list[str], call=_google) -> dict[str, st
     with _glock:
         now = time.time()
         if not _allowed_call(now):
+            STATS["capped"] += 1
             return {}
         time.sleep(max(0.0, _last + GAP - now))
         _last = time.time()
         _calls.append(_last)
+        STATS["calls"] += 1
         try:
             out = call(sl, tl, "\n".join(batch))
         except urllib.error.HTTPError as e:
             if e.code in (403, 429):
                 _pause_until = time.time() + PAUSE
+                STATS["limited"] += 1
+            else:
+                STATS["error"] += 1
             return {}
         except Exception:  # noqa: BLE001
+            STATS["error"] += 1
             return {}
     lines = [line.strip() for line in out.split("\n")]
     while len(lines) > len(batch) and lines[-1] == "":
         lines.pop()
     if len(lines) != len(batch):
-        return {}
+        STATS["shape"] += 1
+        if len(batch) == 1:
+            return {}
+        half = len(batch) // 2                    # 구글이 줄을 합치거나 나누면 반씩 다시(한 문장까지)
+        return {**_run_batch(sl, tl, batch[:half], call), **_run_batch(sl, tl, batch[half:], call)}
+    STATS["ok"] += 1
     res = {}
     for src, dst in zip(batch, lines):
         dst = html.unescape(dst)

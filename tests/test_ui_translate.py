@@ -58,3 +58,13 @@ class UiTranslate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UiTranslateShape(UiTranslate):
+    def test_shape_mismatch_splits(self):
+        def merging(sl, tl, text):
+            lines = text.split("\n")
+            return " ".join(lines) if len(lines) > 1 else "[x]" + text
+        out = ut.translate("vi", ["가", "나", "다"], call=merging)
+        self.assertEqual(out, ["[x]가", "[x]나", "[x]다"])
+        self.assertGreaterEqual(ut.STATS["shape"], 1)
