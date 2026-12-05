@@ -243,6 +243,23 @@ def main():
         require_owner()
     if args.action == 'brief' and (not args.slot or not args.publish):
         raise RuntimeError('Brief publishing requires --slot and --publish; use trial validation for previews')
+    # 12/6: 속보가 1분마다 잠금을 쥐어 브리핑이 기다리다 systemd 180초에 잘림(12/4·5 0720·1200·1400·1530·2215 실패)
+    #       → 브리핑이 기다리는 동안 표시를 남기고, 속보는 그 표시가 있으면 한 차례 비켜 준다.
+    wait_mark = STATE / 'brief.wait'
+    if args.action == 'news' and wait_mark.exists() and time.time() - wait_mark.stat().st_mtime < 600:
+        print('YIELD: brief waiting for the lock.')
+        return 0
+    if args.action == 'brief':
+        wait_mark.write_text(args.slot, encoding='utf-8')
+    try:
+        return run_locked(args)
+    finally:
+        if args.action == 'brief':
+            wait_mark.unlink(missing_ok=True)
+
+
+def run_locked(args):
+    import fcntl
     with (STATE / 'run.lock').open('a') as lock:
         deadline = time.monotonic() + (300 if args.action == 'brief' else 0)   # 11/27 12:00·14:00 은 90초 대기로 BUSY 실패 → 5분(회차 창 20분 안)
         while True:
