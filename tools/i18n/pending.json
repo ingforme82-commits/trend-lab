@@ -1,1 +1,4475 @@
-{}
+{
+"({0}-{1}-{2} · 직전 변곡점 대비 +{3}bp)": {
+"en": "({0}-{1}-{2} +{3}bp compared to the previous inflection point)",
+"fr": "({0}-{1}-{2} +{3}pb par rapport au point d'inflexion précédent)",
+"ja": "({0}-{1}-{2}・直前変曲点対比+{3}bp)",
+"vi": "({0}-{1}-{2} +{3}bp so với điểm uốn trước đó)",
+"zh-hans": "（与之前的拐点相比，{0}-{1}-{2}+{3}bp）",
+"zh-hant": "（与之前的拐点相比，{0}-{1}-{2}+{3}bp）"
+},
+"({0}-{1}-{2} · 직전 변곡점 대비 -{3}bp)": {
+"en": "({0}-{1}-{2} · compared to the previous inflection point -{3}bp)",
+"fr": "({0}-{1}-{2} · par rapport au point d'inflexion précédent -{3}bp)",
+"ja": "({0}-{1}-{2}・直前変曲点対比-{3}bp)",
+"vi": "({0}-{1}-{2} · so với điểm uốn trước đó -{3}bp)",
+"zh-hans": "({0}-{1}-{2}·与之前的拐点-{3}bp相比)",
+"zh-hant": "({0}-{1}-{2}·与之前的拐点-{3}bp相比)"
+},
+"(오른쪽, {0}-{1}-{2} 종가 = {3} · {4}-{5}-{6} 종가까지)": {
+"en": "(Right, {0}-{1}-{2} closing price = {3} · {4}-{5}-{6} closing price)",
+"fr": "(À droite, cours de clôture {0}-{1}-{2} = {3} · {4}-{5}-{6} cours de clôture)",
+"ja": "(右、{0}-{1}-{2}終値={3}・{4}-{5}-{6}終値まで)",
+"vi": "(Đúng, {0}-{1}-{2} giá đóng cửa = {3} · {4}-{5}-{6} giá đóng cửa)",
+"zh-hans": "（右，{0}-{1}-{2}收盘价={3}·{4}-{5}-{6}收盘价）",
+"zh-hant": "（右，{0}-{1}-{2}收盘价={3}·{4}-{5}-{6}收盘价）"
+},
+"(왼쪽 bp) ·": {
+"de": "(linker BP) ·",
+"en": "(left bp) ·",
+"fr": "(pb gauche) ·",
+"ja": "(左bp)・",
+"vi": "(bp trái) ·",
+"zh-hans": "（左BP）·",
+"zh-hant": "（左BP）·"
+},
+"+{0}% 이상 오른 주도 섹터가 없습니다.": {
+"en": "No major sector rose more than +{0}%.",
+"fr": "Aucun secteur majeur n'a augmenté de plus de +{0}%.",
+"ja": "+ {0}％以上上がった主導セクターはありません。",
+"vi": "Không có lĩnh vực chính nào tăng nhiều hơn +{0}%.",
+"zh-hans": "没有主要板块涨幅超过+{0}%。",
+"zh-hant": "没有主要板块涨幅超过+{0}%。"
+},
+"+{0}계약": {
+"en": "+{0}Contract",
+"fr": "+{0}Contrat",
+"ja": "+{0}契約",
+"vi": "+{0}Hợp đồng",
+"zh-hans": "+{0}合同",
+"zh-hant": "+{0}合約"
+},
+"+{0}억": {
+"en": "+{0} billion",
+"fr": "+{0} milliards",
+"ja": "+{0}億",
+"vi": "+{0} tỷ",
+"zh-hans": "+{0} 十亿",
+"zh-hant": "+{0} 十億"
+},
+", 기준 {0}시간 전 ${1})": {
+"en": ", based on {0} hours ago ${1})",
+"fr": ", basé sur il y a {0} heures ${1})",
+"ja": "、基準{0}時間前 ${1})",
+"vi": ", dựa trên {0} giờ trước ${1})",
+"zh-hans": "，基于 {0} 小时前 ${1})",
+"zh-hant": "，基於 {0} 小時前 ${1})"
+},
+", 기준 {0}시간 전 {1})": {
+"en": ", reference {0} hours ago {1})",
+"fr": ", référence il y a {0} heures {1})",
+"ja": "、基準{0}時間前{1}）",
+"vi": ", tham chiếu {0} giờ trước {1})",
+"zh-hans": "，参考{0}小时前{1}）",
+"zh-hant": "，參考{0}小時前{1}）"
+},
+", 기준 전일 종가 {0})": {
+"en": ", based on the previous day’s closing price {0})",
+"fr": ", sur la base du cours de clôture de la veille {0})",
+"ja": "、基準前日終値{0})",
+"vi": ", dựa trên giá đóng cửa của ngày hôm trước {0})",
+"zh-hans": "，基于前一天收盘价{0}）",
+"zh-hant": "，基於前一天收盤價{0}）"
+},
+", 종가 시각 {0})": {
+"en": ", closing time {0})",
+"fr": ", heure de fermeture {0})",
+"ja": "、終値時刻{0})",
+"vi": ", thời gian đóng cửa {0})",
+"zh-hans": ", 关闭时间 {0})",
+"zh-hant": ", 關閉時間 {0})"
+},
+"-{0}계약": {
+"en": "-{0}Contract",
+"fr": "-{0}Contrat",
+"ja": "-{0}契約",
+"vi": "-{0}Hợp đồng",
+"zh-hans": "-{0}合同",
+"zh-hant": "-{0}合約"
+},
+"-{0}억": {
+"en": "-{0} billion",
+"fr": "-{0} milliards",
+"ja": "-{0}億",
+"vi": "-{0} tỷ",
+"zh-hans": "-{0} 亿",
+"zh-hant": "-{0} 億"
+},
+"AI 반도체 수출 규제": {
+"de": "Exportbestimmungen für AI-Halbleiter",
+"en": "AI semiconductor export regulations",
+"fr": "Réglementation sur l'exportation des semi-conducteurs IA",
+"ja": "AI半導体輸出規制",
+"vi": "Quy định xuất khẩu chất bán dẫn AI",
+"zh-hans": "AI半导体出口法规",
+"zh-hant": "AI半導體出口法規"
+},
+"AMAT · {0}/{1} 정규장 종가": {
+"de": "AMAT · {0}/{1} Schlusskurs der regulären Sitzung",
+"en": "AMAT · {0}/{1} Regular session closing price",
+"fr": "AMAT · {0}/{1} Cours de clôture de la session régulière",
+"ja": "AMAT・{0}/{1}正規場終値",
+"vi": "AMAT · {0}/{1} Giá đóng phiên thông thường",
+"zh-hans": "AMAT · {0}/{1} 常规交易收盘价",
+"zh-hant": "AMAT · {0}/{1} 常規交易收盤價"
+},
+"AMD 일봉·하락 채널·{0}일선": {
+"de": "AMD täglicher Spitzen-/Rückgangskanal/{0} Frontlinie",
+"en": "AMD daily peak/decline channel/{0} front line",
+"fr": "Canal de pointe/déclin quotidien AMD/{0} première ligne",
+"ja": "AMD 一峰・下落チャンネル・{0}一線",
+"vi": "Kênh đỉnh/giảm hàng ngày của AMD/{0} tuyến đầu",
+"zh-hans": "AMD每日峰值/下降通道/{0}前线",
+"zh-hant": "AMD每日峰值/下降通道/{0}前线"
+},
+"ARM 일봉·하락 채널·{0}일선": {
+"de": "ARM täglich/absteigender Kanal/{0} Frontlinie",
+"en": "ARM daily/declining channel/{0} front line",
+"fr": "ARM quotidien/canal en baisse/{0} première ligne",
+"ja": "ARM 一峰・下落チャンネル・{0}一線",
+"vi": "ARM hàng ngày/kênh suy giảm/{0} tuyến đầu",
+"zh-hans": "ARM日线/下跌通道/{0}前线",
+"zh-hant": "ARM日線/下跌通道/{0}前線"
+},
+"ASML ADR 일봉·하락 채널·{0}일선": {
+"de": "ASML ADR Daily/Decline Channel/{0} Front Line",
+"en": "ASML ADR Daily/Decline Channel/{0} Front Line",
+"fr": "ASML ADR Quotidien/Canal de refus/{0} Front Line",
+"ja": "ASML ADR 一峰・下落チャンネル・{0}一線",
+"vi": "ASML ADR hàng ngày/Kênh từ chối/{0} Tuyến đầu",
+"zh-hans": "ASML ADR 每日/下降通道/{0}前线",
+"zh-hant": "ASML ADR 每日/下降通道/{0}前线"
+},
+"ASML · {0}/{1} 정규장 종가": {
+"de": "ASML · {0}/{1} Schlusskurs der regulären Sitzung",
+"en": "ASML · {0}/{1} Regular session closing price",
+"fr": "ASML · {0}/{1} Cours de clôture de la session régulière",
+"ja": "ASML・{0}/{1}正規場終値",
+"vi": "ASML · {0}/{1} Giá đóng phiên thông thường",
+"zh-hans": "ASML·{0}/{1}常规交易收盘价",
+"zh-hant": "ASML·{0}/{1}常規交易收盤價"
+},
+"CSOP 항셍지수 일간 {0}배 인버스 (HK$)": {
+"de": "CSOP Hang Seng Index Daily {0}x Inverse (HK$)",
+"en": "CSOP Hang Seng Index Daily {0}x Inverse (HK$)",
+"fr": "Indice CSOP Hang Seng quotidien {0}x Inverse (HK$)",
+"ja": "CSOPハンセン指数日間{0}倍インバース（HK $）",
+"vi": "Chỉ số Hang Seng CSOP hàng ngày {0}x nghịch đảo (HK$)",
+"zh-hans": "南方东英恒生指数每日 {0}x 反向（港元）",
+"zh-hant": "南方東英恆生指數每日 {0}x 反向（港元）"
+},
+"CSOP 항셍지수 일간 {0}배 인버스 (HK$) 일봉·하락 채널·{1}일선": {
+"de": "CSOP Hang Seng Index täglich {0} mal invers (HK$) täglich/Abnahmekanal/{1} Frontlinie",
+"fr": "Indice CSOP Hang Seng quotidien {0} fois inverse (HK$) quotidien/diminution du canal/{1} première ligne",
+"ja": "CSOP ハンセン指数日間 {0}船インバース (HK$) 一峰・下落チャネル・{1}一線",
+"vi": "Chỉ số CSOP Hang Seng hàng ngày {0} lần nghịch đảo (HK$) hàng ngày/kênh giảm/{1} tiền tuyến",
+"zh-hans": "南方东英恒生指数每日{0}次逆线(港元)每日/下跌通道/{1}前线",
+"zh-hant": "南方東英恆生指數每日{0}次逆線(港元)每日/下跌通道/{1}前線"
+},
+"CSOP 항셍테크 일간 {0}배 레버리지 (HK$)": {
+"de": "CSOP Hang Seng Tech Daily {0}x Leverage (HK$)",
+"fr": "CSOP Hang Seng Tech Quotidien {0}x Levier (HK$)",
+"ja": "CSOP ハンサンテック 日刊 {0}船レバレッジ (HK$)",
+"vi": "CSOP Hang Seng Tech Daily {0}x Đòn bẩy (HK$)",
+"zh-hans": "南方东英恒生科技每日杠杆 {0}x 杠杆 (港元)",
+"zh-hant": "南方東英恆生科技每日槓桿 {0}x 槓桿 (港元)"
+},
+"CSOP 항셍테크 일간 {0}배 레버리지 (HK$) 일봉·하락 채널·{1}일선": {
+"de": "CSOP Hang Seng Tech Daily {0}X Leverage (HK$) Daily/Decline Channel·{1}Frontline",
+"fr": "CSOP Hang Seng Tech Quotidien {0}X Leverage (HK$) Quotidien/Decline Channel·{1}Frontline",
+"ja": "CSOP ハンサンテック 日刊 {0}船レバレッジ (HK$) 一峰・下落チャンネル・{1}一線",
+"vi": "CSOP Hang Seng Tech Daily {0}X Đòn bẩy (HK$) Kênh hàng ngày/Từ chối·{1}Tiền tuyến",
+"zh-hans": "南方东英恒生科技每日 {0}x 杠杆 (港元) 每日/下跌通道/{1}前线",
+"zh-hant": "南方東英恆生科技每日 {0}x 槓桿 (港元) 每日/下跌通道/{1}前線"
+},
+"CSOP 항셍테크 일간 {0}배 인버스 (HK$)": {
+"de": "CSOP Hang Seng Tech Daily {0}x Inverse (HK$)",
+"en": "CSOP Hang Seng Tech Daily {0}x Inverse (HK$)",
+"fr": "CSOP Hang Seng Tech Quotidien {0}x Inverse (HK$)",
+"ja": "CSOP ハンサンテック 日刊{0}船インバース (HK$)",
+"vi": "CSOP Hang Seng Tech Daily {0}x Nghịch đảo (HK$)",
+"zh-hans": "南方东英恒生科技日报 {0}x 反向（港元）",
+"zh-hant": "南方東英恆生科技日報 {0}x 反向（港元）"
+},
+"CSOP 항셍테크 일간 {0}배 인버스 (HK$) 일봉·하락 채널·{1}일선": {
+"de": "CSOP Hang Seng Tech Daily {0}X Inverse (HK$) Daily/Decline Channel·{1}Frontline",
+"fr": "CSOP Hang Seng Tech Quotidien {0}X Inverse (HK$) Quotidien/Decline Channel·{1}Frontline",
+"ja": "CSOP ハンサンテック 日刊 {0}船インバース (HK$) 一峰・下落チャンネル・{1}一線",
+"vi": "CSOP Hang Seng Tech Daily {0}X nghịch đảo (HK$) hàng ngày/Kênh suy giảm·{1}Tiền tuyến",
+"zh-hans": "南方东英恒生科技日报 {0}X 反向（港元）每日/下跌通道·{1}前线",
+"zh-hant": "南方東英恆生科技日報 {0}X 反向（港元）每日/下跌通道·{1}前線"
+},
+"CXMT 창신메모리 (상하이·위안)": {
+"de": "CXMT Changshin Memory (Shanghai/Yuan)",
+"en": "CXMT Changshin Memory (Shanghai/Yuan)",
+"fr": "Mémoire CXMT Changshin (Shanghai/Yuan)",
+"ja": "CXMT創新メモリ（上海・慰安）",
+"vi": "Bộ nhớ CXMT Changshin (Thượng Hải/Nhân dân tệ)",
+"zh-hans": "长鑫存储长信存储器（上海/元）",
+"zh-hant": "长鑫存储长信存储器（上海/元）"
+},
+"CXMT 창신메모리 (상하이·위안) 일봉·하락 채널·{0}일선": {
+"de": "CXMT Changshin Memory (Shanghai, Yuan) Täglich/Decline Channel/{0} Frontline",
+"fr": "CXMT Changshin Memory (Shanghai, Yuan) Quotidien/Decline Channel/{0} Frontline",
+"ja": "CXMT創新メモリ（上海・慰安）一峰・下落チャンネル・{0}一線",
+"vi": "Bộ nhớ CXMT Changshin (Thượng Hải, Nhân dân tệ) Kênh hàng ngày/Từ chối/{0} Tuyến đầu",
+"zh-hans": "CXMT长信内存（上海元）日线/下跌通道/{0}前线",
+"zh-hant": "CXMT長信內存（上海元）日線/下跌通道/{0}前線"
+},
+"Cathay 가권 {0}X": {
+"de": "Cathay-Autorisierung {0}X",
+"en": "Cathay Authorization {0}X",
+"fr": "Autorisation Cathay {0}X",
+"ja": "Cathay 仮巻 {0}X",
+"vi": "Ủy quyền của Cathay {0}X",
+"zh-hans": "国泰授权 {0}X",
+"zh-hant": "國泰授權 {0}X"
+},
+"Cathay 가권 {0}X 일봉·하락 채널·{1}일선": {
+"ja": "Cathay 仮巻{0}X 一峰・下落チャンネル・{1}一線"
+},
+"ECOS 공식 확정치": {
+"de": "Offiziell bestätigter ECOS-Wert",
+"en": "ECOS official confirmed value",
+"fr": "Valeur officielle confirmée par ECOS",
+"ja": "ECOS公式確定値",
+"vi": "Giá trị được xác nhận chính thức của ECOS",
+"zh-hans": "ECOS官方确认值",
+"zh-hant": "ECOS官方確認值"
+},
+"EIA 주간 석유 재고": {
+"de": "Wöchentliche Ölvorräte der EIA",
+"en": "EIA Weekly Oil Inventories",
+"fr": "Inventaires hebdomadaires du pétrole de l’EIA",
+"ja": "EIA週間石油在庫",
+"vi": "EIA tồn kho dầu hàng tuần",
+"zh-hans": "EIA每周石油库存",
+"zh-hant": "EIA每周石油庫存"
+},
+"Fubon 가권 {0}X": {
+"de": "Fubon-Autorisierung {0}X",
+"en": "Fubon Authorization {0}X",
+"fr": "Autorisation Fubon {0}X",
+"ja": "フーボン仮巻{0}X",
+"vi": "Ủy quyền Fubon {0}X",
+"zh-hans": "富邦授权 {0}X",
+"zh-hant": "富邦授權 {0}X"
+},
+"Fubon 가권 {0}X 일봉·하락 채널·{1}일선": {
+"ja": "Fubon 家巻{0}X 一峰・下落チャンネル・{1}一線"
+},
+"INTC · {0}/{1} 정규장 종가": {
+"de": "INTC · {0}/{1} Schlusskurs der regulären Sitzung",
+"en": "INTC · {0}/{1} Regular session closing price",
+"fr": "INTC · {0}/{1} Cours de clôture de la session ordinaire",
+"ja": "INTC・{0}/{1}正規長終値",
+"vi": "INTC · {0}/{1} Giá đóng phiên thông thường",
+"zh-hans": "INTC · {0}/{1} 常规交易收盘价",
+"zh-hant": "INTC · {0}/{1} 常規交易收盤價"
+},
+"KLA 일봉·하락 채널·{0}일선": {
+"de": "KLA Daily/Decline Channel/{0} Front Line",
+"en": "KLA Daily/Decline Channel/{0} Front Line",
+"fr": "KLA Daily/Decline Channel/{0} Front Line",
+"ja": "KLA一峰・下落チャンネル・{0}一線",
+"vi": "KLA hàng ngày/Kênh từ chối/{0} Tuyến đầu",
+"zh-hans": "KLA 每日/下降通道/{0} 前线",
+"zh-hant": "KLA 每日/下降通道/{0} 前线"
+},
+"KLAC · {0}/{1} 정규장 종가": {
+"de": "KLAC · {0}/{1} Schlusskurs der regulären Sitzung",
+"en": "KLAC · {0}/{1} Regular session closing price",
+"fr": "KLAC · {0}/{1} Cours de clôture de la session ordinaire",
+"ja": "KLAC・{0}/{1}正規場終値",
+"vi": "KLAC · {0}/{1} Giá đóng phiên thông thường",
+"zh-hans": "KLAC · {0}/{1} 常规交易收盘价",
+"zh-hant": "KLAC · {0}/{1} 常规交易收盘价"
+},
+"KODEX {0}선물인버스{1}X": {
+"de": "KODEX {0}Futures Inverse{1}X",
+"en": "KODEX {0}Futures Inverse{1}X",
+"fr": "KODEX {0}Futures inversées{1}X",
+"ja": "KODEX {0}ギフトインバース{1} X",
+"vi": "KODEX {0}Hợp đồng tương lai{1}X",
+"zh-hans": "KODEX {0}期货反向{1}X",
+"zh-hant": "KODEX {0}期貨反向{1}X"
+},
+"KODEX {0}선물인버스{1}X 일봉·하락 채널·{2}일선": {
+"ja": "KODEX {0}プレゼントインバース{1}X一峰・下落チャンネル・{2}一線"
+},
+"KODEX 레버리지": {
+"de": "KODEX-Hebel",
+"en": "KODEX Leverage",
+"fr": "Effet de levier KODEX",
+"ja": "KODEXレバレッジ",
+"vi": "Đòn bẩy KODEX",
+"zh-hans": "KODEX 杠杆",
+"zh-hant": "KODEX 槓桿"
+},
+"KODEX 레버리지 일봉·하락 채널·{0}일선": {
+"de": "KODEX nutzt täglich/absteigender Kanal/{0} Frontline",
+"fr": "KODEX exploite quotidiennement/canal en baisse/{0} première ligne",
+"ja": "KODEXレバレッジ一峰・下落チャンネル・{0}一線",
+"vi": "Đòn bẩy KODEX hàng ngày/kênh suy giảm/{0} tuyến đầu",
+"zh-hans": "KODEX杠杆每日/下降通道/{0}前线",
+"zh-hant": "KODEX槓桿每日/下降通道/{0}前線"
+},
+"KODEX 코스닥{0} 레버리지": {
+"de": "KODEX KOSDAQ{0} Hebelwirkung",
+"en": "KODEX KOSDAQ{0} Leverage",
+"fr": "KODEX KOSDAQ{0} Effet de levier",
+"ja": "KODEX コスダック{0} レバレッジ",
+"vi": "Đòn bẩy KODEX KOSDAQ{0}",
+"zh-hans": "KODEX 科斯达克{0} 杠杆",
+"zh-hant": "KODEX 科斯达克{0} 杠杆"
+},
+"KODEX 코스닥{0} 레버리지 일봉·하락 채널·{1}일선": {
+"de": "KODEX KOSDAQ{0} Nutzen Sie den täglichen Spitzen-/Rückgangskanal·{1} Frontlinie",
+"fr": "KODEX KOSDAQ{0} Tirer parti du canal de pointe/décroissance quotidien·{1} première ligne",
+"ja": "KODEXコスダック{0}レバレッジ一峰・下落チャンネル・{1}一線",
+"vi": "KODEX KOSDAQ{0} Tận dụng kênh đỉnh/suy thoái hàng ngày·{1} tuyến đầu",
+"zh-hans": "KODEX KOSDAQ{0}杠杆每日峰值/下降通道·{1}一线",
+"zh-hant": "KODEX KOSDAQ{0}槓桿每日高峰/下降通道·{1}一線"
+},
+"KORU 한국 {0}배 일봉·하락 채널·{1}일선": {
+"de": "KORU Korea {0}Birne täglicher Spitzen-/Rückgangskanal·{1}Frontlinie",
+"en": "KORU Korea {0}Pear daily peak/decline channel·{1}Front line",
+"fr": "KORU Corée {0}Canal de pointe/déclin quotidien de poire·{1}Ligne de front",
+"ja": "KORU 韓国 {0}船一峰・下落チャンネル・{1}一線",
+"vi": "KORU Hàn Quốc {0}Kênh đỉnh/suy thoái hàng ngày của Pear·{1}Tiền tuyến",
+"zh-hans": "KORU韩国 {0}梨日波峰/下跌通道·{1}一线",
+"zh-hant": "KORU韓國 {0}梨子日波峰/下降通道·{1}一線"
+},
+"LRCX · {0}/{1} 정규장 종가": {
+"de": "LRCX · {0}/{1} Schlusskurs der regulären Sitzung",
+"en": "LRCX · {0}/{1} Regular session closing price",
+"fr": "LRCX · {0}/{1} Cours de clôture de la session régulière",
+"ja": "LRCX・{0}/{1}正規場終値",
+"vi": "LRCX · {0}/{1} Giá đóng phiên thông thường",
+"zh-hans": "LRCX · {0}/{1} 常规交易收盘价",
+"zh-hant": "LRCX · {0}/{1} 常规交易收盘价"
+},
+"MLCC·수동부품": {
+"de": "MLCC·Passive Teile",
+"en": "MLCC·Passive parts",
+"fr": "MLCC·Parties passives",
+"ja": "MLCC・手動部品",
+"vi": "MLCC·Bộ phận thụ động",
+"zh-hans": "MLCC·被动部件",
+"zh-hant": "MLCC·被动部件"
+},
+"MU · {0}/{1} 정규장 종가": {
+"de": "MU · {0}/{1} Schlusskurs der regulären Sitzung",
+"en": "MU · {0}/{1} Regular session closing price",
+"fr": "MU · {0}/{1} Cours de clôture de la session régulière",
+"ja": "MU・{0}/{1}正規場終値",
+"vi": "MU · {0}/{1} Giá đóng cửa phiên thường",
+"zh-hans": "MU · {0}/{1} 常规交易收盘价",
+"zh-hant": "MU · {0}/{1} 常规交易收盘价"
+},
+"NEXT FUNDS 닛케이 더블인버스 {0}X": {
+"de": "NÄCHSTE FONDS Nikkei Double Inverse {0}X",
+"en": "NEXT FUNDS Nikkei Double Inverse {0}X",
+"fr": "PROCHAINS FONDS Nikkei Double Inverse {0}X",
+"ja": "NEXT FUNDS 日経ダブルインバース {0}X",
+"vi": "QUỸ TIẾP THEO Nikkei Double Inverse {0}X",
+"zh-hans": "下一个基金日经双反 {0}X",
+"zh-hant": "下一个基金日经双反 {0}X"
+},
+"NEXT FUNDS 닛케이 더블인버스 {0}X 일봉·하락 채널·{1}일선": {
+"ja": "NEXT FUNDS 日経ダブルインバース {0}X 一峰・下落チャンネル・{1}一線"
+},
+"NVDL 엔비디아 일일 {0}배 롱": {
+"de": "NVDL NVIDIA Daily {0}x Long",
+"en": "NVDL NVIDIA Daily {0}x Long",
+"fr": "NVDL NVIDIA Quotidien {0}x Long",
+"ja": "NVDL NVIDIA 1日{0}ベロング",
+"vi": "NVDL NVIDIA Hàng ngày {0}x Dài",
+"zh-hans": "NVDL NVIDIA 每日 {0}x 长",
+"zh-hant": "NVDL NVIDIA 每日 {0}x 长"
+},
+"NVDL 엔비디아 일일 {0}배 롱 일봉·하락 채널·{1}일선": {
+"de": "NVDL NVIDIA täglich {0} mal lang täglich/Abnahmekanal/{1} Frontlinie",
+"en": "NVDL NVIDIA daily {0} times long daily/decline channel/{1} front line",
+"fr": "NVDL NVIDIA quotidien {0} fois long quotidien/canal de déclin/{1} ligne de front",
+"ja": "NVDL NVIDIA 1日{0}船ロング一峰・下落チャンネル・{1}一線",
+"vi": "NVDL NVIDIA hàng ngày {0} lần dài hàng ngày/kênh suy giảm/{1} tuyến đầu",
+"zh-hans": "NVDL NVIDIA 每日 {0} 次每日长线/下降通道/{1} 一线",
+"zh-hant": "NVDL NVIDIA 每日 {0} 次每日長線/下降通道/{1} 一線"
+},
+"NVDQ 엔비디아 인버스 {0}배 일봉·하락 채널·{1}일선": {
+"de": "NVDQ NVIDIA Inverse {0} Doppelter täglicher Spitzen-/Rückgangskanal/{1} Frontline",
+"en": "NVDQ NVIDIA Inverse {0} Double daily peak/decline channel/{1} Front line",
+"fr": "NVDQ NVIDIA Inverse {0} Double canal de pointe/déclin quotidien/{1} Front line",
+"ja": "NVDQ NVIDIAインバース{0}船一峰・下落チャンネル・{1}一線",
+"vi": "NVDQ NVIDIA Inverse {0} Kênh đỉnh/giảm gấp đôi hàng ngày/{1} Tuyến đầu",
+"zh-hans": "NVDQ NVIDIA Inverse {0} 双日峰值/下降通道/{1} 前线",
+"zh-hant": "NVDQ NVIDIA Inverse {0} 雙日峰值/下降通道/{1} 前線"
+},
+"PART {0}. 기준을 세운다": {
+"en": "PART {0}. set standards",
+"fr": "PARTIE {0}. établir des normes",
+"ja": "PART{0}。基準を立てる",
+"vi": "PHẦN {0}. đặt ra tiêu chuẩn",
+"zh-hans": "第 {0} 部分。设定标准",
+"zh-hant": "第 {0} 部分。設定標準"
+},
+"PART {0}. 시장으로 넓힌다": {
+"en": "PART {0}. Expand into the market",
+"fr": "PARTIE {0}. Développez-vous sur le marché",
+"ja": "PART{0}。市場に広がる",
+"vi": "PHẦN {0}. Mở rộng vào thị trường",
+"zh-hans": "第 {0} 部分。拓展市场",
+"zh-hant": "第 {0} 部分。拓展市場"
+},
+"PART {0}. 실행하고 청산한다": {
+"en": "PART {0}. execute and clear",
+"fr": "PARTIE {0}. exécuter et effacer",
+"ja": "PART{0}。実行して清算する",
+"vi": "PHẦN {0}. thực hiện và xóa",
+"zh-hans": "第 {0} 部分。执行并清除",
+"zh-hant": "第 {0} 部分。執行並清除"
+},
+"PART {0}. 자리와 수급을 읽는다": {
+"en": "PART {0}. Read positions and supply and demand",
+"fr": "PARTIE {0}. Lire les postes, l'offre et la demande",
+"ja": "PART{0}。席と需給を読む",
+"vi": "PHẦN {0}. Đọc vị trí và cung và cầu",
+"zh-hans": "第 {0} 部分。阅读仓位和供需",
+"zh-hant": "第 {0} 部分。閱讀倉位和供需"
+},
+"PART {0}. 크기와 마음을 다스린다": {
+"en": "PART {0}. Control your size and mind",
+"fr": "PARTIE {0}. Contrôlez votre taille et votre esprit",
+"ja": "PART{0}。大きさと心を治める",
+"vi": "PHẦN {0}. Kiểm soát kích thước và tâm trí của bạn",
+"zh-hans": "第 {0} 部分。控制你的尺寸和思想",
+"zh-hant": "第 {0} 部分。控制你的尺寸和思想"
+},
+"S&P{0} 선물 일봉·하락 채널·{1}일선": {
+"de": "S&P{0} Futures täglich/Rückgangskanal·{1} Frontlinie",
+"en": "S&P{0} futures daily/decline channel·{1} front line",
+"fr": "S&P{0} contrats à terme quotidiens/canal de baisse·{1} première ligne",
+"ja": "S&P{0}プレゼント一峰・下落チャンネル・{1}一線",
+"vi": "Kênh tương lai hàng ngày/giảm giá của S&P{0}·{1} tiền tuyến",
+"zh-hans": "标普{0}期货日线/下跌通道·{1}前线",
+"zh-hant": "标普{0}期货日线/下跌通道·{1}前线"
+},
+"SKDD SK하이닉스 인버스 {0}배 일봉·하락 채널·{1}일선": {
+"de": "SKDD SK Hynix Inverse {0} Birnen-Tages-Höchst-/Rückgangskanal/{1} Frontlinie",
+"en": "SKDD SK Hynix Inverse {0} Pear daily peak/decline channel/{1} Front line",
+"fr": "SKDD SK Hynix Inverse {0} Canal de pointe/déclin quotidien de poire/{1} Ligne de front",
+"ja": "SKDD SKハイニックスインバース{0}船一峰・下落チャンネル・{1}一線",
+"vi": "SKDD SK Hynix nghịch đảo {0} Kênh đỉnh/giảm hàng ngày của Pear/{1} Tuyến đầu",
+"zh-hans": "SKDD SK Hynix Inverse {0} 梨日峰值/下降通道/{1} 前线",
+"zh-hant": "SKDD SK Hynix Inverse {0} 梨子日峰值/下降通道/{1} 前線"
+},
+"SKHY · {0}/{1} 정규장 종가": {
+"de": "SKHY · {0}/{1} Schlusskurs der regulären Sitzung",
+"en": "SKHY · {0}/{1} Regular session closing price",
+"fr": "SKHY · {0}/{1} Cours de clôture de la session régulière",
+"ja": "SKHY・{0}/{1}正規場終値",
+"vi": "SKHY · {0}/{1} Giá đóng phiên thông thường",
+"zh-hans": "SKHY · {0}/{1} 常规交易收盘价",
+"zh-hant": "SKHY · {0}/{1} 常規交易收盤價"
+},
+"SK스퀘어 일봉·하락 채널·{0}일선": {
+"de": "SK Square täglicher Spitzen-/Rückgangskanal/{0} Frontlinie",
+"en": "SK Square daily peak/decline channel/{0} front line",
+"fr": "Canal de pointe/déclin quotidien SK Square/{0} ligne de front",
+"ja": "SKスクエア一峰・下落チャンネル・{0}一線",
+"vi": "Kênh đỉnh/giảm hàng ngày của SK Square/{0} tuyến đầu",
+"zh-hans": "SK Square 每日峰值/下降通道/{0}前线",
+"zh-hant": "SK Square 每日峰值/下降通道/{0}前线"
+},
+"SK하이닉스 ADR 일봉·하락 채널·{0}일선": {
+"de": "SK Hynix ADR täglich/Kanal verringern/{0} Frontlinie",
+"en": "SK Hynix ADR daily/decrease channel/{0} front line",
+"fr": "SK Hynix ADR quotidien/diminution du canal/{0} première ligne",
+"ja": "SKハイニックスADR一峰・下落チャンネル・{0}一線",
+"vi": "SK Hynix ADR hàng ngày/giảm kênh/{0} tuyến đầu",
+"zh-hans": "SK海力士ADR日线/下跌通道/{0}前线",
+"zh-hant": "SK海力士ADR日線/下跌通道/{0}前線"
+},
+"SK하이닉스 일봉·하락 채널·{0}일선": {
+"de": "SK Hynix täglicher Spitzen-/Rückgangskanal/{0} Frontlinie",
+"en": "SK Hynix daily peak/decline channel/{0} front line",
+"fr": "Canal de pointe/déclin quotidien SK Hynix/{0} ligne de front",
+"ja": "SKハイニックス一峰・下落チャンネル・{0}一線",
+"vi": "Kênh đỉnh/giảm hàng ngày của SK Hynix/{0} tuyến đầu",
+"zh-hans": "SK海力士每日峰值/下降通道/{0}前线",
+"zh-hant": "SK海力士每日高峰/下降通道/{0}前線"
+},
+"SMIC A (상하이·위안)": {
+"de": "SMIC A (Shanghai/Yuan)",
+"en": "SMIC A (Shanghai/Yuan)",
+"fr": "SMIC A (Shanghai/Yuan)",
+"ja": "SMIC A（上海・元）",
+"vi": "SMIC A (Thượng Hải/Nhân dân tệ)",
+"zh-hans": "中芯国际A（上海/元）",
+"zh-hant": "中芯国际A（上海/元）"
+},
+"SMIC A (상하이·위안) 일봉·하락 채널·{0}일선": {
+"de": "SMIC A (Shanghai, Yuan) Täglich/Decline Channel/{0} Front Line",
+"en": "SMIC A (Shanghai, Yuan) Daily/Decline Channel/{0} Front Line",
+"fr": "SMIC A (Shanghai, Yuan) Quotidien/Decline Channel/{0} Front Line",
+"ja": "SMIC A (上海・慰安) 一峰・下落チャンネル・{0}一線",
+"vi": "SMIC A (Thượng Hải, Nhân dân tệ) Kênh hàng ngày/Từ chối/{0} Tuyến đầu",
+"zh-hans": "中芯A（上海，元）每日/下跌通道/{0}前线",
+"zh-hant": "中芯A（上海，元）每日/下跌通道/{0}前線"
+},
+"SMIC H (홍콩·HK$)": {
+"de": "SMIC H (Hongkong·HK$)",
+"en": "SMIC H (Hong Kong·HK$)",
+"fr": "SMIC H (Hong Kong·HK$)",
+"ja": "SMIC H (香港・HK$)",
+"vi": "SMIC H (Hồng Kông·HK$)",
+"zh-hans": "中芯国际H (香港·HK$)",
+"zh-hant": "中芯國際H (香港·HK$)"
+},
+"SMIC H (홍콩·HK$) 일봉·하락 채널·{0}일선": {
+"de": "SMIC H (Hongkong, HK$) täglich/Kanal verringern/{0} Frontline",
+"en": "SMIC H (Hong Kong, HK$) daily/decrease channel/{0} front line",
+"fr": "SMIC H (Hong Kong, HK$) quotidien/diminution canal/{0} première ligne",
+"ja": "SMIC H (香港・HK$) 一峰・下落チャンネル・{0}一線",
+"vi": "SMIC H (Hồng Kông, HK$) hàng ngày/kênh giảm/{0} tuyến đầu",
+"zh-hans": "中芯国际H（香港，港元）日线/下跌通道/{0}前线",
+"zh-hant": "中芯國際H（香港，港元）日線/下跌通道/{0}前線"
+},
+"SNDK · {0}/{1} 정규장 종가": {
+"de": "SNDK · {0}/{1} Schlusskurs der regulären Sitzung",
+"en": "SNDK · {0}/{1} Regular session closing price",
+"fr": "SNDK · {0}/{1} Cours de clôture de la session régulière",
+"ja": "SNDK・{0}/{1}正規場終値",
+"vi": "SNDK · {0}/{1} Giá đóng phiên thông thường",
+"zh-hans": "SNDK · {0}/{1} 常规交易收盘价",
+"zh-hant": "SNDK · {0}/{1} 常規交易收盤價"
+},
+"SOXL 반도체 {0}배 일봉·하락 채널·{1}일선": {
+"de": "SOXL Semiconductor {0} Täglicher Spitzen-/Rückgangskanal/{1} Frontline",
+"en": "SOXL Semiconductor {0} Daily peak/decline channel/{1} Front line",
+"fr": "SOXL Semiconductor {0} Canal de crête/déclin quotidien/{1} Ligne de front",
+"ja": "SOXL半導体{0}船一峰・下落チャネル・{1}一線",
+"vi": "Chất bán dẫn SOXL {0} Kênh đỉnh/suy thoái hàng ngày/{1} Tuyến đầu",
+"zh-hans": "SOXL Semiconductor {0} 每日峰值/下降通道/{1} 前线",
+"zh-hant": "SOXL Semiconductor {0} 每日峰值/下降通道/{1} 前線"
+},
+"SOXS 반도체 인버스 {0}배": {
+"de": "SOXS Semiconductor Inverse {0} Zeiten",
+"en": "SOXS Semiconductor Inverse {0} times",
+"fr": "SOXS Semiconductor Inverse {0} fois",
+"ja": "SOXS半導体インバース{0}倍",
+"vi": "Đảo ngược chất bán dẫn SOXS {0} lần",
+"zh-hans": "SOXS Semiconductor 逆 {0} 次",
+"zh-hant": "SOXS Semiconductor 逆 {0} 次"
+},
+"SOXS 반도체 인버스 {0}배 일봉·하락 채널·{1}일선": {
+"de": "SOXS Semiconductor Inverse {0} Double Daily/Decline Channel/{1} Front Line",
+"en": "SOXS Semiconductor Inverse {0} Double Daily/Decline Channel/{1} Front Line",
+"fr": "SOXS Semiconductor Inverse {0} Double canal quotidien/déclin/{1} Front Line",
+"ja": "SOXS半導体インバース{0}船一峰・下落チャネル・{1}一線",
+"vi": "Đảo ngược chất bán dẫn SOXS {0} Kênh đôi hàng ngày/Kênh suy giảm/{1} Tuyến đầu",
+"zh-hans": "SOXS Semiconductor 反向 {0} 双日/下跌通道/{1} 前线",
+"zh-hant": "SOXS Semiconductor 反向 {0} 雙日/下跌通道/{1} 前線"
+},
+"SQQQ 나스닥{0} 인버스 {1}배 일봉·하락 채널·{2}일선": {
+"de": "SQQQ Nasdaq{0} Umkehrung {1} mal täglich/Verringerungskanal/{2} Frontlinie",
+"en": "SQQQ Nasdaq{0} Inverse {1} times daily/decrease channel/{2} front line",
+"fr": "SQQQ Nasdaq{0} Inverse {1} fois par jour/diminution du canal/{2} première ligne",
+"ja": "SQQQナスダック{0}インバース{1}船一峰・下落チャンネル・{2}一線",
+"vi": "SQQQ Nasdaq{0} Nghịch đảo {1} lần mỗi ngày/kênh giảm/{2} tiền tuyến",
+"zh-hans": "SQQQ 纳斯达克{0}每日反向{1}次/下跌通道/{2}一线",
+"zh-hant": "SQQQ 納斯達克{0}每日反向{1}次/下跌通道/{2}一線"
+},
+"S{0} 기관 합계": {
+"en": "S{0} Institution Total",
+"fr": "S{0} Total de l'établissement",
+"ja": "S{0} 機関合計",
+"vi": "S{0} Tổ chức Tổng cộng",
+"zh-hans": "S{0} 机构总计",
+"zh-hant": "S{0} 機構總計"
+},
+"S{0} 기여": {
+"en": "S{0} contribution",
+"fr": "Cotisation S{0}",
+"ja": "S{0} 貢献",
+"vi": "đóng góp S{0}",
+"zh-hans": "S{0} 贡献",
+"zh-hant": "S{0} 貢獻"
+},
+"S{0} 제외 코스피": {
+"en": "KOSPI excluding S{0}",
+"fr": "KOSPI hors S{0}",
+"ja": "S{0}除外コスピ",
+"vi": "KOSPI không bao gồm S{0}",
+"zh-hans": "KOSPI 不包括 S{0}",
+"zh-hant": "KOSPI 不包括 S{0}"
+},
+"TIGER {0}선물인버스{1}X": {
+"de": "TIGER {0} Futures Inverse {1}",
+"en": "TIGER {0} Futures Inverse {1}",
+"fr": "TIGRE {0} Futures Inverse {1}",
+"ja": "TIGER {0}ギフトインバース{1} X",
+"vi": "TIGER {0} Tương lai nghịch đảo {1}",
+"zh-hans": "TIGER {0} 期货反向 {1}",
+"zh-hant": "TIGER {0} 期貨反向 {1}"
+},
+"TIGER {0}선물인버스{1}X 일봉·하락 채널·{2}일선": {
+"ja": "TIGER {0}プレゼントインバース{1}X一峰・下落チャンネル・{2}一線"
+},
+"TSM · {0}/{1} 정규장 종가": {
+"de": "TSM · {0}/{1} Schlusskurs der regulären Sitzung",
+"en": "TSM · {0}/{1} Regular session closing price",
+"fr": "TSM · {0}/{1} Cours de clôture de la session régulière",
+"ja": "TSM・{0}/{1}正規場終値",
+"vi": "TSM · {0}/{1} Giá đóng phiên thông thường",
+"zh-hans": "TSM · {0}/{1} 常规交易日收盘价",
+"zh-hant": "TSM · {0}/{1} 常規交易日收盤價"
+},
+"TSMC ADR 일봉·하락 채널·{0}일선": {
+"de": "TSMC ADR täglich/Kanal verringern/{0} Frontlinie",
+"en": "TSMC ADR daily/decrease channel/{0} front line",
+"fr": "TSMC ADR quotidien/diminution du canal/{0} première ligne",
+"ja": "TSMC ADR 一峰・下落チャンネル・{0}一線",
+"vi": "TSMC ADR hàng ngày/kênh giảm/{0} tuyến đầu",
+"zh-hans": "台积电ADR日线/下跌通道/{0}前线",
+"zh-hant": "台積電ADR日線/下跌通道/{0}前線"
+},
+"TSMX TSM 일일 {0}배 롱 일봉·하락 채널·{1}일선": {
+"de": "TSMX TSM täglich {0}x lang täglich/Kanal/{1}Leitung verringern",
+"en": "TSMX TSM daily {0}x long daily/decrease channel/{1}line",
+"fr": "TSMX TSM quotidien {0}x long quotidien/diminution du canal/{1}ligne",
+"ja": "TSMX TSM 毎日{0}船ロング一峰・下落チャンネル・{1}一線",
+"vi": "TSMX TSM hàng ngày {0}x dài hàng ngày/kênh giảm/{1}dòng",
+"zh-hans": "TSMX TSM 每日 {0}x 每日多头/减少通道/{1}线",
+"zh-hant": "TSMX TSM 每日 {0}x 每日多頭/減少通道/{1}線"
+},
+"VIX 공포지수 일봉·하락 채널·{0}일선": {
+"de": "VIX-Angstindex täglicher Höchststand/Rückgangskanal/{0}-Frontlinie",
+"en": "VIX fear index daily peak/decline channel/{0} front line",
+"fr": "Canal de pic/déclin quotidien de l'indice de peur VIX/{0} ligne de front",
+"ja": "VIX 恐怖指数 一峰・下落チャンネル・{0}一線",
+"vi": "Chỉ số sợ hãi VIX kênh đỉnh/suy thoái hàng ngày/{0} tuyến đầu",
+"zh-hans": "VIX恐惧指数日线峰值/下降通道/{0}一线",
+"zh-hant": "VIX恐懼指數日線高峰/下降通道/{0}一線"
+},
+"Walsin Technology 일봉·하락 채널·{0}일선": {
+"de": "Walsin Technology Daily/Decline Channel/{0} Frontline",
+"en": "Walsin Technology Daily/Decline Channel/{0} Frontline",
+"fr": "Walsin Technology Daily/Decline Channel/{0} Frontline",
+"ja": "Walsin Technology 一峰・下落チャンネル・{0}一線",
+"vi": "Công nghệ Walsin hàng ngày/Kênh từ chối/{0} Tuyến đầu",
+"zh-hans": "华新科技日报/拒绝频道/{0}前线",
+"zh-hant": "華新科技日報/拒絕頻道/{0}前線"
+},
+"Yageo 일봉·하락 채널·{0}일선": {
+"de": "Yageo Daily/Decline Channel/{0} Front Line",
+"en": "Yageo Daily/Decline Channel/{0} Front Line",
+"fr": "Yageo Daily/Decline Channel/{0} Front Line",
+"ja": "Yageo 一峰・下落チャンネル・{0}一線",
+"vi": "Yageo Daily/Kênh từ chối/{0} Tuyến đầu",
+"zh-hans": "国巨日报/拒绝频道/{0}前线",
+"zh-hant": "國巨日報/拒絕頻道/{0}前線"
+},
+"{0} KST · 마감 · 시간외 포함": {
+"en": "{0} KST · Deadline · Including after hours",
+"fr": "{0} KST · Date limite · Y compris après les heures normales",
+"ja": "{0} KST・締め切り・時間外込み",
+"vi": "{0} KST · Hạn chót · Bao gồm ngoài giờ",
+"zh-hans": "{0} KST · 截止日期 · 包括下班后",
+"zh-hant": "{0} KST · 截止日期 · 包括下班後"
+},
+"{0} KST · 진행 중인 봉 포함": {
+"en": "{0} KST · Including rods in progress",
+"fr": "{0} KST · Y compris les cannes en cours",
+"ja": "{0} KST・進行中の棒付き",
+"vi": "{0} KST · Bao gồm cả thanh đang được tiến hành",
+"zh-hans": "{0} KST · 包括正在进行中的杆",
+"zh-hant": "{0} KST · 包括正在進行中的桿"
+},
+"{0} KST 갱신": {
+"de": "{0} KST-Update",
+"en": "{0} KST update",
+"fr": "{0} Mise à jour KST",
+"ja": "{0} KST更新",
+"vi": "{0} Cập nhật KST",
+"zh-hans": "{0} 韩国时间更新",
+"zh-hant": "{0} 韓國時間更新"
+},
+"{0} · POLITICO · 김치터미널 경유": {
+"de": "{0} · POLITICO · Via Kimchi Terminal",
+"en": "{0} · POLITICO · Via Kimchi Terminal",
+"fr": "{0} · POLITIQUE · Via Kimchi Terminal",
+"ja": "{0}・POLITICO・キムチターミナル経由",
+"vi": "{0} · POLITICO · Qua Trạm Kimchi",
+"zh-hans": "{0} · POLITICO · 通过泡菜码头",
+"zh-hant": "{0} · POLITICO · 透過泡菜碼頭"
+},
+"{0} · {1}/{2} 정규장 종가": {
+"de": "{0} · {1}/{2} Regulärer Buchschlusspreis",
+"en": "{0} · {1}/{2} Regular book closing price",
+"fr": "{0} · {1}/{2} Cours de clôture régulier",
+"ja": "{0}・{1}/{2}正規場終値",
+"vi": "{0} · {1}/{2} Giá đóng sổ thông thường",
+"zh-hans": "{0}·{1}/{2}常规收盘价",
+"zh-hant": "{0}·{1}/{2}常規收盤價"
+},
+"{0} · 김치터미널": {
+"de": "{0} · Kimchi-Terminal",
+"en": "{0} · Kimchi Terminal",
+"fr": "{0} · Terminal Kimchi",
+"ja": "{0}・キムチターミナル",
+"vi": "{0} · Bến Kimchi",
+"zh-hans": "{0}·泡菜码头",
+"zh-hant": "{0}·泡菜碼頭"
+},
+"{0} · 미국 시장 마감 요약 · 김치터미널 경유": {
+"de": "{0} · Zusammenfassung der US-Marktschließung · Via Kimchi Terminal",
+"fr": "{0} · Résumé de la clôture du marché américain · Via Kimchi Terminal",
+"ja": "{0} · 米国市場の締め切りまとめ · キムチターミナル経由",
+"vi": "{0} · Tóm tắt việc đóng cửa thị trường Mỹ · Qua Kimchi Terminal",
+"zh-hans": "{0}·美国市场收盘概要·通过泡菜码头",
+"zh-hant": "{0}·美國市場收盤概要·通過泡菜碼頭"
+},
+"{0} · 연합인포맥스": {
+"de": "{0} · Yonhap Infomax",
+"en": "{0} · Yonhap Infomax",
+"fr": "{0} · Yonhap Infomax",
+"ja": "{0} · 連合インフォマックス",
+"vi": "{0} · Yonhap Infomax",
+"zh-hans": "{0} · 韩联社Infomax",
+"zh-hant": "{0} · 韓聯社Infomax"
+},
+"{0} · 카이에 드 마켓": {
+"de": "{0} · Caied-Markt",
+"en": "{0} · Caied Market",
+"fr": "{0} · Marché Caïd",
+"ja": "{0}・カイエドマーケット",
+"vi": "{0} · Chợ Caied",
+"zh-hans": "{0}·蔡德市场",
+"zh-hant": "{0}·蔡德市场"
+},
+"{0} · 한국경제": {
+"de": "{0} · Koreanische Wirtschaft",
+"en": "{0} · Korean Economy",
+"fr": "{0} · Économie coréenne",
+"ja": "{0}・韓国経済",
+"vi": "{0} · Kinh tế Hàn Quốc",
+"zh-hans": "{0}·韩国经济",
+"zh-hant": "{0}·韓國經濟"
+},
+"{0} 기준 KST · 장 마감": {
+"en": "{0} Based on KST · Market close",
+"fr": "{0} Based on KST · Market close",
+"ja": "{0} 基準 KST・張仕上げ",
+"vi": "{0} Dựa trên KST · Thị trường đóng cửa",
+"zh-hans": "{0} 基于 KST · 收市",
+"zh-hant": "{0} 基于 KST · 收市"
+},
+"{0} 기준 · 장 마감·개장 전(전일 값 포함) · 🇺🇸 미국 {1}/{2} 정규장": {
+"en": "{0} Standard · Before market closing/opening (including the previous day’s value) · 🇺🇸 United States {1}/{2} Regular market",
+"fr": "{0} Standard · Avant clôture/ouverture du marché (y compris la valeur de la veille) · 🇺🇸 États-Unis {1}/{2} Marché régulier",
+"ja": "{0}基準・章締め切り・開場前（前日の値を含む）・🇺🇸アメリカ{1}/{2}正規場",
+"vi": "{0} Tiêu chuẩn · Trước khi đóng/mở cửa thị trường (bao gồm giá trị của ngày hôm trước) · 🇺🇸 Hoa Kỳ {1}/{2} Thị trường thông thường",
+"zh-hans": "{0} 标准 · 收盘/开盘前（包括前一天的价值） · 🇺🇸 美国 {1}/{2} 常规市场",
+"zh-hant": "{0} 标准 · 收盘/开盘前（包括前一天的价值） · 🇺🇸 美国 {1}/{2} 常规市场"
+},
+"{0} 기준 · 하이퍼리퀴드": {
+"en": "{0} Standard · Hyper Liquid",
+"fr": "{0} Standard · Hyper Liquide",
+"ja": "{0}基準・ハイパーリキッド",
+"vi": "{0} Tiêu chuẩn · Siêu lỏng",
+"zh-hans": "{0} 标准·超液体",
+"zh-hant": "{0} 标准·超液体"
+},
+"{0}-{1} {2} · 애프터마켓 · 종가 ${3} · Yahoo Finance": {
+"en": "{0}-{1} {2} · Aftermarket · Closing price ${3} · Yahoo Finance",
+"fr": "{0}-{1} {2} · Pièces de rechange · Cours de clôture {3} $ · Yahoo Finance",
+"ja": "{0}-{1} {2} · アフターマーケット · 終値 ${3} · Yahoo Finance",
+"vi": "{0}-{1} {2} · Hậu mãi · Giá đóng cửa ${3} · Yahoo Finance",
+"zh-hans": "{0}-{1} {2} · 售后市场 · 收盘价 ${3} · 雅虎财经",
+"zh-hant": "{0}-{1} {2} · 售後市場 · 收盤價 ${3} · 雅虎財經"
+},
+"{0}-{1} {2} · 애프터마켓 · 종가 ${3} · 한국투자증권": {
+"en": "{0}-{1} {2} · Aftermarket · Closing price ${3} · Korea Investment & Securities",
+"fr": "{0}-{1} {2} · Marché secondaire · Cours de clôture {3} $ · Investissements et titres en Corée",
+"ja": "{0}-{1} {2} · アフターマーケット · 終値 ${3} · 韓国投資証券",
+"vi": "{0}-{1} {2} · Hậu mãi · Giá đóng cửa ${3} · Đầu tư & Chứng khoán Hàn Quốc",
+"zh-hans": "{0}-{1} {2} · 售后市场 · 收盘价 ${3} · 韩国投资证券",
+"zh-hant": "{0}-{1} {2} · 售後市場 · 收盤價 ${3} · 韓國投資證券"
+},
+"{0}-{1} {2} · 정규장 · 종가 ${3} · Yahoo Finance": {
+"en": "{0}-{1} {2} · Regular book · Closing price ${3} · Yahoo Finance",
+"fr": "{0}-{1} {2} · Livre régulier · Cours de clôture {3} $ · Yahoo Finance",
+"ja": "{0}-{1} {2} · 正規長 · 終値 ${3} · Yahoo Finance",
+"vi": "{0}-{1} {2} · Sách thường lệ · Giá đóng cửa ${3} · Yahoo Finance",
+"zh-hans": "{0}-{1} {2} · 常规书籍 · 收盘价 ${3} · 雅虎财经",
+"zh-hant": "{0}-{1} {2} · 常規書籍 · 收盤價 ${3} · 雅虎財經"
+},
+"{0}-{1} {2} · 프리마켓 · 종가 ${3} · Yahoo Finance": {
+"en": "{0}-{1} {2} · Pre-market · Closing price ${3} · Yahoo Finance",
+"fr": "{0}-{1} {2} · Pré-commercialisation · Cours de clôture {3} $ · Yahoo Finance",
+"ja": "{0}-{1} {2} · フリーマーケット · 終値 ${3} · Yahoo Finance",
+"vi": "{0}-{1} {2} · Trước khi đưa ra thị trường · Giá đóng cửa ${3} · Yahoo Finance",
+"zh-hans": "{0}-{1} {2} · 盘前 · 收盘价 ${3} · 雅虎财经",
+"zh-hant": "{0}-{1} {2} · 盤前 · 收盤價 ${3} · 雅虎財經"
+},
+"{0}-{1} {2} · 프리마켓 · 종가 ${3} · 한국투자증권": {
+"en": "{0}-{1} {2} · Pre-market · Closing price ${3} · Korea Investment & Securities",
+"fr": "{0}-{1} {2} · Avant commercialisation · Cours de clôture {3} $ · Investissements et titres en Corée",
+"ja": "{0}-{1} {2} · フリーマーケット · 終値 ${3} · 韓国投資証券",
+"vi": "{0}-{1} {2} · Trước thị trường · Giá đóng cửa ${3} · Đầu tư & Chứng khoán Hàn Quốc",
+"zh-hans": "{0}-{1} {2} · 盘前 · 收盘价 ${3} · 韩国投资证券",
+"zh-hant": "{0}-{1} {2} · 盤前 · 收盤價 ${3} · 韓國投資證券"
+},
+"{0}-{1}-{2} {3} 기준": {
+"en": "Based on {0}-{1}-{2} {3}",
+"fr": "Basé sur {0}-{1}-{2} {3}",
+"ja": "{0}-{1}-{2} {3} 基準",
+"vi": "Dựa trên {0}-{1}-{2} {3}",
+"zh-hans": "基于{0}-{1}-{2}{3}",
+"zh-hant": "基於{0}-{1}-{2}{3}"
+},
+"{0}-{1}-{2} · {3}~{4}년 금리차 확대 · +{5}bp": {
+"en": "{0}-{1}-{2} · Widening interest rate difference between {3} and {4} years · +{5}bp",
+"fr": "{0}-{1}-{2} · Élargissement de l'écart de taux d'intérêt entre {3} et {4} ans · +{5}pb",
+"ja": "{0}-{1}-{2}・{3}～{4}年金利差拡大・+{5}bp",
+"vi": "{0}-{1}-{2} · Gia tăng chênh lệch lãi suất giữa {3} và {4} năm · +{5}bp",
+"zh-hans": "{0}-{1}-{2} · {3}和{4}年利差扩大 · +{5}bp",
+"zh-hant": "{0}-{1}-{2} · {3}和{4}年利差扩大 · +{5}bp"
+},
+"{0}-{1}-{2} · {3}~{4}년 역전 심화 · -{5}bp": {
+"en": "{0}-{1}-{2} · {3}~{4} year reversal deepening · -{5}bp",
+"fr": "{0}-{1}-{2} · {3}~{4} ans d'approfondissement du renversement · -{5}pb",
+"ja": "{0}-{1}-{2}・{3}～{4}年逆転深化・-{5}bp",
+"vi": "{0}-{1}-{2} · {3}~{4} năm đảo chiều sâu · -{5}bp",
+"zh-hans": "{0}-{1}-{2}·{3}~{4}年反转深化·-{5}bp",
+"zh-hant": "{0}-{1}-{2}·{3}~{4}年反轉深化·-{5}bp"
+},
+"{0}-{1}-{2} · {3}년 단기 역전 · -{4}bp": {
+"en": "{0}-{1}-{2} · {3} year short-term reversal · -{4}bp",
+"fr": "{0}-{1}-{2} · {3} inversion à court terme · -{4}pb",
+"ja": "{0}-{1}-{2}・{3}年短期逆転・-{4}bp",
+"vi": "{0}-{1}-{2} · {3} đảo ngược ngắn hạn năm · -{4}bp",
+"zh-hans": "{0}-{1}-{2}·{3}年短期反转·-{4}bp",
+"zh-hant": "{0}-{1}-{2}·{3}年短期反转·-{4}bp"
+},
+"{0}-{1}-{2} · {3}년 역전 해소 · +{4}bp": {
+"en": "{0}-{1}-{2} · {3} year reversal resolved · +{4}bp",
+"fr": "{0}-{1}-{2} · {3} ans d'inversion résolue · +{4}pb",
+"ja": "{0}-{1}-{2}・{3}年逆転解消・+{4}bp",
+"vi": "{0}-{1}-{2} · {3} năm đảo ngược đã được giải quyết · +{4}bp",
+"zh-hans": "{0}-{1}-{2} · {3} 年逆转已解决 · +{4}bp",
+"zh-hant": "{0}-{1}-{2} · {3} 年逆轉已解決 · +{4}bp"
+},
+"{0}-{1}-{2} 공식 종가 · TWSE": {
+"en": "{0}-{1}-{2} Official closing price · TWSE",
+"fr": "{0}-{1}-{2} Cours de clôture officiel · TWSE",
+"ja": "{0}-{1}-{2} 公式終値・TWSE",
+"vi": "{0}-{1}-{2} Giá đóng cửa chính thức ·TWSE",
+"zh-hans": "{0}-{1}-{2} 官方收盘价 · 台湾证券交易所",
+"zh-hant": "{0}-{1}-{2} 官方收盤價 · 台灣證券交易所"
+},
+"{0}-{1}-{2} 뉴욕 거래일 · Yahoo Finance": {
+"en": "{0}-{1}-{2} New York trading days · Yahoo Finance",
+"fr": "{0}-{1}-{2} Jours de bourse à New York · Yahoo Finance",
+"ja": "{0}-{1}-{2} ニューヨーク取引日・Yahoo Finance",
+"vi": "{0}-{1}-{2} Ngày giao dịch ở New York · Yahoo Finance",
+"zh-hans": "{0}-{1}-{2} 纽约交易日·雅虎财经",
+"zh-hant": "{0}-{1}-{2} 紐約交易日·雅虎財經"
+},
+"{0}-{1}-{2} 종가 기준 최종 집계": {
+"en": "{0}-{1}-{2} Final tally based on closing price",
+"fr": "{0}-{1}-{2} Décompte final basé sur le cours de clôture",
+"ja": "{0}-{1}-{2} 終値基準最終集計",
+"vi": "{0}-{1}-{2} Kiểm đếm cuối cùng dựa trên giá đóng cửa",
+"zh-hans": "{0}-{1}-{2} 根据收盘价最终统计",
+"zh-hant": "{0}-{1}-{2} 根據收盤價最終統計"
+},
+"{0}-{1}-{2} 주 · 백만 배럴 · 전주 대비": {
+"de": "{0}-{1}-{2} Woche · Millionen Barrel · im Vergleich zur Vorwoche",
+"fr": "{0}-{1}-{2} semaine · millions de barils · par rapport à la semaine précédente",
+"ja": "{0}-{1}-{2} 州・百万バレル・全州対比",
+"vi": "{0}-{1}-{2} tuần · triệu thùng · so với tuần trước",
+"zh-hans": "{0}-{1}-{2} 周·百万桶·与前一周相比",
+"zh-hant": "{0}-{1}-{2} 周·百万桶·与前一周相比"
+},
+"{0}-{1}-{2} 현지 · {3} KST 기준": {
+"en": "{0}-{1}-{2} Local · {3} Based on KST",
+"fr": "{0}-{1}-{2} Local · {3} Basé sur KST",
+"ja": "{0}-{1}-{2} 現地・{3} KST基準",
+"vi": "{0}-{1}-{2} Địa phương · {3} Dựa trên KST",
+"zh-hans": "{0}-{1}-{2}本地·{3}基于KST",
+"zh-hant": "{0}-{1}-{2}本地·{3}基於KST"
+},
+"{0}.HK · {1}/{2} 정규장 종가": {
+"en": "{0}.HK · {1}/{2} Regular book closing price",
+"fr": "{0}.HK · {1}/{2} Cours de clôture régulier",
+"ja": "{0}.HK・{1}/{2}正規場終値",
+"vi": "{0}.HK · {1}/{2} Giá đóng sổ thông thường",
+"zh-hans": "{0}.HK·{1}/{2}常规收市价",
+"zh-hant": "{0}.HK·{1}/{2}常規收市價"
+},
+"{0}.SS · {1}/{2} 정규장 종가": {
+"en": "{0}.SS · {1}/{2} Regular book closing price",
+"fr": "{0}.SS · {1}/{2} Cours de clôture régulier",
+"ja": "{0}.SS・{1}/{2}正規場終値",
+"vi": "{0}.SS · {1}/{2} Giá đóng sổ thông thường",
+"zh-hans": "{0}.SS·{1}/{2}常规收盘价",
+"zh-hant": "{0}.SS·{1}/{2}常規收盤價"
+},
+"{0}.T · {1}/{2} 정규장 종가": {
+"en": "{0}.T · {1}/{2} Regular book closing price",
+"fr": "{0}.T · {1}/{2} Cours de clôture régulier",
+"ja": "{0}.T・{1}/{2}正規場終値",
+"vi": "{0}.T · {1}/{2} Giá đóng sổ thông thường",
+"zh-hans": "{0}.T·{1}/{2}常规收盘价",
+"zh-hant": "{0}.T·{1}/{2}常規收盤價"
+},
+"{0}.TW · {1}/{2} 정규장 종가": {
+"en": "{0}.TW · {1}/{2} Regular book closing price",
+"fr": "{0}.TW · {1}/{2} Cours de clôture régulier",
+"ja": "{0}.TW・{1}/{2}正規場終値",
+"vi": "{0}.TW · {1}/{2} Giá đóng sổ thông thường",
+"zh-hans": "{0}.TW·{1}/{2}常规收盘价",
+"zh-hant": "{0}.TW·{1}/{2}常規收盤價"
+},
+"{0}/{1} {2}시 {3}분 자동 갱신 · 마감": {
+"en": "{0}/{1} {2} hour {3} minute automatic renewal / deadline",
+"fr": "{0}/{1} {2} heure {3} minute renouvellement automatique / date limite",
+"ja": "{0}/{1} {2}時{3}分自動更新・締め切り",
+"vi": "{0}/{1} {2} giờ {3} phút tự động gia hạn/thời hạn",
+"zh-hans": "{0}/{1}{2}小时{3}分钟自动续订/截止时间",
+"zh-hant": "{0}/{1}{2}小时{3}分钟自动续订/截止时间"
+},
+"{0}/{1} · 시가 ${2} · 고가 ${3} · 저가 ${4} · 종가 ${5}": {
+"en": "{0}/{1} · Open ${2} · High ${3} · Low ${4} · Close ${5}",
+"fr": "{0}/{1} · Ouverture de {2} $ · Haut de {3} $ · Bas de {4} $ · Clôture de {5} $",
+"ja": "{0}/{1} · 葉巻 ${2} · 高価 ${3} · 低価格 ${4} · 終値 ${5}",
+"vi": "{0}/{1} · Mở ${2} · Cao ${3} · Thấp ${4} · Đóng ${5}",
+"zh-hans": "{0}/{1} · 开盘价 ${2} · 最高价 ${3} · 最低价 ${4} · 收盘价 ${5}",
+"zh-hant": "{0}/{1} · 開盤價 ${2} · 最高價 ${3} · 最低價 ${4} · 收盤價 ${5}"
+},
+"{0}/{1} 공식 종가": {
+"en": "{0}/{1} Official closing price",
+"fr": "{0}/{1} Cours de clôture officiel",
+"ja": "{0}/{1}公式終値",
+"vi": "{0}/{1} Giá đóng cửa chính thức",
+"zh-hans": "{0}/{1} 官方收盘价",
+"zh-hant": "{0}/{1} 官方收盤價"
+},
+"{0}/{1} 마감": {
+"en": "{0}/{1} Deadline",
+"fr": "{0}/{1} Date limite",
+"ja": "{0}/{1} 締め切り",
+"vi": "{0}/{1} Hạn chót",
+"zh-hans": "{0}/{1} 截止日期",
+"zh-hant": "{0}/{1} 截止日期"
+},
+"{0}/{1} 선물 {2}시간 마지막": {
+"en": "{0}/{1} Gift {2}Time Last",
+"fr": "{0}/{1} Cadeau {2}Dernière heure",
+"ja": "{0}/{1}ギフト{2}時間最後",
+"vi": "{0}/{1} Quà tặng {2}Thời gian cuối cùng",
+"zh-hans": "{0}/{1} 礼物 {2}最后时间",
+"zh-hant": "{0}/{1} 禮物 {2}最後時間"
+},
+"{0}/{1} 장중": {
+"en": "{0}/{1} Intraday",
+"fr": "{0}/{1} Intrajournalier",
+"ja": "{0}/{1} 章中",
+"vi": "{0}/{1} Trong ngày",
+"zh-hans": "{0}/{1} 盘中",
+"zh-hant": "{0}/{1} 盤中"
+},
+"{0}/{1} 정규장 종가": {
+"en": "{0}/{1} Regular book closing price",
+"fr": "{0}/{1} Cours de clôture régulier",
+"ja": "{0}/{1}正規長終値",
+"vi": "{0}/{1} Giá đóng sổ thông thường",
+"zh-hans": "{0}/{1} 常规收盘价",
+"zh-hant": "{0}/{1} 常規收盤價"
+},
+"{0}/{1} 정규장 종가 ${2} 대비": {
+"en": "{0}/{1} Compared to regular book closing price ${2}",
+"fr": "{0}/{1} Par rapport au cours de clôture habituel : {2} $",
+"ja": "{0}/{1}正規長終値 ${2}",
+"vi": "{0}/{1} So với giá đóng sổ thông thường ${2}",
+"zh-hans": "{0}/{1} 与常规收盘价相比 ${2}",
+"zh-hant": "{0}/{1} 與常規收盤價相比 ${2}"
+},
+"{0}/{1} 확정": {
+"en": "{0}/{1} Confirmed",
+"fr": "{0}/{1} Confirmé",
+"ja": "{0}/{1}確定",
+"vi": "{0}/{1} Đã xác nhận",
+"zh-hans": "{0}/{1}已确认",
+"zh-hant": "{0}/{1}已確認"
+},
+"{0}A.T · {1}/{2} 정규장 종가": {
+"en": "{0}A.T · {1}/{2} Regular book closing price",
+"fr": "{0}A.T · {1}/{2} Cours de clôture normal",
+"ja": "{0}A.T・{1}/{2}正規場終値",
+"vi": "{0}A.T · {1}/{2} Giá đóng sổ thông thường",
+"zh-hans": "{0}A.T·{1}/{2}常规收盘价",
+"zh-hant": "{0}A.T·{1}/{2}常規收盤價"
+},
+"{0}~{1}년 금리차 확대 · +{2}bp": {
+"en": "Widening interest rate difference between {0} and {1} years +{2}bp",
+"fr": "Élargissement de l'écart de taux d'intérêt entre {0} et {1} ans +{2}pb",
+"ja": "{0}～{1}年金利差拡大・+{2}bp",
+"vi": "Mở rộng chênh lệch lãi suất giữa {0} và {1} năm +{2}bp",
+"zh-hans": "{0}年和{1}年利差扩大+{2}bp",
+"zh-hant": "{0}年和{1}年利差扩大+{2}bp"
+},
+"{0}~{1}년 역전 심화 · -{2}bp": {
+"en": "{0}~{1} year inversion deepens -{2}bp",
+"fr": "L'inversion de {0}~{1} an s'approfondit -{2}pb",
+"ja": "{0}～{1}年逆転深化・-{2}bp",
+"vi": "{0}~{1} năm đảo ngược sâu hơn -{2}bp",
+"zh-hans": "{0}~{1}年反转加深-{2}bp",
+"zh-hant": "{0}~{1}年反转加深-{2}bp"
+},
+"{0}개월 {1}%": {
+"de": "{0} Monate {1}%",
+"en": "{0} months {1}%",
+"fr": "{0} mois {1}%",
+"ja": "{0}ヶ月 {1}%",
+"vi": "{0} tháng {1}%",
+"zh-hans": "{0} 个月 {1}%",
+"zh-hant": "{0} 個月 {1}%"
+},
+"{0}년": {
+"en": "{0} years",
+"fr": "{0} ans",
+"ja": "{0}年",
+"vi": "{0} năm",
+"zh-hans": "{0} 年",
+"zh-hant": "{0} 年"
+},
+"{0}년 {1}%": {
+"de": "{0} Jahre {1}%",
+"en": "{0} years {1}%",
+"fr": "{0} ans {1}%",
+"ja": "{0}年 {1}%",
+"vi": "{0} năm {1}%",
+"zh-hans": "{0} 年 {1}%",
+"zh-hant": "{0} 年 {1}%"
+},
+"{0}년 {1}월": {
+"de": "Jahr {0} Monat {1}",
+"en": "Year {0} Month {1}",
+"fr": "Année {0} Mois {1}",
+"ja": "{0}年 {1}月",
+"vi": "Năm {0} Tháng {1}",
+"zh-hans": "年 {0} 月 {1}",
+"zh-hant": "年 {0} 月 {1}"
+},
+"{0}년 {1}월~": {
+"en": "{0} year {1} month ~",
+"fr": "{0} an {1} mois ~",
+"ja": "{0}年 {1}月〜",
+"vi": "{0} năm {1} tháng ~",
+"zh-hans": "{0}年{1}月~",
+"zh-hant": "{0}年{1}月~"
+},
+"{0}년 단기 역전 · -{1}bp": {
+"en": "{0} year short-term reversal · -{1}bp",
+"fr": "{0} an inversion à court terme · -{1}pb",
+"ja": "{0}年短期逆転・-{1}bp",
+"vi": "{0} đảo chiều ngắn hạn năm · -{1}bp",
+"zh-hans": "{0}年短期反转·-{1}bp",
+"zh-hant": "{0}年短期反轉·-{1}bp"
+},
+"{0}년 역전 해소 · +{1}bp": {
+"en": "{0} year inversion resolved +{1}bp",
+"fr": "{0} an d'inversion résolue +{1}pb",
+"ja": "{0}年逆転解消・+{1}bp",
+"vi": "{0} đảo ngược năm đã được giải quyết +{1}bp",
+"zh-hans": "{0} 年反转已解决 +{1}bp",
+"zh-hant": "{0} 年反转已解决 +{1}bp"
+},
+"{0}년−{1}년 {2}bp · {3}년−{4}개월 {5}bp": {
+"de": "{0} Jahre − {1} Jahre {2}bp · {3} Jahre − {4} Monate {5}bp",
+"fr": "{0} ans−{1} ans {2}pb · {3} ans−{4} mois {5}pb",
+"ja": "{0}年−{1}年 {2}bp・{3}年−{4}ヶ月 {5}bp",
+"vi": "{0} năm−{1} năm {2}bp · {3} năm−{4} tháng {5}bp",
+"zh-hans": "{0} 年−{1} 年 {2}bp · {3} 年−{4} 月 {5}bp",
+"zh-hant": "{0} 年−{1} 年 {2}bp · {3} 年−{4} 月 {5}bp"
+},
+"{0}년물이 잠시 {1}년물을 웃돌았습니다. {2}선 근처에서 시작된 역전이라 지속 여부가 중요했던 구간입니다.": {
+"en": "The {0} year yield briefly exceeded the {1} year yield. Since the reversal started near line {2}, it was important whether it would continue or not.",
+"fr": "Le rendement de {0} an a brièvement dépassé le rendement de {1} an. Puisque le renversement a commencé près de la ligne {2}, il était important qu’il se poursuive ou non.",
+"ja": "{0}年物がしばらく{1}年物を上回りました。 {2}線の近くで始まった逆転で、持続するかどうかが重要だった区間です。",
+"vi": "Lợi suất năm {0} đã vượt quá lợi suất năm {1} một thời gian ngắn. Vì sự đảo chiều bắt đầu gần đường {2} nên điều quan trọng là liệu nó có tiếp tục hay không.",
+"zh-hans": "{0} 年收益率短暂超过 {1} 年收益率。由于反转开始于线 {2} 附近，因此反转是否会持续很重要。",
+"zh-hant": "{0} 年收益率短暂超过 {1} 年收益率。由于反转开始于线 {2} 附近，因此反转是否会持续很重要。"
+},
+"{0}달러 아래 — 중요 변곡점 확인": {
+"en": "{0}Below the dollar — identify important inflection points",
+"fr": "{0}En dessous du dollar — identifiez les points d'inflexion importants",
+"ja": "{0}ドル下 - 重要な変曲点を確認",
+"vi": "{0}Dưới đồng đô la — xác định các điểm uốn quan trọng",
+"zh-hans": "{0}低于美元——确定重要的拐点",
+"zh-hant": "{0}低於美元－確定重要的拐點"
+},
+"{0}달러 하향 이탈을 중요 변곡점으로 감지 · 이탈 시각 전후 관련 뉴스와 주요 지수 반응은 아래 변곡점 카드에서 확인": {
+"en": "{0} The downward departure of the dollar is detected as an important inflection point. Check the inflection point card below for related news and major index reactions before and after the departure time.",
+"fr": "{0} La baisse du dollar est détectée comme un point d’inflexion important. Consultez la carte des points d’inflexion ci-dessous pour connaître les actualités connexes et les principales réactions de l’indice avant et après l’heure de départ.",
+"ja": "{0}ドル下降離脱を重要変曲点として検知・離脱時刻前後関連ニュースと主要指数反応は下記変曲点カードで確認",
+"vi": "{0} Sự giảm giá của đồng đô la được coi là một điểm uốn quan trọng. Kiểm tra thẻ điểm uốn bên dưới để biết các tin tức liên quan và phản ứng chỉ số chính trước và sau giờ khởi hành.",
+"zh-hans": "{0} 美元下行背离被检测为重要拐点。查看下面的拐点卡，了解出发时间前后的相关新闻和主要指数反应。",
+"zh-hant": "{0} 美元下行背離被偵測為重要拐點。查看下面的拐点卡，了解出发时间前后的相关新闻和主要指数反应。"
+},
+"{0}억": {
+"en": "{0} billion",
+"fr": "{0} milliards",
+"ja": "{0}億",
+"vi": "{0} tỷ",
+"zh-hans": "{0} 亿",
+"zh-hant": "{0} 億"
+},
+"{0}월엔 꼭 참석할게요!": {
+"en": "{0} I will definitely attend in February!",
+"fr": "{0} J'y serai certainement en février !",
+"ja": "{0}月にはぜひ出席します！",
+"vi": "{0} Tôi chắc chắn sẽ tham dự vào tháng 2!",
+"zh-hans": "{0}二月我一定会参加！",
+"zh-hant": "{0}二月我一定会参加！"
+},
+"{0}위": {
+"en": "{0}Up",
+"fr": "{0}Haut",
+"ja": "{0}上",
+"vi": "{0}Lên",
+"zh-hans": "{0}上",
+"zh-hant": "{0}上"
+},
+"{0}일 합계": {
+"en": "{0}Daily total",
+"fr": "{0}Total quotidien",
+"ja": "{0}日合計",
+"vi": "{0}Tổng số hàng ngày",
+"zh-hans": "{0}每日总计",
+"zh-hant": "{0}每日總計"
+},
+"{0}조": {
+"en": "{0}trillion",
+"fr": "{0}billion",
+"ja": "{0}組",
+"vi": "{0}nghìn tỷ",
+"zh-hans": "{0}万亿",
+"zh-hant": "{0}兆"
+},
+"{0}차전지": {
+"en": "{0}Rechargeable battery",
+"fr": "{0}Batterie rechargeable",
+"ja": "{0}車電池",
+"vi": "{0}Pin có thể sạc lại",
+"zh-hans": "{0}充电电池",
+"zh-hant": "{0}充电电池"
+},
+"· {0}년 {1}%": {
+"de": "· {0} Jahre {1}%",
+"en": "· {0} years {1}%",
+"fr": "· {0} ans {1}%",
+"ja": "・{0}年{1}%",
+"vi": "· {0} năm {1}%",
+"zh-hans": "· {0} 年 {1}%",
+"zh-hant": "· {0} 年 {1}%"
+},
+"· {0}년 {1}% ·": {
+"de": "· {0} Jahre {1}% ·",
+"en": "· {0} years {1}% ·",
+"fr": "· {0} ans {1}% ·",
+"ja": "・{0}年{1}% ·",
+"vi": "· {0} năm {1}% ·",
+"zh-hans": "· {0} 年 {1}% ·",
+"zh-hant": "· {0} 年 {1}% ·"
+},
+"· 기준금리 {0}%": {
+"de": "· Basiszinssatz {0}%",
+"en": "· Base interest rate {0}%",
+"fr": "· Taux d'intérêt de base {0}%",
+"ja": "・基準金利{0}％",
+"vi": "· Lãi suất cơ bản {0}%",
+"zh-hans": "· 基本利率{0}%",
+"zh-hant": "· 基本利率{0}%"
+},
+"· 장중 고점": {
+"en": "· Intraday high point",
+"fr": "· Point culminant intrajournalier",
+"ja": "・張中高点",
+"vi": "· Điểm cao trong ngày",
+"zh-hans": "· 日内高点",
+"zh-hant": "· 日內高點"
+},
+"· 전략비축유(SPR) {0}": {
+"de": "· Strategische Erdölreserve (SPR) {0}",
+"en": "· Strategic Petroleum Reserve (SPR) {0}",
+"fr": "· Réserve stratégique de pétrole (SPR) {0}",
+"ja": "・戦略備蓄油（SPR） {0}",
+"vi": "· Dự trữ Dầu khí Chiến lược (SPR) {0}",
+"zh-hans": "· 战略石油储备（SPR）{0}",
+"zh-hant": "· 戰略石油儲備（SPR）{0}"
+},
+"· 정제유(디젤 등) {0}": {
+"de": "· Raffiniertes Öl (Diesel usw.) {0}",
+"en": "· Refined oil (diesel, etc.) {0}",
+"fr": "· Huile raffinée (diesel, etc.) {0}",
+"ja": "・精製油（ディーゼルなど） {0}",
+"vi": "· Dầu tinh chế (diesel, v.v.) {0}",
+"zh-hans": "· 精炼油（柴油等）{0}",
+"zh-hant": "· 精煉油（柴油等）{0}"
+},
+"· 합계": {
+"de": "· Gesamt",
+"en": "· Total",
+"fr": "· Total",
+"ja": "・合計",
+"vi": "· Tổng cộng",
+"zh-hans": "· 总计",
+"zh-hant": "· 總計"
+},
+"— 참석자": {
+"en": "— Attendees",
+"fr": "— Les participants",
+"ja": "— 出席者",
+"vi": "— Người tham dự",
+"zh-hans": "— 与会者",
+"zh-hant": "- 參與者"
+},
+"−{0}% 전일 종가 대비": {
+"en": "−{0}% compared to the previous day’s closing price",
+"fr": "−{0}% par rapport au cours de clôture de la veille",
+"ja": "−{0}% 前日終値対比",
+"vi": "−{0}% so với giá đóng cửa ngày hôm trước",
+"zh-hans": "与前一天收盘价相比−{0}%",
+"zh-hant": "與前一天收盤價相比−{0}%"
+},
+"−{0}억": {
+"en": "−{0} billion",
+"fr": "−{0} milliards",
+"ja": "−{0}億",
+"vi": "−{0} tỷ",
+"zh-hans": "−{0} 十亿",
+"zh-hant": "−{0} 十億"
+},
+"⚠ {0}곳(Finnhub) · 야후는 지난 분기 날짜": {
+"en": "⚠ {0}Finnhub · Yahoo last quarter date",
+"fr": "⚠ {0}Finnhub · Date du dernier trimestre Yahoo",
+"ja": "⚠ {0}所(Finnhub) ・Yahooは前四半期日",
+"vi": "⚠ {0}Finnhub · Yahoo ngày quý trước",
+"zh-hans": "⚠ {0}Finnhub · 雅虎上季度日期",
+"zh-hant": "⚠ {0}Finnhub · 雅虎上季日期"
+},
+"⚠ 추정 — Finnhub {0}-{1}-{2} · 야후 {3}-{4}-{5}": {
+"en": "⚠ Estimate — Finnhub {0}-{1}-{2} · Yahoo {3}-{4}-{5}",
+"fr": "⚠ Estimation — Finnhub {0}-{1}-{2} · Yahoo {3}-{4}-{5}",
+"ja": "⚠推定 — Finnhub{0}-{1}-{2} · Yahoo {3}-{4}-{5}",
+"vi": "⚠ Ước tính — Finnhub {0}-{1}-{2} · Yahoo {3}-{4}-{5}",
+"zh-hans": "⚠ 估计 — Finnhub {0}-{1}-{2} · 雅虎 {3}-{4}-{5}",
+"zh-hant": "⚠ 估计 — Finnhub {0}-{1}-{2} · 雅虎 {3}-{4}-{5}"
+},
+"⚠️ 위험 지표": {
+"de": "⚠️ Risikoindikatoren",
+"en": "⚠️ Risk indicators",
+"fr": "⚠️ Indicateurs de risques",
+"ja": "⚠️リスク指標",
+"vi": "⚠️ Chỉ số rủi ro",
+"zh-hans": "⚠️风险指标",
+"zh-hant": "⚠️風險指標"
+},
+"「캔들 패턴 · 종·시·저·고 {0}가지 가격 판단」": {
+"en": "「Candle pattern, closing, opening, low, high {0} price judgment」",
+"fr": "« Modèle de bougie, fermeture, ouverture, jugement de prix bas, haut {0} »",
+"ja": "「キャンドルパターン・種・市・低・高{0}の価格判定」",
+"vi": "「Mô hình nến, đóng, mở, phán đoán giá thấp, cao {0}」",
+"zh-hans": "「蜡烛形态、收盘价、开盘价、最低价、最高价{0}价格判断」",
+"zh-hant": "「蜡烛形态、收盘价、开盘价、最低价、最高价{0}价格判断」"
+},
+"「현명한 투자자」": {
+"de": "„Kluger Investor“",
+"en": "「Smart Investor」",
+"fr": "« Investisseur intelligent »",
+"ja": "「賢い投資家」",
+"vi": "「Nhà đầu tư thông minh」",
+"zh-hans": "「聪明的投资者」",
+"zh-hant": "「聰明的投資者」"
+},
+"『돈, 뜨겁게 사랑하고 차갑게 다루어라』 — 앙드레 코스톨라니": {
+"de": "„Liebe Geld sehr und behandle es kalt“ – Andre Costolani",
+"en": "『Love money hotly and treat it coldly』 — Andre Costolani",
+"fr": "『Aimez l'argent avec ferveur et traitez-le froidement』 — Andre Costolani",
+"ja": "『お金、熱く愛し、冷たく扱う』 — アンドレ・コストラーニ",
+"vi": "『Yêu tiền một cách nóng bỏng và đối xử lạnh lùng với nó』 - Andre Costolani",
+"zh-hans": "『热爱金钱却冷漠对待金钱』——安德烈·科斯托拉尼",
+"zh-hant": "『愛錢卻冷漠對待金錢』—安德烈·科斯托拉尼"
+},
+"『운과 실력의 성공 방정식』 — 마이클 모부신": {
+"de": "„Die Erfolgsgleichung von Glück und Können“ – Michael Maubusin",
+"en": "『The Success Equation of Luck and Skill』 — Michael Maubusin",
+"fr": "『L'équation de réussite entre la chance et la compétence』 — Michael Maubusin",
+"ja": "『運と実力の成功方程式』 — マイケル・モブシン",
+"vi": "『Phương trình thành công của may mắn và kỹ năng』 — Michael Maubusin",
+"zh-hans": "《运气与技巧的成功方程式》——迈克尔·莫布辛",
+"zh-hant": "《運氣與技巧的成功方程式》—麥可‧莫布辛"
+},
+"『현명한 투자자』 — 벤저민 그레이엄": {
+"de": "„Der kluge Investor“ – Benjamin Graham",
+"en": "『The Wise Investor』 — Benjamin Graham",
+"fr": "『L'investisseur avisé』 — Benjamin Graham",
+"ja": "『賢い投資家』 — ベンジャーミン・グラハム",
+"vi": "『Nhà đầu tư khôn ngoan』 — Benjamin Graham",
+"zh-hans": "《明智的投资者》——本杰明·格雷厄姆",
+"zh-hant": "《明智的投資者》—本傑明·格雷厄姆"
+},
+"가권지수": {
+"de": "Aktienindex",
+"en": "stock index",
+"fr": "indice boursier",
+"ja": "加権指数",
+"vi": "chỉ số chứng khoán",
+"zh-hans": "股票指数",
+"zh-hant": "股票指數"
+},
+"가권지수 {0}X 롱": {
+"en": "Stock index {0}X Long",
+"fr": "Indice boursier {0}X Long",
+"ja": "仮権指数{0}Xロング",
+"vi": "Chỉ số chứng khoán {0}X Dài",
+"zh-hans": "股指{0}X多头",
+"zh-hant": "股指{0}X多頭"
+},
+"가권지수 일봉·하락 채널·{0}일선": {
+"en": "Stock index daily peak/decline channel/{0} front line",
+"fr": "Canal de pic/déclin quotidien de l'indice boursier/{0} première ligne",
+"ja": "加権指数一峰・下落チャンネル・{0}一線",
+"vi": "Kênh chỉ số chứng khoán đạt đỉnh/giảm hàng ngày/{0} tuyến đầu",
+"zh-hans": "股指日见顶/下跌通道/{0}一线",
+"zh-hant": "股指日見頂/下跌通道/{0}一線"
+},
+"가치 투자 성장 스토리 {0}-{1}-{2}": {
+"en": "Value Investment Growth Story {0}-{1}-{2}",
+"fr": "Histoire de croissance des investissements de valeur {0}-{1}-{2}",
+"ja": "価値投資成長ストーリー{0}-{1}-{2}",
+"vi": "Câu chuyện tăng trưởng đầu tư giá trị {0}-{1}-{2}",
+"zh-hans": "价值投资成长故事 {0}-{1}-{2}",
+"zh-hant": "價值投資成長故事 {0}-{1}-{2}"
+},
+"가치 투자 성장 스토리 {0}-{1}-{2} 사진": {
+"de": "Value Investment Growth Story {0}-{1}-{2} Fotos",
+"en": "Value Investment Growth Story {0}-{1}-{2} Photos",
+"fr": "Histoire de croissance des investissements de valeur {0}-{1}-{2} Photos",
+"ja": "価値投資成長ストーリー{0}-{1}-{2} 写真",
+"vi": "Câu chuyện tăng trưởng đầu tư giá trị {0}-{1}-{2} Ảnh",
+"zh-hans": "价值投资成长故事{0}-{1}-{2}照片",
+"zh-hant": "價值投資成長故事{0}-{1}-{2}照片"
+},
+"각자의 매매 방식을 꺼내 놓고, 내 매매 습관을 돌아보기": {
+"de": "Bringen Sie Ihre eigenen Handelsmethoden zum Vorschein und schauen Sie auf Ihre Handelsgewohnheiten zurück.",
+"en": "Bring out your own trading methods and look back on your trading habits.",
+"fr": "Faites ressortir vos propres méthodes de trading et revenez sur vos habitudes de trading.",
+"ja": "それぞれの売買方法を取り出して、自分の売買習慣を振り返る",
+"vi": "Đưa ra phương pháp giao dịch của riêng bạn và nhìn lại thói quen giao dịch của bạn.",
+"zh-hans": "拿出自己的交易方法，回顾一下自己的交易习惯。",
+"zh-hant": "拿出自己的交易方法，回顧自己的交易習慣。"
+},
+"감사합니다 유익한 시간이었습니다!": {
+"en": "Thank you, it was a useful time!",
+"fr": "Merci, ce fut un moment utile !",
+"ja": "ありがとうございましたお得な時間でした！",
+"vi": "Cảm ơn bạn, đó là một thời gian hữu ích!",
+"zh-hans": "谢谢，这是一个有用的时间！",
+"zh-hant": "謝謝，這是一個有用的時間！"
+},
+"강의 시작 — 화이트보드 앞에서": {
+"en": "Lecture begins — in front of the whiteboard",
+"fr": "La conférence commence — devant le tableau blanc",
+"ja": "講義開始 - ホワイトボードの前で",
+"vi": "Bài giảng bắt đầu - trước bảng trắng",
+"zh-hans": "讲座开始——白板前",
+"zh-hant": "講座開始——白板前"
+},
+"같은 자리라도 얼마를 싣느냐에 따라 결과가 달라집니다. {0}년간의 주제를 하나의 판단 체계로 묶습니다.": {
+"en": "Even for the same seat, the results will vary depending on how much you pay. {0} Years of topics are grouped into one judgment system.",
+"fr": "Même pour le même siège, les résultats varieront en fonction du montant que vous payez. {0} Les années de sujets sont regroupées dans un seul système de jugement.",
+"ja": "同じ席でもどれくらいを載せるかによって結果が変わります。 {0}年間のテーマを一つの判断体系にまとめます。",
+"vi": "Ngay cả đối với cùng một chỗ ngồi, kết quả sẽ khác nhau tùy thuộc vào số tiền bạn trả. {0} Năm chủ đề được nhóm lại thành một hệ thống đánh giá.",
+"zh-hans": "即使是同一个座位，结果也会根据您支付的费用而有所不同。 {0} 多年的主题被归为一个判断系统。",
+"zh-hant": "即使是同一个座位，结果也会根据您支付的费用而有所不同。 {0} 多年的主题被归为一个判断系统。"
+},
+"같은 주제의 보도·속보": {
+"de": "Berichte und aktuelle Nachrichten zum gleichen Thema",
+"en": "Reports and breaking news on the same topic",
+"fr": "Reportages et actualités sur le même sujet",
+"ja": "同じテーマの報道・速報",
+"vi": "Các bản tin và tin tức nóng hổi cùng chủ đề",
+"zh-hans": "关于同一主题的报道和突发新闻",
+"zh-hant": "關於同一主題的報導和突發新聞"
+},
+"거래대금 가속도·상대강도·{0}일선·신고가 근접을 비교합니다. 수급은 점수에 포함되지 않습니다.": {
+"en": "Compare transaction volume acceleration, relative strength, {0} front line, and proximity to reported price. Supply and demand are not included in the score.",
+"fr": "Comparez l'accélération du volume des transactions, la force relative, la ligne de front {0} et la proximité du prix annoncé. Supply and demand are not included in the score.",
+"ja": "取引代金加速度・相対強度・{0}一線・届出が近接を比較します。需給はスコアに含まれません。",
+"vi": "So sánh khả năng tăng tốc khối lượng giao dịch, cường độ tương đối, {0} tiền tuyến và mức độ gần với giá được báo cáo. Cung và cầu không được tính vào điểm số.",
+"zh-hans": "比较交易量加速、相对强度、{0} 前线以及与报告价格的接近程度。供给和需求不包含在分数中。",
+"zh-hant": "比较交易量加速、相对强度、{0} 前线以及与报告价格的接近程度。供给和需求不包含在分数中。"
+},
+"거래대금순": {
+"de": "Reihenfolge des Transaktionsbetrags",
+"en": "Order of transaction amount",
+"fr": "Ordre du montant de la transaction",
+"ja": "取引代金順",
+"vi": "Thứ tự số tiền giao dịch",
+"zh-hans": "交易金额顺序",
+"zh-hant": "交易金額順序"
+},
+"거래량과 거래대금": {
+"de": "Handelsvolumen und Transaktionsbetrag",
+"en": "Trading volume and transaction amount",
+"fr": "Volume des échanges et montant de la transaction",
+"ja": "取引量と取引高",
+"vi": "Khối lượng giao dịch và số tiền giao dịch",
+"zh-hans": "交易量及交易金额",
+"zh-hant": "交易量及交易金額"
+},
+"경쟁 우위 전략": {
+"de": "Wettbewerbsvorteilsstrategie",
+"en": "competitive advantage strategy",
+"fr": "stratégie d'avantage concurrentiel",
+"ja": "競争優位戦略",
+"vi": "chiến lược lợi thế cạnh tranh",
+"zh-hans": "竞争优势战略",
+"zh-hant": "競爭優勢策略"
+},
+"공모가": {
+"en": "Public offering price",
+"fr": "Prix d'offre publique",
+"ja": "公募",
+"vi": "Giá chào bán ra công chúng",
+"zh-hans": "公开发行价",
+"zh-hant": "公開發行價"
+},
+"공모가 ${0}": {
+"en": "Public offering price ${0}",
+"fr": "Prix de l'offre publique ${0}",
+"ja": "公募 ${0}",
+"vi": "Giá chào bán ra công chúng ${0}",
+"zh-hans": "公开发行价${0}",
+"zh-hant": "公開發行價${0}"
+},
+"관련 종목·지수 등락 · 전일 종가 대비": {
+"de": "Verwandte Aktien/Indexschwankungen/im Vergleich zum Schlusskurs des Vortages",
+"en": "Related stocks/index fluctuations/compared to the previous day’s closing price",
+"fr": "Actions associées/fluctuations de l’indice/par rapport au cours de clôture de la veille",
+"ja": "関連種目・指数登落・前日終値対比",
+"vi": "Cổ phiếu liên quan/biến động chỉ số/so với giá đóng cửa ngày hôm trước",
+"zh-hans": "相关股票/指数波动/与前一交易日收盘价相比",
+"zh-hant": "相關股票/指數波動/與前一交易日收盤價相比"
+},
+"관심": {
+"en": "interest",
+"fr": "intérêt",
+"ja": "興味",
+"vi": "lãi suất",
+"zh-hans": "兴趣",
+"zh-hant": "興趣"
+},
+"광통신·AI 인프라": {
+"de": "Optische Kommunikations- und KI-Infrastruktur",
+"en": "Optical communication and AI infrastructure",
+"fr": "Infrastructure de communication optique et d’IA",
+"ja": "光通信・AIインフラ",
+"vi": "Cơ sở hạ tầng truyền thông quang học và AI",
+"zh-hans": "光通信和人工智能基础设施",
+"zh-hant": "光通訊和人工智慧基礎設施"
+},
+"국가별 등락 비교 · 실제 자금 유출입 집계가 아닙니다": {
+"de": "Vergleich der Schwankungen nach Ländern · Hierbei handelt es sich nicht um eine Bilanz der tatsächlichen Mittelzu- und -abflüsse.",
+"en": "Comparison of fluctuations by country · This is not a tally of actual fund inflows and outflows.",
+"fr": "Comparaison des fluctuations par pays · Il ne s'agit pas d'un décompte des entrées et sorties réelles de fonds.",
+"ja": "国別登落比較・実資金流出入集計ではありません",
+"vi": "So sánh sự biến động theo quốc gia · Đây không phải là số liệu về dòng vốn vào và dòng tiền ra thực tế.",
+"zh-hans": "各国波动比较 · 这不是实际资金流入和流出的统计。",
+"zh-hant": "各國波動比較 · 這不是實際資金流入和流出的統計。"
+},
+"국고채 {0}년 {1}%": {
+"de": "Staatsanleihen {0} Jahre {1} %",
+"en": "Treasury bonds {0} years {1}%",
+"fr": "Bons du Trésor {0} ans {1}%",
+"ja": "国庫債{0}年{1}%",
+"vi": "Trái phiếu kho bạc {0} năm {1}%",
+"zh-hans": "国债 {0} 年 {1}%",
+"zh-hant": "国债 {0} 年 {1}%"
+},
+"국내 보안": {
+"de": "innere Sicherheit",
+"en": "domestic security",
+"fr": "sécurité intérieure",
+"ja": "国内セキュリティ",
+"vi": "an ninh nội địa",
+"zh-hans": "国内安全",
+"zh-hant": "國內安全"
+},
+"글로벌 섹터 흐름": {
+"de": "Globale Branchentrends",
+"en": "Global sector trends",
+"fr": "Tendances sectorielles mondiales",
+"ja": "グローバルセクタフロー",
+"vi": "Xu hướng ngành toàn cầu",
+"zh-hans": "全球行业趋势",
+"zh-hant": "全球產業趨勢"
+},
+"글로벌 증시 · {0}년차 주제 심화 순환": {
+"en": "Global stock market · {0} year theme in-depth circulation",
+"fr": "Marché boursier mondial · {0} année thème circulation approfondie",
+"ja": "グローバル株式・{0}年次テーマの深化循環",
+"vi": "Thị trường chứng khoán toàn cầu · {0} chủ đề năm lưu hành chuyên sâu"
+},
+"금": {
+"de": "Gold",
+"en": "gold",
+"fr": "or",
+"ja": "金",
+"vi": "vàng",
+"zh-hans": "黄金",
+"zh-hant": "黃金"
+},
+"금·은·동 비중 조절": {
+"de": "Anpassen des Anteils von Gold, Silber und Kupfer",
+"en": "Adjusting the proportion of gold, silver, and copper",
+"fr": "Ajuster la proportion d’or, d’argent et de cuivre",
+"ja": "金・銀・銅比重調整",
+"vi": "Điều chỉnh tỷ lệ vàng, bạc, đồng",
+"zh-hans": "调整金、银、铜的比例",
+"zh-hant": "調整金、銀、銅的比例"
+},
+"금리차가 양수로 돌아선 뒤 {0}거래일 동안 양수를 유지한 시작점입니다. 같은 해 {1}월 연준은 기준금리를 인하했습니다.": {
+"en": "This is the starting point where the interest rate difference turns positive and remains positive for {0} trading days. In January {1} of the same year, the Federal Reserve lowered its benchmark interest rate.",
+"fr": "C'est le point de départ où la différence de taux d'intérêt devient positive et reste positive pendant {0} jours de bourse. En janvier {1} de la même année, la Réserve fédérale a abaissé son taux d’intérêt de référence.",
+"ja": "金利差が正数に戻った後、{0}取引日の間に正数を維持した開始点です。同年{1}月の連盟は基準金利を引き下げました。",
+"vi": "Đây là điểm khởi đầu khi chênh lệch lãi suất chuyển sang dương và duy trì ở mức dương trong {0} ngày giao dịch. Vào tháng 1 {1} cùng năm, Cục Dự trữ Liên bang đã hạ lãi suất cơ bản.",
+"zh-hans": "这是利差转正的起点，并在 {0} 个交易日内保持正值。同年1月{1}，美联储下调基准利率。",
+"zh-hant": "这是利差转正的起点，并在 {0} 个交易日内保持正值。同年1月{1}，聯準會下調基準利率。"
+},
+"기가디바이스 (상하이·위안)": {
+"en": "Giga Device (Shanghai/Yuan)",
+"fr": "Appareil Giga (Shanghai/Yuan)",
+"ja": "ギガデバイス（上海・元）",
+"vi": "Thiết bị Giga (Thượng Hải/Nhân dân tệ)",
+"zh-hans": "兆易创新（上海/元）",
+"zh-hant": "兆易創新（上海/元）"
+},
+"기가디바이스 (상하이·위안) 일봉·하락 채널·{0}일선": {
+"de": "Giga Device (Shanghai/Yuan) Täglich/Decline Channel/{0} Frontline",
+"en": "Giga Device (Shanghai/Yuan) Daily/Decline Channel/{0} Frontline",
+"fr": "Giga Device (Shanghai/Yuan) Quotidien/Decline Channel/{0} Frontline",
+"ja": "ギガデバイス（上海・慰安）一峰・下落チャンネル・{0}一線",
+"vi": "Thiết bị Giga (Thượng Hải/Nhân dân tệ) Kênh hàng ngày/Từ chối/{0} Tuyến đầu",
+"zh-hans": "兆易创新(上海/元) 每日/下跌通道/{0}前线",
+"zh-hant": "兆易創新(上海/元) 每日/下跌通道/{0}前線"
+},
+"기관 추정": {
+"de": "Institutionelle Schätzungen",
+"en": "Institutional estimates",
+"fr": "Estimations institutionnelles",
+"ja": "機関の推定",
+"vi": "Ước tính thể chế",
+"zh-hans": "机构估计",
+"zh-hant": "機構估計"
+},
+"기대투자": {
+"de": "erwartete Investition",
+"en": "expected investment",
+"fr": "investissement attendu",
+"ja": "期待投資",
+"vi": "đầu tư dự kiến",
+"zh-hans": "预期投资",
+"zh-hant": "預期投資"
+},
+"기대하거나 예측하지 말고, 확인하면서 대응합시다. 계좌 관리가 생명입니다.": {
+"en": "Let’s not expect or predict, but check and respond. Account management is life.",
+"fr": "N’attendons pas et ne prédisons pas, mais vérifions et réagissons. La gestion des comptes, c'est la vie.",
+"ja": "期待したり予測しないで、確認しながら対応しましょう。口座管理が命です。",
+"vi": "Chúng ta đừng kỳ vọng hay dự đoán mà hãy kiểm tra và phản hồi. Quản lý tài khoản là cuộc sống.",
+"zh-hans": "我们不要期待或预测，而是检查和响应。账户管理就是生命。",
+"zh-hant": "我們不要期待或預測，而是檢查和回應。帳戶管理就是生命。"
+},
+"기준 주간 종가": {
+"de": "Basis-Wochenschlusskurs",
+"en": "Base weekly closing price",
+"fr": "Cours de clôture hebdomadaire de base",
+"ja": "基準週間終値",
+"vi": "Giá đóng cửa hàng tuần cơ sở",
+"zh-hans": "基本每周收盘价",
+"zh-hant": "基本每週收盤價"
+},
+"나스닥{0} 선물 일봉·하락 채널·{1}일선": {
+"de": "Nasdaq{0} Futures-Tages-/Rückgangskanal·{1}Frontline",
+"en": "Nasdaq{0} Futures daily/decline channel·{1}Front line",
+"fr": "Nasdaq{0} Canal quotidien/déclin des contrats à terme·{1}Ligne de front",
+"ja": "ナスダック{0}プレゼント一峰・下落チャンネル・{1}一選",
+"vi": "Nasdaq{0} Kênh tương lai hàng ngày/giảm giá·{1}Tiền tuyến",
+"zh-hans": "纳斯达克{0}期货日线/下跌通道·{1}一线",
+"zh-hant": "納斯達克{0}期貨日線/下跌通道·{1}一線"
+},
+"나의 매매 방식과 관점 공유": {
+"de": "Ich teile meine Handelsmethode und Perspektive",
+"en": "Sharing my trading method and perspective",
+"fr": "Partager ma méthode de trading et ma perspective",
+"ja": "私の売買方法と視点を共有する",
+"vi": "Chia sẻ phương pháp và quan điểm giao dịch của tôi",
+"zh-hans": "分享我的交易方法和观点",
+"zh-hant": "分享我的交易方法和觀點"
+},
+"나의 매매 방식과 관점 공유 현장 사진": {
+"de": "Ich teile meine Handelsmethode und Perspektive. Fotos von der Szene",
+"en": "Sharing my trading method and perspective Photos from the scene",
+"fr": "Partager ma méthode de trading et ma perspective Photos de la scène",
+"ja": "私の売買方法と視点共有シーンの写真",
+"vi": "Chia sẻ phương pháp và quan điểm giao dịch của tôi Ảnh từ hiện trường",
+"zh-hans": "分享我的交易方法和观点 现场照片",
+"zh-hant": "分享我的交易方法和觀點 現場照片"
+},
+"난야 PCB": {
+"de": "Nanya-Leiterplatte",
+"en": "Nanya PCB",
+"fr": "Nanya PCB",
+"ja": "南野PCB",
+"vi": "PCB Nanya",
+"zh-hans": "南亚电路板",
+"zh-hant": "南亞電路板"
+},
+"난야 PCB 일봉·하락 채널·{0}일선": {
+"de": "Nanya PCB täglich/Decline Channel/{0} Frontline",
+"en": "Nanya PCB daily/decline channel/{0} front line",
+"fr": "Nanya PCB quotidien/canal de déclin/{0} première ligne",
+"ja": "南野PCB一峰・下落チャンネル・{0}一線",
+"vi": "Nanya PCB hàng ngày/kênh suy giảm/{0} tuyến đầu",
+"zh-hans": "南亚PCB日线/下跌通道/{0}前线",
+"zh-hant": "南亞PCB日線/下跌通道/{0}前線"
+},
+"난야테크놀로지": {
+"de": "Nanya-Technologie",
+"en": "Nanya Technology",
+"fr": "Technologie Nanya",
+"ja": "南屋テクノロジー",
+"vi": "Công nghệ Nanya",
+"zh-hans": "南亚科技",
+"zh-hant": "南亞科技"
+},
+"난야테크놀로지 일봉·하락 채널·{0}일선": {
+"de": "Nanya Technology Daily/Decline Channel/{0} Frontline",
+"en": "Nanya Technology Daily/Decline Channel/{0} Frontline",
+"fr": "Nanya Technology Daily/Decline Channel/{0} Frontline",
+"ja": "南屋技術一峰・下落チャンネル・{0}一線",
+"vi": "Công nghệ Nanya hàng ngày/Kênh từ chối/{0} Tuyến đầu",
+"zh-hans": "南亚科技日报/拒绝频道/{0}前线",
+"zh-hant": "南亞科技日報/拒絕頻道/{0}前線"
+},
+"눌러서 정렬": {
+"de": "Zum Sortieren drücken",
+"en": "press to sort",
+"fr": "appuyer pour trier",
+"ja": "押してソート",
+"vi": "nhấn để sắp xếp",
+"zh-hans": "按排序",
+"zh-hant": "按排序"
+},
+"눌림목 이해": {
+"de": "Druckpunkte verstehen",
+"en": "Understanding pressure points",
+"fr": "Comprendre les points de pression",
+"ja": "押さえの理解",
+"vi": "Hiểu các điểm áp lực",
+"zh-hans": "了解压力点",
+"zh-hant": "了解壓力點"
+},
+"눌림목으로 자리를 찾고, 거래량과 거래대금으로 검증하고, 호가창으로 쪼개 보고, 남는 흔적으로 세력의 움직임을 읽습니다.": {
+"de": "Finden Sie die Position mithilfe der Presse, überprüfen Sie sie anhand des Handelsvolumens und des Transaktionsbetrags, teilen Sie sie mithilfe des Kursfensters auf und lesen Sie die Machtbewegung anhand der hinterlassenen Spuren ab.",
+"en": "Find the position using the press, verify with the trading volume and transaction amount, split it with the quote window, and read the movement of power through the traces left behind.",
+"fr": "Trouvez la position à l'aide de la presse, vérifiez le volume des transactions et le montant de la transaction, divisez-la avec la fenêtre de cotation et lisez le mouvement du pouvoir à travers les traces laissées.",
+"ja": "押え目で席を探し、取引量と取引代金で検証し、胡昧窓で割って見て、残る痕跡で勢力の動きを読みます。",
+"vi": "Tìm vị trí bằng cách sử dụng báo chí, xác minh khối lượng giao dịch và số lượng giao dịch, phân chia nó bằng cửa sổ báo giá và đọc sự chuyển động của quyền lực thông qua các dấu vết để lại.",
+"zh-hans": "使用压力机找到仓位，验证交易量和交易金额，将其与报价窗口分开，并通过留下的痕迹读取力量的动向。",
+"zh-hant": "使用壓力機找到部位，驗證交易量和交易金額，將其與報價視窗分開，並透過留下的痕跡讀取力量的動向。"
+},
+"니케이{0}": {
+"de": "Nikkei{0}",
+"en": "Nikkei{0}",
+"fr": "Nikkei{0}",
+"ja": "日経{0}",
+"vi": "Nikkei{0}",
+"zh-hans": "日经指数{0}",
+"zh-hant": "日經指數{0}"
+},
+"니케이{0} 일봉·하락 채널·{1}일선": {
+"de": "Nikkei{0} Daily/Decline-Kanal·{1} Frontlinie",
+"en": "Nikkei{0} Daily/Decline channel·{1} Front line",
+"fr": "Nikkei{0} Chaîne Daily/Decline·{1} Ligne de front",
+"ja": "日経{0}一峰・下落チャンネル・{1}一線",
+"vi": "Nikkei{0} Kênh hàng ngày/Từ chối·{1} Tuyến đầu",
+"zh-hans": "日经指数{0}日线/下跌通道·{1}前线",
+"zh-hant": "日經指數{0}日線/下跌通道·{1}前線"
+},
+"닛케이 지수 인버스 {0}X": {
+"de": "Nikkei Index Inverse {0}X",
+"en": "Nikkei Index Inverse {0}X",
+"fr": "Indice Nikkei Inverse {0}X",
+"ja": "日経指数インバース{0}X",
+"vi": "Chỉ số Nikkei nghịch đảo {0}X",
+"zh-hans": "日经指数反转 {0}X",
+"zh-hant": "日經指數反轉 {0}X"
+},
+"다각화된통신서비스": {
+"en": "Diversified communication services",
+"fr": "Diversified communication services",
+"ja": "多様化された通信サービス",
+"vi": "Dịch vụ truyền thông đa dạng",
+"zh-hans": "多元化通讯服务",
+"zh-hant": "多元化通讯服务"
+},
+"다이요유덴 일봉·하락 채널·{0}일선": {
+"de": "Taiyoyuden täglicher Spitzen-/Rückgangskanal/{0} Frontlinie",
+"en": "Taiyoyuden daily peak/decline channel/{0} front line",
+"fr": "Canal de pointe/déclin quotidien de Taiyoyuden/{0} ligne de front",
+"ja": "ダイヨユデン一峰・下落チャンネル・{0}一線",
+"vi": "Kênh đỉnh/suy thoái hàng ngày của Taiyoyuden/{0} tuyến đầu",
+"zh-hans": "太阳诱电每日峰值/下降通道/{0}前线",
+"zh-hant": "太陽誘電每日高峰/下降通道/{0}前線"
+},
+"단톡방에 공유했던 이날의 스터디 안내입니다.": {
+"en": "This is today’s study guide shared in the group chat room.",
+"fr": "Ceci est le guide d’étude d’aujourd’hui partagé dans la salle de discussion de groupe.",
+"ja": "ダントクバンに共有したこの日のスタディ案内です。",
+"vi": "Đây là hướng dẫn học tập ngày hôm nay được chia sẻ trong phòng trò chuyện nhóm.",
+"zh-hans": "这是今天群里分享的学习攻略。",
+"zh-hant": "這是今天群組分享的學習攻略。"
+},
+"당일 확정 · {0}/{1}종목": {
+"en": "Confirmed on the day · {0}/{1} items",
+"fr": "Confirmé le jour · {0}/{1} articles",
+"ja": "当日確定・{0}/{1}種目",
+"vi": "Đã xác nhận trong ngày · {0}/{1} mục",
+"zh-hans": "当天已确认 · {0}/{1} 件",
+"zh-hant": "當天已確認 · {0}/{1} 件"
+},
+"대만 · 가권지수": {
+"de": "Taiwan · Leistungsindex",
+"en": "Taiwan · Power Index",
+"fr": "Taïwan · Indice de puissance",
+"ja": "台湾・家権指数",
+"vi": "Đài Loan · Chỉ số quyền lực",
+"zh-hans": "台湾·电力指数",
+"zh-hant": "台灣·電力指數"
+},
+"대비": {
+"en": "contrast",
+"fr": "contraste",
+"ja": "コントラスト",
+"vi": "độ tương phản",
+"zh-hans": "对比",
+"zh-hant": "對比"
+},
+"대표 지수": {
+"de": "repräsentativer Index",
+"en": "representative index",
+"fr": "indice représentatif",
+"ja": "代表指数",
+"vi": "chỉ số đại diện",
+"zh-hans": "代表指数",
+"zh-hant": "代表指數"
+},
+"독일 · DAX": {
+"de": "Deutschland DAX",
+"en": "Germany DAX",
+"fr": "Allemagne DAX",
+"ja": "ドイツ・DAX",
+"vi": "Đức DAX",
+"zh-hans": "德国DAX指数",
+"zh-hant": "德國DAX指數"
+},
+"돈 + 심리 = 트렌드 — 중기 주가는 경제지표보다 돈(금리·유동성)과 심리가 만들고, 그중에서도 돈이 더 지배적입니다.": {
+"en": "Money + Psychology = Trend — Mid-term stock prices are determined by money (interest rates, liquidity) and psychology rather than economic indicators, and among them, money is more dominant.",
+"fr": "Argent + Psychologie = Tendance — Les cours boursiers à moyen terme sont déterminés par l’argent (taux d’intérêt, liquidité) et par la psychologie plutôt que par des indicateurs économiques, et parmi eux, l’argent est plus dominant.",
+"ja": "お金+心理=トレンド - 中期株価は経済指標よりもお金（金利・流動性）と心理が作り、その中でもお金がより支配的です。",
+"vi": "Tiền + Tâm lý = Xu hướng - Giá cổ phiếu trung hạn được xác định bởi tiền (lãi suất, tính thanh khoản) và tâm lý hơn là các chỉ số kinh tế, và trong số đó, tiền chiếm ưu thế hơn.",
+"zh-hans": "金钱+心理=趋势——中期股价是由金钱（利率、流动性）和心理决定的，而不是经济指标，而其中，金钱更占主导地位。",
+"zh-hant": "金錢+心理=趨勢－中期股價是由金錢（利率、流動性）和心理學決定的，而不是經濟指標，而其中，金錢更占主導地位。"
+},
+"돈, 뜨겁게 사랑하고 차갑게 다루어라": {
+"de": "Geld, liebe es heiß und behandle es kalt.",
+"en": "Money, love it hotly and treat it coldly.",
+"fr": "L’argent, aimez-le chaleureusement et traitez-le froidement.",
+"ja": "お金、熱く愛し、冷たく扱う",
+"vi": "Tiền bạc, yêu nóng bỏng và đối xử lạnh lùng.",
+"zh-hans": "金钱，对它爱得热烈，对待它冷淡。",
+"zh-hant": "金錢，對它愛得熱烈，對待它冷淡。"
+},
+"돈, 뜨겁게 사랑하고 차갑게 다루어라 현장 사진": {
+"de": "Geld, liebe es heiß und behandle es kalt. Foto vom Tatort.",
+"en": "Money, love it hotly and treat it coldly. Photo from the scene.",
+"fr": "L’argent, aimez-le chaleureusement et traitez-le froidement. Photo de la scène.",
+"ja": "お金、熱く愛し、冷たく扱うシーンの写真",
+"vi": "Tiền bạc, yêu nóng bỏng và đối xử lạnh lùng. Ảnh từ hiện trường.",
+"zh-hans": "金钱，对它爱得热烈，对待它冷淡。现场照片。",
+"zh-hant": "金錢，對它愛得熱烈，對待它冷淡。現場照片。"
+},
+"돌파 뒤 고점(새 저항) ${0}": {
+"de": "Hoch nach Ausbruch (neuer Widerstand) ${0}",
+"en": "High after breakout (new resistance) ${0}",
+"fr": "Plus haut après cassure (nouvelle résistance) ${0}",
+"ja": "突破後高点（新しい抵抗） ${0}",
+"vi": "Mức cao sau khi đột phá (mức kháng cự mới) ${0}",
+"zh-hans": "突破后高点（新阻力）${0}",
+"zh-hant": "突破後高點（新阻力）${0}"
+},
+"돌파 뒤 고점(새 저항) NT${0}": {
+"de": "Hoch nach Ausbruch (neuer Widerstand) NT${0}",
+"en": "High after breakout (new resistance) NT${0}",
+"fr": "Haut après cassure (nouvelle résistance) NT${0}",
+"ja": "突破後高点(新抵抗) NT${0}",
+"vi": "Cao sau khi đột phá (mức kháng cự mới) NT${0}",
+"zh-hans": "突破后高位(新阻力) NT${0}",
+"zh-hant": "突破後高位(新阻力) NT${0}"
+},
+"돌파 뒤 고점(새 저항) {0} pt": {
+"de": "Hoch nach Ausbruch (neuer Widerstand) {0} Pkt",
+"en": "High after breakout (new resistance) {0} pt",
+"fr": "Haut après cassure (nouvelle résistance) {0} pt",
+"ja": "突破後高点（新しい抵抗） {0} pt",
+"vi": "Cao sau khi đột phá (mức kháng cự mới) {0} pt",
+"zh-hans": "突破后高位（新阻力）{0} pt",
+"zh-hant": "突破後高點（新阻力）{0} pt"
+},
+"돌파 뒤 고점(새 저항) ¥{0}": {
+"de": "Hoch nach Ausbruch (neuer Widerstand) ¥{0}",
+"en": "High after breakout (new resistance) ¥{0}",
+"fr": "Haut après cassure (nouvelle résistance) ¥{0}",
+"ja": "突破後高点（新しい抵抗） ¥{0}",
+"vi": "Cao sau khi đột phá (mức kháng cự mới) ¥{0}",
+"zh-hans": "突破后高位（新阻力） ¥{0}",
+"zh-hant": "突破後高點（新阻力） ¥{0}"
+},
+"돌파 뒤 고점(새 저항) ₩{0}": {
+"de": "Hoch nach Ausbruch (neuer Widerstand) ₩{0}",
+"en": "High after breakout (new resistance) ₩{0}",
+"fr": "Élevé après cassure (nouvelle résistance) ₩{0}",
+"vi": "Cao sau khi đột phá (mức kháng cự mới) ₩{0}",
+"zh-hans": "突破后高位（新阻力）₩{0}",
+"zh-hant": "突破後高位（新阻力）₩{0}"
+},
+"돌파한 상단 → 지지 ${0}": {
+"de": "Durchbruch oben → Unterstützung ${0}",
+"en": "Breakthrough top → support ${0}",
+"fr": "Sommet révolutionnaire → support ${0}",
+"ja": "突破した上→支持 ${0}",
+"vi": "Đỉnh đột phá → hỗ trợ ${0}",
+"zh-hans": "突破顶部→支撑${0}",
+"zh-hant": "突破頂部→支撐${0}"
+},
+"돌파한 상단 → 지지 NT${0}": {
+"de": "Durchbruch oben → NT${0} unterstützen",
+"en": "Breakthrough top → support NT${0}",
+"fr": "Haut de page révolutionnaire → prise en charge de NT${0}",
+"ja": "突破した上部→支持NT${0}",
+"vi": "Đỉnh đột phá → hỗ trợ NT${0}",
+"zh-hans": "突破顶→支持新台币{0}",
+"zh-hant": "突破頂→支援新台幣{0}"
+},
+"돌파한 상단 → 지지 {0} pt": {
+"de": "Durchbruch oben → Unterstützung {0} pt",
+"en": "Breakthrough top → support {0} pt",
+"fr": "Haut de percée → support {0} pt",
+"ja": "突破した上部→支持{0} pt",
+"vi": "Đỉnh đột phá → hỗ trợ {0} pt",
+"zh-hans": "突破顶部 → 支持 {0} pt",
+"zh-hant": "突破頂部 → 支援 {0} pt"
+},
+"돌파한 상단 → 지지 ¥{0}": {
+"de": "Durchbruch oben → Unterstützung ¥{0}",
+"en": "Breakthrough top → support ¥{0}",
+"fr": "Haut révolutionnaire → support ¥{0}",
+"ja": "突破した上部→支持¥{0}",
+"vi": "Đỉnh đột phá → hỗ trợ ¥{0}",
+"zh-hans": "突破顶部 → 支持 ¥{0}",
+"zh-hant": "突破頂部 → 支援 ¥{0}"
+},
+"돌파한 상단 → 지지 ₩{0}": {
+"de": "Durchbruch oben → Unterstützung ₩{0}",
+"en": "Breakthrough top → support ₩{0}",
+"fr": "Haut révolutionnaire → support ₩{0}",
+"ja": "突破した上部→支持 ￥{0}",
+"vi": "Đỉnh đột phá → hỗ trợ ₩{0}",
+"zh-hans": "突破顶部→支撑₩{0}",
+"zh-hant": "突破頂部→支撐₩{0}"
+},
+"등락": {
+"de": "steigt und fällt",
+"en": "rises and falls",
+"fr": "monte et descend",
+"ja": "登る",
+"vi": "tăng và giảm",
+"zh-hans": "上升和下降",
+"zh-hant": "上升和下降"
+},
+"등락률순 ▼": {
+"de": "In der Reihenfolge der Anstiegs- und Abfallrate ▼",
+"en": "In order of rise and fall rate ▼",
+"fr": "Par ordre de montée et de descente ▼",
+"ja": "登落率順▼",
+"vi": "Theo thứ tự tăng giảm tỷ lệ ▼",
+"zh-hans": "按升幅和降幅排列▼",
+"zh-hant": "按升幅和降幅排列▼"
+},
+"램리서치": {
+"de": "Lam-Forschung",
+"en": "Lam Research",
+"fr": "Recherche Lam",
+"ja": "ラムリサーチ",
+"vi": "Lâm Nghiên cứu",
+"zh-hans": "泛林研究",
+"zh-hant": "泛林研究"
+},
+"램리서치 일봉·하락 채널·{0}일선": {
+"de": "Lam Research Daily/Decline Channel/{0} Front Line",
+"en": "Lam Research Daily/Decline Channel/{0} Front Line",
+"fr": "Lam Research Daily/Decline Channel/{0} Front Line",
+"ja": "ラムリサーチ一峰・下落チャンネル・{0}一線",
+"vi": "Lam Research Daily/Từ chối kênh/{0} Tiền tuyến",
+"zh-hans": "Lam Research Daily/Decline Channel/{0}前线",
+"zh-hant": "Lam Research Daily/Decline Channel/{0}前線"
+},
+"로이터 · ✔ 복수 출처": {
+"en": "Reuters · ✔ Multiple sources",
+"fr": "Reuters · ✔ Sources multiples",
+"ja": "ロイター・✔複数のソース",
+"vi": "Reuters · ✔ Nhiều nguồn",
+"zh-hans": "路透社 · ✔ 多个来源",
+"zh-hant": "路透社 · ✔ 多個來源"
+},
+"롱과 숏": {
+"de": "lang und kurz",
+"en": "long and short",
+"fr": "long et court",
+"ja": "ロングとショート",
+"vi": "dài và ngắn",
+"zh-hans": "长和短",
+"zh-hant": "長和短"
+},
+"루멘텀": {
+"de": "Lumentum",
+"en": "Lumentum",
+"fr": "Lumentum",
+"ja": "ルーメンタム",
+"vi": "Lumentum",
+"zh-hans": "内腔",
+"zh-hant": "內腔"
+},
+"루멘텀 일봉·하락 채널·{0}일선": {
+"de": "Lumentum täglich/Abnahmekanal/{0} Frontlinie",
+"en": "Lumentum daily/decline channel/{0} front line",
+"fr": "Lumentum quotidien/canal de déclin/{0} ligne de front",
+"ja": "ルーメンタム一峰・下落チャンネル・{0}一線",
+"vi": "Lumentum hàng ngày/kênh suy giảm/{0} tiền tuyến",
+"zh-hans": "Lumentum 日线/下跌通道/{0}前线",
+"zh-hant": "Lumentum 日線/下跌通道/{0}前線"
+},
+"마감 —": {
+"en": "Deadline —",
+"fr": "Date limite —",
+"ja": "締め切り",
+"vi": "Hạn chót —",
+"zh-hans": "截止日期——",
+"zh-hant": "截止日期——"
+},
+"마라톤 투자 철학": {
+"de": "Marathon-Investitionsphilosophie",
+"en": "Marathon Investment Philosophy",
+"fr": "Philosophie d’investissement Marathon",
+"ja": "マラソン投資哲学",
+"vi": "Triết lý đầu tư Marathon",
+"zh-hans": "马拉松投资理念",
+"zh-hant": "馬拉松投資理念"
+},
+"마무리 한 줄": {
+"en": "one closing line",
+"fr": "une ligne de clôture",
+"ja": "仕上げ1行",
+"vi": "một dòng kết thúc",
+"zh-hans": "一条结束线",
+"zh-hant": "一條結束線"
+},
+"마벨 일봉·하락 채널·{0}일선": {
+"de": "Marvell Daily/Decline Channel/{0} Frontline",
+"en": "Marvell Daily/Decline Channel/{0} Frontline",
+"fr": "Marvell Daily/Decline Channel/{0} Première ligne",
+"ja": "マーベル一峰・下落チャンネル・{0}一線",
+"vi": "Marvell Daily/Kênh từ chối/{0} Tuyến đầu",
+"zh-hans": "Marvell 日报/拒绝频道/{0} 前线",
+"zh-hant": "Marvell 日報/拒絕頻道/{0} 前線"
+},
+"마이크론 일봉·하락 채널·{0}일선": {
+"de": "Micron-Tages-Chart/Abwärtskanal/{0}-Frontlinie",
+"en": "Micron daily chart/decline channel/{0} front line",
+"fr": "Graphique journalier Micron/canal de baisse/{0} première ligne",
+"ja": "ミクロン一峰・下落チャンネル・{0}一線",
+"vi": "Biểu đồ hàng ngày micron/kênh suy giảm/{0} đường phía trước",
+"zh-hans": "美光日线图/下降通道/{0}一线",
+"zh-hant": "美光日線圖/下降通道/{0}一線"
+},
+"마이클 모부신": {
+"de": "Michael Maubusin",
+"en": "Michael Maubusin",
+"fr": "Michel Maubusin",
+"ja": "マイケル・モブシン",
+"vi": "Michael Maubusin",
+"zh-hans": "迈克尔·莫布辛",
+"zh-hant": "邁克爾·莫布辛"
+},
+"마이클 모부신·앨프리드 래퍼포트": {
+"de": "Michael Maubusin und Alfred Rappaport",
+"en": "Michael Maubusin and Alfred Rappaport",
+"fr": "Michael Maubusin et Alfred Rappaport",
+"ja": "マイケル母父神・アルフリードラッパーポート",
+"vi": "Michael Maubusin và Alfred Rappaport",
+"zh-hans": "迈克尔·莫布辛和阿尔弗雷德·拉帕波特",
+"zh-hant": "邁克爾·莫布辛和阿爾弗雷德·拉帕波特"
+},
+"마지막 기록 {0}/{1} {2} KST · Yahoo Finance": {
+"de": "Letzter Datensatz {0}/{1} {2} KST · Yahoo Finance",
+"en": "Last record {0}/{1} {2} KST · Yahoo Finance",
+"fr": "Dernier enregistrement {0}/{1} {2} KST · Yahoo Finance",
+"ja": "最終記録 {0}/{1} {2} KST・Yahoo Finance",
+"vi": "Bản ghi cuối cùng {0}/{1} {2} KST · Yahoo Finance",
+"zh-hans": "最后记录 {0}/{1} {2} KST · 雅虎财经",
+"zh-hant": "最後記錄 {0}/{1} {2} KST · 雅虎財經"
+},
+"머니 사이언스": {
+"de": "Geldwissenschaft",
+"en": "money science",
+"fr": "science de l'argent",
+"ja": "マネーサイエンス",
+"vi": "khoa học tiền bạc",
+"zh-hans": "金钱科学",
+"zh-hant": "金錢科學"
+},
+"메모리 · YMTC(창장춘추)는 비상장": {
+"de": "Erinnerung · YMTC (Changjiang Spring Autumn) ist nicht gelistet",
+"en": "Memory · YMTC (Changjiang Spring Autumn) is unlisted",
+"fr": "Mémoire · YMTC (Changjiang Spring Autumn) n'est pas répertorié",
+"ja": "メモリ・YMTC(創長春秋)は非上場",
+"vi": "Ký ức · YMTC (Thu Xuân Trường Giang) chưa niêm yết",
+"zh-hans": "内存·YMTC（长江春秋）未上市",
+"zh-hant": "內存·YMTC（長江春秋）未上市"
+},
+"메모리·스토리지": {
+"de": "Speicher/Speicher",
+"en": "Memory/Storage",
+"fr": "Mémoire/Stockage",
+"ja": "メモリ・ストレージ",
+"vi": "Bộ nhớ/Bộ nhớ",
+"zh-hans": "内存/存储",
+"zh-hant": "內存/存儲"
+},
+"무라타제작소 일봉·하락 채널·{0}일선": {
+"de": "Murata Works Daily/Decline Channel/{0} Frontline",
+"en": "Murata Works Daily/Decline Channel/{0} Frontline",
+"fr": "Murata travaille quotidiennement/Decline Channel/{0} Frontline",
+"ja": "村田製作所一峰・下落チャンネル・{0}一線",
+"vi": "Murata Works Daily/Kênh từ chối/{0} Tuyến đầu",
+"zh-hans": "村田制作所日报/拒绝频道/{0}前线",
+"zh-hant": "村田製作所日報/拒絕頻道/{0}前線"
+},
+"물타기와 공포 매수는 다르다 — 물린 종목에 계속 붓는 것과, 현금을 지키다가 국면이 바뀌는 자리에서 새로 들어가는 것은 전혀 다른 매매입니다.": {
+"en": "There is a difference between diving and panic buying. Continuing to pour money into a stock that has been popular is a completely different trade than holding on to cash and then making a new purchase when the situation changes.",
+"fr": "Il y a une différence entre plonger et acheter en panique. Continuer à investir de l’argent dans une action qui a été populaire est une opération complètement différente que de conserver des liquidités et de procéder ensuite à un nouvel achat lorsque la situation change.",
+"ja": "水の乗り物と恐怖の枚数は異なります - 噛まれた銘柄に注ぎ続けるのと、現金を守り、局面が変わる場所で新たに入るのはまったく異なる売買です。",
+"vi": "Có sự khác biệt giữa việc lặn lội và mua sắm hoảng loạn. Tiếp tục đổ tiền vào một cổ phiếu đã phổ biến là một giao dịch hoàn toàn khác so với việc giữ tiền mặt và sau đó mua hàng mới khi tình hình thay đổi.",
+"zh-hans": "跳水和恐慌性抢购是有区别的。继续将资金投入一直受欢迎的股票与持有现金然后在情况发生变化时重新购买是完全不同的交易。",
+"zh-hant": "跳水和恐慌性搶購是有差別的。繼續將資金投入一直受歡迎的股票與持有現金然後在情況發生變化時重新購買是完全不同的交易。"
+},
+"미 국채 종가": {
+"de": "Schlusskurs des US-Finanzministeriums",
+"en": "US Treasury closing price",
+"fr": "Cours de clôture du Trésor américain",
+"ja": "米国国債終値",
+"vi": "Giá đóng cửa của Kho bạc Hoa Kỳ",
+"zh-hans": "美国国债收盘价",
+"zh-hant": "美國國債收盤價"
+},
+"미 재무부·EIA·BLS·한국은행 원자료": {
+"de": "Rohdaten vom US-Finanzministerium, EIA, BLS, Bank of Korea",
+"en": "Raw data from U.S. Treasury, EIA, BLS, Bank of Korea",
+"fr": "Données brutes du Trésor américain, de l'EIA, du BLS et de la Banque de Corée",
+"ja": "米財務省・EIA・BLS・韓国銀行原料",
+"vi": "Dữ liệu thô từ Kho bạc Hoa Kỳ, EIA, BLS, Ngân hàng Hàn Quốc",
+"zh-hans": "原始数据来自美国财政部、EIA、BLS、韩国银行",
+"zh-hant": "原始資料來自美國財政部、EIA、BLS、韓國銀行"
+},
+"미국 {0}월 미시간대 소비심리지수 예비치": {
+"en": "Preliminary data on the University of Michigan consumer sentiment index for March in the United States {0}",
+"fr": "Données préliminaires sur l'indice de confiance des consommateurs de l'Université du Michigan pour mars aux États-Unis {0}",
+"ja": "米国{0}月ミシガン大学消費心理指数予備値",
+"vi": "Dữ liệu sơ bộ về chỉ số tâm lý người tiêu dùng của Đại học Michigan trong tháng 3 tại Hoa Kỳ {0}",
+"zh-hans": "美国3月密歇根大学消费者信心指数初步数据{0}",
+"zh-hant": "美国3月密歇根大学消费者信心指数初步数据{0}"
+},
+"미국 국채 {0}년−{1}년 금리차": {
+"en": "U.S. Treasury yield difference between {0} years−{1} years",
+"fr": "Différence de rendement du Trésor américain entre {0} ans et {1} ans",
+"ja": "米国国債{0}年−{1}年金利差",
+"vi": "Chênh lệch lãi suất Kho bạc Hoa Kỳ giữa {0} năm−{1} năm",
+"zh-hans": "{0} 年−{1} 年之间的美国国债收益率差异",
+"zh-hant": "{0} 年−{1} 年之間的美國公債殖利率差異"
+},
+"미국 국채 {0}년−{1}년 금리차, 나스닥 종합, S&P {2} 장기 일별 비교": {
+"en": "U.S. Treasury {0} year−{1} year interest rate difference, NASDAQ composite, S&P {2} long-term daily comparison",
+"fr": "Différence de taux d'intérêt du Trésor américain de {0} an à {1} an, composite NASDAQ, comparaison quotidienne à long terme du S&P {2}",
+"ja": "米国国債{0}年−{1}年金利車、ナスダック総合、S&P{2}長期日別比較",
+"vi": "Kho bạc Hoa Kỳ {0} năm−{1} chênh lệch lãi suất năm, tổng hợp NASDAQ, so sánh hàng ngày dài hạn của S&P {2}",
+"zh-hans": "美国财政部{0}年−{1}年利率差、纳斯达克综合指数、标准普尔{2}长期每日比较",
+"zh-hant": "美國財政部{0}年−{1}年利率差、納斯達克綜合指數、標準普爾{2}長期每日比較"
+},
+"미국 통화정책": {
+"de": "US-Geldpolitik",
+"en": "US monetary policy",
+"fr": "La politique monétaire américaine",
+"ja": "米国の通貨政策",
+"vi": "Chính sách tiền tệ của Mỹ",
+"zh-hans": "美国货币政策",
+"zh-hant": "美國貨幣政策"
+},
+"미만)": {
+"en": "less than)",
+"fr": "moins que)",
+"ja": "未満）",
+"vi": "ít hơn)",
+"zh-hans": "小于）",
+"zh-hant": "小于）"
+},
+"반도체 파운드리": {
+"de": "Halbleitergießerei",
+"en": "semiconductor foundry",
+"fr": "fonderie de semi-conducteurs",
+"ja": "半導体ファウンドリ",
+"vi": "xưởng đúc bán dẫn",
+"zh-hans": "半导体代工",
+"zh-hant": "半導體代工"
+},
+"방산": {
+"de": "Verteidigungsindustrie",
+"en": "Defense industry",
+"fr": "Industrie de la défense",
+"ja": "放散",
+"vi": "Công nghiệp quốc phòng",
+"zh-hans": "国防工业",
+"zh-hant": "國防工業"
+},
+"벤저민 그레이엄": {
+"de": "Benjamin Graham",
+"en": "Benjamin Graham",
+"fr": "Benjamin Graham",
+"ja": "ベンジャーミン・グラハム",
+"vi": "Benjamin Graham",
+"zh-hans": "本杰明·格雷厄姆",
+"zh-hant": "本傑明·格雷厄姆"
+},
+"변동성 · 공포지수": {
+"de": "Volatilitäts-/Angstindex",
+"en": "Volatility/Fear Index",
+"fr": "Indice de volatilité/peur",
+"ja": "ボラティリティ・恐怖指数",
+"vi": "Chỉ số biến động/sợ hãi",
+"zh-hans": "波动/恐惧指数",
+"zh-hant": "波動/恐懼指數"
+},
+"본인 매수가 기준 매도 전략": {
+"de": "Verkaufsstrategie basierend auf Ihrem eigenen Einkaufspreis",
+"en": "Selling strategy based on your own purchase price",
+"fr": "Stratégie de vente basée sur votre propre prix d'achat",
+"ja": "本人枚数が基準売り戦略",
+"vi": "Chiến lược bán hàng dựa trên giá mua của chính bạn",
+"zh-hans": "根据您自己的购买价格制定销售策略",
+"zh-hant": "根據您自己的購買價格製定銷售策略"
+},
+"분할 매매법": {
+"de": "Ratenkaufrecht",
+"en": "installment sale law",
+"fr": "droit de la vente à tempérament",
+"ja": "分割売買法",
+"vi": "luật bán trả góp",
+"zh-hans": "分期付款销售法",
+"zh-hant": "分期付款銷售法"
+},
+"브렌트": {
+"de": "brent",
+"en": "brent",
+"fr": "Brent",
+"ja": "ブレント",
+"vi": "dầu Brent",
+"zh-hans": "布伦特",
+"zh-hant": "布倫特"
+},
+"브로드컴 일봉·하락 채널·{0}일선": {
+"de": "Broadcom Daily/Decline Channel/{0} Front Line",
+"en": "Broadcom Daily/Decline Channel/{0} Front Line",
+"fr": "Broadcom Daily/Decline Channel/{0} Front Line",
+"ja": "ブロードコム一峰・下落チャンネル・{0}一線",
+"vi": "Broadcom Daily/Kênh từ chối/{0} Tuyến đầu",
+"zh-hans": "Broadcom Daily/拒绝频道/{0}前线",
+"zh-hant": "Broadcom Daily/拒絕頻道/{0}前線"
+},
+"브루스 그린월드·주드 칸": {
+"de": "Bruce Greenwald, Jude Kahn",
+"en": "Bruce Greenwald, Jude Kahn",
+"fr": "Bruce Greenwald, Jude Kahn",
+"ja": "ブルースグリーンワールド・ジュードカーン",
+"vi": "Bruce Greenwald, Jude Kahn",
+"zh-hans": "布鲁斯·格林沃尔德，裘德·卡恩",
+"zh-hant": "布魯斯·格林沃德，裘德·卡恩"
+},
+"비차익": {
+"en": "non-arbitrage",
+"fr": "non-arbitrage",
+"ja": "非差益",
+"vi": "không chênh lệch giá",
+"zh-hans": "非套利",
+"zh-hant": "非套利"
+},
+"비트코인 (USD)": {
+"de": "Bitcoin (USD)",
+"en": "Bitcoin (USD)",
+"fr": "Bitcoin (USD)",
+"ja": "ビットコイン（USD）",
+"vi": "Bitcoin (USD)",
+"zh-hans": "比特币（美元）",
+"zh-hant": "比特幣（美元）"
+},
+"비트코인 (USD) 일봉·하락 채널·{0}일선": {
+"de": "Bitcoin (USD) täglich/Abnahmekanal/{0} Frontlinie",
+"en": "Bitcoin (USD) daily/decrease channel/{0} front line",
+"fr": "Bitcoin (USD) quotidien/canal de diminution/{0} première ligne",
+"ja": "ビットコイン (USD) 一峰・下落チャンネル・{0}一線",
+"vi": "Bitcoin (USD) hàng ngày/kênh giảm/{0} tuyến đầu",
+"zh-hans": "比特币(美元)日线/下跌通道/{0}前线",
+"zh-hant": "比特幣(美元)日線/下跌通道/{0}前線"
+},
+"사이버보안": {
+"de": "Cybersicherheit",
+"en": "cyber security",
+"fr": "cybersécurité",
+"ja": "サイバーセキュリティ",
+"vi": "an ninh mạng",
+"zh-hans": "网络安全",
+"zh-hant": "網路安全"
+},
+"삼성 인버스 {0}X 코스닥{1} 선물 ETN": {
+"de": "Samsung Inverse {0}X KOSDAQ{1} Futures ETN",
+"en": "Samsung Inverse {0}X KOSDAQ{1} Futures ETN",
+"fr": "Samsung Inverse {0}X KOSDAQ{1} Futures ETN",
+"ja": "サムスンインバース{0}Xコスダック{1}ギフトETN",
+"vi": "Samsung Nghịch đảo {0}X KOSDAQ{1} Hợp đồng tương lai ETN",
+"zh-hans": "三星逆 {0}X KOSDAQ{1} 期货 ETN",
+"zh-hant": "三星逆 {0}X KOSDAQ{1} 期貨 ETN"
+},
+"삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·하락 채널·{2}일선": {
+"ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・下落チャンネル・{2}一線"
+},
+"삼성물산": {
+"de": "Samsung C&T",
+"en": "Samsung C&T",
+"fr": "Samsung C&T",
+"ja": "サムスン物産",
+"vi": "Samsung C&T",
+"zh-hans": "三星物产",
+"zh-hant": "三星物產"
+},
+"삼성생명": {
+"de": "Samsung Lebensversicherung",
+"en": "Samsung Life Insurance",
+"fr": "Assurance vie Samsung",
+"ja": "サムスンライフ",
+"vi": "Bảo hiểm nhân thọ Samsung",
+"zh-hans": "三星生命保险",
+"zh-hant": "三星生命保險"
+},
+"삼성전기 일봉·하락 채널·{0}일선": {
+"de": "Samsung Electro-Mechanics täglicher Spitzen-/Rückgangskanal/{0} Frontlinie",
+"en": "Samsung Electro-Mechanics daily peak/decline channel/{0} front line",
+"fr": "Canal de pointe/déclin quotidien de Samsung Electro-Mechanics/{0} ligne de front",
+"ja": "サムスン電気一峰・下落チャンネル・{0}一線",
+"vi": "Kênh đỉnh/suy thoái hàng ngày của Samsung Electro-Mechanics/{0} tuyến đầu",
+"zh-hans": "三星电机每日峰值/下降通道/{0}前线",
+"zh-hant": "三星馬達每日高峰/下降通道/{0}前線"
+},
+"삼성전자 일봉·하락 채널·{0}일선": {
+"de": "Samsung Electronics Daily/Decline Channel·{0}Erste Zeile",
+"en": "Samsung Electronics Daily/Decline Channel·{0}First Line",
+"fr": "Samsung Electronics Daily/Decline Channel·{0}Première ligne",
+"ja": "サムスン電子一峰・下落チャンネル・{0}一線",
+"vi": "Kênh hàng ngày/từ chối của Samsung Electronics·{0}Dòng đầu tiên",
+"zh-hans": "三星电子日报/拒绝频道·{0}一线",
+"zh-hant": "三星電子日報/拒絕頻道·{0}一線"
+},
+"삼성전자우 일봉·하락 채널·{0}일선": {
+"de": "Samsung Electronics Daily/Decline Channel/{0} Front Line",
+"en": "Samsung Electronics Daily/Decline Channel/{0} Front Line",
+"fr": "Samsung Electronics Quotidien/Decline Channel/{0} Front Line",
+"ja": "サムスン電子牛一峰・下落チャンネル・{0}一線",
+"vi": "Samsung Electronics Daily/Kênh từ chối/{0} Tuyến đầu",
+"zh-hans": "三星电子日报/拒绝频道/{0} Frontline",
+"zh-hant": "三星電子日報/拒絕頻道/{0} Frontline"
+},
+"상승 {0}/{1}": {
+"en": "Rise {0}/{1}",
+"fr": "Monter {0}/{1}",
+"ja": "上昇{0}/{1}",
+"vi": "Tăng {0}/{1}",
+"zh-hans": "上升{0}/{1}",
+"zh-hant": "上升{0}/{1}"
+},
+"상승 비율순": {
+"de": "In der Reihenfolge der Steigerungsrate",
+"en": "In order of increase rate",
+"fr": "Par ordre de taux d'augmentation",
+"ja": "上昇率順",
+"vi": "Theo thứ tự tăng dần",
+"zh-hans": "按增幅顺序排列",
+"zh-hant": "按增幅順序排列"
+},
+"상승·하락 종목": {
+"de": "Steigende/fallende Aktien",
+"en": "Rising/falling stocks",
+"fr": "Actions en hausse/baisse",
+"ja": "上昇・下落種目",
+"vi": "Cổ phiếu tăng/giảm",
+"zh-hans": "股票上涨/下跌",
+"zh-hant": "股票上漲/下跌"
+},
+"상업용 원유": {
+"de": "kommerzielles Rohöl",
+"en": "commercial crude oil",
+"fr": "pétrole brut commercial",
+"ja": "商業用原油",
+"vi": "dầu thô thương mại",
+"zh-hans": "商业原油",
+"zh-hant": "商業原油"
+},
+"상장 뒤 고점": {
+"de": "Höchster Punkt nach der Auflistung",
+"en": "Highest point after listing",
+"fr": "Point le plus élevé après l'inscription",
+"ja": "上場後の高点",
+"vi": "Điểm cao nhất sau khi niêm yết",
+"zh-hans": "上市后最高点",
+"zh-hant": "上市後最高點"
+},
+"상장 뒤 고점 ${0}": {
+"de": "Höchster Preis nach Listung ${0}",
+"en": "Highest price after listing ${0}",
+"fr": "Prix le plus élevé après la mise en vente {0} $",
+"ja": "上場後の高点 ${0}",
+"vi": "Giá cao nhất sau khi niêm yết ${0}",
+"zh-hans": "上市后最高价${0}",
+"zh-hant": "上市後最高價${0}"
+},
+"상장 뒤 저점": {
+"de": "Tiefpunkt nach Listung",
+"en": "Low point after listing",
+"fr": "Point bas après la cotation",
+"ja": "上場後の低点",
+"vi": "Điểm thấp sau khi niêm yết",
+"zh-hans": "上市后低点",
+"zh-hant": "上市後低點"
+},
+"상해종합지수 (pt)": {
+"de": "Shanghai Composite Index (pt)",
+"en": "Shanghai Composite Index (pt)",
+"fr": "Indice composite de Shanghai (pt)",
+"ja": "上海総合指数（pt）",
+"vi": "Chỉ số tổng hợp Thượng Hải (pt)",
+"zh-hans": "上证综合指数（点）",
+"zh-hant": "上證綜合指數（點）"
+},
+"상해종합지수 (pt) 일봉·하락 채널·{0}일선": {
+"en": "Shanghai Composite Index (pt) Daily/Decline Channel/{0} Frontline",
+"fr": "Indice composite de Shanghai (pt) Quotidien/Decline Channel/{0} Frontline",
+"vi": "Chỉ số tổng hợp Thượng Hải (pt) Kênh hàng ngày/Từ chối/{0} Tuyến đầu",
+"zh-hans": "上证指数 (pt) 日线/下跌通道/{0}前线",
+"zh-hant": "上證指數 (pt) 日線/下跌通道/{0}前線"
+},
+"샌디스크 일봉·하락 채널·{0}일선": {
+"en": "SanDisk daily/decline channel/{0} front line",
+"fr": "SanDisk quotidien/canal de déclin/{0} première ligne",
+"ja": "サンディスク一峰・下落チャンネル・{0}一線",
+"vi": "SanDisk hàng ngày/kênh suy giảm/{0} tuyến đầu",
+"zh-hans": "SanDisk每日/下跌通道/{0}前线",
+"zh-hant": "SanDisk每日/下跌通道/{0}前線"
+},
+"성장주 발굴 독서 토론은 매월 마지막 주 월요일 오전 {0}시 열립니다. 일정 안내와 참여 신청은 카카오톡 오픈채팅에서 받습니다.": {
+"en": "The growth stock discovery reading discussion is held at {0} am on the last Monday of every month. Schedule information and participation applications are accepted through KakaoTalk open chat.",
+"fr": "La discussion sur la lecture de la découverte des actions de croissance a lieu à {0} du matin le dernier lundi de chaque mois. Les informations sur les horaires et les demandes de participation sont acceptées via le chat ouvert KakaoTalk.",
+"ja": "成長株の発掘読書ディスカッションは、毎月最後の週月曜日の午前{0}時に開催されます。カレンダーのご案内と参加申請はカカオトークオープンチャットから受け取ります。",
+"vi": "Cuộc thảo luận về khám phá cổ phiếu tăng trưởng được tổ chức vào lúc {0} sáng Thứ Hai cuối cùng hàng tháng. Thông tin lịch trình và đơn đăng ký tham gia được chấp nhận thông qua trò chuyện mở KakaoTalk.",
+"zh-hans": "成长股发现阅读讨论在每月最后一个星期一上午{0}举行。通过 KakaoTalk 公开聊天接受日程信息和参与申请。",
+"zh-hant": "成長股發現閱讀討論在每月最後一個星期一上午{0}舉行。透過 KakaoTalk 公開聊天接受行程資訊和參與申請。"
+},
+"성장주 발굴 독서 토론의 첫 모임입니다. 코스톨라니의 책 한 권과 이번 주 시장을 함께 놓고, 돈과 심리가 만드는 흐름을 이야기했습니다.": {
+"en": "This is the first meeting of the growth stock discovery reading discussion. We put Kostolani's book and this week's market together and talked about the trends created by money and psychology.",
+"fr": "Il s’agit de la première réunion de la discussion sur la lecture de la découverte des actions de croissance. Nous avons rassemblé le livre de Kostolani et le marché de cette semaine et avons parlé des tendances créées par l'argent et la psychologie.",
+"ja": "成長株発掘読書討論の最初の集まりです。コストラニーの本の一冊と今週の市場を一緒に置き、お金と心理が作る流れを語りました。",
+"vi": "Đây là cuộc họp đầu tiên của cuộc thảo luận về việc đọc khám phá cổ phiếu tăng trưởng. Chúng tôi kết hợp cuốn sách của Kostolani với thị trường tuần này và nói về các xu hướng do tiền bạc và tâm lý tạo ra.",
+"zh-hans": "这是成长股发现阅读讨论的第一次会议。我们将科斯托拉尼的书和本周的市场放在一起，讨论了金钱和心理创造的趋势。",
+"zh-hant": "這是成長股發現閱讀討論的第一次會議。我們將科斯托拉尼的書和本週的市場放在一起，討論了金錢和心理創造的趨勢。"
+},
+"세력의 움직임": {
+"de": "Bewegung der Macht",
+"en": "movement of power",
+"fr": "mouvement du pouvoir",
+"ja": "勢力の動き",
+"vi": "chuyển động quyền lực",
+"zh-hans": "权力的运动",
+"zh-hant": "權力的運動"
+},
+"속보 이란 인근에서 F-{0} 전투기 추락 후 미군 조종사 구조": {
+"en": "Breaking News US pilot rescued after F-{0} fighter jet crashes near Iran",
+"fr": "Dernières nouvelles Un pilote américain sauvé après le crash d’un avion de combat F-{0} près de l’Iran",
+"ja": "速報イラン付近でF-{0}戦闘機墜落後の米軍パイロット構造",
+"vi": "Tin mới nhất Phi công Mỹ được cứu sau khi máy bay chiến đấu F-{0} rơi gần Iran",
+"zh-hans": "突发新闻 F-{0} 战斗机在伊朗附近坠毁，美国飞行员获救",
+"zh-hant": "突发新闻 F-{0} 战斗机在伊朗附近坠毁，美国飞行员获救"
+},
+"손절": {
+"de": "Stop-Loss",
+"en": "stop loss",
+"fr": "arrêter les pertes",
+"ja": "手節",
+"vi": "dừng lỗ",
+"zh-hans": "止损",
+"zh-hant": "停損"
+},
+"손절 — 케이스 스터디": {
+"de": "Stop-Loss – Fallstudie",
+"en": "Stop Loss — Case Study",
+"fr": "Stop Loss – Étude de cas",
+"ja": "手節 — ケーススタディ",
+"vi": "Dừng lỗ - Nghiên cứu điển hình",
+"zh-hans": "止损——案例研究",
+"zh-hant": "停損——個案研究"
+},
+"손절 — 케이스 스터디 현장 사진": {
+"de": "Stop Loss – Fotos aus der Fallstudie",
+"en": "Stop Loss — Photos from the case study",
+"fr": "Stop Loss — Photos de l'étude de cas",
+"ja": "手節 — ケーススタディシーンの写真",
+"vi": "Cắt lỗ - Ảnh từ nghiên cứu điển hình",
+"zh-hans": "止损 — 来自案例研究的照片",
+"zh-hant": "停損 — 來自個案研究的照片"
+},
+"손절로 잃지 않는 기준을 세우고, 지지와 저항으로 중요한 가격을 찾고, 이동평균선으로 그 가격이 어떻게 움직이는지 봅니다.": {
+"de": "Legen Sie mit Stop-Loss einen Standard fest, um nicht zu verlieren, finden Sie wichtige Preise mit Unterstützung und Widerstand und sehen Sie, wie sich der Preis mit gleitenden Durchschnitten bewegt.",
+"en": "Set a standard of not losing with stop loss, find important prices with support and resistance, and see how the price moves with moving averages.",
+"fr": "Fixez une norme pour ne pas perdre avec le stop loss, trouvez des prix importants avec support et résistance et voyez comment le prix évolue avec les moyennes mobiles.",
+"ja": "手節で失わない基準を立て、支持と抵抗で重要な価格を探し、移動平均線でその価格がどのように動くかを見ます。",
+"vi": "Đặt tiêu chuẩn không thua với lệnh dừng lỗ, tìm các mức giá quan trọng có hỗ trợ và kháng cự, đồng thời xem giá di chuyển như thế nào theo đường trung bình động.",
+"zh-hans": "以止损设定不亏损的标准，寻找具有支撑和阻力的重要价格，并观察价格如何随着移动平均线移动。",
+"zh-hant": "以停損設定不虧損的標準，找出具有支撐和阻力的重要價格，並觀察價格如何隨著移動平均線移動。"
+},
+"수평 하단 기준 ${0}": {
+"en": "Horizontal bottom reference ${0}",
+"fr": "Référence inférieure horizontale ${0}",
+"ja": "水平下部基準 ${0}",
+"vi": "Tham chiếu đáy ngang ${0}",
+"zh-hans": "水平底部参考${0}",
+"zh-hant": "水平底部參考${0}"
+},
+"시가 매매법 · 종가 판단법": {
+"de": "Marktpreishandelsmethode und Schlusspreisbeurteilungsmethode",
+"en": "Market price trading method and closing price judgment method",
+"fr": "Méthode de négociation au prix du marché et méthode de jugement du prix de clôture",
+"ja": "時価売買法・終値判断法",
+"vi": "Phương pháp giao dịch theo giá thị trường và phương pháp phán đoán giá đóng cửa",
+"zh-hans": "市价交易方法及收盘价判断方法",
+"zh-hant": "市價交易方法及收盤價判斷方法"
+},
+"시가와 종가에서 주문을 내는 법, 나눠서 대응하는 법, 평균단가 기준으로 정리하는 법까지 이어집니다.": {
+"de": "Es geht darum, wie man Aufträge zu den Eröffnungs- und Schlusskursen platziert, wie man darauf reagiert, indem man sie teilt, und wie man sie auf der Grundlage des durchschnittlichen Stückpreises organisiert.",
+"en": "It includes how to place orders at the opening and closing prices, how to respond by dividing them, and how to organize them based on average unit price.",
+"fr": "Il comprend comment passer des ordres aux prix d'ouverture et de clôture, comment réagir en les divisant et comment les organiser en fonction du prix unitaire moyen.",
+"ja": "葉巻と終値から注文を出す方法、分けて対応する方法、平均単価基準で整理する方法まで続きます。",
+"vi": "Nó bao gồm cách đặt lệnh ở giá mở và giá đóng, cách phản hồi bằng cách chia chúng và cách sắp xếp chúng dựa trên đơn giá trung bình.",
+"zh-hans": "包括如何按开盘价和收盘价下单，如何划分应对，如何根据平均单价组织。",
+"zh-hant": "包括如何以開盤價和收盤價下單，如何劃分應對，如何根據平均單價組織。"
+},
+"시가총액순": {
+"de": "Nach Marktkapitalisierung",
+"en": "By market capitalization",
+"fr": "Par capitalisation boursière",
+"ja": "時価総額",
+"vi": "Theo vốn hóa thị trường",
+"zh-hans": "按市值",
+"zh-hant": "按市值"
+},
+"시게이트": {
+"en": "Seagate",
+"fr": "Seagate",
+"ja": "シーゲイト",
+"vi": "Seagate",
+"zh-hans": "希捷",
+"zh-hant": "希捷"
+},
+"시게이트 일봉·하락 채널·{0}일선": {
+"en": "Seagate daily peak/decline channel/{0} front line",
+"fr": "Canal de pointe/déclin quotidien Seagate/{0} ligne de front",
+"ja": "シーゲート一峰・下落チャンネル・{0}一線",
+"vi": "Kênh đỉnh/suy thoái hàng ngày của Seagate/{0} tuyến đầu",
+"zh-hans": "希捷每日峰值/下降通道/{0}前线",
+"zh-hant": "希捷每日高峰/下降通道/{0}前線"
+},
+"시장이 흔들릴 때, 실적이 탄탄한 성장주를 고르는 법": {
+"de": "So wählen Sie Wachstumsaktien mit solider Performance aus, wenn der Markt wackelt",
+"en": "How to choose growth stocks with solid performance when the market is shaking",
+"fr": "Comment choisir des actions de croissance offrant des performances solides lorsque le marché tremble",
+"ja": "市場が揺れるとき、パフォーマンスがしっかりした成長株を選ぶ方法",
+"vi": "Cách chọn cổ phiếu tăng trưởng có hiệu suất vững chắc khi thị trường rung chuyển",
+"zh-hans": "市场震荡时如何挑选业绩稳健的成长股",
+"zh-hant": "市場震盪時如何挑選績效穩健的成長股"
+},
+"시황과 원칙 매매 — 유동성은 어디로 가는가": {
+"de": "Marktbedingungen und prinzipieller Handel – wohin geht die Liquidität?",
+"en": "Market conditions and principled trading – where does liquidity go?",
+"fr": "Conditions de marché et trading fondé sur des principes : où va la liquidité ?",
+"ja": "市況と原則の売買 - 流動性はどこに行くのか",
+"vi": "Điều kiện thị trường và giao dịch có nguyên tắc – thanh khoản sẽ đi về đâu?",
+"zh-hans": "市场状况和有原则的交易——流动性去哪儿了？",
+"zh-hant": "市場狀況和有原則的交易－流動性去哪了？"
+},
+"시황과 원칙 매매 — 유동성은 어디로 가는가 현장 사진": {
+"de": "Marktbedingungen und prinzipieller Handel – Wohin fließt die Liquidität? Fotos vor Ort",
+"en": "Market conditions and principled trading - Where does liquidity go? On-site photos",
+"fr": "Conditions de marché et trading fondé sur des principes - Où va la liquidité ? Photos sur place",
+"ja": "市況と原則の売買 — 流動性はどこに行くのか 現場写真",
+"vi": "Điều kiện thị trường và giao dịch có nguyên tắc - Thanh khoản đi về đâu? Hình ảnh tại chỗ",
+"zh-hans": "市场状况和原则性交易——流动性去哪儿了？现场照片",
+"zh-hant": "市場狀況與原則性交易－流動性去哪了？現場照片"
+},
+"실제 차트로 보는 흐름": {
+"de": "Durchfluss wie in tatsächlichen Diagrammen dargestellt",
+"en": "Flow as seen in actual charts",
+"fr": "Flux tel qu'on le voit dans les graphiques réels",
+"ja": "実際のチャートで見る流れ",
+"vi": "Dòng chảy như được thấy trong biểu đồ thực tế",
+"zh-hans": "实际图表中所示的流程",
+"zh-hant": "實際圖表中所示的流程"
+},
+"실제 차트와 시황 데이터를 함께 보며 지금 시장의 흐름을 짚었습니다.": {
+"de": "Durch die gemeinsame Betrachtung aktueller Diagramme und Marktdaten konnten wir den aktuellen Markttrend ermitteln.",
+"en": "By looking at actual charts and market data together, we figured out the current market trend.",
+"fr": "En examinant ensemble les graphiques réels et les données du marché, nous avons déterminé la tendance actuelle du marché.",
+"ja": "実際のチャートと市況データを一緒に見て、今市場の流れを見ました。",
+"vi": "Bằng cách xem xét các biểu đồ thực tế và dữ liệu thị trường cùng nhau, chúng tôi đã tìm ra xu hướng thị trường hiện tại.",
+"zh-hans": "通过结合实际图表和市场数据，我们了解了当前的市场趋势。",
+"zh-hant": "透過結合實際圖表和市場數據，我們了解了當前的市場趨勢。"
+},
+"심법 — {0}년차 총정리": {
+"en": "Simbeop — {0} year summary",
+"fr": "Simbeop — {0} résumé de l'année",
+"ja": "審法 — {0}年次総定理",
+"vi": "Simbeop — {0} tóm tắt năm",
+"zh-hans": "Simbeop — {0} 年总结",
+"zh-hant": "Simbeop — {0} 年總結"
+},
+"안내 포스터": {
+"de": "Informationsplakat",
+"en": "information poster",
+"fr": "affiche d'information",
+"ja": "ガイドポスター",
+"vi": "áp phích thông tin",
+"zh-hans": "信息海报",
+"zh-hant": "資訊海報"
+},
+"앙드레 코스톨라니": {
+"de": "Andre Costolani",
+"en": "Andre Costolani",
+"fr": "André Costolani",
+"ja": "アンドレ・コストラーニ",
+"vi": "Andre Costolani",
+"zh-hans": "安德烈·科斯托拉尼",
+"zh-hant": "安德烈·科斯托拉尼"
+},
+"앤트로픽 상장 뒤 일봉 {0}개·{1}일선·공모가": {
+"en": "After listing Antropic, there are {0} daily prices, {1} daily prices, and public offering price.",
+"fr": "Après avoir répertorié Antropic, il y a {0} prix quotidiens, {1} prix quotidiens et prix d'offre publique.",
+"ja": "アントロピック上場後、一峰{0}個・{1}一線・公募",
+"vi": "Sau khi niêm yết Antropic, có {0} giá hàng ngày, {1} giá hàng ngày và giá chào bán ra công chúng.",
+"zh-hans": "Antropic上市后，有{0}日价、{1}日价、公开发行价。",
+"zh-hant": "Antropic上市後，有{0}日價、{1}日價、公開發行價。"
+},
+"앤트로픽 정규장·시간외 {0}분봉": {
+"en": "Antropic regular market/after hours {0} minute distribution",
+"fr": "Marché régulier Antropique/distribution après les heures {0} minute",
+"ja": "アントロピック正規場・時間外 {0}分ボン",
+"vi": "Thị trường Antropic thường xuyên/sau giờ {0} phân phối phút",
+"zh-hans": "Antropic 常规市场/盘后 {0} 分钟分布",
+"zh-hant": "Antropic 常規市場/盤後 {0} 分鐘分佈"
+},
+"양자암호/양자컴퓨팅": {
+"en": "Quantum cryptography/quantum computing",
+"fr": "Cryptographie quantique/informatique quantique",
+"ja": "量子パスワード/量子コンピューティング",
+"vi": "Mật mã lượng tử/điện toán lượng tử",
+"zh-hans": "量子密码学/量子计算",
+"zh-hant": "量子密码学/量子计算"
+},
+"양재 베델회관에서 첫 오프라인 정기 스터디를 열었습니다. 실제 차트와 시황 자료를 화면에 띄우고, 화이트보드에 추세추종의 기본 관점을 함께 정리했습니다.": {
+"de": "Das erste reguläre Offline-Studium fand in der Yangjae Bethel Hall statt. Auf dem Bildschirm wurden aktuelle Charts und Marktdaten angezeigt und auf dem Whiteboard wurden die grundlegenden Perspektiven der Trendverfolgung zusammengefasst.",
+"en": "The first offline regular study was held at Yangjae Bethel Hall. Actual charts and market data were displayed on the screen, and the basic perspectives of trend following were summarized on the whiteboard.",
+"fr": "La première étude régulière hors ligne a eu lieu au Yangjae Bethel Hall. Les graphiques réels et les données du marché étaient affichés à l'écran, et les perspectives de base du suivi des tendances étaient résumées sur le tableau blanc.",
+"ja": "ヤンジェベテル会館で初のオフライン定期スタディを開きました。実際のチャートと市況資料を画面に浮かべ、ホワイトボードにトレンド追従の基本視点をまとめました。",
+"vi": "Buổi học thường kỳ ngoại tuyến đầu tiên được tổ chức tại Hội trường Bê-tên Yangjae. Biểu đồ thực tế và dữ liệu thị trường được hiển thị trên màn hình và quan điểm cơ bản về xu hướng sau đó được tóm tắt trên bảng trắng.",
+"zh-hans": "首次线下定期学习在良才伯特利堂举行。屏幕上显示实际的图表和市场数据，白板上总结了趋势跟踪的基本观点。",
+"zh-hant": "首次線下定期學習在良才伯特利堂舉行。螢幕上顯示實際的圖表和市場數據，白板上總結了趨勢追蹤的基本觀點。"
+},
+"어플라이드 머티어리얼즈": {
+"en": "Applied Materials",
+"fr": "Matériaux appliqués",
+"ja": "アプライドマテリアルズ",
+"vi": "Vật liệu ứng dụng",
+"zh-hans": "应用材料公司",
+"zh-hant": "應用材料公司"
+},
+"어플라이드 머티어리얼즈 일봉·하락 채널·{0}일선": {
+"en": "Applied Materials Daily/Decline Channel/{0} Frontline",
+"fr": "Matériaux appliqués quotidiennement/Canal de déclin/{0} Frontline",
+"ja": "アプライドマテリアルズ一峰・下落チャンネル・{0}一線",
+"vi": "Tài liệu Ứng dụng Hàng ngày/Kênh Từ chối/{0} Tuyến đầu",
+"zh-hans": "应用材料日报/下降通道/{0}前线",
+"zh-hant": "應用材料日報/下降通道/{0}前線"
+},
+"에드워드 챈슬러 엮음": {
+"de": "Herausgegeben von Edward Chancellor",
+"en": "Edited by Edward Chancellor",
+"fr": "Edité par Edward Chancelier",
+"ja": "エドワード・チャンスラー編",
+"vi": "Được chỉnh sửa bởi Edward Chancellor",
+"zh-hans": "爱德华·钱斯勒编辑",
+"zh-hant": "愛德華·錢斯勒編輯"
+},
+"엔비디아 {0} USD": {
+"de": "NVIDIA {0} USD",
+"en": "NVIDIA {0} USD",
+"fr": "NVIDIA {0} EUR",
+"ja": "Nvidia {0} USD",
+"vi": "NVIDIA {0} USD",
+"zh-hans": "英伟达 {0} 美元",
+"zh-hant": "英偉達 {0} 美元"
+},
+"엔비디아 {0}배 롱": {
+"en": "Nvidia {0} times long",
+"fr": "Nvidia {0} fois longtemps",
+"ja": "NVIDIA {0}ベロング",
+"vi": "Nvidia {0} dài lần",
+"zh-hans": "Nvidia {0} 倍长",
+"zh-hant": "Nvidia {0} 倍長"
+},
+"엔비디아 일봉·하락 채널·{0}일선": {
+"en": "NVIDIA daily peak/decline channel/{0} front line",
+"fr": "Canal de pointe/déclin quotidien NVIDIA/{0} première ligne",
+"ja": "NVIDIA 一峰・下落チャンネル・{0}一線",
+"vi": "Kênh đỉnh/giảm hàng ngày của NVIDIA/{0} tuyến đầu",
+"zh-hans": "NVIDIA每日峰值/下降通道/{0}前线",
+"zh-hant": "NVIDIA每日高峰/下降通道/{0}前線"
+},
+"연준의 금리 인상 국면에 {0}년물이 {1}년물을 크게 웃돌았습니다. 표시한 값은 이 구간의 최저점입니다.": {
+"en": "With the Federal Reserve's interest rate hike, the {0} year yield significantly exceeded the {1} year yield. The values ​​shown are the lowest points of this range.",
+"fr": "Avec la hausse des taux d'intérêt de la Réserve fédérale, le rendement de {0} an a largement dépassé le rendement de {1} an. Les valeurs affichées sont les points les plus bas de cette plage.",
+"ja": "ヨンジュンの金利引き上げ局面に{0}年物が{1}年物を大きく上回りました。表示した値は、この区間の最低点です。",
+"vi": "Với việc tăng lãi suất của Cục Dự trữ Liên bang, lợi suất năm {0} vượt quá đáng kể lợi tức {1} năm. Các giá trị hiển thị là điểm thấp nhất của phạm vi này.",
+"zh-hans": "随着美联储加息，{0}年收益率大幅超过{1}年收益率。显示的值是该范围的最低点。",
+"zh-hant": "隨著聯準會升息，{0}年收益率大幅超過{1}年收益率。显示的值是该范围的最低点。"
+},
+"오늘 미확인": {
+"en": "Unconfirmed today",
+"fr": "Non confirmé aujourd'hui",
+"ja": "今日未確認",
+"vi": "Chưa được xác nhận hôm nay",
+"zh-hans": "今天尚未确认",
+"zh-hant": "今天尚未確認"
+},
+"오늘 순매수": {
+"en": "Net purchase today",
+"fr": "Achat net aujourd'hui",
+"ja": "今日の純購入",
+"vi": "Mua ròng hôm nay",
+"zh-hans": "今日净购",
+"zh-hant": "今日淨購"
+},
+"오늘 유익한 강의 잘 들었습니다. 좋은 분들 만나 뵙게 된 것도 좋았고요. 다음 달 스터디 때 뵐게요~": {
+"de": "Mir hat der nützliche Vortrag heute gefallen. Es war auch schön, nette Leute kennenzulernen. Wir sehen uns nächsten Monat beim Lernen~",
+"en": "I enjoyed the useful lecture today. It was also nice to meet good people. See you at study next month~",
+"fr": "J'ai apprécié la conférence utile d'aujourd'hui. C'était aussi agréable de rencontrer de bonnes personnes. Rendez-vous à l'étude le mois prochain ~",
+"ja": "今日は有益な講義をよく聞きました。良い方に会ってお会いになったのもよかったです。来月の勉強に会いましょう〜",
+"vi": "Tôi rất thích bài giảng hữu ích ngày hôm nay. Thật vui khi được gặp những người tốt. Hẹn gặp lại các bạn ở buổi học vào tháng sau~",
+"zh-hans": "我很喜欢今天的有用讲座。遇到好人也很高兴。下个月学习见~",
+"zh-hant": "我很喜歡今天有用的講座。遇到好人也很高興。下個月學習見~"
+},
+"오늘 유익한 시간이었습니다~!": {
+"de": "Es war heute eine nützliche Zeit~!",
+"en": "It was a useful time today~!",
+"fr": "C'était un moment utile aujourd'hui ~ !",
+"ja": "今日お得な時間でした〜！",
+"vi": "Hôm nay quả là một khoảng thời gian hữu ích~!",
+"zh-hans": "今天真是有用的时间啊~！",
+"zh-hant": "今天真是有用的時間~！"
+},
+"외국계 창구": {
+"de": "ausländischer Zähler",
+"en": "foreign counter",
+"fr": "compteur étranger",
+"ja": "外国系窓口",
+"vi": "quầy nước ngoài",
+"zh-hans": "国外柜台",
+"zh-hant": "國外櫃檯"
+},
+"외국인 추정": {
+"de": "Mutmaßlicher Ausländer",
+"en": "Presumed foreigner",
+"fr": "Étranger présumé",
+"ja": "外国人推定",
+"vi": "Người nước ngoài được cho là",
+"zh-hans": "推定外国人",
+"zh-hant": "推定外國人"
+},
+"외국인·기관": {
+"de": "Ausländer/Institutionen",
+"en": "Foreigners/Institutions",
+"fr": "Étrangers/Institutions",
+"ja": "外国人・機関",
+"vi": "Người nước ngoài/Tổ chức",
+"zh-hans": "外国人/机构",
+"zh-hant": "外國人/機構"
+},
+"운과 실력의 성공 방정식": {
+"de": "Erfolgsgleichung zwischen Glück und Können",
+"en": "Success equation between luck and skill",
+"fr": "Équation de réussite entre chance et compétence",
+"ja": "運と実力の成功方程式",
+"vi": "Phương trình thành công giữa may mắn và kỹ năng",
+"zh-hans": "运气和技巧之间的成功方程式",
+"zh-hant": "運氣和技巧之間的成功方程式"
+},
+"운과 실력의 성공 방정식 현장 사진": {
+"de": "Foto der Erfolgsgleichung zwischen Glück und Können",
+"en": "Photo of the success equation between luck and skill",
+"fr": "Photo de l'équation du succès entre chance et compétence",
+"ja": "運と実力の成功方程式のシーン写真",
+"vi": "Hình ảnh phương trình thành công giữa may mắn và kỹ năng",
+"zh-hans": "运气和技巧之间的成功方程式照片",
+"zh-hant": "運氣和技巧之間的成功方程式照片"
+},
+"운영자가 {0}년 {1}월부터 참여해 온 텔레그램 가치투자 스터디의 개인 공부 기록입니다. 사진이 남아 있는 날짜 순으로 모았습니다. 운영자를 제외한 참석자 얼굴은 모두 모자이크 처리했습니다.": {
+"ja": "運営者が{0}年{1}月から参加してきたテレグラム価値投資スタディの個人勉強記録です。写真が残っている日付順に集めました。オペレーターを除く出席者の顔はすべてモザイク処理されました。"
+},
+"원/달러 매매기준율": {
+"de": "KRW/USD-Handelsbasiskurs",
+"en": "KRW/USD trading base rate",
+"fr": "Taux de base de négociation KRW/USD",
+"ja": "ウォン/ドル売買基準率",
+"vi": "Tỷ giá cơ sở giao dịch KRW/USD",
+"zh-hans": "韩元/美元交易基准汇率",
+"zh-hant": "韩元/美元交易基准汇率"
+},
+"원전": {
+"de": "Atomkraftwerk",
+"en": "nuclear power plant",
+"fr": "centrale nucléaire",
+"ja": "原発",
+"vi": "nhà máy điện hạt nhân",
+"zh-hans": "核电站",
+"zh-hant": "核電廠"
+},
+"웨스턴디지털": {
+"en": "Western Digital",
+"fr": "Numérique occidental",
+"ja": "ウェスタンデジタル",
+"vi": "kỹ thuật số phương Tây",
+"zh-hans": "西部数据",
+"zh-hant": "西部數據"
+},
+"웨스턴디지털 일봉·하락 채널·{0}일선": {
+"en": "Western Digital Daily/Decline Channel/{0} Frontline",
+"fr": "Western Digital Daily/Decline Channel/{0} Frontline",
+"ja": "ウェスタンデジタル一峰・下落チャンネル・{0}一線",
+"vi": "Western Digital Daily/Kênh từ chối/{0} Tuyến đầu",
+"zh-hans": "西部数据日报/拒绝频道/{0} Frontline",
+"zh-hant": "西部數據日報/拒絕頻道/{0} Frontline"
+},
+"위대한 기업에 투자하라": {
+"de": "Investieren Sie in großartige Unternehmen",
+"en": "Invest in great companies",
+"fr": "Investissez dans de grandes entreprises",
+"ja": "偉大な企業に投資する",
+"vi": "Đầu tư vào các công ty lớn",
+"zh-hans": "投资伟大的公司",
+"zh-hant": "投資偉大的公司"
+},
+"윈본드": {
+"en": "winbond",
+"fr": "lien gagnant",
+"ja": "ウィンボンド",
+"vi": "winbond",
+"zh-hans": "华邦",
+"zh-hant": "華邦"
+},
+"윈본드 일봉·하락 채널·{0}일선": {
+"en": "Winbond daily/decline channel/{0} front line",
+"fr": "Winbond quotidien/canal de déclin/{0} première ligne",
+"ja": "ウィンボンド一峰・下落チャンネル・{0}一線",
+"vi": "Winbond hàng ngày/kênh suy giảm/{0} tuyến đầu",
+"zh-hans": "华邦日线/下跌通道/{0}前线",
+"zh-hant": "華邦日線/下跌通道/{0}前線"
+},
+"윌리엄 파운드스톤": {
+"de": "William Poundstone",
+"en": "William Poundstone",
+"fr": "William Poundstone",
+"ja": "ウィリアム・ポンドストーン",
+"vi": "William Poundstone",
+"zh-hans": "威廉·庞德斯通",
+"zh-hant": "威廉·龐德斯通"
+},
+"유니마이크론": {
+"en": "Unimicron",
+"fr": "Unimicron",
+"ja": "ユニミクロン",
+"vi": "Unimicron",
+"zh-hans": "欣兴微光",
+"zh-hant": "欣興微光"
+},
+"유니마이크론 일봉·하락 채널·{0}일선": {
+"en": "Unimicron Daily/Decline Channel/{0} Frontline",
+"fr": "Unimicron Daily/Decline Channel/{0} Frontline",
+"ja": "ユニミクロン一峰・下落チャンネル・{0}一線",
+"vi": "Unimicron hàng ngày/Kênh từ chối/{0} Tuyến đầu",
+"zh-hans": "欣兴日报/下降通道/{0}前线",
+"zh-hant": "欣興日報/下降通道/{0}前線"
+},
+"유럽 · 유로스톡스{0}": {
+"en": "Europe · Eurostoxx{0}",
+"fr": "Europe · Eurostoxx{0}",
+"ja": "ヨーロッパ・ユーロストック{0}",
+"vi": "Châu Âu · Eurostoxx{0}",
+"zh-hans": "欧洲·Eurostoxx{0}",
+"zh-hant": "欧洲·Eurostoxx{0}"
+},
+"음영은 시간외": {
+"en": "Shades are out of hours",
+"fr": "Les stores sont en dehors des heures d'ouverture",
+"ja": "色合いは時間外です",
+"vi": "Bóng râm đã hết giờ",
+"zh-hans": "阴影已过时",
+"zh-hant": "陰影已過時"
+},
+"이날의 핵심": {
+"de": "Der Höhepunkt des Tages",
+"en": "The highlight of the day",
+"fr": "Le point culminant de la journée",
+"ja": "この日の鍵",
+"vi": "Điểm nổi bật trong ngày",
+"zh-hans": "当天的亮点",
+"zh-hant": "當天的亮點"
+},
+"이동평균선": {
+"de": "gleitende Durchschnittslinie",
+"en": "moving average line",
+"fr": "ligne de moyenne mobile",
+"ja": "移動平均線",
+"vi": "đường trung bình động",
+"zh-hans": "移动平均线",
+"zh-hant": "移動平均線"
+},
+"이동평균선 — 차트에 나타난 시황": {
+"de": "Gleitender Durchschnitt – im Diagramm dargestellte Marktbedingungen",
+"en": "Moving average - market conditions shown on the chart",
+"fr": "Moyenne mobile - conditions de marché indiquées sur le graphique",
+"ja": "移動平均線 — グラフに表示される市況",
+"vi": "Đường trung bình động - điều kiện thị trường được hiển thị trên biểu đồ",
+"zh-hans": "移动平均线 - 图表上显示的市场状况",
+"zh-hant": "移動平均線 - 圖表上顯示的市場狀況"
+},
+"이동평균선 — 차트에 나타난 시황 현장 사진": {
+"de": "Linie des gleitenden Durchschnitts – ein Foto der im Diagramm dargestellten Marktsituation",
+"en": "Moving average line — a photo of the market situation shown on the chart",
+"fr": "Ligne moyenne mobile — une photo de la situation du marché présentée sur le graphique",
+"ja": "移動平均線 — グラフに表示される市況のシーンの写真",
+"vi": "Đường trung bình động - hình ảnh về tình hình thị trường được hiển thị trên biểu đồ",
+"zh-hans": "移动平均线 — 图表上显示的市场情况照片",
+"zh-hant": "移動平均線 — 圖表上顯示的市場狀況照片"
+},
+"이동평균선 위아래 띠(Envelope)로 지금 시장이 추세 안에 있는지, 흐름이 꺾이는지 읽기": {
+"de": "Finden Sie heraus, ob der Markt derzeit im Trend liegt oder ob der Trend abbricht, indem Sie sich die Hüllkurve oberhalb und oberhalb der Linie des gleitenden Durchschnitts ansehen.",
+"en": "Read whether the market is currently trending or if the trend is breaking by looking at the envelope above and above the moving average line.",
+"fr": "Découvrez si le marché suit actuellement une tendance ou si la tendance se brise en regardant l'enveloppe au-dessus et au-dessus de la ligne moyenne mobile.",
+"ja": "移動平均線の上下の帯（Envelope）で今市場が傾向の中にあるのか、流れが崩れるのかを読む",
+"vi": "Đọc xem thị trường hiện đang có xu hướng hay xu hướng đang bị phá vỡ bằng cách nhìn vào đường bao phía trên và phía trên đường trung bình động.",
+"zh-hans": "通过查看移动平均线上方和上方的包络线来了解市场当前是否处于趋势中，或者趋势是否正在突破。",
+"zh-hant": "透過查看移動平均線上方和上方的包絡線來了解市場目前是否處於趨勢中，或者趨勢是否正在突破。"
+},
+"이동평균선은 움직이는 지지와 저항 — 차트에 시황이 어떻게 나타나는지 읽기": {
+"de": "Gleitende Durchschnitte sind gleitende Unterstützung und Widerstand – lesen Sie, wie der Markt auf dem Chart erscheint",
+"en": "Moving averages are moving support and resistance — read how the market appears on the chart",
+"fr": "Les moyennes mobiles déplacent le support et la résistance – lisez comment le marché apparaît sur le graphique",
+"ja": "移動平均線は動く支持と抵抗 — グラフに市況がどのように現れるかを読む",
+"vi": "Các đường trung bình động đang di chuyển hỗ trợ và kháng cự - đọc cách thị trường xuất hiện trên biểu đồ",
+"zh-hans": "移动平均线正在移动支撑位和阻力位 - 了解市场在图表上的显示方式",
+"zh-hant": "移動平均線正在移動支撐位和阻力位 - 了解市場在圖表上的顯示方式"
+},
+"이럴 때일수록 종목보다 먼저 내 매매 습관과 내 매매 방법을 돌아보며 시황에 맞게 대응해야 합니다.": {
+"de": "In Zeiten wie diesen müssen Sie vor den Aktien Ihre Handelsgewohnheiten und Handelsmethoden überdenken und angemessen auf die Marktbedingungen reagieren.",
+"en": "In times like these, you need to look back on your trading habits and trading methods before the stocks and respond appropriately to the market conditions.",
+"fr": "Dans des moments comme ceux-ci, vous devez revenir sur vos habitudes et méthodes de trading avant les actions et réagir de manière appropriée aux conditions du marché.",
+"ja": "このような時ほど、種目より先に私の売買習慣と私の売買方法を振り返り、市況に合わせて対応しなければなりません。",
+"vi": "Trong những lúc như thế này, bạn cần xem lại thói quen giao dịch và phương pháp giao dịch của mình trước cổ phiếu và phản ứng phù hợp với điều kiện thị trường.",
+"zh-hans": "在这样的时期，你需要在炒股之前回顾一下自己的交易习惯和交易方法，并对市场状况做出适当的反应。",
+"zh-hant": "在這樣的時期，你需要在炒股之前回顧一下自己的交易習慣和交易方法，並對市場狀況做出適當的反應。"
+},
+"이비덴 일봉·하락 채널·{0}일선": {
+"en": "Ibiden daily peak/decline channel/{0} front line",
+"fr": "Canal de pointe/déclin quotidien Ibiden/{0} ligne de front",
+"ja": "イビデン一峰・下落チャンネル・{0}一線",
+"vi": "Ibiden kênh đỉnh/suy thoái hàng ngày/{0} tuyến đầu",
+"zh-hans": "同上每日峰值/下降通道/{0}前线",
+"zh-hant": "同上每日高峰/下降通道/{0}前線"
+},
+"이상과 구성 종목 절반 이상 상승입니다. 주도 점수는 등락률 순위 {0}%·거래대금 순위 {1}%·상승 종목 비율 {2}%를 반영합니다.": {
+"en": "This is an increase of more than half of the constituent stocks. The leadership score reflects the fluctuation rate ranking {0}%, trading volume ranking {1}%, and rising stock ratio {2}%.",
+"fr": "Il s’agit d’une augmentation de plus de la moitié des stocks constitutifs. Le score de leadership reflète le taux de fluctuation de {0} %, le volume de transactions de {1} % et la hausse du ratio boursier de {2} %.",
+"ja": "理想と構成種目の半分以上上昇です。主導スコアは、等落率順位{0}%・取引代金順位{1}%・上昇種目比率{2}%を反映します。",
+"vi": "Đây là mức tăng của hơn một nửa số cổ phiếu cấu thành. Điểm dẫn đầu phản ánh xếp hạng tỷ lệ biến động {0}%, xếp hạng khối lượng giao dịch {1}% và tỷ lệ cổ phiếu tăng {2}%.",
+"zh-hans": "这是超过一半的成分股上涨。领导力得分反映的是波动率排名{0}%、交易量排名{1}%、上涨库存比率{2}%。",
+"zh-hant": "这是超过一半的成分股上涨。领导力得分反映的是波动率排名{0}%、交易量排名{1}%、上涨库存比率{2}%。"
+},
+"이후": {
+"en": "After",
+"fr": "Après",
+"ja": "以来",
+"vi": "Sau",
+"zh-hans": "之后",
+"zh-hant": "之後"
+},
+"인텔": {
+"en": "intel",
+"fr": "renseignements",
+"ja": "インテル",
+"vi": "thông tin",
+"zh-hans": "英特尔",
+"zh-hant": "英特爾"
+},
+"인텔 일봉·하락 채널·{0}일선": {
+"en": "Intel daily peak/decline channel/{0} front line",
+"fr": "Canal de pointe/déclin quotidien Intel/{0} première ligne",
+"ja": "インテル一峰・下落チャンネル・{0}一線",
+"vi": "Kênh đỉnh/giảm hàng ngày của Intel/{0} tuyến đầu",
+"zh-hans": "Intel每日峰值/下降通道/{0}前线",
+"zh-hant": "Intel每日峰值/下降通道/{0}前線"
+},
+"일본 · 니케이{0}": {
+"en": "Japan · Nikkei{0}",
+"fr": "Japon · Nikkei{0}",
+"ja": "日本・日経{0}",
+"vi": "Nhật Bản · Nikkei{0}",
+"zh-hans": "日本·日经指数{0}",
+"zh-hant": "日本·日经指数{0}"
+},
+"잘한 손절은 결과가 좋았던 손절이 아니라, 정해둔 규칙대로 실행한 손절": {
+"de": "Ein guter Stop-Loss ist kein Stop-Loss mit guten Ergebnissen, sondern ein Stop-Loss, der nach festgelegten Regeln ausgeführt wird.",
+"en": "A good stop loss is not a stop loss with good results, but a stop loss that is executed according to established rules.",
+"fr": "Un bon stop loss n’est pas un stop loss avec de bons résultats, mais un stop loss exécuté selon des règles établies.",
+"ja": "上手な手節は結果が良かった手節ではなく、定めた規則通りに実行した手節",
+"vi": "Lệnh dừng lỗ tốt không phải là lệnh dừng lỗ có kết quả tốt mà là lệnh dừng lỗ được thực hiện theo các quy tắc đã được thiết lập.",
+"zh-hans": "好的止损不是效果好的止损，而是按照既定规则执行的止损。",
+"zh-hant": "好的停損不是效果好的停損，而是依照既定規則執行的停損。"
+},
+"장중 저점 {0} · 저점": {
+"en": "Intraday low {0} · Low",
+"fr": "Bas intrajournalier {0} · Bas",
+"ja": "長中低点{0}・低点",
+"vi": "Thấp trong ngày {0} · Thấp",
+"zh-hans": "盘中最低价 {0} · 最低价",
+"zh-hant": "盤中最低價 {0} · 最低價"
+},
+"전설로 떠나는 월가의 영웅": {
+"de": "Ein Wall-Street-Held, der zur Legende wird",
+"en": "A Wall Street hero who becomes a legend",
+"fr": "Un héros de Wall Street devenu légende",
+"ja": "伝説に出るウォール街のヒーロー",
+"vi": "Người hùng Phố Wall trở thành huyền thoại",
+"zh-hans": "成为传奇的华尔街英雄",
+"zh-hant": "成為傳奇的華爾街英雄"
+},
+"전일 시총": {
+"en": "previous day's market cap",
+"fr": "capitalisation boursière de la veille",
+"ja": "前日時銃",
+"vi": "vốn hóa thị trường của ngày hôm trước",
+"zh-hans": "前一天的市值",
+"zh-hant": "前一天的市值"
+},
+"전일 정규장 종가 {0} pt 대비": {
+"en": "Compared to the previous day's regular market closing price {0} pt",
+"fr": "Par rapport au cours de clôture régulier du marché de la veille {0} pt",
+"ja": "前日正規場終値{0}pt対比",
+"vi": "So với giá đóng cửa thị trường thông thường ngày hôm trước {0} pt",
+"zh-hans": "与前一日常规市场收盘价相比 {0} pt",
+"zh-hant": "與前一日常規市場收盤價相比 {0} pt"
+},
+"전일 정규장 종가 ₩{0} 대비": {
+"en": "Compared to the previous day's regular market closing price ₩{0}",
+"fr": "Par rapport au cours de clôture habituel du marché de la veille ₩{0}",
+"ja": "前日正規場終値＄{0}",
+"vi": "So với giá đóng cửa thị trường thông thường của ngày hôm trước ₩{0}",
+"zh-hans": "与前一日常规市场收盘价相比 ₩{0}",
+"zh-hant": "與前一日常規市場收盤價相比 ₩{0}"
+},
+"전일 정규장 종가 대비": {
+"en": "Compared to the previous day's regular market closing price",
+"fr": "Par rapport au cours de clôture régulier du marché de la veille",
+"ja": "前日正規場終値に備え",
+"vi": "So với giá đóng cửa thị trường thông thường của ngày hôm trước",
+"zh-hans": "与前一日常规市场收盘价相比",
+"zh-hant": "與前一日常規市場收盤價相比"
+},
+"전일 정산가 ${0} 대비": {
+"en": "Compared to the previous day’s settlement price ${0}",
+"fr": "Par rapport au prix de règlement de la veille {0} $",
+"ja": "前日の決済価格${0}",
+"vi": "So với giá thanh toán của ngày hôm trước ${0}",
+"zh-hans": "与前一日结算价相比${0}",
+"zh-hant": "與前一日結算價相比${0}"
+},
+"전저점 ${0}": {
+"en": "Previous low ${0}",
+"fr": "Plus bas précédent {0} $",
+"ja": "全底 ${0}",
+"vi": "Mức thấp trước đó ${0}",
+"zh-hans": "历史最低价 ${0}",
+"zh-hant": "歷史最低價 ${0}"
+},
+"전저점 NT${0}": {
+"en": "Previous low point NT${0}",
+"fr": "Point bas précédent NT${0}",
+"ja": "全底 NT${0}",
+"vi": "Điểm thấp trước đó NT${0}",
+"zh-hans": "前低点新台币{0}",
+"zh-hant": "前低點新台幣{0}"
+},
+"전저점 {0}": {
+"en": "Previous low point {0}",
+"fr": "Point bas précédent {0}",
+"ja": "全底点{0}",
+"vi": "Điểm thấp trước đó {0}",
+"zh-hans": "前低点 {0}",
+"zh-hant": "前低點 {0}"
+},
+"전저점 {0} pt": {
+"en": "Previous low point {0} pt",
+"fr": "Point bas précédent {0} pt",
+"ja": "全底点{0}pt",
+"vi": "Điểm thấp trước đó {0} pt",
+"zh-hans": "前低点 {0} 点",
+"zh-hant": "前低點 {0} 點"
+},
+"전저점 {0}/{1} ${2}": {
+"en": "Previous low {0}/{1} ${2}",
+"fr": "Plus bas précédent {0}/{1} ${2}",
+"ja": "全底点{0}/{1} ${2}",
+"vi": "Mức thấp trước đó {0}/{1} ${2}",
+"zh-hans": "历史最低价 {0}/{1} ${2}",
+"zh-hant": "歷史最低價 {0}/{1} ${2}"
+},
+"전저점 {0}/{1} NT${2}": {
+"en": "Previous low {0}/{1} NT${2}",
+"fr": "Plus bas précédent {0}/{1} NT${2}",
+"ja": "全底点 {0}/{1} NT${2}",
+"vi": "Mức thấp trước đó {0}/{1} NT${2}",
+"zh-hans": "历史最低价 {0}/{1} 新台币{2}",
+"zh-hant": "歷史最低價 {0}/{1} 新台幣{2}"
+},
+"전저점 {0}/{1} {2}": {
+"en": "Previous low point {0}/{1} {2}",
+"fr": "Point bas précédent {0}/{1} {2}",
+"ja": "全底点 {0}/{1} {2}",
+"vi": "Điểm thấp trước đó {0}/{1} {2}",
+"zh-hans": "前低点 {0}/{1} {2}",
+"zh-hant": "前低點 {0}/{1} {2}"
+},
+"전저점 {0}/{1} ¥{2}": {
+"en": "Previous low {0}/{1} ¥{2}",
+"fr": "Plus bas précédent {0}/{1} ¥{2}",
+"ja": "全底点 {0}/{1} ¥{2}",
+"vi": "Mức thấp trước đó {0}/{1} ¥{2}",
+"zh-hans": "历史最低价 {0}/{1} ¥{2}",
+"zh-hant": "歷史最低價 {0}/{1} ¥{2}"
+},
+"전저점 {0}/{1} ₩{2}": {
+"en": "Previous low point {0}/{1} ₩{2}",
+"fr": "Point bas précédent {0}/{1} ₩{2}",
+"ja": "全底点 {0}/{1} ¥{2}",
+"vi": "Điểm thấp trước đó {0}/{1} ₩{2}",
+"zh-hans": "前低点 {0}/{1} ₩{2}",
+"zh-hant": "前低點 {0}/{1} ₩{2}"
+},
+"전저점 ¥{0}": {
+"en": "Previous low point ¥{0}",
+"fr": "Point bas précédent ¥{0}",
+"ja": "全底点 ¥{0}",
+"vi": "Điểm thấp trước đó ¥{0}",
+"zh-hans": "前低点 ¥{0}",
+"zh-hant": "前低點 ¥{0}"
+},
+"전저점 ₩{0}": {
+"en": "Previous low point ₩{0}",
+"fr": "Point bas précédent ₩{0}",
+"ja": "全店舗 ¥{0}",
+"vi": "Điểm thấp trước đó ₩{0}",
+"zh-hans": "前低点 ₩{0}",
+"zh-hant": "前低點 ₩{0}"
+},
+"점수 기준 보기": {
+"de": "Bewertungskriterien anzeigen",
+"en": "View scoring criteria",
+"fr": "Afficher les critères de notation",
+"ja": "スコア基準を見る",
+"vi": "Xem tiêu chí chấm điểm",
+"zh-hans": "查看评分标准",
+"zh-hant": "查看評分標準"
+},
+"점수 순위": {
+"de": "Punkteranking",
+"en": "score ranking",
+"fr": "classement des scores",
+"ja": "スコアランキング",
+"vi": "xếp hạng điểm số",
+"zh-hans": "分数排名",
+"zh-hant": "分數排名"
+},
+"정규장 일봉": {
+"de": "Regelmäßiges Tagesgehalt",
+"en": "Regular daily salary",
+"fr": "Salaire journalier régulier",
+"ja": "正規場一峰",
+"vi": "Lương hàng ngày đều đặn",
+"zh-hans": "每日固定工资",
+"zh-hant": "每日固定薪資"
+},
+"정규장 종가 대비 · 표시만 · ⏱ {0}": {
+"en": "Compared to regular book closing price · Display only · ⏱ {0}",
+"fr": "Par rapport au cours de clôture habituel · Affichage uniquement · ⏱ {0}",
+"ja": "正規長終値コントラスト・表示のみ・⏱{0}",
+"vi": "So với giá đóng sổ thông thường · Chỉ hiển thị · ⏱ {0}",
+"zh-hans": "与常规收盘价相比 · 仅显示 · ⏱ {0}",
+"zh-hant": "與常規收盤價相比 · 僅顯示 · ⏱ {0}"
+},
+"제{0}회 그룹 스터디 · 캔들 패턴·종·시·저·고": {
+"en": "{0} The 1st Group Study · Candle Pattern · Bell · Hour · Low · High",
+"fr": "{0} L'étude du 1er groupe · Modèle de bougie · Cloche · Heure · Faible · Haute",
+"ja": "第{0}回グループスタディ・キャンドルパターン・種・詩・低・高",
+"vi": "{0} Nghiên cứu nhóm thứ 1 · Mẫu nến · Chuông · Giờ · Thấp · Cao",
+"zh-hans": "{0} 第一组学习·蜡烛形态·响铃·小时·低·高",
+"zh-hant": "{0} 第一组学习·蜡烛形态·响铃·小时·低·高"
+},
+"조선": {
+"de": "Joseon",
+"en": "Joseon",
+"fr": "Joseon",
+"ja": "朝鮮",
+"vi": "Joseon",
+"zh-hans": "朝鲜",
+"zh-hant": "北韓"
+},
+"종목 중앙값 {0} · 확산도 {1} · 상승 {2}% · 거래대금 가속도(QQQ 대비) ×{3} · 나스닥{4} 대비 상대강도 · 마지막 정규장 기준": {
+"en": "Stock median {0} · Spread {1} · Rise {2}% · Transaction value acceleration (compared to QQQ) × {3} · Relative strength compared to NASDAQ {4} · Based on the last regular session",
+"fr": "Médiane des actions {0} · Spread {1} · Hausse de {2}% · Accélération de la valeur de transaction (par rapport à QQQ) × {3} · Force relative par rapport au NASDAQ {4} · Sur la base de la dernière session ordinaire",
+"vi": "Trung vị cổ phiếu {0} · Spread {1} · Tăng {2}% · Tăng tốc giá trị giao dịch (so với QQQ) × {3} · Sức mạnh tương đối so với NASDAQ {4} · Dựa trên phiên thông thường cuối cùng",
+"zh-hans": "股票中位数 {0} · 价差 {1} · 上涨 {2}% · 交易价值加速（与 QQQ 相比） × {3} · 与纳斯达克相比的相对强度 {4} · 基于上一届例行交易",
+"zh-hant": "股票中位數 {0} · 價差 {1} · 上漲 {2}% · 交易價值加速（與 QQQ 相比） × {3} · 與納斯達克相比的相對強度 {4} · 基於上一屆例行交易"
+},
+"종목 중앙값 {0} · 확산도 {1} · 상승 {2}% · 거래대금 점유율 ×{3}": {
+"en": "Median stock {0} · Spread {1} · Rise {2}% · Trading value share × {3}",
+"fr": "Action médiane {0} · Spread {1} · Hausse {2}% · Part de la valeur marchande × {3}",
+"ja": "種目中央値{0}・拡散度{1}・上昇{2}%・取引高シェア×{3}",
+"vi": "Cổ phiếu trung bình {0} · Spread {1} · Tăng {2}% · Giá trị giao dịch chia sẻ × {3}",
+"zh-hans": "股票中位数 {0} · 价差 {1} · 上涨 {2}% · 交易额份额 × {3}",
+"zh-hant": "股票中位数 {0} · 价差 {1} · 上涨 {2}% · 交易额份额 × {3}"
+},
+"주도 기준은 당일": {
+"en": "The standard for leading is the same day",
+"fr": "The standard for leading is the same day",
+"ja": "主導基準は当日",
+"vi": "Tiêu chuẩn dẫn đầu là cùng ngày",
+"zh-hans": "领先的标准是当天",
+"zh-hant": "领先的标准是当天"
+},
+"주도 점수 기준 보기": {
+"de": "Sehen Sie sich die Bewertungskriterien für Initiativen an",
+"en": "View initiative scoring criteria",
+"fr": "Afficher les critères de notation des initiatives",
+"ja": "主導スコア基準を表示",
+"vi": "Xem tiêu chí chấm điểm sáng kiến",
+"zh-hans": "查看主动评分标准",
+"zh-hant": "查看主動評分標準"
+},
+"주도 점수순": {
+"de": "Reihenfolge der Kapitalbewertung",
+"en": "Order of capital score",
+"fr": "Ordre de score du capital",
+"ja": "主導スコア順",
+"vi": "Thứ tự điểm vốn",
+"zh-hans": "资本分数顺序",
+"zh-hant": "資本分數順序"
+},
+"주말에 시간 내어 주식 스터디 해주셔서 감사합니다~ 유익한 시간이었습니다!": {
+"de": "Vielen Dank, dass Sie sich am Wochenende die Zeit genommen haben, Aktien zu studieren. Es war eine nützliche Zeit!",
+"en": "Thank you for taking the time to study stocks over the weekend. It was a useful time!",
+"fr": "Merci d'avoir pris le temps d'étudier les actions ce week-end. C'était un moment utile !",
+"ja": "週末に時間をかけて株式勉強してくれてありがとう〜お得な時間でした！",
+"vi": "Cảm ơn bạn đã dành thời gian nghiên cứu chứng khoán vào cuối tuần. Đó là một thời gian hữu ích!",
+"zh-hans": "感谢您周末抽出时间研究股票。这是一个有用的时间！",
+"zh-hant": "感謝您週末抽空研究股票。這是一個有用的時間！"
+},
+"주제를 난이도순이 아니라 매매 한 사이클의 순서 그대로 배치했습니다. 기준을 세운다 → 자리를 읽는다 → 실행한다 → 청산한다 → 크기를 정한다 → 마음을 지킨다. 커리큘럼과 일정은 시장 상황 및 참여자 요청에 따라 조정될 수 있습니다.": {
+"de": "Die Themen sind in der Reihenfolge des Handelszyklus geordnet, nicht in der Reihenfolge ihres Schwierigkeitsgrades. Legen Sie den Standard fest → Lesen Sie die Position → Ausführen → Löschen Sie es → Legen Sie die Größe fest → Behalten Sie Ihre Gedanken. Lehrplan und Zeitplan können je nach Marktbedingungen und Teilnehmerwünschen angepasst werden.",
+"en": "The topics are arranged in the order of the trading cycle, not in order of difficulty. Set the standard → Read the position → Execute → Clear it → Set the size → Keep your mind. Curriculum and schedule may be adjusted according to market conditions and participant requests.",
+"fr": "Les sujets sont classés par ordre du cycle commercial et non par ordre de difficulté. Définir la norme → Lire la position → Exécuter → Effacer → Définir la taille → Gardez votre esprit. Le programme et l'horaire peuvent être ajustés en fonction des conditions du marché et des demandes des participants.",
+"ja": "トピックを難易度順ではなく、売買したサイクルの順にそのまま配置しました。基準を立てる→席を読む→実行する→清算する→サイズを決める→心を守る。カリキュラムとスケジュールは、市場の状況や参加者の要求に応じて調整できます。",
+"vi": "Các chủ đề được sắp xếp theo thứ tự chu kỳ giao dịch, không theo thứ tự độ khó. Đặt tiêu chuẩn → Đọc vị trí → Thực thi → Xóa nó → Đặt kích thước → Hãy lưu ý. Chương trình giảng dạy và lịch trình có thể được điều chỉnh theo điều kiện thị trường và yêu cầu của người tham gia.",
+"zh-hans": "主题按照交易周期的顺序排列，而不是按照难度的顺序排列。设置标准→读取位置→执行→清除→设置大小→保持头脑。课程和日程可能会根据市场情况和参与者的要求进行调整。",
+"zh-hant": "主題按照交易週期的順序排列，而不是按照難度的順序排列。設定標準→讀取位置→執行→清除→設定大小→保持頭腦。課程和日程可能會根據市場狀況和參與者的要求進行調整。"
+},
+"중국 · 상하이종합": {
+"de": "China · Shanghai General",
+"en": "China · Shanghai General",
+"fr": "Chine · Shanghai Général",
+"ja": "中国・上海総合",
+"vi": "Trung Quốc · Thượng Hải tổng hợp",
+"zh-hans": "中国·上海将军",
+"zh-hant": "中國·上海將軍"
+},
+"지금 돈이 몰리는 곳을 확인하고, 내 매매 원칙을 '추세추종'으로 세우기": {
+"de": "Überprüfen Sie, wohin derzeit Geld fließt, und stellen Sie mein Handelsprinzip auf „Trendfolge“ ein.",
+"en": "Check where money is currently flowing and set my trading principle as ‘trend following’",
+"fr": "Vérifiez où l'argent circule actuellement et définissez mon principe de trading sur « suivi de tendance »",
+"ja": "今お金が集まっているところを確認し、私の売買原則を「傾向追従」にする",
+"vi": "Kiểm tra xem tiền hiện đang chảy vào đâu và đặt nguyên tắc giao dịch của tôi là 'theo xu hướng'",
+"zh-hans": "检查资金目前流向何处，并将我的交易原则设置为“趋势跟踪”",
+"zh-hant": "檢查資金目前流向何處，並將我的交易原則設定為“趨勢追蹤”"
+},
+"지금 시장에 적용하면": {
+"de": "Jetzt auf den Markt bringen",
+"en": "Applying it to the market now",
+"fr": "L'appliquer au marché maintenant",
+"ja": "今市場に適用すると",
+"vi": "Áp dụng nó vào thị trường hiện nay",
+"zh-hans": "现已应用到市场",
+"zh-hant": "現已應用在市場"
+},
+"지금 시장은 지지를 바로 받는다기보다, 저항에 다시 부딪히는 흐름을 각자 잘 확인해야 하는 구간입니다.": {
+"de": "Der aktuelle Markt befindet sich in einem Abschnitt, in dem jeder sorgfältig prüfen muss, ob der Trend erneut auf einen Widerstand stößt, anstatt sofort Unterstützung zu erhalten.",
+"en": "The current market is in a section where each person must carefully check whether the trend is hitting resistance again rather than receiving support right away.",
+"fr": "Le marché actuel se trouve dans une section où chacun doit vérifier soigneusement si la tendance atteint à nouveau la résistance plutôt que de recevoir un support immédiatement.",
+"ja": "今、市場は支持をすぐに受けるよりも、抵抗に再び当たる流れをそれぞれよく確認しなければならない区間です。",
+"vi": "Thị trường hiện tại đang ở giai đoạn mà mỗi người phải cẩn thận kiểm tra xem xu hướng có gặp lại ngưỡng kháng cự hay không thay vì nhận hỗ trợ ngay lập tức.",
+"zh-hans": "当前市场正处于一个阶段，每个人都必须仔细检查趋势是否再次遇到阻力，而不是立即获得支撑。",
+"zh-hant": "當前市場正處於一個階段，每個人都必須仔細檢查趨勢是否再次遇到阻力，而不是立即獲得支撐。"
+},
+"지수 기여": {
+"de": "Indexbeitrag",
+"en": "index contribution",
+"fr": "contribution à l'indice",
+"ja": "指数貢献",
+"vi": "đóng góp chỉ số",
+"zh-hans": "指数贡献",
+"zh-hant": "指數貢獻"
+},
+"지수 미포함": {
+"en": "Without exponent",
+"fr": "Sans exposant",
+"ja": "指数を含まない",
+"vi": "Không có số mũ",
+"zh-hans": "不带指数",
+"zh-hant": "不带指数"
+},
+"지수 변화의 {0}% · 비중 {1}%": {
+"en": "{0}% of index change · Share {1}%",
+"fr": "{0}% de la variation de l'indice · Part {1}%",
+"ja": "指数変化の{0}%・比重{1}%",
+"vi": "{0}% thay đổi chỉ số · Chia sẻ {1}%",
+"zh-hans": "指数变化{0}%·份额{1}%",
+"zh-hant": "指数变化{0}%·份额{1}%"
+},
+"지지·저항선을 감이 아니라 논리로 긋고, 실제 매매 사례로 검증하기": {
+"de": "Zeichnen Sie Unterstützungs- und Widerstandslinien mit Logik, nicht mit Intuition, und überprüfen Sie sie anhand tatsächlicher Handelsfälle.",
+"en": "Draw support and resistance lines with logic, not intuition, and verify them with actual trading cases.",
+"fr": "Tracez les lignes de support et de résistance avec logique, et non avec intuition, et vérifiez-les avec des cas de trading réels.",
+"ja": "支持・抵抗線を感ではなく論理に引き、実売買事例で検証する",
+"vi": "Vẽ các đường hỗ trợ và kháng cự bằng logic chứ không phải bằng trực giác và xác minh chúng bằng các trường hợp giao dịch thực tế.",
+"zh-hans": "用逻辑而非直觉来绘制支撑线和阻力线，并用实际交易案例进行验证。",
+"zh-hant": "用邏輯而非直覺來繪製支撐線和阻力線，並用實際交易案例來驗證。"
+},
+"지지와 저항": {
+"de": "Unterstützung und Widerstand",
+"en": "support and resistance",
+"fr": "soutien et résistance",
+"ja": "サポートと抵抗",
+"vi": "hỗ trợ và kháng cự",
+"zh-hans": "支撑和阻力",
+"zh-hant": "支撐和阻力"
+},
+"지지와 저항 현장 사진": {
+"de": "Fotos der Unterstützungs- und Widerstandsszene",
+"en": "Photos of support and resistance scene",
+"fr": "Photos de scènes de soutien et de résistance",
+"ja": "サポートと抵抗シーンの写真",
+"vi": "Hình ảnh cảnh hỗ trợ và kháng cự",
+"zh-hans": "支撑位和阻力位场景照片",
+"zh-hant": "支撐位和阻力位場景照片"
+},
+"지표로 삼는 섹터 파악": {
+"de": "Identifizieren Sie, welche Sektoren als Indikatoren verwendet werden sollen",
+"en": "Identify which sectors to use as indicators",
+"fr": "Identifier les secteurs à utiliser comme indicateurs",
+"ja": "指標とするセクターの把握",
+"vi": "Xác định những lĩnh vực nào sẽ được sử dụng làm chỉ số",
+"zh-hans": "确定使用哪些部门作为指标",
+"zh-hant": "確定使用哪些部門作為指標"
+},
+"지표로 삼는 섹터, 현물과 선물의 관계, 롱과 숏 양방향 대응으로 판단을 시장 전체로 넓힙니다.": {
+"de": "Der als Indikator verwendete Sektor, die Beziehung zwischen Spot und Futures sowie die bidirektionale Long- und Short-Reaktion erweitern das Urteilsvermögen auf den gesamten Markt.",
+"en": "The sector used as an indicator, the relationship between spot and futures, and long and short two-way response expand judgment to the entire market.",
+"fr": "Le secteur utilisé comme indicateur, la relation entre le spot et les contrats à terme, ainsi que les réponses bidirectionnelles longues et courtes, élargissent le jugement à l'ensemble du marché.",
+"ja": "指標とするセクター、現物とプレゼントの関係、ロングとショートの双方向対応で判断を市場全体に広げます。",
+"vi": "Khu vực này được sử dụng làm chỉ báo, mối quan hệ giữa giao ngay và tương lai cũng như phản ứng hai chiều dài và ngắn mở rộng phán đoán cho toàn bộ thị trường.",
+"zh-hans": "以板块为指标，现货与期货的关系，多空双向反应，将判断扩大到整个市场。",
+"zh-hant": "以板塊為指標，現貨與期貨的關係，多空雙向反應，將判斷擴大到整個市場。"
+},
+"차익": {
+"de": "Gewinn",
+"en": "profit",
+"fr": "profit",
+"ja": "差益",
+"vi": "lợi nhuận",
+"zh-hans": "利润",
+"zh-hant": "利潤"
+},
+"차트로 시장의 흐름을 읽는 추세추종, 첫걸음": {
+"de": "Trendverfolgung, den Marktfluss anhand von Diagrammen ablesen, der erste Schritt",
+"en": "Trend following, reading the market flow with charts, the first step",
+"fr": "Suivre la tendance, lire le flux du marché avec des graphiques, la première étape",
+"ja": "チャートで市場の流れを読むトレンド追従、第一歩",
+"vi": "Theo dõi xu hướng, đọc dòng chảy thị trường bằng biểu đồ, bước đầu tiên",
+"zh-hans": "趋势跟踪，用图表解读市场走势，第一步",
+"zh-hant": "趨勢跟踪，用圖表解讀市場走勢，第一步"
+},
+"참석자 한마디": {
+"de": "Ein Wort von den Teilnehmern",
+"en": "A word from attendees",
+"fr": "Le mot des participants",
+"ja": "出席者の一言",
+"vi": "Lời từ người tham dự",
+"zh-hans": "与会者的话",
+"zh-hant": "與會者的話"
+},
+"첫 독서 토론 참석자들": {
+"de": "Teilnehmer der ersten Lesungsdiskussion",
+"en": "Participants in the first reading discussion",
+"fr": "Participants à la discussion de première lecture",
+"ja": "最初の読書ディスカッション参加者",
+"vi": "Những người tham gia thảo luận về bài đọc đầu tiên",
+"zh-hans": "第一次阅读讨论的参与者",
+"zh-hant": "第一次閱讀討論的參與者"
+},
+"첫 독서토론 선정 도서 — 돈, 뜨겁게 사랑하고 차갑게 다루어라": {
+"de": "Für die erste Lesungsdiskussion ausgewähltes Buch – Geld, liebe heiß und behandle es kalt",
+"en": "Book selected for the first reading discussion - Money, love hotly and treat it coldly",
+"fr": "Livre sélectionné pour la première discussion de lecture - L'argent, aimez-le avec chaleur et traitez-le froidement",
+"ja": "最初の読書ディスカッションの選択書 — お金、熱く愛し、冷たく扱う",
+"vi": "Sách được chọn thảo luận đọc lần đầu - Tiền bạc, tình nồng nàn và đối xử lạnh lùng",
+"zh-hans": "首读讨论入选书籍——金钱、热爱与冷待",
+"zh-hant": "首讀討論入選書籍－金錢、愛與冷待"
+},
+"첫 모임 참석자들": {
+"de": "Teilnehmer des ersten Treffens",
+"en": "First meeting attendees",
+"fr": "Participants à la première réunion",
+"ja": "初めての出席者",
+"vi": "Những người tham dự cuộc họp đầu tiên",
+"zh-hans": "第一次会议参加者",
+"zh-hant": "第一次會議參加者"
+},
+"첫 시가 {0}/{1}": {
+"en": "First time {0}/{1}",
+"fr": "Première fois {0}/{1}",
+"ja": "最初の葉巻{0}/{1}",
+"vi": "Lần đầu tiên {0}/{1}",
+"zh-hans": "第一次 {0}/{1}",
+"zh-hant": "第一次 {0}/{1}"
+},
+"첫 시가 {0}/{1} ${2}": {
+"en": "First market price {0}/{1} ${2}",
+"fr": "Premier prix du marché {0}/{1} ${2}",
+"ja": "最初の葉巻 {0}/{1} ${2}",
+"vi": "Giá thị trường đầu tiên {0}/{1} ${2}",
+"zh-hans": "第一市场价格 {0}/{1} ${2}",
+"zh-hant": "第一市場價格 {0}/{1} ${2}"
+},
+"추세와 흐름": {
+"de": "Trends und Strömungen",
+"en": "trends and flows",
+"fr": "tendances et flux",
+"ja": "傾向と流れ",
+"vi": "xu hướng và dòng chảy",
+"zh-hans": "趋势和流动",
+"zh-hant": "趨勢和流動"
+},
+"추세와 흐름 — Envelope": {
+"de": "Trends und Strömungen – Umschlag",
+"en": "Trends and Flows — Envelope",
+"fr": "Tendances et flux — Enveloppe",
+"ja": "傾向と流れ — Envelope",
+"vi": "Xu hướng và Dòng chảy — Envelope",
+"zh-hans": "趋势和流程 — 信封",
+"zh-hant": "趨勢與流程 — 信封"
+},
+"추세와 흐름 — Envelope 현장 사진": {
+"de": "Trends und Strömungen – Fotos von Umschlagfeldern",
+"en": "Trends and Flows — Envelope Field Photos",
+"fr": "Tendances et flux — Photos de terrain d'enveloppe",
+"ja": "傾向と流れ — Envelope シーンの写真",
+"vi": "Xu hướng và Dòng chảy — Ảnh trường phong bì",
+"zh-hans": "趋势和流程 — 信封领域照片",
+"zh-hant": "趨勢與流程 — 信封領域照片"
+},
+"추세추종 스터디 첫 모임": {
+"de": "Erstes Treffen der Trendfolgestudie",
+"en": "Trend following study first meeting",
+"fr": "Tendance suite à la première réunion de l’étude",
+"ja": "トレンドフォロースタディ初会",
+"vi": "Xu hướng nghiên cứu sau cuộc họp đầu tiên",
+"zh-hans": "趋势跟踪研究第一次会议",
+"zh-hant": "趨勢追蹤研究第一次會議"
+},
+"추세추종 스터디 첫 모임 현장 사진": {
+"de": "Foto vom ersten Treffen der Trend Following Studie",
+"en": "Photo from the first meeting of the Trend Following Study",
+"fr": "Photo de la première réunion de l'étude de suivi des tendances",
+"ja": "トレンドフォロースタディ初の会場の写真",
+"vi": "Hình ảnh buổi họp đầu tiên của Nghiên cứu Theo dõi Xu hướng",
+"zh-hans": "趋势追踪研究第一次会议照片",
+"zh-hant": "趨勢追蹤研究第一次會議照片"
+},
+"추정 포인트": {
+"en": "estimated point",
+"fr": "point estimé",
+"ja": "推定ポイント",
+"vi": "điểm ước tính",
+"zh-hans": "估计点",
+"zh-hant": "估计点"
+},
+"캔들 패턴 · 종·시·저·고 {0}가지 가격 판단": {
+"en": "Candle pattern, closing, opening, low, high {0} price judgment",
+"fr": "Modèle de bougie, fermeture, ouverture, bas, haut {0} jugement de prix",
+"ja": "キャンドルパターン・種・市・低・高{0}の価格判定",
+"vi": "Mô hình nến, đóng cửa, mở cửa, phán đoán giá thấp, cao {0}",
+"zh-hans": "蜡烛形态、收盘价、开盘价、最低价、最高价{0}价格判断",
+"zh-hant": "蜡烛形态、收盘价、开盘价、最低价、最高价{0}价格判断"
+},
+"코스닥 일봉·하락 채널·{0}일선": {
+"en": "KOSDAQ daily peak/decline channel/{0} front line",
+"fr": "Canal de pointe/déclin quotidien du KOSDAQ/{0} ligne de front",
+"ja": "コスダック一峰・下落チャンネル・{0}一線",
+"vi": "KOSDAQ kênh đỉnh/suy thoái hàng ngày/{0} tuyến đầu",
+"zh-hans": "科斯达克每日峰值/下降通道/{0}一线",
+"zh-hant": "科斯達克每日高峰/下降通道/{0}一線"
+},
+"코스닥 투자자": {
+"de": "KOSDAQ-Investor",
+"en": "KOSDAQ investor",
+"fr": "Investisseur KOSDAQ",
+"ja": "コスダック投資家",
+"vi": "nhà đầu tư KOSDAQ",
+"zh-hans": "科斯达克投资者",
+"zh-hant": "科斯達克投資者"
+},
+"코스닥{0} (KODEX 코스닥{1} ETF 기준)": {
+"en": "KOSDAQ{0} (based on KODEX KOSDAQ{1} ETF)",
+"fr": "KOSDAQ{0} (basé sur l'ETF KODEX KOSDAQ{1})",
+"ja": "コスダック{0} (KODEX コスダック{1} ETF基準)",
+"vi": "KOSDAQ{0} (dựa trên KODEX KOSDAQ{1} ETF)",
+"zh-hans": "KOSDAQ{0}（基于 KODEX KOSDAQ{1} ETF）",
+"zh-hant": "KOSDAQ{0}（基於 KODEX KOSDAQ{1} ETF）"
+},
+"코스닥{0} (KODEX 코스닥{1} ETF 기준) · 현재 ₩{2} · 하단 ₩{3} · 상단 ₩{4}": {
+"en": "KOSDAQ{0} (based on KODEX KOSDAQ{1} ETF) · Current ₩{2} · Bottom ₩{3} · Top ₩{4}",
+"fr": "KOSDAQ{0} (basé sur l'ETF KODEX KOSDAQ{1}) · Actuel ₩{2} · Bas ₩{3} · Haut ₩{4}",
+"vi": "KOSDAQ{0} (dựa trên KODEX KOSDAQ{1} ETF) · Hiện tại ₩{2} · Đáy ₩{3} · Cao nhất ₩{4}",
+"zh-hans": "KOSDAQ{0}（基于 KODEX KOSDAQ{1} ETF） · 当前 ₩{2} · 底部 ₩{3} · 顶部 ₩{4}",
+"zh-hant": "KOSDAQ{0}（基於 KODEX KOSDAQ{1} ETF） · 目前 ₩{2} · 底部 ₩{3} · 頂部 ₩{4}"
+},
+"코스닥{0} (KODEX 코스닥{1} ETF 기준) 채널 가격 위치": {
+"en": "KOSDAQ{0} (based on KODEX KOSDAQ{1} ETF) Channel price location",
+"fr": "KOSDAQ{0} (basé sur l'ETF KODEX KOSDAQ{1}) Localisation des prix du canal",
+"ja": "コスダック{0} (KODEX コスダック{1} ETF基準) チャンネル価格位置",
+"vi": "KOSDAQ{0} (dựa trên KODEX KOSDAQ{1} ETF) Vị trí giá kênh",
+"zh-hans": "KOSDAQ{0}（基于 KODEX KOSDAQ{1} ETF） 通道价格位置",
+"zh-hant": "KOSDAQ{0}（基於 KODEX KOSDAQ{1} ETF） 通道價格位置"
+},
+"코스닥{0} 인버스": {
+"en": "KOSDAQ{0} Inverse",
+"fr": "KOSDAQ{0} Inverse",
+"ja": "コスダック{0} インバース",
+"vi": "KOSDAQ{0} nghịch đảo",
+"zh-hans": "科斯达克{0} 反转",
+"zh-hant": "科斯達克{0} 反轉"
+},
+"코스톨라니의 달걀 — 지금이 어느 국면인지를 먼저 보고, 그다음에 매수·매도·현금을 판단합니다.": {
+"de": "Kostolanis Ei – Schauen Sie sich zunächst an, in welcher Phase es sich befindet, und entscheiden Sie dann, ob Sie es kaufen, verkaufen oder in bar einlösen möchten.",
+"en": "Kostolani's Egg - First look at what phase it is in, then decide whether to buy, sell, or cash.",
+"fr": "Oeuf de Kostolani – Regardez d’abord dans quelle phase il se trouve, puis décidez s’il faut acheter, vendre ou encaisser.",
+"ja": "コストラニの卵 — 今がどの局面なのかを先に見て、次に買収・売り・現金を判断します。",
+"vi": "Trứng của Kostolani - Trước tiên hãy xem nó đang ở giai đoạn nào, sau đó quyết định nên mua, bán hay tiền mặt.",
+"zh-hans": "科斯托拉尼的蛋 - 首先看看它处于什么阶段，然后决定是否购买、出售或兑现。",
+"zh-hant": "科斯托拉尼的蛋 - 首先看看它處於什麼階段，然後決定是否購買、出售或兌現。"
+},
+"코스피 {0} (-{1}%) · 코스닥 {2} (-{3}%) · {4}/{5} 마감 · 코스피{6} 야간선물 {7} (주간 종가 {8} 대비 +{9}%, NH) · 코스피{10} 야간·{11}시간 {12} (종가 이후 -{13}%, 종가 시각 {14}) · 나스닥{15} {16} (-{17}%, 기준 {18}시간 전 {19}) · S&P{20} {21} (-{22}%, 기준 {23}시간 전 {24}) · WTI ${25} (-{26}%, 기준 {27}시간 전 ${28}) · 브렌트 ${29} (-{30}%, 기준 {31}시간 전 ${32}) · 금 ${33} (+{34}%, 기준 {35}시간 전 ${36}) · 원/달러 {37} (+{38}%, 기준 전일 종가 {39}) · 속보 이란 인근에서 F-{40} 전투기 추락 후 미군 조종사 구조 · FT": {
+"en": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · {4}/{5} Closed · KOSPI{6} Night Futures {7} (+{9}% compared to weekly closing price {8}, NH) · KOSPI{10} Night · {11} hours {12} (-{13}% after closing price, closing time {14}) · NASDAQ {15} {16} (-{17}%, by {18} hours ago {19}) · S&P{20} {21} (-{22}%, by {23} hours ago {24}) · WTI ${25} (-{26}%, by {27} hours ago ${28}) · Brent ${29} (-{30}%, by {31} hours ago ${32}) · Gold ${33} (+{34}%, based on {35} hours ago ${36}) · Won/dollar {37} (+{38}%, based on previous day's closing price {39}) · Breaking News US military pilot rescued after F-{40} fighter jet crashes near Iran · FT",
+"fr": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · {4}/{5} Fermé · KOSPI{6} Night Futures {7} (+{9}% par rapport au cours de clôture hebdomadaire {8}, NH) · KOSPI{10} Nuit · {11} heures {12} (-{13}% après cours de clôture, heure de clôture {14}) · NASDAQ {15} {16} (-{17}%, il y a {18} heures {19}) · S&P{20} {21} (-{22}%, il y a {23} heures {24}) · WTI ${25} (-{26}%, il y a {27} heures ${28}) · Brent ${29} (-{30}%, il y a {31} heures ${32}) · Or ${33} (+{34}%, sur la base de {35} heures il y a {36} $) · Won/dollar {37} (+{38}%, sur la base du cours de clôture de la veille {39}) · Dernières nouvelles Un pilote militaire américain sauvé après le crash d'un avion de combat F-{40} près de l'Iran · FT",
+"zh-hans": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · {4}/{5} 收盘 · KOSPI{6} 夜间期货 {7}（与每周收盘价 {8} 相比，+{9}%，NH） · KOSPI{10} 夜间 · {11} 小时 {12}（收盘价后的-{13}%，收盘时间 {14}） · 纳斯达克 {15} {16}（-{17}%，{18}小时前{19}）·标准普尔{20}{21}（-{22}%，{23}小时前{24}）·WTI ${25}（-{26}%，{27}小时前${28}）·布伦特原油${29}（-{30}%，{31}小时前${32}）·黄金${33} (+{34}%，基于 {35} 小时前 ${36}) · 韩元/美元 {37} (+{38}%，基于前一天收盘价 {39}) · 突发新闻 F-{40} 战斗机在伊朗附近坠毁后获救 · FT",
+"zh-hant": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · {4}/{5} 收盘 · KOSPI{6} 夜间期货 {7}（与每周收盘价 {8} 相比，+{9}%，NH） · KOSPI{10} 夜间 · {11} 小时 {12}（收盘价后的-{13}%，收盘时间 {14}） · 纳斯达克 {15} {16}（-{17}%，{18}小时前{19}）·标准普尔{20}{21}（-{22}%，{23}小时前{24}）·WTI ${25}（-{26}%，{27}小时前${28}）·布伦特原油${29}（-{30}%，{31}小时前${32}）·黄金${33} (+{34}%，基于 {35} 小时前 ${36}) · 韩元/美元 {37} (+{38}%，基于前一天收盘价 {39}) · 突发新闻 F-{40} 战斗机在伊朗附近坠毁后获救 · FT"
+},
+"코스피 · 현재 {0} pt · 하단 {1} pt · 상단 {2} pt": {
+"en": "KOSPI · Current {0} pt · Bottom {1} pt · Top {2} pt",
+"fr": "KOSPI · Courant {0} pt · Bas {1} pt · Haut {2} pt",
+"ja": "コスピ・現在{0}pt・下部{1}pt・上部{2}pt",
+"vi": "KOSPI · Hiện tại {0} điểm · Dưới cùng {1} điểm · Top {2} điểm",
+"zh-hans": "KOSPI · 当前 {0} 点 · 底部 {1} 点 · 顶部 {2} 点",
+"zh-hant": "KOSPI · 目前 {0} 點 · 底部 {1} 點 · 頂部 {2} 點"
+},
+"코스피 비중": {
+"de": "KOSPI-Anteil",
+"en": "KOSPI proportion",
+"fr": "Proportion de KOSPI",
+"ja": "コスピ比重",
+"vi": "Tỷ lệ KOSPI",
+"zh-hans": "韩国综合股价指数比例",
+"zh-hant": "韩国综合股价指数比例"
+},
+"코스피 일봉·하락 채널·{0}일선": {
+"en": "KOSPI daily peak/decline channel/{0} front line",
+"fr": "Canal de pointe/déclin quotidien KOSPI/{0} première ligne",
+"ja": "コスピ一峰・下落チャンネル・{0}一線",
+"vi": "KOSPI kênh đỉnh/suy thoái hàng ngày/{0} tuyến đầu",
+"zh-hans": "KOSPI 每日峰值/下降通道/{0}前线",
+"zh-hant": "KOSPI 每日高峰/下降通道/{0}前線"
+},
+"코스피 채널 가격 위치": {
+"en": "KOSPI Channel Price Location",
+"fr": "Emplacement des prix du canal KOSPI",
+"ja": "コスピチャンネル価格位置",
+"vi": "Vị trí giá kênh KOSPI",
+"zh-hans": "KOSPI 通道价格位置",
+"zh-hant": "KOSPI 頻道價格位置"
+},
+"코스피 투자자": {
+"de": "KOSPI-Investor",
+"en": "KOSPI investor",
+"fr": "Investisseur KOSPI",
+"ja": "コスピ投資家",
+"vi": "nhà đầu tư KOSPI",
+"zh-hans": "韩国综合股价指数投资者",
+"zh-hant": "韓國綜合股價指數投資者"
+},
+"코스피{0} 야간·{1}시간 {2} (종가": {
+"en": "KOSPI{0} Night·{1}Hour {2} (Closing price",
+"fr": "KOSPI{0} Nuit·{1}Heure {2} (Cours de clôture",
+"ja": "コスピ{0}夜間・{1}時間{2} (終値",
+"vi": "KOSPI{0} Đêm·{1}Giờ {2} (Giá đóng cửa",
+"zh-hans": "KOSPI{0}晚·{1}小时{2}（收盘价",
+"zh-hant": "KOSPI{0}晚·{1}小時{2}（收盤價"
+},
+"코스피{0} 야간선물": {
+"en": "KOSPI{0} Night Futures",
+"fr": "KOSPI{0} Futures nuit",
+"ja": "コスピ{0}ナイトギフト",
+"vi": "KOSPI{0} Hợp đồng tương lai ban đêm",
+"zh-hans": "KOSPI{0} 夜间期货",
+"zh-hant": "KOSPI{0} 夜间期货"
+},
+"코스피{0} 야간선물 {1} (주간 종가 {2}": {
+"en": "KOSPI{0} Night futures {1} (Weekly closing price {2}",
+"fr": "KOSPI{0} Futures nuit {1} (Cours de clôture hebdomadaire {2}",
+"ja": "コスピ{0}ナイトギフト{1}（昼間終値{2}",
+"vi": "KOSPI{0} Hợp đồng tương lai ban đêm {1} (Giá đóng cửa hàng tuần {2}",
+"zh-hans": "KOSPI{0} 夜间期货 {1}（每周收盘价 {2}",
+"zh-hant": "KOSPI{0} 夜間期貨 {1}（每週收盤價 {2}"
+},
+"코스피{0} 인버스 {1}X": {
+"en": "KOSPI{0} Inverse {1}X",
+"fr": "KOSPI{0} Inverse {1}X",
+"ja": "コスピ{0}インバース{1}X",
+"vi": "KOSPI{0} Nghịch đảo {1}X",
+"zh-hans": "KOSPI{0} 反转 {1}X",
+"zh-hant": "KOSPI{0} 反轉 {1}X"
+},
+"코스피·코스닥 지수 레버리지": {
+"de": "Hebelwirkung des KOSPI/KOSDAQ-Index",
+"en": "KOSPI/KOSDAQ Index Leverage",
+"fr": "Levier de l’indice KOSPI/KOSDAQ",
+"ja": "コスピ・コスダック指数レバレッジ",
+"vi": "Đòn bẩy chỉ số KOSPI/KOSDAQ",
+"zh-hans": "KOSPI/KOSDAQ 指数杠杆",
+"zh-hant": "KOSPI/KOSDAQ 指數槓桿"
+},
+"코히런트": {
+"en": "Coherent",
+"fr": "Cohérent",
+"ja": "コヒレント",
+"vi": "mạch lạc",
+"zh-hans": "相干",
+"zh-hant": "相干"
+},
+"코히런트 일봉·하락 채널·{0}일선": {
+"en": "Coherent Daily/Decline Channel/{0} Frontline",
+"fr": "Quotidien cohérent/Canal de déclin/{0} Frontline",
+"ja": "コヒレント一峰・下落チャンネル・{0}一線",
+"vi": "Mạch lạc hàng ngày/Kênh từ chối/{0} Tuyến đầu",
+"zh-hans": "相干每日/下降通道/{0}前线",
+"zh-hant": "相干每日/下降通道/{0}前線"
+},
+"키옥시아 일봉·하락 채널·{0}일선": {
+"en": "Kioxia daily peak/decline channel/{0} front line",
+"fr": "Canal de pointe/déclin quotidien de Kioxia/{0} ligne de front",
+"ja": "キオクシア一峰・下落チャンネル・{0}一線",
+"vi": "Kênh đỉnh/suy thoái hàng ngày của Kioxia/{0} tuyến đầu",
+"zh-hans": "Kioxia每日峰值/下降通道/{0}前线",
+"zh-hant": "Kioxia每日高峰/下降通道/{0}前線"
+},
+"텔레그램 주요 이슈": {
+"de": "Wichtige Probleme bei Telegram",
+"en": "Telegram major issues",
+"fr": "Problèmes majeurs des télégrammes",
+"ja": "テレグラムの主な問題",
+"vi": "Các vấn đề chính của Telegram",
+"zh-hans": "Telegram 的主要问题",
+"zh-hant": "Telegram 的主要問題"
+},
+"투자에 대한 생각": {
+"de": "Gedanken zum Thema Investitionen",
+"en": "thoughts on investment",
+"fr": "réflexions sur l'investissement",
+"ja": "投資に関する考え",
+"vi": "suy nghĩ về đầu tư",
+"zh-hans": "投资想法",
+"zh-hant": "投資想法"
+},
+"패키지 기판": {
+"de": "Verpackungssubstrat",
+"en": "package substrate",
+"fr": "substrat d'emballage",
+"ja": "パッケージ基板",
+"vi": "chất nền gói",
+"zh-hans": "封装基板",
+"zh-hant": "封裝基板"
+},
+"팬데믹 이후 정책금리가 낮게 유지된 시기에 장단기 금리차가 넓어졌습니다.": {
+"de": "Nach der Pandemie vergrößerte sich die Kluft zwischen kurz- und langfristigen Zinssätzen in einer Zeit, in der die Leitzinsen niedrig blieben.",
+"en": "After the pandemic, the gap between short- and long-term interest rates widened during a period when policy interest rates remained low.",
+"fr": "Après la pandémie, l’écart entre les taux d’intérêt à court et à long terme s’est creusé pendant une période où les taux d’intérêt directeurs sont restés bas.",
+"ja": "ファンデミック以降、政策金利が低く維持された時期に長短期金利差が広がりました。",
+"vi": "Sau đại dịch, khoảng cách giữa lãi suất ngắn hạn và dài hạn ngày càng gia tăng trong thời kỳ lãi suất chính sách vẫn ở mức thấp.",
+"zh-hans": "疫情发生后，在政策利率维持低位的时期，短期利率与长期利率的差距扩大。",
+"zh-hant": "疫情發生後，在政策利率維持低點的時期，短期利率與長期利率的差距擴大。"
+},
+"프랑스 · CAC{0}": {
+"en": "France · CAC{0}",
+"fr": "France · CAC{0}",
+"ja": "フランス · CAC{0}",
+"vi": "Pháp · CAC{0}",
+"zh-hans": "法国·CAC{0}",
+"zh-hant": "法國·CAC{0}"
+},
+"프로그램": {
+"de": "Programm",
+"en": "program",
+"fr": "programme",
+"ja": "プログラム",
+"vi": "chương trình",
+"zh-hans": "节目",
+"zh-hant": "節目"
+},
+"프로그램 매매": {
+"de": "Programmhandel",
+"en": "program trading",
+"fr": "trading de programmes",
+"ja": "プログラムマーケティング",
+"vi": "chương trình giao dịch",
+"zh-hans": "程序化交易",
+"zh-hant": "程式化交易"
+},
+"피터 린치·존 로스차일드": {
+"de": "Peter Lynch, John Rothschild",
+"en": "Peter Lynch, John Rothschild",
+"fr": "Peter Lynch, John Rothschild",
+"ja": "ピーター・リンチ・ジョン・ロスチャイルド",
+"vi": "Peter Lynch, John Rothschild",
+"zh-hans": "彼得·林奇、约翰·罗斯柴尔德",
+"zh-hant": "彼得林區、約翰羅斯柴爾德"
+},
+"필립 피셔": {
+"de": "Philipp Fischer",
+"en": "philip fischer",
+"fr": "Philippe Fischer",
+"ja": "フィリップフィッシャー",
+"vi": "philip ficher",
+"zh-hans": "菲利普·费舍尔",
+"zh-hant": "菲利普·費雪"
+},
+"하워드 막스": {
+"de": "Howard Marx",
+"en": "howard marx",
+"fr": "Howard Marx",
+"ja": "ハワードマックス",
+"vi": "Howard Marx",
+"zh-hans": "霍华德·马克思",
+"zh-hant": "霍華‧馬克思"
+},
+"한국 반도체": {
+"de": "Koreanischer Halbleiter",
+"en": "Korean Semiconductor",
+"fr": "Semi-conducteur coréen",
+"ja": "韓国半導体",
+"vi": "Chất bán dẫn Hàn Quốc",
+"zh-hans": "韩国半导体",
+"zh-hant": "韓國半導體"
+},
+"한국은행": {
+"de": "Bank von Korea",
+"en": "Bank of Korea",
+"fr": "Banque de Corée",
+"ja": "韓国銀行",
+"vi": "Ngân hàng Hàn Quốc",
+"zh-hans": "韩国银行",
+"zh-hant": "韓國銀行"
+},
+"한국은행 금융통화위원회 정기회의": {
+"de": "Regelmäßige Sitzung des geldpolitischen Ausschusses der Bank of Korea",
+"en": "Bank of Korea Monetary Policy Committee regular meeting",
+"fr": "Réunion ordinaire du Comité de politique monétaire de la Banque de Corée",
+"ja": "韓国銀行金融通貨委員会定期会議",
+"vi": "Cuộc họp thường kỳ của Ủy ban Chính sách tiền tệ Ngân hàng Hàn Quốc",
+"zh-hans": "韩国央行货币政策委员会例行会议",
+"zh-hant": "韓國央行貨幣政策委員會例行會議"
+},
+"한국은행의 연간 정기회의 일정입니다.": {
+"de": "Dies ist der jährliche reguläre Sitzungsplan der Bank of Korea.",
+"en": "This is the Bank of Korea’s annual regular meeting schedule.",
+"fr": "Il s’agit du calendrier des réunions annuelles ordinaires de la Banque de Corée.",
+"ja": "韓国銀行の年間定期会の日程です。",
+"vi": "Đây là lịch họp thường kỳ hàng năm của Ngân hàng Hàn Quốc.",
+"zh-hans": "这是韩国央行的年度定期会议日程。",
+"zh-hant": "這是韓國央行的年度定期會議日程。"
+},
+"함께 읽을 {0}권": {
+"de": "{0} Bücher zum gemeinsamen Lesen",
+"en": "{0} books to read together",
+"fr": "{0} livres à lire ensemble",
+"ja": "一緒に読む{0}巻",
+"vi": "{0} sách cùng đọc",
+"zh-hans": "{0} 一起读的书",
+"zh-hant": "{0} 一起讀的書"
+},
+"함께 짚은 핵심": {
+"de": "Wichtige Punkte gemeinsam dargelegt",
+"en": "Key points pointed out together",
+"fr": "Points clés soulignés ensemble",
+"ja": "一緒にわらのコア",
+"vi": "Những điểm chính được chỉ ra cùng nhau",
+"zh-hans": "重点共同指出",
+"zh-hant": "重點共同指出"
+},
+"항셍지수 (pt)": {
+"en": "Hang Seng Index (pt)",
+"fr": "Indice Hang Seng (pt)",
+"ja": "ハンセン指数（pt）",
+"vi": "Chỉ số Hang Seng (pt)",
+"zh-hans": "恒生指数（点）",
+"zh-hant": "恆生指數（點）"
+},
+"항셍지수 (pt) 일봉·하락 채널·{0}일선": {
+"en": "Hang Seng Index (pt) Daily/Decline Channel/{0} Front Line",
+"fr": "Indice Hang Seng (pt) Quotidien/Canal de déclin/{0} Ligne de front",
+"ja": "ハンセン指数（pt）一峰・下落チャンネル・{0}",
+"vi": "Chỉ số Hang Seng (pt) Kênh hàng ngày/Từ chối/{0} Tuyến trước",
+"zh-hans": "恒生指数 (pt) 每日/下跌通道/{0} 前线",
+"zh-hant": "恆生指數 (pt) 每日/下跌通道/{0} 前線"
+},
+"항셍지수 인버스": {
+"de": "Hang-Seng-Index invers",
+"en": "Hang Seng Index Inverse",
+"fr": "Indice Hang Seng inversé",
+"ja": "ハンサン指数インバース",
+"vi": "Đảo ngược chỉ số Hang Seng",
+"zh-hans": "恒生指数反向",
+"zh-hant": "恆生指數反向"
+},
+"항셍테크 레버리지": {
+"de": "Hang Seng Tech Leverage",
+"en": "Hang Seng Tech Leverage",
+"fr": "L'effet de levier technologique de Hang Seng",
+"ja": "ハンサンテックレバレッジ",
+"vi": "Đòn bẩy công nghệ Hang Seng",
+"zh-hans": "恒生科技杠杆",
+"zh-hant": "恆生科技槓桿"
+},
+"항셍테크 인버스": {
+"de": "Hang Seng Tech Inverse",
+"en": "Hang Seng Tech Inverse",
+"fr": "Hang Seng Tech Inverse",
+"ja": "ハンサンテックインバース",
+"vi": "Hang Seng Tech nghịch đảo",
+"zh-hans": "恒生科技逆向",
+"zh-hant": "恆生科技逆向"
+},
+"현명한 투자자": {
+"de": "kluger Investor",
+"en": "smart investor",
+"fr": "investisseur intelligent",
+"ja": "賢い投資家",
+"vi": "nhà đầu tư thông minh",
+"zh-hans": "聪明的投资者",
+"zh-hant": "聰明的投資者"
+},
+"현명한 투자자 현장 사진": {
+"de": "Smart-Investor-Szenenfotos",
+"en": "Smart Investor Scene Photos",
+"fr": "Photos de la scène des investisseurs intelligents",
+"ja": "賢明な投資家のシーンの写真",
+"vi": "Hình ảnh cảnh nhà đầu tư thông minh",
+"zh-hans": "精明投资者现场照片",
+"zh-hant": "精明投資者現場照片"
+},
+"현물과 선물": {
+"de": "Spot und Futures",
+"en": "spot and futures",
+"fr": "spot et futures",
+"ja": "現物と贈り物",
+"vi": "giao ngay và tương lai",
+"zh-hans": "现货和期货",
+"zh-hant": "現貨和期貨"
+},
+"호가창 보는 법": {
+"de": "So liest man das Buch",
+"en": "How to read the book",
+"fr": "Comment lire le livre",
+"ja": "ホガ窓の見方",
+"vi": "Cách đọc sách",
+"zh-hans": "如何阅读这本书",
+"zh-hant": "如何閱讀這本書"
+},
+"홍콩 · 항셍": {
+"de": "Hongkong · Hang Seng",
+"en": "Hong Kong · Hang Seng",
+"fr": "Hong Kong · Hang Seng",
+"ja": "香港・ハンセン",
+"vi": "Hồng Kông · Hang Seng",
+"zh-hans": "香港·恒生",
+"zh-hant": "香港·恆生"
+},
+"화면에 띄운 시황 자료": {
+"de": "Marktdaten werden auf dem Bildschirm angezeigt",
+"en": "Market data displayed on screen",
+"fr": "Données de marché affichées à l'écran",
+"ja": "画面に浮かぶ市況資料",
+"vi": "Dữ liệu thị trường hiển thị trên màn hình",
+"zh-hans": "屏幕显示市场数据",
+"zh-hant": "螢幕顯示市場數據"
+},
+"화이트보드 정리": {
+"de": "Whiteboard-Organisation",
+"en": "Whiteboard organization",
+"fr": "Organisation du tableau blanc",
+"ja": "ホワイトボードの整理",
+"vi": "Tổ chức bảng trắng",
+"zh-hans": "白板组织",
+"zh-hant": "白板組織"
+},
+"화이트보드에 추세추종 매매의 기본 관점을 정리했습니다.": {
+"de": "Ich habe die Grundlagen des Trendfolgehandels auf einem Whiteboard zusammengefasst.",
+"en": "I summarized the basics of trend-following trading on a whiteboard.",
+"fr": "J'ai résumé les bases du trading de suivi de tendance sur un tableau blanc.",
+"ja": "ホワイトボードにトレンド追従売買の基本視点をまとめました。",
+"vi": "Tôi tóm tắt những điều cơ bản về giao dịch theo xu hướng trên bảng trắng.",
+"zh-hans": "我在白板上总结了趋势跟踪交易的基础知识。",
+"zh-hant": "我在白板上總結了趨勢追蹤交易的基礎知識。"
+},
+"화홍반도체 A (상하이·위안)": {
+"en": "Huahong Semiconductor A (Shanghai/Yuan)",
+"fr": "Huahong Semiconductor A (Shanghai/Yuan)",
+"ja": "華紅半導体A（上海・慰安）",
+"vi": "Công ty bán dẫn Huahong A (Thượng Hải/Nhân dân tệ)",
+"zh-hans": "华虹半导体A（上海/元）",
+"zh-hant": "華虹半導體A（上海/元）"
+},
+"화홍반도체 A (상하이·위안) 일봉·하락 채널·{0}일선": {
+"en": "Huahong Semiconductor A (Shanghai/Yuan) Daily/Decline Channel/{0} Front Line",
+"fr": "Huahong Semiconductor A (Shanghai/Yuan) Quotidien/Decline Channel/{0} Front Line",
+"ja": "華紅半導体A（上海・慰安）一峰・下落チャンネル・{0}一線",
+"vi": "Huahong Semiconductor A (Thượng Hải/Nhân dân tệ) Kênh hàng ngày/Từ chối/{0} Tuyến đầu",
+"zh-hans": "华虹半导体A（上海，元）日线/下跌通道/{0}前线",
+"zh-hant": "華虹半導體A（上海，元）日線/下跌通道/{0}前線"
+},
+"화홍반도체 H (홍콩·HK$)": {
+"en": "Hwahong Semiconductor H (Hong Kong·HK$)",
+"fr": "Hwahong Semiconductor H (Hong Kong·HK$)",
+"ja": "華紅半導体H（香港・HK$）",
+"vi": "Chất bán dẫn Hwahong H (Hồng Kông·HK$)",
+"zh-hans": "华虹半导体H（香港·HK$）",
+"zh-hant": "華虹半導體H（香港·HK$）"
+},
+"화홍반도체 H (홍콩·HK$) 일봉·하락 채널·{0}일선": {
+"en": "Hwahong Semiconductor H (Hong Kong, HK$) daily/decrease channel/{0} front line",
+"fr": "Hwahong Semiconductor H (Hong Kong, HK$) quotidien/diminution du canal/{0} première ligne",
+"ja": "華紅半導体H (香港・HK$) 一峰・下落チャンネル・{0}一線",
+"vi": "Hwahong Semiconductor H (Hồng Kông, HK$) hàng ngày/kênh giảm/{0} tuyến đầu",
+"zh-hans": "华虹半导体H（香港，港元）日线/下跌通道/{0}前线",
+"zh-hant": "華虹半導體H（香港，港幣）日線/下跌通道/{0}前線"
+},
+"환율": {
+"de": "Wechselkurs",
+"en": "exchange rate",
+"fr": "taux de change",
+"ja": "為替レート",
+"vi": "tỷ giá hối đoái",
+"zh-hans": "汇率",
+"zh-hant": "匯率"
+},
+"휘발유": {
+"de": "Benzin",
+"en": "gasoline",
+"fr": "essence",
+"ja": "ガソリン",
+"vi": "xăng",
+"zh-hans": "汽油",
+"zh-hant": "汽油"
+},
+"＋ SK하이닉스": {
+"de": "+ SK Hynix",
+"en": "+ SK Hynix",
+"fr": "+ SK Hynix",
+"ja": "＋ SKハイニックス",
+"vi": "+ SK Hynix",
+"zh-hans": "+ SK海力士",
+"zh-hant": "+ SK海力士"
+},
+"＋ 삼성전자": {
+"de": "+ Samsung-Elektronik",
+"en": "+ Samsung Electronics",
+"fr": "+ Samsung Électronique",
+"ja": "＋ サムスン電子",
+"vi": "+ Điện Tử Samsung",
+"zh-hans": "+ 三星电子",
+"zh-hant": "+ 三星電子"
+},
+"＋ 엔비디아": {
+"de": "+ NVIDIA",
+"en": "+ NVIDIA",
+"fr": "+ Nvidia",
+"ja": "＋ NVIDIA",
+"vi": "+ NVIDIA",
+"zh-hans": "+ 英伟达",
+"zh-hant": "+ 英偉達"
+},
+"＋ 코스피": {
+"de": "+ KOSPI",
+"en": "+ KOSPI",
+"fr": "+ KOSPI",
+"ja": "＋コスピ",
+"vi": "+ KOSPI",
+"zh-hans": "+ 韩国综合股价指数",
+"zh-hant": "+ 韓國綜合股價指數"
+},
+"🇨🇳 CXMT 창신메모리 (상하이·위안)": {
+"de": "🇨🇳 CXMT Changshin Memory (Shanghai·Yuan)",
+"en": "🇨🇳 CXMT Changshin Memory (Shanghai·Yuan)",
+"fr": "🇨🇳 Mémoire CXMT Changshin (Shanghai·Yuan)",
+"ja": "🇨🇳 CXMT創新メモリ（上海・元）",
+"vi": "🇨🇳 Bộ nhớ CXMT Changshin (Thượng Hải·Nhân dân tệ)",
+"zh-hans": "🇨🇳长鑫存储长信内存（上海·元）",
+"zh-hant": "🇨🇳長鑫儲存長信記憶體（上海·元）"
+},
+"🇨🇳 SMIC A (상하이·위안)": {
+"de": "🇨🇳 SMIC A (Shanghai Yuan)",
+"en": "🇨🇳 SMIC A (Shanghai Yuan)",
+"fr": "🇨🇳 SMIC A (Yuan de Shanghai)",
+"ja": "🇨🇳 SMIC A (上海・元)",
+"vi": "🇨🇳 SMIC A (Nhân dân tệ Thượng Hải)",
+"zh-hans": "🇨🇳 中芯国际A（上海元）",
+"zh-hant": "🇨🇳 中芯國際A（上海元）"
+},
+"🇨🇳 기가디바이스 (상하이·위안)": {
+"de": "🇨🇳 Giga-Gerät (Shanghai, Yuan)",
+"en": "🇨🇳 Giga Device (Shanghai, Yuan)",
+"fr": "🇨🇳 Appareil Giga (Shanghai, Yuan)",
+"ja": "🇨🇳 ギガデバイス（上海・元）",
+"vi": "🇨🇳 Thiết bị Giga (Thượng Hải, Yuan)",
+"zh-hans": "🇨🇳 Giga Device（上海，元）",
+"zh-hant": "🇨🇳 Giga Device（上海，元）"
+},
+"🇨🇳 중국": {
+"de": "🇨🇳China",
+"en": "🇨🇳China",
+"fr": "🇨🇳Chine",
+"ja": "🇨🇳 中国",
+"vi": "🇨🇳Trung Quốc",
+"zh-hans": "🇨🇳中国",
+"zh-hant": "🇨🇳中國"
+},
+"🇨🇳 중국·홍콩 업종": {
+"de": "🇨🇳 Industrie in China und Hongkong",
+"en": "🇨🇳 China and Hong Kong industries",
+"fr": "🇨🇳 Industries chinoises et hongkongaises",
+"ja": "🇨🇳 中国・香港業種",
+"vi": "🇨🇳 Ngành công nghiệp Trung Quốc và Hồng Kông",
+"zh-hans": "🇨🇳中国及香港工业",
+"zh-hant": "🇨🇳中國及香港工業"
+},
+"🇨🇳 화홍반도체 A (상하이·위안)": {
+"en": "🇨🇳 Huahong Semiconductor A (Shanghai·Yuan)",
+"fr": "🇨🇳 Huahong Semiconductor A (Shanghai·Yuan)",
+"ja": "🇨🇳華紅半導体A（上海・慰安）",
+"vi": "🇨🇳 Công ty bán dẫn Huahong A (Thượng Hải·Nhân dân tệ)",
+"zh-hans": "🇨🇳华虹半导体A（上海·园）",
+"zh-hant": "🇨🇳華虹半導體A（上海·園）"
+},
+"🇭🇰 SMIC H (홍콩·HK$)": {
+"en": "🇭🇰 SMIC H (Hong Kong·HK$)",
+"fr": "🇭🇰 SMIC H (Hong Kong·HK$)",
+"ja": "🇭🇰 SMIC H (香港・HK$)",
+"vi": "🇭🇰 SMIC H (Hồng Kông·HK$)",
+"zh-hans": "🇭🇰中芯国际H（香港·HK$）",
+"zh-hant": "🇭🇰中芯國際H（香港·HK$）"
+},
+"🇭🇰 홍콩": {
+"de": "🇭🇰 Hongkong",
+"en": "🇭🇰 Hong Kong",
+"fr": "🇭🇰 Hong Kong",
+"ja": "🇭🇰 香港",
+"vi": "🇭🇰 Hồng Kông",
+"zh-hans": "🇭🇰香港",
+"zh-hant": "🇭🇰香港"
+},
+"🇭🇰 화홍반도체 H (홍콩·HK$)": {
+"de": "🇭🇰 Hwahong Semiconductor H (Hongkong·HK$)",
+"en": "🇭🇰 Hwahong Semiconductor H (Hong Kong·HK$)",
+"fr": "🇭🇰 Hwahong Semiconductor H (Hong Kong·HK$)",
+"ja": "🇭🇰 華紅半導体 H (香港・HK$)",
+"vi": "🇭🇰 Chất bán dẫn Hwahong H (Hồng Kông·HK$)",
+"zh-hans": "🇭🇰华虹半导体H（香港·HK$）",
+"zh-hant": "🇭🇰華虹半導體H（香港·HK$）"
+},
+"🇯🇵 다이요유덴": {
+"de": "🇯🇵 Taiyo Yuden",
+"en": "🇯🇵 Taiyo Yuden",
+"fr": "🇯🇵 Taiyo Yuden See More",
+"ja": "🇯🇵 ダイヨユデン",
+"vi": "🇯🇵 Taiyo Yuden",
+"zh-hans": "🇯🇵 太阳诱电",
+"zh-hant": "🇯🇵 太陽誘電"
+},
+"🇯🇵 무라타제작소": {
+"de": "🇯🇵 Murata funktioniert",
+"en": "🇯🇵 Murata Works",
+"fr": "🇯🇵 Œuvres de Murata",
+"ja": "🇯🇵村田製作所",
+"vi": "🇯🇵 Công trình Murata",
+"zh-hans": "🇯🇵 村田作品",
+"zh-hant": "🇯🇵 村田作品"
+},
+"🇯🇵 이비덴": {
+"de": "🇯🇵 Ibiden",
+"en": "🇯🇵 Ibiden",
+"fr": "🇯🇵Ibiden See More",
+"ja": "🇯🇵イビデン",
+"vi": "🇯🇵 Ibiden",
+"zh-hans": "🇯🇵 伊比登",
+"zh-hant": "🇯🇵 伊比登"
+},
+"🇯🇵 일본": {
+"de": "🇯🇵 Japan",
+"en": "🇯🇵 Japan",
+"fr": "🇯🇵 Japon",
+"ja": "🇯🇵 日本",
+"vi": "🇯🇵 Nhật Bản",
+"zh-hans": "🇯🇵日本",
+"zh-hant": "🇯🇵日本"
+},
+"🇯🇵 키옥시아": {
+"de": "🇯🇵 Kioxia",
+"en": "🇯🇵 Kioxia",
+"fr": "🇯🇵Kioxia See More",
+"ja": "🇯🇵 キオクシア",
+"vi": "🇯🇵 Kioxia",
+"zh-hans": "🇯🇵铠侠",
+"zh-hant": "🇯🇵鎧俠"
+},
+"🇰🇷 SK하이닉스": {
+"de": "🇰🇷 SK Hynix",
+"en": "🇰🇷 SK Hynix",
+"fr": "🇰🇷SK Hynix See More",
+"ja": "🇰🇷 SKハイニックス",
+"vi": "🇰🇷 SK Hynix",
+"zh-hans": "🇰🇷 SK海力士",
+"zh-hant": "🇰🇷 SK海力士"
+},
+"🇰🇷 삼성전기": {
+"de": "🇰🇷 Samsung Electro-Mechanics",
+"en": "🇰🇷 Samsung Electro-Mechanics",
+"fr": "🇰🇷 Samsung Électro-Mécanique",
+"ja": "🇰🇷サムスン電気",
+"vi": "🇰🇷 Cơ Điện Samsung",
+"zh-hans": "🇰🇷三星电机",
+"zh-hant": "🇰🇷三星電機"
+},
+"🇰🇷 삼성전자": {
+"de": "🇰🇷 Samsung Electronics",
+"en": "🇰🇷 Samsung Electronics",
+"fr": "🇰🇷 Samsung Électronique",
+"ja": "🇰🇷サムスン電子",
+"vi": "🇰🇷 Samsung Electronics",
+"zh-hans": "🇰🇷三星电子",
+"zh-hant": "🇰🇷三星電子"
+},
+"🇰🇷 오늘 한국장 관전 포인트": {
+"de": "🇰🇷 Punkte, die Sie heute auf dem Korea Market im Auge behalten sollten",
+"en": "🇰🇷 Points to watch today at Korea Market",
+"fr": "🇰🇷 Points à surveiller aujourd'hui au Korea Market",
+"ja": "🇰🇷今日の韓国長観戦ポイント",
+"vi": "🇰🇷 Những điểm đáng chú ý hôm nay tại Chợ Hàn Quốc",
+"zh-hans": "🇰🇷 今天韩国市场看点",
+"zh-hant": "🇰🇷 今天韓國市場看點"
+},
+"🇰🇷 지수:": {
+"en": "🇰🇷 Index:",
+"fr": "🇰🇷 Indice :",
+"ja": "🇰🇷指数：",
+"vi": "🇰🇷 Chỉ số:",
+"zh-hans": "🇰🇷索引：",
+"zh-hant": "🇰🇷索引："
+},
+"🇰🇷 한국 업종": {
+"de": "🇰🇷 Koreanische Industrie",
+"en": "🇰🇷 Korean Industries",
+"fr": "🇰🇷 Industries coréennes",
+"ja": "🇰🇷 韓国業種",
+"vi": "🇰🇷 Công nghiệp Hàn Quốc",
+"zh-hans": "🇰🇷韩国产业",
+"zh-hant": "🇰🇷韓國產業"
+},
+"🇰🇷 한국 테마": {
+"de": "🇰🇷 Koreanisches Thema",
+"en": "🇰🇷 Korean Theme",
+"fr": "🇰🇷 Thème coréen",
+"ja": "🇰🇷 韓国のテーマ",
+"vi": "🇰🇷 Chủ đề Hàn Quốc",
+"zh-hans": "🇰🇷韩国主题",
+"zh-hant": "🇰🇷韓國主題"
+},
+"🇹🇼 난야 PCB": {
+"de": "🇹🇼 Nanya PCB",
+"en": "🇹🇼 Nanya PCB",
+"fr": "🇹🇼 PCB Nanya",
+"ja": "🇹🇼南野PCB",
+"vi": "🇹🇼 PCB Nanya",
+"zh-hans": "🇹🇼 南亚PCB",
+"zh-hant": "🇹🇼 南亞PCB"
+},
+"🇹🇼 난야테크놀로지": {
+"de": "🇹🇼 Nanya-Technologie",
+"en": "🇹🇼 Nanya Technology",
+"fr": "🇹🇼 Technologie Nanya",
+"ja": "🇹🇼南屋テクノロジー",
+"vi": "🇹🇼 Công nghệ Nanya",
+"zh-hans": "🇹🇼 南亚科技",
+"zh-hant": "🇹🇼 南亞科技"
+},
+"🇹🇼 대만": {
+"de": "🇹🇼 Taiwan",
+"en": "🇹🇼 Taiwan",
+"fr": "🇹🇼 Taïwan",
+"ja": "🇹🇼 台湾",
+"vi": "🇹🇼 Đài Loan",
+"zh-hans": "🇹🇼台湾",
+"zh-hant": "🇹🇼台灣"
+},
+"🇹🇼 윈본드": {
+"de": "🇹🇼 Winbond",
+"en": "🇹🇼 Winbond",
+"fr": "🇹🇼Winbond",
+"ja": "🇹🇼 ウィンボンド",
+"vi": "🇹🇼 Winbond",
+"zh-hans": "🇹🇼 华邦",
+"zh-hant": "🇹🇼 華邦"
+},
+"🇹🇼 유니마이크론": {
+"de": "🇹🇼 Unimicron",
+"en": "🇹🇼 Unimicron",
+"fr": "🇹🇼Unimicron",
+"ja": "🇹🇼ユニミクロン",
+"vi": "🇹🇼 Unimicron",
+"zh-hans": "🇹🇼欣兴微光",
+"zh-hant": "🇹🇼欣興微光"
+},
+"🇺🇸 SK하이닉스 ADR": {
+"de": "🇺🇸 SK Hynix ADR",
+"en": "🇺🇸 SK Hynix ADR",
+"fr": "🇺🇸 SK Hynix ADR",
+"ja": "🇺🇸 SKハイニックスADR",
+"vi": "🇺🇸 SK Hynix ADR",
+"zh-hans": "🇺🇸 SK 海力士 ADR",
+"zh-hant": "🇺🇸 SK 海力士 ADR"
+},
+"🇺🇸 램리서치": {
+"en": "🇺🇸 Lam Research",
+"fr": "🇺🇸 Recherche Lam",
+"ja": "🇺🇸 ラムリサーチ",
+"vi": "🇺🇸 Lâm Nghiên cứu",
+"zh-hans": "🇺🇸林研究",
+"zh-hant": "🇺🇸林研究"
+},
+"🇺🇸 마이크론": {
+"de": "🇺🇸 Mikron",
+"en": "🇺🇸 Micron",
+"fr": "🇺🇸 Micron",
+"ja": "🇺🇸ミクロン",
+"vi": "🇺🇸 Micron",
+"zh-hans": "🇺🇸微米",
+"zh-hant": "🇺🇸微米"
+},
+"🇺🇸 미국 반도체": {
+"de": "🇺🇸 Amerikanischer Halbleiter",
+"en": "🇺🇸 American Semiconductor",
+"fr": "🇺🇸 Semi-conducteur américain",
+"ja": "🇺🇸アメリカ半導体",
+"vi": "🇺🇸 Chất bán dẫn của Mỹ",
+"zh-hans": "🇺🇸美国半导体",
+"zh-hant": "🇺🇸美國半導體"
+},
+"🇺🇸 미국 업종": {
+"de": "🇺🇸 US-Industrie",
+"en": "🇺🇸 US Industries",
+"fr": "🇺🇸 Industries américaines",
+"ja": "🇺🇸米国業種",
+"vi": "🇺🇸 Công nghiệp Hoa Kỳ",
+"zh-hans": "🇺🇸 美国工业",
+"zh-hant": "🇺🇸 美國工業"
+},
+"🇺🇸 샌디스크": {
+"de": "🇺🇸 SanDisk",
+"en": "🇺🇸 SanDisk",
+"fr": "🇺🇸SanDisk",
+"ja": "🇺🇸 サンディスク",
+"vi": "🇺🇸 SanDisk",
+"zh-hans": "🇺🇸闪迪",
+"zh-hant": "🇺🇸閃迪"
+},
+"🇺🇸 어플라이드 머티어리얼즈": {
+"en": "🇺🇸 Applied Materials",
+"fr": "🇺🇸 Matériaux appliqués",
+"ja": "🇺🇸 アプライドマテリアルズ",
+"vi": "🇺🇸 Vật liệu ứng dụng",
+"zh-hans": "🇺🇸 应用材料公司",
+"zh-hant": "🇺🇸 應用材料公司"
+},
+"🇺🇸 인텔": {
+"en": "🇺🇸 Intel",
+"fr": "🇺🇸Intel",
+"ja": "🇺🇸 インテル",
+"vi": "🇺🇸Intel",
+"zh-hans": "🇺🇸英特尔",
+"zh-hant": "🇺🇸英特爾"
+},
+"🌙 간밤 미국 정규장:": {
+"en": "🌙 Last night’s US regular:",
+"fr": "🌙 Le programme américain d'hier soir :",
+"ja": "🌙 栗夜 アメリカの正規長:",
+"vi": "🌙 Chương trình truyền hình Mỹ tối qua:",
+"zh-hans": "🌙昨晚的美国常规：",
+"zh-hant": "🌙昨晚的美國常規："
+},
+"🏁 오늘의 주도 섹터·종목": {
+"de": "🏁 Die führenden Sektoren und Aktien von heute",
+"en": "🏁 Today’s leading sectors and stocks",
+"fr": "🏁 Principaux secteurs et actions du moment",
+"ja": "🏁 今日の主導セクター・種目",
+"vi": "🏁 Các ngành và cổ phiếu dẫn đầu hiện nay",
+"zh-hans": "🏁 今日领先板块及个股",
+"zh-hant": "🏁 今日領先板塊及個股"
+},
+"🏛 공식 발표 데이터": {
+"de": "🏛Offiziell veröffentlichte Daten",
+"en": "🏛Officially released data",
+"fr": "🏛Données officiellement publiées",
+"ja": "🏛公式発表データ",
+"vi": "🏛Dữ liệu được công bố chính thức",
+"zh-hans": "🏛官方公布数据",
+"zh-hant": "🏛官方公佈數據"
+},
+"🏛️ S{0} · 코스피 영향 큰 {1}종목": {
+"en": "🏛️ S{0} · {1} Stock with great influence on KOSPI",
+"fr": "🏛️ S{0} · {1} Action avec une grande influence sur KOSPI",
+"ja": "🏛️ S{0} · コスピ影響大きい {1}種目",
+"vi": "🏛️ S{0} · {1} Cổ phiếu có ảnh hưởng lớn đến KOSPI",
+"zh-hans": "🏛️ S{0} · {1} 对 KOSPI 影响较大的股票",
+"zh-hant": "🏛️ S{0} · {1} 对 KOSPI 影响较大的股票"
+},
+"🏷️ 한국 주도 테마:": {
+"en": "🏷️ Korea-led themes:",
+"fr": "🏷️ Thèmes dirigés par la Corée :",
+"ja": "🏷️韓国主導テーマ：",
+"vi": "🏷️ Chủ đề do Hàn Quốc dẫn đầu:",
+"zh-hans": "🏷️韩国主导的主题：",
+"zh-hant": "🏷️韓國主導的主題："
+},
+"💰 주도주 수급": {
+"de": "💰 Führendes Lagerangebot und -nachfrage",
+"en": "💰 Leading stock supply and demand",
+"fr": "💰 Offre et demande de stocks leaders",
+"ja": "💰主導者の需給",
+"vi": "💰 Dẫn dắt cung cầu hàng hóa",
+"zh-hans": "💰 领先的库存供需",
+"zh-hant": "💰 領先的庫存供需"
+},
+"📈 섹터 모멘텀": {
+"de": "📈 Sektordynamik",
+"en": "📈 Sector Momentum",
+"fr": "📈 Dynamique du secteur",
+"ja": "📈 セクター勢い",
+"vi": "📈 Động lực của ngành",
+"zh-hans": "📈 行业动力",
+"zh-hant": "📈 產業動力"
+},
+"📌 관심 섹터(고정) 시세 보기": {
+"de": "📌 Preise für Interessenbereiche anzeigen (fest)",
+"en": "📌 View prices for sectors of interest (fixed)",
+"fr": "📌 Consultez les tarifs des secteurs d'intérêt (fixes)",
+"ja": "📌興味のあるセクター（固定）価格を見る",
+"vi": "👉 Xem giá các ngành quan tâm (cố định)",
+"zh-hans": "📌 查看感兴趣行业的价格（固定）",
+"zh-hant": "📌 查看感興趣行業的價格（固定）"
+},
+"📒 {0}년 {1}월 {2}일({w})": {
+"de": "📒 Tag {1} Monat {2} Jahr {0} ({w})",
+"en": "📒 Day {1} Month {2} Year {0} ({w})",
+"fr": "📒 Jour {1} Mois {2} Année {0} ({w})",
+"ja": "📒 {0}年 {1}月 {2}日({w})",
+"vi": "📒 Ngày {1} Tháng {2} Năm {0} ({w})",
+"zh-hans": "📒 日 {1} 月 {2} 年 {0} ({w})",
+"zh-hant": "📒 日 {1} 月 {2} 年 {0} ({w})"
+},
+"📒 개인 공부 기록": {
+"de": "📒 Persönliche Studienunterlagen",
+"en": "📒 Personal study records",
+"fr": "📒 Dossiers d'études personnels",
+"ja": "📒個人勉強記録",
+"vi": "📒 Hồ sơ học tập cá nhân",
+"zh-hans": "📒 个人学习记录",
+"zh-hant": "📒 個人學習記錄"
+},
+"📖 『돈, 뜨겁게 사랑하고 차갑게 다루어라』 — 앙드레 코스톨라니": {
+"de": "📖 „Liebe Geld sehr und behandle es kalt“ – Andre Costolani",
+"en": "📖 『Love money hotly and treat it coldly』 — Andre Costolani",
+"fr": "📖 『Aimez l'argent avec ferveur et traitez-le froidement』 — Andre Costolani",
+"ja": "📖 『お金、熱く愛し、冷たく扱う』 — アンドレ・コストラーニ",
+"vi": "📖 『Yêu tiền một cách nóng bỏng và đối xử lạnh lùng với nó』 — Andre Costolani",
+"zh-hans": "📖 『热爱金钱却冷漠对待金钱』——安德烈·科斯托拉尼",
+"zh-hant": "📖 『愛錢卻冷漠對待金錢』—安德烈‧科斯托拉尼"
+},
+"📖 『현명한 투자자』 — 벤저민 그레이엄": {
+"de": "📖 『Der kluge Investor』 – Benjamin Graham",
+"en": "📖 『The Wise Investor』 — Benjamin Graham",
+"fr": "📖 『L'investisseur avisé』 — Benjamin Graham",
+"ja": "📖 『賢い投資家』 — ベンジャーミン・グラハム",
+"vi": "📖 『Nhà đầu tư khôn ngoan』 — Benjamin Graham",
+"zh-hans": "📖《明智的投资者》——本杰明·格雷厄姆",
+"zh-hant": "📖《明智的投資者》——本傑明·格雷厄姆"
+},
+"📚 성장주 발굴 독서 토론 · {0}회": {
+"de": "📚 Lesediskussion zur Entdeckung von Wachstumsaktien · {0} Mal",
+"en": "📚 Growth stock discovery reading discussion · {0} times",
+"fr": "📚 Discussion sur la lecture de la découverte des actions de croissance · {0} fois",
+"ja": "📚成長株発掘読書ディスカッション・{0}回",
+"vi": "📚 Thảo luận đọc khám phá cổ phiếu tăng trưởng · {0} lần",
+"zh-hans": "📚 成长股发现阅读讨论·{0}次",
+"zh-hant": "📚 成長股發現閱讀討論·{0}次"
+},
+"🔴 📊 오늘 시황(자동)": {
+"de": "🔴 📊 Heutige Marktsituation (automatisch)",
+"en": "🔴 📊 Today’s market situation (automatic)",
+"fr": "🔴 📊 Situation actuelle du marché (automatique)",
+"ja": "🔴📊今日の市況（自動）",
+"vi": "🔴 📊 Tình hình thị trường ngày nay (tự động)",
+"zh-hans": "🔴📊今日市场行情（自动）",
+"zh-hant": "🔴📊今日市场行情（自动）"
+},
+"🗓️ {0}년 {1}월 {2}일({w})": {
+"en": "🗓️ Day {1} Month {2} Year {0} ({w})",
+"fr": "🗓️ Jour {1} Mois {2} Année {0} ({w})",
+"ja": "🗓️ {0}年 {1}月 {2}日({w})",
+"vi": "🗓️ Ngày {1} Tháng {2} Năm {0} ({w})",
+"zh-hans": "🗓️日 {1} 月 {2} 年 {0} ({w})",
+"zh-hant": "🗓️日 {1} 月 {2} 年 {0} ({w})"
+},
+"🗓️ {0}년 {1}월 {2}일({w}) ~ {3}년 {4}월 {5}일({w})": {
+"de": "🗓️ Jahr {0}, Monat {1}, Tag {2} ({w}) ~ Jahr {3}, Monat {4}, Tag {5} ({w})",
+"en": "🗓️ Year {0}, Month {1}, Day {2} ({w}) ~ Year {3}, Month {4}, Day {5} ({w})",
+"fr": "🗓️ Année {0}, Mois {1}, Jour {2} ({w}) ~ Année {3}, Mois {4}, Jour {5} ({w})",
+"ja": "🗓️ {0}年 {1}月 {2}日({w}) ~ {3}年 {4}月 {5}日({w})",
+"vi": "🗓️ Năm {0}, Tháng {1}, Ngày {2} ({w}) ~ Năm {3}, Tháng {4}, Ngày {5} ({w})",
+"zh-hans": "🗓️年{0}月{1}日{2}({w})~年{3}月{4}日{5}({w})",
+"zh-hant": "🗓️年{0}月{1}日{2}({w})~年{3}月{4}日{5}({w})"
+},
+"🗓️ {0}년 {1}월 {2}일({w}) 오전 {3}시": {
+"en": "🗓️ Day {1}, Month {2}, Year {0} ({w}) at {3} AM",
+"fr": "🗓️ Jour {1}, Mois {2}, Année {0} ({w}) à {3} AM",
+"ja": "🗓️ {0}年 {1}月 {2}日({w}) 午前 {3}時",
+"vi": "🗓️ Ngày {1}, Tháng {2}, Năm {0} ({w}) lúc {3} sáng"
+},
+"🗓️ 오늘 일정:": {
+"de": "🗓️Heutiger Zeitplan:",
+"en": "🗓️Today’s schedule:",
+"fr": "🗓️Le programme du jour :",
+"ja": "🗓️今日のスケジュール：",
+"vi": "🗓️Lịch trình hôm nay:",
+"zh-hans": "🗓️今日行程：",
+"zh-hant": "🗓️今日行程："
+},
+"🛢 WTI 유가 흐름": {
+"de": "🛢 WTI-Ölpreisentwicklung",
+"en": "🛢 WTI oil price flow",
+"fr": "🛢 Flux des prix du pétrole WTI",
+"ja": "🛢 WTI原油フロー",
+"vi": "🛢 Diễn biến giá dầu WTI",
+"zh-hans": "🛢WTI 油价走势",
+"zh-hant": "🛢WTI 油價走勢"
+}
+}
