@@ -12742,6 +12742,42 @@ window.TRL_UI = {
 "vi": "Mỹ",
 "id": "AS",
 "ar": "الولايات المتحدة"
+},
+"+{0}주": {
+"_mt": 1,
+"en": "+{0} weeks",
+"ja": "+{0}週",
+"zh-hans": "+{0} 周",
+"zh-hant": "+{0} 周",
+"fr": "+{0} semaines",
+"de": "+{0} Wochen",
+"vi": "+{0} tuần",
+"id": "+{0} minggu",
+"ar": "+{0} أسابيع"
+},
+"-{0}주": {
+"_mt": 1,
+"en": "-{0} weeks",
+"ja": "-{0}週",
+"zh-hans": "-{0} 周",
+"zh-hant": "-{0} 周",
+"fr": "-{0} semaines",
+"de": "-{0} Wochen",
+"vi": "-{0} tuần",
+"id": "-{0} minggu",
+"ar": "-{0} أسابيع"
+},
+"KRX+NXT · 한투 · {0}-{1}": {
+"_mt": 1,
+"en": "KRX+NXT · Hantu · {0}-{1}",
+"ja": "KRX+NXT・ハントゥ・{0}-{1}",
+"zh-hans": "KRX+NXT · 汉图 · {0}-{1}",
+"zh-hant": "KRX+NXT · 漢圖 · {0}-{1}",
+"fr": "KRX+NXT · Hantu · {0}-{1}",
+"de": "KRX+NXT · Hantu · {0}-{1}",
+"vi": "KRX+NXT · Hantu · {0}-{1}",
+"id": "KRX+NXT · Hantu · {0}-{1}",
+"ar": "KRX+NXT · هانتو · {0}-{1}"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
