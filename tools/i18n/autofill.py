@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 UI_FILE = ROOT / "i18n-ui.js"
 LANGS = {"en": "en", "ja": "ja", "zh-hans": "zh-CN", "zh-hant": "zh-TW", "fr": "fr", "de": "de", "vi": "vi", "id": "id", "ar": "ar"}
+ORDER = sorted(LANGS)                                   # 실행마다 빠진 게 많은 언어부터(아래 main 에서 다시 정렬)
 PH = re.compile(r"\{(?:\d+|w)\}")
 SEP = "\n"
 BATCH_CHARS = 1500
@@ -191,7 +192,22 @@ def main() -> None:
         PENDING.write_text(json.dumps(pend, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
         print(f"    번역표로 옮김 {moved} · 대기 {len(pend)}", flush=True)
 
-    for L, tl in LANGS.items():
+    try:                                                   # 12/5: 중계의 zh-TW 결과가 간체로 와서 → 번체는 간체를 OpenCC(대만식)로 바꾼다
+        import opencc
+        to_tw = opencc.OpenCC("s2twp").convert
+    except Exception:  # noqa: BLE001
+        to_tw = None
+
+    def fill_hant() -> None:
+        if to_tw:
+            for e in pend.values():
+                if e.get("zh-hans"):
+                    e["zh-hant"] = to_tw(e["zh-hans"])
+
+    fill_hant()
+    for L, tl in sorted(LANGS.items(), key=lambda kv: -len(need[kv[0]])):
+        if L == "zh-hant" and to_tw:
+            continue
         if not need[L]:
             continue
         got = relay_all(need[L], L) if RELAY else {}
@@ -202,6 +218,7 @@ def main() -> None:
             if good(k, v):
                 pend.setdefault(k, {})[L] = v
         print(f"  {L}: {len(got)}/{len(need[L])}", flush=True)
+        fill_hant()
         flush()
     flush()
 
