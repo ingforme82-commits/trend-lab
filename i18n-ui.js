@@ -12055,6 +12055,126 @@ window.TRL_UI = {
 "vi": "Michael Lewis",
 "id": "Michael Lewis",
 "ar": "Michael Lewis"
+},
+"{0} · 그로쓰리서치": {
+"_mt": 1,
+"en": "{0} · Growth Research",
+"ja": "{0}・グロスリサーチ",
+"zh-hans": "{0} · 成长研究",
+"zh-hant": "{0} · 成長研究",
+"fr": "{0} · Recherche sur la croissance",
+"de": "{0} · Wachstumsforschung",
+"vi": "{0} · Nghiên cứu tăng trưởng",
+"id": "{0} · Penelitian Pertumbuhan",
+"ar": "{0} · أبحاث النمو"
+},
+"{0}-{1}-{2} {3} KST · 네이버": {
+"_mt": 1,
+"en": "{0}-{1}-{2} {3} KST · Naver",
+"ja": "{0}-{1}-{2} {3} KST・ネイバー",
+"zh-hans": "{0}-{1}-{2}{3}KST·Naver",
+"zh-hant": "{0}-{1}-{2}{3}KST·Naver",
+"fr": "{0}-{1}-{2} {3} KST · Naver",
+"de": "{0}-{1}-{2} {3} KST · Naver",
+"vi": "{0}-{1}-{2} {3} KST · Naver",
+"id": "{0}-{1}-{2} {3} KST · Naver",
+"ar": "{0}-{1}-{2} {3} بتوقيت كوريا · نافير"
+},
+"한국 외환·수급": {
+"_mt": 1,
+"en": "Korean foreign exchange, supply and demand",
+"ja": "韓国外国為替・需給",
+"zh-hans": "韩国外汇、供需",
+"zh-hant": "韓國外匯、供需",
+"fr": "Changes coréens, offre et demande",
+"de": "Koreanische Devisen, Angebot und Nachfrage",
+"vi": "Cung cầu ngoại hối Hàn Quốc",
+"id": "Valuta asing Korea, penawaran dan permintaan",
+"ar": "النقد الأجنبي الكوري، العرض والطلب"
+},
+"📌 코스피: 기술적 반등 신호": {
+"_mt": 1,
+"en": "📌 KOSPI: Technical rebound signal",
+"ja": "📌 コスピ: 技術的反響信号",
+"zh-hans": "📌 KOSPI：技术反弹信号",
+"zh-hant": "📌 KOSPI：技術反彈訊號",
+"fr": "📌 KOSPI : Signal de rebond technique",
+"de": "📌 KOSPI: Technisches Rebound-Signal",
+"vi": "👉 KOSPI: Tín hiệu phục hồi kỹ thuật",
+"id": "📌 KOSPI: Sinyal rebound teknis",
+"ar": "📌KOSPI: إشارة ارتداد فنية"
+},
+"AI·빅테크": {
+"_mt": 1,
+"en": "AI·Big Tech",
+"ja": "AI・ビックテック",
+"zh-hans": "人工智能·大科技",
+"zh-hant": "人工智慧·大科技",
+"fr": "IA · Grandes technologies",
+"de": "KI·Big Tech",
+"vi": "AI·Công nghệ lớn",
+"id": "AI·Teknologi Besar",
+"ar": "الذكاء الاصطناعي · شركات التكنولوجيا الكبرى"
+},
+"러·우": {
+"_mt": 1,
+"en": "Right, right",
+"ja": "ラ・ウ",
+"zh-hans": "对对对",
+"zh-hant": "對對對",
+"fr": "D'accord, d'accord",
+"de": "Richtig, richtig",
+"vi": "Đúng, đúng",
+"id": "Benar, benar",
+"ar": "صحيح، صحيح"
+},
+"연준·금리": {
+"_mt": 1,
+"en": "Fed/Interest Rate",
+"ja": "演奏・金利",
+"zh-hans": "美联储/利率",
+"zh-hant": "美聯儲/利率",
+"fr": "Fed/taux d'intérêt",
+"de": "Fed/Zinssatz",
+"vi": "Fed/Lãi suất",
+"id": "Fed/Suku Bunga",
+"ar": "بنك الاحتياطي الفيدرالي / سعر الفائدة"
+},
+"지수": {
+"_mt": 1,
+"en": "exponent",
+"ja": "指数",
+"zh-hans": "指数",
+"zh-hant": "指數",
+"fr": "exposant",
+"de": "Exponent",
+"vi": "số mũ",
+"id": "eksponen",
+"ar": "الأس"
+},
+"머니투데이": {
+"_mt": 1,
+"en": "Money Today",
+"ja": "お金の日",
+"zh-hans": "今日金钱",
+"zh-hant": "今日金錢",
+"fr": "L'argent aujourd'hui",
+"de": "Geld heute",
+"vi": "Tiền hôm nay",
+"id": "Uang Hari Ini",
+"ar": "المال اليوم"
+},
+"속보 이란 \"美공군 F-{0}이 또 다른 F-{1} 격추…아군 오인 사격\"": {
+"_mt": 1,
+"en": "Breaking News Iran \"U.S. Air Force F-{0} shot down another F-{1}... Friendly friendly fire\"",
+"ja": "続報イラン「米空軍F-{0}がまた別のF-{1}撃墜…味方誤認射撃」",
+"zh-hans": "伊朗突发新闻“美国空军 F-{0} 击落了另一架 F-{1}...友军误伤”",
+"zh-hant": "伊朗突發新聞“美國空軍 F-{0} 擊落了另一架 F-{1}...友軍誤傷”",
+"fr": "Dernières nouvelles Iran \"Le F-{0} de l'US Air Force a abattu un autre F-{1}... Tir ami\"",
+"de": "Aktuelle Nachrichten Iran „F-{0} der US-Luftwaffe hat einen weiteren F-{1} abgeschossen … Friendly Friendly Fire“",
+"vi": "Tin nóng Iran \"F-{0} của Không quân Hoa Kỳ đã bắn hạ một chiếc F-{1} khác... Hỏa lực thiện chiến\"",
+"id": "Berita Terkini Iran \"F-{0} Angkatan Udara AS menembak jatuh F-{1} lainnya... Tembakan ramah bersahabat\"",
+"ar": "الأخبار العاجلة إيران \"أسقطت القوات الجوية الأمريكية من طراز F-{0} طائرة أخرى من طراز F-{1}... نيران صديقة\""
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
