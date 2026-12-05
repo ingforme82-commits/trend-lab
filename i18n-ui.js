@@ -11847,28 +11847,6 @@ window.TRL_UI = {
 "id": "Reminiscences of a Stock Operator",
 "ar": "Reminiscences of a Stock Operator"
 },
-"제시 리버모어의 주식 매매하는 법": {
-"en": "How to Trade in Stocks",
-"ja": "リバモアの株式投資術",
-"zh-hans": "股票大作手操盘术",
-"zh-hant": "股票大作手操盤術",
-"fr": "How to Trade in Stocks",
-"de": "How to Trade in Stocks",
-"vi": "How to Trade in Stocks",
-"id": "How to Trade in Stocks",
-"ar": "How to Trade in Stocks"
-},
-"나는 주식투자로 250만불을 벌었다": {
-"en": "How I Made $2,000,000 in the Stock Market",
-"ja": "私は株で200万ドル儲けた",
-"zh-hans": "我如何在股市赚了200万",
-"zh-hant": "我如何在股市賺了200萬",
-"fr": "How I Made $2,000,000 in the Stock Market",
-"de": "How I Made $2,000,000 in the Stock Market",
-"vi": "How I Made $2,000,000 in the Stock Market",
-"id": "How I Made $2,000,000 in the Stock Market",
-"ar": "How I Made $2,000,000 in the Stock Market"
-},
 "최고의 주식 최적의 타이밍": {
 "en": "How to Make Money in Stocks",
 "ja": "オニールの成長株発掘法",
@@ -11902,39 +11880,6 @@ window.TRL_UI = {
 "id": "Market Wizards",
 "ar": "Market Wizards"
 },
-"추세추종전략": {
-"en": "Trend Following",
-"ja": "トレンドフォロー大全",
-"zh-hans": "趋势跟踪",
-"zh-hant": "趨勢跟蹤",
-"fr": "Trend Following",
-"de": "Trend Following",
-"vi": "Trend Following",
-"id": "Trend Following",
-"ar": "Trend Following"
-},
-"터틀의 방식": {
-"en": "Way of the Turtle",
-"ja": "タートル流投資の魔術",
-"zh-hans": "海龟交易法则",
-"zh-hant": "海龜交易法則",
-"fr": "Way of the Turtle",
-"de": "Way of the Turtle",
-"vi": "Way of the Turtle",
-"id": "Way of the Turtle",
-"ar": "Way of the Turtle"
-},
-"주식시장에서 살아남는 심리투자 법칙": {
-"en": "Trading for a Living",
-"ja": "投資苑",
-"zh-hans": "以交易为生",
-"zh-hant": "以交易為生",
-"fr": "Trading for a Living",
-"de": "Trading for a Living",
-"vi": "Trading for a Living",
-"id": "Trading for a Living",
-"ar": "Trading for a Living"
-},
 "빅 숏": {
 "en": "The Big Short",
 "ja": "世紀の空売り",
@@ -11967,17 +11912,6 @@ window.TRL_UI = {
 "vi": "Jesse Livermore",
 "id": "Jesse Livermore",
 "ar": "Jesse Livermore"
-},
-"니콜라스 다비스": {
-"en": "Nicolas Darvas",
-"ja": "ニコラス・ダーバス",
-"zh-hans": "尼古拉斯·达瓦斯",
-"zh-hant": "尼古拉斯·達瓦斯",
-"fr": "Nicolas Darvas",
-"de": "Nicolas Darvas",
-"vi": "Nicolas Darvas",
-"id": "Nicolas Darvas",
-"ar": "Nicolas Darvas"
 },
 "윌리엄 오닐": {
 "en": "William J. O'Neil",
@@ -12022,17 +11956,6 @@ window.TRL_UI = {
 "vi": "Michael Covel",
 "id": "Michael Covel",
 "ar": "Michael Covel"
-},
-"커티스 페이스": {
-"en": "Curtis Faith",
-"ja": "カーティス・フェイス",
-"zh-hans": "柯蒂斯·费思",
-"zh-hant": "柯蒂斯·費思",
-"fr": "Curtis Faith",
-"de": "Curtis Faith",
-"vi": "Curtis Faith",
-"id": "Curtis Faith",
-"ar": "Curtis Faith"
 },
 "알렉산더 엘더": {
 "en": "Alexander Elder",
@@ -12187,6 +12110,72 @@ window.TRL_UI = {
 "vi": "Đếm lượt truy cập ẩn danh · Chỉ phân loại kênh và số ngẫu nhiên từ trình duyệt này (không thu thập tên, tài khoản hoặc địa chỉ)",
 "id": "Penghitungan kunjungan anonim · Nomor acak dan klasifikasi corong hanya dari browser ini (tidak ada kumpulan nama, akun, atau alamat)",
 "ar": "حساب الزيارات المجهولة · رقم عشوائي وتصنيف مسار التحويل من هذا المتصفح فقط (بدون اسم أو حساب أو مجموعة عنوان)"
+},
+"새로운 시장의 마법사들": {
+"en": "The New Market Wizards",
+"ja": "新マーケットの魔術師",
+"zh-hans": "新金融怪杰",
+"zh-hant": "新金融怪傑",
+"fr": "The New Market Wizards",
+"de": "The New Market Wizards",
+"vi": "The New Market Wizards",
+"id": "The New Market Wizards",
+"ar": "The New Market Wizards"
+},
+"왜 추세추종전략인가": {
+"en": "Trend Commandments",
+"ja": "トレンドフォローの戒律（Trend Commandments）",
+"zh-hans": "趋势跟踪戒律（Trend Commandments）",
+"zh-hant": "趨勢跟蹤戒律（Trend Commandments）",
+"fr": "Trend Commandments",
+"de": "Trend Commandments",
+"vi": "Trend Commandments",
+"id": "Trend Commandments",
+"ar": "Trend Commandments"
+},
+"심리투자 법칙": {
+"en": "Trading for a Living",
+"ja": "投資苑",
+"zh-hans": "以交易为生",
+"zh-hant": "以交易為生",
+"fr": "Trading for a Living",
+"de": "Trading for a Living",
+"vi": "Trading for a Living",
+"id": "Trading for a Living",
+"ar": "Trading for a Living"
+},
+"손실은 짧게 수익은 길게": {
+"en": "Cut Losses Short, Let Profits Run",
+"ja": "損失は小さく、利益は大きく",
+"zh-hans": "截断亏损，让利润奔跑",
+"zh-hant": "截斷虧損，讓利潤奔跑",
+"fr": "Couper les pertes, laisser courir les gains",
+"de": "Verluste begrenzen, Gewinne laufen lassen",
+"vi": "Cắt lỗ ngắn, để lãi chạy dài",
+"id": "Potong rugi cepat, biarkan untung berjalan",
+"ar": "اقطع الخسائر سريعًا ودع الأرباح تنمو"
+},
+"깡토": {
+"en": "Kkangto",
+"ja": "Kkangto",
+"zh-hans": "Kkangto",
+"zh-hant": "Kkangto",
+"fr": "Kkangto",
+"de": "Kkangto",
+"vi": "Kkangto",
+"id": "Kkangto",
+"ar": "Kkangto"
+},
+"주식 매매하는 법": {
+"en": "How to Trade in Stocks",
+"ja": "リバモアの株式投資術",
+"zh-hans": "股票大作手操盘术",
+"zh-hant": "股票大作手操盤術",
+"fr": "How to Trade in Stocks",
+"de": "How to Trade in Stocks",
+"vi": "How to Trade in Stocks",
+"id": "How to Trade in Stocks",
+"ar": "How to Trade in Stocks"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
