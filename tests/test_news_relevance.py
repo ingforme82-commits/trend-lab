@@ -32,6 +32,31 @@ class RelevanceTest(unittest.TestCase):
         self.assertEqual(group([dict(ts=1, kind="뉴스", src="조선비즈",
                                      text=title, tags=["중동·유가"])]), [])
 
+    def test_sports_results_in_public_snapshot_are_excluded(self):
+        for title in [
+            "[AI그래픽] 5일 WKBL 신한은행-BNK전 기록, 신한 리바운드 11개 우위",
+            "[AI상보] '가네다 데뷔전 14점' 신한은행, BNK에 18점 차 완승…단독 선두 수성",
+            "한국 한지 문화, 올해 인류 무형유산 등재…북한은 '태권도' 등재",
+            "태진아, '7년 째 치매 투병 중' 아내 간병하며 만든 곡…태진아 작사 이루 작곡 (금타는금요일)",
+            "Football transfer market: player signs record contract",
+            "프로야구 우승팀에 우승 선물…팬들 환호",
+        ]:
+            with self.subTest(title=title):
+                self.assertEqual(group([dict(ts=1, src="뉴스핌", via="한투",
+                                             kind="뉴스", text=title, tags=["한국"])]), [])
+
+    def test_original_sports_headline_is_checked_and_business_news_is_kept(self):
+        self.assertIsNone(market_item(dict(text="신한은행, 단독 선두 수성",
+                                           orig="WKBL: Shinhan takes the lead")))
+        for title in [
+            "NBA media rights deal boosts broadcaster revenue",
+            "프로야구 중계권 확보에 플랫폼 주가 상승",
+            "올림픽 경제 효과, 관광 매출 증가",
+            "엔트로픽, 상장을 통해 투자에 필요한 선수금 확보",
+        ]:
+            with self.subTest(title=title):
+                self.assertIsNotNone(market_item(dict(text=title)))
+
     def test_asset_link_requires_specific_context(self):
         fx = {"text": "[속보] 원·달러 환율, 4.9원 내린 1321.3원"}
         self.assertFalse(asset_news_relevant("BTC", fx))
