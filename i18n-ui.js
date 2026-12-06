@@ -13123,6 +13123,138 @@ window.TRL_UI = {
 "vi": "Báo kinh doanh Maeil",
 "id": "Koran Bisnis Maeil",
 "ar": "صحيفة مايل التجارية"
+},
+"TSMC ADR · 현재 ${0} · 하단 ${1} · 상단 ${2}": {
+"_mt": 1,
+"en": "TSMC ADR · Current ${0} · Bottom ${1} · Top ${2}",
+"ja": "TSMC ADR · 現在 ${0} · 下 ${1} · 上 ${2}",
+"zh-hans": "台积电 ADR · 当前 ${0} · 底部 ${1} · 顶部 ${2}",
+"zh-hant": "臺積電 ADR · 當前 ${0} · 底部 ${1} · 頂部 ${2}",
+"fr": "ADR TSMC · {0} $ actuels · {1} $ en bas · {2} $ en haut",
+"de": "TSMC ADR · Aktuelle ${0} · Unten ${1} · Top ${2}",
+"vi": "TSMC ADR · Hiện tại ${0} · Dưới ${1} · Top ${2}",
+"id": "TSMC ADR · ${0} Saat Ini · ${1} Terbawah · ${2} Teratas",
+"ar": "TSMC ADR · الحالي ${0} · القاع ${1} · الأعلى ${2}"
+},
+"TSMC ADR 채널 가격 위치": {
+"_mt": 1,
+"en": "TSMC ADR Channel Price Position",
+"ja": "TSMC ADRチャネル価格位置",
+"zh-hans": "台积电 ADR 渠道价格定位",
+"zh-hant": "臺積電 ADR 渠道價格定位",
+"fr": "Position du prix du canal TSMC ADR",
+"de": "Preisposition des TSMC ADR-Kanals",
+"vi": "Vị trí giá kênh TSMC ADR",
+"id": "Posisi Harga Saluran TSMC ADR",
+"ar": "موضع سعر قناة TSMC ADR"
+},
+"TSMX TSM 일일 {0}배 롱": {
+"_mt": 1,
+"en": "TSMX TSM Daily {0}x Long",
+"ja": "TSMX TSM 毎日 {0} 船長",
+"zh-hans": "TSMX TSM 每日 {0}x 多头",
+"zh-hant": "TSMX TSM 每日 {0}x 多頭",
+"fr": "TSMX TSM Quotidien {0}x Long",
+"de": "TSMX TSM Daily {0}x Long",
+"vi": "TSMX TSM Hàng ngày {0}x Dài",
+"id": "TSMX TSM Harian {0}x Panjang",
+"ar": "TSMX TSM يوميًا {0}x طويل"
+},
+"{0} · 연합뉴스": {
+"_mt": 1,
+"en": "{0} · Yonhap News",
+"ja": "{0} · 連合ニュース",
+"zh-hans": "{0} · 韩联社",
+"zh-hant": "{0} · 韓聯社",
+"fr": "{0} · Actualités Yonhap",
+"de": "{0} · Yonhap-Neuigkeiten",
+"vi": "{0} · Tin tức Yonhap",
+"id": "{0} · Berita Yonhap",
+"ar": "{0} · أخبار يونهاب"
+},
+"센티넬원": {
+"_mt": 1,
+"en": "Sentinel One",
+"ja": "センチネルワン",
+"zh-hans": "哨兵一号",
+"zh-hant": "哨兵一號",
+"fr": "Sentinelle 1",
+"de": "Sentinel Eins",
+"vi": "Lính canh một",
+"id": "Penjaga Satu",
+"ar": "الحارس واحد"
+},
+"센티넬원 {0} USD": {
+"_mt": 1,
+"en": "Sentinel One {0} USD",
+"ja": "センチネルワン {0} USD",
+"zh-hans": "哨兵一号 {0} 美元",
+"zh-hant": "哨兵一號 {0} 美元",
+"fr": "Sentinelle 1 {0} USD",
+"de": "Sentinel One {0} USD",
+"vi": "Sentinel One {0} USD",
+"id": "Sentinel Satu {0} USD",
+"ar": "الحارس واحد {0} دولار أمريكي"
+},
+"{0}/{1} 미국 마감 · 한국 장전": {
+"_mt": 1,
+"en": "{0}/{1} US deadline · Korea reload",
+"ja": "{0}/{1}米国締切・韓国装填",
+"zh-hans": "{0}/{1} 美国截止日期·韩国重装",
+"zh-hant": "{0}/{1} 美國截止日期·韓國重灌",
+"fr": "{0}/{1} Date limite aux États-Unis · Rechargement en Corée",
+"de": "{0}/{1} US-Frist · Korea neu laden",
+"vi": "{0}/{1} Hạn chót của Hoa Kỳ · Hàn Quốc tải lại",
+"id": "{0}/{1} Batas waktu AS · Isi ulang Korea",
+"ar": "{0}/{1} الموعد النهائي للولايات المتحدة · إعادة التحميل في كوريا"
+},
+"· {0} 한국 시간 조회)": {
+"_mt": 1,
+"en": "· {0} Korean time inquiry)",
+"ja": "・{0} 韓国時間照会)",
+"zh-hans": "· {0}韩国时间查询）",
+"zh-hant": "· {0}韓國時間查詢）",
+"fr": "· {0} Demande d'heure coréenne)",
+"de": "· {0} Koreanische Zeitabfrage)",
+"vi": "· {0} Tra cứu giờ Hàn Quốc)",
+"id": "· {0} pertanyaan waktu Korea)",
+"ar": "· {0} الاستعلام عن التوقيت الكوري)"
+},
+"미국 정규장 마감": {
+"_mt": 1,
+"en": "US regular book closed",
+"ja": "アメリカ正規場の締め切り",
+"zh-hans": "美国普通书已关闭",
+"zh-hant": "美國普通書已關閉",
+"fr": "Le registre régulier américain est fermé",
+"de": "US-Stammbuch geschlossen",
+"vi": "Sách thường lệ của Hoa Kỳ đã đóng cửa",
+"id": "Buku reguler AS ditutup",
+"ar": "الكتاب العادي الأمريكي مغلق"
+},
+"속보 [코스피\u001a코스닥 전 거래일({0}일) 주요공시]": {
+"_mt": 1,
+"en": "Breaking News [KOSPI KOSDAQ Pre-KOSDAQ Trading Day (Day {0}) Major Disclosure]",
+"ja": "速報 [コスピコスダック前取引日（{0}日）主な開示]",
+"zh-hans": "突发新闻 [KOSPI KOSDAQ 科斯达克前交易日（第 {0} 天）重大披露]",
+"zh-hant": "突發新聞 [KOSPI KOSDAQ 科斯達克前交易日（第 {0} 天）重大披露]",
+"fr": "Dernières nouvelles [KOSPI KOSDAQ Jour de bourse pré-KOSDAQ (Jour {0}) Divulgation majeure]",
+"de": "Aktuelle Nachrichten [KOSPI KOSDAQ vor dem KOSDAQ-Handelstag (Tag {0}) wichtige Offenlegung]",
+"vi": "Tin nóng [KOSPI KOSDAQ Ngày giao dịch trước KOSDAQ (Ngày {0}) Tiết lộ chính]",
+"id": "Berita Terkini [Hari Perdagangan KOSPI KOSDAQ Pra-KOSDAQ (Hari {0}) Pengungkapan Utama]",
+"ar": "الأخبار العاجلة [يوم تداول KOSPI KOSDAQ قبل KOSDAQ (اليوم {0}) الإفصاح الرئيسي]"
+},
+"연합뉴스": {
+"_mt": 1,
+"en": "Yonhap News",
+"ja": "連合ニュース",
+"zh-hans": "韩联社新闻",
+"zh-hant": "韓聯社新聞",
+"fr": "Actualités Yonhap",
+"de": "Yonhap-Nachrichten",
+"vi": "Tin tức Yonhap",
+"id": "Berita Yonhap",
+"ar": "أخبار يونهاب"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
