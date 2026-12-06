@@ -86,7 +86,7 @@
   // 담기 익명 집계(운영자 전용, 12/5) — 종목코드 하나만. '이 브라우저 집계 끄기'를 누른 경우 보내지 않는다.
   function pick(code) {
     const base = window.trlRtUrl;
-    let off = false; try { off = localStorage.getItem("trl-analytics-off") === "1"; } catch { /* 저장 불가 */ }
+    let off = false; try { off = localStorage.getItem("trl-analytics-off") === "1" || localStorage.getItem("trl-me") === "1"; } catch { /* 저장 불가 */ }   // ?me=1 운영자 기기도 빼고 센다
     if (!base || off) return;
     try { fetch(`${base}/pick`, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ code }) }).catch(() => {}); } catch { /* 무시 */ }
   }
