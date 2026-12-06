@@ -13028,6 +13028,42 @@ window.TRL_UI = {
 "vi": "Yonhap Infomax",
 "id": "Yonhap Infomax",
 "ar": "يونهاب إنفوماكس"
+},
+"{0} · 여의도스토리": {
+"_mt": 1,
+"en": "{0} · Yeouido Story",
+"ja": "{0}・汝矣島ストーリー",
+"zh-hans": "{0}·汝矣岛物语",
+"zh-hant": "{0}·汝矣島物語",
+"fr": "{0} · Histoire de Yeouido",
+"de": "{0} · Yeouido-Geschichte",
+"vi": "{0} · Câu chuyện Yeouido",
+"id": "{0} · Kisah Yeouido",
+"ar": "{0} · قصة يويدو"
+},
+"브로드컴 {0} USD": {
+"_mt": 1,
+"en": "Broadcom {0} USD",
+"ja": "ブロードコム {0} USD",
+"zh-hans": "博通 {0} 美元",
+"zh-hant": "博通 {0} 美元",
+"fr": "Broadcom {0} EUR",
+"de": "Broadcom {0} USD",
+"vi": "Broadcom {0} USD",
+"id": "Broadcom {0} USD",
+"ar": "برودكوم {0} دولار أمريكي"
+},
+"속보 전삼노, 반도체 성과급 전면 거부…DS vs DX 갈등 격화": {
+"_mt": 1,
+"en": "Breaking News Jeon Sam-no completely refuses semiconductor performance bonus... DS vs DX conflict intensifies",
+"ja": "速報全サムノ、半導体成果級全面拒否… DS対DX紛争の激化",
+"zh-hans": "突发新闻 Jeon Sam-no 完全拒绝半导体性能奖金...DS 与 DX 冲突加剧",
+"zh-hant": "突發新聞 Jeon Sam-no 完全拒絕半導體效能獎金...DS 與 DX 衝突加劇",
+"fr": "Dernières nouvelles Jeon Sam-no refuse complètement le bonus de performance des semi-conducteurs... Le conflit DS vs DX s'intensifie",
+"de": "Eilmeldung: Jeon Sam-no lehnt den Leistungsbonus für Halbleiter komplett ab ... Der Konflikt zwischen DS und DX verschärft sich",
+"vi": "Tin nóng Jeon Sam-no hoàn toàn từ chối phần thưởng hiệu suất bán dẫn... Xung đột giữa DS và DX ngày càng gia tăng",
+"id": "Berita Terkini Jeon Sam-no sepenuhnya menolak bonus kinerja semikonduktor... Konflik DS vs DX semakin intensif",
+"ar": "الأخبار العاجلة يرفض Jeon Sam-no مكافأة أداء أشباه الموصلات تمامًا... اشتداد الصراع بين DS وDX"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
