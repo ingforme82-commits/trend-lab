@@ -13064,6 +13064,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Jeon Sam-no hoàn toàn từ chối phần thưởng hiệu suất bán dẫn... Xung đột giữa DS và DX ngày càng gia tăng",
 "id": "Berita Terkini Jeon Sam-no sepenuhnya menolak bonus kinerja semikonduktor... Konflik DS vs DX semakin intensif",
 "ar": "الأخبار العاجلة يرفض Jeon Sam-no مكافأة أداء أشباه الموصلات تمامًا... اشتداد الصراع بين DS وDX"
+},
+"속보 회식은 줄고 물가는 오르고…일본 이자카야 줄폐업 위기": {
+"_mt": 1,
+"en": "Breaking news: The number of company dinners is decreasing and prices are rising... Japanese izakayas are in danger of closing down.",
+"ja": "速報の会食は減り、物価は上がって…日本の居酒屋の減退業危機",
+"zh-hans": "突发新闻：公司聚餐数量减少，物价上涨……日本居酒屋面临倒闭危险",
+"zh-hant": "突發新聞：公司聚餐數量減少，物價上漲……日本居酒屋面臨倒閉危險",
+"fr": "Dernière nouvelle : le nombre de dîners d'entreprise diminue et les prix augmentent... Les izakayas japonais risquent de fermer leurs portes.",
+"de": "Eilmeldung: Die Zahl der Firmenessen nimmt ab und die Preise steigen ... Japanische Izakayas sind von der Schließung bedroht.",
+"vi": "Tin nóng: Số lượng bữa tối của công ty ngày càng giảm và giá cả ngày càng tăng... Các quán izakaya của Nhật Bản có nguy cơ đóng cửa.",
+"id": "Berita terkini: Jumlah jamuan makan malam perusahaan berkurang dan harga naik... Izakaya Jepang terancam tutup.",
+"ar": "خبر عاجل: عدد وجبات العشاء الخاصة بالشركة آخذ في التناقص والأسعار في ارتفاع... مطاعم الإيزاكايا اليابانية معرضة لخطر الإغلاق."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
