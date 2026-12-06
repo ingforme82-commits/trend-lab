@@ -35,6 +35,94 @@ window.TRL_UI = {
 "id": "Harga penutupan gabungan",
 "ar": "الإغلاق المجمّع"
 },
+"넥장": {
+"en": "NXT",
+"ja": "NXT",
+"zh-hans": "NXT",
+"zh-hant": "NXT",
+"fr": "NXT",
+"de": "NXT",
+"vi": "NXT",
+"id": "NXT",
+"ar": "NXT"
+},
+"개장 전": {
+"en": "Pre-open",
+"ja": "寄り付き前",
+"zh-hans": "开盘前",
+"zh-hant": "開盤前",
+"fr": "Avant l'ouverture",
+"de": "Vor Handelsbeginn",
+"vi": "Trước giờ mở cửa",
+"id": "Sebelum pembukaan",
+"ar": "قبل الافتتاح"
+},
+"넥장 프리 진행 중 · KRX 개장 전": {
+"en": "NXT pre-market live · KRX not yet open",
+"ja": "NXTプレマーケット取引中 · KRX寄り付き前",
+"zh-hans": "NXT盘前交易中 · KRX尚未开盘",
+"zh-hant": "NXT盤前交易中 · KRX尚未開盤",
+"fr": "Pré-marché NXT en cours · KRX pas encore ouvert",
+"de": "NXT-Vorbörse läuft · KRX noch nicht geöffnet",
+"vi": "Phiên NXT trước giờ đang diễn ra · KRX chưa mở cửa",
+"id": "Pra-pasar NXT berlangsung · KRX belum dibuka",
+"ar": "تداول NXT قبل الافتتاح جارٍ · KRX لم يفتح بعد"
+},
+"넥장 애프터 진행 중 · KRX 마감": {
+"en": "NXT after-hours live · KRX closed",
+"ja": "NXTアフターマーケット取引中 · KRX終了",
+"zh-hans": "NXT盘后交易中 · KRX已收盘",
+"zh-hant": "NXT盤後交易中 · KRX已收盤",
+"fr": "Après-bourse NXT en cours · KRX fermé",
+"de": "NXT-Nachbörse läuft · KRX geschlossen",
+"vi": "Phiên NXT sau giờ đang diễn ra · KRX đã đóng cửa",
+"id": "Pasca-pasar NXT berlangsung · KRX sudah tutup",
+"ar": "تداول NXT بعد الإغلاق جارٍ · KRX مغلق"
+},
+"프리 · KRX 종가 대비": {
+"en": "Pre-market · vs KRX close",
+"ja": "プレ · KRX終値比",
+"zh-hans": "盘前 · 较KRX收盘价",
+"zh-hant": "盤前 · 較KRX收盤價",
+"fr": "Pré-marché · vs clôture KRX",
+"de": "Vorbörse · ggü. KRX-Schluss",
+"vi": "Trước giờ · so với giá đóng cửa KRX",
+"id": "Pra-pasar · vs penutupan KRX",
+"ar": "ما قبل الافتتاح · مقارنة بإغلاق KRX"
+},
+"애프터 · KRX 종가 대비": {
+"en": "After-hours · vs KRX close",
+"ja": "アフター · KRX終値比",
+"zh-hans": "盘后 · 较KRX收盘价",
+"zh-hant": "盤後 · 較KRX收盤價",
+"fr": "Après-bourse · vs clôture KRX",
+"de": "Nachbörse · ggü. KRX-Schluss",
+"vi": "Sau giờ · so với giá đóng cửa KRX",
+"id": "Pasca-pasar · vs penutupan KRX",
+"ar": "ما بعد الإغلاق · مقارنة بإغلاق KRX"
+},
+"넥장 프리 {0} · KRX 종가 대비": {
+"en": "NXT pre-market {0} · vs KRX close",
+"ja": "NXTプレ {0} · KRX終値比",
+"zh-hans": "NXT盘前 {0} · 较KRX收盘价",
+"zh-hant": "NXT盤前 {0} · 較KRX收盤價",
+"fr": "Pré-marché NXT {0} · vs clôture KRX",
+"de": "NXT-Vorbörse {0} · ggü. KRX-Schluss",
+"vi": "NXT trước giờ {0} · so với giá đóng cửa KRX",
+"id": "Pra-pasar NXT {0} · vs penutupan KRX",
+"ar": "NXT قبل الافتتاح {0} · مقارنة بإغلاق KRX"
+},
+"넥장 애프터 {0} · KRX 종가 대비": {
+"en": "NXT after-hours {0} · vs KRX close",
+"ja": "NXTアフター {0} · KRX終値比",
+"zh-hans": "NXT盘后 {0} · 较KRX收盘价",
+"zh-hant": "NXT盤後 {0} · 較KRX收盤價",
+"fr": "Après-bourse NXT {0} · vs clôture KRX",
+"de": "NXT-Nachbörse {0} · ggü. KRX-Schluss",
+"vi": "NXT sau giờ {0} · so với giá đóng cửa KRX",
+"id": "Pasca-pasar NXT {0} · vs penutupan KRX",
+"ar": "NXT بعد الإغلاق {0} · مقارنة بإغلاق KRX"
+},
 "넥장 {0}시": {
 "en": "NXT {0}:00",
 "ja": "NXT {0}時",

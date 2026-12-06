@@ -119,3 +119,82 @@ def get(code: str, ip: str, fetcher=fetch, now: float | None = None) -> dict:
             for k, _ in sorted(_cache.items(), key=lambda x: x[1][0])[:500]:
                 _cache.pop(k, None)
     return out
+
+
+# ── 넥장(NXT) 프리·애프터 현재가 (12/7 운영자 "8시 프리장까지 각 종목 반영") ──
+# 네이버 NXT 실시간(chan.py 와 같은 주소) → 체결가·시각. 등락은 KRX 직전 종가(네이버 일봉, 오늘 봉은 애프터에만) 대비로 서버에서 계산.
+# 장 밖(08:50~15:30·20:00 이후·주말)이나 오늘 체결이 아니면 내보내지 않는다(어제 값을 현재가로 보이지 않게).
+NX_TTL = 50
+_nx: dict[str, tuple[float, dict | None]] = {}
+_ref: dict[str, tuple[float, list]] = {}
+KST = timezone(timedelta(hours=9))
+
+
+def nx_session(now: datetime) -> str | None:
+    hm = now.hour * 100 + now.minute
+    if now.weekday() >= 5:
+        return None
+    return "프리" if 800 <= hm < 850 else "애프터" if 1530 <= hm < 2000 else None
+
+
+def _krx_ref(code: str, now: datetime, session: str) -> tuple[float, str] | None:
+    """등락 기준 = KRX 종가. 프리 → 오늘 전 마지막 봉, 애프터 → 오늘 봉(정규장 종가)."""
+    hit = _ref.get(code)
+    if not hit or time.time() - hit[0] > 600:
+        try:
+            hit = (time.time(), _naver(code))
+        except Exception:
+            return None
+        _ref[code] = hit
+    today = now.strftime("%Y-%m-%d")
+    rows = [r for r in hit[1] if (r[0] < today if session == "프리" else r[0] <= today)]
+    if not rows or (session == "애프터" and rows[-1][0] != today):
+        return None
+    return rows[-1][4], rows[-1][0]
+
+
+def nx_fetch(codes: list[str], now: datetime) -> dict:
+    from krx import BASE, _parse
+    u = f"{BASE}/NXT/stock/{','.join(codes)}"
+    rows = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=8).read()).get("datas", [])
+    today, out = now.strftime("%Y-%m-%d"), {}
+    for row in rows:
+        stamp, code = str(row.get("localTradedAt") or ""), row.get("itemCode")
+        clock = stamp[11:16]
+        if code not in codes or stamp[:10] != today or not ("08:00" <= clock <= "08:50" or "15:30" <= clock <= "20:00"):
+            continue
+        p = _parse(row)
+        if not p:
+            continue
+        session = "프리" if clock < "09:00" else "애프터"
+        q = {"px": p["px"], "at": p["at"], "session": session}
+        ref = _krx_ref(code, now, session)
+        if ref:
+            q["ref"], q["ref_day"] = ref
+            q["chg"] = round((p["px"] / ref[0] - 1) * 100, 2)
+        out[code] = q
+    return out
+
+
+def nx(codes_raw: str, ip: str, fetcher=nx_fetch, now: datetime | None = None) -> dict:
+    """GET /nx?codes=005930,000660 → {"session": "프리"|"애프터"|null, "q": {code: {px, at, chg, ref, ref_day, session}}}"""
+    now = now or datetime.now(KST)
+    session = nx_session(now)
+    codes = [c for c in dict.fromkeys(str(codes_raw or "").split(",")) if KR.match(c)][:20]
+    if not session or not codes:
+        return {"session": session, "q": {}}
+    t = time.time()
+    with _lock:
+        need = [c for c in codes if c not in _nx or t - _nx[c][0] > NX_TTL]
+        if need and not _allow(ip, t):
+            need = []
+    if need:
+        try:
+            got = fetcher(need, now)
+        except Exception:
+            got = {}
+        with _lock:
+            for c in need:
+                _nx[c] = (t, got.get(c))
+    with _lock:
+        return {"session": session, "q": {c: _nx[c][1] for c in codes if c in _nx and _nx[c][1]}}

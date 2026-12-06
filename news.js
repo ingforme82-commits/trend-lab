@@ -1958,6 +1958,28 @@
     if (r.prog.scope) return `${eokS(r.prog.amt)}<small class="fl-k">매동 잠정 · ${esc(r.prog.hm)}</small>`;
     return progCell(r);
   }
+  /* ── 넥장(NXT) 프리·애프터 현재가(12/7 운영자 "8시 프리장까지 각 종목 반영") — Oracle /nx, 1분마다 · 등락은 KRX 종가 대비 ── */
+  let nx = null, nxBusy = false;
+  function nxOpen() {
+    const d = new Date(Date.now() + 9 * 3600e3), wd = d.getUTCDay(), t = d.getUTCHours() * 100 + d.getUTCMinutes();
+    return wd > 0 && wd < 6 && ((t >= 800 && t < 850) || (t >= 1530 && t < 2000));
+  }
+  function loadNx() {
+    if (!nxOpen()) {
+      if (nx) { nx = null; window.trlNx = null; drawS7(); document.dispatchEvent(new Event("trl-nx")); }
+      return;
+    }
+    const base = window.trlRtUrl; if (!base || nxBusy) return;
+    const codes = [...new Set([...((s7 && s7.rows) || []).map((r) => String(r.code)),
+      ...(window.trlMineCodes || [])].filter((c) => /^[0-9][0-9A-Z]{5}$/.test(c)))].slice(0, 20);
+    if (!codes.length) return;
+    nxBusy = true;
+    fetch(`${base}/nx?codes=${codes.join(",")}`, { mode: "cors" }).then((r) => r.ok ? r.json() : null)
+      .then((j) => { if (j && j.q && j.session) { nx = j; window.trlNx = j; drawS7(); document.dispatchEvent(new Event("trl-nx")); } })
+      .catch(() => {}).finally(() => { nxBusy = false; });
+  }
+  window.trlLoadNx = loadNx;
+  setInterval(loadNx, 60000); setTimeout(loadNx, 2500); setTimeout(loadNx, 8000);
   function drawS7() {
     const box = q("#s7Box"); if (!box) return;
     if (!s7 || !(s7.rows || []).length) { box.hidden = true; return; }
@@ -1967,8 +1989,11 @@
     const ek = (v) => v == null ? "-" : `<b class="${cls(v)}">${v > 0 ? "+" : ""}${Math.round(v).toLocaleString("ko-KR")}억</b>`;
     const mx = Math.max(...s7.rows.map((r) => Math.abs(r.pts || 0)), 1);
     const bar = (v) => `<span class="s7-bar"><i class="${v >= 0 ? "s7-u" : "s7-d"}" style="width:${Math.round(Math.abs(v || 0) / mx * 100)}%"></i></span>`;
-    const partial = s7.reconcile, st = `${hm(s7.at)} 기준${s7.open ? " · 1분마다 갱신" : " · 장 마감"}${partial ? " · 일부 종목 시세 확인 중" : ""}`;
-    const body = sortRows(s7.rows, "s7").map((r) => `<tr><td class="fl-n">${esc(r.name)}</td><td>${pct(r.chg)}</td>
+    const nq = (nx && nx.session && nx.q) || {}, nxOn = !s7.open && Object.keys(nq).length > 0, pre = nxOn && nx.session === "프리";
+    const partial = s7.reconcile, st = `${hm(s7.at)} 기준${s7.open ? " · 1분마다 갱신" : nxOn ? "" : " · 장 마감"}${partial ? " · 일부 종목 시세 확인 중" : ""}`;
+    const nxSt = nxOn ? ` <small class="s7-nx-st">${pre ? "넥장 프리 진행 중 · KRX 개장 전" : "넥장 애프터 진행 중 · KRX 마감"}</small>` : "";
+    const nxCell = (r) => { const v = nq[String(r.code)]; return v ? `<span class="mn">${(+v.px).toLocaleString("ko-KR")}</span> ${v.chg != null ? pct(v.chg) : ""}` : '<span class="dim">-</span>'; };
+    const body = sortRows(s7.rows, "s7").map((r) => `<tr><td class="fl-n">${esc(r.name)}</td><td>${pre ? '<span class="dim">개장 전</span>' : pct(r.chg)}</td>${nxOn ? `<td>${nxCell(r)}</td>` : ""}
       <td class="s7-c">${partial ? (r.indexUnverified ? '<span class="dim">대조 중</span>' : r.code === "005935" ? '<span class="dim">지수 미포함</span>' : '<span class="dim">재계산 중</span>') : r.w == null ? '<span class="dim">지수 미포함</span>' : `${pt(r.pts)}${bar(r.pts)}`}</td><td>${partial ? (r.code === "005935" ? "-" : '<span class="dim">대조 중</span>') : r.w == null ? "-" : r.w.toFixed(1) + "%"}</td>
       <td>${r.val ? eok(r.val) : "-"}</td><td>${s7IntegratedShares(r.win_integrated, "qty") || (r.win ? eokS(r.win.amt) : "-")}</td><td>${s7IntegratedShares(r.inv_integrated, "frgn_qty") || invCell(r, "frgn")}</td><td>${s7IntegratedShares(r.inv_integrated, "org_qty") || s7Org(r)}</td>
       <td class="fl-5">${r.inv ? `${eokS(r.inv.frgn3 ?? r.inv.frgn5)} / ${eokS(r.inv.org3 ?? r.inv.org5)}` : "-"}</td><td>${s7Program(r)}</td></tr>`).join("");
@@ -1983,7 +2008,7 @@
     const invDay = (s7.rows.find((r) => r.inv) || {}).inv;
     const futures = (brief?.futures || []).filter((f) =>
       ["코스피200 주간선물", "코스피200 야간선물"].includes(f.name) && Number.isFinite(f.px));
-    box.innerHTML = `<p class="spot-h">🏛️ S7 · 코스피 영향 큰 7종목 <small>${st}</small></p>
+    box.innerHTML = `<p class="spot-h">🏛️ S7 · 코스피 영향 큰 7종목 <small>${st}</small>${nxSt}</p>
       <div class="s7-sum">
         <div><span>코스피</span><b>${(+k.px).toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b> ${pct(k.chg)} ${pt(k.pts)}</div>
         <div><span>S7 기여</span>${partial ? '<b class="dim">재검증 중</b>' : `${pt(s.pts)} <small>${s.share != null ? `지수 변화의 ${s.share}%` : ""} · 비중 ${s.w}%</small>`}</div>
@@ -1996,7 +2021,7 @@
         <div><span>프로그램 매매</span>차익 ${ek(k.arb)} · 비차익 ${ek(k.nonarb)} · 합계 ${ek(k.prog)}</div>
         ${futures.map((f) => `<div><span>${esc(f.name)}</span><b>${f.px.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}</b> ${f.chg == null ? "" : pct(f.chg)}${f.base ? ` <small>기준 ${esc(f.base)}</small>` : ""}</div>`).join("")}
       </div>
-      <div class="fl-scroll"><table class="fl-t"><tr>${sth("s7", "name", "종목")}${sth("s7", "chg", "등락")}${sth("s7", "pts", "지수 기여", "추정 포인트")}${sth("s7", "w", "코스피 비중", "전일 시총")}${sth("s7", "val", "거래대금", "통합")}${sth("s7", "win", "외국계 창구", "오늘")}${sth("s7", "frgn", "외국인", invSub(s7.rows, invDay ? md(invDay.day) : ""))}${sth("s7", "org", "기관", invSub(s7.rows, invDay ? md(invDay.day) : ""))}${sth("s7", "s5", "외국인·기관", "3일 합계")}${sth("s7", "prog", "프로그램", "오늘 순매수")}</tr>${body}</table></div>`;
+      <div class="fl-scroll"><table class="fl-t"><tr>${sth("s7", "name", "종목")}${sth("s7", "chg", "등락")}${nxOn ? `<th>넥장<small>${pre ? "프리" : "애프터"} · KRX 종가 대비</small></th>` : ""}${sth("s7", "pts", "지수 기여", "추정 포인트")}${sth("s7", "w", "코스피 비중", "전일 시총")}${sth("s7", "val", "거래대금", "통합")}${sth("s7", "win", "외국계 창구", "오늘")}${sth("s7", "frgn", "외국인", invSub(s7.rows, invDay ? md(invDay.day) : ""))}${sth("s7", "org", "기관", invSub(s7.rows, invDay ? md(invDay.day) : ""))}${sth("s7", "s5", "외국인·기관", "3일 합계")}${sth("s7", "prog", "프로그램", "오늘 순매수")}</tr>${body}</table></div>`;
   }
   function drawFlows() {
     const box = q("#flowBox"); if (!box) return;

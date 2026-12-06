@@ -140,7 +140,14 @@
       <button type="button" class="mine-x" data-del="${esc(code)}" aria-label="빼기">✕</button></div>
       <div class="mine-px"><span class="mn">${price(o)}</span> <span class="${cls} mn">${chg}</span>
       ${L ? `<span class="mine-light term ${L[1]}" data-term="추세 위·경계·추세 아래"><i></i>${L[0]}</span>` : `<span class="mine-light lt-none"><i></i>${q === "wait" ? "일봉 불러오는 중" : "일봉 자료 없음"}</span>`}</div>
-      ${o.qd ? `<p class="mine-asof fine">${esc(o.qd.slice(5).replace("-", "/"))} 종가 기준</p>` : ""}${spark}<p class="mine-facts">${facts(o, t).join("<span class=\"mine-dot\"> · </span>") || "<span>오늘 등락만 확인됩니다.</span>"}</p></article>`;
+      ${nxLine(code)}${o.qd ? `<p class="mine-asof fine">${esc(o.qd.slice(5).replace("-", "/"))} 종가 기준</p>` : ""}${spark}<p class="mine-facts">${facts(o, t).join("<span class=\"mine-dot\"> · </span>") || "<span>오늘 등락만 확인됩니다.</span>"}</p></article>`;
+  }
+  function nxLine(code) {                                // 12/7 넥장 프리·애프터 현재가(등락은 KRX 종가 대비)
+    const n = window.trlNx, v = n && n.q && n.q[code];
+    if (!v || !(+v.px > 0)) return "";
+    const c = v.chg, k = c > 0 ? "up" : c < 0 ? "down" : "flat";
+    const t = new Date(+v.at + 9 * 3600e3), hhmm = `${String(t.getUTCHours()).padStart(2, "0")}:${String(t.getUTCMinutes()).padStart(2, "0")}`;
+    return `<p class="mine-nx"><span class="mn">${(+v.px).toLocaleString("ko-KR")}</span>${c != null ? ` <span class="${k} mn">${c > 0 ? "▲" : c < 0 ? "▼" : ""}${Math.abs(c).toFixed(2)}%</span>` : ""} <small class="fine">넥장 ${v.session === "애프터" ? "애프터" : "프리"} ${hhmm} · KRX 종가 대비</small></p>`;
   }
   function sparkline(c) {
     if (c.length < 2) return "";
@@ -152,6 +159,7 @@
   const SUGGEST = ["005930", "000660", "NVDA", "KOSPI"];
   function render() {
     U = universe();
+    window.trlMineCodes = mine.slice();
     const list = $("#mineList");
     if (!mine.length) {
       list.innerHTML = `<p class="mine-empty">관심 종목 3개를 골라 보세요. 다음에 들어오면 여기 먼저 보입니다.</p><div class="mine-chips">${SUGGEST.filter((c) => U.has(c)).map((c) => `<button type="button" class="chip" data-add="${c}">＋ ${esc(U.get(c).name)}</button>`).join("")}</div>`;
@@ -184,7 +192,7 @@
     const a = e.target.closest("[data-add]"), d = e.target.closest("[data-del]"), t = e.target.closest(".term");
     if (a) {
       const c = a.dataset.add, fresh = !mine.includes(c);
-      if (fresh) { mine = [c, ...mine].slice(0, 30); save(mine); pick(c); }
+      if (fresh) { mine = [c, ...mine].slice(0, 30); save(mine); pick(c); window.trlMineCodes = mine.slice(); if (window.trlLoadNx) setTimeout(window.trlLoadNx, 300); }
       $("#mineQ").value = ""; $("#mineHits").hidden = true; render();
       toast(fresh ? "★ 내 종목에 담았습니다" : "이미 담은 종목입니다");
     }
@@ -230,4 +238,5 @@
 
   render();
   window.addEventListener("trl:news", render);
+  document.addEventListener("trl-nx", render);           // 넥장 프리·애프터 현재가가 오면 카드 다시 그리기
 })();
