@@ -13255,6 +13255,42 @@ window.TRL_UI = {
 "vi": "Tin tức Yonhap",
 "id": "Berita Yonhap",
 "ar": "أخبار يونهاب"
+},
+"{0} · 대신 전략·시황": {
+"_mt": 1,
+"en": "{0} · Daishin strategy/market situation",
+"ja": "{0} ・代わりに戦略・市況",
+"zh-hans": "{0}·大新战略/市场形势",
+"zh-hant": "{0}·大新戰略/市場形勢",
+"fr": "{0} · Stratégie Daishin/situation du marché",
+"de": "{0} · Daishin-Strategie/Marktsituation",
+"vi": "{0} · Chiến lược Daishin/tình hình thị trường",
+"id": "{0} · Strategi Daishin/situasi pasar",
+"ar": "{0} · استراتيجية دايشين/وضع السوق"
+},
+"서울경제": {
+"_mt": 1,
+"en": "Seoul Economic Daily",
+"ja": "ソウル経済",
+"zh-hans": "首尔经济日报",
+"zh-hant": "首爾經濟日報",
+"fr": "Quotidien économique de Séoul",
+"de": "Seoul Economic Daily",
+"vi": "Nhật báo kinh tế Seoul",
+"id": "Harian Ekonomi Seoul",
+"ar": "سيول الاقتصادية اليومية"
+},
+"속보 ‘{0}피’ 회복에도 오픈AI 악재에 출렁…코스피 시험대 [주간 증시 전망]": {
+"_mt": 1,
+"en": "Breaking news: Even with the recovery of ‘{0} blood’, Open AI is hit by bad news… KOSPI test stand [Weekly stock market outlook]",
+"ja": "速報「{0}血」回復にもオープンAI悪材に出て行く…コスピ試験台[週間証券展望]",
+"zh-hans": "突发新闻：即使“{0}血”复苏，Open AI 仍遭坏消息打击……KOSPI 测试台【每周股市展望】",
+"zh-hant": "突發新聞：即使“{0}血”復甦，Open AI 仍遭壞訊息打擊……KOSPI 測試臺【每週股市展望】",
+"fr": "Dernières nouvelles : Même avec la récupération de « {0} sang », Open AI est frappé par de mauvaises nouvelles… Banc d’essai KOSPI [Perspectives hebdomadaires du marché boursier]",
+"de": "Eilmeldung: Trotz der Erholung von „{0} Blut“ wird Open AI von schlechten Nachrichten getroffen … KOSPI-Teststand [Wöchentlicher Börsenausblick]",
+"vi": "Tin nóng: Ngay cả khi '{0} máu' phục hồi, Open AI vẫn gặp phải tin xấu… Phòng thử nghiệm KOSPI [Triển vọng thị trường chứng khoán hàng tuần]",
+"id": "Berita terkini: Bahkan dengan pemulihan '{0} darah', Open AI dilanda berita buruk… Uji coba KOSPI [Prospek pasar saham mingguan]",
+"ar": "أخبار عاجلة: حتى مع انتعاش \"{0} الدم\"، يتعرض الذكاء الاصطناعي المفتوح لأخبار سيئة... منصة اختبار KOSPI [التوقعات الأسبوعية لسوق الأسهم]"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
