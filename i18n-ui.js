@@ -3522,6 +3522,17 @@ window.TRL_UI = {
 "id": "Ringkasan fakta dan angka, bukan rekomendasi beli atau jual.",
 "ar": "ملخص لحقائق وأرقام، وليس توصية بالشراء أو البيع."
 },
+"개인정보 처리방침": {
+"en": "Privacy policy",
+"ja": "プライバシーポリシー",
+"zh-hans": "隐私政策",
+"zh-hant": "隱私權政策",
+"fr": "Politique de confidentialité",
+"de": "Datenschutzerklärung",
+"vi": "Chính sách quyền riêng tư",
+"id": "Kebijakan privasi",
+"ar": "سياسة الخصوصية"
+},
 "이용약관": {
 "en": "Terms",
 "ja": "利用規約",
