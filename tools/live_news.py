@@ -182,7 +182,8 @@ NOT_ECON = "".join(f"(?<!{w})(?<!{w} )" for w in ("신뢰", "물가", "심리", 
 TAGS = [
     ("중동·유가", r"이란|이스라엘|호르무즈|후티|사우디|카타르|레바논|헤즈볼라|유가(?!족|증권)|원유|WTI|브렌트|OPEC|오펙|천연가스|LNG|정유|핵무기|핵 활동|NPT|우라늄|"
                 r"\bIran|Israel|Hormuz|Houthi|Saudi|\boil\b|crude|Brent|OPEC|natural gas"),
-    ("연준·금리", r"연준|Fed\b|FOMC|파월|금리|국채|채권|CPI|PCE|물가|고용지표|비농업|실업|재무부|바이백|달러|Treasury|yield|inflation|payroll|Powell|rate cut|rate hike"),
+    # 12/7 CTO: '4만달러'·'$1천 달러' 같은 가격 단위 달러는 금리·달러 뉴스로 보지 않는다(비트코인 급락 기사에 연준·금리가 붙던 것)
+    ("연준·금리", r"연준|Fed\b|FOMC|파월|금리|국채|채권|CPI|PCE|물가|고용지표|비농업|실업|재무부|바이백|(?<![\d,.만천억조$])(?<![\d,.만천억조] )달러|Treasury|yield|inflation|payroll|Powell|rate cut|rate hike"),
     ("AI·빅테크", r"앤스로픽|앤트로픽|Anthropic|OpenAI|오픈AI|엔비디아|NVIDIA|Nvidia|마이크로소프트|Microsoft|MSFT|알파벳|Alphabet|구글|Google|메타\s?플랫폼|Meta\b|"
                  r"아마존|Amazon|애플|Apple|테슬라|Tesla|스페이스X|SpaceX|xAI|\bAI\b|데이터센터|data center|GPU"),
     # ↑ 11/22: 단독 '메타'(메타버스 등)·'상장'·'IPO' 제거 — 빅테크 상장 소식은 회사 이름(OpenAI·스페이스X 등)으로 이미 잡힌다
@@ -194,7 +195,8 @@ TAGS = [
                  r"팔로알토|Palo Alto|지스케일러|Zscaler|옥타|Okta|클라우드플레어|Cloudflare|포티넷|Fortinet|데이터도그|Datadog|센티넬원|SentinelOne|"
                  r"루브릭|Rubrik|세일포인트|SailPoint"),
     ("금", r"금값|금\s*(?:선물|현물|가격|시세)|국제\s*금|\b(?:gold|XAUUSD)\b"),
-    ("코인", r"비트코인|이더리움|코인|암호화폐|가상자산|Coinbase|코인베이스|월렛|bitcoin|crypto|ether"),
+    # 12/7 CTO: 영문 대문자(Bitcoin·Crypto)도 잡고, crypto 는 cryptography(암호학)와, ether 는 whether·together 와 구분
+    ("코인", r"비트코인|이더리움|코인|암호화폐|가상자산|Coinbase|코인베이스|월렛|(?i:\bbitcoin|\bBTC\b|\bcrypto(?!graph)|\bether(?:eum)?\b|stablecoin)"),
     ("러·우", r"러시아|우크라|푸틴|젤렌스키|크렘린|스타링크|Russia|Ukrain|Putin|Kremlin"),
     ("한국", r"코스피|코스닥|한국|원/달러|원화|한은|KOSPI|Korea"),
     ("환율", r"환율|원/달러|달러/원|원화|엔화|엔/달러|달러/엔|위안화|달러인덱스|DXY|외환|yen|currency|forex"),

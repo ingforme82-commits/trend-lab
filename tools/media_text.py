@@ -197,12 +197,25 @@ def _good(line: str) -> bool:
     return letters >= len(s.replace(" ", "")) * 0.6
 
 
+# 12/7 CTO: 캡처 화면의 UI 글자(계정 표시 'Market Insider @ X.com'·차트 라벨 '.) Bitcoin USD'·'As of … UTC')는 제목으로 쓰지 않는다
+_UI = re.compile(r"@\s?\S*\.(?:com|net|io)|\b[\w-]+\.(?:com|net|io|co\.kr)\b|\bUTC\b|Market\s(?:open|closed)|^As of\b|^~", re.I)
+
+
+def _title_ok(line: str) -> bool:
+    """제목감: 글자(한글·영문·숫자·여는 괄호·따옴표)로 시작하고, UI 글자가 아니며, 한글이 없으면 영문 4낱말 이상."""
+    if _UI.search(line) or not re.match(r"[0-9A-Za-z가-힣\"'“‘(\[「『【<]", line):
+        return False
+    return bool(re.search(r"[가-힣]", line)) or len(line.split()) >= 4
+
+
 def headline(text: str) -> tuple[str, str]:
     """(제목 ≤TITLE_MAX, 한 줄 ≤SUB_MAX). 쓸 줄이 없으면 ("", "")."""
     lines = [re.sub(r"\s+", " ", ln).strip(" -—:•▶►▷◆◇■□※·|[]") for ln in (text or "").splitlines()]
-    lines = [ln for ln in lines if _good(ln)]
-    if not lines:
+    lines = [ln for ln in lines if _good(ln) and not _UI.search(ln)]
+    first = next((i for i, ln in enumerate(lines) if _title_ok(ln)), None)
+    if first is None:
         return "", ""
+    lines = lines[first:]
     cut = lambda s, n: s if len(s) <= n else s[:n - 1].rstrip() + "…"  # noqa: E731
     title = cut(lines[0], TITLE_MAX)
     sub = next((cut(ln, SUB_MAX) for ln in lines[1:] if len(ln) >= 15 and ln not in title), "")
