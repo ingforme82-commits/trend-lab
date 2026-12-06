@@ -323,7 +323,7 @@ def auto_anchors(code: str, rows: list[list], c: dict, today: str | None = None,
     고른 결과는 state_dir/chan_anchors.json 에 {code: {"set", "a"}} 로 두고 재사용. 새로 못 고르면 직전 값 유지."""
     stored = (c.get("anchors_by_code") or {}).get(code)
     auto = c.get("anchors_auto") or {}
-    if not stored or not auto:
+    if not stored or not auto or int(auto.get("refresh_days", 7)) <= 0:   # 12/6 운영자 "기준 그대로": 0 이면 자동 재선정 안 함(저장값 고정)
         return stored
     today = today or datetime.now(KST).strftime("%Y-%m-%d")
     days = max(1, int(auto.get("refresh_days", 7)))
