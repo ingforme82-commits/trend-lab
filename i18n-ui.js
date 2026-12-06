@@ -12992,6 +12992,42 @@ window.TRL_UI = {
 "vi": "Chi phí/nhu cầu điện toán AI",
 "id": "Biaya/permintaan komputasi AI",
 "ar": "تكلفة/طلب حوسبة الذكاء الاصطناعي"
+},
+"+{0}% 전일 종가 대비": {
+"_mt": 1,
+"en": "+{0}% compared to the previous day’s closing price",
+"ja": "+{0}% 前日終値対比",
+"zh-hans": "与前一日收盘价相比+{0}%",
+"zh-hant": "與前一日收盤價相比+{0}%",
+"fr": "+{0}% par rapport au cours de clôture de la veille",
+"de": "+{0}% im Vergleich zum Schlusskurs des Vortages",
+"vi": "+{0}% so với giá đóng cửa ngày hôm trước",
+"id": "+{0}% dibandingkan harga penutupan hari sebelumnya",
+"ar": "+{0}% مقارنة بسعر إغلاق اليوم السابق"
+},
+"속보 다시 돌아온 AI 우려…SK하이닉스 주가, 자사주 매입이 떠받칠까": {
+"_mt": 1,
+"en": "Breaking news AI concerns return... Will SK Hynix's stock price be supported by its share buyback?",
+"ja": "速報また帰ってきたAIの懸念… SKハイニックス株価、自社株買取が支えられるか",
+"zh-hans": "突发新闻 AI关注回归……SK海力士股票回购能否支撑股价？",
+"zh-hant": "突發新聞 AI關注迴歸……SK海力士股票回購能否支撐股價？",
+"fr": "Dernières nouvelles L'IA inquiète le retour... Le cours de l'action SK Hynix sera-t-il soutenu par son rachat d'actions ?",
+"de": "Aktuelle Nachrichten KI-Befürchtungen kehren zurück ... Wird der Aktienkurs von SK Hynix durch den Aktienrückkauf gestützt?",
+"vi": "Tin tức nóng hổi Mối lo ngại về AI quay trở lại... Liệu giá cổ phiếu của SK Hynix có được hỗ trợ bởi việc mua lại cổ phiếu của nó không?",
+"id": "Berita terkini Kekhawatiran AI kembali... Akankah harga saham SK Hynix didukung oleh pembelian kembali sahamnya?",
+"ar": "أخبار عاجلة عودة مخاوف الذكاء الاصطناعي... هل سيتم دعم سعر سهم SK Hynix من خلال إعادة شراء أسهمها؟"
+},
+"연합인포맥스": {
+"_mt": 1,
+"en": "Yonhap Infomax",
+"ja": "連合インフォマックス",
+"zh-hans": "韩联社Infomax",
+"zh-hant": "韓聯社Infomax",
+"fr": "Yonhap Infomax",
+"de": "Yonhap Infomax",
+"vi": "Yonhap Infomax",
+"id": "Yonhap Infomax",
+"ar": "يونهاب إنفوماكس"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
