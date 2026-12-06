@@ -13076,6 +13076,42 @@ window.TRL_UI = {
 "vi": "Tin nóng: Số lượng bữa tối của công ty ngày càng giảm và giá cả ngày càng tăng... Các quán izakaya của Nhật Bản có nguy cơ đóng cửa.",
 "id": "Berita terkini: Jumlah jamuan makan malam perusahaan berkurang dan harga naik... Izakaya Jepang terancam tutup.",
 "ar": "خبر عاجل: عدد وجبات العشاء الخاصة بالشركة آخذ في التناقص والأسعار في ارتفاع... مطاعم الإيزاكايا اليابانية معرضة لخطر الإغلاق."
+},
+"전저점 {0}/{1} {2} pt": {
+"_mt": 1,
+"en": "Previous low point {0}/{1} {2} pt",
+"ja": "全底点 {0}/{1} {2} pt",
+"zh-hans": "前低点 {0}/{1} {2} 点",
+"zh-hant": "前低點 {0}/{1} {2} 點",
+"fr": "Point bas précédent {0}/{1} {2} pt",
+"de": "Vorheriger Tiefpunkt {0}/{1} {2} Pkt",
+"vi": "Điểm thấp trước đó {0}/{1} {2} pt",
+"id": "Titik terendah sebelumnya {0}/{1} {2} pt",
+"ar": "النقطة المنخفضة السابقة {0}/{1} {2} نقطة"
+},
+"채널 상단 돌파 실패·음봉 · {0}→{1}단계": {
+"_mt": 1,
+"en": "Failure to break through the top of the channel · Black candle · {0} → {1} stage",
+"ja": "チャンネル上段突破失敗・音峰・{0}→{1}段階",
+"zh-hans": "未能突破通道顶部·黑色蜡烛·{0}→{1}阶段",
+"zh-hant": "未能突破通道頂部·黑色蠟燭·{0}→{1}階段",
+"fr": "Impossible de percer le haut du canal · Bougie noire · Étape {0} → {1}",
+"de": "Die Oberseite des Kanals konnte nicht durchbrochen werden · Schwarze Kerze · {0} → {1}-Stufe",
+"vi": "Không vượt qua được đỉnh kênh · Nến đen · Giai đoạn {0} → {1}",
+"id": "Gagal menembus bagian atas saluran · Lilin hitam · {0} → {1} tahap",
+"ar": "الفشل في اختراق قمة القناة · الشمعة السوداء · المرحلة {0} → {1}."
+},
+"매일경제": {
+"_mt": 1,
+"en": "Maeil Business Newspaper",
+"ja": "毎日の経済",
+"zh-hans": "每日经济新闻",
+"zh-hant": "每日經濟新聞",
+"fr": "Journal économique Maeil",
+"de": "Wirtschaftszeitung Maeil",
+"vi": "Báo kinh doanh Maeil",
+"id": "Koran Bisnis Maeil",
+"ar": "صحيفة مايل التجارية"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
