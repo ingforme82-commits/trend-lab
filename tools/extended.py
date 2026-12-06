@@ -132,8 +132,9 @@ def nh_quote(sym: str, now: float, gap: float = 0.35) -> dict | None:
     # 체결 시각(동부). 12/1: 오버나이트 21:00~자정 체결은 다음 날짜가 붙을 수 있어 하루 빼서 맞추고, 그래도 안 맞으면 조회 시각
     t = us_session.nh_time(o, now)
     model = us_session.from_nh(o, now) or {}
-    # NH 가 알려 주는 구분이 '지금 열린 세션'이므로 live. 마지막 체결이 오래됐으면(거래 적은 종목) stale 로 표시만 한다.
-    live = True
+    # 12/7 CTO: NH 구분은 '마지막 체결 세션'이라 주말·휴장(예: 월 08:41 KST = 일 18:41 ET)에도 '애프터'를 준다.
+    # 지금 미국 세션이 그 세션과 같을 때만 live. 아니면 직전 세션 마감가(stale)로만 표시한다.
+    live = us_session.market_session(now) == model.get("market_session") and now - t <= 12 * 3600
     return {"sess": sess, "px": round(px, 4), "base": round(base, 4), "change": round(px - base, 4), "chg": round((px / base - 1) * 100, 2),
             "at": int(t * 1000), "checked_at": int(now * 1000), "live": live, "stale": now - t > STALE_S, "src": "NH", **model}
 

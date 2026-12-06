@@ -248,6 +248,11 @@ def nh_time(o: dict, now: float) -> float:
         x = cand.timestamp()
         if now - 12 * 3600 < x <= now + 120:
             return x
+    # 12/7 CTO: 주말·휴장에 NH 는 직전 세션(금요일 애프터) 마지막 체결을 준다. 예전엔 조회 시각으로 바꿔 '지금 체결'처럼 보였다
+    # → 원천 체결 시각을 그대로 돌려줘 stale 로 표시되게 한다(미래 표기만 하루 빼서 맞춤).
+    for cand in (t, t - timedelta(days=1)):
+        if cand.timestamp() <= now + 120:
+            return cand.timestamp()
     return now
 
 
