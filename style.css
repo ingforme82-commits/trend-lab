@@ -1415,6 +1415,12 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 .mine-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1f2937;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:9999}
 .mine-toast.on{opacity:1;transform:translate(-50%,0)}
 .nw-tg{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:4px;white-space:nowrap}
+.mine-live-tag{font-size:11px;font-weight:800;color:var(--gold-d);border:1px solid currentColor;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.mine-hit-quote{display:inline-flex;align-items:baseline;gap:5px;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mine-hit-quote small{font-size:11px;color:var(--sub);font-weight:600}
+#mineHits button{flex-wrap:wrap}
+#mineHits .mine-addtag{margin-left:0}
+@media(max-width:600px){.mine-hit-quote{flex-basis:100%;margin-left:0}.mine-addtag{margin-left:auto!important}}
 
 /* 12/7 넥장 프리·애프터 현재가 */
 .mine-nx { margin: 4px 0 0; font-size: .95em; }
