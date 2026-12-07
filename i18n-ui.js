@@ -15329,6 +15329,42 @@ window.TRL_UI = {
 "vi": "· KOSPI Người nước ngoài - {0} tỷ · Tổ chức - {1} tỷ · Chương trình - {2} tỷ",
 "id": "· KOSPI Asing - {0} miliar · Institusi - {1} miliar · Program - {2} miliar",
 "ar": "· أجانب KOSPI - {0} مليار. · المؤسسات - {1} مليار. · البرامج - {2} مليار"
+},
+"수평 하단 기준 {0} pt": {
+"_mt": 1,
+"en": "Horizontal bottom reference {0} pt",
+"ja": "水平下部基準{0}pt",
+"zh-hans": "水平底部参考 {0} pt",
+"zh-hant": "水平底部參考 {0} pt",
+"fr": "Référence inférieure horizontale {0} pt",
+"de": "Horizontale untere Referenz {0} pt",
+"vi": "Tham chiếu đáy ngang {0} pt",
+"id": "Referensi bawah horizontal {0} pt",
+"ar": "المرجع السفلي الأفقي {0} نقطة"
+},
+"{0}% 넘게 하락…": {
+"_mt": 1,
+"en": "Dropped by more than {0}%...",
+"ja": "{0}％以上下落…",
+"zh-hans": "下降超过 {0}%...",
+"zh-hant": "下降超過 {0}%...",
+"fr": "Baissé de plus de {0} %...",
+"de": "Um mehr als {0} % gesunken...",
+"vi": "Đã giảm hơn {0}%...",
+"id": "Turun lebih dari {0}%...",
+"ar": "انخفض بنسبة تزيد عن {0}%..."
+},
+"장중 저점 {0} · 저점 대비 +{1}%": {
+"_mt": 1,
+"en": "Intraday low {0} · +{1}% compared to low",
+"ja": "章中低点{0}・低点対比+{1}%",
+"zh-hans": "盘中最低价 {0} · 与最低价相比 +{1}%",
+"zh-hant": "盤中最低價 {0} · 與最低價相比 +{1}%",
+"fr": "Minimum intrajournalier {0} · +{1}% par rapport au minimum",
+"de": "Intraday-Tief {0} · +{1} % im Vergleich zum Tief",
+"vi": "Mức thấp trong ngày {0} · +{1}% so với mức thấp",
+"id": "Rendah intraday {0} · +{1}% dibandingkan dengan rendah",
+"ar": "أدنى سعر خلال اليوم {0} · +{1}% مقارنة بالسعر المنخفض"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
