@@ -218,6 +218,56 @@ def yahoo_quote(sym: str) -> dict | None:
     return build_one(r["meta"], r.get("timestamp") or [], q.get("close") or [], time.time(), q.get("volume"))
 
 
+def yahoo_market_quote(sym: str) -> dict | None:
+    """검색용 미국 현재가. 정규장은 야후 1분봉 + 직전 종가, 그 밖 세션은 기존 시간외 모델을 그대로 쓴다."""
+    u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?interval=1m&range=1d&includePrePost=true"
+    r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=10).read())["chart"]["result"][0]
+    q = r["indicators"]["quote"][0]
+    ts, closes, vols = r.get("timestamp") or [], q.get("close") or [], q.get("volume") or []
+    idx = [i for i, c in enumerate(closes) if c]
+    if not idx:
+        return None
+    i = idx[-1]
+    t, px = int(ts[i]), float(closes[i])
+    now = time.time()
+    sess = us_session.market_session(t)
+    if sess != "REGULAR":
+        return build_one(r["meta"], ts, closes, now, vols)
+    base = r["meta"].get("chartPreviousClose") or r["meta"].get("previousClose")
+    try:
+        base = float(base)
+    except (TypeError, ValueError):
+        return None
+    if base <= 0:
+        return None
+    volume = None
+    try:
+        volume = float(vols[i]) if i < len(vols) and vols[i] is not None else None
+    except (TypeError, ValueError):
+        volume = None
+    model = us_session.quote_fields(ts=t, latest_price=px, regular_close=base, session="REGULAR", volume=volume)
+    live = us_session.market_session(now) == "REGULAR" and us_session.trade_date(now) == us_session.trade_date(t)
+    return {"sess": "reg", "px": round(px, 4), "base": round(base, 4), "change": round(px - base, 4),
+            "chg": round((px / base - 1) * 100, 2), "at": t * 1000, "checked_at": int(now * 1000), "live": live,
+            "stale": (not live) or now - t > STALE_S, "src": "야후", **model}
+
+
+def market_quote(sym: str) -> dict | None:
+    """종목 검색용 세션 인지 현재가. 정규장=실시간 1분봉, 프리·애프터·오버나이트=기존 검증 경로."""
+    now = time.time()
+    if us_session.market_session(now) != "REGULAR":
+        try:
+            q = quote(sym)
+        except Exception:  # noqa: BLE001
+            q = None
+        if q:
+            return q
+    try:
+        return yahoo_market_quote(sym)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 if __name__ == "__main__":
     for s in ("SOXL", "KORU", "EWY"):
         print(s, quote(s))
