@@ -1411,6 +1411,10 @@
     const ext = (label, px, ms, base, vs) => px > 0 && base > 0
       ? cell("cx-ext", label, `<span class="cx-quote"><span class="${kc(px / base - 1)}">${chFmt(cc, px)}</span><span class="cx-pct ${kc(px / base - 1)}">${sgn((px / base - 1) * 100)}</span></span>`, `${vs}${ms > 0 ? ` · ⏱ ${when(ms)}` : ""}`) : "";
     const none = (label, why) => cell("cx-off", label, "—", why);
+    // 12/7: 지수 카드의 선물 실시간(미국 CME·유럽 유렉스) — 표시만, 판정엔 안 씀
+    const futCell = (fr) => fr && fr.px > 0 && Number.isFinite(fr.chg) ? cell("cx-ext", esc(fr.name) + (fr.live ? " 실시간" : " 마지막"),
+      `<span class="cx-quote"><span class="${kc(fr.chg)}">${chFmt("kr_index", fr.px)}</span><span class="cx-pct ${kc(fr.chg)}">${sgn(fr.chg)}</span></span>`,
+      `선물 전일 정산가 대비 · 지수 아님 · 표시만${fr.at > 0 ? ` · ⏱ ${when(fr.at)}` : ""}`) : "";
     const row = (cells) => `<div class="cx-row cx-two">${cells.filter(Boolean).join("")}</div>`;
     const rows = regular.rows || [], n = rows.length;
     if (cc === "kr") {
@@ -1468,10 +1472,7 @@
         : d && d.session && d.session !== "정규장" && d.px > 0 ? ext(d.session === "프리마켓" && !usPremarketLive(d.checked_at || d.source_at, Date.now()) ? "프리마켓 마지막 체결" : d.session, d.px, d.source_at, close[4], "정규장 종가 대비")
         : regular.live ? none("시간외", "정규장 진행 중")
         // 12/7 운영자 "미국 지수 실시간": 지수는 시간외 거래가 없어 대응 CME 선물 현재가를 표시만(판정엔 안 씀)
-        : fr && fr.px > 0 && Number.isFinite(fr.chg) ? cell("cx-ext", esc(fr.name) + (fr.live ? " 실시간" : " 마지막"),
-            `<span class="cx-quote"><span class="${kc(fr.chg)}">${chFmt("kr_index", fr.px)}</span><span class="cx-pct ${kc(fr.chg)}">${sgn(fr.chg)}</span></span>`,
-            `선물 전일 정산가 대비 · 지수 아님 · 표시만${fr.at > 0 ? ` · ⏱ ${when(fr.at)}` : ""}`)
-        : none("시간외", "거래 없음");
+        : futCell(fr) || none("시간외", "거래 없음");
       // 11/28 운영자 "중복 표시 수정": 마감 뒤에는 정규장 종가·등락이 아래 큰 줄에 있으므로 왼쪽 칸은 등락 기준인 전일 정규장 종가
       const pv = regular.live ? close : rows[n - 2], pvPx = it.base > 0 ? it.base : pv?.[4];
       return { cells: row([pvPx > 0 ? cell("cx-cls", "전일 정규장 종가", chFmt(cu, pvPx), esc(it.base_day || pv?.[0] || "")) : "", side]), notes: "" };
@@ -1480,7 +1481,8 @@
     const second = regular.live ? cell("cx-live", "장중", `<span class="${kc(regular.px / close[4] - 1)}">${chFmt(cc, regular.px)}</span>`, `${sgn((regular.px / close[4] - 1) * 100)} 전일 종가 대비`)
       : prev && prev[4] > 0 ? cell("cx-cls", "전일 종가", chFmt(cc, prev[4]), esc(prev[0])) : "";
     // 11/28: 마감 뒤 '종가'는 아래 큰 줄과 같아 빼고 전일 종가만
-    return { cells: row(regular.live ? [cell("cx-cls", "전일 종가", chFmt(cc, close[4]), esc(close[0])), second] : [second]), notes: "" };
+    // 12/7: 유럽 지수는 장 밖에서 유렉스 선물 실시간을 오른쪽 칸에(개장 전 방향)
+    return { cells: row(regular.live ? [cell("cx-cls", "전일 종가", chFmt(cc, close[4]), esc(close[0])), second] : [second, futCell(regular.fut_ref)]), notes: "" };
   }
   function chDisplayOffset(rows, now = new Date()) {
     if (!rows.length) return 0;

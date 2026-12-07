@@ -29,7 +29,8 @@ TOKDIR = keystore.state_dir()                  # Windows %LOCALAPPDATA%/trendlab
 TOKEN = TOKDIR / "kis_token.json"
 DOWN = TOKDIR / "kis_down.json"
 REST_S = 10 * 60
-QUOTE_TR = ("FH", "HHDFS", "HHPTJ")                              # 시세·뉴스 조회 TR(FH…·해외 시세 HHDFS…)만 허용. 주문·계좌(TT…·VT…·CT…)는 막는다
+QUOTE_TR = ("FH", "HHDFS", "HHPTJ", "HHDFC55010000")             # 시세·뉴스 조회 TR(FH…·해외 시세 HHDFS…)만 허용. 주문·계좌(TT…·VT…·CT…)는 막는다
+# 12/7 운영자 "유럽 개장 전 방향": HHDFC55010000 = 해외선물 현재가(조회 전용). 해외선물 주문(OTFM…)은 여전히 막힌다.
 
 
 def _keys() -> tuple[str, str] | None:
@@ -155,6 +156,48 @@ def index_now(code: str = "0001") -> dict | None:
         return {"px": float(o["bstp_nmix_prpr"]), "chg": float(o["bstp_nmix_prdy_ctrt"])}
     except Exception:  # noqa: BLE001
         return None
+
+
+FUT_MONTHS = {3: "H", 6: "M", 9: "U", 12: "Z"}
+
+
+def eurex_front(prefix: str, today=None) -> str:
+    """유렉스 지수 선물 근월물 한투 코드(예: GX→GXZ26). 만기 = 3·6·9·12월 셋째 금요일, 만기 7일 전부터 다음 분기물(거래가 옮겨 감)."""
+    from datetime import date
+    d = today or datetime.now(KST).date()
+    y, m = d.year, d.month
+    while True:
+        q = next(k for k in (3, 6, 9, 12) if k >= m) if m <= 12 else 3
+        first = date(y, q, 1)
+        third_fri = first + timedelta(days=(4 - first.weekday()) % 7 + 14)
+        if d <= third_fri - timedelta(days=7):
+            return f"{prefix}{FUT_MONTHS[q]}{y % 100:02d}"
+        m = q + 1
+        if m > 12:
+            y, m = y + 1, 1
+
+
+def _num(v) -> float | None:
+    try:
+        return float(str(v).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def overseas_future(code: str) -> dict | None:
+    """해외선물 현재가(HHDFC55010000, 조회 전용) → {code, px, prev, chg, high, low, vol, at(ms, 한투 처리 시각 KST)}. 값이 비면 None."""
+    j = get("/uapi/overseas-futureoption/v1/quotations/inquire-price", "HHDFC55010000", {"SRS_CD": code})
+    o = (j or {}).get("output1") or {}
+    px, prev = _num(o.get("last_price")), _num(o.get("prev_price"))
+    if not (px and prev and px > 0 and prev > 0):
+        return None
+    at = None
+    d, t = str(o.get("proc_date") or "").strip(), str(o.get("proc_time") or "").strip()
+    if len(d) == 8 and len(t) == 6:
+        at = int(datetime.strptime(d + t, "%Y%m%d%H%M%S").replace(tzinfo=KST).timestamp() * 1000)
+    return {"code": code, "px": px, "prev": prev, "chg": round((px / prev - 1) * 100, 2),
+            "high": _num(o.get("high_price")), "low": _num(o.get("low_price")), "vol": _num(o.get("vol")), "at": at,
+            "exch": str(o.get("exch_cd") or "").strip()}
 
 
 def main() -> None:

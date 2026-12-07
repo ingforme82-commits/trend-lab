@@ -3467,6 +3467,28 @@ window.TRL_UI = {
 "id": "Selisih dengan batas atas target The Fed",
 "ar": "الفارق مع الحد الأعلى لهدف الفيدرالي"
 },
+"DAX 선물": {
+"en": "DAX futures",
+"ja": "DAX先物",
+"zh-hans": "DAX期货",
+"zh-hant": "DAX期貨",
+"fr": "Contrat à terme DAX",
+"de": "DAX-Future",
+"vi": "Hợp đồng tương lai DAX",
+"id": "Futures DAX",
+"ar": "عقود DAX الآجلة"
+},
+"유로스톡스50 선물": {
+"en": "Euro Stoxx 50 futures",
+"ja": "ユーロ・ストックス50先物",
+"zh-hans": "欧洲斯托克50期货",
+"zh-hant": "歐洲斯托克50期貨",
+"fr": "Contrat à terme Euro Stoxx 50",
+"de": "Euro-Stoxx-50-Future",
+"vi": "Hợp đồng tương lai Euro Stoxx 50",
+"id": "Futures Euro Stoxx 50",
+"ar": "عقود يورو ستوكس 50 الآجلة"
+},
 "미국 지수": {
 "en": "US indices",
 "ja": "米国株価指数",

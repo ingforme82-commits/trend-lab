@@ -37,3 +37,36 @@ class EuIndex(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EurexFut(unittest.TestCase):
+    """12/7: 유렉스 지수 선물(한투 해외선물 현재가) — 근월물 자동, 유럽 카드에 표시용 fut_ref."""
+
+    def test_front_month_rolls_week_before_expiry(self):
+        from datetime import date
+        import kis
+        self.assertEqual(kis.eurex_front("GX", date(2026, 12, 11)), "GXZ26")   # 만기 12/18(셋째 금요일) 7일 전까지
+        self.assertEqual(kis.eurex_front("GX", date(2026, 12, 12)), "GXH27")
+        self.assertEqual(kis.eurex_front("VG", date(2027, 3, 13)), "VGM27")
+
+    def test_quote_tr_is_read_only(self):
+        import kis
+        self.assertIn("HHDFC55010000", kis.QUOTE_TR)
+        with self.assertRaises(PermissionError):
+            kis.get("/x", "OTFM3001U", {})                                     # 해외선물 주문 TR 은 막힘
+
+    def test_attach(self):
+        import tempfile
+        now = datetime(2026, 12, 7, 16, 58, tzinfo=ZoneInfo("Asia/Seoul"))
+        groups = [{"items": [{"code": "^GDAXI", "px": 25917.05, "state": "상단 근접"}, {"code": "^FCHI", "px": 8347.4},
+                             {"code": "^STOXX50E", "px": 6201.54}]}]
+        at = int(now.timestamp() * 1000) - 60_000
+        fake = {"GX": {"code": "GXZ26", "px": 25859.0, "prev": 25869.0, "chg": -0.04, "at": at},
+                "VG": {"code": "VGZ26", "px": 6192.0, "prev": 6190.0, "chg": 0.03, "at": at - 3600_000}}
+        with tempfile.TemporaryDirectory() as d:
+            chan.attach_eu_fut(groups, now, fetch=lambda pre: fake[pre], path=Path(d) / "eu.json")
+        dax, cac, sx = groups[0]["items"]
+        self.assertEqual((dax["fut_ref"]["code"], dax["fut_ref"]["live"], dax["fut_ref"]["base"]), ("GXZ26", True, 25869.0))
+        self.assertEqual((dax["px"], dax["state"]), (25917.05, "상단 근접"))          # 판정 값은 그대로
+        self.assertNotIn("fut_ref", cac)                                              # CAC40 은 한투에 없음
+        self.assertFalse(sx["fut_ref"]["live"])                                       # 1시간 지난 체결은 '마지막'

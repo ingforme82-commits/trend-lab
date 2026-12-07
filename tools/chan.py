@@ -1443,6 +1443,10 @@ def build(now: datetime | None = None) -> dict:
                 grp["sector_view"] = sector_view(chan_items)
             groups.append(grp)
     attach_fut_ref(groups, now)
+    try:
+        attach_eu_fut(groups, now)
+    except Exception as x:  # noqa: BLE001
+        ERRS.append(f"유렉스 선물 {type(x).__name__}")
     attach_leveraged(groups, c.get("leveraged") or {}, {code for g in c["groups"] if g.get("inverse") for code, _ in g["items"]})
     try:                                                    # 12/1 운영자 'CIO 정한대로': 국내 장중 음봉 → 표시 단계 −1·그날 단계 매수 멈춤(intraday·stage_eff)
         import intraday_dn
@@ -1476,6 +1480,42 @@ def attach_fut_ref(groups: list[dict], now: datetime) -> None:
             i["fut_ref"] = {"code": fut, "name": fut_name, "px": f["px"], "chg": f["chg"],
                             "base": round(f["px"] / (1 + f["chg"] / 100), 2), "day": f.get("day"), "live": bool(f.get("live")),
                             "at": int(now.timestamp() * 1000) if f.get("live") else None, "reference_only": True}
+
+
+EU_FUT = (("^GDAXI", "GX", "DAX 선물"), ("^STOXX50E", "VG", "유로스톡스50 선물"))   # CAC40 은 유로넥스트 상품이라 한투에 없음
+EU_FUT_TTL = 55
+
+
+def attach_eu_fut(groups: list[dict], now: datetime, fetch=None, path: Path | None = None) -> None:
+    """12/7 운영자 "유럽 개장 전에도 방향을": 유렉스 지수 선물(한투 해외선물 현재가, 근월물 자동)을 DAX·유로스톡스50 카드에
+    표시용 fut_ref 로 붙인다. 유렉스는 현지 01:10~22:00 거래(한국 오전 9시대~) — 채널·5일선·state 판정엔 쓰지 않는다."""
+    by_code = {it["code"]: it for g in groups for it in g["items"]}
+    want = [(idx, pre, nm) for idx, pre, nm in EU_FUT if idx in by_code]
+    if not want:
+        return
+    path = path or keystore.state_dir() / "eu_fut.json"
+    c = _load(path)
+    if not (0 <= now.timestamp() - float(c.get("at") or 0) < EU_FUT_TTL and c.get("q")):
+        if fetch is None:
+            from kis import eurex_front, overseas_future
+            fetch = lambda pre: overseas_future(eurex_front(pre, now.astimezone(KST).date()))   # noqa: E731
+        q = {}
+        for idx, pre, _ in want:
+            try:
+                r = fetch(pre)
+            except Exception:  # noqa: BLE001 — 한투 실패가 카드 전체를 막지 않게
+                r = None
+            if r:
+                q[idx] = r
+        c = {"at": now.timestamp(), "q": q}
+        _save(path, c)
+    for idx, _, nm in want:
+        r = (c.get("q") or {}).get(idx)
+        if not r:
+            continue
+        live = bool(r.get("at")) and 0 <= now.timestamp() * 1000 - r["at"] <= 15 * 60_000
+        by_code[idx]["fut_ref"] = {"code": r["code"], "name": nm, "px": r["px"], "chg": r["chg"], "base": r["prev"],
+                                   "live": live, "at": r.get("at"), "src": "유렉스 · 한국투자증권", "reference_only": True}
 
 
 def attach_leveraged(groups: list[dict], cfg: dict, inverse: set | None = None) -> None:
