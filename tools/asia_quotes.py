@@ -15,7 +15,9 @@ def trend(row, bars, config, live, source):
     if len(bars) < 20:
         return
     bars = bars[-NBARS:]
-    result = channel(bars, config["anchors"], config.get("contact_rules"), last_closed=not live)
+    # 12/7 CTO: 종목별 기준점(anchors_by_code)이 있으면 그것 — 가권은 코스피용 공통 기준점으로 그려 폭 53% '재설정 필요'였다
+    anchors = (config.get("anchors_by_code") or {}).get(row["sym"]) or config["anchors"]
+    result = channel(bars, anchors, config.get("contact_rules"), last_closed=not live)
     if result is None:
         return
     day, o, h, l, px = bars[-1]

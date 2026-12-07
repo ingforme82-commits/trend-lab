@@ -63,3 +63,20 @@ class BriefSkipsStale(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TaiexAnchors(unittest.TestCase):
+    """12/7 CTO: 가권 채널은 종목별 기준점(anchors_by_code TAIEX)으로 그린다(공통 기준점이면 폭 과대)."""
+
+    def test_trend_uses_code_anchors(self):
+        import asia_quotes
+        cfg = {"anchors": {"hi1": ["01/01", "01/01"]}, "anchors_by_code": {"TAIEX": {"hi1": ["10/06", "10/06"]}}}
+        seen = []
+        with patch.object(asia_quotes, "channel", side_effect=lambda bars, anc, *a, **k: seen.append(anc)):
+            asia_quotes.trend({"sym": "TAIEX", "name": "가권", "at": 0}, [["10/%02d" % i, 1, 1, 1, 1] for i in range(1, 31)], cfg, False, "t")
+            asia_quotes.trend({"sym": "^N225", "name": "니케이", "at": 0}, [["10/%02d" % i, 1, 1, 1, 1] for i in range(1, 31)], cfg, False, "t")
+        self.assertEqual(seen, [{"hi1": ["10/06", "10/06"]}, {"hi1": ["01/01", "01/01"]}])
+
+    def test_config_has_taiex(self):
+        c = json.loads((Path(__file__).resolve().parents[1] / "data" / "channels.json").read_text(encoding="utf-8"))
+        self.assertIn("TAIEX", c["anchors_by_code"])
