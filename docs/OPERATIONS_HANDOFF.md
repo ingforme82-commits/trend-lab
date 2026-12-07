@@ -80,6 +80,7 @@
 | 아시아 시세 `asia-quotes.json`(가권·니케이·일본/대만 종목, 5분) | **Oracle** 사용자 타이머 `trl-asia-quotes` (12/7~) | PC 예약 작업 `TRL_Asia_Quotes` 는 꺼 둠(중복 게시 방지, Oracle 장애 때만 켬) |
 | CIO 일일 판단(06:30 화~토·08:20·12:15·15:52·20:07·21:50) | **Oracle** 사용자 타이머 `trl-cio-daily@HHMM` (12/7~) | 규칙 기반(5일선·채널·외국인 수급) → 비공개 trl-company `reports/daily/cio-날짜.md`. 원본 trl-company `tools/cio_daily.py` |
 | 운영 자동 점검 CTO·CIO·CMO(10분) | **Oracle** 사용자 타이머 `trl-ops-watch` (12/7~) | 원본 비공개 trl-company `tools/ops_watch.py`. 같은 문제 2회 연속이면 알림 1번·해결 1번, 이벤트 하루 1번 → 텔레그램 개인 알림(`~/.tg_notify/.env` TG_ALERT_ON=1)·TRL 앱 푸시(`vapid_private.pem`·`push_subs.json`) — **12/7 기준 Oracle 에 둘 다 미설정**(기록만 `reports/ops/ops-날짜.md`) |
+| 🔥 오늘의 주요 종목군(23:00·00:00) · 📅 미국 실적 일정(07:40) | **Oracle** 사용자 타이머 `trl-site-spot`·`trl-site-earnings` (12/7~, 예전엔 PC 예약 작업·수동) | 쓰기 전용 사본 `~/projects/trl-writer`(매번 origin/main 으로 맞춘 뒤 실행·push, 자동 업데이트 사본은 건드리지 않음), 스크립트 `~/.local/lib/trl/site_writer.sh spot|earnings` |
 
 서버 처음 설치·다시 설치: `bash scripts/oracle_rt_setup.sh`(cloudflared·서비스 3개). 저장소 경로 `~/projects/trend-lab-site`, `~/projects/market-site`.
 서버 관리(sudo) 작업은 **관리 사용자**로 접속해서(실행 사용자 `ubuntu` 는 `scripts/oracle_harden.sh --apply` 뒤 재시작 한 줄만 sudo). 권한 점검 `sudo bash scripts/oracle_harden.sh --check --user ubuntu`, 되돌리기 `--rollback`. 서버가 받은 커밋은 공개 `live` 브랜치 news.json `runtime.source_revision`(속보 매분 갱신)으로 확인 — push 뒤 10분 안에 바뀌지 않으면 autopull 점검. 서버 주소·사용자는 공개 저장소에 적지 않음(비공개 trl-company `infra/servers.md`).
@@ -383,4 +384,6 @@
 - 미국 추세(12/7 추가): 추세판에 S&P500(^GSPC)·나스닥 종합(^IXIC) 추가, CME 선물(ES=F·NQ=F)은 세션 날짜(18:00 ET 이후 = 다음 거래일)·CME 거래 시간으로 23시간 '진행 중'. 테스트 `test_fut_session.py`.
 - 유럽 지수(12/7 추가): 추세판 `eu` 시장(DAX·CAC40·유로스톡스50, 09:00~17:30 베를린), 자체 기준점. 화면에서 지수는 pt 표기(`news.js` CH_POINTS).
 - 대만 개별 종목(12/7): PC 캐시로 고른 기준점(11/24)이 Oracle 에선 비정상 봉이라 '채널 기준점 없음'으로 화면에서 빠졌다 → 되돌림. **기준점은 Oracle 일봉·비정상 봉 기준(`rules exclude_days = ODD[code]`)으로 고를 것.** ops_watch 가 chan.errs 를 본다.
+- 미국 지수 카드(12/7): 정규장 밖엔 지수 거래가 없어 직전 종가에 멈춰 보임 → `chan.attach_fut_ref` 가 ES=F·NQ=F 현재가를 `fut_ref`(표시용)로 붙이고 화면 오른쪽 칸에 '선물 실시간 · 지수 아님'. 판정엔 안 씀.
+- 사람이 채우는 칸(주요 이슈 `headline.json`·`checkpoints.json`)은 ops_watch 가 만료·7일 공백을 CIO 문제로 알린다.
 
