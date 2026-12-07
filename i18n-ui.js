@@ -15176,6 +15176,90 @@ window.TRL_UI = {
 "vi": "🏛️ S{0} đóng góp số mũ -{1}p(exponential",
 "id": "🏛️ S{0} kontribusi eksponen -{1}p(eksponensial",
 "ar": "🏛️ المساهمة الأسية S{0} -{1}p(exponential"
+},
+"{0}-{1}-{2} {3} KST 마지막 시세": {
+"_mt": 1,
+"en": "{0}-{1}-{2} {3} KST last price",
+"ja": "{0}-{1}-{2} {3} KST最後の相場",
+"zh-hans": "{0}-{1}-{2}{3}KST最新价格",
+"zh-hant": "{0}-{1}-{2}{3}KST最新價格",
+"fr": "{0}-{1}-{2} {3} Dernier prix KST",
+"de": "{0}-{1}-{2} {3} KST letzter Preis",
+"vi": "{0}-{1}-{2} {3} Giá cuối cùng theo KST",
+"id": "{0}-{1}-{2} {3} Harga terakhir KST",
+"ar": "{0}-{1}-{2} {3} آخر سعر بتوقيت كوريا"
+},
+"♠ 출처: DRAMeXchange": {
+"_mt": 1,
+"en": "♠ Source: DRAMeXchange",
+"ja": "♠ソース：DRAMeXchange",
+"zh-hans": "♠ 来源：DRAMeXchange",
+"zh-hant": "♠ 來源：DRAMeXchange",
+"fr": "♠ Source : DRAMeXchange",
+"de": "♠ Quelle: DRAMeXchange",
+"vi": "♠ Nguồn: DRAMeXchange",
+"id": "♠ Sumber: DRAMeXchange",
+"ar": "♠ المصدر: DRAMeXchange"
+},
+"S&P{0} 지수 일봉·하락 채널·{1}일선": {
+"_mt": 1,
+"en": "S&P{0} Index daily peak/decline channel/{1} front line",
+"ja": "S&P{0}指数一峰・下落チャンネル・{1}一線",
+"zh-hans": "S&P{0} 指数每日峰值/下降通道/{1} 前线",
+"zh-hant": "S&P{0} 指數每日峰值/下降通道/{1} 前線",
+"fr": "Canal de pic/déclin quotidien de l'indice S&P{0}/{1} première ligne",
+"de": "S&P{0} Index täglicher Höchst-/Rückgangskanal/{1} Frontlinie",
+"vi": "S&P{0} Chỉ số kênh đỉnh/suy thoái hàng ngày/{1} tuyến đầu",
+"id": "S&P{0} Indeks saluran puncak/penurunan harian/{1} garis depan",
+"ar": "مؤشر S&P{0} قناة الذروة/الانخفاض اليومية/{1} الخط الأمامي"
+},
+"나스닥 종합지수 일봉·하락 채널·{0}일선": {
+"_mt": 1,
+"en": "Nasdaq Composite Index Daily/Decline Channel·{0}First Line",
+"ja": "ナスダック総合指数一峰・下落チャネル・{0}",
+"zh-hans": "纳斯达克综合指数每日/下跌通道·{0}第一线",
+"zh-hant": "納斯達克綜合指數每日/下跌通道·{0}第一線",
+"fr": "Canal quotidien/de baisse de l'indice composite Nasdaq·{0}Première ligne",
+"de": "Nasdaq Composite Index Daily/Decline Channel·{0}Erste Zeile",
+"vi": "Kênh từ chối/chỉ số tổng hợp Nasdaq·{0}Dòng đầu tiên",
+"id": "Indeks Komposit Nasdaq Harian/Saluran Penurunan·{0}Baris Pertama",
+"ar": "مؤشر ناسداك المركب اليومي/قناة الانخفاض·{0}الخط الأول"
+},
+"상승 {0}/{1} · 아우토크립트, 폴라리스오피스, 페스카로": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Autocrypt, Polaris Office, Pescaro",
+"ja": "上昇{0}/{1}・アウトクリプト、ポラリスオフィス、ペスカロ",
+"zh-hans": "崛起 {0}/{1} · Autocrypt、北极星办公室、佩斯卡罗",
+"zh-hant": "崛起 {0}/{1} · Autocrypt、北極星辦公室、佩斯卡羅",
+"fr": "Monter {0}/{1} · Autocrypt, Polaris Office, Pescaro",
+"de": "Rise {0}/{1} · Autocrypt, Polaris Office, Pescaro",
+"vi": "Rise {0}/{1} · Autocrypt, Polaris Office, Pescaro",
+"id": "Bangkit {0}/{1} · Autocrypt, Kantor Polaris, Pescaro",
+"ar": "الارتفاع {0}/{1} · التشفير التلقائي، مكتب بولاريس، بيسكارو"
+},
+"상승 {0}/{1} · 인디에프, 코데즈컴바인, F&F": {
+"_mt": 1,
+"en": "Rise {0}/{1} · IndieF, CodezCombined, F&F",
+"ja": "上昇{0}/{1}・インディエフ、コーデズコンバイン、F&F",
+"zh-hans": "崛起 {0}/{1} · IndieF、CodezCombined、F&F",
+"zh-hant": "崛起 {0}/{1} · IndieF、CodezCombined、F&F",
+"fr": "Rise {0}/{1} · IndieF, CodezCombined, F&F",
+"de": "Rise {0}/{1} · IndieF, CodezCombined, F&F",
+"vi": "Rise {0}/{1} · IndieF, CodezCombined, F&F",
+"id": "Bangkit {0}/{1} · IndieF, CodezCombined, F&F",
+"ar": "الارتفاع {0}/{1} · IndieF، CodezCombined، F&F"
+},
+"{0}-{1}-{2} {3} KST 마지막 장중값 · TWSE": {
+"_mt": 1,
+"en": "{0}-{1}-{2} {3} KST last intraday value · TWSE",
+"ja": "{0}-{1}-{2} {3} KST 最終長重値・TWSE",
+"zh-hans": "{0}-{1}-{2} {3} KST 最后盘中值 · 台湾证券交易所",
+"zh-hant": "{0}-{1}-{2} {3} KST 最後盤中值 · 臺灣證券交易所",
+"fr": "{0}-{1}-{2} {3} Dernière valeur intrajournalière KST · TWSE",
+"de": "{0}-{1}-{2} {3} KST letzter Intraday-Wert · TWSE",
+"vi": "{0}-{1}-{2} {3} Giá trị KST trong ngày cuối cùng ·TWSE",
+"id": "{0}-{1}-{2} {3} KST nilai intraday terakhir · TWSE",
+"ar": "{0}-{1}-{2} {3} آخر قيمة خلال اليوم بتوقيت KST · TWSE"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
