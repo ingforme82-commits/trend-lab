@@ -140,24 +140,75 @@ def nh_quote(sym: str, now: float, gap: float = 0.35) -> dict | None:
 
 
 def quote(sym: str) -> dict | None:
-    """NH 먼저, 실패하면 야후. 호출 한도 초과(429)는 그 종목만 야후로, 그 밖의 NH 오류는 10분 동안 야후만 쓴다."""
+    """NH 먼저, 실패하면 야후. 호출 한도 초과(429)는 그 종목만 야후로, 그 밖의 NH 오류는 10분 동안 야후만 쓴다.
+    12/7 CTO: 나스닥 오버나이트(12/6 21:00 ET 개시) 체결은 NH·야후에 없다 — 오버나이트 시간에 받은 값이 지난 체결이면 나스닥 공식 시세로 바꾼다."""
     global _nh_down_until
     now = time.time()
     gap = nh_gap(now)
+    q = None
     if now >= _nh_down_until and gap is not None:
         try:
             q = nh_quote(sym, now, gap)
-            if q:
-                return q
         except urllib.error.HTTPError as e:
             if e.code != 429:
                 _nh_down_until = now + 600
         except Exception:  # noqa: BLE001
             _nh_down_until = now + 600
-    q = yahoo_quote(sym)
-    if q:
-        q["src"] = "야후"
+    if not q:
+        try:
+            q = yahoo_quote(sym)
+        except Exception:  # noqa: BLE001
+            q = None
+        if q:
+            q["src"] = "야후"
+    if us_session.market_session(now) == "OVERNIGHT" and (not q or not q.get("live") or q.get("stale")):
+        try:
+            n = nasdaq_quote(sym, now, (q or {}).get("base"))
+        except Exception:  # noqa: BLE001
+            n = None
+        if n and (not q or n["at"] > q["at"]):
+            return n
     return q
+
+
+_nasdaq_class: dict[str, str] = {}
+
+
+def parse_nasdaq(data: dict, now: float, base: float | None = None) -> dict | None:
+    """나스닥 quote/info 응답의 data → 오버나이트 체결(순수 함수, tests/test_extended.py).
+    primaryData = 지금 세션 마지막 체결(오버나이트면 'Global Trading Session'), 시각은 분 단위 'Dec 6, 2026 11:43 PM ET'.
+    기준가 = 직전 정규장 종가: 다른 원천이 준 base 우선, 없으면 lastSalePrice - netChange."""
+    p = (data or {}).get("primaryData") or {}
+    if not p.get("isRealTime"):
+        return None
+    try:
+        px = float(str(p["lastSalePrice"]).replace("$", "").replace(",", ""))
+        ts = datetime.strptime(str(p["lastTradeTimestamp"]).replace(" ET", ""), "%b %d, %Y %I:%M %p").replace(tzinfo=us_session.NY).timestamp()
+        if not base:
+            base = px - float(str(p.get("netChange") or "nan").replace(",", ""))
+    except (KeyError, TypeError, ValueError):
+        return None
+    if not (px > 0 and base and base > 0) or ts > now + 120:
+        return None
+    model = us_session.quote_fields(ts=ts, latest_price=px, regular_close=base)
+    if model["market_session"] != "OVERNIGHT":
+        return None
+    live = us_session.market_session(now) == "OVERNIGHT" and us_session.trade_date(now) == us_session.trade_date(ts)
+    return {"sess": "overnight", "px": round(px, 4), "base": round(base, 4), "change": round(px - base, 4),
+            "chg": round((px / base - 1) * 100, 2), "at": int(ts * 1000), "checked_at": int(now * 1000), "live": live,
+            "stale": (not live) or now - ts > STALE_S, "src": "나스닥", **model}
+
+
+def nasdaq_quote(sym: str, now: float, base: float | None = None) -> dict | None:
+    """나스닥 공식 시세(api.nasdaq.com, 실시간 표시). 종목/ETF 구분은 처음 성공한 쪽을 기억한다."""
+    for cls in ([_nasdaq_class[sym]] if sym in _nasdaq_class else ["stocks", "etf"]):
+        u = f"https://api.nasdaq.com/api/quote/{urllib.request.quote(sym)}/info?assetclass={cls}"
+        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+        data = json.loads(urllib.request.urlopen(req, timeout=8).read()).get("data")
+        if data:
+            _nasdaq_class[sym] = cls
+            return parse_nasdaq(data, now, base)
+    return None
 
 
 def yahoo_quote(sym: str) -> dict | None:

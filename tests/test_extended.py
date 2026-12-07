@@ -64,3 +64,31 @@ class NhGapRegularSession(unittest.TestCase):
         pre = datetime(2026, 12, 4, 8, 0, tzinfo=ZoneInfo("America/New_York")).timestamp()     # 프리장 KST 22:00
         self.assertIsNone(nh_gap(reg))
         self.assertEqual(nh_gap(pre), 0.35)
+
+
+class NasdaqOvernight(unittest.TestCase):
+    """12/7: 나스닥 오버나이트 체결은 NH·야후에 없어 나스닥 공식 시세(primaryData)로 받는다."""
+
+    def _data(self, stamp, px="$136.3371", chg="-2.4729", rt=True):
+        return {"marketStatus": "Global Trading Session",
+                "primaryData": {"lastSalePrice": px, "netChange": chg, "lastTradeTimestamp": stamp, "isRealTime": rt}}
+
+    def test_overnight_trade_live(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        from extended import parse_nasdaq
+        now = datetime(2026, 12, 6, 23, 45, tzinfo=ZoneInfo("America/New_York")).timestamp()   # KST 12/7 13:45
+        r = parse_nasdaq(self._data("Dec 6, 2026 11:43 PM ET"), now, base=138.81)
+        self.assertEqual((r["sess"], r["market_session"], r["venue"], r["trade_date"], r["src"]),
+                         ("overnight", "OVERNIGHT", "XNAS", "2026-12-07", "나스닥"))
+        self.assertEqual((r["chg"], r["live"], r["stale"], r["regular_close"]), (-1.78, True, False, 138.81))
+
+    def test_base_from_net_change_and_rejects(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        from extended import parse_nasdaq
+        now = datetime(2026, 12, 6, 23, 45, tzinfo=ZoneInfo("America/New_York")).timestamp()
+        self.assertAlmostEqual(parse_nasdaq(self._data("Dec 6, 2026 11:43 PM ET"), now)["base"], 138.81, places=2)
+        self.assertIsNone(parse_nasdaq(self._data("Dec 6, 2026 11:43 PM ET", rt=False), now))          # 실시간 아님
+        self.assertIsNone(parse_nasdaq(self._data("Dec 4, 2026 3:59 PM ET"), now, base=150.0))       # 정규장 체결은 오버나이트 아님
+        self.assertIsNone(parse_nasdaq({"primaryData": {"lastSalePrice": "N/A"}}, now))

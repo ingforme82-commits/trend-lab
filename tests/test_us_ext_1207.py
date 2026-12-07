@@ -37,6 +37,26 @@ class UsExtTest(unittest.TestCase):
             q = extended.nh_quote("KORU", now, 0)
         self.assertTrue(q["live"])
 
+    def test_monday_overnight_day_session_uses_real_date(self):
+        """주간거래(cls 3) trade_date 는 직전 정규장 날짜(금) — 일요일 밤 세션 체결을 실제 시각으로 맞춘다."""
+        now = datetime(2026, 12, 7, 13, 45, tzinfo=KST).timestamp()            # 일 23:45 ET, 나스닥 오버나이트
+        o = {"marketperiod_cls": "3", "trdprc": "725.65", "normal_trdprc": "728.08",
+             "trade_date": "20261204", "quote_time": "234458"}
+        t = us_session.nh_time(o, now)
+        self.assertEqual(datetime.fromtimestamp(t, us_session.NY).strftime("%m-%d %H:%M"), "12-06 23:44")
+        with patch("extended._nh_token", return_value="x"), patch("extended.time.sleep"),              patch("nh_quotes.request", return_value={"rsp_cd": "00000", "Output_0": o}):
+            q = extended.nh_quote("SPY", now, 0)
+        self.assertTrue(q["live"])
+        self.assertFalse(q["stale"])
+        self.assertEqual(q["trade_date"], "2026-12-07")
+
+    def test_weekend_day_session_stays_old(self):
+        """주말(휴장 시각)에 받은 주간거래 체결은 날짜를 옮기지 않는다."""
+        o = {"marketperiod_cls": "3", "trdprc": "725.65", "normal_trdprc": "728.08",
+             "trade_date": "20261204", "quote_time": "033000"}
+        t = us_session.nh_time(o, NOW)
+        self.assertEqual(datetime.fromtimestamp(t, us_session.NY).strftime("%m-%d %H:%M"), "12-04 03:30")
+
 
 if __name__ == "__main__":
     unittest.main()

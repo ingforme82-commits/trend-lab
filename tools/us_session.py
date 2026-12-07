@@ -248,6 +248,15 @@ def nh_time(o: dict, now: float) -> float:
         x = cand.timestamp()
         if now - 12 * 3600 < x <= now + 120:
             return x
+    # 12/7 CTO: 주간거래(cls 3)의 trade_date 는 '직전 정규장 날짜'라 주말을 건넌 월요일 세션(일 21:00 ET~)에는
+    # 금요일 날짜에 일요일 밤 시각이 붙어 온다(예: 20261204 + 234458 = 실제 12/6 23:44:58 ET). 지금 오버나이트 세션일 때만,
+    # 날짜를 앞으로 옮겨 지금 세션(같은 거래일·오버나이트) 안에 드는 시각을 찾는다. 주말·휴장 시각엔 적용하지 않는다.
+    if str(o.get("marketperiod_cls")) == "3" and market_session(now) == "OVERNIGHT":
+        td = trade_date(now)
+        for k in range(1, 5):
+            x = (t + timedelta(days=k)).timestamp()
+            if x <= now + 120 and market_session(x) == "OVERNIGHT" and trade_date(x) == td:
+                return x
     # 12/7 CTO: 주말·휴장에 NH 는 직전 세션(금요일 애프터) 마지막 체결을 준다. 예전엔 조회 시각으로 바꿔 '지금 체결'처럼 보였다
     # → 원천 체결 시각을 그대로 돌려줘 stale 로 표시되게 한다(미래 표기만 하루 빼서 맞춤).
     for cand in (t, t - timedelta(days=1)):
