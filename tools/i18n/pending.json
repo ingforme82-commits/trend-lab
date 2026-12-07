@@ -18,14 +18,12 @@
 "zh-hans": "标准普尔{0}实时期货",
 "zh-hant": "標準普爾{0}實時期貨"
 },
-"{0} · 전자신문": {
-"de": "{0} · Elektronische Zeitung",
-"en": "{0} · Electronic newspaper",
-"fr": "{0} · Journal électronique",
-"ja": "{0}・電子新聞",
-"vi": "{0} · Báo điện tử",
-"zh-hans": "{0}·电子报纸",
-"zh-hant": "{0}·電子報紙"
+"{0} · 하나 매크로": {
+"ar": "{0} · ماكرو واحد",
+"de": "{0} · Ein Makro",
+"fr": "{0} · Une macro",
+"id": "{0} · Satu Makro",
+"vi": "{0} · Một macro"
 },
 "김치터미널": {
 "ar": "محطة كيمتشي",
