@@ -439,8 +439,30 @@ def state(ch: dict, px: float, live: bool) -> str:
 
 
 # ── 데이터 ──
-def _yahoo(sym: str, rng: str, iv: str, odd: list | None = None) -> list[list]:
-    """odd 리스트를 주면 일봉 비정상 봉 날짜(odd_bars, 거래량 기준)를 채운다(11/30 2차)."""
+# 12/7 운영자 "S&P500·나스닥 실시간 추세": CME 지수 선물(ES=F·NQ=F)은 일~금 18:00~다음 날 17:00 ET 하루 23시간 거래.
+# 야후 선물 일봉은 세션 날짜(전날 18:00 시작분 포함)로 묶이는데 진행 중 세션만 실제 시각(일 23:45 → '12/06')으로 찍힌다
+# → 봉 날짜에 6시간을 더해 세션 날짜로 맞추고, 장중 판정도 정규장(09:30~16:00)이 아니라 CME 거래 시간으로 본다.
+FUT_SHIFT_H = 6
+NY_TZ = ZoneInfo("America/New_York")
+
+
+def fut_session_day(now: datetime) -> str:
+    """CME 선물 세션 날짜('MM/DD'): 동부 18:00 이후는 다음 날 세션."""
+    return (now.astimezone(NY_TZ) + timedelta(hours=FUT_SHIFT_H)).strftime("%m/%d")
+
+
+def cme_open(now: datetime) -> bool:
+    """CME 지수 선물 거래 중: 일 18:00 ~ 금 17:00 ET, 매일 17:00~18:00 휴지. 거래소 휴장일은 반영하지 않는다(야후 봉이 없으면 장중 아님)."""
+    t = now.astimezone(NY_TZ)
+    wd, hm = t.weekday(), t.hour * 100 + t.minute
+    if wd == 5 or (wd == 6 and hm < 1800) or (wd == 4 and hm >= 1700):
+        return False
+    return not 1700 <= hm < 1800
+
+
+def _yahoo(sym: str, rng: str, iv: str, odd: list | None = None, shift_h: float = 0) -> list[list]:
+    """odd 리스트를 주면 일봉 비정상 봉 날짜(odd_bars, 거래량 기준)를 채운다(11/30 2차).
+    shift_h: 봉 날짜를 정할 때 더할 시간 — CME 선물은 FUT_SHIFT_H(전날 18:00 ET 시작 세션을 그 거래일로)."""
     u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?range={rng}&interval={iv}"
     j = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12).read())["chart"]["result"][0]
     q = j["indicators"]["quote"][0]; tz = timezone(timedelta(seconds=j["meta"].get("gmtoffset", 0)))
@@ -449,7 +471,7 @@ def _yahoo(sym: str, rng: str, iv: str, odd: list | None = None) -> list[list]:
     for t, o, h, l, c, v in zip(j["timestamp"], q["open"], q["high"], q["low"], q["close"], q.get("volume") or [None] * len(j["timestamp"])):
         if None in (o, h, l, c):
             continue
-        k = datetime.fromtimestamp(t, tz).strftime("%m/%d")
+        k = datetime.fromtimestamp(t + shift_h * 3600, tz).strftime("%m/%d")
         x = days.get(k)
         days[k] = [k, o, h, l, c] if not x else [k, x[1], max(x[2], h), min(x[3], l), c]
         vol[k] = vol.get(k, 0) + (v or 0)
@@ -1017,7 +1039,9 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
     refresh_jp = jp_after_close and (e.get("day") != today or not e.get("closed"))
     yahoo_daily = cc not in ("kr", "jp")
     refresh_odd = yahoo_daily and "odd" not in e                # 11/30 2차: 비정상 봉 표시가 없는 캐시는 한 번 다시 받음
-    if refresh_split or refresh_jp or refresh_odd or e.get("day") != today or not e.get("rows"):  # 원본 일봉은 하루 한 번
+    fut = cc == "us" and code.endswith("=F")
+    refresh_fut = fut and e.get("schema") != "fut-session-20261207"   # 12/7: 세션 날짜 기준으로 한 번 다시 받음
+    if refresh_fut or refresh_split or refresh_jp or refresh_odd or e.get("day") != today or not e.get("rows"):  # 원본 일봉은 하루 한 번
         rows, odd = [], []
         try:
             if cc == "kr":
@@ -1025,7 +1049,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
             elif cc == "jp":
                 rows = _nh_jp_daily(code, now)
             else:
-                rows = _yahoo(code, "6mo", "1d", odd)
+                rows = _yahoo(code, "6mo", "1d", odd, shift_h=FUT_SHIFT_H) if fut else _yahoo(code, "6mo", "1d", odd)
         except Exception as x:  # noqa: BLE001
             ERRS.append(f"{code} 일봉 {type(x).__name__}")
         fetched = bool(rows)
@@ -1058,6 +1082,8 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
                 dc[code]["odd"] = odd if fetched else list(e.get("odd") or [])
             if code == "SNDK":
                 dc[code]["schema"] = "sndk-split-20261120"
+            if fut:
+                dc[code]["schema"] = "fut-session-20261207"
             if cc == "jp":
                 dc[code]["closed"] = jp_after_close and rows[-1][0] == now.strftime("%m/%d")
             _save(DAILY, dc)
@@ -1095,7 +1121,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
                 # 일봉 종가(정규장 공식 종가 312.34)를 쓴다. 애프터마켓은 카드 보조 줄로 따로.
                 live = _yahoo(code, "5d", "1d")[-1:]
             else:
-                live = _yahoo(code, "5d", "60m")[-1:]            # 오늘(마지막 날)만 — 전날은 일봉 종가 그대로
+                live = (_yahoo(code, "5d", "60m", shift_h=FUT_SHIFT_H) if fut else _yahoo(code, "5d", "60m"))[-1:]   # 오늘(마지막 날)만 — 전날은 일봉 종가 그대로
             lc[code] = {"t": time.time(), "bars": live}
             if code == "SNDK":
                 lc[code]["interval"] = "1d"
@@ -1142,7 +1168,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
 
 
 # 11/30 운영자: 지수(상해종합·항셍·VIX)는 통화가 아니라 포인트로 표시하고 가격제한폭을 따지지 않는다.
-POINT_CODES = {"000001.SS", "^HSI", "^VIX", "^SOX"}   # ^SOX: 12/1 표시용 반도체 지수(코드명 SOX 아님 — long_core SOXL chan ["SOX",…] 이 켜지지 않게)
+POINT_CODES = {"000001.SS", "^HSI", "^VIX", "^SOX", "^GSPC", "^IXIC"}   # ^SOX: 12/1 표시용 반도체 지수(코드명 SOX 아님 — long_core SOXL chan ["SOX",…] 이 켜지지 않게)
 
 
 def hk_code(code: str) -> bool:
@@ -1186,6 +1212,8 @@ def _open_now(cc: str, now: datetime, code: str = "") -> bool:
         if hk_code(code):
             return local.weekday() < 5 and (930 <= hm < 1200 or 1300 <= hm < 1600)
         return local.weekday() < 5 and (930 <= hm < 1130 or 1300 <= hm < 1500)
+    if cc == "us" and code.endswith("=F"):
+        return cme_open(now)
     # 미국 정규장(09:30~16:00 동부, DST·휴장일·조기 마감 13:00 반영 — 11/28 운영자 조기 마감 종가 기준). 오버나이트·프리·애프터는 장중 아님
     return us_session.market_session(now) == "REGULAR"
 
@@ -1197,7 +1225,7 @@ def _is_current_session_bar(cc: str, live: list[list], rows: list[list], now: da
     zone = zones.get(cc)
     if not zone or not live or not rows:
         return False
-    day = now.astimezone(ZoneInfo(zone)).strftime("%m/%d")
+    day = fut_session_day(now) if cc == "us" and code.endswith("=F") else now.astimezone(ZoneInfo(zone)).strftime("%m/%d")
     return live[-1][0] == rows[-1][0] == day and _open_now(cc, now, code)
 
 

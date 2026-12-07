@@ -3302,6 +3302,39 @@ window.TRL_UI = {
 "id": "Perangkat lunak desain cip",
 "ar": "برمجيات تصميم الرقائق"
 },
+"미국 지수": {
+"en": "US indices",
+"ja": "米国株価指数",
+"zh-hans": "美国指数",
+"zh-hant": "美國指數",
+"fr": "Indices américains",
+"de": "US-Indizes",
+"vi": "Chỉ số Mỹ",
+"id": "Indeks AS",
+"ar": "المؤشرات الأمريكية"
+},
+"S&P500 지수": {
+"en": "S&P 500 Index",
+"ja": "S&P500指数",
+"zh-hans": "标普500指数",
+"zh-hant": "標普500指數",
+"fr": "Indice S&P 500",
+"de": "S&P-500-Index",
+"vi": "Chỉ số S&P 500",
+"id": "Indeks S&P 500",
+"ar": "مؤشر S&P 500"
+},
+"나스닥 종합지수": {
+"en": "Nasdaq Composite",
+"ja": "ナスダック総合指数",
+"zh-hans": "纳斯达克综合指数",
+"zh-hant": "那斯達克綜合指數",
+"fr": "Nasdaq Composite",
+"de": "Nasdaq Composite",
+"vi": "Chỉ số Nasdaq Composite",
+"id": "Nasdaq Composite",
+"ar": "مؤشر ناسداك المركب"
+},
 "반도체 장비": {
 "en": "Chip equipment",
 "ja": "半導体製造装置",

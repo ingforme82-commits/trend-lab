@@ -1,0 +1,55 @@
+"""12/7 운영자 "S&P500·나스닥 실시간 추세": CME 선물 세션 날짜·거래 시간, 미국 지수 채널 등록."""
+import json
+import sys
+import unittest
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import chan  # noqa: E402
+
+NY = ZoneInfo("America/New_York")
+
+
+def ny(*a):
+    return datetime(*a, tzinfo=NY)
+
+
+class FutSession(unittest.TestCase):
+    def test_session_day_rolls_at_1800_et(self):
+        self.assertEqual(chan.fut_session_day(ny(2026, 12, 6, 23, 45)), "12/07")   # 일요일 밤 = 월요일 세션
+        self.assertEqual(chan.fut_session_day(ny(2026, 12, 7, 17, 59)), "12/07")
+        self.assertEqual(chan.fut_session_day(ny(2026, 12, 7, 18, 0)), "12/08")
+
+    def test_cme_hours(self):
+        self.assertTrue(chan.cme_open(ny(2026, 12, 6, 18, 0)))      # 일 18:00 개장
+        self.assertFalse(chan.cme_open(ny(2026, 12, 6, 17, 59)))
+        self.assertFalse(chan.cme_open(ny(2026, 12, 5, 12, 0)))     # 토요일
+        self.assertFalse(chan.cme_open(ny(2026, 12, 7, 17, 30)))    # 매일 17~18시 휴지
+        self.assertFalse(chan.cme_open(ny(2026, 12, 4, 17, 0)))     # 금 17:00 마감
+        self.assertTrue(chan.cme_open(ny(2026, 12, 8, 3, 0)))
+
+    def test_open_now_futures_vs_index(self):
+        t = ny(2026, 12, 6, 23, 45)
+        self.assertTrue(chan._open_now("us", t, "NQ=F"))
+        self.assertFalse(chan._open_now("us", t, "^GSPC"))         # 지수는 정규장만
+
+    def test_current_bar_uses_session_day(self):
+        t = ny(2026, 12, 6, 23, 45)
+        bar = [["12/07", 1, 2, 0.5, 1.5]]
+        self.assertTrue(chan._is_current_session_bar("us", bar, [["12/04", 1, 1, 1, 1]] + bar, t, "ES=F"))
+
+
+class UsIndexConfig(unittest.TestCase):
+    def test_indices_registered_as_points(self):
+        c = json.loads((ROOT / "data" / "channels.json").read_text(encoding="utf-8"))
+        codes = [x[0] for g in c["groups"] if g["cc"] == "us" for x in g["items"]]
+        self.assertIn("^GSPC", codes)
+        self.assertIn("^IXIC", codes)
+        self.assertTrue({"^GSPC", "^IXIC"} <= chan.POINT_CODES)
+
+
+if __name__ == "__main__":
+    unittest.main()
