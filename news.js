@@ -1170,7 +1170,9 @@
   }
   /* ── 📐 추세 판단(운영자 11/17): 하락 채널 상단 돌파(+1%·5일선 위)가 진짜 반등 · 실시간 캔들 · 기록 ── */
   let chanOpen = null;
-  const CH_FLAG = {kr: "🇰🇷", kr_index: "🇰🇷", us: "🇺🇸", jp: "🇯🇵", tw: "🇹🇼", cn: "🇨🇳", vix: "⚠️", crypto: "₿"};
+  const CH_FLAG = {kr: "🇰🇷", kr_index: "🇰🇷", us: "🇺🇸", jp: "🇯🇵", tw: "🇹🇼", cn: "🇨🇳", eu: "🇪🇺", vix: "⚠️", crypto: "₿"};
+  // 12/7: 지수는 통화가 아니라 포인트(S&P500 이 '$7,297' 로 보이던 문제)
+  const CH_POINTS = new Set(["^GSPC", "^IXIC", "^SOX", "^GDAXI", "^FCHI", "^STOXX50E", "^HSI", "000001.SS"]);
   const chFlag = (g) => g.country === "홍콩" ? "🇭🇰" : CH_FLAG[g.cc] || "";   // 11/30 운영자: 중국·홍콩 구분
   const chartPriceFormat = {
     kr_index: new Intl.NumberFormat(marketLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
@@ -1182,8 +1184,9 @@
     crypto: new Intl.NumberFormat(marketLocale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }),
   };
   chartPriceFormat.vix = chartPriceFormat.kr_index;              // 11/30 운영자: VIX 는 포인트
+  chartPriceFormat.eu = chartPriceFormat.kr_index;               // 12/7: 유럽 지수는 포인트
   const chFmt = (cc, value) => value == null ? "-"
-    : (chartPriceFormat[cc] || chartPriceFormat.kr).format(value) + (cc === "kr_index" || cc === "vix" ? " pt" : "");
+    : (chartPriceFormat[cc] || chartPriceFormat.kr).format(value) + (cc === "kr_index" || cc === "vix" || cc === "eu" ? " pt" : "");
   function chGlyph(r) {                                       // 오늘 봉(시가·고가·저가·현재가) 작은 그림
     const [, o, h, l, c] = r, rng = (h - l) || 1, Y = (v) => 3 + (h - v) / rng * 26, col = c >= o ? "var(--market-up)" : "var(--market-down)";
     return `<svg class="ch-gl" viewBox="0 0 14 32" aria-hidden="true"><line x1="7" x2="7" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="1.4"/><rect x="2.5" y="${Y(Math.max(o, c))}" width="9" height="${Math.max(1.5, Math.abs(Y(o) - Y(c)))}" fill="${col}" rx="1"/></svg>`;
@@ -1879,7 +1882,7 @@
     }
     // 한국 거래시간에는 한국과 미국을 연속 배치한다.
     const hrK = (new Date().getUTCHours() + 9) % 24;
-    const slot = hrK >= 8 && hrK < 20 ? ["kr", "us", "jp", "tw", "cn", "vix", "crypto"] : ["us", "kr", "jp", "tw", "cn", "vix", "crypto"];
+    const slot = hrK >= 8 && hrK < 20 ? ["kr", "us", "jp", "tw", "cn", "eu", "vix", "crypto"] : ["us", "kr", "jp", "tw", "cn", "eu", "vix", "crypto"];
     const cOrd = (cc) => slot.indexOf(cc === "kr_index" ? "kr" : cc);
     const nvidiaCodes = ["NVDA", "NVDL"];
     const nvidiaGroups = nvidiaCodes.flatMap((code) => allGroups.flatMap((g) => {
@@ -1907,7 +1910,7 @@
       html += `<div class="ch-sec"><p class="ch-sh">${esc(g.sector)}${many ? "<small>현재 세션 등락률 높은 순</small>" : ""}</p><div class="ch-grid2">`;
       items.forEach((item, index) => {
         const {regular, it} = item;
-        const units = g.index ? "kr_index" : g.cc;
+        const units = g.index || CH_POINTS.has(regular.code) ? "kr_index" : g.cc;
         if (it.awaiting) {
           html += `<article class="ch-card" data-viewport-key="channel:${esc(it.code)}"><div class="ch-top"><b class="ch-nm">${esc(it.name)}</b><small>${esc(it.awaiting)}</small></div></article>`;
           return;

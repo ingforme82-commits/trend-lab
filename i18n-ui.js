@@ -3302,6 +3302,39 @@ window.TRL_UI = {
 "id": "Perangkat lunak desain cip",
 "ar": "برمجيات تصميم الرقائق"
 },
+"유럽": {
+"en": "Europe",
+"ja": "欧州",
+"zh-hans": "欧洲",
+"zh-hant": "歐洲",
+"fr": "Europe",
+"de": "Europa",
+"vi": "Châu Âu",
+"id": "Eropa",
+"ar": "أوروبا"
+},
+"유럽 지수": {
+"en": "European indices",
+"ja": "欧州株価指数",
+"zh-hans": "欧洲指数",
+"zh-hant": "歐洲指數",
+"fr": "Indices européens",
+"de": "Europäische Indizes",
+"vi": "Chỉ số châu Âu",
+"id": "Indeks Eropa",
+"ar": "المؤشرات الأوروبية"
+},
+"유로스톡스50": {
+"en": "Euro Stoxx 50",
+"ja": "ユーロ・ストックス50",
+"zh-hans": "欧洲斯托克50",
+"zh-hant": "歐洲斯托克50",
+"fr": "Euro Stoxx 50",
+"de": "Euro Stoxx 50",
+"vi": "Euro Stoxx 50",
+"id": "Euro Stoxx 50",
+"ar": "يورو ستوكس 50"
+},
 "미국 지수": {
 "en": "US indices",
 "ja": "米国株価指数",

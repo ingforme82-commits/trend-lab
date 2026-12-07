@@ -1168,7 +1168,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
 
 
 # 11/30 운영자: 지수(상해종합·항셍·VIX)는 통화가 아니라 포인트로 표시하고 가격제한폭을 따지지 않는다.
-POINT_CODES = {"000001.SS", "^HSI", "^VIX", "^SOX", "^GSPC", "^IXIC"}   # ^SOX: 12/1 표시용 반도체 지수(코드명 SOX 아님 — long_core SOXL chan ["SOX",…] 이 켜지지 않게)
+POINT_CODES = {"000001.SS", "^HSI", "^VIX", "^SOX", "^GSPC", "^IXIC", "^GDAXI", "^FCHI", "^STOXX50E"}   # ^SOX: 12/1 표시용 반도체 지수(코드명 SOX 아님 — long_core SOXL chan ["SOX",…] 이 켜지지 않게)
 
 
 def hk_code(code: str) -> bool:
@@ -1206,6 +1206,9 @@ def _open_now(cc: str, now: datetime, code: str = "") -> bool:
         return local.weekday() < 5 and 900 <= local.hour * 100 + local.minute < 1330
     if cc == "crypto":                                      # 11/30 운영자: 비트코인은 24시간 거래
         return True
+    if cc == "eu":                                          # 12/7 운영자 "유럽 지수도": 프랑크푸르트·파리 09:00~17:30(현지, 서머타임 자동)
+        local = now.astimezone(ZoneInfo("Europe/Berlin"))
+        return local.weekday() < 5 and 900 <= local.hour * 100 + local.minute < 1730
     if cc == "cn":                                          # 11/28: 홍콩 09:30~12:00·13:00~16:00, 상하이·선전 09:30~11:30·13:00~15:00(현지)
         local = now.astimezone(ZoneInfo("Asia/Shanghai"))
         hm = local.hour * 100 + local.minute
@@ -1221,7 +1224,7 @@ def _open_now(cc: str, now: datetime, code: str = "") -> bool:
 def _is_current_session_bar(cc: str, live: list[list], rows: list[list], now: datetime, code: str = "") -> bool:
     """장중 표시는 해당 시장의 오늘 날짜 봉이 실제로 있을 때만 허용한다."""
     zones = {"kr": "Asia/Seoul", "jp": "Asia/Tokyo", "tw": "Asia/Taipei", "us": "America/New_York", "cn": "Asia/Shanghai",
-             "vix": "America/New_York", "crypto": "UTC"}
+             "vix": "America/New_York", "crypto": "UTC", "eu": "Europe/Berlin"}
     zone = zones.get(cc)
     if not zone or not live or not rows:
         return False
