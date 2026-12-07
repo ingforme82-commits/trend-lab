@@ -378,4 +378,6 @@
 - 수정(799fa8ea5): 지금 오버나이트이고 cls 3 일 때만 날짜를 앞으로 옮겨 같은 거래일 세션 안 시각으로 맞춤(주말·휴장 지난 체결 보호 유지). NH·야후가 오버나이트 시간에 지난 체결이면 나스닥 공식 시세(`extended.nasdaq_quote`, primaryData)로 대신. 테스트 `test_us_ext_1207.py`·`test_extended.py`.
 - 남은 것: SOXL·KORU 는 NH 주간거래에 없음 → 나스닥 대체가 Oracle 에서 실제로 채우는지 관측 필요(PC 에서는 나스닥 API 403). `test_growth_photos.py` 2건은 수정 전부터 이 PC 에서 실패(환경 문제 추정).
 - 아시아: PC `~/trend-lab` 이 267커밋 뒤처져 일본 종목이 11/27 값에 멈춰 있었음 → 최신화(로컬 수정본은 PC 로컬 브랜치 `backup/edy-wip-20261207`), 게시는 Oracle 로 옮김.
+- 대만 가권(12/7 추가): `taiex_daily` 가 이번 달 TWSE 조회 실패 시 조용히 지난달로 넘어가 마지막 봉이 지난달 말이 됐다(12/3 20:07 브리핑 '가권 +4.61%' = 11/30 값). → 이번 달은 1회 재시도, 실패면 빈 목록. 마지막 봉이 최근 거래일(`taiex_expected_day`)보다 오래되면 `stale`, 저장본 대체값도 날짜 확인. `brief.make` 상승·하락 1위에서 stale 제외. 대만 휴장일은 모름(그날은 stale 로 보일 수 있음). 테스트 `test_taiex_stale.py`.
+- 미국 추세(12/7 추가): 추세판에 S&P500(^GSPC)·나스닥 종합(^IXIC) 추가, CME 선물(ES=F·NQ=F)은 세션 날짜(18:00 ET 이후 = 다음 거래일)·CME 거래 시간으로 23시간 '진행 중'. 테스트 `test_fut_session.py`.
 
