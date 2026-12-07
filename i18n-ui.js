@@ -15365,6 +15365,54 @@ window.TRL_UI = {
 "vi": "Mức thấp trong ngày {0} · +{1}% so với mức thấp",
 "id": "Rendah intraday {0} · +{1}% dibandingkan dengan rendah",
 "ar": "أدنى سعر خلال اليوم {0} · +{1}% مقارنة بالسعر المنخفض"
+},
+"CAC{0} 일봉·하락 채널·{1}일선": {
+"_mt": 1,
+"en": "CAC{0} Daily/Decline Channel/{1} Frontline",
+"ja": "CAC{0}一峰・下落チャンネル・{1}一線",
+"zh-hans": "CAC{0}每日/下降通道/{1}前线",
+"zh-hant": "CAC{0}每日/下降通道/{1}前線",
+"fr": "CAC{0} Quotidien/Canal de déclin/{1} Frontline",
+"de": "CAC{0} Täglich/Decline Channel/{1} Frontline",
+"vi": "CAC{0} Hàng ngày/Kênh từ chối/{1} Tuyến đầu",
+"id": "CAC{0} Saluran Harian/Penolakan/{1} Garis Depan",
+"ar": "CAC{0} قناة يومية/رفض/{1} خط المواجهة"
+},
+"DAX 일봉·하락 채널·{0}일선": {
+"_mt": 1,
+"en": "DAX daily/declining channel/{0} front line",
+"ja": "DAX 一峰・下落チャンネル・{0}一線",
+"zh-hans": "DAX 日线/下降通道/{0}前线",
+"zh-hant": "DAX 日線/下降通道/{0}前線",
+"fr": "DAX quotidien/canal en baisse/{0} première ligne",
+"de": "DAX täglich/absteigender Kanal/{0} Frontlinie",
+"vi": "DAX hàng ngày/kênh suy giảm/{0} tuyến đầu",
+"id": "DAX harian/saluran menurun/garis depan {0}.",
+"ar": "داكس اليومي/القناة الهابطة/{0} الخط الأمامي"
+},
+"유로스톡스{0} 일봉·하락 채널·{1}일선": {
+"_mt": 1,
+"en": "Eurostoxx{0} Daily/Decline Channel·{1} Front Line",
+"ja": "ユーロストック{0}一峰・下落チャンネル・{1}一線",
+"zh-hans": "Eurostoxx{0} 每日/下跌通道·{1} 前线",
+"zh-hant": "Eurostoxx{0} 每日/下跌通道·{1} 前線",
+"fr": "Eurostoxx{0} Canal quotidien/déclin·{1} Front Line",
+"de": "Eurostoxx{0} Daily/Decline Channel·{1} Front Line",
+"vi": "Eurostoxx{0} Kênh hàng ngày/Từ chối·{1} Tuyến đầu",
+"id": "Eurostoxx{0} Saluran Harian/Penolakan·{1} Garis Depan",
+"ar": "Eurostoxx{0} قناة يومية/رفض ·{1} الخط الأمامي"
+},
+"🇪🇺 유럽": {
+"_mt": 1,
+"en": "🇪🇺Europe",
+"ja": "🇪🇺 ヨーロッパ",
+"zh-hans": "🇪🇺欧洲",
+"zh-hant": "🇪🇺歐洲",
+"fr": "🇪🇺Europe",
+"de": "🇪🇺Europa",
+"vi": "🇪🇺Châu Âu",
+"id": "🇪🇮Eropa",
+"ar": "🇪🇺أوروبا"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
