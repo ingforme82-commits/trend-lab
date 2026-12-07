@@ -1,4 +1,12 @@
 {
+", 루브릭…": {
+"ar": "، عنوان...",
+"de": ", Rubrik…",
+"id": ", rubrik…",
+"vi": ", phiếu tự đánh giá…",
+"zh-hans": ", 标题...",
+"zh-hant": ", 標題..."
+},
 "CSOP 항셍테크 일간 {0}배 레버리지 (HK$) 일봉·하락 채널·{1}일선": {
 "ar": "CSOP Hang Seng Tech Daily {0}الرافعة المالية X (دولار هونج كونج) يوميًا/قناة التراجع ·{1}Frontline",
 "de": "CSOP Hang Seng Tech Daily {0}X Leverage (HK$) Daily/Decline Channel·{1}Frontline",
@@ -9,8 +17,109 @@
 "zh-hans": "南方东英恒生科技每日 {0}x 杠杆 (港元) 每日/下跌通道/{1}前线",
 "zh-hant": "南方東英恒生科技每日 {0}x 槓桿 (港元) 每日/下跌通道/{1}前線"
 },
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
+"S&P{0} -{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 What bitcoin’s worst two-day loss on record signals for the S&P {10}’s next · MarketWatch": {
+"ar": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة ما هي أسوأ خسارة لبيتكوين على مدار يومين وفقًا للإشارات القياسية لمؤشر S&P {10} التالي · MarketWatch",
+"de": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten Was der schlimmste Zwei-Tages-Verlust von Bitcoin aufgrund von Rekordsignalen für den nächsten S&P {10} ist · MarketWatch",
+"id": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Apa kerugian dua hari terburuk bitcoin pada sinyal rekor untuk S&P {10} berikutnya · MarketWatch",
+"vi": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng Vụ giảm giá tồi tệ nhất trong hai ngày của bitcoin dựa trên các tín hiệu kỷ lục cho S&P {10} tiếp theo · MarketWatch",
+"zh-hans": "标准普尔{0} -{1}% · 纳斯达克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 比特币有史以来最严重的两日跌幅预示着标准普尔 {10} 的下一个走势 · MarketWatch",
+"zh-hant": "標準普爾{0} -{1}% · 納斯達克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 比特幣有史以來最嚴重的兩日跌幅預示著標準普爾 {10} 的下一個走勢 · MarketWatch"
+},
+"{0}-{1} {2} · 애프터마켓 · 종가 ${3}": {
+"ar": "{0}-{1} {2} · ما بعد البيع · سعر الإغلاق ${3}",
+"de": "{0}-{1} {2} · Aftermarket · Schlusskurs ${3}",
+"id": "{0}-{1} {2} · Purna Jual · Harga penutupan ${3}",
+"vi": "{0}-{1} {2} · Hậu mãi · Giá đóng cửa ${3}",
+"zh-hans": "{0}-{1} {2} · 售后 · 收盘价 ${3}",
+"zh-hant": "{0}-{1} {2} · 售後 · 收盤價 ${3}"
+},
+"{0}-{1} {2} · 정규장 · 종가 ${3}": {
+"ar": "{0}-{1} {2} · الكتاب العادي · سعر الإغلاق ${3}",
+"de": "{0}-{1} {2} · Reguläres Buch · Schlusspreis ${3}",
+"id": "{0}-{1} {2} · Buku reguler · Harga penutupan ${3}",
+"vi": "{0}-{1} {2} · Sách thường · Giá đóng cửa ${3}",
+"zh-hans": "{0}-{1} {2} · 普通书 · 收盘价 ${3}",
+"zh-hant": "{0}-{1} {2} · 普通書 · 收盤價 ${3}"
+},
+"{0}-{1} {2} · 프리마켓 · 종가 ${3}": {
+"ar": "{0}-{1} {2} · ما قبل السوق · سعر الإغلاق ${3}",
+"de": "{0}-{1} {2} · Vorbörslich · Schlusskurs ${3}",
+"id": "{0}-{1} {2} · Pra-pasar · Harga penutupan ${3}",
+"vi": "{0}-{1} {2} · Trước khi đưa ra thị trường · Giá đóng cửa ${3}",
+"zh-hans": "{0}-{1} {2} · 盘前 · 收盘价 ${3}",
+"zh-hant": "{0}-{1} {2} · 盤前 · 收盤價 ${3}"
+},
+"{0}-{1}-{2} 뉴욕 거래일": {
+"ar": "{0}-{1}-{2} أيام التداول في نيويورك",
+"de": "{0}-{1}-{2} New Yorker Handelstage",
+"id": "{0}-{1}-{2} hari perdagangan New York",
+"vi": "{0}-{1}-{2} Ngày giao dịch tại New York",
+"zh-hans": "{0}-{1}-{2} 纽约交易日",
+"zh-hant": "{0}-{1}-{2} 紐約交易日"
+},
+"{0}/{1} 미국 정규장": {
+"ar": "{0}/{1} الطول العادي الأمريكي",
+"de": "{0}/{1} US-Normallänge",
+"id": "{0}/{1} Panjang reguler AS",
+"vi": "{0}/{1} Độ dài thông thường của Hoa Kỳ",
+"zh-hans": "{0}/{1} 美国常规长度",
+"zh-hant": "{0}/{1} 美國常規長度"
+},
+"{0}/{1} 정규장 마지막 {2}분봉 ${3} 대비": {
+"ar": "{0}/{1} مقارنة براتب آخر {2} دقيقة من الفصل العادي، ${3}",
+"de": "{0}/{1} im Vergleich zum letzten {2}-Minuten-Gehalt des regulären Kapitels, ${3}",
+"id": "{0}/{1} dibandingkan dengan gaji {2} menit terakhir dari chapter reguler, ${3}",
+"vi": "{0}/{1} so với mức lương {2} phút cuối của chương thông thường, ${3}",
+"zh-hans": "{0}/{1}与常规章节最后{2}分钟工资相比，${3}",
+"zh-hant": "{0}/{1}與常規章節最後{2}分鐘工資相比，${3}"
+},
+"{0}억 달러": {
+"ar": "{0} مليار دولار",
+"de": "{0} Milliarden Dollar",
+"id": "{0} miliar dolar",
+"vi": "{0} tỷ đô la",
+"zh-hans": "{0} 十亿美元",
+"zh-hant": "{0} 十億美元"
+},
+"⚠ 날짜 엇갈림 — 회사 확정 {0}-{1}-{2} · 집계 {3}-{4}-{5}": {
+"ar": "⚠ التواريخ المتقطعة — تأكيد الشركة {0}-{1}-{2} · الحصيلة {3}-{4}-{5}",
+"de": "⚠ Gestaffelte Termine – Firmenbestätigung {0}-{1}-{2} · Bilanz {3}-{4}-{5}",
+"id": "⚠ Tanggal terhuyung — Konfirmasi perusahaan {0}-{1}-{2} · Penghitungan {3}-{4}-{5}",
+"vi": "⚠ Ngày so le — Xác nhận của công ty {0}-{1}-{2} · Kiểm đếm {3}-{4}-{5}",
+"zh-hans": "⚠ 交错日期 — 公司确认 {0}-{1}-{2} · 理货 {3}-{4}-{5}",
+"zh-hant": "⚠ 交錯日期 — 公司確認 {0}-{1}-{2} · 理貨 {3}-{4}-{5}"
+},
+"도어대시": {
+"ar": "داش الباب",
+"de": "Türschlag",
+"id": "Dasbor Pintu",
+"vi": "Dấu gạch ngang cửa",
+"zh-hans": "车门仪表板",
+"zh-hant": "車門儀表板"
+},
+"로블록스": {
+"ar": "roblox",
+"de": "roblox",
+"id": "roblox",
+"vi": "roblox",
+"zh-hans": "罗布乐克斯",
+"zh-hant": "羅布樂克斯"
+},
+"마지막 기록 {0}/{1} {2} KST": {
+"ar": "آخر تسجيل {0}/{1} {2} بتوقيت كوريا",
+"de": "Letzter Datensatz {0}/{1} {2} KST",
+"id": "Rekor terakhir {0}/{1} {2} KST",
+"vi": "Bản ghi cuối cùng {0}/{1} {2} KST",
+"zh-hans": "最后记录 {0}/{1} {2} KST",
+"zh-hant": "最後記錄 {0}/{1} {2} KST"
+},
+"메타": {
+"ar": "ميتا",
+"de": "Meta",
+"id": "meta",
+"vi": "meta",
+"zh-hans": "元",
+"zh-hant": "元"
 },
 "미국 현지 {0}월 {1}일 {2} 성명, {3} 의장 기자회견(한국 {4}/{5} {6}·{7}). 결정과 점도표 뒤 나스닥{8}·S&P{9} 선물과 미국 {10}년물 금리 반응을 확인합니다.": {
 "ar": "{2} بيان، {3} المؤتمر الصحفي للرئيس في {0} الشهر {1} في الولايات المتحدة (كوريا {4}/{5} {6}·{7}). بعد القرار والمخطط النقطي، تحقق من رد فعل العقود الآجلة لـ NASDAQ{8}·S&P{9} وسعر الفائدة الأمريكي {10} لسنوات.",
@@ -21,5 +130,173 @@
 "vi": "{2} Tuyên bố, {3} Cuộc họp báo của Chủ tịch vào {0} tháng {1} tại Hoa Kỳ (Hàn Quốc {4}/{5} {6}·{7}). Sau quyết định và biểu đồ dấu chấm, hãy kiểm tra phản ứng của hợp đồng tương lai NASDAQ{8}·S&P{9} và lãi suất năm {10} của Hoa Kỳ.",
 "zh-hans": "{2}声明，{3}主席于{0}月{1}在美国举行的新闻发布会（韩国{4}/{5}{6}·{7}）。决策和点图之后，检查纳斯达克{8}·标准普尔{9}期货和美国{10}年利率的反应。",
 "zh-hant": "{2}宣告，{3}主席於{0}月{1}在美國舉行的新聞釋出會（韓國{4}/{5}{6}·{7}）。決策和點圖之後，檢查納斯達克{8}·標準普爾{9}期貨和美國{10}年利率的反應。"
+},
+"방송": {
+"ar": "بث",
+"de": "Sendung",
+"id": "siaran",
+"vi": "phát sóng",
+"zh-hans": "广播",
+"zh-hant": "廣播"
+},
+"브렌트 ${0}": {
+"ar": "برنت ${0}",
+"de": "Brent ${0}",
+"id": "Brent ${0}",
+"vi": "Dầu Brent ${0}",
+"zh-hans": "布伦特原油${0}",
+"zh-hant": "布倫特原油${0}"
+},
+"블록 체인 및 암호화폐": {
+"ar": "Blockchain والعملات المشفرة",
+"de": "Blockchain und Kryptowährung",
+"id": "Blockchain dan Mata Uang Kripto",
+"vi": "Chuỗi khối và tiền điện tử",
+"zh-hans": "区块链和加密货币",
+"zh-hant": "區塊鏈和加密貨幣"
+},
+"상승 {0}/{1} · 쇼피파이, 도어대시, 핀둬둬 ADR": {
+"ar": "الارتفاع {0}/{1} · Shopify، DoorDash، Pinduoduo ADR",
+"de": "Rise {0}/{1} · Shopify, DoorDash, Pinduoduo ADR",
+"id": "Naik {0}/{1} · Shopify, DoorDash, Pinduoduo ADR",
+"vi": "Tăng {0}/{1} · Shopify, DoorDash, Pinduoduo ADR",
+"zh-hans": "崛起 {0}/{1} · Shopify、DoorDash、拼多多 ADR",
+"zh-hant": "崛起 {0}/{1} · Shopify、DoorDash、拼多多 ADR"
+},
+"상승 {0}/{1} · 중화 텔레콤 ADR, 아메리카 모빌 ADR 시리즈 L, 차터 커뮤니케이션": {
+"ar": "Rising {0}/{1} · Chunghwa Telecom ADR، America Mobil ADR Series L، Charter Communications",
+"de": "Rising {0}/{1} · Chunghwa Telecom ADR, America Mobil ADR Series L, Charter Communications",
+"id": "Meningkat {0}/{1} · Chunghwa Telecom ADR, America Mobil ADR Series L, Charter Communications",
+"vi": "Rising {0}/{1} · Chunghwa Telecom ADR, America Mobil ADR Series L, Charter Communications",
+"zh-hans": "瑞星{0}/{1}·中华电信ADR、美国美孚ADR L系列、Charter Communications",
+"zh-hant": "瑞星{0}/{1}·中華電信ADR、美國美孚ADR L系列、Charter Communications"
+},
+"상승 {0}/{1} · 트립닷컴 그룹 ADR, 익스피디아그룹, 리버티 미디어 Series C": {
+"ar": "الارتفاع {0}/{1} · مجموعة Trip.com ADR، مجموعة Expedia، Liberty Media Series C",
+"de": "Rise {0}/{1} · Trip.com Group ADR, Expedia Group, Liberty Media Series C",
+"id": "Naik {0}/{1} · Grup Trip.com ADR, Grup Expedia, Liberty Media Seri C",
+"vi": "Rise {0}/{1} · Trip.com Group ADR, Expedia Group, Liberty Media Series C",
+"zh-hans": "上升 {0}/{1} · Trip.com Group ADR、Expedia Group、Liberty Media C 轮融资",
+"zh-hant": "上升 {0}/{1} · Trip.com Group ADR、Expedia Group、Liberty Media C 輪融資"
+},
+"상승 {0}/{1} · 페트로브라스 우선주 ADR, 페트로브라스 ADR, 쉘 ADR": {
+"ar": "الارتفاع {0}/{1} · الأسهم المفضلة بتروبراس ADR، بتروبراس ADR، شل ADR",
+"de": "Anstieg {0}/{1} · Petrobras-Vorzugsaktien-ADR, Petrobras-ADR, Shell-ADR",
+"id": "Naik {0}/{1} · Saham preferen Petrobras ADR, Petrobras ADR, Shell ADR",
+"vi": "Rise {0}/{1} · Cổ phiếu ưu đãi Petrobras ADR, Petrobras ADR, Shell ADR",
+"zh-hans": "上涨 {0}/{1} · 巴西石油优先股 ADR、巴西石油 ADR、壳牌 ADR",
+"zh-hant": "上漲 {0}/{1} · 巴西石油優先股 ADR、巴西石油 ADR、殼牌 ADR"
+},
+"상승 {0}/{1} · 폭스 Class A, 폭스 Class B, 월트 디즈니": {
+"ar": "صعود {0}/{1} · فوكس كلاس أ، فوكس كلاس ب، والت ديزني",
+"de": "Rise {0}/{1} · Fox-Klasse A, Fox-Klasse B, Walt Disney",
+"id": "Bangkit {0}/{1} · Rubah Kelas A, Rubah Kelas B, Walt Disney",
+"vi": "Rise {0}/{1} · Fox loại A, Fox loại B, Walt Disney",
+"zh-hans": "崛起 {0}/{1} · 福克斯 A 级、福克斯 B 级、华特迪士尼",
+"zh-hant": "崛起 {0}/{1} · 福克斯 A 級、福克斯 B 級、華特迪士尼"
+},
+"속보 What bitcoin’s worst two-day loss on record signals for the S&P {0}’s next": {
+"ar": "الأخبار العاجلة ما هي أسوأ خسارة للبيتكوين لمدة يومين على الإشارات القياسية لمؤشر S&P {0} التالي",
+"de": "Eilmeldung: Bitcoins schlimmster Zwei-Tages-Verlust aufgrund von Rekordsignalen für den nächsten S&P {0}.",
+"id": "Berita terkini Kerugian dua hari terburuk bitcoin dalam rekor sinyal untuk S&P {0} berikutnya",
+"vi": "Tin tức mới nhất Khoản lỗ tồi tệ nhất trong hai ngày của bitcoin theo tín hiệu kỷ lục cho S&P {0} tiếp theo",
+"zh-hans": "突发新闻 比特币创纪录的最严重两天跌幅预示着标准普尔指数 {0} 的下一步走势",
+"zh-hant": "突發新聞 比特幣創紀錄的最嚴重兩天跌幅預示著標準普爾指數 {0} 的下一步走勢"
+},
+"쇼피파이": {
+"ar": "شوبيفي",
+"de": "Shopify",
+"id": "Shopify",
+"vi": "Shopify",
+"zh-hans": "购物",
+"zh-hant": "購物"
+},
+"앱러빈": {
+"ar": "AppLovin",
+"de": "AppLovin",
+"id": "AplikasiLovin",
+"vi": "AppLovin",
+"zh-hans": "应用爱",
+"zh-hant": "應用愛"
+},
+"여가 및 오락시설": {
+"ar": "مرافق الترفيه والتسلية",
+"de": "Freizeit- und Unterhaltungsmöglichkeiten",
+"id": "Fasilitas rekreasi dan hiburan",
+"vi": "Cơ sở giải trí và giải trí",
+"zh-hans": "休闲娱乐设施",
+"zh-hant": "休閒娛樂設施"
+},
+"온라인 서비스": {
+"ar": "الخدمة عبر الإنترنت",
+"de": "Online-Dienst",
+"id": "layanan daring",
+"vi": "dịch vụ trực tuyến",
+"zh-hans": "在线服务",
+"zh-hant": "線上服務"
+},
+"전일 정규장 종가 ${0} 대비": {
+"ar": "مقارنة بسعر إغلاق السوق العادي لليوم السابق وهو ${0}",
+"de": "Im Vergleich zum regulären Marktschlusskurs des Vortages von ${0}",
+"id": "Dibandingkan dengan harga penutupan pasar reguler hari sebelumnya sebesar ${0}",
+"vi": "So với giá đóng cửa thị trường thông thường của ngày hôm trước là ${0}",
+"zh-hans": "与前一日常规市场收盘价${0}相比",
+"zh-hant": "與前一日常規市場收盤價${0}相比"
+},
+"정규장 · 마지막 {0}분봉": {
+"ar": "الطول العادي · توزيع آخر {0} دقيقة",
+"de": "Regelmäßige Länge · Verteilung in der letzten {0} Minute",
+"id": "Durasi reguler · Distribusi menit {0} terakhir",
+"vi": "Độ dài thông thường · Phân phối {0} phút cuối cùng",
+"zh-hans": "常规长度·最后{0}分钟分布",
+"zh-hant": "常規長度·最後{0}分鐘分佈"
+},
+"정규장 마지막 {0}분봉": {
+"ar": "آخر {0} دقيقة من الحجز العادي",
+"de": "Letzte {0} Minute des regulären Buchs",
+"id": "{0} menit terakhir dari buku reguler",
+"vi": "{0} phút cuối cùng của cuốn sách thông thường",
+"zh-hans": "常规书籍的最后 {0} 分钟",
+"zh-hant": "常規書籍的最後 {0} 分鐘"
+},
+"코인베이스 글로벌": {
+"ar": "كوين بيس العالمية",
+"de": "Coinbase Global",
+"id": "Coinbase Global",
+"vi": "Coinbase toàn cầu",
+"zh-hans": "Coinbase 全球",
+"zh-hant": "Coinbase 全球"
+},
+"통합 오일 및 가스": {
+"ar": "متكاملة للنفط والغاز",
+"de": "Integrierte Öl- und Gasindustrie",
+"id": "Minyak dan gas terintegrasi",
+"vi": "Dầu khí tích hợp",
+"zh-hans": "油气一体化",
+"zh-hant": "油氣一體化"
+},
+"통합 통신 서비스": {
+"ar": "خدمات الاتصالات الموحدة",
+"de": "Unified Communications-Dienste",
+"id": "Layanan Komunikasi Terpadu",
+"vi": "Dịch vụ Truyền thông Hợp nhất",
+"zh-hans": "统一通信服务",
+"zh-hant": "統一通訊服務"
+},
+"트립닷컴 그룹 ADR": {
+"ar": "ADR لمجموعة Trip.com",
+"de": "ADR der Trip.com-Gruppe",
+"id": "Grup Trip.com ADR",
+"vi": "ADR của Tập đoàn Trip.com",
+"zh-hans": "携程集团ADR",
+"zh-hant": "攜程集團ADR"
+},
+"핀둬둬 ADR": {
+"ar": "Pinduoduo ADR",
+"de": "Pinduoduo ADR",
+"id": "Pinduoduo ADR",
+"vi": "Pinduoduo ADR",
+"zh-hans": "拼多多ADR",
+"zh-hant": "拼多多ADR"
 }
 }
