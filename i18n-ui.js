@@ -15260,6 +15260,42 @@ window.TRL_UI = {
 "vi": "{0}-{1}-{2} {3} Giá trị KST trong ngày cuối cùng ·TWSE",
 "id": "{0}-{1}-{2} {3} KST nilai intraday terakhir · TWSE",
 "ar": "{0}-{1}-{2} {3} آخر قيمة خلال اليوم بتوقيت KST · TWSE"
+},
+"속보 연준의 금리 인상이 진정되면서 루피는 더 높이 오르고 거래자들은 음소거 흐름을 인용합니다": {
+"_mt": 1,
+"en": "Breaking News Rupee climbs higher as Fed interest rate hike subsides, traders cite muted flows",
+"ja": "速報連邦の金利引き上げが落ち着くにつれて、ルピーはより高く上がり、トレーダーはミュートフローを引用します",
+"zh-hans": "突发新闻 随着美联储加息消退，卢比走高，交易员称资金流动平淡",
+"zh-hant": "突發新聞 隨著美聯儲加息消退，盧比走高，交易員稱資金流動平淡",
+"fr": "Dernières nouvelles La roupie grimpe à mesure que la hausse des taux d'intérêt de la Fed s'atténue, les traders citent des flux modérés",
+"de": "Aktuelle Nachrichten Die Rupie steigt höher, da die Zinserhöhung der Fed nachlässt, Händler verweisen auf gedämpfte Zuflüsse",
+"vi": "Tin nóng Rupee tăng cao hơn khi Fed giảm lãi suất, các nhà giao dịch trích dẫn dòng chảy im lặng",
+"id": "Berita Terkini Rupee naik lebih tinggi seiring meredanya kenaikan suku bunga The Fed, para pedagang menyebutkan arus yang tidak terdengar",
+"ar": "الأخبار العاجلة: الروبية ترتفع مع تراجع رفع أسعار الفائدة من بنك الاحتياطي الفيدرالي، ويشير المتداولون إلى ضعف التدفقات"
+},
+"상승 {0}/{1} · 아가방컴퍼니, 인디에프, 코데즈컴바인": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Agabang Company, Indief, Codez Combine",
+"ja": "上昇{0}/{1}・アガバンカンパニー、インディエフ、コーデスコンバイン",
+"zh-hans": "崛起 {0}/{1} · Agabang Company、Indief、Codez Joint",
+"zh-hant": "崛起 {0}/{1} · Agabang Company、Indief、Codez Joint",
+"fr": "Rise {0}/{1} · Compagnie Agabang, Indief, Codez Combine",
+"de": "Rise {0}/{1} · Agabang Company, Indief, Codez Combine",
+"vi": "Rise {0}/{1} · Công ty Agabang, Indief, Codez Combine",
+"id": "Bangkit {0}/{1} · Perusahaan Agabang, Indief, Codez Combine",
+"ar": "الارتفاع {0}/{1} · شركة أجابانج، إندييف، كوديز كومبين"
+},
+"· 코스피 외국인 -{0}억 · 기관 -{1}억 · 프로그램 -{2}억": {
+"_mt": 1,
+"en": "· KOSPI Foreigners - {0} billion · Institutions - {1} billion · Programs - {2} billion",
+"ja": "・コスピ外国人-{0}億・機関-{1}億・プログラム-{2}億",
+"zh-hans": "· KOSPI 外国人 - {0} 亿 · 机构 - {1} 亿 · 项目 - {2} 亿",
+"zh-hant": "· KOSPI 外國人 - {0} 億 · 機構 - {1} 億 · 專案 - {2} 億",
+"fr": "· KOSPI Étrangers - {0} milliards · Institutions - {1} milliards · Programmes - {2} milliards",
+"de": "· KOSPI-Ausländer – {0} Milliarden · Institutionen – {1} Milliarden · Programme – {2} Milliarden",
+"vi": "· KOSPI Người nước ngoài - {0} tỷ · Tổ chức - {1} tỷ · Chương trình - {2} tỷ",
+"id": "· KOSPI Asing - {0} miliar · Institusi - {1} miliar · Program - {2} miliar",
+"ar": "· أجانب KOSPI - {0} مليار. · المؤسسات - {1} مليار. · البرامج - {2} مليار"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
