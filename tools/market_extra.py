@@ -73,21 +73,45 @@ def _hl_ctx() -> dict:
         return {}
 
 
+def taiex_expected_day(now: datetime):
+    """가장 최근에 마감했어야 할 대만 거래일(평일 13:30 이후면 오늘, 아니면 직전 평일). 대만 휴장일은 모른다."""
+    d = now.astimezone(ZoneInfo("Asia/Taipei"))
+    day = d.date() if d.weekday() < 5 and d.hour * 100 + d.minute >= 1330 else d.date() - timedelta(days=1)
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day
+
+
 def taiex_daily(now: datetime, months: int = 2, minimum: int = 2) -> list:
+    """TWSE 공식 일봉. 12/7 CTO: 이번 달 조회가 실패하면 예전엔 조용히 지난달로 넘어가 마지막 봉이 지난달 말(11/30 +4.61%)이
+    되어 12/3 저녁 브리핑에 '오늘 등락'처럼 나갔다 → 이번 달은 한 번 더 받아 보고, 그래도 실패면 빈 목록(지난달만으로 채우지 않음)."""
     month = now.replace(day=1)
     daily = {}
-    for _ in range(months):
+    for i in range(months):
         url = f"https://www.twse.com.tw/en/indicesReport/MI_5MINS_HIST?date={month:%Y%m%d}&response=json"
         month = (month - timedelta(days=1)).replace(day=1)
+        data = None
+        for attempt in range(2 if i == 0 else 1):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                data = json.loads(urllib.request.urlopen(req, timeout=8).read())
+                break
+            except (OSError, ValueError, TypeError):
+                if attempt == 0 and i == 0:
+                    time.sleep(1)
+        if data is None:
+            if i == 0:
+                return []
+            continue
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            data = json.loads(urllib.request.urlopen(req, timeout=8).read())
             for day, opening, high, low, close in data.get("data", []):
                 at = datetime.strptime(day, "%Y/%m/%d").replace(hour=13, minute=30, tzinfo=now.tzinfo)
                 o, h, l, c = (float(v.replace(",", "")) for v in (opening, high, low, close))
                 if at <= now and 0 < l <= min(o, c) <= max(o, c) <= h:
                     daily[at] = [o, h, l, c]
-        except (OSError, ValueError, TypeError):
+        except (ValueError, TypeError, AttributeError):
+            if i == 0:
+                return []
             continue
         if len(daily) >= minimum:
             break
@@ -101,9 +125,12 @@ def _taiex(daily: list | None = None) -> dict | None:
         return None
     at, (_, high, low, px) = daily[-1]
     prev = daily[-2][1][3]
-    return {"px": px, "chg": round((px / prev - 1) * 100, 2),
-            "at": int(at.timestamp() * 1000), "day": at.date().isoformat(), "high": high,
-            "low": low, "rebound": round((px / low - 1) * 100, 2)}
+    row = {"px": px, "chg": round((px / prev - 1) * 100, 2),
+           "at": int(at.timestamp() * 1000), "day": at.date().isoformat(), "high": high,
+           "low": low, "rebound": round((px / low - 1) * 100, 2)}
+    if at.date() < taiex_expected_day(datetime.now(ZoneInfo("Asia/Taipei"))):
+        row["stale"] = True                               # 최근 거래일 봉이 없음(휴장 또는 조회 누락) — 오늘 등락으로 쓰지 않는다
+    return row
 
 
 def taiex_intraday(now: datetime) -> dict | None:
@@ -155,6 +182,9 @@ def world_and_spot() -> tuple[list[dict], list[dict]]:
             if quote is None and cache:
                 quote = next((row for row in cache.get("world", [])
                               if row.get("sym") == sym and not row.get("intraday")), None)
+                # 12/7 CTO: 저장본 날짜를 확인하지 않아 며칠 전 등락이 계속 남았다 → 최근 거래일보다 오래됐으면 stale 표시
+                if quote and quote.get("day", "") < taiex_expected_day(datetime.now(ZoneInfo("Asia/Taipei"))).isoformat():
+                    quote = {**quote, "stale": True}
             if quote:
                 world.append(quote)
             continue

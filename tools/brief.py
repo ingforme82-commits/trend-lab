@@ -174,7 +174,7 @@ def make(out: dict) -> dict:
         sectors.append({"name": c["name"], "icon": c.get("icon", ""), "avg": c["avg"],
                         "best": {"name": rows[0]["name"], "chg": rows[0]["chg"]}, "worst": {"name": rows[-1]["name"], "chg": rows[-1]["chg"]},
                         "flags": sum(1 for r in rows if r.get("flags"))})
-    world = out.get("world", [])
+    world = [x for x in out.get("world", []) if not x.get("stale")]   # 12/7: 지난 거래일 값(대만 조회 누락 등)은 오늘 상승·하락 1위에서 뺀다
     w = {"up": sum(1 for x in world if x["chg"] > 0), "down": sum(1 for x in world if x["chg"] < 0)}
     if world:
         b, k = max(world, key=lambda x: x["chg"]), min(world, key=lambda x: x["chg"])
