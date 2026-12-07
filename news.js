@@ -1458,7 +1458,9 @@
     if (!close || !(close[4] > 0)) return { cells: "", notes: "" };
     if (cc === "us") {
       // 11/28 운영자 "조기 마감 종가 위주": 정규장 마감 뒤 머리 등락 = 정규장 종가 등락, 애프터마켓은 오른쪽 칸
-      const af = regular.after, d = regular.display, on = regular.overnight, fr = regular.fut_ref;
+      // 12/7: 지수(S&P500·나스닥 등)는 시간외 거래가 없다 — 수집기가 붙인 '애프터마켓'(=정규장 종가)·확장세션 값은 무시하고 선물 실시간(fut_ref)
+      const point = CH_POINTS.has(regular.code);
+      const af = point ? null : regular.after, d = point ? null : regular.display, on = point ? null : regular.overnight, fr = regular.fut_ref;
       const cu = CH_POINTS.has(regular.code) ? "kr_index" : cc;   // 12/7: 지수는 pt
       // 12/1 dev-20261201-1300: 오버나이트(거래소)·주간거래(증권사) 진행 중이면 오른쪽 칸에 먼저 — 정규장 종가 대비, 판정(채널·5일선)에는 안 씀
       const side = on && on.px > 0 && (on.regular_close || on.base) > 0 ? ext(usSess(on), on.px, on.at, on.regular_close || on.base, `정규장 종가 대비${usVol(on)} · 표시만`)
