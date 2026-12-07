@@ -79,6 +79,7 @@
 | KB 조회 | **PC만** | KB가 해외 IP 차단(KB 공지) — Oracle 불가 |
 | 아시아 시세 `asia-quotes.json`(가권·니케이·일본/대만 종목, 5분) | **Oracle** 사용자 타이머 `trl-asia-quotes` (12/7~) | PC 예약 작업 `TRL_Asia_Quotes` 는 꺼 둠(중복 게시 방지, Oracle 장애 때만 켬) |
 | CIO 일일 판단(06:30 화~토·08:20·12:15·15:52·20:07·21:50) | **Oracle** 사용자 타이머 `trl-cio-daily@HHMM` (12/7~) | 규칙 기반(5일선·채널·외국인 수급) → 비공개 trl-company `reports/daily/cio-날짜.md`. 원본 trl-company `tools/cio_daily.py` |
+| 운영 자동 점검 CTO·CIO·CMO(10분) | **Oracle** 사용자 타이머 `trl-ops-watch` (12/7~) | 원본 비공개 trl-company `tools/ops_watch.py`. 같은 문제 2회 연속이면 알림 1번·해결 1번, 이벤트 하루 1번 → 텔레그램 개인 알림(`~/.tg_notify/.env` TG_ALERT_ON=1)·TRL 앱 푸시(`vapid_private.pem`·`push_subs.json`) — **12/7 기준 Oracle 에 둘 다 미설정**(기록만 `reports/ops/ops-날짜.md`) |
 
 서버 처음 설치·다시 설치: `bash scripts/oracle_rt_setup.sh`(cloudflared·서비스 3개). 저장소 경로 `~/projects/trend-lab-site`, `~/projects/market-site`.
 서버 관리(sudo) 작업은 **관리 사용자**로 접속해서(실행 사용자 `ubuntu` 는 `scripts/oracle_harden.sh --apply` 뒤 재시작 한 줄만 sudo). 권한 점검 `sudo bash scripts/oracle_harden.sh --check --user ubuntu`, 되돌리기 `--rollback`. 서버가 받은 커밋은 공개 `live` 브랜치 news.json `runtime.source_revision`(속보 매분 갱신)으로 확인 — push 뒤 10분 안에 바뀌지 않으면 autopull 점검. 서버 주소·사용자는 공개 저장소에 적지 않음(비공개 trl-company `infra/servers.md`).
@@ -380,4 +381,6 @@
 - 아시아: PC `~/trend-lab` 이 267커밋 뒤처져 일본 종목이 11/27 값에 멈춰 있었음 → 최신화(로컬 수정본은 PC 로컬 브랜치 `backup/edy-wip-20261207`), 게시는 Oracle 로 옮김.
 - 대만 가권(12/7 추가): `taiex_daily` 가 이번 달 TWSE 조회 실패 시 조용히 지난달로 넘어가 마지막 봉이 지난달 말이 됐다(12/3 20:07 브리핑 '가권 +4.61%' = 11/30 값). → 이번 달은 1회 재시도, 실패면 빈 목록. 마지막 봉이 최근 거래일(`taiex_expected_day`)보다 오래되면 `stale`, 저장본 대체값도 날짜 확인. `brief.make` 상승·하락 1위에서 stale 제외. 대만 휴장일은 모름(그날은 stale 로 보일 수 있음). 테스트 `test_taiex_stale.py`.
 - 미국 추세(12/7 추가): 추세판에 S&P500(^GSPC)·나스닥 종합(^IXIC) 추가, CME 선물(ES=F·NQ=F)은 세션 날짜(18:00 ET 이후 = 다음 거래일)·CME 거래 시간으로 23시간 '진행 중'. 테스트 `test_fut_session.py`.
+- 유럽 지수(12/7 추가): 추세판 `eu` 시장(DAX·CAC40·유로스톡스50, 09:00~17:30 베를린), 자체 기준점. 화면에서 지수는 pt 표기(`news.js` CH_POINTS).
+- 대만 개별 종목(12/7): PC 캐시로 고른 기준점(11/24)이 Oracle 에선 비정상 봉이라 '채널 기준점 없음'으로 화면에서 빠졌다 → 되돌림. **기준점은 Oracle 일봉·비정상 봉 기준(`rules exclude_days = ODD[code]`)으로 고를 것.** ops_watch 가 chan.errs 를 본다.
 
