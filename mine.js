@@ -294,6 +294,6 @@
   }
 
   render();
-  window.addEventListener("trl:news", render);
+  window.addEventListener("trl:news", () => { render(); if ($("#mineQ").value.trim()) showHits(); });
   document.addEventListener("trl-nx", render);           // 넥장 프리·애프터 현재가가 오면 카드 다시 그리기
 })();
