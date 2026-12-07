@@ -66,7 +66,7 @@ async function loadTicks() {
         const c = quote.chg > 0.005 ? "c-up" : quote.chg < -0.005 ? "c-dn" : "c-fl";
         const stamp = new Date(quote.at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
         const status = Date.now() - quote.at > 15 * 60000 ? "마지막 시세" : "지연 가능";
-        return `<div class="tick" data-k="GC"><p class="t-name">${t.n}</p><p class="t-px">$${quote.px.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p><p class="t-ch ${c}">${quote.chg > 0 ? "+" : ""}${quote.chg.toFixed(2)}%</p><p class="fine">Yahoo Finance · ${stamp} KST · ${status}</p></div>`;
+        return `<div class="tick" data-k="GC"><p class="t-name">${t.n}</p><p class="t-px">$${quote.px.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p><p class="t-ch ${c}">${quote.chg > 0 ? "+" : ""}${quote.chg.toFixed(2)}%</p><p class="fine">${stamp} KST · ${status}</p></div>`;
       }
       if (t.srv === "tnx") return treasuryTile(t);
       if (t.fx) {                                         // 달러: CNBC(실패 시 야후) 24시간 환율 — 하이퍼리퀴드 환율 상품은 거래가 멈춰 쓰지 않음(11/16)
@@ -976,7 +976,7 @@ async function loadRt() {
       el.dataset.rt = String(r.px);
       el.dataset.rtAt = String(r.at);
       el.className = "tick" + flash;
-      putHTML(el, `<p class="t-name">${RT_NAMES[k] || k}</p><p class="t-px">${nf(r.px)}</p><p class="t-ch ${c}">${r.chg > 0 ? "▲" : r.chg < 0 ? "▼" : ""} ${r.chg > 0 ? "+" : ""}${(+r.chg).toFixed(2)}% <small>${r.mk === "NXT" ? "넥스트레이드 체결" : "실시간 체결"}</small></p><p class="fine" style="margin:2px 0 0">기준 전일 종가 ${nf(r.ref)}${r.mk ? ` · ${r.mk === "NXT" ? "넥스트레이드(NXT)" : "통합(KRX+NXT)"}` : ""}</p>${k === "SKHY" ? skhyMeta(r.px) : ""}<p class="t-meta">KIS 웹소켓 · ${hhmm(KSTof(r.at))}:${String(KSTof(r.at).getSeconds()).padStart(2, "0")}</p>`);
+      putHTML(el, `<p class="t-name">${RT_NAMES[k] || k}</p><p class="t-px">${nf(r.px)}</p><p class="t-ch ${c}">${r.chg > 0 ? "▲" : r.chg < 0 ? "▼" : ""} ${r.chg > 0 ? "+" : ""}${(+r.chg).toFixed(2)}% <small>${r.mk === "NXT" ? "넥스트레이드 체결" : "실시간 체결"}</small></p><p class="fine" style="margin:2px 0 0">기준 전일 종가 ${nf(r.ref)}${r.mk ? ` · ${r.mk === "NXT" ? "넥스트레이드(NXT)" : "통합(KRX+NXT)"}` : ""}</p>${k === "SKHY" ? skhyMeta(r.px) : ""}<p class="t-meta">${hhmm(KSTof(r.at))}:${String(KSTof(r.at).getSeconds()).padStart(2, "0")}</p>`);
     });
   } catch { window.trlRtHealth = { checked: Date.now(), ok: false }; }
   finally { rtBusy = false; if (typeof renderPulse === "function") renderPulse(); window.dispatchEvent(new Event('trl:quotes')); }

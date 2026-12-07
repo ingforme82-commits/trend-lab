@@ -44,6 +44,14 @@ KO_US = {
     "PANW": "팔로알토 네트웍스", "FTNT": "포티넷", "ZS": "지스케일러", "NET": "클라우드플레어", "SNOW": "스노우플레이크", "DDOG": "데이터독",
     "RKLB": "로켓랩", "ASTS": "AST 스페이스모바일", "CRCL": "서클", "CPNG": "쿠팡", "SPOT": "스포티파이", "RDDT": "레딧", "APP": "앱러빈",
     "TEM": "템퍼스 AI", "HIMS": "힘스앤허스", "UNP": "유니온퍼시픽", "T": "AT&T", "VZ": "버라이즌", "TMUS": "T모바일",
+    # 12/7 운영자 "모덱서스·스페이스X 도 검색되나" — 목록에는 있었지만 영문명뿐이라 한글로는 안 잡혔다.
+    "SPCX": "스페이스X", "MOD": "모덱서스",
+}
+# 이름·코드 말고도 함께 찾히게 할 말(검색표 alt 칸에 덧붙인다). mine.js 는 이름·코드·alt·초성을 부분일치로 찾으므로,
+# 공식 상장명이 사람들이 쓰는 이름과 다른 종목(Space Exploration Technologies ↔ SpaceX)은 여기에 적어 둔다.
+ALT_US = {
+    "SPCX": "SpaceX 스페이스엑스",
+    "MOD": "Modexus 모덱서스솔루션",
 }
 ETF_US = {
     "SPY": "S&P500 ETF", "VOO": "S&P500 ETF(뱅가드)", "IVV": "S&P500 ETF(아이셰어즈)", "QQQ": "나스닥100 ETF", "QQQM": "나스닥100 ETF(M)",
@@ -88,7 +96,8 @@ def us_rows(raw_by_ex: dict[str, list[dict]]) -> list[list]:
             seen.add(sym)
             en = clean_us(str(r.get("name", "")))
             ko = KO_US.get(sym)
-            out.append([sym, ko or en, "us", en if ko else ""])
+            alt = " ".join(x for x in ((en if ko else ""), ALT_US.get(sym, "")) if x)
+            out.append([sym, ko or en, "us", alt])
     for sym, ko in ETF_US.items():
         if sym not in seen:
             seen.add(sym)

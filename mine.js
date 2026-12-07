@@ -23,7 +23,9 @@
   const MKT = { ks: "코스피", kq: "코스닥", etf: "ETF", us: "미국" };
   function loadSym() {
     if (SYM || symLoading) return symLoading;
-    symLoading = fetch("data/symbols.json", { cache: "force-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+    // 12/7: force-cache 는 한 번 받은 사본을 계속 써서 새로 추가된 종목·한글 이름(스페이스X·모덱서스)이 안 보였다.
+    // 검색표는 symbols-sync 가 매일 새벽 갱신하고 이 요청은 검색창을 누를 때 한 번뿐이라, 늘 ETag 로 확인한다(바뀐 게 없으면 304).
+    symLoading = fetch("data/symbols.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
       SYM = new Map();
       for (const [code, name, mkt, alt] of (d && d.s) || []) SYM.set(code, { code, name, mkt, alt, cc: mkt === "us" ? "us" : "kr", key: norm(name) + " " + norm(code) + " " + norm(alt) + " " + cho(norm(name)) });
       render(); if ($("#mineQ").value.trim()) showHits();

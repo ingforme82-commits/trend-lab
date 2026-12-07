@@ -855,7 +855,7 @@
       const pos = Math.max(0, Math.min(100, (x.px - x.lo20) / (x.hi20 - x.lo20) * 100));
       bar = `<div class="lc-r"><small>20일 저가 ${$$(x.lo20)}</small><span class="lc-b"><i style="left:${pos.toFixed(0)}%"></i></span><small>고가 ${$$(x.hi20)}</small></div>`;
     }
-    const ext = e ? `<p class="lc-f">${active ? `${e.base > 0 ? `정규장 종가 ${$$(e.base)} 대비${usVol(e)}` : "기준가 확인 중"}` : `${usSess(e)} 마지막 체결 ${$$(e.px)} ${pc(e.chg)} · ${e.at ? md2(e.at) + " " + hm(e.at) : ""}`} <small>· ${esc(e.source || "야후")}${active ? ` · ${e.source_time ? sourceTime(e) : queryLabel}` : ""}</small></p>` : `<p class="lc-f">${x.open ? "정규장 거래 중 — 위 가격이 실시간" : "시간외 거래 없는 시간(정규장 종가 표시)"}</p>`;
+    const ext = e ? `<p class="lc-f">${active ? `${e.base > 0 ? `정규장 종가 ${$$(e.base)} 대비${usVol(e)}` : "기준가 확인 중"}` : `${usSess(e)} 마지막 체결 ${$$(e.px)} ${pc(e.chg)} · ${e.at ? md2(e.at) + " " + hm(e.at) : ""}`} <small>${active ? `· ${e.source_time ? sourceTime(e) : queryLabel}` : ""}</small></p>` : `<p class="lc-f">${x.open ? "정규장 거래 중 — 위 가격이 실시간" : "시간외 거래 없는 시간(정규장 종가 표시)"}</p>`;
     const base = x.base_chg != null ? `기초 ${esc(String(x.base).replace(/\(.*\)/, ""))} <b class="${cls(x.base_chg)}">${pc(x.base_chg)}</b>` : "";
     const mem = x.members ? ` · 구성 대형주 ${x.members.n_up}/${x.members.n} 상승` : "";
     return `<div class="lc"><p class="lc-h"><b>${esc(x.sym)}</b> <small class="dim">${esc(x.name)}</small></p>
@@ -1151,7 +1151,7 @@
   const kwSub = (r, k) => r.est_kw && r.est_kw[k] != null ? `<small class="fl-k">키움 ${sgE(r.est_kw[k])}</small>` : "";
   // 12/1 운영자: 예정 시각이 아니라 한투 응답에 새 차수가 확인된 시각(round_at)으로 표시, 기관 첫 집계 전은 '미집계'
   const invCell = (r, k) => r.est ? (r.est[k] == null ? `<span class="dim">미집계</span>${kwSub(r, k)}`
-    : `${eokS(r.est[k])}<small class="fl-k">한투 추정 ${esc(r.est.round || "")}${r.est.round_at ? ` · ${esc(r.est.round_at)} 확인` : ""}</small>${kwSub(r, k)}`)
+    : `${eokS(r.est[k])}<small class="fl-k">추정 ${esc(r.est.round || "")}${r.est.round_at ? ` · ${esc(r.est.round_at)} 확인` : ""}</small>${kwSub(r, k)}`)
     : r.est_kw && r.est_kw[k] != null ? `${eokS(r.est_kw[k])}<small class="fl-k">키움 장중 ${esc(r.est_kw.hm || "")}</small>` : r.inv ? eokS(r.inv[k]) : "-";
   const progCell = (r) => !r.prog ? '<span class="dim">-</span>' : `${eokS(r.prog.amt)}${r.prog.nxt != null && r.prog.krx != null ? `<small class="fl-k">KRX ${sgE(r.prog.krx)} · NXT ${sgE(r.prog.nxt)}</small>` : r.prog.nxt != null ? '<small class="fl-k">NXT 프리마켓</small>' : ""}`;
   // 12/1 운영자: 외국인 순매도 전환(코스피 현물·K200 선물) — 새 집계(NH 시각)가 나왔을 때만 판정한 결과, 사실만
@@ -1273,14 +1273,14 @@
       <span class="cx-s">${meta}</span>${basis ? `<span class="cx-s">${basis}</span>` : ""}</div>`;
     const regular = cell("cx-cls", close?.interval ? "정규장 마지막 5분봉" : "정규장 종가", close?.px,
       amount(close?.px, close && !close.interval && close.at === it.source_at ? it.prev_close : null),
-      close ? `${ny.format(close.at)} 뉴욕 거래일 · ${esc(close.source)}` : "정규장 종가 확인 중");
+      close ? `${ny.format(close.at)} 뉴욕 거래일` : "정규장 종가 확인 중");
     const after = cell("cx-ext", extended ? `시간외 · ${extended[5] === "post" ? "애프터마켓" : "프리마켓"}` : "시간외",
       extended?.[4], extended && base ? amount(extended[4], base.px) : "",
-      extended ? `마지막 기록 ${stamp(extended[0])} · ${esc(extended[6] || "Yahoo Finance")}` : "시간외 기록 없음",
+      extended ? `마지막 기록 ${stamp(extended[0])}` : "시간외 기록 없음",
       extended ? (base ? `${ny.format(base.at).slice(5).replace("-", "/")} ${base.interval ? "정규장 마지막 5분봉" : "정규장 종가"} ${chFmt(cc, base.px)} 대비`
         : "같은 세션 기준 종가 확인 중") : "");
     const live = latest?.[5] === "reg" && !finished ? cell("cx-live", "정규장 · 마지막 5분봉", latest[4],
-      close ? amount(latest[4], close.px) : "", `${stamp(latest[0])} · ${esc(latest[6] || "Yahoo Finance")}`) : "";
+      close ? amount(latest[4], close.px) : "", `${stamp(latest[0])}`) : "";
     return `<div class="cx-row ch-ant-prices">${regular}${after}${live}</div>`;
   }
   // 11/20 운영자 "이제 대장이 ANT와 엔비디아": 상장 초기 종목의 5분봉 종가 흐름
@@ -1305,7 +1305,7 @@
           ? `<rect x="${left + i * step}" y="${top}" width="${step}" height="${H - top - bottom}" fill="var(--gold)" opacity=".17"/>`
           : "";
         const width = Math.min(12, step * 0.65);
-        return `${shade}<g><title>${label(bars[i][0])} · ${sessions[session] || sessions.reg} · 종가 ${chFmt(cc, c)} · ${esc(source || "Yahoo Finance")}</title><line x1="${x(i)}" x2="${x(i)}" y1="${y(h)}" y2="${y(l)}" stroke="${color}"/><rect x="${x(i) - width / 2}" y="${y(Math.max(o, c))}" width="${width}" height="${Math.max(1, Math.abs(y(o) - y(c)))}" fill="${color}"/></g>`;
+        return `${shade}<g><title>${label(bars[i][0])} · ${sessions[session] || sessions.reg} · 종가 ${chFmt(cc, c)}</title><line x1="${x(i)}" x2="${x(i)}" y1="${y(h)}" y2="${y(l)}" stroke="${color}"/><rect x="${x(i) - width / 2}" y="${y(Math.max(o, c))}" width="${width}" height="${Math.max(1, Math.abs(y(o) - y(c)))}" fill="${color}"/></g>`;
       }).join("");
       graph = `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 정규장·시간외 5분봉">
         ${axis}${candles}<text class="ch-ax" x="${left}" y="${H - 5}">${label(bars[0][0])}</text>
@@ -1341,7 +1341,7 @@
     return `<article class="ch-card ch-ipo${it.stage ? " t-" + tone : ""}" data-viewport-key="channel:${esc(it.code)}">
       <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b></div>${summary}${refLine}${it.code === "ANT" ? '<p class="ch-ant-chart-label">정규장 일봉</p>' : ""}${chIpoDaily(it, cc)}
       ${it.code === "ANT" ? '<p class="ch-ant-chart-label">정규장·시간외 5분봉 <small>음영은 시간외</small></p>' : ""}${graph}
-      ${last && it.code !== "ANT" ? `<p class="fine">마지막 봉 · ${sessions[last[5]] || "정규장"} · ${kstDay(last[0]).slice(5)} ${hm(last[0])} · ${chFmt(cc, last[4])} · ${esc(last[6] || "Yahoo Finance")}</p>` : ""}</article>`;
+      ${last && it.code !== "ANT" ? `<p class="fine">마지막 봉 · ${sessions[last[5]] || "정규장"} · ${kstDay(last[0]).slice(5)} ${hm(last[0])} · ${chFmt(cc, last[4])}</p>` : ""}</article>`;
   }
   // 상장 초기 종목 일봉(상장일부터 전부): 캔들 · 5일선(5개부터) · 공모가 · 현재가 · 오늘 봉 단계 표시. 채널·추세선은 그리지 않음.
   function chIpoDaily(it, cc) {
@@ -1954,7 +1954,7 @@
       const pinned = (item) => item.regular.code === pin ? 1 : 0;
       if (many) items.sort((a, b) => pinned(b) - pinned(a) || strength(b) - strength(a));
       const pinN = many && items.length && pinned(items[0]) ? 1 : 0;
-      html += `<div class="ch-sec"><p class="ch-sh">${esc(g.sector)}${many ? `<small>${pinN ? "앤트로픽 고정 · 그 뒤 " : ""}현재 세션 등락률 높은 순</small>` : ""}</p><div class="ch-grid2">`;
+      html += `<div class="ch-sec"><p class="ch-sh">${esc(g.sector)}</p><div class="ch-grid2">`;
       items.forEach((item, index) => {
         const {regular, it} = item;
         const units = g.index || CH_POINTS.has(regular.code) ? "kr_index" : g.cc;
@@ -1996,10 +1996,10 @@
   function s7IntegratedShares(record, key) {
     const value = record?.[key];
     if (!Number.isSafeInteger(value)) return "";
-    return `<b class="${cls(value)}">${value > 0 ? "+" : ""}${value.toLocaleString("ko-KR")}주</b><small class="fl-k">KRX+NXT · 한투 · ${esc(record.day.slice(5))}</small>`;
+    return `<b class="${cls(value)}">${value > 0 ? "+" : ""}${value.toLocaleString("ko-KR")}주</b><small class="fl-k">KRX+NXT · ${esc(record.day.slice(5))}</small>`;
   }
   function s7Org(r) {
-    if (s7?.open && r.est && r.est.org != null) return `${eokS(r.est.org)}<small class="fl-k">기관 장중 추정 · 한투 ${esc(r.est.round || "")}</small>`;
+    if (s7?.open && r.est && r.est.org != null) return `${eokS(r.est.org)}<small class="fl-k">기관 장중 추정 ${esc(r.est.round || "")}</small>`;
     if (s7?.open && r.est_kw && r.est_kw.org != null) return `${eokS(r.est_kw.org)}<small class="fl-k">기관 장중 추정 · 키움 ${esc(r.est_kw.hm || "")}</small>`;
     const p = r.org_public;
     if (p) return `<b class="${cls(p.org_q)}">${p.org_q > 0 ? "+" : ""}${p.org_q.toLocaleString("ko-KR")}주</b><small class="fl-k">기관 추정 ${esc(p.round)}</small>`;

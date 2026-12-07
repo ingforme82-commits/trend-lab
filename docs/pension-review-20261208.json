@@ -1,0 +1,184 @@
+{
+  "review_date_kst": "2026-12-08",
+  "status": "preparation_only",
+  "purpose": "IRP 가입 가능 여부와 앤트로픽 실제 보유 근거를 대조한 pension 업데이트 준비",
+  "scope": {
+    "production_changed": false,
+    "published": false,
+    "orders_or_notifications_sent": false,
+    "claude_contact_completed": false,
+    "source_repository": "trl-pension",
+    "public_repository": "ingforme82-commits/trl-pension-site",
+    "public_domain_from_cname": "pension.trlab.net",
+    "public_index_blob_sha": "947f19d40ff69ecdaf0b808053a98395172bda4b",
+    "public_index_generated_at": "2026-12-07T00:44:06+09:00",
+    "live_domain_response_verified": false,
+    "note": "이 체크아웃은 trend-lab-site이며 pension 원본이 아니다. 다른 작업자의 미커밋 파일은 보존했다. Git pull은 FETCH_HEAD 쓰기 권한 거부로 실패했다."
+  },
+  "conclusions": [
+    "IRP 가입 가능과 현재 앤트로픽 고비중을 동시에 공식 자료로 입증한 일반 공모펀드는 이번 조사에서 확인하지 못했다.",
+    "미확인 보유 비중은 null이며 0% 또는 미보유로 표시하지 않는다.",
+    "일반펀드와 ETF를 구분한다. ETF 편입 비중을 유사한 이름의 일반펀드에 옮기지 않는다.",
+    "과거 발표 비중과 목표 비중은 현재 보유 비중 순위에 넣지 않는다.",
+    "가입 가능 상품은 연금사업자와 회사 DC 라인업에 따라 달라진다. 특정 사용자의 계좌에서 주문 가능하다고 확정하지 않는다."
+  ],
+  "mutual_funds": [
+    {
+      "name": "삼성 글로벌액티브 적격TDF2050 증권투자신탁UH[주식혼합-재간접형]",
+      "irp_class": "Cpe(퇴직연금)",
+      "class_evidence": "confirmed",
+      "irp_limit_pct": null,
+      "irp_limit_note": "적격 TDF의 100% 한도 요건은 일반 제도 근거. 해당 UH 클래스의 판매사 한도 직접 표시 재확인 필요. H 상품 화면으로 대체하지 않는다.",
+      "anthropic_weight_pct": null,
+      "anthropic_status": "lookthrough_unverified",
+      "role": "자산배분 비교용",
+      "holdings_document_date": "2026-08-10",
+      "note": "확인한 보고서는 상장 전 자료다. 하위 펀드의 현재 보유 내역까지 대조해야 한다.",
+      "sources": [
+        "https://m.samsungfund.com/fund/product/view.do?id=K55105CK1758",
+        "https://m.samsungfund.com/upload/announce/20260810_0302002MCB00_1.pdf",
+        "https://www.samsungfund.com/upload/invest/2MCB00-A.pdf"
+      ]
+    },
+    {
+      "name": "한국투자 글로벌AI&반도체TOP10 증권자투자신탁UH(주식)",
+      "irp_class": "C-Re",
+      "class_evidence": "confirmed",
+      "irp_limit_pct": 70,
+      "irp_limit_scope": "계좌 위험자산 합산",
+      "anthropic_weight_pct": null,
+      "anthropic_status": "current_holdings_unverified",
+      "role": "글로벌 AI·반도체 비교용",
+      "note": "상품명과 투자 가능 범위만으로 ANT 직접 보유를 추정하지 않는다.",
+      "sources": [
+        "https://www.kiwoom.com/wm/fnd/fs010/fndDetailPop?salFundCd=801228",
+        "https://file.truefriend.com/updata/fund/FMIG/9/040435_9.pdf"
+      ]
+    },
+    {
+      "name": "유리 필라델피아반도체인덱스 증권자투자신탁UH[주식]",
+      "irp_class": "C-P1e",
+      "class_evidence": "confirmed",
+      "irp_limit_pct": 70,
+      "irp_limit_scope": "계좌 위험자산 합산",
+      "anthropic_weight_pct": null,
+      "anthropic_status": "current_holdings_unverified",
+      "role": "반도체지수 비교용",
+      "note": "SOX 추종 구조 자체는 ANT 고비중 근거가 아니다. 이 상품의 C-P2e는 개인연금용이다.",
+      "sources": [
+        "https://www.kiwoom.com/wm/fnd/fs010/fndDetailPop?rtpnType=rtpFnd&salFundCd=800378",
+        "https://securities.miraeasset.com/hks/hks4116/p11.do?fd_cd=KR5151450097"
+      ]
+    },
+    {
+      "name": "미래에셋 코어테크 증권자투자신탁(주식)",
+      "irp_class": "C-P2e",
+      "class_evidence": "confirmed",
+      "irp_limit_pct": 70,
+      "irp_limit_scope": "계좌 위험자산 합산",
+      "anthropic_weight_pct": null,
+      "anthropic_status": "current_holdings_unverified",
+      "role": "국내 IT 비교용",
+      "note": "글로벌코어테크EMP와 다른 상품이다. 국내 IT 중심 전략을 ANT 직접 보유로 해석하지 않는다.",
+      "sources": [
+        "https://www.kiwoom.com/wm/fnd/fs010/fndDetailPop?rtpnType=rtpFnd&salFundCd=800020",
+        "https://securities.miraeasset.com/mw/mks/mks4116/p11.do?fd_cd=KR5153450780&returnURL=%2Fmw%2Fmks%2Fmks4116%2Fr01.do"
+      ]
+    },
+    {
+      "name": "우리 미국단기채공모주 증권자투자신탁1호 H/UH",
+      "irp_class": "C-Pe(온라인 퇴직연금)",
+      "class_evidence": "confirmed_by_research_review",
+      "irp_limit_pct": null,
+      "anthropic_weight_pct": null,
+      "anthropic_status": "historical_allocation_announced_current_weight_unverified",
+      "announcement_date": "2026-11-20",
+      "role": "추가 조사 후보",
+      "note": "IPO 배정 및 일부 보유 발표. 배정 비율 비공개. 현재 잔량과 H/UH별 실제 편입 비중을 따로 확인해야 한다. 고비중으로 표시하지 않는다.",
+      "sources": [
+        "https://www.wooriam.kr/investment/fund-view/p4aIotx9E96NBTum",
+        "https://spib.wooribank.com/pib/Dream?PRD_CD=P040011101&cc=c020975%3Ac005118&isRpsYn=Y&withyou=PSTRT0139",
+        "https://www.fnnews.com/news/202611201512230373",
+        "https://www.hanwhawm.com/main/finance/fundInfo/FI181_2_spat.cmd?inewsno=2KK4ZG8N5O"
+      ]
+    }
+  ],
+  "etf_followup_candidates": [
+    {
+      "name": "HANARO 미국에이전틱AI TOP2+",
+      "ticker": "0227L0",
+      "current_anthropic_weight_pct": null,
+      "historical_weight_pct": 23.5,
+      "holdings_as_of": "2026-11-25",
+      "evidence_type": "운용사 월간자료의 과거 보유 비중",
+      "irp_evidence": "운용사 퇴직연금 표시와 판매사 라인업 확인. 이용자 사업자별 주문 가능 여부는 미확인.",
+      "sources": [
+        "https://www.hanaroetf.com/_upload/public/fund-content/mPJ1SpFe6TTaJItk/5ofk5iJ84tTT6vBu.pdf",
+        "https://www.hanaroetf.com/fund/E5B1094831A64EB6",
+        "https://m.koreainvestment.com/pension/nwEtcinfo/Notice.jsp?cmd=A_NW_33030View&num=47729&subFlag=1"
+      ]
+    },
+    {
+      "name": "TIGER 글로벌LLM액티브",
+      "ticker": "0271B0",
+      "current_anthropic_weight_pct": null,
+      "announced_target_weight_pct": 25,
+      "announcement_date": "2026-11-23",
+      "evidence_type": "출시 발표의 목표 비중; 현재 실보유 비중 아님",
+      "irp_evidence": "키움증권 출시 자료에서 퇴직연금 70% 확인. 이용자 사업자별 주문 가능 여부는 미확인.",
+      "sources": [
+        "https://www.yna.co.kr/view/AKR20261123079500008",
+        "https://bbn.kiwoom.com/rfTP810"
+      ]
+    },
+    {
+      "name": "KODEX 미국AI에이전트액티브",
+      "ticker": "0241D0",
+      "current_anthropic_weight_pct": null,
+      "announced_historical_weight_pct": 19.4,
+      "announcement_date": "2026-11-24",
+      "holdings_as_of": null,
+      "evidence_type": "운용사 발표를 전한 보도; 발표일과 보유 기준일 구분 필요",
+      "irp_evidence": "운용사 목록의 퇴직연금 표시 확인. 최신 사업자 라인업 재확인 필요.",
+      "sources": [
+        "https://www.hankyung.com/article/202611246855i",
+        "https://www.samsungfund.com/etf/main.do?now=1"
+      ]
+    }
+  ],
+  "publication_data_requirements": {
+    "required_fields": ["정확한 상품명", "일반펀드/ETF 구분", "클래스 또는 종목코드", "IRP 판매사", "가입 확인 상태", "계좌 한도와 범위", "직접/하위펀드/사업제휴 구분", "ANT 실보유 비중", "비중 산정 분모", "보유 기준일", "확인일", "총보수", "합성총보수·비용", "근거 이름", "원자료 식별정보"],
+    "unknown_policy": "미확인값은 null과 미확인 상태를 함께 보존한다. 0 또는 편입 불가로 변환하지 않는다.",
+    "ranking_policy": "최신 공식 실보유 자료, 동일한 비중 분모, IRP 가입 근거가 확인된 행만 비교한다. 보도·목표·기준일 없는 수치를 현재 순위에 넣지 않는다.",
+    "rights_policy": "출처 이름만 표시해도 재배포 권한이 자동 확보되지 않는다. 공개 이용 조건을 확인하고 허용된 범위만 공개한다. 원자료 URL은 검토 증빙이며 화면 외부링크 신설 지시가 아니다."
+  },
+  "cmo_draft": {
+    "title": "연금계좌 펀드 살펴보기",
+    "intro": "IRP 가입 가능 여부와 앤트로픽 보유 내역을 확인합니다. 펀드의 정확한 종류와 보유 기준일을 함께 확인하세요.",
+    "unknown_copy": "IRP용 클래스는 확인했습니다. 앤트로픽 보유 여부는 최신 운용자료 확인 후 표시합니다.",
+    "private_data_policy": "개인 계좌·보유액·배분 계획은 공개하지 않는다.",
+    "translation": "pension은 별도 프로젝트이며 기존 승인 화면은 한국어였다. trend-lab-site의 번역 구조를 복사하지 않고 원본 프로젝트 최신 규칙으로 적용 범위를 확인한다.",
+    "status": "unpublished_draft"
+  },
+  "cto_handoff": {
+    "source_checkout_available_here": false,
+    "do_not_edit_generated_public_html_directly": true,
+    "public_etf_state": "준비 중. 시세 출처 재배포 조건과 편입 적격 근거 확인 전 순위 미표시.",
+    "existing_ranking_policy": "현재 ETF 주 순위는 순자산 100억원, 20영업일 평균 거래대금 1억원, 상장 6개월, 평균 괴리율 1% 이하, 6개월 총수익 기준이다. ANT 구성 비교자료를 추가하기 위해 이 기준을 임의로 바꾸지 않는다.",
+    "build_commands_from_existing_handoff_not_run": ["python -m unittest discover -s tests", "python -m pension.web.build --collect"],
+    "build_output_from_existing_handoff": "site/",
+    "source_access_note": "비공개 원본 연결 조회는 404로 접근이 확인되지 않았다. 원본 구현 파일과 테스트 구조를 확인한 것으로 보고하지 않는다.",
+    "pending": [
+      "Claude가 trl-pension 원본의 최신 AGENTS와 AGENT_LOG를 확인한다.",
+      "공개본의 ETF 준비 중 표시와 출처 이용조건 미확인 상태를 확인한다.",
+      "기존 데이터·생성기 구조에 맞춰 일반펀드 자료의 추가 위치를 정한다. trend-lab-site에 pension 기능을 새로 만들지 않는다.",
+      "사용자의 IRP 사업자와 실제 퇴직연금용 클래스를 확인한다.",
+      "상장 이후 일반펀드 운용자료 및 ETF 최신 구성파일로 ANT 보유 근거를 재대조한다.",
+      "공개 이용조건·표현 검토 후 원본 테스트와 생성 검증을 완료한다.",
+      "기존 배포 절차에 따라 게시하고 공개 사이트·390px·1280px를 별도 확인한다."
+    ],
+    "agent_log_entry_prepared": "2026-12-08 Codex 확인·보완: pension은 별도 trl-pension 원본/trl-pension-site 생성물로 확인. 일반펀드 4개 IRP 클래스 대조, ANT 현재 고비중 공식 근거 미확인. 우리 미국단기채공모주 IPO 보유 발표 추가 조사 후보. 유리 C-P1e가 퇴직연금용이며 C-P2e는 개인연금용. ETF 과거·목표 비중은 현재값에서 제외. 자료 docs/pension-review-20261208.json. 게시·주문·알림 실행 없음.",
+    "agent_log_written": false,
+    "agent_log_note": "지정된 비공개 market-site/docs/AGENT_LOG.md는 현재 쓰기 허용 경로 밖이므로 인계 문장만 준비했다."
+  }
+}
