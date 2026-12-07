@@ -77,6 +77,8 @@
 | 서버 자동 업데이트 | Oracle systemd `trl-autopull.timer`(5분) | root 소유 고정 사본 `/usr/local/lib/trl-autopull/autopull.sh`(원본 `scripts/oracle_autopull.sh`, 설치 `scripts/oracle_autopull_install.sh` — 저장소 push 로는 안 바뀜, 11/22 보안) — ff-only pull, 실시간 코드 바뀌면 서비스 재시작(sudo 는 이 한 줄만) |
 | NH 모의매매(한국·미국) | **LG PC** 예약 작업 | market-site `feature/trader-nh-mock` trader/ |
 | KB 조회 | **PC만** | KB가 해외 IP 차단(KB 공지) — Oracle 불가 |
+| 아시아 시세 `asia-quotes.json`(가권·니케이·일본/대만 종목, 5분) | **Oracle** 사용자 타이머 `trl-asia-quotes` (12/7~) | PC 예약 작업 `TRL_Asia_Quotes` 는 꺼 둠(중복 게시 방지, Oracle 장애 때만 켬) |
+| CIO 일일 판단(06:30 화~토·08:20·12:15·15:52·20:07·21:50) | **Oracle** 사용자 타이머 `trl-cio-daily@HHMM` (12/7~) | 규칙 기반(5일선·채널·외국인 수급) → 비공개 trl-company `reports/daily/cio-날짜.md`. 원본 trl-company `tools/cio_daily.py` |
 
 서버 처음 설치·다시 설치: `bash scripts/oracle_rt_setup.sh`(cloudflared·서비스 3개). 저장소 경로 `~/projects/trend-lab-site`, `~/projects/market-site`.
 서버 관리(sudo) 작업은 **관리 사용자**로 접속해서(실행 사용자 `ubuntu` 는 `scripts/oracle_harden.sh --apply` 뒤 재시작 한 줄만 sudo). 권한 점검 `sudo bash scripts/oracle_harden.sh --check --user ubuntu`, 되돌리기 `--rollback`. 서버가 받은 커밋은 공개 `live` 브랜치 news.json `runtime.source_revision`(속보 매분 갱신)으로 확인 — push 뒤 10분 안에 바뀌지 않으면 autopull 점검. 서버 주소·사용자는 공개 저장소에 적지 않음(비공개 trl-company `infra/servers.md`).
@@ -370,3 +372,10 @@
 ### 텔레그램 주요 이슈
 - Oracle 속보 갱신에서 당일(KST) 수집한 텔레그램을 주제별로 평가하고 `brief.telegram_market`에 최대 4건을 발행한다. 주제와 보도 내용이 함께 맞는 당일 기사·속보, 원출처, 관련 시세의 기록 시각을 표시한다.
 - 같은 원출처의 재전재는 중복 근거로 표시하지 않는다. 변곡점은 해당 변곡점에 실제로 연결된 뉴스와 제목·시각이 모두 일치할 때만 표시한다. 사이트의 시장 브리핑 상단에서 확인한다.
+
+## 2026-12-07 미국 시간외·아시아 시세 (Claude CTO)
+- 증상: 월요일 낮(일 21:00 ET~ 오버나이트) 미국 시간외가 전부 금요일 체결 ⚠stale. 원인: NH 주간거래(cls 3)의 `trade_date` 는 **직전 정규장 날짜** — 주말을 건넌 세션엔 금요일 날짜 + 일요일 밤 시각(20261204+234458 = 실제 12/6 23:44 ET)이라 `us_session.nh_time` 이 이틀 전 체결로 계산.
+- 수정(799fa8ea5): 지금 오버나이트이고 cls 3 일 때만 날짜를 앞으로 옮겨 같은 거래일 세션 안 시각으로 맞춤(주말·휴장 지난 체결 보호 유지). NH·야후가 오버나이트 시간에 지난 체결이면 나스닥 공식 시세(`extended.nasdaq_quote`, primaryData)로 대신. 테스트 `test_us_ext_1207.py`·`test_extended.py`.
+- 남은 것: SOXL·KORU 는 NH 주간거래에 없음 → 나스닥 대체가 Oracle 에서 실제로 채우는지 관측 필요(PC 에서는 나스닥 API 403). `test_growth_photos.py` 2건은 수정 전부터 이 PC 에서 실패(환경 문제 추정).
+- 아시아: PC `~/trend-lab` 이 267커밋 뒤처져 일본 종목이 11/27 값에 멈춰 있었음 → 최신화(로컬 수정본은 PC 로컬 브랜치 `backup/edy-wip-20261207`), 게시는 Oracle 로 옮김.
+
