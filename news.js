@@ -10,15 +10,18 @@
   const CARDS = [
     { code: "NQ", k: "xyz:XYZ100", n: "나스닥100", d: 0 },
     { code: "SP", k: "xyz:SP500", n: "S&P500", d: 1 },
-    { code: "US10Y", k: "srv:US10Y", n: "미 10년물 금리", d: 3, suf: "%", bp: true },
     { code: "WTI", k: "xyz:CL", n: "WTI 무기한", d: 2, u: "$" },
     { code: "VIX", k: "srv:VIX", n: "VIX 공포지수", d: 2 },
-    { code: "DXY", k: "srv:DXY", n: "달러인덱스", d: 2 },
     { code: "USDKRW", k: "srv:USDKRW", n: "원/달러", d: 1 },
     { code: "K200", k: "xyz:KR200", n: "코스피200", d: 2 },
     { code: "KOSDAQ", k: "srv:KOSDAQ", n: "코스닥", d: 2 },
+    // 12/7 운영자: 금리·달러 묶음은 끝에 나란히 — 2년·10년·30년·달러인덱스·연준 기준금리
     { code: "US2Y", k: "srv:US2Y", n: "미 2년물 금리", d: 3, suf: "%", bp: true, rate: "2Y" },
+    { code: "US10Y", k: "srv:US10Y", n: "미 10년물 금리", d: 3, suf: "%", bp: true },
     { code: "US30Y", k: "srv:US30Y", n: "미 30년물 금리", d: 3, suf: "%", bp: true, rate: "30Y" },
+    { code: "DXY", k: "srv:DXY", n: "달러인덱스", d: 2 },
+    { code: "FED", n: "미 연준 기준금리", fed: true },
+    { code: "BOK", n: "한국은행 기준금리", bok: true },   // 12/7 운영자 "연준 다음에 같이": ECOS 공식 확정치(official.bok.base, 월별)   // 12/7 운영자: 뉴욕 연준 EFFR·목표 범위(official.fed) — FOMC 때만 바뀌는 계단 값이라 차트 없음
   ];
   const MORE_CARDS = [
     { code: "GOLD", k: "xyz:GOLD", n: "금 무기한", d: 1, u: "$" },
@@ -414,6 +417,26 @@
   function drawCharts() {
     const card = (s) => {
       if (s.link) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="nc-f"><a href="${s.link}">${s.source} 원자료 보기</a></p></div>`;
+      if (s.bok) {
+        const b = brief?.official?.bok?.base, ym = String(b?.date || "").replace(/^(\d{4})(\d{2})$/, "$1-$2");
+        if (!b || !(b.v > 0)) return `<div class="nc"><p class="nc-n">🏛 ${s.n}</p><p class="fine">한국은행 공식 자료 대기</p></div>`;
+        const bp = Math.round((b.chg || 0) * 100), move = bp > 0 ? `인상 +${bp}bp` : bp < 0 ? `인하 ${bp}bp` : "동결";
+        const fed = brief?.official?.fed, gap = fed?.hi > 0 ? Math.round((b.v - fed.hi) * 100) : null;
+        return `<div class="nc"><div class="nc-h"><span class="nc-n">🏛 ${s.n}</span><span class="nc-v">${b.v.toFixed(2)}%</span></div>
+          <p class="fine">${esc(ym)} 기준 · 전월 대비 <b class="${cls(bp)}">${move}</b></p>
+          ${gap != null ? `<p class="fine">연준 목표 상단과 차이 ${gap > 0 ? "+" : ""}${gap}bp</p>` : ""}
+          <p class="nc-f">한국은행 ECOS 공식 확정치</p></div>`;
+      }
+      if (s.fed) {
+        const f = brief?.official?.fed, md = (d) => String(d || "").slice(5).replace("-", "/");
+        if (!f || !(f.hi > 0)) return `<div class="nc"><p class="nc-n">🏛 ${s.n}</p><p class="fine">연준 공식 자료 대기</p></div>`;
+        const move = f.bp > 0 ? `인상 +${f.bp}bp` : f.bp < 0 ? `인하 ${f.bp}bp` : "";
+        return `<div class="nc"><div class="nc-h"><span class="nc-n">🏛 ${s.n}</span><span class="nc-v">${f.lo.toFixed(2)}~${f.hi.toFixed(2)}%</span></div>
+          <p class="fine">실효금리(EFFR) ${f.effr.toFixed(2)}% · ${md(f.date)} 기준</p>
+          ${f.changed ? `<p class="fine">마지막 변경 <b class="${cls(f.bp)}">${move}</b> · ${md(f.changed)} 적용</p>` : ""}
+          ${f.next_fomc ? `<p class="fine">다음 FOMC 결정 ${md(f.next_fomc.slice(0, 10))} ${f.next_fomc.slice(11)} KST</p>` : ""}
+          <p class="nc-f">${esc(f.src || "뉴욕 연준")} · 연준 공식</p></div>`;
+      }
       const c = rowsOf(s.k);
       const title = s.n;
       const rate = s.rate ? window.trlUst?.[s.rate] : null;

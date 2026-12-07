@@ -19,7 +19,11 @@ from pathlib import Path
 
 CACHE = Path(__file__).resolve().parent / "official_cache.json"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-TTL = {"ust": 3 * 3600, "eia": 3 * 3600, "bls": 12 * 3600, "bok": 3 * 3600}
+TTL = {"ust": 3 * 3600, "eia": 3 * 3600, "bls": 12 * 3600, "bok": 3 * 3600, "fed": 3 * 3600}
+# 12/7 운영자 "연준 기준금리도 속보 지수에": 뉴욕 연준 공식 API(키 없음) — 실효 연방기금금리(EFFR)와 그날 목표 범위
+FED_URL = "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/400.json"
+# FOMC 결정일(둘째 날, 미 동부 14:00 발표). 출처: 연준 FOMC 일정 · 2027년은 11/12/2026 수정 발표분
+FOMC_DECISIONS = ["2026-12-09", "2027-01-27", "2027-03-17"]
 BLS = {"CUUR0000SA0": "CPI", "CUUR0000SA0L1E": "근원 CPI", "WPUFD4": "PPI(최종 수요)", "CES0000000001": "비농업 고용", "LNS14000000": "실업률"}
 EIA_ROWS = {"Commercial (Excluding SPR)": "상업용 원유", "Strategic Petroleum Reserve (SPR)": "전략비축유(SPR)",
             "Total Motor Gasoline": "휘발유", "Distillate Fuel Oil": "정제유(디젤 등)"}
@@ -31,6 +35,32 @@ def _get(url: str, data: bytes | None = None, headers: dict | None = None, timeo
 
 
 # ── 순수 파싱(tests/test_official.py) ──
+def parse_fed(j: dict, today: str | None = None) -> dict | None:
+    """뉴욕 연준 EFFR 응답 → 목표 범위·실효금리·마지막 변경(날짜·폭)·다음 FOMC 결정(한국 시각). 수치·날짜만."""
+    from datetime import date as _date
+    from zoneinfo import ZoneInfo
+    rows = sorted((r for r in (j or {}).get("refRates") or [] if r.get("targetRateTo") is not None),
+                  key=lambda r: r["effectiveDate"])
+    if not rows:
+        return None
+    last = rows[-1]
+    lo, hi = float(last["targetRateFrom"]), float(last["targetRateTo"])
+    changed, prev = None, None
+    for a, b in zip(rows, rows[1:]):
+        if (a["targetRateFrom"], a["targetRateTo"]) != (b["targetRateFrom"], b["targetRateTo"]):
+            changed, prev = b["effectiveDate"], (float(a["targetRateFrom"]), float(a["targetRateTo"]))
+    out = {"date": last["effectiveDate"], "effr": float(last["percentRate"]), "lo": lo, "hi": hi, "src": "뉴욕 연준(EFFR)"}
+    if changed:
+        out.update(changed=changed, prev_lo=prev[0], prev_hi=prev[1], bp=round((hi - prev[1]) * 100))
+    today = today or _date.today().isoformat()
+    nxt = next((d for d in FOMC_DECISIONS if d >= today), None)
+    if nxt:
+        t = datetime.fromisoformat(nxt + "T14:00").replace(tzinfo=ZoneInfo("America/New_York")).astimezone(ZoneInfo("Asia/Seoul"))
+        out["next_fomc"] = t.strftime("%Y-%m-%d %H:%M")
+    return out
+
+
+
 def parse_treasury(text: str) -> dict | None:
     rows = list(csv.DictReader(io.StringIO(text)))
     if len(rows) < 2:
@@ -129,11 +159,18 @@ def build() -> dict:
                 c["bok"] = {"t": now, "v": v}
         except Exception:  # noqa: BLE001
             pass
+    if not fresh("fed"):
+        try:
+            v = parse_fed(json.loads(_get(FED_URL)))
+            if v:
+                c["fed"] = {"t": now, "v": v}
+        except Exception:  # noqa: BLE001
+            pass
     try:
         CACHE.write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")
     except OSError:
         pass
-    return {k: c[k]["v"] for k in ("ust", "eia", "bls", "bok") if c.get(k)}
+    return {k: c[k]["v"] for k in ("ust", "eia", "bls", "bok", "fed") if c.get(k)}
 
 
 if __name__ == "__main__":

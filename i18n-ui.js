@@ -3346,6 +3346,127 @@ window.TRL_UI = {
 "id": "vs harga penyelesaian futures sebelumnya · bukan indeks · hanya tampilan",
 "ar": "مقابل تسوية العقود الآجلة السابقة · ليس المؤشر · للعرض فقط"
 },
+"미 연준 기준금리": {
+"en": "Fed funds target rate",
+"ja": "FRB政策金利",
+"zh-hans": "美联储基准利率",
+"zh-hant": "美聯儲基準利率",
+"fr": "Taux directeur de la Fed",
+"de": "Fed-Leitzins",
+"vi": "Lãi suất cơ bản Fed",
+"id": "Suku bunga acuan The Fed",
+"ar": "سعر فائدة الفيدرالي"
+},
+"연준 공식 자료 대기": {
+"en": "Waiting for official Fed data",
+"ja": "FRB公式データ待ち",
+"zh-hans": "等待美联储官方数据",
+"zh-hant": "等待美聯儲官方數據",
+"fr": "En attente des données officielles de la Fed",
+"de": "Warte auf offizielle Fed-Daten",
+"vi": "Đang chờ dữ liệu chính thức của Fed",
+"id": "Menunggu data resmi The Fed",
+"ar": "في انتظار بيانات الفيدرالي الرسمية"
+},
+"연준 공식": {
+"en": "Fed official",
+"ja": "FRB公式",
+"zh-hans": "美联储官方",
+"zh-hant": "美聯儲官方",
+"fr": "Fed officiel",
+"de": "Fed offiziell",
+"vi": "Fed chính thức",
+"id": "Resmi The Fed",
+"ar": "الفيدرالي الرسمي"
+},
+"마지막 변경": {
+"en": "Last change",
+"ja": "前回変更",
+"zh-hans": "上次调整",
+"zh-hant": "上次調整",
+"fr": "Dernier changement",
+"de": "Letzte Änderung",
+"vi": "Thay đổi gần nhất",
+"id": "Perubahan terakhir",
+"ar": "آخر تغيير"
+},
+"다음 FOMC 결정": {
+"en": "Next FOMC decision",
+"ja": "次回FOMC決定",
+"zh-hans": "下次FOMC决议",
+"zh-hant": "下次FOMC決議",
+"fr": "Prochaine décision du FOMC",
+"de": "Nächster FOMC-Beschluss",
+"vi": "Quyết định FOMC tiếp theo",
+"id": "Keputusan FOMC berikutnya",
+"ar": "قرار اللجنة الفيدرالية التالي"
+},
+"한국은행 기준금리": {
+"en": "Bank of Korea base rate",
+"ja": "韓国銀行基準金利",
+"zh-hans": "韩国央行基准利率",
+"zh-hant": "韓國央行基準利率",
+"fr": "Taux directeur de la Banque de Corée",
+"de": "Leitzins der Bank of Korea",
+"vi": "Lãi suất cơ bản Ngân hàng Hàn Quốc",
+"id": "Suku bunga acuan Bank of Korea",
+"ar": "سعر الفائدة الأساسي لبنك كوريا"
+},
+"한국은행 공식 자료 대기": {
+"en": "Waiting for official BOK data",
+"ja": "韓国銀行公式データ待ち",
+"zh-hans": "等待韩国央行官方数据",
+"zh-hant": "等待韓國央行官方數據",
+"fr": "En attente des données officielles de la BoK",
+"de": "Warte auf offizielle BOK-Daten",
+"vi": "Đang chờ dữ liệu chính thức của BOK",
+"id": "Menunggu data resmi BOK",
+"ar": "في انتظار بيانات بنك كوريا الرسمية"
+},
+"한국은행 ECOS 공식 확정치": {
+"en": "Bank of Korea ECOS official figure",
+"ja": "韓国銀行ECOS公式確定値",
+"zh-hans": "韩国央行ECOS官方确定值",
+"zh-hant": "韓國央行ECOS官方確定值",
+"fr": "Chiffre officiel ECOS de la BoK",
+"de": "Offizieller ECOS-Wert der BOK",
+"vi": "Số liệu chính thức ECOS của BOK",
+"id": "Angka resmi ECOS BOK",
+"ar": "رقم ECOS الرسمي لبنك كوريا"
+},
+"한국은행 기준금리 추이": {
+"en": "BOK base rate history",
+"ja": "韓国銀行基準金利の推移",
+"zh-hans": "韩国央行基准利率走势",
+"zh-hant": "韓國央行基準利率走勢",
+"fr": "Historique du taux de la BoK",
+"de": "Verlauf des BOK-Leitzinses",
+"vi": "Diễn biến lãi suất cơ bản BOK",
+"id": "Riwayat suku bunga acuan BOK",
+"ar": "تاريخ سعر الفائدة لبنك كوريا"
+},
+"전월 대비": {
+"en": "vs prior month",
+"ja": "前月比",
+"zh-hans": "较上月",
+"zh-hant": "較上月",
+"fr": "vs mois précédent",
+"de": "ggü. Vormonat",
+"vi": "so với tháng trước",
+"id": "vs bulan sebelumnya",
+"ar": "مقارنة بالشهر السابق"
+},
+"연준 목표 상단과 차이": {
+"en": "Gap vs Fed target upper bound",
+"ja": "FRB誘導目標上限との差",
+"zh-hans": "与美联储目标上限之差",
+"zh-hant": "與美聯儲目標上限之差",
+"fr": "Écart avec la borne haute de la Fed",
+"de": "Abstand zur Fed-Obergrenze",
+"vi": "Chênh lệch với cận trên mục tiêu Fed",
+"id": "Selisih dengan batas atas target The Fed",
+"ar": "الفارق مع الحد الأعلى لهدف الفيدرالي"
+},
 "미국 지수": {
 "en": "US indices",
 "ja": "米国株価指数",
