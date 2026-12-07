@@ -33,12 +33,51 @@ import visitor_stats  # noqa: E402
 import fast_feed  # noqa: E402
 import ui_translate  # noqa: E402
 import daily_q  # noqa: E402
+import extended  # noqa: E402
+import us_session  # noqa: E402
 import pick_stats  # noqa: E402
 
 RT = keystore.state_dir() / "rt.json"
 URL_FILE = keystore.state_dir() / "rt_url.txt"
 PORT = 8787
 VISITORS = keystore.state_dir() / 'visitors.sqlite3'
+
+USQ_TTL = 25
+USQ_MAX = 4
+_usq_lock = threading.Lock()
+_usq_cache: dict[str, tuple[float, dict | None]] = {}
+
+
+def us_quotes(codes_raw: str) -> dict:
+    """종목 검색용 미국 현재가. 최대 4종목, 25초 서버 캐시로 외부 시세 호출을 제한한다."""
+    codes = []
+    for raw in str(codes_raw or "").split(","):
+        c = daily_q.valid(raw)
+        if c and daily_q.US.match(c) and c not in codes:
+            codes.append(c)
+        if len(codes) >= USQ_MAX:
+            break
+    now = time.time()
+    out: dict[str, dict] = {}
+    for code in codes:
+        with _usq_lock:
+            hit = _usq_cache.get(code)
+        if hit and now - hit[0] < USQ_TTL:
+            q = hit[1]
+        else:
+            try:
+                q = extended.market_quote(code)
+            except Exception:
+                q = None
+            with _usq_lock:
+                _usq_cache[code] = (now, q)
+                if len(_usq_cache) > 500:
+                    for old, _ in sorted(_usq_cache.items(), key=lambda x: x[1][0])[:100]:
+                        _usq_cache.pop(old, None)
+        if q:
+            out[code] = q
+    return {"us": us_session.now_state(now), "q": out}
+
 
 
 class H(BaseHTTPRequestHandler):
@@ -158,6 +197,22 @@ class H(BaseHTTPRequestHandler):
             body = json.dumps(out, ensure_ascii=False).encode('utf-8')
             self.send_response(200)
             self._tr_headers(origin, 'private, max-age=30')
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if self.path.split('?')[0] == '/usq':                # 12/7 미국 23/5: 내 종목·검색 현재 세션 가격
+            origin = self.headers.get('Origin')
+            if origin not in visitor_stats.ORIGINS:
+                self.send_error(403)
+                return
+            codes = parse_qs(urlsplit(self.path).query).get('codes', [''])[0]
+            try:
+                out = us_quotes(codes)
+            except Exception:
+                out = {'us': us_session.now_state(), 'q': {}}
+            body = json.dumps(out, ensure_ascii=False).encode('utf-8')
+            self.send_response(200)
+            self._tr_headers(origin, 'private, max-age=20')
             self.end_headers()
             self.wfile.write(body)
             return
