@@ -61,14 +61,14 @@ def merge(fh: dict, yh: dict | None, today: str | None = None) -> dict:
     d = fh["date"]
     today = today or date.today().isoformat()
     if yh and yh.get("dates") and max(yh["dates"]) < min(d, today):
-        return {"date": d, "check": "1곳(Finnhub) · 야후는 지난 분기 날짜"}
+        return {"date": d, "check": "확인 1곳 · 다른 쪽은 지난 분기 날짜"}
     if not yh or not yh.get("dates"):
-        return {"date": d, "check": "1곳(Finnhub)"}
+        return {"date": d, "check": "확인 1곳"}
     if d in yh["dates"]:
         return {"date": d, "check": "확정" if not yh["est"] else "두 곳 일치(회사 미확정)"}
     if not yh["est"]:
-        return {"date": yh["dates"][0], "check": f"출처 다름 — 회사 확정 {yh['dates'][0]} · Finnhub {d}"}
-    return {"date": d, "check": f"추정 — Finnhub {d} · 야후 {yh['dates'][0]}"}
+        return {"date": yh["dates"][0], "check": f"날짜 엇갈림 — 회사 확정 {yh['dates'][0]} · 집계 {d}"}
+    return {"date": d, "check": f"추정 — {d} · {yh['dates'][0]}"}
 
 
 def surprise(act, est):
@@ -123,7 +123,7 @@ def build(days: int = 35, back: int = 2) -> dict:
     rank = {"장전": 0, "장중": 1, "장마감 뒤": 2}
     items.sort(key=lambda x: (x["date"], rank.get(x["hour"], 3), x["sym"]))
     return {"updated": datetime.now().strftime("%Y-%m-%d %H:%M"), "range": [d1, d2],
-            "note": "일정: Finnhub·야후 교차 확인 · 예상치: Finnhub 컨센서스(출처마다 다를 수 있음) · 한국 시각은 미국 겨울 시간 기준",
+            "note": "일정: 두 곳 교차 확인 · 예상치: 시장 컨센서스(집계마다 다를 수 있음) · 한국 시각은 미국 겨울 시간 기준",
             "items": items}
 
 
