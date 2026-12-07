@@ -1442,6 +1442,7 @@ def build(now: datetime | None = None) -> dict:
             if len(chan_items) > 1 and g["cc"] != "kr_index":
                 grp["sector_view"] = sector_view(chan_items)
             groups.append(grp)
+    attach_fut_ref(groups, now)
     attach_leveraged(groups, c.get("leveraged") or {}, {code for g in c["groups"] if g.get("inverse") for code, _ in g["items"]})
     try:                                                    # 12/1 운영자 'CIO 정한대로': 국내 장중 음봉 → 표시 단계 −1·그날 단계 매수 멈춤(intraday·stage_eff)
         import intraday_dn
@@ -1463,6 +1464,18 @@ def build(now: datetime | None = None) -> dict:
     at = log.get("at") if log.get("fp") == fp and log.get("at") else int(now.timestamp() * 1000)   # 내용이 같으면 시각도 그대로(주말에 매분 올리지 않게)
     _save(LOG, {"contact_policy": contact_policy, "last": prev, "events": hist, "fp": fp, "at": at, "signals": signals, "watch_signals": watch_signals, "resists": resists})
     return {"at": at, **body, "errs": ERRS[:20]}
+
+
+def attach_fut_ref(groups: list[dict], now: datetime) -> None:
+    """12/7 운영자 "미국 추세 지수들 실시간 안 뜬다": S&P500·나스닥 지수는 정규장 밖 거래가 없어 직전 종가에 멈춰 보인다
+    → 대응 CME 선물(23시간) 현재가를 표시용(fut_ref)으로 붙인다. 채널·5일선·state 판정에는 쓰지 않는다."""
+    by_code = {it["code"]: it for g in groups for it in g["items"]}
+    for idx, fut, fut_name in (("^GSPC", "ES=F", "S&P500 선물"), ("^IXIC", "NQ=F", "나스닥100 선물")):
+        i, f = by_code.get(idx), by_code.get(fut)
+        if i and f and (f.get("px") or 0) > 0 and isinstance(f.get("chg"), (int, float)) and f["chg"] > -100:
+            i["fut_ref"] = {"code": fut, "name": fut_name, "px": f["px"], "chg": f["chg"],
+                            "base": round(f["px"] / (1 + f["chg"] / 100), 2), "day": f.get("day"), "live": bool(f.get("live")),
+                            "at": int(now.timestamp() * 1000) if f.get("live") else None, "reference_only": True}
 
 
 def attach_leveraged(groups: list[dict], cfg: dict, inverse: set | None = None) -> None:

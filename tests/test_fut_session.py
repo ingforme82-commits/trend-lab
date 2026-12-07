@@ -53,3 +53,18 @@ class UsIndexConfig(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IndexFutRef(unittest.TestCase):
+    """12/7: 지수 카드에 대응 선물 현재가(표시용) — 판정 값(px·state)은 그대로."""
+
+    def test_attach(self):
+        groups = [{"items": [{"code": "^GSPC", "px": 7297.07, "state": "상단 근접"}, {"code": "^IXIC", "px": 24186.78}]},
+                  {"items": [{"code": "ES=F", "px": 7274.75, "chg": -0.41, "day": "12/07", "live": True},
+                             {"code": "NQ=F", "px": 26718.75, "chg": -0.81, "day": "12/07", "live": False}]}]
+        chan.attach_fut_ref(groups, ny(2026, 12, 7, 1, 30))
+        sp, nq = groups[0]["items"]
+        self.assertEqual((sp["fut_ref"]["code"], sp["fut_ref"]["chg"], sp["fut_ref"]["live"]), ("ES=F", -0.41, True))
+        self.assertEqual((sp["px"], sp["state"]), (7297.07, "상단 근접"))
+        self.assertAlmostEqual(sp["fut_ref"]["base"], 7304.70, places=1)
+        self.assertIsNone(nq["fut_ref"]["at"])                       # 선물이 진행 중 아니면 시각 없음(마지막 값)

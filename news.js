@@ -1435,15 +1435,21 @@
     if (!close || !(close[4] > 0)) return { cells: "", notes: "" };
     if (cc === "us") {
       // 11/28 운영자 "조기 마감 종가 위주": 정규장 마감 뒤 머리 등락 = 정규장 종가 등락, 애프터마켓은 오른쪽 칸
-      const af = regular.after, d = regular.display, on = regular.overnight;
+      const af = regular.after, d = regular.display, on = regular.overnight, fr = regular.fut_ref;
+      const cu = CH_POINTS.has(regular.code) ? "kr_index" : cc;   // 12/7: 지수는 pt
       // 12/1 dev-20261201-1300: 오버나이트(거래소)·주간거래(증권사) 진행 중이면 오른쪽 칸에 먼저 — 정규장 종가 대비, 판정(채널·5일선)에는 안 씀
       const side = on && on.px > 0 && (on.regular_close || on.base) > 0 ? ext(usSess(on), on.px, on.at, on.regular_close || on.base, `정규장 종가 대비${usVol(on)} · 표시만`)
         : af && af.px > 0 && af.base > 0 ? ext(af.live ? "애프터마켓" : "애프터마켓 마지막 체결", af.px, af.at, af.base, "정규장 종가 대비")
         : d && d.session && d.session !== "정규장" && d.px > 0 ? ext(d.session === "프리마켓" && !usPremarketLive(d.checked_at || d.source_at, Date.now()) ? "프리마켓 마지막 체결" : d.session, d.px, d.source_at, close[4], "정규장 종가 대비")
-        : regular.live ? none("시간외", "정규장 진행 중") : none("시간외", "거래 없음");
+        : regular.live ? none("시간외", "정규장 진행 중")
+        // 12/7 운영자 "미국 지수 실시간": 지수는 시간외 거래가 없어 대응 CME 선물 현재가를 표시만(판정엔 안 씀)
+        : fr && fr.px > 0 && Number.isFinite(fr.chg) ? cell("cx-ext", esc(fr.name) + (fr.live ? " 실시간" : " 마지막"),
+            `<span class="cx-quote"><span class="${kc(fr.chg)}">${chFmt("kr_index", fr.px)}</span><span class="cx-pct ${kc(fr.chg)}">${sgn(fr.chg)}</span></span>`,
+            `선물 전일 정산가 대비 · 지수 아님 · 표시만${fr.at > 0 ? ` · ⏱ ${when(fr.at)}` : ""}`)
+        : none("시간외", "거래 없음");
       // 11/28 운영자 "중복 표시 수정": 마감 뒤에는 정규장 종가·등락이 아래 큰 줄에 있으므로 왼쪽 칸은 등락 기준인 전일 정규장 종가
       const pv = regular.live ? close : rows[n - 2], pvPx = it.base > 0 ? it.base : pv?.[4];
-      return { cells: row([pvPx > 0 ? cell("cx-cls", "전일 정규장 종가", chFmt(cc, pvPx), esc(it.base_day || pv?.[0] || "")) : "", side]), notes: "" };
+      return { cells: row([pvPx > 0 ? cell("cx-cls", "전일 정규장 종가", chFmt(cu, pvPx), esc(it.base_day || pv?.[0] || "")) : "", side]), notes: "" };
     }
     const prev = regular.live ? null : rows[n - 2];
     const second = regular.live ? cell("cx-live", "장중", `<span class="${kc(regular.px / close[4] - 1)}">${chFmt(cc, regular.px)}</span>`, `${sgn((regular.px / close[4] - 1) * 100)} 전일 종가 대비`)

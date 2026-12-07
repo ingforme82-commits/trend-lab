@@ -3335,6 +3335,17 @@ window.TRL_UI = {
 "id": "Euro Stoxx 50",
 "ar": "يورو ستوكس 50"
 },
+"선물 전일 정산가 대비 · 지수 아님 · 표시만": {
+"en": "vs prior futures settle · not the index · display only",
+"ja": "先物前日清算値比 · 指数ではない · 表示のみ",
+"zh-hans": "较期货前一日结算价 · 非指数 · 仅显示",
+"zh-hant": "較期貨前一日結算價 · 非指數 · 僅顯示",
+"fr": "vs règlement à terme précédent · pas l'indice · affichage seul",
+"de": "ggü. Vortages-Settlement Future · nicht der Index · nur Anzeige",
+"vi": "so với giá thanh toán hợp đồng tương lai hôm trước · không phải chỉ số · chỉ hiển thị",
+"id": "vs harga penyelesaian futures sebelumnya · bukan indeks · hanya tampilan",
+"ar": "مقابل تسوية العقود الآجلة السابقة · ليس المؤشر · للعرض فقط"
+},
 "미국 지수": {
 "en": "US indices",
 "ja": "米国株価指数",
