@@ -9,24 +9,58 @@
 "zh-hans": "南方东英恒生科技每日 {0}x 杠杆 (港元) 每日/下跌通道/{1}前线",
 "zh-hant": "南方東英恒生科技每日 {0}x 槓桿 (港元) 每日/下跌通道/{1}前線"
 },
-"{0} KST · {1}분 지연": {
-"de": "{0} KST · {1} Minuten Verzögerung",
-"en": "{0} KST · {1} minute delay",
-"fr": "{0} KST · {1} minute de retard",
-"id": "{0} KST · penundaan {1} menit",
-"ja": "{0} KST・{1}分遅延",
-"vi": "{0} KST · {1} phút trễ",
-"zh-hans": "{0} KST · {1} 分钟延迟",
-"zh-hant": "{0} KST · {1} 分鐘延遲"
+"S&P{0} 선물 실시간": {
+"de": "S&P{0} Futures in Echtzeit",
+"en": "S&P{0} Futures Real Time",
+"fr": "S&P{0} Contrats à terme en temps réel",
+"ja": "S&P{0} ギフトリアルタイム",
+"vi": "S&P{0} Hợp đồng tương lai theo thời gian thực",
+"zh-hans": "标准普尔{0}实时期货",
+"zh-hant": "標準普爾{0}實時期貨"
 },
-"코스피 {0} (-{1}%) · 코스닥 {2} (-{3}%) · 삼성전자 -{4}% · SK하이닉스 -{5}% · 미국 정규장 마감 S&P{6} -{7}% · 나스닥{8} -{9}% · SOXL 오버나이트(나스닥) ${10} (-{11}% · {12} 한국 시간 조회) · KORU 오버나이트(나스닥) ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 한경연 \"한은, 한두차례 더 금리 인상할 듯…소비에는 제약\" · 연합인포맥스": {
-"ar": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} استعلام عن الوقت الكوري) · KORU بين عشية وضحاها (ناسداك) ${13} (-{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (+{17}%) · برنت ${18} (+{19}%) · الأخبار العاجلة لكوريا الاقتصادية اليومية \"من المرجح أن يرفع بنك كوريا أسعار الفائدة مرة أو مرتين أخريين... الاستهلاك محدود\" · يونهاب إنفوماكس",
-"de": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · regulärer Handelsschluss in den USA S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} Koreanische Zeitabfrage) · KORU Overnight (NASDAQ) {13} $ (-{14} % · {15} Koreanische Zeit anzeigen) · WTI {16} $ (+{17} %) · Brent {18} $ (+{19} %) · Aktuelle Nachrichten Korea Economic Daily „Die Bank of Korea wird die Zinssätze wahrscheinlich noch ein oder zwei Mal erhöhen … der Konsum ist begrenzt“ · Yonhap Infomax",
-"en": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · US regular trading close S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} Korean time inquiry) · KORU Overnight (NASDAQ) ${13} (-{14}% · {15} View Korean time) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News Korea Economic Daily “The Bank of Korea is likely to raise interest rates one or two more times…consumption is limited” · Yonhap Infomax",
-"fr": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Clôture régulière aux États-Unis S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Overnight (NASDAQ) {10} $ (-{11}% · {12} Enquête à l'heure coréenne) · KORU Overnight (NASDAQ) {13} $ (-{14}% · {15} Afficher l'heure coréenne) · WTI {16} $ (+{17}%) · Brent ${18} (+{19}%) · Dernières nouvelles Korea Economic Daily « La Banque de Corée est susceptible d'augmenter les taux d'intérêt une ou deux fois de plus… la consommation est limitée » · Yonhap Infomax",
-"id": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Penutupan perdagangan reguler AS S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} penyelidikan waktu Korea) · KORU Overnight (NASDAQ) ${13} (-{14}% · {15} Lihat waktu Korea) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News Korea Economic Daily “Bank of Korea kemungkinan akan menaikkan suku bunga satu atau dua kali lagi…konsumsi terbatas” · Yonhap Infomax",
-"vi": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng cửa S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Qua đêm (NASDAQ) ${10} (-{11}% · {12} Truy vấn theo giờ Hàn Quốc) · KORU qua đêm (NASDAQ) ${13} (-{14}% · {15} Xem giờ Hàn Quốc) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng Nhật báo kinh tế Hàn Quốc “Ngân hàng Hàn Quốc có thể sẽ tăng lãi suất một hoặc hai lần nữa…tiêu dùng bị hạn chế” · Yonhap Infomax",
-"zh-hans": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · 三星电子 -{4}% · SK Hynix -{5}% · 美国常规交易收盘价 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL 隔夜 (纳斯达克) ${10} (-{11}% · {12} 韩国时间查询) · KORU 隔夜(纳斯达克) ${13} (-{14}% · {15} 查看韩国时间) · WTI ${16} (+{17}%) · 布伦特原油 ${18} (+{19}%) · 韩国经济日报突发新闻 “韩国央行可能会再加息一两次……消费受到限制” · 韩联社 Infomax",
-"zh-hant": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · 三星電子 -{4}% · SK Hynix -{5}% · 美國常規交易收盤價 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL 隔夜 (納斯達克) ${10} (-{11}% · {12} 韓國時間查詢) · KORU 隔夜(納斯達克) ${13} (-{14}% · {15} 檢視韓國時間) · WTI ${16} (+{17}%) · 布倫特原油 ${18} (+{19}%) · 韓國經濟日報突發新聞 “韓國央行可能會再加息一兩次……消費受到限制” · 韓聯社 Infomax"
+"{0} · 전자신문": {
+"de": "{0} · Elektronische Zeitung",
+"en": "{0} · Electronic newspaper",
+"fr": "{0} · Journal électronique",
+"ja": "{0}・電子新聞",
+"vi": "{0} · Báo điện tử",
+"zh-hans": "{0}·电子报纸",
+"zh-hant": "{0}·電子報紙"
+},
+"김치터미널": {
+"ar": "محطة كيمتشي",
+"de": "Kimchi-Terminal",
+"en": "Kimchi Terminal",
+"fr": "Terminal de kimchi",
+"id": "Terminal Kimchi",
+"vi": "Trạm kim chi"
+},
+"나스닥{0} 선물 실시간": {
+"de": "Nasdaq{0}-Futures in Echtzeit",
+"en": "Nasdaq{0} futures real-time",
+"fr": "Nasdaq{0} contrats à terme en temps réel",
+"ja": "ナスダック{0}ギフトリアルタイム",
+"vi": "Hợp đồng tương lai Nasdaq{0} theo thời gian thực",
+"zh-hans": "纳斯达克{0}期货实时",
+"zh-hant": "納斯達克{0}期貨實時"
+},
+"미국 현지 {0}월 {1}일 {2} 성명, {3} 의장 기자회견(한국 {4}/{5} {6}·{7}). 결정과 점도표 뒤 나스닥{8}·S&P{9} 선물과 미국 {10}년물 금리 반응을 확인합니다.": {
+"ar": "{2} بيان، {3} المؤتمر الصحفي للرئيس في {0} الشهر {1} في الولايات المتحدة (كوريا {4}/{5} {6}·{7}). بعد القرار والمخطط النقطي، تحقق من رد فعل العقود الآجلة لـ NASDAQ{8}·S&P{9} وسعر الفائدة الأمريكي {10} لسنوات.",
+"de": "{2} Erklärung, {3} Pressekonferenz des Vorsitzenden am {0} Monat {1} in den Vereinigten Staaten (Korea {4}/{5} {6}·{7}). Überprüfen Sie nach der Entscheidung und dem Punktdiagramm die Reaktion der NASDAQ{8}·S&P{9}-Futures und des US-{10}jährigen Zinssatzes.",
+"en": "{2} Statement, {3} Chairman's press conference on {0} month {1} in the United States (Korea {4}/{5} {6}·{7}). After the decision and the dot plot, check the reaction of NASDAQ{8}·S&P{9} futures and US {10}year interest rate.",
+"id": "{2} Pernyataan, {3} Konferensi pers Ketua pada {0} bulan {1} di Amerika Serikat (Korea {4}/{5} {6}·{7}). Setelah keputusan dan dot plot, periksa reaksi kontrak berjangka NASDAQ{8}·S&P{9} dan suku bunga AS {10}tahun.",
+"ja": "米国現地{0}月{1}日{2}声明、{3}議長記者会見(韓国{4}/{5}{6}・{7})。決定と粘度表の後、ナスダック{8}・S&P{9}先物と米国{10}年物金利反応を確認します。",
+"vi": "{2} Tuyên bố, {3} Cuộc họp báo của Chủ tịch vào {0} tháng {1} tại Hoa Kỳ (Hàn Quốc {4}/{5} {6}·{7}). Sau quyết định và biểu đồ dấu chấm, hãy kiểm tra phản ứng của hợp đồng tương lai NASDAQ{8}·S&P{9} và lãi suất năm {10} của Hoa Kỳ.",
+"zh-hans": "{2}声明，{3}主席于{0}月{1}在美国举行的新闻发布会（韩国{4}/{5}{6}·{7}）。决策和点图之后，检查纳斯达克{8}·标准普尔{9}期货和美国{10}年利率的反应。",
+"zh-hant": "{2}宣告，{3}主席於{0}月{1}在美國舉行的新聞釋出會（韓國{4}/{5}{6}·{7}）。決策和點圖之後，檢查納斯達克{8}·標準普爾{9}期貨和美國{10}年利率的反應。"
+},
+"선물 전일 정산가 대비 · 지수 아님 · 표시만 · ⏱ {0}": {
+"de": "Verglichen mit dem Abrechnungspreis des Vortages des Futures · Kein Index · Nur Hinweis · ⏱ {0}",
+"en": "Compared to the settlement price of the previous day of futures · Not an index · Indication only · ⏱ {0}",
+"fr": "Par rapport au prix de règlement de la veille des contrats à terme · Pas un indice · Indication uniquement · ⏱ {0}",
+"ja": "プレゼント前日の精算家コントラスト・指数じゃない・表示のみ・⏱{0}",
+"vi": "So với giá thanh toán ngày hôm trước của hợp đồng tương lai · Không phải là chỉ số · Chỉ mang tính biểu thị · ⏱ {0}",
+"zh-hans": "与前一日期货结算价相比 · 非指数 · 仅供参考 · ⏱ {0}",
+"zh-hant": "與前一日期貨結算價相比 · 非指數 · 僅供參考 · ⏱ {0}"
 }
 }
