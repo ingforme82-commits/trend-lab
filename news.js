@@ -19,6 +19,7 @@
     { code: "US2Y", k: "srv:US2Y", n: "미 2년물 금리", d: 3, suf: "%", bp: true, rate: "2Y" },
     { code: "US10Y", k: "srv:US10Y", n: "미 10년물 금리", d: 3, suf: "%", bp: true },
     { code: "US30Y", k: "srv:US30Y", n: "미 30년물 금리", d: 3, suf: "%", bp: true, rate: "30Y" },
+    { code: "REAL10Y", n: "미 10년물 실질금리", real: true },   // 12/7 CIO: 재무부 TIPS 실질수익률 + 10년 기대인플레(명목−실질)
     { code: "DXY", k: "srv:DXY", n: "달러인덱스", d: 2 },
     { code: "FED", n: "미 연준 기준금리", fed: true },
     { code: "BOK", n: "한국은행 기준금리", bok: true },   // 12/7 운영자 "연준 다음에 같이": ECOS 공식 확정치(official.bok.base, 월별)   // 12/7 운영자: 뉴욕 연준 EFFR·목표 범위(official.fed) — FOMC 때만 바뀌는 계단 값이라 차트 없음
@@ -29,7 +30,6 @@
     { code: "HSI", k: "srv:HSI", n: "항셍지수", d: 0 },
     { code: "CSI300", k: "srv:CSI300", n: "CSI300", d: 0 },
     { code: "HY_OAS", n: "미국 하이일드 신용 스프레드", link: "https://fred.stlouisfed.org/series/BAMLH0A0HYM2", source: "FRED · 일별 종가" },
-    { code: "REAL10Y", n: "미 10년물 실질금리", link: "https://fred.stlouisfed.org/series/DFII10", source: "FRED · 일별" },
   ];
   const COIN = { NQ: "xyz:XYZ100", SP: "xyz:SP500", K200: "xyz:KR200", WTI: "xyz:CL", BRENT: "xyz:BRENTOIL", GOLD: "xyz:GOLD", US10Y: "srv:US10Y", DXY: "srv:DXY", VIX: "srv:VIX", BTC: "BTC", HSI: "srv:HSI", CSI300: "srv:CSI300", KOSPI: "srv:KOSPI", KOSDAQ: "srv:KOSDAQ", NVDA: "xyz:NVDA", SKHX: "xyz:SKHX", USDKRW: "srv:USDKRW" };
   const CARD = Object.fromEntries([...CARDS, ...MORE_CARDS].map((s) => [s.code, s]));
@@ -417,6 +417,15 @@
   function drawCharts() {
     const card = (s) => {
       if (s.link) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="nc-f"><a href="${s.link}">${s.source} 원자료 보기</a></p></div>`;
+      if (s.real) {
+        const r = brief?.official?.real, nom = brief?.official?.ust?.rates?.["10Y"], md = (d) => String(d || "").slice(5).replace("-", "/");
+        if (!r || !Number.isFinite(r.r10)) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="fine">미 재무부 공식 자료 대기</p></div>`;
+        const be = Number.isFinite(nom?.v) && brief?.official?.ust?.date === r.date ? nom.v - r.r10 : null;
+        return `<div class="nc"><div class="nc-h"><span class="nc-n">${s.n}</span><span class="nc-v">${r.r10.toFixed(2)}%</span>${Number.isFinite(r.bp) ? `<b class="${cls(r.bp)}">${r.bp > 0 ? "+" : ""}${r.bp}bp</b>` : ""}</div>
+          <p class="fine">${md(r.date)} 공식 종가 · 5년 ${Number.isFinite(r.r5) ? r.r5.toFixed(2) : "—"}% · 30년 ${Number.isFinite(r.r30) ? r.r30.toFixed(2) : "—"}%</p>
+          ${be != null ? `<p class="fine">10년 기대인플레(명목 ${nom.v.toFixed(2)}% − 실질) <b>${be.toFixed(2)}%</b></p>` : ""}
+          <p class="nc-f">${esc(r.src || "미 재무부")}</p></div>`;
+      }
       if (s.bok) {
         const b = brief?.official?.bok?.base, ym = String(b?.date || "").replace(/^(\d{4})(\d{2})$/, "$1-$2");
         if (!b || !(b.v > 0)) return `<div class="nc"><p class="nc-n">🏛 ${s.n}</p><p class="fine">한국은행 공식 자료 대기</p></div>`;

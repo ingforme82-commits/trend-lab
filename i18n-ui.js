@@ -3489,6 +3489,50 @@ window.TRL_UI = {
 "id": "Futures Euro Stoxx 50",
 "ar": "عقود يورو ستوكس 50 الآجلة"
 },
+"미 재무부 공식 자료 대기": {
+"en": "Waiting for official Treasury data",
+"ja": "米財務省公式データ待ち",
+"zh-hans": "等待美国财政部官方数据",
+"zh-hant": "等待美國財政部官方數據",
+"fr": "En attente des données du Trésor",
+"de": "Warte auf offizielle Treasury-Daten",
+"vi": "Đang chờ dữ liệu chính thức của Bộ Tài chính Mỹ",
+"id": "Menunggu data resmi Departemen Keuangan AS",
+"ar": "في انتظار بيانات وزارة الخزانة الرسمية"
+},
+"공식 종가": {
+"en": "official close",
+"ja": "公式終値",
+"zh-hans": "官方收盘",
+"zh-hant": "官方收盤",
+"fr": "clôture officielle",
+"de": "offizieller Schluss",
+"vi": "giá đóng cửa chính thức",
+"id": "penutupan resmi",
+"ar": "الإغلاق الرسمي"
+},
+"10년 기대인플레(명목": {
+"en": "10Y breakeven inflation (nominal",
+"ja": "10年期待インフレ（名目",
+"zh-hans": "10年期通胀预期（名义",
+"zh-hant": "10年期通膨預期（名義",
+"fr": "Inflation anticipée 10 ans (nominal",
+"de": "10J-Breakeven-Inflation (nominal",
+"vi": "Lạm phát kỳ vọng 10 năm (danh nghĩa",
+"id": "Inflasi impas 10 tahun (nominal",
+"ar": "التضخم المتوقع لعشر سنوات (الاسمي"
+},
+"미 재무부(TIPS 실질수익률)": {
+"en": "US Treasury (TIPS real yields)",
+"ja": "米財務省（TIPS実質利回り）",
+"zh-hans": "美国财政部（TIPS实际收益率）",
+"zh-hant": "美國財政部（TIPS實際收益率）",
+"fr": "Trésor US (rendements réels TIPS)",
+"de": "US-Treasury (TIPS-Realrenditen)",
+"vi": "Bộ Tài chính Mỹ (lợi suất thực TIPS)",
+"id": "Departemen Keuangan AS (imbal hasil riil TIPS)",
+"ar": "وزارة الخزانة الأمريكية (العوائد الحقيقية TIPS)"
+},
 "미국 지수": {
 "en": "US indices",
 "ja": "米国株価指数",

@@ -19,7 +19,7 @@ from pathlib import Path
 
 CACHE = Path(__file__).resolve().parent / "official_cache.json"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-TTL = {"ust": 3 * 3600, "eia": 3 * 3600, "bls": 12 * 3600, "bok": 3 * 3600, "fed": 3 * 3600}
+TTL = {"ust": 3 * 3600, "eia": 3 * 3600, "bls": 12 * 3600, "bok": 3 * 3600, "fed": 3 * 3600, "real": 3 * 3600}
 # 12/7 운영자 "연준 기준금리도 속보 지수에": 뉴욕 연준 공식 API(키 없음) — 실효 연방기금금리(EFFR)와 그날 목표 범위
 FED_URL = "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/400.json"
 # FOMC 결정일(둘째 날, 미 동부 14:00 발표). 출처: 연준 FOMC 일정 · 2027년은 11/12/2026 수정 발표분
@@ -35,6 +35,22 @@ def _get(url: str, data: bytes | None = None, headers: dict | None = None, timeo
 
 
 # ── 순수 파싱(tests/test_official.py) ──
+def parse_treasury_real(text: str) -> dict | None:
+    """재무부 실질수익률 곡선(TIPS, 공식 종가) CSV → 5·10·30년 실질금리와 10년 전일 대비 bp. 최신이 맨 위.
+    12/7 운영자 'FRED 스프레드도': FRED(DFII10)는 이 PC·Oracle 모두 CSV 접속이 끊겨 재무부 원자료로 대신한다."""
+    rows = list(csv.DictReader(io.StringIO(text)))
+    if len(rows) < 2:
+        return None
+    f = lambda r, k: float(r[k]) if r.get(k) not in (None, "", "N/A") else None
+    a, b = rows[0], rows[1]
+    r10, p10 = f(a, "10 YR"), f(b, "10 YR")
+    if r10 is None:
+        return None
+    m, d, y = a["Date"].split("/")
+    return {"date": f"{y}-{m}-{d}", "r5": f(a, "5 YR"), "r10": r10, "r30": f(a, "30 YR"),
+            "bp": round((r10 - p10) * 100) if p10 is not None else None, "src": "미 재무부(TIPS 실질수익률)"}
+
+
 def parse_fed(j: dict, today: str | None = None) -> dict | None:
     """뉴욕 연준 EFFR 응답 → 목표 범위·실효금리·마지막 변경(날짜·폭)·다음 FOMC 결정(한국 시각). 수치·날짜만."""
     from datetime import date as _date
@@ -159,6 +175,15 @@ def build() -> dict:
                 c["bok"] = {"t": now, "v": v}
         except Exception:  # noqa: BLE001
             pass
+    if not fresh("real"):
+        try:
+            u = (f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{yr}/all"
+                 f"?type=daily_treasury_real_yield_curve&field_tdr_date_value={yr}&page&_format=csv")
+            v = parse_treasury_real(_get(u))
+            if v:
+                c["real"] = {"t": now, "v": v}
+        except Exception:  # noqa: BLE001
+            pass
     if not fresh("fed"):
         try:
             v = parse_fed(json.loads(_get(FED_URL)))
@@ -170,7 +195,7 @@ def build() -> dict:
         CACHE.write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")
     except OSError:
         pass
-    return {k: c[k]["v"] for k in ("ust", "eia", "bls", "bok", "fed") if c.get(k)}
+    return {k: c[k]["v"] for k in ("ust", "eia", "bls", "bok", "fed", "real") if c.get(k)}
 
 
 if __name__ == "__main__":
