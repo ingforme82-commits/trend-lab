@@ -1949,8 +1949,12 @@
       const items = g.items.filter((r) => !CH_HIDE.has(r.code)).map((regular) => ({regular, it: chMarketQuote(regular, g.cc)}));   // 11/19 운영자: 다우 선물 내림
       const rankable = ({it}) => Number.isFinite(it.chg) && !it.stale;
       const strength = (item) => rankable(item) ? item.it.chg : -Infinity;
-      if (many) items.sort((a, b) => strength(b) - strength(a));
-      html += `<div class="ch-sec"><p class="ch-sh">${esc(g.sector)}${many ? "<small>현재 세션 등락률 높은 순</small>" : ""}</p><div class="ch-grid2">`;
+      // 12/7 운영자: AI 대장은 앤트로픽(ANT) 맨 앞 고정, 그 뒤 종목끼리 등락률 순 금·은·동
+      const pin = g.sector === "AI 대장" ? "ANT" : null;
+      const pinned = (item) => item.regular.code === pin ? 1 : 0;
+      if (many) items.sort((a, b) => pinned(b) - pinned(a) || strength(b) - strength(a));
+      const pinN = many && items.length && pinned(items[0]) ? 1 : 0;
+      html += `<div class="ch-sec"><p class="ch-sh">${esc(g.sector)}${many ? `<small>${pinN ? "앤트로픽 고정 · 그 뒤 " : ""}현재 세션 등락률 높은 순</small>` : ""}</p><div class="ch-grid2">`;
       items.forEach((item, index) => {
         const {regular, it} = item;
         const units = g.index || CH_POINTS.has(regular.code) ? "kr_index" : g.cc;
@@ -1968,8 +1972,9 @@
         const horizontal = g.cc === "us" ? chHorizontalLower(it.rows || []) : null;
         const invB = it.lev && it.lev.inverse && it.lev.base;   // 12/1 운영자 '추천대로': 인버스는 자체 채널이 아니라 기초 채널(반대 방향)로 판정
         const sgNow = invB ? null : chSigNow(it, g.cc);
-        const rank = index + 1;
-        const mdl = many && rankable(item) ? `<span class="ch-md m${Math.min(rank, 4)} notranslate" translate="no">${(/^(?:|ko)$/i.test(new URLSearchParams(location.search).get("lang") || "") && !/googtrans=\/ko\/(?!ko)/.test(document.cookie) ? ["금", "은", "동"][index] : "") || rank}</span>` : "";
+        const mi = index - pinN;   // 고정 종목은 순위·메달에서 뺀다
+        const rank = mi + 1;
+        const mdl = many && mi >= 0 && rankable(item) ? `<span class="ch-md m${Math.min(rank, 4)} notranslate" translate="no">${(/^(?:|ko)$/i.test(new URLSearchParams(location.search).get("lang") || "") && !/googtrans=\/ko\/(?!ko)/.test(document.cookie) ? ["금", "은", "동"][mi] : "") || rank}</span>` : "";
         const k = it.chg == null || !isFinite(it.chg) ? "dim" : it.chg > 0.005 ? "up" : it.chg < -0.005 ? "down" : "dim";   // 11/19 운영자: 현재가도 전일 종가 대비 색·굵게(상승 빨강·하락 파랑·보합 회색)
         const ses = [chMarketSession(it, g.cc), it.stale ? "cls" : it.session && it.session !== "정규장" ? "ext" : it.live ? "live" : "cls"];
         // 12/7: 지수 pt 표기(units=kr_index)와 별개로 미국 카드는 미국 경로(정규장 종가 | 시간외·선물 실시간)를 타야 한다
