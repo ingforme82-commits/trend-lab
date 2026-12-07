@@ -227,6 +227,7 @@
         else row.ext = { ...quote, stale: quote.stale || !Number.isFinite(age) || age > 3 * 60000 || age < -60000 };
       }
       const board = (j.brief && j.brief.ext) || j.ext;              // 시간외 시세판(NH 우선, 실패 시 야후) — 1분마다
+      if (board && board.us) window.trlUsState = board.us;                  // 미국 23/5 세션 상태 — 검색·Market Pulse 공통
       for (const row of (j.lev && j.lev.items) || []) {
         const fresh = row.ext && !row.ext.stale && Date.now() - row.ext.checked_at < 3 * 60000;
         const r = board && (board.rows || []).find((x) => x.sym === row.sym);

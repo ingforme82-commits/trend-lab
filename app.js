@@ -135,13 +135,25 @@ function marketSessions(now = Date.now()) {
   else if (km >= 480 && km < 530) { krS = "NXT 프리마켓"; krOn = true; }
   else if (km >= 930 && km < 1200) { krS = "정규장 마감 · NXT 애프터"; krOn = true; }
   else krS = km < 480 ? "장 시작 전" : "장 마감";
-  const ny = new Date(new Date(now).toLocaleString("en-US", { timeZone: "America/New_York" })), nd = ny.getDay(), nm = ny.getHours() * 60 + ny.getMinutes();
+  const serverUs = window.trlUsState;
   let usS, usOn = false;
-  if (nd === 0 || nd === 6) usS = "주말 휴장";
-  else if (nm >= 240 && nm < 570) { usS = "프리마켓"; usOn = true; }
-  else if (nm >= 570 && nm < 960) { usS = "정규장 장중"; usOn = true; }
-  else if (nm >= 960 && nm < 1200) { usS = "애프터마켓"; usOn = true; }
-  else usS = "장 마감";
+  if (serverUs && serverUs.market_session) {
+    const label = {OVERNIGHT:"오버나이트", PRE:"프리마켓", REGULAR:"정규장 장중", AFTER:"애프터마켓",
+      MAINTENANCE:"점검·전환", CLOSED:"휴장"};
+    usS = label[serverUs.market_session] || serverUs.session_label || "미국 시장";
+    usOn = ["OVERNIGHT","PRE","REGULAR","AFTER"].includes(serverUs.market_session);
+  } else {
+    // 서버 상태를 아직 못 받은 첫 화면의 23/5 fallback. 휴장일은 서버 us_session 상태가 들어오면 교정된다.
+    const ny = new Date(new Date(now).toLocaleString("en-US", { timeZone: "America/New_York" })), nd = ny.getDay(), nm = ny.getHours() * 60 + ny.getMinutes();
+    if (nd === 6 || (nd === 0 && nm < 1260) || (nd === 5 && nm >= 1200)) usS = "주말 휴장";
+    else if ((nd === 0 && nm >= 1260) || (nd >= 1 && nd <= 4 && nm >= 1260) || (nd >= 1 && nd <= 5 && nm < 235)) { usS = "오버나이트"; usOn = true; }
+    else if (nd >= 1 && nd <= 5 && nm >= 235 && nm < 240) usS = "점검·전환";
+    else if (nd >= 1 && nd <= 5 && nm >= 240 && nm < 570) { usS = "프리마켓"; usOn = true; }
+    else if (nd >= 1 && nd <= 5 && nm >= 570 && nm < 960) { usS = "정규장 장중"; usOn = true; }
+    else if (nd >= 1 && nd <= 5 && nm >= 960 && nm < 1200) { usS = "애프터마켓"; usOn = true; }
+    else if (nd >= 1 && nd <= 4 && nm >= 1200 && nm < 1260) usS = "점검·전환";
+    else usS = "휴장";
+  }
   return [["🇰🇷 한국", krS, krOn], ["🇺🇸 미국", usS, usOn]];
 }
 function pulseItems() {

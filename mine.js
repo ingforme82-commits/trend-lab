@@ -30,6 +30,41 @@
     }).catch(() => { SYM = new Map(); });
     return symLoading;
   }
+  const USQ = new Map();                                // 미국 종목 → 현재 세션 시세(/usq)
+  let usqSeq = 0;
+  const US_SESS = { overnight: "오버나이트", pre: "프리마켓", reg: "정규장", post: "애프터마켓" };
+  const usSessionLabel = (v) => v && (v.session_label || US_SESS[v.sess] || v.market_session || "미국 시세");
+  const usPrice = (v) => v && +v.px > 0 ? "$" + (+v.px).toLocaleString("en-US", { maximumFractionDigits: 2 }) : "";
+  const usChange = (v) => v && Number.isFinite(+v.chg) ? `${+v.chg > 0 ? "+" : ""}${(+v.chg).toFixed(2)}%` : "";
+  const usFresh = (v) => v && +v.px > 0 && Number.isFinite(+v.at) && Date.now() - (+v.at) < 20 * 60_000;
+  function usQuoteLine(code) {
+    const v = USQ.get(code); if (!v || !(+v.px > 0)) return "";
+    const c = +v.chg, k = c > 0 ? "up" : c < 0 ? "down" : "flat";
+    const at = +v.at ? new Date(+v.at).toLocaleTimeString("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
+    const state = v.stale || !usFresh(v) ? "마지막 체결" : usSessionLabel(v);
+    return `<p class="mine-nx"><span class="mn">${usPrice(v)}</span>${Number.isFinite(c) ? ` <span class="${k} mn">${c > 0 ? "▲" : c < 0 ? "▼" : ""}${Math.abs(c).toFixed(2)}%</span>` : ""} <small class="fine">${esc(state)}${at ? " " + esc(at) : ""} · 정규장 종가 대비</small></p>`;
+  }
+  async function loadUSQuotes(codes, redrawHits = false) {
+    const base = window.trlRtUrl;
+    const need = [...new Set((codes || []).filter((c) => /^[A-Z][A-Z0-9]{0,5}(?:[.-][A-Z]{1,2})?$/.test(c)))].filter((c) => {
+      const v = USQ.get(c);
+      return !v || !Number.isFinite(+v.checked_at) || Date.now() - (+v.checked_at) > 20_000;
+    });
+    if (!base || !need.length) return;
+    const seq = ++usqSeq;
+    for (let i = 0; i < need.length; i += 4) {
+      const batch = need.slice(i, i + 4);
+      try {
+        const r = await fetch(`${base}/usq?codes=${encodeURIComponent(batch.join(","))}`, { mode: "cors", cache: "no-store" });
+        const j = r.ok ? await r.json() : null;
+        if (j && j.us) window.trlUsState = j.us;
+        for (const [code, v] of Object.entries((j && j.q) || {})) USQ.set(code, v);
+      } catch { /* 기존 종가 표시 유지 */ }
+    }
+    if (seq !== usqSeq && redrawHits) return;
+    render();
+    if (redrawHits && $("#mineQ").value.trim()) showHits(false);
+  }
   const Q = new Map();                                   // code → {rows, d, src} | "wait" | {fail: 시각}
   function needQ(code) {
     const o = U.get(code), q = Q.get(code);
@@ -133,14 +168,22 @@
     const o = withQ(code, U.get(code)), s = SYM && SYM.get(code), q = Q.get(code);
     if (!o) return `<article class="mine-card mine-none"><div class="mine-top"><b class="mine-name">${esc(s ? s.name : code)}</b><span class="mine-code">${esc(code)}</span><button type="button" class="mine-x" data-del="${esc(code)}" aria-label="빼기">✕</button></div><p class="fine">${q === "wait" || (!q && window.trlRtUrl) ? "일봉을 불러오는 중입니다." : "지금은 이 종목 일봉을 받지 못했습니다. 잠시 뒤 다시 확인합니다."}</p></article>`;
     const t = trend(o), L = t ? LIGHT[t.state] : null;
-    const cls = o.chg > 0 ? "up" : o.chg < 0 ? "down" : "flat";
-    const chg = o.chg == null ? "" : `${o.chg > 0 ? "▲" : o.chg < 0 ? "▼" : ""}${Math.abs(o.chg).toFixed(2)}%`;
+    const uq = o.cc === "us" ? USQ.get(code) : null;
+    const uqNow = uq && +uq.px > 0 && uq.live;
+    const mainPx = uqNow ? usPrice(uq) : price(o);
+    const mainChg = uqNow && Number.isFinite(+uq.chg) ? +uq.chg : o.chg;
+    const cls = mainChg > 0 ? "up" : mainChg < 0 ? "down" : "flat";
+    const chg = mainChg == null ? "" : `${mainChg > 0 ? "▲" : mainChg < 0 ? "▼" : ""}${Math.abs(mainChg).toFixed(2)}%`;
+    const liveTag = uqNow ? `<small class="mine-live-tag">${esc(uq.stale ? "마지막 체결" : usSessionLabel(uq))}</small>` : "";
+    const regularRef = uqNow && +uq.base > 0
+      ? `<p class="mine-nx"><small class="fine">정규장 종가 ${usPrice({px: uq.base})} 대비 · ${esc(uq.kst || "")}${uq.venue_name ? " · " + esc(uq.venue_name) : ""}</small></p>`
+      : "";
     const spark = t ? sparkline((o.rows || []).slice(-20).map((r) => +r[4])) : "";
     return `<article class="mine-card"><div class="mine-top"><b class="mine-name"><span class="mine-star" aria-hidden="true">★</span>${esc(o.name || code)}</b><span class="mine-code">${esc(code)}</span>
       <button type="button" class="mine-x" data-del="${esc(code)}" aria-label="빼기">✕</button></div>
-      <div class="mine-px"><span class="mn">${price(o)}</span> <span class="${cls} mn">${chg}</span>
+      <div class="mine-px"><span class="mn">${mainPx}</span> <span class="${cls} mn">${chg}</span>${liveTag}
       ${L ? `<span class="mine-light term ${L[1]}" data-term="추세 위·경계·추세 아래"><i></i>${L[0]}</span>` : `<span class="mine-light lt-none"><i></i>${q === "wait" ? "일봉 불러오는 중" : "일봉 자료 없음"}</span>`}</div>
-      ${nxLine(code)}${o.qd ? `<p class="mine-asof fine">${esc(o.qd.slice(5).replace("-", "/"))} 종가 기준</p>` : ""}${spark}<p class="mine-facts">${facts(o, t).join("<span class=\"mine-dot\"> · </span>") || "<span>오늘 등락만 확인됩니다.</span>"}</p></article>`;
+      ${o.cc === "us" ? regularRef : nxLine(code)}${o.qd ? `<p class="mine-asof fine">${esc(o.qd.slice(5).replace("-", "/"))} 종가 기준</p>` : ""}${spark}<p class="mine-facts">${facts(o, t).join("<span class=\"mine-dot\"> · </span>") || "<span>오늘 등락만 확인됩니다.</span>"}</p></article>`;
   }
   function nxLine(code) {                                // 12/7 넥장 프리·애프터 현재가(등락은 KRX 종가 대비)
     const n = window.trlNx, v = n && n.q && n.q[code];
@@ -166,6 +209,9 @@
     } else list.innerHTML = `<div class="mine-grid">${mine.map(card).join("")}</div>`;
     if (mine.some((c) => !U.has(c)) && !SYM) loadSym();
     if (mine.some(needQ)) setTimeout(loadQ, 0);
+    const usMine = mine.filter((c) => (U.get(c) || SYM?.get(c))?.cc === "us");
+    if (usMine.some((c) => !USQ.has(c) || !Number.isFinite(+USQ.get(c).checked_at) || Date.now() - (+USQ.get(c).checked_at) > 20_000))
+      setTimeout(() => loadUSQuotes(usMine), 0);
   }
   function hits(q) {
     const n = norm(q); if (!n) return [];
@@ -182,11 +228,22 @@
     }
     return out;
   }
-  function showHits() {
+  function showHits(fetchLive = true) {
     const ul = $("#mineHits"), q = $("#mineQ").value, h = hits(q);
     ul.hidden = !q.trim();
-    ul.innerHTML = h.length ? h.map((o) => `<li><button type="button" data-add="${esc(o.code)}"><b>${esc(o.name)}</b> <span class="mine-code">${esc(o.code)}</span> ${o.mkt ? `<span class="mine-mkt">${esc(MKT[o.mkt] || "")}</span>` : `<span class="${o.chg > 0 ? "up" : o.chg < 0 ? "down" : "flat"} mn">${o.chg == null ? "" : (o.chg > 0 ? "+" : "") + (+o.chg).toFixed(2) + "%"}</span>`}<span class="mine-addtag${mine.includes(o.code) ? " on" : ""}">${mine.includes(o.code) ? "★ 담김" : "＋ 담기"}</span></button></li>`).join("")
+    const hitQuote = (o) => {
+      if (o.cc !== "us") return o.mkt ? `<span class="mine-mkt">${esc(MKT[o.mkt] || "")}</span>` : `<span class="${o.chg > 0 ? "up" : o.chg < 0 ? "down" : "flat"} mn">${o.chg == null ? "" : (o.chg > 0 ? "+" : "") + (+o.chg).toFixed(2) + "%"}</span>`;
+      const v = USQ.get(o.code);
+      if (!v || !(+v.px > 0)) return `<span class="mine-mkt">미국 · 시세 확인 중</span>`;
+      const c = +v.chg, k = c > 0 ? "up" : c < 0 ? "down" : "flat";
+      return `<span class="mine-hit-quote"><b>${usPrice(v)}</b> <span class="${k} mn">${usChange(v)}</span> <small>${esc(v.stale || !usFresh(v) ? "마지막 체결" : usSessionLabel(v))}</small></span>`;
+    };
+    ul.innerHTML = h.length ? h.map((o) => `<li><button type="button" data-add="${esc(o.code)}"><b>${esc(o.name)}</b> <span class="mine-code">${esc(o.code)}</span> ${hitQuote(o)}<span class="mine-addtag${mine.includes(o.code) ? " on" : ""}">${mine.includes(o.code) ? "★ 담김" : "＋ 담기"}</span></button></li>`).join("")
       : `<li class="fine">${SYM ? "찾는 종목이 없습니다. 종목명이나 코드(예: 005930, TSLA)로 찾아 보세요." : "종목 목록을 불러오는 중입니다."}</li>`;
+    if (fetchLive) {
+      const us = h.filter((o) => o.cc === "us").map((o) => o.code);
+      if (us.length) setTimeout(() => loadUSQuotes(us, true), 120);
+    }
   }
   box.addEventListener("click", (e) => {
     const a = e.target.closest("[data-add]"), d = e.target.closest("[data-del]"), t = e.target.closest(".term");
@@ -237,6 +294,6 @@
   }
 
   render();
-  window.addEventListener("trl:news", render);
+  window.addEventListener("trl:news", () => { render(); if ($("#mineQ").value.trim()) showHits(); });
   document.addEventListener("trl-nx", render);           // 넥장 프리·애프터 현재가가 오면 카드 다시 그리기
 })();
