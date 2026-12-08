@@ -56,6 +56,15 @@ html { scroll-padding-top: var(--trl-header-height, 110px); }
   #today {height:0;overflow:hidden;margin:0;padding:0}
   .nav-in > .btn-kakao, .nav-in > .nav-blog {display:none}
 </style>
+<style>
+.nc-plot-row { display:grid; grid-template-columns:minmax(0,1fr); }
+.nc-plot-row:has(.nc-recent) { grid-template-columns:minmax(0,1fr) minmax(104px,40%); align-items:center; gap:8px; }
+.nc-recent { padding-inline-start:7px; border-inline-start:1px solid currentColor; }
+.nc-recent svg { display:block; width:100%; height:45px; }
+.nc-recent-time,.nc-recent-delta { font-size:10px; font-variant-numeric:tabular-nums; }
+.nc-recent-delta { display:flex; flex-wrap:wrap; gap:2px 7px; }
+.nc-recent-delta > span { white-space:nowrap; }
+</style>
 </head>
 <body>
 
@@ -1284,8 +1293,8 @@ html { scroll-padding-top: var(--trl-header-height, 110px); }
 <script src="flow-core.js?v=20261116-flow"></script>
 <script src="viewport.js?v=20261208-stable-anchor"></script>
 <script src="app.js?v=20261207-uslive"></script>
-<script src="chart.js?v=20261204-kosdaq-react"></script>
-<script src="news.js?v=20261209-ant-compact"></script>
+<script src="chart.js?v=20261209-kospi"></script>
+<script src="news.js?v=20261209-ant-index"></script>
 <script src="mine.js?v=20261207-uslive"></script>
 <script src="fold.js?v=20261204-flow-cards"></script>
 <script src="tint.js?v=20261118-stable-scroll"></script>
