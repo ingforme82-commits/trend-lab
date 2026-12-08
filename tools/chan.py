@@ -1031,17 +1031,21 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
         rows, live, meta = index_bars(code, now, daily_path=DAILY, live_path=LIVE, yahoo=_yahoo)
         INDEX_META[code] = meta
         return rows, live
-    today = now.strftime("%Y-%m-%d")
+    us_equity = cc == "us" and not code.endswith("=F")
+    completed = us_session.last_completed_regular_date(now) if us_equity else None
+    today = completed.isoformat() if completed else now.strftime("%Y-%m-%d")
     dc = _load(DAILY)
     e = dc.get(code) or {}
-    refresh_split = code == "SNDK" and e.get("schema") != "sndk-split-20261120"
+    refresh_split = code == "SNDK" and e.get("split_schema", e.get("schema")) != "sndk-split-20261120"
     jp_after_close = cc == "jp" and now.weekday() < 5 and now.hour * 100 + now.minute >= 1531
     refresh_jp = jp_after_close and (e.get("day") != today or not e.get("closed"))
     yahoo_daily = cc not in ("kr", "jp")
     refresh_odd = yahoo_daily and "odd" not in e                # 11/30 2차: 비정상 봉 표시가 없는 캐시는 한 번 다시 받음
     fut = cc == "us" and code.endswith("=F")
     refresh_fut = fut and e.get("schema") != "fut-session-20261207"   # 12/7: 세션 날짜 기준으로 한 번 다시 받음
-    if refresh_fut or refresh_split or refresh_jp or refresh_odd or e.get("day") != today or not e.get("rows"):  # 원본 일봉은 하루 한 번
+    us_refresh = us_equity and (e.get("schema") != "us-completed-close-v1" or e.get("day") != today)
+    us_retry = us_refresh and (e.get("retry_day") != today or time.time() - e.get("retry_at", 0) >= 300)
+    if refresh_fut or refresh_split or refresh_jp or refresh_odd or (us_retry if us_equity else e.get("day") != today or not e.get("rows")):
         rows, odd = [], []
         try:
             if cc == "kr":
@@ -1072,11 +1076,24 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
                 ERRS.append(f"{code} 네이버 일봉 사용")
             except Exception as x:  # noqa: BLE001
                 ERRS.append(f"{code} 네이버 일봉 {type(x).__name__}")
+        if us_equity:
+            # Cache only completed sessions; the current regular bar is never persisted as yesterday's close.
+            rows = [r for r in rows if _iso(r[0], now.astimezone(NY_TZ)) <= today]
+            fetched = bool(rows and rows[-1][0] == completed.strftime("%m/%d"))
+            if not fetched:
+                dc[code] = {**e, "retry_day": today, "retry_at": time.time()}
+                _save(DAILY, dc)
+                rows = []
+            else:
+                dc[code] = {"day": today, "rows": rows[-90:], "odd": odd, "schema": "us-completed-close-v1"}
+                if code == "SNDK":
+                    dc[code]["split_schema"] = "sndk-split-20261120"
+                _save(DAILY, dc)
         if not rows and refresh_split:
             return [], False
         if not rows and cc != "jp":
             rows = e.get("rows") or []
-        if rows:
+        if rows and not us_equity:
             dc[code] = {"day": today, "rows": rows[-90:]}
             if yahoo_daily:
                 dc[code]["odd"] = odd if fetched else list(e.get("odd") or [])
@@ -1098,7 +1115,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
         _save(DAILY, dc)
     lc = _load(LIVE); le = lc.get(code) or {}
     live = None
-    if time.time() - le.get("t", 0) < 55 and (code != "SNDK" or le.get("interval") == "1d"):
+    if time.time() - le.get("t", 0) < 55 and (not us_equity or le.get("interval") == "1d") and (code != "SNDK" or le.get("interval") == "1d"):
         live = le.get("bars")
     else:
         try:
@@ -1113,7 +1130,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
                     live = [nh_bar] if nh_bar else []
                 else:
                     live = []
-            elif cc in ("tw", "vix", "crypto") or code == "SNDK":
+            elif cc in ("tw", "vix", "crypto") or code == "SNDK" or us_equity:
                 # 분할 조정된 일봉의 시가·고가·저가를 마지막 시간봉으로 덮지 않는다.
                 live = _yahoo(code, "5d", "1d")[-1:]
             elif cc == "us" and not code.endswith("=F") and not _open_now("us", now, code):
@@ -1123,13 +1140,13 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
             else:
                 live = (_yahoo(code, "5d", "60m", shift_h=FUT_SHIFT_H) if fut else _yahoo(code, "5d", "60m"))[-1:]   # 오늘(마지막 날)만 — 전날은 일봉 종가 그대로
             lc[code] = {"t": time.time(), "bars": live}
-            if code == "SNDK":
+            if code == "SNDK" or us_equity:
                 lc[code]["interval"] = "1d"
             _save(LIVE, lc)
         except Exception:  # noqa: BLE001
             # 12/1 CTO: 조회 실패 때 오래된 저장본을 '지금 값'처럼 쓰지 않는다 — 5분 넘은 저장본은 버리고 일봉(지난 값 표시)으로
             fresh = time.time() - le.get("t", 0) < 300
-            live = (le.get("bars") or []) if fresh and (code != "SNDK" or le.get("interval") == "1d") else []
+            live = (le.get("bars") or []) if fresh and (not us_equity or le.get("interval") == "1d") and (code != "SNDK" or le.get("interval") == "1d") else []
             ERRS.append(f"{code} 현재가 실패 → {'직전 저장본(5분 안)' if live else '일봉만'}")
     if code == "SNDK" and rows and live and not 0.4 <= live[-1][4] / rows[-1][4] <= 2.5:
         ERRS.append("SNDK 분할 가격 기준 불일치")
@@ -1149,6 +1166,14 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
         # Backfill missing recent sessions in chronological order, including year rollover.
         rows.extend(recent.values())
         rows.sort(key=lambda r: (r[0] > now.strftime("%m/%d"), r[0]))
+    if us_equity:
+        # Never overwrite a completed daily candle with a 60-minute bar or an after-hours quote.
+        current_md = now.astimezone(NY_TZ).strftime("%m/%d")
+        live = [b for b in live or [] if _open_now("us", now, code) and b[0] == current_md]
+        # An old cache may contain an unfinished close. Do not publish it as a valid signal.
+        if e.get("schema") != "us-completed-close-v1" or e.get("day") != today:
+            ERRS.append(f"{code} 확정 정규장 일봉 갱신 대기")
+            return [], False
     for b in ([] if cc == "jp" else live) or []:                                   # 같은 날짜는 바꾸고, 새 날짜는 붙인다
         if rows and rows[-1][0] == b[0]:
             rows[-1] = b
