@@ -17,16 +17,40 @@
     const owner = key[2] ? document.getElementById(key[2]) : document;
     return owner?.querySelector("["+key[0]+'="'+CSS.escape(key[1])+'"]') || null;
   };
+  // Distinguish a stable reading item shifted by upstream layout from a reordered card.
+  function position(el, key) {
+    if (!el || !key) return null;
+    if (key[0] === "id") {
+      const p=el.parentElement;
+      return p ? {parent:p.id || p.tagName,index:[...p.children].indexOf(el)} : null;
+    }
+    const owner=key[2]?document.getElementById(key[2]):document;
+    const nodes=owner?[...owner.querySelectorAll("["+key[0]+"]")]:[];
+    const index=nodes.indexOf(el);
+    return index<0?null:{index,prev:nodes[index-1]?.getAttribute(key[0])??null,next:nodes[index+1]?.getAttribute(key[0])??null};
+  }
+  function markElement(el) {
+    const key=keyOf(el);
+    return {key,top:el.getBoundingClientRect().top,pos:position(el,key)};
+  }
+  function sameReadingPosition(mark, el) {
+    const a=mark?.pos,b=position(el,mark?.key);
+    if(!a||!b)return false;
+    if(mark.key[0]==="id")return a.parent===b.parent&&a.index===b.index;
+    // Ranked channel cards that move to a different slot must not drag the page.
+    if(mark.key[0]==="data-viewport-key")return a.index===b.index;
+    return a.index===b.index||(a.prev!==null&&a.prev===b.prev)||(a.next!==null&&a.next===b.next);
+  }
   function anchor() {
     const probe = Math.min(innerHeight / 3, Math.max(80, (document.querySelector(".nav")?.getBoundingClientRect().bottom || 0) + 24));
     const point = document.elementFromPoint(innerWidth / 2, probe);
     const exact = point?.closest(selectors);
-    if (exact && exact !== document.body && exact !== root && !exact.closest(".nav")) return {key:keyOf(exact),top:exact.getBoundingClientRect().top};
+    if (exact && exact !== document.body && exact !== root && !exact.closest(".nav")) return markElement(exact);
     const candidates = [...document.querySelectorAll("[data-viewport-key],[data-ts],[data-start],section[id]")];
     const visible = candidates.map(el=>({el,r:el.getBoundingClientRect()})).filter(x=>x.r.height>0&&x.r.bottom>probe&&x.r.top<innerHeight);
     visible.sort((a,b)=>Math.abs(a.r.top-probe)-Math.abs(b.r.top-probe));
     const best=visible[0];
-    return best ? {key:keyOf(best.el),top:best.r.top} : null;
+    return best ? markElement(best.el) : null;
   }
   const detailKey = (el) => (el.closest("[id]")?.id || "") + "|" +
     (el.querySelector("summary")?.textContent || "").replace(/\d+건/g,"").replace(/\s+/g," ").trim();
@@ -114,7 +138,7 @@
       window.trlFold?.apply();
       const element=mark&&locate(mark.key);
       const delta=element&&element.getBoundingClientRect().height>0 ? element.getBoundingClientRect().top-mark.top : 0;
-      const target=beforeY>80 && smallLayoutShift(delta) ? Math.max(0,beforeY+delta) : beforeY;
+      const target=beforeY>80 && (smallLayoutShift(delta) || sameReadingPosition(mark,element)) ? Math.max(0,beforeY+delta) : beforeY;
       if(Math.abs(scrollY-target)>0.5) {
         try { window.scrollTo({left:beforeX,top:target,behavior:"instant"}); }
         catch { window.scrollTo(beforeX,target); }
@@ -148,9 +172,10 @@
     if(scrollY<=80){pin=null;return;}
     const probe=Math.min(innerHeight/3,Math.max(80,navH()+24));
     let el=document.elementFromPoint(innerWidth/2,probe);
-    if(!el||el===document.body||el===root||el.closest(".nav")){const a=anchor();pin=a&&{el:locate(a.key),key:a.key,top:a.top};return;}
+    if(!el||el===document.body||el===root||el.closest(".nav")){const a=anchor();pin=a&&{el:locate(a.key),key:a.key,top:a.top,pos:a.pos};return;}
     const keyed=el.closest(selectors);
-    pin={el,key:keyed&&keyed!==document.body?keyOf(keyed):null,keyed,top:el.getBoundingClientRect().top,ktop:keyed?.getBoundingClientRect().top};
+    const key=keyed&&keyed!==document.body?keyOf(keyed):null;
+    pin={el,key,keyed,top:el.getBoundingClientRect().top,ktop:keyed?.getBoundingClientRect().top,pos:position(keyed,key)};
   }
   function fix(){
     fixRaf=0;
@@ -158,7 +183,7 @@
     let d=null;
     if(pin.el?.isConnected&&pin.el.getBoundingClientRect().height>0)d=pin.el.getBoundingClientRect().top-pin.top;
     else{const k=locate(pin.key);if(k)d=k.getBoundingClientRect().top-(pin.ktop??pin.top);}
-    if(d!=null&&Math.abs(d)>0.5&&smallLayoutShift(d)){jump(scrollY+d);}
+    if(d!=null&&Math.abs(d)>0.5&&(smallLayoutShift(d)||sameReadingPosition(pin,locate(pin.key)))){jump(scrollY+d);}
     pinNow();
   }
   ["wheel","touchstart","touchmove","keydown","pointerdown"].forEach((t)=>addEventListener(t,()=>{userAt=performance.now();},{passive:true}));
