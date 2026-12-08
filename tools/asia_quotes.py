@@ -1,12 +1,13 @@
 """Publish Taiwanese and Japanese index snapshots independently of live news."""
 import base64
 import json
+import re
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, time
 from zoneinfo import ZoneInfo
 
-from chan import CONF, NBARS, _yahoo, candle, channel, state
+from chan import CONF, NBARS, _yahoo, best_anchors, candle, channel, state
 from market_extra import _taiex, _yf, taiex_daily, taiex_intraday
 from nh_quotes import REPO, gh
 
@@ -86,6 +87,49 @@ def japan_row(config=None):
         row.update(low=low, rebound=round((px / low - 1) * 100, 2))
     add_japan_trend(row, config)
     return row
+
+
+TOPIX = "998405.T"
+
+
+def topix_row(config=None):
+    """Build TOPIX from completed Tokyo daily bars."""
+    now = datetime.now(ZoneInfo("Asia/Tokyo"))
+    daily = {}
+    try:
+        for page in (1, 2, 3):
+            request = urllib.request.Request(
+                f"https://finance.yahoo.co.jp/quote/{TOPIX}/history?page={page}",
+                headers={"User-Agent": "Mozilla/5.0"},
+            )
+            with urllib.request.urlopen(request, timeout=8) as response:
+                html = response.read().decode("utf-8")
+            for date, cells in re.findall(
+                r'<th scope="row"[^>]*>(\d{4}/\d+/\d+)</th>(.*?)</tr>', html, re.S
+            ):
+                values = re.findall(r'>([\d,]+\.\d+)</span>', cells)
+                if len(values) != 4:
+                    continue
+                day = datetime.strptime(date, "%Y/%m/%d").date()
+                closing = datetime.combine(day, time(15, 30), now.tzinfo)
+                opening, high, low, close = (float(v.replace(",", "")) for v in values)
+                if closing <= now and 0 < low <= min(opening, close) <= max(opening, close) <= high:
+                    daily[closing] = [closing.strftime("%m/%d"), opening, high, low, close]
+    except (OSError, ValueError):
+        pass
+    if len(daily) < 20:
+        return None
+    days = sorted(daily)[-NBARS:]
+    bars = [daily[day] for day in days]
+    config = config if config is not None else json.loads(CONF.read_text(encoding="utf-8"))
+    anchors = best_anchors(bars, config.get("contact_rules"))
+    px, prev = bars[-1][4], bars[-2][4]
+    row = {"sym": TOPIX, "name": "TOPIX", "region": "일본", "px": px,
+           "at": int(days[-1].timestamp() * 1000), "chg": round((px / prev - 1) * 100, 2)}
+    if anchors:
+        trend(row, bars, {**config, "anchors_by_code": {TOPIX: anchors}}, False, "Yahoo Japan")
+    return row
+
 
 
 def japan_stocks():
@@ -176,7 +220,7 @@ def taiwan_stocks():
 
 def collect():
     config = json.loads(CONF.read_text(encoding="utf-8"))
-    return [row for row in (taiwan_row(config), japan_row(config), *japan_stocks(), *taiwan_stocks()) if row]
+    return [row for row in (taiwan_row(config), japan_row(config), topix_row(config), *japan_stocks(), *taiwan_stocks()) if row]
 
 
 def main():

@@ -205,6 +205,12 @@ def world_and_spot() -> tuple[list[dict], list[dict]]:
                 from asia_quotes import add_japan_trend
                 add_japan_trend(row)
             world.append(row)
+    from asia_quotes import TOPIX, topix_row
+    topix = topix_row()
+    if topix is None and cache:
+        topix = next((row for row in cache["world"] if row.get("sym") == TOPIX), None)
+    if topix:
+        world.append(topix)
     # 화제 종목
     spot = []
     try:

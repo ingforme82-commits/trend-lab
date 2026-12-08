@@ -563,6 +563,7 @@
   }
 
   /* ── 해외 지수 ── */
+  const asiaTrendIndices = new Set(["TAIEX", "^N225", "998405.T"]);
   let asiaQuotes = [];
   async function loadAsiaQuotes() {
     try {
@@ -573,7 +574,7 @@
       if (!response.ok) return;
       const rows = await response.json();
       if (!Array.isArray(rows)) return;
-      asiaQuotes = rows.filter((row) => (["TAIEX", "^N225"].includes(row?.sym) || /^(?:\d{4}|\d{3}[A-Z])\.T$/.test(row?.sym) || /^\d{4,6}[A-Z]?\.TW$/.test(row?.sym)) &&
+      asiaQuotes = rows.filter((row) => (asiaTrendIndices.has(row?.sym) || /^(?:\d{4}|\d{3}[A-Z])\.T$/.test(row?.sym) || /^\d{4,6}[A-Z]?\.TW$/.test(row?.sym)) &&
         [row.px, row.chg, row.at].every(Number.isFinite) && row.px > 0);
       drawWorld();
       drawChan();
@@ -751,7 +752,7 @@
 
   function drawWorld() {
     const box = q("#worldGrid"); if (!box) return;
-    box.innerHTML = worldQuotes().filter((w) => w.sym !== "GC=F" && !/\.(T|TW)$/.test(w.sym)).map((w) => {
+    box.innerHTML = worldQuotes().filter((w) => w.sym !== "GC=F" && !asiaTrendIndices.has(w.sym) && !/\.(T|TW)$/.test(w.sym)).map((w) => {
       return `<div class="tick"><p class="t-name">${esc(w.region)} · ${esc(w.name)}</p><p class="t-px">${w.px.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}</p>
         <p class="t-ch ${cls(w.chg)}">${w.chg > 0 ? "▲" : w.chg < 0 ? "▼" : ""} ${w.chg > 0 ? "+" : ""}${w.chg.toFixed(2)}%</p>
         ${w.low != null && w.rebound != null ? `<p class="fine">장중 저점 ${w.low.toLocaleString("ko-KR")} · 저점 대비 +${w.rebound.toFixed(2)}%</p>` : ""}
@@ -1884,10 +1885,10 @@
   function drawChanRaw() {                                       // 11/17 운영자: 표 대신 채널 그래프를 항상 펼쳐서(1분마다 갱신)
     const box = q("#chan"), c = window.trlChan; if (!box) return;
     const asiaGroups = worldQuotes().filter((row) => {
-      if (!["TAIEX", "^N225"].includes(row.sym) || !row.trend ||
+      if (!asiaTrendIndices.has(row.sym) || !row.trend ||
           !Array.isArray(row.trend.rows) || row.trend.rows.length < 20 ||
           !Number.isFinite(row.trend.source_at) || row.trend.source_at !== row.at || row.trend.px !== row.px || row.trend.chg !== row.chg) return false;
-      const zone = row.sym === "^N225" ? "Asia/Tokyo" : "Asia/Taipei";
+      const zone = row.sym === "TAIEX" ? "Asia/Taipei" : "Asia/Tokyo";
       const quoteDay = new Intl.DateTimeFormat("en-US", {timeZone: zone, month: "2-digit", day: "2-digit"}).format(row.at);
       return row.trend.day === quoteDay;
     }).map((row) => ({cc: row.sym === "TAIEX" ? "tw" : "jp", country: row.region, sector: "대표 지수",
