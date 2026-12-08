@@ -22,6 +22,46 @@ def rows():
 
 
 class T(unittest.TestCase):
+    def test_mu_completed_close_replaces_korean_midnight_cache(self):
+        import json
+        import tempfile
+        from unittest.mock import patch
+        from zoneinfo import ZoneInfo
+        import chan
+        now = datetime(2026,12,8,23,52,tzinfo=ZoneInfo("Asia/Seoul"))
+        old = [["12/04",719.50,743.43,705.61,727.08],["12/07",682.12,682.12,653.88,664.01]]
+        final = [old[0],["12/07",682.13,682.13,653.88,678.12],["12/08",682.49,688.56,673.37,676.74]]
+        with tempfile.TemporaryDirectory() as td:
+            daily, live = Path(td)/"daily.json", Path(td)/"live.json"
+            daily.write_text(json.dumps({"MU":{"day":"2026-12-08","rows":old,"odd":[]}}))
+            with patch.object(chan,"DAILY",daily),patch.object(chan,"LIVE",live),patch.object(chan,"_yahoo",return_value=final),patch.object(chan,"us_completed_check",return_value={"status":"verified","day":"2026-12-07","sources":{"Yahoo":678.12,"NH":678.12}}):
+                data, opened = chan.bars("us","MU",now)
+            self.assertTrue(opened)
+            self.assertEqual(data[-2][4],678.12)
+            self.assertAlmostEqual((data[-1][4]/data[-2][4]-1)*100,-0.2035,places=3)
+            cache = json.loads(daily.read_text())["MU"]
+            self.assertEqual(cache["day"],"2026-12-07")
+            self.assertEqual(cache["rows"][-1][4],678.12)
+            self.assertEqual(cache["schema"],"us-completed-close-v1")
+
+    def test_us_completed_regular_date_not_korean_midnight(self):
+        from zoneinfo import ZoneInfo
+        from us_session import last_completed_regular_date, regular_rows
+        kst=ZoneInfo("Asia/Seoul")
+        self.assertEqual(last_completed_regular_date(datetime(2026,12,8,0,0,tzinfo=kst)).isoformat(),"2026-12-04")
+        self.assertEqual(last_completed_regular_date(datetime(2026,12,8,6,1,tzinfo=kst)).isoformat(),"2026-12-07")
+        self.assertEqual(last_completed_regular_date(datetime(2026,12,8,23,52,tzinfo=kst)).isoformat(),"2026-12-07")
+        self.assertEqual(regular_rows([["12/07"],["12/08"]],datetime(2026,12,8,17,0,tzinfo=kst)),[["12/07"]])
+
+    def test_mu_crosscheck_same_day_no_guess(self):
+        from chan import us_completed_check
+        now = datetime(2026,12,8,14,52,tzinfo=timezone.utc)
+        nh=lambda:[{"bsop_date":"20261207","close_prc":"678.12"},{"bsop_date":"20261208","close_prc":"676.74"}]
+        kis=lambda:[{"xymd":"20261207","clos":"678.12"}]
+        self.assertEqual(us_completed_check("MU","2026-12-07",["12/07",0,0,0,664.01],now,nh=nh,kis_fetch=kis)["status"],"conflict")
+        self.assertEqual(us_completed_check("MU","2026-12-07",["12/07",0,0,0,678.12],now,nh=nh,kis_fetch=kis)["status"],"verified")
+        self.assertEqual(us_completed_check("MU","2026-12-07",["12/07",0,0,0,678.12],now,nh=lambda:[],kis_fetch=lambda:[])["status"],"single_source")
+
     def test_koru_rolling_window_fixed_historical_channel(self):
         import json
         cfg = json.loads((Path(__file__).resolve().parents[1] / "data" / "channels.json").read_text(encoding="utf-8"))
