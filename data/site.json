@@ -20,6 +20,89 @@
  "free": "커피 · 와이파이 · 사무실 이용 모두 무료",
  "spotlight": [
   {
+   "id": "DDOG",
+   "name": "데이터도그",
+   "market": "미국",
+   "yf": "DDOG",
+   "kw": "데이터도그|Datadog|\\bDDOG\\b",
+   "kind": "⚡ 급등 대형주",
+   "reason": "12/8(화) 정규장 개장 후 30분 +10.35% · 시가총액 약 696억 달러 · 업종 소프트웨어",
+   "on": true,
+   "auto": true,
+   "since": "2026-12-09"
+  },
+  {
+   "id": "OKTA",
+   "name": "옥타",
+   "market": "미국",
+   "yf": "OKTA",
+   "kw": "옥타|Okta|\\bOKTA\\b",
+   "kind": "⚡ 급등 대형주",
+   "reason": "12/8(화) 정규장 개장 후 30분 +9.19% · 시가총액 약 399억 달러 · 업종 IT 서비스 및 컨설팅",
+   "on": true,
+   "auto": true,
+   "since": "2026-12-04"
+  },
+  {
+   "id": "CYBER",
+   "name": "사이버보안",
+   "market": "미국",
+   "kw": "크라우드스트라이크|CrowdStrike|팔로알토|Palo Alto|지스케일러|Zscaler|포티넷|Fortinet|클라우드플레어|Cloudflare|옥타|Okta|사이버|해킹|cyber",
+   "members": {
+    "CRWD": "크라우드스트라이크",
+    "PANW": "팔로알토",
+    "ZS": "지스케일러",
+    "FTNT": "포티넷",
+    "NET": "클라우드플레어",
+    "OKTA": "옥타",
+    "S": "센티넬원"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +5.94%(전일 종가 대비) · 개장 후 +5.19% · 7종목 중 7종목 상승 · 최고 옥타 +8.99% · 관련 속보 18건(12시간)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:CRWD",
+   "since": "2026-11-03"
+  },
+  {
+   "id": "AISW",
+   "name": "AI 소프트웨어",
+   "market": "미국",
+   "kw": "팔란티어|Palantir|오라클|Oracle|서비스나우|ServiceNow|세일즈포스|Salesforce|스노우플레이크|Snowflake|소프트웨어|software",
+   "members": {
+    "PLTR": "팔란티어",
+    "ORCL": "오라클",
+    "NOW": "서비스나우",
+    "CRM": "세일즈포스",
+    "SNOW": "스노우플레이크",
+    "DDOG": "데이터도그"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +5.29%(전일 종가 대비) · 개장 후 +4.41% · 6종목 중 6종목 상승 · 최고 데이터도그 +10.41%",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:PLTR",
+   "since": "2026-11-18"
+  },
+  {
+   "id": "MAG7",
+   "name": "빅테크(M7)",
+   "market": "미국",
+   "kw": "애플|Apple|마이크로소프트|Microsoft|알파벳|구글|Alphabet|Google|아마존|Amazon|메타|Meta\\b|빅테크|Magnificent",
+   "members": {
+    "AAPL": "애플",
+    "MSFT": "마이크로소프트",
+    "GOOGL": "알파벳",
+    "AMZN": "아마존",
+    "META": "메타",
+    "NVDA": "엔비디아",
+    "TSLA": "테슬라"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +0.43%(전일 종가 대비) · 개장 후 +0.24% · 7종목 중 5종목 상승 · 최고 마이크로소프트 +2.97% · 관련 속보 15건(12시간)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:MAGS",
+   "since": "2026-11-21"
+  },
+  {
    "id": "SHOP",
    "name": "쇼피파이",
    "market": "미국",
@@ -27,9 +110,10 @@
    "kw": "쇼피파이|Shopify|\\bSHOP\\b",
    "kind": "⚡ 급등 대형주",
    "reason": "12/7(월) 정규장 개장 후 30분 +9.96% · 시가총액 약 2,004억 달러 · 업종 온라인 서비스",
-   "on": true,
+   "on": false,
    "auto": true,
-   "since": "2026-11-04"
+   "since": "2026-11-04",
+   "until": "2026-12-09"
   },
   {
    "id": "ENERGY",
@@ -44,10 +128,11 @@
     "SLB": "SLB"
    },
    "reason": "미국 개장(23:30) 후 30분 · 평균 +1.11%(전일 종가 대비) · 개장 후 +0.64% · 5종목 중 5종목 상승 · 최고 코노코필립스 +1.53% · 관련 속보 4건(12시간)",
-   "on": true,
+   "on": false,
    "auto": true,
    "hl": "xyz:XLE",
-   "since": "2026-10-31"
+   "since": "2026-10-31",
+   "until": "2026-12-09"
   },
   {
    "id": "QUANTUM",
@@ -61,9 +146,10 @@
     "QUBT": "퀀텀컴퓨팅"
    },
    "reason": "미국 개장(23:30) 후 30분 · 평균 +0.69%(전일 종가 대비) · 개장 후 +0.03% · 4종목 중 3종목 상승 · 최고 아이온큐 +1.90% · 관련 속보 5건(12시간)",
-   "on": true,
+   "on": false,
    "auto": true,
-   "since": "2026-11-11"
+   "since": "2026-11-11",
+   "until": "2026-12-09"
   },
   {
    "id": "PANW",
@@ -74,19 +160,6 @@
    "kind": "⚡ 급등 대형주",
    "reason": "12/3(목) 정규장 개장 후 30분 +14.95% · 시가총액 약 3,818억 달러 · 업종 소프트웨어",
    "hl": "xyz:PANW",
-   "on": false,
-   "auto": true,
-   "since": "2026-12-04",
-   "until": "2026-12-08"
-  },
-  {
-   "id": "OKTA",
-   "name": "옥타",
-   "market": "미국",
-   "yf": "OKTA",
-   "kw": "옥타|Okta|\\bOKTA\\b",
-   "kind": "⚡ 급등 대형주",
-   "reason": "12/3(목) 정규장 개장 후 30분 +13.37% · 시가총액 약 417억 달러 · 업종 IT 서비스 및 컨설팅",
    "on": false,
    "auto": true,
    "since": "2026-12-04",
@@ -132,27 +205,6 @@
    "on": false,
    "auto": true,
    "since": "2026-12-01",
-   "until": "2026-12-08"
-  },
-  {
-   "id": "CYBER",
-   "name": "사이버보안",
-   "market": "미국",
-   "kw": "크라우드스트라이크|CrowdStrike|팔로알토|Palo Alto|지스케일러|Zscaler|포티넷|Fortinet|클라우드플레어|Cloudflare|옥타|Okta|사이버|해킹|cyber",
-   "members": {
-    "CRWD": "크라우드스트라이크",
-    "PANW": "팔로알토",
-    "ZS": "지스케일러",
-    "FTNT": "포티넷",
-    "NET": "클라우드플레어",
-    "OKTA": "옥타",
-    "S": "센티넬원"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +12.19%(전일 종가 대비) · 개장 후 +1.61% · 7종목 중 7종목 상승 · 최고 팔로알토 +15.04% · 관련 속보 12건(12시간) · 평균 2일 연속 상승",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:CRWD",
-   "since": "2026-11-03",
    "until": "2026-12-08"
   },
   {
@@ -477,27 +529,6 @@
    "until": "2026-11-24"
   },
   {
-   "id": "MAG7",
-   "name": "빅테크(M7)",
-   "market": "미국",
-   "kw": "애플|Apple|마이크로소프트|Microsoft|알파벳|구글|Alphabet|Google|아마존|Amazon|메타|Meta\\b|빅테크|Magnificent",
-   "members": {
-    "AAPL": "애플",
-    "MSFT": "마이크로소프트",
-    "GOOGL": "알파벳",
-    "AMZN": "아마존",
-    "META": "메타",
-    "NVDA": "엔비디아",
-    "TSLA": "테슬라"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +0.16%(전일 종가 대비) · 개장 후 +1.54% · 7종목 중 4종목 상승 · 최고 알파벳 +3.58% · 관련 속보 10건(12시간)",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:MAGS",
-   "since": "2026-11-21",
-   "until": "2026-11-24"
-  },
-  {
    "id": "ESLT",
    "name": "엘빗 시스템즈",
    "market": "미국",
@@ -569,26 +600,6 @@
    "on": false,
    "auto": true,
    "since": "2026-11-17",
-   "until": "2026-11-19"
-  },
-  {
-   "id": "AISW",
-   "name": "AI 소프트웨어",
-   "market": "미국",
-   "kw": "팔란티어|Palantir|오라클|Oracle|서비스나우|ServiceNow|세일즈포스|Salesforce|스노우플레이크|Snowflake|소프트웨어|software",
-   "members": {
-    "PLTR": "팔란티어",
-    "ORCL": "오라클",
-    "NOW": "서비스나우",
-    "CRM": "세일즈포스",
-    "SNOW": "스노우플레이크",
-    "DDOG": "데이터도그"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 -2.75%(전일 종가 대비) · 개장 후 -1.80% · 6종목 중 5종목 하락 · 최저 세일즈포스 -6.28% · 관련 속보 2건(12시간)",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:PLTR",
-   "since": "2026-11-18",
    "until": "2026-11-19"
   },
   {
