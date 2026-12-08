@@ -17399,6 +17399,30 @@ window.TRL_UI = {
 "vi": "🏁 Giá chốt cuối cùng tại Hàn Quốc:",
 "id": "🏁 Harga penutupan terakhir di Korea:",
 "ar": "🏁 آخر سعر إغلاق في كوريا:"
+},
+"상승 {0}/{1} · 차터 커뮤니케이션, 버라이존, 아메리카 모빌 ADR 시리즈 L": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Charter Communications, Verizon, America Mobil ADR Series L",
+"ja": "上昇{0}/{1}・チャーターコミュニケーション、Verizon、America Mobil ADRシリーズL",
+"zh-hans": "崛起 {0}/{1} · Charter Communications、Verizon、美国美孚 ADR L 系列",
+"zh-hant": "崛起 {0}/{1} · Charter Communications、Verizon、美國美孚 ADR L 系列",
+"fr": "Montée {0}/{1} · Charter Communications, Verizon, America Mobil ADR série L",
+"de": "Rise {0}/{1} · Charter Communications, Verizon, America Mobil ADR Series L",
+"vi": "Rise {0}/{1} · Charter Communications, Verizon, America Mobil ADR Series L",
+"id": "Bangkit {0}/{1} · Charter Communications, Verizon, Amerika Mobil ADR Series L",
+"ar": "الارتفاع {0}/{1} · شركة Charter Communications، Verizon، America Mobil ADR Series L"
+},
+"통신 및 네트워킹": {
+"_mt": 1,
+"en": "Communications and Networking",
+"ja": "通信とネットワーキング",
+"zh-hans": "通讯和网络",
+"zh-hant": "通訊和網路",
+"fr": "Communications et réseautage",
+"de": "Kommunikation und Networking",
+"vi": "Truyền thông và Mạng",
+"id": "Komunikasi dan Jaringan",
+"ar": "الاتصالات والشبكات"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

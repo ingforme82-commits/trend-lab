@@ -9,15 +9,6 @@
 "zh-hans": "南方东英恒生科技每日 {0}x 杠杆 (港元) 每日/下跌通道/{1}前线",
 "zh-hant": "南方東英恒生科技每日 {0}x 槓桿 (港元) 每日/下跌通道/{1}前線"
 },
-"S&P{0} +{1}% · 나스닥{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 브렌트 ${9} · 속보 베센트, 이란 경제 내년 {10}월까지 {11}% 위축될 것이라고 밝힘 · 김치터미널": {
-"ar": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · أخبار عاجلة يقول بيسينت إن الاقتصاد الإيراني سينكمش بنسبة {11}% بحلول أكتوبر {10} من العام المقبل · محطة كيمتشي",
-"en": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News Besent says Iran's economy will shrink by {11}% by October {10} next year · Kimchi Terminal",
-"fr": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles Besent affirme que l'économie iranienne va diminuer de {11}% d'ici octobre {10} de l'année prochaine · Kimchi Terminal",
-"id": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Besent mengatakan ekonomi Iran akan menyusut {11}% pada Oktober {10} tahun depan · Terminal Kimchi",
-"vi": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Tin nóng Besent cho biết nền kinh tế Iran sẽ giảm {11}% vào tháng 10 {10} năm sau · Kimchi Terminal",
-"zh-hans": "标准普尔{0} +{1}% · 纳斯达克{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 Besent 称伊朗经济将于明年 10 月 {10} 萎缩 {11}% · Kimchi Terminal",
-"zh-hant": "標準普爾{0} +{1}% · 納斯達克{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 Besent 稱伊朗經濟將於明年 10 月 {10} 萎縮 {11}% · Kimchi Terminal"
-},
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
