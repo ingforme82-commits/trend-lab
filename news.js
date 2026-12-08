@@ -1929,7 +1929,7 @@
     const hrK = (new Date().getUTCHours() + 9) % 24;
     const slot = hrK >= 8 && hrK < 20 ? ["kr", "us", "jp", "tw", "cn", "eu", "vix", "crypto"] : ["us", "kr", "jp", "tw", "cn", "eu", "vix", "crypto"];
     const cOrd = (cc) => slot.indexOf(cc === "kr_index" ? "kr" : cc);
-    const nvidiaCodes = ["NVDA", "NVDL"];
+    const nvidiaCodes = ["NVDA"];
     const nvidiaGroups = nvidiaCodes.flatMap((code) => allGroups.flatMap((g) => {
       const item = g.cc === "us" && g.items.find((row) => row.code === code);
       return item ? [{...g, sector: code === "NVDA" ? "엔비디아" : "엔비디아 2배 롱", items: [item]}] : [];
@@ -1937,7 +1937,7 @@
     const remainingGroups = allGroups.map((g) => g.cc === "us"
       ? {...g, items: g.items.filter((it) => !nvidiaCodes.includes(it.code))} : g).filter((g) => g.items.length);
     const groups = [...nvidiaGroups, ...remainingGroups].sort((a, b) => cOrd(a.cc) - cOrd(b.cc));
-    const pairs = new Map([["NVDA", "NVDL"], ["^N225", "1357.T"], ["^VIX", "BTC-USD"], ["^HSI", "7500.HK"], ["7226.HK", "7552.HK"]]);
+    const pairs = new Map([["^N225", "1357.T"], ["^VIX", "BTC-USD"], ["^HSI", "7500.HK"], ["7226.HK", "7552.HK"]]);
     let pairEnd = null;
     groups.forEach((g, groupIndex) => {
       if (g.country !== lastC) { if (lastC) html += `</div>`; html += `<div class="ch-country"><p class="ch-ch">${chFlag(g)} ${esc(g.country)}${(window.trlMarketNoticesFor?.(g.cc === "kr_index" ? "kr" : g.cc) || []).map(({href,text}) => ` <a class="ch-holiday" href="${esc(href)}">${esc(text)}</a>`).join("")}</p>`; lastC = g.country; }
@@ -1960,6 +1960,14 @@
       items.forEach((item, index) => {
         const {regular, it} = item;
         const units = g.index || CH_POINTS.has(regular.code) ? "kr_index" : g.cc;
+        if (it.history_pending) {
+          const on = it.overnight, active = on && on.px > 0 && on.live && !on.stale && Date.now() - on.at >= 0 && Date.now() - on.at < 15 * 60000;
+          const px = active ? on.px : it.px, chg = active ? on.chg : it.chg;
+          const tone = chg > 0 ? "up" : chg < 0 ? "down" : "dim";
+          const pct = Number.isFinite(chg) ? (chg > 0 ? "+" : "") + chg.toFixed(2) + "%" : "—";
+          html += `<article class="ch-card" data-viewport-key="channel:${esc(it.code)}"><div class="ch-top"><b class="ch-nm">${esc(it.name)}</b></div><div class="ch-now"><span class="ch-quote"><b class="mn ${tone}">${px > 0 ? chFmt(units, px) : "—"}</b><b class="${tone}">${pct}</b></span><small>${active ? "오버나이트 " + hm(on.at) + " KST" : esc(it.day || "") + " 정규장 기준"}</small></div><p class="fine">${esc(it.history_pending)} · 일봉 ${it.daily_n || 0}개 / 최소 20개</p><p class="fine">${it.ma5 > 0 ? "5일선 " + chFmt(units, it.ma5) : "5일선 자료 부족"} · 채널/매매 시그널 미확정</p></article>`;
+          return;
+        }
         if (it.awaiting) {
           html += `<article class="ch-card" data-viewport-key="channel:${esc(it.code)}"><div class="ch-top"><b class="ch-nm">${esc(it.name)}</b><small>${esc(it.awaiting)}</small></div></article>`;
           return;
