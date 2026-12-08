@@ -9,6 +9,9 @@
 "zh-hans": "南方东英恒生科技每日 {0}x 杠杆 (港元) 每日/下跌通道/{1}前线",
 "zh-hant": "南方東英恒生科技每日 {0}x 槓桿 (港元) 每日/下跌通道/{1}前線"
 },
+"관심 종목 NXT 거래대금 {0}조": {
+"ja": "関心種目NXT取引代金{0}組"
+},
 "미국 현지 {0}월 {1}일 {2} 성명, {3} 의장 기자회견(한국 {4}/{5} {6}·{7}). 결정과 점도표 뒤 나스닥{8}·S&P{9} 선물과 미국 {10}년물 금리 반응을 확인합니다.": {
 "ar": "{2} بيان، {3} المؤتمر الصحفي للرئيس في {0} الشهر {1} في الولايات المتحدة (كوريا {4}/{5} {6}·{7}). بعد القرار والمخطط النقطي، تحقق من رد فعل العقود الآجلة لـ NASDAQ{8}·S&P{9} وسعر الفائدة الأمريكي {10} لسنوات.",
 "de": "{2} Erklärung, {3} Pressekonferenz des Vorsitzenden am {0} Monat {1} in den Vereinigten Staaten (Korea {4}/{5} {6}·{7}). Überprüfen Sie nach der Entscheidung und dem Punktdiagramm die Reaktion der NASDAQ{8}·S&P{9}-Futures und des US-{10}jährigen Zinssatzes.",
@@ -18,5 +21,15 @@
 "vi": "{2} Tuyên bố, {3} Cuộc họp báo của Chủ tịch vào {0} tháng {1} tại Hoa Kỳ (Hàn Quốc {4}/{5} {6}·{7}). Sau quyết định và biểu đồ dấu chấm, hãy kiểm tra phản ứng của hợp đồng tương lai NASDAQ{8}·S&P{9} và lãi suất năm {10} của Hoa Kỳ.",
 "zh-hans": "{2}声明，{3}主席于{0}月{1}在美国举行的新闻发布会（韩国{4}/{5}{6}·{7}）。决策和点图之后，检查纳斯达克{8}·标准普尔{9}期货和美国{10}年利率的反应。",
 "zh-hant": "{2}宣告，{3}主席於{0}月{1}在美國舉行的新聞釋出會（韓國{4}/{5}{6}·{7}）。決策和點圖之後，檢查納斯達克{8}·標準普爾{9}期貨和美國{10}年利率的反應。"
+},
+"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (+{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} -{13}% · 속보 🇰🇷 한국 반도체 섹터: 원익IPS +{14}% {15}% 넘게 상승 (섹터 평균 +{16}%) · 섹터 시세 감시": {
+"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · السوق الحرة SOXL ${3} (+{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (+{7}% · {8} الاستعلام الزمني الكوري) · {9} ارجع إلى مؤشر الوقت S&P{10} -{11}% · Nasdaq{12} -{13}% · الأخبار العاجلة 🇰🇷 قطاع أشباه الموصلات الكوري: Wonik IPS +{14}% يرتفع بأكثر من {15}% (متوسط القطاع +{16}%) · مراقبة أسعار القطاع",
+"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (+{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} -{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten 🇰🇷 Koreanischer Halbleitersektor: Wonik IPS +{14}% steigt um mehr als {15}% (Branchendurchschnitt +{16}%) · Sektorpreisüberwachung",
+"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (+{4}% · {5} Korean time query) · KORU free market ${6} (+{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking news 🇰🇷 Korean semiconductor sector: Wonik IPS +{14}% rises by more than {15}% (sector average +{16}%) · Sector price monitoring",
+"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (+{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (+{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} -{11}% · Nasdaq{12} -{13}% · Dernières nouvelles 🇰🇷 Secteur coréen des semi-conducteurs : Wonik IPS +{14}% en hausse de plus de {15}% (moyenne du secteur +{16}%) · Suivi des prix du secteur",
+"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (+{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} -{11}% · Nasdaq{12} -{13}% · Berita terkini sektor semikonduktor Korea Selatan: Wonik IPS +{14}% naik lebih dari {15}% (rata-rata sektor +{16}%) · Pemantauan harga sektor",
+"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (+{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} -{11}% · Nasdaq{12} -{13}% · Tin nóng 🇰🇷 Chất bán dẫn Hàn Quốc ngành: Wonik IPS +{14}% tăng hơn {15}% (trung bình ngành +{16}%) · Giám sát giá ngành",
+"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (+{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} -{11}% · 纳斯达克{12} -{13}% · 突发新闻🇰🇷韩国半导体行业：Wonik IPS +{14}% 上涨超过 {15}%（行业平均 +{16}%） · 行业价格监控",
+"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (+{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} -{11}% · 納斯達克{12} -{13}% · 突發新聞🇰🇷韓國半導體行業：Wonik IPS +{14}% 上漲超過 {15}%（行業平均 +{16}%） · 行業價格監控"
 }
 }

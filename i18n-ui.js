@@ -16835,6 +16835,78 @@ window.TRL_UI = {
 "vi": "Bán lẻ ô tô, phụ tùng và dịch vụ",
 "id": "Ritel kendaraan otomotif, suku cadang dan jasa",
 "ar": "Retail of automotive vehicles, parts and services"
+},
+"원유 공급": {
+"_mt": 1,
+"en": "crude oil supply",
+"ja": "原油供給",
+"zh-hans": "原油供应",
+"zh-hant": "原油供應",
+"fr": "approvisionnement en pétrole brut",
+"de": "Rohölversorgung",
+"vi": "cung cấp dầu thô",
+"id": "pasokan minyak mentah",
+"ar": "إمدادات النفط الخام"
+},
+"TOPIX 일봉·하락 채널·{0}일선": {
+"_mt": 1,
+"en": "TOPIX Daily/Decline Channel/{0} Frontline",
+"ja": "TOPIX 一峰・下落チャンネル・{0}一線",
+"zh-hans": "TOPIX 每日/下降通道/{0} 前线",
+"zh-hant": "TOPIX 每日/下降通道/{0} 前線",
+"fr": "TOPIX Quotidien/Decline Channel/{0} Frontline",
+"de": "TOPIX Daily/Decline Channel/{0} Frontline",
+"vi": "TOPIX Hàng ngày/Kênh từ chối/{0} Tuyến đầu",
+"id": "TOPIX Harian/Saluran Tolak/{0} Garis Depan",
+"ar": "TOPIX ديلي/قناة الرفض/{0} خط المواجهة"
+},
+"섹터 시세 감시": {
+"_mt": 1,
+"en": "Sector price monitoring",
+"ja": "セクター相場監視",
+"zh-hans": "行业价格监控",
+"zh-hant": "行業價格監控",
+"fr": "Suivi des prix du secteur",
+"de": "Branchenpreisüberwachung",
+"vi": "Giám sát giá ngành",
+"id": "Pemantauan harga sektor",
+"ar": "مراقبة أسعار القطاع"
+},
+"속보 🇰🇷 한국 반도체 섹터:": {
+"_mt": 1,
+"en": "Breaking News 🇰🇷 Korean Semiconductor Sector:",
+"ja": "速報🇰🇷韓国半導体セクター：",
+"zh-hans": "韩国半导体行业突发新闻🇰🇷：",
+"zh-hant": "韓國半導體行業突發新聞🇰🇷：",
+"fr": "Dernières nouvelles 🇰🇷 Secteur coréen des semi-conducteurs :",
+"de": "Aktuelle Nachrichten 🇰🇷 Koreanischer Halbleitersektor:",
+"vi": "Tin nóng 🇰🇷 Ngành bán dẫn Hàn Quốc:",
+"id": "Berita Terkini Sektor Semikonduktor Korea Selatan:",
+"ar": "الأخبار العاجلة 🇰🇷 قطاع أشباه الموصلات الكوري:"
+},
+"원익IPS": {
+"_mt": 1,
+"en": "Wonik IPS",
+"ja": "ウォンイックIPS",
+"zh-hans": "圆益IPS",
+"zh-hant": "圓益IPS",
+"fr": "Wonik IPS",
+"de": "Wonik IPS",
+"vi": "IPS Winik",
+"id": "Wonik IPS",
+"ar": "وونيك اي بي اس"
+},
+"평균": {
+"_mt": 1,
+"en": "average",
+"ja": "平均",
+"zh-hans": "平均",
+"zh-hant": "平均",
+"fr": "moyenne",
+"de": "Durchschnitt",
+"vi": "trung bình",
+"id": "rata-rata",
+"ar": "متوسط"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
