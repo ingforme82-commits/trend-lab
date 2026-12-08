@@ -1032,7 +1032,7 @@ def us_completed_check(code, day, yahoo_row, now, *, nh=None, kis_fetch=None):
     KIS is a separate read-only API. No provider response is inferred from a missing field."""
     global US_CHECK_LEFT
     if code.startswith("^") or code == "VIX":
-        return {"status": "not_applicable", "day": day, "sources": {}}
+        return {"status": "index_unverified", "day": day, "sources": {"Yahoo": round(float(yahoo_row[4]), 4)}}
     prices = {"Yahoo": round(float(yahoo_row[4]), 4)}
     if nh is None and kis_fetch is None:
         if US_CHECK_LEFT <= 0:
@@ -1375,7 +1375,7 @@ def build(now: datetime | None = None) -> dict:
 
     def pending(code, name, rows, live, reason):
         item = {"code": code, "name": name, "history_pending": reason, "daily_n": len(rows),
-                "live": bool(live), "stale": True, "rows": rows, "dd": 0}
+                "live": bool(live), "stale": True, "signal_eligible": False, "rows": rows, "dd": 0}
         if rows:
             item.update(day=rows[-1][0], px=rows[-1][4],
                         ma5=round(sum(r[4] for r in rows[-5:]) / 5, 4) if len(rows) >= 5 else None)
@@ -1466,7 +1466,7 @@ def build(now: datetime | None = None) -> dict:
                 it["basis_check"] = US_BASIS[code]
                 it["base"] = pc
                 it["base_day"] = rows[-2][0]
-                it["signal_eligible"] = US_BASIS[code].get("status") in ("verified","not_applicable")
+                it["signal_eligible"] = US_BASIS[code].get("status") == "verified"
                 if US_BASIS[code].get("status") == "conflict":
                     it.update(stale=True, state="자료 확인 중")
                     ERRS.append(f"{code} 정규장 종가 출처 불일치")
@@ -1584,7 +1584,7 @@ def build(now: datetime | None = None) -> dict:
                 prev[key] = {**was, "state": st}
         if g["cc"] != "kr_index":
             items.sort(key=lambda x: -x["dd"])
-        chan_items = [x for x in items if not x.get("ipo") and not x.get("history_pending") and not x.get("stale")]
+        chan_items = [x for x in items if not x.get("ipo") and not x.get("history_pending") and not x.get("stale") and x.get("signal_eligible") is not False]
         for i, it in enumerate(items):
             it["rank"] = i + 1
             if not it.get("ipo") and not it.get("history_pending"):
@@ -1614,8 +1614,14 @@ def build(now: datetime | None = None) -> dict:
         ERRS.append(f"장중 음봉 판정 {type(x).__name__}")
     if events:
         hist = (hist + events)[-60:]
+    # Preserve historical incident records locally, but do not publish an actionable signal
+    # generated before the completed-close migration, or for a currently unverified item.
+    blocked = {it["code"] for g in groups for it in g["items"] if it.get("signal_eligible") is False}
+    cutoff = int(datetime(2026,12,9,0,0,tzinfo=KST).timestamp()*1000)
+    def eligible_signal(sig):
+        return sig.get("code") not in blocked and (sig.get("cc") != "us" or sig.get("ts",0) >= cutoff)
     import hashlib
-    body = {"build": "chan-krx-overtime-kis-v3-global-sectors", "contact_policy": contact_policy, "rule": c["rule"], "stance": c.get("stance", ""), "global_sectors": c.get("global_sectors", []), "groups": groups, "log": hist[-20:][::-1], "signals": signals[::-1], "watch_signals": watch_signals[::-1], "resists": resists[::-1], "session_errs": session_errors[:20]}
+    body = {"build": "chan-krx-overtime-kis-v3-global-sectors", "contact_policy": contact_policy, "rule": c["rule"], "stance": c.get("stance", ""), "global_sectors": c.get("global_sectors", []), "groups": groups, "log": hist[-20:][::-1], "signals": [x for x in reversed(signals) if eligible_signal(x)], "watch_signals": [x for x in reversed(watch_signals) if eligible_signal(x)], "resists": [x for x in reversed(resists) if eligible_signal(x)], "session_errs": session_errors[:20]}
     fp = hashlib.sha1(json.dumps(body, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
     at = log.get("at") if log.get("fp") == fp and log.get("at") else int(now.timestamp() * 1000)   # 내용이 같으면 시각도 그대로(주말에 매분 올리지 않게)
     _save(LOG, {"contact_policy": contact_policy, "last": prev, "events": hist, "fp": fp, "at": at, "signals": signals, "watch_signals": watch_signals, "resists": resists})
