@@ -1480,6 +1480,7 @@
       return { cells: row(cells), notes: nxLine };
     }
     if (!n) return { cells: "", notes: "" };
+    if (cc === "us" && regular.basis_check?.status === "conflict") return {cells:row([none("전일 정규장 종가","기준가 확인 중")]),notes:""};
     if (cc === "us" && /=F$/.test(regular.code || "")) {
       const base = it.base > 0 ? it.base : rows[n - 2]?.[4];
       return { cells: row([base > 0 ? cell("cx-cls", "전일 정산가", chFmt(cc, base), esc(it.base_day || rows[n - 2]?.[0] || "")) : "",
@@ -1658,6 +1659,10 @@
     // 11/28 운영자: 장 마감 뒤(넥장·애프터 거래 끝)엔 카드 현재가·등락 = 그날 정규장 종가·등락. 끝난 시간외 값(NXT 마지막 −0.06%)을
     // 일간 등락처럼 머리에 쓰지 않고, 시간외는 종가 칸·보조 줄로만 보인다. CME 선물(24시간)은 그대로.
     const display = regular.display;
+    if (cc === "us" && regular.basis_check?.status === "conflict")
+      return {...regular, chg: null, stale: true, live: false, state: "자료 확인 중"};
+    if (cc === "us" && regular.live && display?.session === "정규장" && !/=F$/.test(regular.code || ""))
+      return chLive(regular); // regular candle uses regular OHLC, not the 04:00 pre-market open
     if (cc === "us" && opticalPremarketSymbols.has(regular.code)) {
       const now = Date.now();
       if (usPremarket(now)) {
@@ -1850,7 +1855,7 @@
 
   function chSigNow(it, cc, now) {
     const rows = it.rows || [], n = rows.length;
-    if (it.stale || n < 6 || !(it.px > 0)) return null;
+    if (it.stale || (it.basis_check && it.signal_eligible === false) || n < 6 || !(it.px > 0)) return null;
     const phase = chPhase(it, cc, now), sig = (tone, base) => ({tone, base, phase, label: phase + " · " + base});
     const cl = chCl(it), ma5p = cl.slice(-6, -1).reduce((a, b) => a + b, 0) / 5, pc = cl[n - 2], h = rows[n - 1][2], open = rows[n - 1][1];
     const resistance = it.channel_valid !== false && it.ma5 > 0 ? chResistance(it, h, pc, ma5p) : "";
