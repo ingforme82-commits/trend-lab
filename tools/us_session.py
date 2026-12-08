@@ -163,6 +163,16 @@ def last_regular_date(ts, cfg: dict | None = None) -> date:
     return prev_trading_day(d, cfg)
 
 
+def last_completed_regular_date(ts, cfg: dict | None = None) -> date:
+    """Last completed regular session, not the Korean calendar day or current partial US session."""
+    cfg = cfg or config()
+    t = _ny(ts)
+    d = t.date()
+    if is_trading_day(d, cfg) and t.hour * 60 + t.minute >= regular_close_minute(d, cfg):
+        return d
+    return prev_trading_day(d, cfg)
+
+
 def regular_rows(rows: list, ts, cfg: dict | None = None, key=lambda r: r[0]) -> list:
     """일봉 목록에서 정규장이 아직 열리지 않은 거래일 봉(오버나이트·프리마켓 체결로 생긴 봉)을 뺀다.
     날짜 키는 'MM/DD'·'YYYY-MM-DD'·'YYYYMMDD' 모두 받는다. MM/DD 는 ts 기준 연도(12→01 넘어감 처리)."""
