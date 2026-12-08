@@ -257,7 +257,7 @@
     if (!root) build();
     if (o.coin && !COINS.find((c) => c.k === o.coin)) COINS.push({ k: o.coin, n: o.name || o.coin.replace("xyz:", ""), d: 2, u: "$" });   // 화제 종목 등
     st.coin = o.coin || st.coin; st.sel = o.sel || null; st.bk = null; st.news = o.news || st.news;
-    if (st.sel) fitRange(); else st.range = 180;
+    if (st.sel) fitRange(); else st.range = 720;
     root.hidden = false; document.body.style.overflow = "hidden";
     load();
     clearInterval(st.timer); st.timer = setInterval(load, 30000);   // 열려 있는 동안 30초마다
