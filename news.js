@@ -61,6 +61,21 @@
     const age = now - checkedAt;
     return Number.isFinite(checkedAt) && age >= -60000 && age < 3 * 60000 && usPremarket(now);
   }
+  const opticalPremarketSymbols = new Set(["COHR", "LITE"]);
+  const usTradeDay = new Intl.DateTimeFormat("sv-SE", {timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"});
+  let usExtendedBoard = null;
+  function opticalPremarketQuote(code, board, now) {
+    if (!opticalPremarketSymbols.has(code) || !usPremarket(now)) return null;
+    const day = usTradeDay.format(now);
+    if (board?.us?.market_session !== "PRE" || board.us.trade_date !== day) return null;
+    const quote = board.rows?.find((row) => row.sym === code);
+    if (!quote || quote.sess !== "pre" || quote.trade_date !== day || !quote.live || quote.stale ||
+        !Number.isFinite(quote.at) || quote.at > now || now - quote.at > 15 * 60000 ||
+        !usPremarket(quote.at) || usTradeDay.format(quote.at) !== day ||
+        !usPremarketLive(quote.checked_at, now) || !Number.isFinite(quote.px) || quote.px <= 0 ||
+        !Number.isFinite(quote.base) || quote.base <= 0 || !Number.isFinite(quote.chg)) return null;
+    return quote;
+  }
   function usExtendedLive(e, regularAt, now = Date.now()) {
     if (!e?.live || e.stale) return false;
     if (usSess(e) === "프리마켓") return usPremarketLive(e.checked_at || e.at, now);
@@ -235,6 +250,7 @@
       }
       const commit = () => {
       if (j.updated < (window.trlUpdated || 0)) return;
+      usExtendedBoard = board;
       const visible = publicNews(j);
       news = visible.items.sort((a, b) => b.ts - a.ts); moves = visible.moves; series = j.series || {};
       tgsum = { topics: visible.topics }; window.trlAuto = publicAutoIssues(j.auto_issues || []); world = j.world || []; spot = j.spot || []; trend = j.trending || []; sectors = j.sectors || []; brief = j.brief || null;
@@ -1478,15 +1494,17 @@
       const af = point ? null : regular.after, d = point ? null : regular.display, on = point ? null : regular.overnight, fr = regular.fut_ref;
       const cu = CH_POINTS.has(regular.code) ? "kr_index" : cc;   // 12/7: 지수는 pt
       // 12/1 dev-20261201-1300: 오버나이트(거래소)·주간거래(증권사) 진행 중이면 오른쪽 칸에 먼저 — 정규장 종가 대비, 판정(채널·5일선)에는 안 씀
-      const side = on && on.px > 0 && (on.regular_close || on.base) > 0 ? ext(usSess(on), on.px, on.at, on.regular_close || on.base, `정규장 종가 대비${usVol(on)} · 표시만`)
+      const side = it.sharedPremarket ? ""
+        : on && on.px > 0 && (on.regular_close || on.base) > 0 ? ext(usSess(on), on.px, on.at, on.regular_close || on.base, `정규장 종가 대비${usVol(on)} · 표시만`)
         : af && af.px > 0 && af.base > 0 ? ext(af.live ? "애프터마켓" : "애프터마켓 마지막 체결", af.px, af.at, af.base, "정규장 종가 대비")
-        : d && d.session && d.session !== "정규장" && d.px > 0 ? ext(d.session === "프리마켓" && !usPremarketLive(d.checked_at || d.source_at, Date.now()) ? "프리마켓 마지막 체결" : d.session, d.px, d.source_at, close[4], "정규장 종가 대비")
+        : d && d.session && d.session !== "정규장" && d.px > 0 &&
+          !(d.session === "프리마켓" && opticalPremarketSymbols.has(regular.code)) ? ext(d.session === "프리마켓" && !usPremarketLive(d.checked_at || d.source_at, Date.now()) ? "프리마켓 마지막 체결" : d.session, d.px, d.source_at, close[4], "정규장 종가 대비")
         : regular.live ? none("시간외", "정규장 진행 중")
         // 12/7 운영자 "미국 지수 실시간": 지수는 시간외 거래가 없어 대응 CME 선물 현재가를 표시만(판정엔 안 씀)
         : futCell(fr) || none("시간외", "거래 없음");
       // 11/28 운영자 "중복 표시 수정": 마감 뒤에는 정규장 종가·등락이 아래 큰 줄에 있으므로 왼쪽 칸은 등락 기준인 전일 정규장 종가
-      const pv = regular.live ? close : rows[n - 2], pvPx = it.base > 0 ? it.base : pv?.[4];
-      return { cells: row([pvPx > 0 ? cell("cx-cls", "전일 정규장 종가", chFmt(cu, pvPx), esc(it.base_day || pv?.[0] || "")) : "", side]), notes: "" };
+      const pv = it.sharedPremarket || regular.live ? close : rows[n - 2], pvPx = it.base > 0 ? it.base : pv?.[4];
+      return { cells: row([pvPx > 0 ? cell("cx-cls", "전일 정규장 종가", chFmt(cu, pvPx), esc(it.base_day || (!it.sharedPremarket ? pv?.[0] : "") || "")) : "", side]), notes: "" };
     }
     const prev = regular.live ? null : rows[n - 2];
     const second = regular.live ? cell("cx-live", "장중", `<span class="${kc(regular.px / close[4] - 1)}">${chFmt(cc, regular.px)}</span>`, `${sgn((regular.px / close[4] - 1) * 100)} 전일 종가 대비`)
@@ -1640,6 +1658,19 @@
     // 11/28 운영자: 장 마감 뒤(넥장·애프터 거래 끝)엔 카드 현재가·등락 = 그날 정규장 종가·등락. 끝난 시간외 값(NXT 마지막 −0.06%)을
     // 일간 등락처럼 머리에 쓰지 않고, 시간외는 종가 칸·보조 줄로만 보인다. CME 선물(24시간)은 그대로.
     const display = regular.display;
+    if (cc === "us" && opticalPremarketSymbols.has(regular.code)) {
+      const now = Date.now();
+      if (usPremarket(now)) {
+        const day = usTradeDay.format(now).slice(5).replace("-", "/");
+        const quote = opticalPremarketQuote(regular.code, usExtendedBoard, now);
+        if (!quote) return {...regular, day, live: false, stale: true, awaiting: day + " 프리마켓 시세 확인 중"};
+        const close = regular.rows?.at(regular.live ? -2 : -1);
+        return {...regular, day, session: "프리마켓", px: quote.px, chg: quote.chg, base: quote.base,
+          base_day: close?.[4] === quote.base ? close[0] : null, change_basis: "전일 정규장 종가",
+          source_at: quote.at, live: true, stale: false, sharedPremarket: true};
+      }
+      if (display?.session === "프리마켓") return regular;
+    }
     if (cc === "us" && display?.live && display.session === "프리마켓" &&
         !usPremarketLive(display.checked_at || display.source_at, Date.now())) {
       return {...regular, live: false, stale: true};
@@ -1966,7 +1997,7 @@
       items.forEach((item, index) => {
         const {regular, it} = item;
         const units = g.index || CH_POINTS.has(regular.code) ? "kr_index" : g.cc;
-        if (it.history_pending) {
+        if (it.history_pending && !it.sharedPremarket && !it.awaiting) {
           const on = currentExt(it), active = on && on.px > 0;
           const px = active ? on.px : it.px, chg = active ? on.chg : it.chg;
           const tone = chg > 0 ? "up" : chg < 0 ? "down" : "dim";
@@ -1984,10 +2015,10 @@
           return;
         }
         if (it.ipo) { html += chIpoCard(it, g.cc); return; }      // 상장 초기 종목은 5분봉 흐름을 표시
-        liveItems.push({g, it});
+        if (!it.sharedPremarket) liveItems.push({g, it});
         const horizontal = g.cc === "us" ? chHorizontalLower(it.rows || []) : null;
         const invB = it.lev && it.lev.inverse && it.lev.base;   // 12/1 운영자 '추천대로': 인버스는 자체 채널이 아니라 기초 채널(반대 방향)로 판정
-        const sgNow = invB ? null : chSigNow(it, g.cc);
+        const sgNow = invB || it.sharedPremarket ? null : chSigNow(it, g.cc);
         const mi = index - pinN;   // 고정 종목은 순위·메달에서 뺀다
         const rank = mi + 1;
         const mdl = many && mi >= 0 && rankable(item) ? `<span class="ch-md m${Math.min(rank, 4)} notranslate" translate="no">${(/^(?:|ko)$/i.test(new URLSearchParams(location.search).get("lang") || "") && !/googtrans=\/ko\/(?!ko)/.test(document.cookie) ? ["금", "은", "동"][mi] : "") || rank}</span>` : "";
@@ -1999,7 +2030,7 @@
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${k}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span><small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "") : ""}</small></div>
-          ${cx.notes}${chChart(it, units, horizontal)}${chBaseRange(it, g.cc)}</article>`;
+          ${cx.notes}${chChart(it.sharedPremarket ? regular : it, units, horizontal)}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
       });
       html += `</div></div>`;
       if (g === pairEnd) { html += `</div>`; pairEnd = null; }
