@@ -13,6 +13,7 @@
     { code: "WTI", k: "xyz:CL", n: "WTI 무기한", d: 2, u: "$" },
     { code: "VIX", k: "srv:VIX", n: "VIX 공포지수", d: 2 },
     { code: "USDKRW", k: "srv:USDKRW", n: "원/달러", d: 1 },
+    { code: "KOSPI", k: "srv:KOSPI", n: "코스피", d: 2 },
     { code: "K200", k: "xyz:KR200", n: "코스피200", d: 2 },
     { code: "KOSDAQ", k: "srv:KOSDAQ", n: "코스닥", d: 2 },
     // 12/7 운영자: 금리·달러 묶음은 끝에 나란히 — 2년·10년·30년·달러인덱스·연준 기준금리
@@ -431,6 +432,32 @@
   }
 
   /* ── 작은 차트 카드: 변곡점 구간 색칠 + 그 직전 뉴스에만 빨간 점 ── */
+  const recentIndexCodes = new Set(["NQ", "SP", "KOSPI", "K200", "KOSDAQ"]);
+  function recentIndexPanel(rows) {
+    const [end, value] = rows.at(-1);
+    const recent = rows.filter(([time]) => time >= end - 20 * 60000);
+    const values = recent.map(([, price]) => price);
+    const low = Math.min(...values), range = Math.max(...values) - low;
+    const points = recent.map(([time, price]) => [
+      6 + (time - end + 20 * 60000) * 112 / (20 * 60000),
+      range ? 46 - (price - low) * 38 / range : 27,
+    ]);
+    const [x, y] = points.at(-1);
+    const direction = value >= values[0] ? "up" : "down";
+    const changes = [1, 5].map((minutes) => {
+      const target = end - minutes * 60000;
+      const base = recent.find(([time, price]) => Math.abs(time - target) <= 15000 && price > 0);
+      const delta = base ? pct((value / base[1] - 1) * 100) : '<span title="해당 시각 시세 없음">—</span>';
+      return `<span>${minutes}분 ${delta}</span>`;
+    }).join("");
+    const lastTime = `${md2(end)} ${hm(end)}`;
+    return `<div class="nc-recent"><div class="nc-recent-time" title="마지막 관측 시각 · 한국시간">${lastTime}</div>
+      <svg viewBox="0 0 124 54" role="img" aria-label="마지막 관측까지 20분 확대">
+        <polyline class="nc-line ${direction}" points="${points.map((point) => point.join(",")).join(" ")}"/>
+        <circle cx="${x}" cy="${y}" r="3" fill="currentColor"/>
+      </svg><div class="nc-recent-delta">${changes}</div></div>`;
+  }
+
   function drawCharts() {
     const card = (s) => {
       if (s.link) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="nc-f"><a href="${s.link}">${s.source} 원자료 보기</a></p></div>`;
@@ -497,8 +524,8 @@
       const val = (s.u || "") + last.toLocaleString("ko-KR", { maximumFractionDigits: s.d, minimumFractionDigits: s.d }) + (s.suf || "");
       const chTxt = s.bp ? `<b class="${cls(chg)}">${chg > 0 ? "+" : ""}${chg.toFixed(1)}bp</b>` : pct(chg);
       return `${cardStart}<div class="nc-h"><span class="nc-n">${title}</span>${validRate ? rateValue + rateChange : `<span class="nc-v">${val}</span>${chTxt}`}</div>
-        <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="nc-svg">${zones}<path d="${path}" class="nc-line ${chg >= 0 ? "up" : "down"}"/>${dots}${line}</svg>
-        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}${s.rate ? rateSource + "분 단위 차트 보기" : `최근 ${H}시간 · ${s.code === "KOSDAQ" ? "5분 추이 보기" : "누르면 1분봉"}${spread}`}</p></div>`;
+        <div class="nc-plot-row"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="nc-svg">${zones}<path d="${path}" class="nc-line ${chg >= 0 ? "up" : "down"}"/>${dots}${line}</svg>${recentIndexCodes.has(s.code) ? recentIndexPanel(c) : ""}</div>
+        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}${s.rate ? rateSource + "분 단위 차트 보기" : `최근 ${H}시간 · ${["KOSPI", "KOSDAQ"].includes(s.code) ? "5분 추이 보기" : "누르면 1분봉"}${spread}`}</p></div>`;
     };
     const more = q("#newsCharts .nc-more")?.open ? " open" : "";
     q("#newsCharts").innerHTML = CARDS.map(card).join("") +
