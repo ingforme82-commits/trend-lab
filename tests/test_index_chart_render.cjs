@@ -111,3 +111,14 @@ assert.ok(codes.every(c=>lev.includes('data-viewport-key="channel:'+c+'"')));
 assert.ok(lev.includes("일봉 축적 중") && lev.includes("채널/매매 시그널 미확정"));
 assert.ok(!lev.includes("NaN") && !lev.includes("Infinity"));
 console.log("레버리지 7종 통합 및 신규 ETF 데이터 부족 표시: PASS");
+
+const antoCard = lev.split('<article class="ch-card').find(x=>x.includes('data-viewport-key="channel:ANTO"'));
+assert.ok(antoCard.includes('class="ch-chart"'), "실제 일봉 3개도 캔들 표시");
+assert.ok(!/class="ch-(res|sup)( |")/.test(antoCard), "미확정 채널 금지");
+assert.ok(!antoCard.includes("NaN") && !antoCard.includes("Infinity"));
+pending.rows = [];
+pending.daily_n = 0;
+context.render();
+const emptyCard = elements.get("#chanBoard").innerHTML.split('<article class="ch-card').find(x=>x.includes('data-viewport-key="channel:ANTO"'));
+assert.ok(!emptyCard.includes('class="ch-chart"'), "일봉 없음은 차트 생략");
+console.log("신규 ETF 실제 일봉 및 채널 미확정 표시: PASS");

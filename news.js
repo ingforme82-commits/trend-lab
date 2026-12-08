@@ -1553,7 +1553,7 @@
     };
     let ymax = Math.max(...rows.map((r) => r[2])), ymin = Math.min(...rows.map((r) => r[3]));
     if (okCh) ymin = Math.max(Math.min(ymin, lo(n)), ymin * 0.85);
-    const pad = (ymax - ymin) * 0.05; ymax += pad; ymin -= pad;
+    const pad = Math.max((ymax - ymin) * 0.05, Math.abs(ymax) * 0.001, 0.0001); ymax += pad; ymin -= pad;
     const pw = W - M.l - M.r, ph = H - M.t - M.b, st = pw / N, X = (i) => M.l + st * (i + 0.5), Y = (v) => M.t + (ymax - v) / (ymax - ymin) * ph;
     const cid = "cc" + it.code.replace(/\W/g, "");
     let s = `<defs><clipPath id="${cid}"><rect x="${M.l}" y="${M.t}" width="${pw}" height="${ph}"/></clipPath></defs>`;
@@ -1561,7 +1561,7 @@
       s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(v)}" y2="${Y(v)}" class="ch-grid"/><text x="${W - M.r + 5}" y="${Y(v) + 3}" class="ch-ax">${chFmt(cc, v)}</text>`; }
     for (let i = 0; i < n - 4; i += 10) s += `<text x="${X(i)}" y="${H - 5}" class="ch-ax" text-anchor="middle">${rows[i][0]}</text>`;
     s += `<text x="${X(n - 1)}" y="${H - 5}" class="ch-ax" text-anchor="middle">${rows[n - 1][0]}</text><g clip-path="url(#${cid})">`;
-    const upperStart = it.upper_start ?? it.hi[0], lowerStart = it.lower_start ?? it.lo[0];
+    const upperStart = it.upper_start ?? it.hi?.[0] ?? 0, lowerStart = it.lower_start ?? it.lo?.[0] ?? 0;
     // 11/21 운영자 "상단 저항 채널 돌파했는데도 선이 그대로": 종가가 상단 +1% 위로 마감한 첫 봉(bk)부터는
     // 상단선을 '돌파한 상단 → 지지'(회색 점선)로 바꾸고, 새 저항은 돌파 뒤 최고가 수평선으로 그린다
     const clB = chCl(it), hiLast = Math.max(0, ...((it.hi && it.hi.length) ? it.hi : [upperStart]).filter(Number.isFinite));   // 11/28: 기준점이 표시 창(28봉) 밖이면 hi=[] → -Infinity 무한 반복으로 화면 멈춤
@@ -1971,7 +1971,7 @@
           const px = active ? on.px : it.px, chg = active ? on.chg : it.chg;
           const tone = chg > 0 ? "up" : chg < 0 ? "down" : "dim";
           const pct = Number.isFinite(chg) ? (chg > 0 ? "+" : "") + chg.toFixed(2) + "%" : "—";
-          html += `<article class="ch-card" data-viewport-key="channel:${esc(it.code)}"><div class="ch-top"><b class="ch-nm">${esc(it.name)}</b></div><div class="ch-now"><span class="ch-quote"><b class="mn ${tone}">${px > 0 ? chFmt(units, px) : "—"}</b><b class="${tone}">${pct}</b></span><small>${active ? esc(on.session_label || ({pre:"프리마켓",post:"애프터마켓",overnight:"오버나이트",day:"주간거래"})[on.sess] || "시간외") + " " + hm(on.at) + " KST" : esc(it.day || "") + (it.live ? " 정규장 장중 · 시세 확인" : " 정규장 기준")}</small></div><p class="fine">${esc(it.history_pending)} · 일봉 ${it.daily_n || 0}개 / 최소 20개</p><p class="fine">${it.ma5 > 0 ? "5일선 " + chFmt(units, it.ma5) : "5일선 자료 부족"} · 채널/매매 시그널 미확정</p></article>`;
+          html += `<article class="ch-card" data-viewport-key="channel:${esc(it.code)}"><div class="ch-top"><b class="ch-nm">${esc(it.name)}</b></div><div class="ch-now"><span class="ch-quote"><b class="mn ${tone}">${px > 0 ? chFmt(units, px) : "—"}</b><b class="${tone}">${pct}</b></span><small>${active ? esc(on.session_label || ({pre:"프리마켓",post:"애프터마켓",overnight:"오버나이트",day:"주간거래"})[on.sess] || "시간외") + " " + hm(on.at) + " KST" : esc(it.day || "") + (it.live ? " 정규장 장중 · 시세 확인" : " 정규장 기준")}</small></div><p class="fine">${esc(it.history_pending)} · 일봉 ${it.daily_n || 0}개 / 최소 20개</p><p class="fine">${it.ma5 > 0 ? "5일선 " + chFmt(units, it.ma5) : "5일선 자료 부족"} · 채널/매매 시그널 미확정</p>${active && it.px > 0 ? `<p class="fine">${esc(it.day || "")} 정규장 종가 ${chFmt(units, it.px)}</p>` : ""}${(it.rows || []).length ? chChart({...it, live: false, channel_valid: false, hi: [], lo: []}, units, null) : ""}</article>`;
           return;
         }
         if (it.awaiting) {
