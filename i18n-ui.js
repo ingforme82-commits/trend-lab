@@ -16739,6 +16739,102 @@ window.TRL_UI = {
 "vi": "⏱ Mạnh lần này ({0} giờ~): Chất bán dẫn và thiết bị bán dẫn",
 "id": "⏱ Kuat kali ini (jam {0}~): Semikonduktor dan peralatan semikonduktor",
 "ar": "⏱ قوية هذه المرة ({0} الساعة~): أشباه الموصلات ومعدات أشباه الموصلات"
+},
+"{0} · 하나 매크로": {
+"_mt": 1,
+"en": "{0} · One Macro",
+"ja": "{0} ・一つマクロ",
+"zh-hans": "{0} · 一个宏",
+"zh-hant": "{0} · 一個宏",
+"fr": "{0} · Une macro",
+"de": "{0} · Ein Makro",
+"vi": "{0} · Một macro",
+"id": "{0} · Satu Makro",
+"ar": "{0} · ماكرو واحد"
+},
+"☘ 물가 둔화 신호는 일부 확인됨. {0}월 에너지·휘발유 가격 하락과 함께 S&P Global 제조·서비스업 PMI에서 기업의 투입비용 및 판매가격 상승세가 완화됨": {
+"_mt": 1,
+"en": "☘ Some signs of slowing prices have been confirmed. {0} With the decline in energy and gasoline prices in March, the increase in corporate input costs and sales prices eased in the S&P Global manufacturing and service industry PMI.",
+"ja": "☘物価鈍化信号はいくつか確認されています。 {0}月エネルギー・ガソリン価格の下落とともに、S&P Global製造・サービスアップPMIで企業の投入費用及び販売価格の上昇が緩和される",
+"zh-hans": "☘ 一些价格放缓的迹象已得到证实。 {0} 随着3月份能源和汽油价格下降，标普全球制造业和服务业PMI中企业投入成本和销售价格涨幅有所放缓。",
+"zh-hant": "☘ 一些價格放緩的跡象已得到證實。 {0} 隨著3月份能源和汽油價格下降，標普全球製造業和服務業PMI中企業投入成本和銷售價格漲幅有所放緩。",
+"fr": "☘ Certains signes de ralentissement des prix se confirment. {0} Avec la baisse des prix de l'énergie et de l'essence en mars, la hausse des coûts des intrants et des prix de vente des entreprises s'est atténuée dans l'indice PMI du secteur manufacturier et des services de S&P Global.",
+"de": "☘ Einige Anzeichen einer Preisverlangsamung wurden bestätigt. {0} Mit dem Rückgang der Energie- und Benzinpreise im März ließ der Anstieg der Inputkosten und Verkaufspreise der Unternehmen im S&P Global Manufacturing and Service Industry PMI nach.",
+"vi": "👌 Một số dấu hiệu giảm giá đã được xác nhận. {0} Với việc giá năng lượng và xăng dầu giảm trong tháng 3, chi phí đầu vào và giá bán của doanh nghiệp tăng lên đã làm dịu chỉ số PMI ngành sản xuất và dịch vụ của S&P Global.",
+"id": "☘ Beberapa tanda perlambatan harga telah terkonfirmasi. {0} Dengan penurunan harga energi dan bensin di bulan Maret, kenaikan biaya input perusahaan dan harga jual berkurang di PMI industri manufaktur dan jasa S&P Global.",
+"ar": "☘ تم التأكد من بعض علامات تباطؤ الأسعار. {0} مع انخفاض أسعار الطاقة والبنزين في شهر مارس، تراجعت الزيادة في تكاليف مدخلات الشركات وأسعار المبيعات في مؤشر مديري المشتريات لقطاع التصنيع والخدمات التابع لشركة S&P Global."
+},
+"S{0} 기여 {1}p ({2}%)": {
+"_mt": 1,
+"en": "S{0} Contribution {1}p ({2}%)",
+"ja": "S{0} 貢献{1}p ({2}%)",
+"zh-hans": "S{0} 贡献 {1}p ({2}%)",
+"zh-hant": "S{0} 貢獻 {1}p ({2}%)",
+"fr": "S{0} Cotisation {1}p ({2}%)",
+"de": "S{0} Contribution {1}p ({2}%)",
+"vi": "S{0} Đóng góp {1}p ({2}%)",
+"id": "S{0} Kontribusi {1}p ({2}%)",
+"ar": "S{0} المساهمة {1}ع ({2}%)"
+},
+"기관 {0}억": {
+"_mt": 1,
+"en": "Institution {0} billion",
+"ja": "機関{0}億",
+"zh-hans": "机构 {0} 亿",
+"zh-hant": "機構 {0} 億",
+"fr": "Institution {0} milliards",
+"de": "Institution {0} Milliarden",
+"vi": "Tổ chức {0} tỷ",
+"id": "Institusi {0} miliar",
+"ar": "المؤسسة {0} مليار"
+},
+"속보 사우디-후티 충돌, 호르무즈 혼란으로 주요 걸프 주식 하락": {
+"_mt": 1,
+"en": "Breaking News Saudi-Houthi clashes, major Gulf stocks fall as chaos in Hormuz",
+"ja": "速報サウジ-フティ衝突、ホルムズの混乱による主要湾岸株式の下落",
+"zh-hans": "突发新闻 沙特与胡塞武装冲突，霍尔木兹混乱导致海湾主要股市下跌",
+"zh-hant": "突發新聞 沙特與胡塞武裝衝突，霍爾木茲混亂導致海灣主要股市下跌",
+"fr": "Affrontements saoudiens-houthis et chute des principales actions du Golfe dans le chaos à Ormuz",
+"de": "Aktuelle Nachrichten Zusammenstöße zwischen Saudi-Huthi und den Huthi, große Golfaktien fallen, während in Hormus Chaos herrscht",
+"vi": "Tin tức nóng hổi Cuộc đụng độ giữa Saudi-Houthi, chứng khoán lớn ở vùng Vịnh giảm do hỗn loạn ở Hormuz",
+"id": "Breaking News Bentrokan Saudi-Houthi, saham-saham utama Teluk jatuh karena kekacauan di Hormuz",
+"ar": "عاجل اشتباكات بين السعودية والحوثيين وتراجع الأسهم الخليجية الكبرى مع الفوضى في هرمز"
+},
+"방송": {
+"_mt": 1,
+"en": "broadcast",
+"ja": "放送",
+"zh-hans": "广播",
+"zh-hant": "廣播",
+"fr": "diffuser",
+"de": "Sendung",
+"vi": "phát sóng",
+"id": "siaran",
+"ar": "بث"
+},
+"온라인 서비스": {
+"_mt": 1,
+"en": "online service",
+"ja": "オンラインサービス",
+"zh-hans": "在线服务",
+"zh-hant": "線上服務",
+"fr": "service en ligne",
+"de": "Online-Dienst",
+"vi": "dịch vụ trực tuyến",
+"id": "layanan daring",
+"ar": "الخدمة عبر الإنترنت"
+},
+"자동차 차량, 부품 및 서비스 소매": {
+"_mt": 1,
+"en": "Retail of automotive vehicles, parts and services",
+"ja": "自動車、部品、サービス小売",
+"zh-hans": "汽车、零部件和服务零售",
+"zh-hant": "汽車、零部件和服務零售",
+"fr": "Commerce de détail de véhicules, pièces et services automobiles",
+"de": "Einzelhandel mit Kraftfahrzeugen, Teilen und Dienstleistungen",
+"vi": "Bán lẻ ô tô, phụ tùng và dịch vụ",
+"id": "Ritel kendaraan otomotif, suku cadang dan jasa",
+"ar": "Retail of automotive vehicles, parts and services"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
