@@ -1285,20 +1285,22 @@
       const pct = (px / ref - 1) * 100;
       return `<b class="${cls(pct)}">${pct > 0 ? "+" : ""}${pct.toFixed(2)}%</b>`;
     };
-    const cell = (kind, label, price, change, meta, basis = "") => `<div class="cx ${kind}"><span class="cx-l">${label}</span>
-      <strong class="cx-v">${price > 0 ? chFmt(cc, price) : "—"}</strong>${change}
-      <span class="cx-s">${meta}</span>${basis ? `<span class="cx-s">${basis}</span>` : ""}</div>`;
-    const regular = cell("cx-cls", close?.interval ? "정규장 마지막 5분봉" : "정규장 종가", close?.px,
+    const cell = (kind, label, short, price, change, meta, basis = "") => {
+      const detail = [label, meta, basis].filter(Boolean).join(" · ");
+      return `<span class="cx ${kind}" title="${esc(detail)}"><span class="cx-l" aria-label="${esc(detail)}">${short}</span>
+        <strong class="cx-v">${price > 0 ? chFmt(cc, price) : "—"}</strong>${change}</span>`;
+    };
+    const regular = cell("cx-cls", close?.interval ? "정규장 마지막 5분봉" : "정규장 종가", "종가", close?.px,
       amount(close?.px, close && !close.interval && close.at === it.source_at ? it.prev_close : null),
       close ? `${ny.format(close.at)} 뉴욕 거래일` : "정규장 종가 확인 중");
-    const after = cell("cx-ext", extended ? `시간외 · ${extended[5] === "post" ? "애프터마켓" : "프리마켓"}` : "시간외",
+    const after = cell("cx-ext", extended ? `시간외 · ${extended[5] === "post" ? "애프터마켓" : "프리마켓"}` : "시간외", extended?.[5] === "post" ? "애프터" : extended ? "프리" : "시간외",
       extended?.[4], extended && base ? amount(extended[4], base.px) : "",
       extended ? `마지막 기록 ${stamp(extended[0])}` : "시간외 기록 없음",
       extended ? (base ? `${ny.format(base.at).slice(5).replace("-", "/")} ${base.interval ? "정규장 마지막 5분봉" : "정규장 종가"} ${chFmt(cc, base.px)} 대비`
         : "같은 세션 기준 종가 확인 중") : "");
-    const live = latest?.[5] === "reg" && !finished ? cell("cx-live", "정규장 · 마지막 5분봉", latest[4],
+    const live = latest?.[5] === "reg" && !finished ? cell("cx-live", "정규장 · 마지막 5분봉", "장중", latest[4],
       close ? amount(latest[4], close.px) : "", `${stamp(latest[0])}`) : "";
-    return `<div class="cx-row ch-ant-prices">${regular}${after}${live}</div>`;
+    return `<div class="cx-row ch-ant-prices" tabindex="0" aria-label="앤트로픽 세션별 시세">${regular}${after}${live}</div>`;
   }
   // 11/20 운영자 "이제 대장이 ANT와 엔비디아": 상장 초기 종목의 5분봉 종가 흐름
   function chIpoCard(it, cc) {
@@ -1355,7 +1357,7 @@
     // 11/30 22시 운영자 "앤트로픽도 일봉상 볼 수 있게 · 색깔 단계 표시 동일 · 추세는 잡히면 표시": 단계 색은 다른 카드와 같은 체계(s1·s2·up),
     //  단계 판정 전이면 회색(wk). 채널·추세선은 일봉이 chan_min(20)개 모이면 서버가 채널 카드로 자동 전환 — 그 전엔 안내만.
     const tone = it.stage ? ["", "s1", "s2", "up"][it.stage] : "wk";
-    return `<article class="ch-card ch-ipo${it.stage ? " t-" + tone : ""}" data-viewport-key="channel:${esc(it.code)}">
+    return `<article class="ch-card ch-ipo${it.code === "ANT" ? " ch-ant" : ""}${it.stage ? " t-" + tone : ""}" data-viewport-key="channel:${esc(it.code)}">
       <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b></div>${summary}${refLine}${it.code === "ANT" ? '<p class="ch-ant-chart-label">정규장 일봉</p>' : ""}${chIpoDaily(it, cc)}
       ${it.code === "ANT" ? '<p class="ch-ant-chart-label">정규장·시간외 5분봉 <small>음영은 시간외</small></p>' : ""}${graph}
       ${last && it.code !== "ANT" ? `<p class="fine">마지막 봉 · ${sessions[last[5]] || "정규장"} · ${kstDay(last[0]).slice(5)} ${hm(last[0])} · ${chFmt(cc, last[4])}</p>` : ""}</article>`;
