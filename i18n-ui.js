@@ -16019,6 +16019,78 @@ window.TRL_UI = {
 "vi": "Sau giá đóng cửa · Thời gian đóng cửa ${0}",
 "id": "Setelah harga penutupan · Waktu penutupan ${0}",
 "ar": "بعد سعر الإغلاق · وقت الإغلاق ${0}"
+},
+"{0}-{1} {2} · 애프터마켓 · 종가 ${3}": {
+"_mt": 1,
+"en": "{0}-{1} {2} · Aftermarket · Closing price ${3}",
+"ja": "{0}-{1} {2} · アフターマーケット · 終値 ${3}",
+"zh-hans": "{0}-{1} {2} · 售后 · 收盘价 ${3}",
+"zh-hant": "{0}-{1} {2} · 售後 · 收盤價 ${3}",
+"fr": "{0}-{1} {2} · Marché secondaire · Cours de clôture {3} $",
+"de": "{0}-{1} {2} · Aftermarket · Schlusskurs ${3}",
+"vi": "{0}-{1} {2} · Hậu mãi · Giá đóng cửa ${3}",
+"id": "{0}-{1} {2} · Purna Jual · Harga penutupan ${3}",
+"ar": "{0}-{1} {2} · ما بعد البيع · سعر الإغلاق ${3}"
+},
+"{0}-{1} {2} · 정규장 · 종가 ${3}": {
+"_mt": 1,
+"en": "{0}-{1} {2} · Regular book · Closing price ${3}",
+"ja": "{0}-{1} {2} · 正規長 · 終値 ${3}",
+"zh-hans": "{0}-{1} {2} · 普通书 · 收盘价 ${3}",
+"zh-hant": "{0}-{1} {2} · 普通書 · 收盤價 ${3}",
+"fr": "{0}-{1} {2} · Livre régulier · Cours de clôture {3} $",
+"de": "{0}-{1} {2} · Reguläres Buch · Schlusspreis ${3}",
+"vi": "{0}-{1} {2} · Sách thường · Giá đóng cửa ${3}",
+"id": "{0}-{1} {2} · Buku reguler · Harga penutupan ${3}",
+"ar": "{0}-{1} {2} · الكتاب العادي · سعر الإغلاق ${3}"
+},
+"{0}-{1} {2} · 프리마켓 · 종가 ${3}": {
+"_mt": 1,
+"en": "{0}-{1} {2} · Pre-market · Closing price ${3}",
+"ja": "{0}-{1} {2} · フリーマーケット · 終値 ${3}",
+"zh-hans": "{0}-{1} {2} · 盘前 · 收盘价 ${3}",
+"zh-hant": "{0}-{1} {2} · 盤前 · 收盤價 ${3}",
+"fr": "{0}-{1} {2} · Pré-commercialisation · Cours de clôture {3} $",
+"de": "{0}-{1} {2} · Vorbörslich · Schlusskurs ${3}",
+"vi": "{0}-{1} {2} · Trước khi đưa ra thị trường · Giá đóng cửa ${3}",
+"id": "{0}-{1} {2} · Pra-pasar · Harga penutupan ${3}",
+"ar": "{0}-{1} {2} · ما قبل السوق · سعر الإغلاق ${3}"
+},
+"{0}-{1}-{2} 뉴욕 거래일": {
+"_mt": 1,
+"en": "{0}-{1}-{2} New York trading days",
+"ja": "{0}-{1}-{2} ニューヨーク取引日",
+"zh-hans": "{0}-{1}-{2} 纽约交易日",
+"zh-hant": "{0}-{1}-{2} 紐約交易日",
+"fr": "{0}-{1}-{2} Jours de bourse à New York",
+"de": "{0}-{1}-{2} New Yorker Handelstage",
+"vi": "{0}-{1}-{2} Ngày giao dịch tại New York",
+"id": "{0}-{1}-{2} hari perdagangan New York",
+"ar": "{0}-{1}-{2} أيام التداول في نيويورك"
+},
+"⚠ 날짜 엇갈림 — 회사 확정 {0}-{1}-{2} · 집계 {3}-{4}-{5}": {
+"_mt": 1,
+"en": "⚠ Staggered dates — Company confirmation {0}-{1}-{2} · Tally {3}-{4}-{5}",
+"ja": "⚠ 日付のずれ — 会社確定{0}-{1}-{2} · 集計{3}-{4}-{5}",
+"zh-hans": "⚠ 交错日期 — 公司确认 {0}-{1}-{2} · 理货 {3}-{4}-{5}",
+"zh-hant": "⚠ 交錯日期 — 公司確認 {0}-{1}-{2} · 理貨 {3}-{4}-{5}",
+"fr": "⚠ Dates échelonnées — Confirmation de l'entreprise {0}-{1}-{2} · Tally {3}-{4}-{5}",
+"de": "⚠ Gestaffelte Termine – Firmenbestätigung {0}-{1}-{2} · Bilanz {3}-{4}-{5}",
+"vi": "⚠ Ngày so le — Xác nhận của công ty {0}-{1}-{2} · Kiểm đếm {3}-{4}-{5}",
+"id": "⚠ Tanggal terhuyung — Konfirmasi perusahaan {0}-{1}-{2} · Penghitungan {3}-{4}-{5}",
+"ar": "⚠ التواريخ المتقطعة — تأكيد الشركة {0}-{1}-{2} · الحصيلة {3}-{4}-{5}"
+},
+"마지막 기록 {0}/{1} {2} KST": {
+"_mt": 1,
+"en": "Last record {0}/{1} {2} KST",
+"ja": "最後の記録 {0}/{1} {2} KST",
+"zh-hans": "最后记录 {0}/{1} {2} KST",
+"zh-hant": "最後記錄 {0}/{1} {2} KST",
+"fr": "Dernier enregistrement {0}/{1} {2} KST",
+"de": "Letzter Datensatz {0}/{1} {2} KST",
+"vi": "Bản ghi cuối cùng {0}/{1} {2} KST",
+"id": "Rekor terakhir {0}/{1} {2} KST",
+"ar": "آخر تسجيل {0}/{1} {2} بتوقيت كوريا"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

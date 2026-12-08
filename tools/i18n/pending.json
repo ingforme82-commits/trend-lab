@@ -9,53 +9,85 @@
 "zh-hans": "南方东英恒生科技每日 {0}x 杠杆 (港元) 每日/下跌通道/{1}前线",
 "zh-hant": "南方東英恒生科技每日 {0}x 槓桿 (港元) 每日/下跌通道/{1}前線"
 },
-"{0}-{1} {2} · 애프터마켓 · 종가 ${3}": {
-"ar": "{0}-{1} {2} · ما بعد البيع · سعر الإغلاق ${3}",
-"de": "{0}-{1} {2} · Aftermarket · Schlusskurs ${3}",
-"id": "{0}-{1} {2} · Purna Jual · Harga penutupan ${3}",
-"vi": "{0}-{1} {2} · Hậu mãi · Giá đóng cửa ${3}",
-"zh-hans": "{0}-{1} {2} · 售后 · 收盘价 ${3}",
-"zh-hant": "{0}-{1} {2} · 售後 · 收盤價 ${3}"
+"DAX 선물 실시간": {
+"ar": "العقود الآجلة لداكس في الوقت الحقيقي",
+"en": "DAX Futures Real Time",
+"fr": "Futures DAX en temps réel",
+"ja": "DAXギフトリアルタイム",
+"zh-hans": "实时 DAX 期货",
+"zh-hant": "實時 DAX 期貨"
 },
-"{0}-{1} {2} · 정규장 · 종가 ${3}": {
-"ar": "{0}-{1} {2} · الكتاب العادي · سعر الإغلاق ${3}",
-"de": "{0}-{1} {2} · Reguläres Buch · Schlusspreis ${3}",
-"id": "{0}-{1} {2} · Buku reguler · Harga penutupan ${3}",
-"vi": "{0}-{1} {2} · Sách thường · Giá đóng cửa ${3}",
-"zh-hans": "{0}-{1} {2} · 普通书 · 收盘价 ${3}",
-"zh-hant": "{0}-{1} {2} · 普通書 · 收盤價 ${3}"
+"KORU 오버나이트(나스닥) ${0} (+{1}% · {2} 한국 시간 조회)": {
+"en": "KORU Overnight (NASDAQ) ${0} (+{1}% · {2} Korea time inquiry)",
+"fr": "KORU Overnight (NASDAQ) {0} $ (+{1} % · {2} enquête sur l'heure en Corée)",
+"ja": "KORU オーバーナイト（ナスダック） ${0} (+{1}% · {2} 韓国時間照会)",
+"zh-hans": "KORU Overnight (纳斯达克) ${0} (+{1}% · {2} 韩国时间查询)",
+"zh-hant": "KORU Overnight (納斯達克) ${0} (+{1}% · {2} 韓國時間查詢)"
 },
-"{0}-{1} {2} · 프리마켓 · 종가 ${3}": {
-"ar": "{0}-{1} {2} · ما قبل السوق · سعر الإغلاق ${3}",
-"de": "{0}-{1} {2} · Vorbörslich · Schlusskurs ${3}",
-"id": "{0}-{1} {2} · Pra-pasar · Harga penutupan ${3}",
-"vi": "{0}-{1} {2} · Trước khi đưa ra thị trường · Giá đóng cửa ${3}",
-"zh-hans": "{0}-{1} {2} · 盘前 · 收盘价 ${3}",
-"zh-hant": "{0}-{1} {2} · 盤前 · 收盤價 ${3}"
+"SOXL 오버나이트(나스닥) ${0} (+{1}% · {2} 한국 시간 조회)": {
+"en": "SOXL Overnight (NASDAQ) ${0} (+{1}% · {2} Korean time inquiry)",
+"fr": "SOXL Overnight (NASDAQ) ${0} (+{1}% · {2} enquête sur l'heure coréenne)",
+"ja": "SOXLオーバーナイト（ナスダック） ${0} (+{1}% · {2} 韓国時間照会)",
+"zh-hans": "SOXL隔夜（纳斯达克）${0}（+{1}%·{2}韩国时间查询）",
+"zh-hant": "SOXL隔夜（納斯達克）${0}（+{1}%·{2}韓國時間查詢）"
 },
-"{0}-{1}-{2} 뉴욕 거래일": {
-"ar": "{0}-{1}-{2} أيام التداول في نيويورك",
-"de": "{0}-{1}-{2} New Yorker Handelstage",
-"id": "{0}-{1}-{2} hari perdagangan New York",
-"vi": "{0}-{1}-{2} Ngày giao dịch tại New York",
-"zh-hans": "{0}-{1}-{2} 纽约交易日",
-"zh-hant": "{0}-{1}-{2} 紐約交易日"
+"{0} · Semafor · 김치터미널 경유": {
+"en": "{0} · Semafor · Via Kimchi Terminal",
+"fr": "{0} · Semafor · Via Kimchi Terminal",
+"ja": "{0} · Semafor · キムチターミナル経由",
+"zh-hans": "{0} · Semafor · 通过泡菜码头",
+"zh-hant": "{0} · Semafor · 透過泡菜碼頭"
 },
-"⚠ 날짜 엇갈림 — 회사 확정 {0}-{1}-{2} · 집계 {3}-{4}-{5}": {
-"ar": "⚠ التواريخ المتقطعة — تأكيد الشركة {0}-{1}-{2} · الحصيلة {3}-{4}-{5}",
-"de": "⚠ Gestaffelte Termine – Firmenbestätigung {0}-{1}-{2} · Bilanz {3}-{4}-{5}",
-"id": "⚠ Tanggal terhuyung — Konfirmasi perusahaan {0}-{1}-{2} · Penghitungan {3}-{4}-{5}",
-"vi": "⚠ Ngày so le — Xác nhận của công ty {0}-{1}-{2} · Kiểm đếm {3}-{4}-{5}",
-"zh-hans": "⚠ 交错日期 — 公司确认 {0}-{1}-{2} · 理货 {3}-{4}-{5}",
-"zh-hant": "⚠ 交錯日期 — 公司確認 {0}-{1}-{2} · 理貨 {3}-{4}-{5}"
+"{0} · 아시아경제": {
+"en": "{0} · Asia Economy",
+"fr": "{0} · Économie asiatique",
+"ja": "{0}・アジア経済",
+"zh-hans": "{0}·亚洲经济",
+"zh-hant": "{0}·亞洲經濟"
 },
-"마지막 기록 {0}/{1} {2} KST": {
-"ar": "آخر تسجيل {0}/{1} {2} بتوقيت كوريا",
-"de": "Letzter Datensatz {0}/{1} {2} KST",
-"id": "Rekor terakhir {0}/{1} {2} KST",
-"vi": "Bản ghi cuối cùng {0}/{1} {2} KST",
-"zh-hans": "最后记录 {0}/{1} {2} KST",
-"zh-hant": "最後記錄 {0}/{1} {2} KST"
+"{0}시": {
+"ar": "{0}ساعة",
+"en": "{0}hour",
+"fr": "{0}heure",
+"ja": "{0}市",
+"zh-hans": "{0}小时",
+"zh-hant": "{0}小時"
+},
+"{0}시부터": {
+"ar": "من {0}",
+"en": "From {0}",
+"fr": "De {0}",
+"ja": "{0}時から",
+"zh-hans": "来自 {0}",
+"zh-hant": "來自 {0}"
+},
+"· 장중 저점": {
+"en": "· Intraday lows",
+"fr": "· Les plus bas intrajournaliers",
+"ja": "・章中低点",
+"zh-hans": "· 盘中低点",
+"zh-hant": "· 盤中低點"
+},
+"건강관리장비와용품": {
+"en": "Health care equipment and supplies",
+"fr": "Équipements et fournitures de soins de santé",
+"ja": "健康管理機器と用品",
+"zh-hans": "医疗保健设备和用品",
+"zh-hant": "醫療保健裝置和用品"
+},
+"기관 장중 추정 {0}차": {
+"en": "Institutional intraday estimate {0} difference",
+"fr": "Estimation intrajournalière institutionnelle {0} différence",
+"ja": "臓器腸の推定{0}差",
+"zh-hans": "机构盘中预估{0}差异",
+"zh-hant": "機構盤中預估{0}差異"
+},
+"디케이락": {
+"en": "DK Rock",
+"fr": "DK Rock",
+"ja": "ディケラック",
+"zh-hans": "DK摇滚",
+"zh-hant": "DK搖滾"
 },
 "미국 현지 {0}월 {1}일 {2} 성명, {3} 의장 기자회견(한국 {4}/{5} {6}·{7}). 결정과 점도표 뒤 나스닥{8}·S&P{9} 선물과 미국 {10}년물 금리 반응을 확인합니다.": {
 "ar": "{2} بيان، {3} المؤتمر الصحفي للرئيس في {0} الشهر {1} في الولايات المتحدة (كوريا {4}/{5} {6}·{7}). بعد القرار والمخطط النقطي، تحقق من رد فعل العقود الآجلة لـ NASDAQ{8}·S&P{9} وسعر الفائدة الأمريكي {10} لسنوات.",
@@ -67,26 +99,157 @@
 "zh-hans": "{2}声明，{3}主席于{0}月{1}在美国举行的新闻发布会（韩国{4}/{5}{6}·{7}）。决策和点图之后，检查纳斯达克{8}·标准普尔{9}期货和美国{10}年利率的反应。",
 "zh-hant": "{2}宣告，{3}主席於{0}月{1}在美國舉行的新聞釋出會（韓國{4}/{5}{6}·{7}）。決策和點圖之後，檢查納斯達克{8}·標準普爾{9}期貨和美國{10}年利率的反應。"
 },
-"방송": {
-"ar": "بث",
-"de": "Sendung",
-"id": "siaran",
-"vi": "phát sóng",
-"zh-hans": "广播",
-"zh-hant": "廣播"
+"반도체와반도체장비": {
+"en": "Semiconductors and semiconductor equipment",
+"fr": "Semi-conducteurs et équipements semi-conducteurs",
+"ja": "半導体と半導体装置",
+"zh-hans": "半导体及半导体设备",
+"zh-hant": "半導體及半導體裝置"
 },
-"온라인 서비스": {
-"ar": "الخدمة عبر الإنترنت",
-"de": "Online-Dienst",
-"id": "layanan daring",
-"vi": "dịch vụ trực tuyến",
-"zh-hans": "在线服务",
-"zh-hant": "線上服務"
+"브릴스": {
+"en": "Brills",
+"fr": "Brilles",
+"ja": "ブリルス",
+"zh-hans": "布里尔斯",
+"zh-hant": "布里爾斯"
 },
-"원유 공급": {
-"ar": "إمدادات النفط الخام"
+"상승 {0}/{1} · 디케이락, 브릴스, 클로봇": {
+"en": "Rise {0}/{1} · DK Rock, Brills, Clobot",
+"fr": "Montée {0}/{1} · DK Rock, Brills, Clobot",
+"ja": "上昇{0}/{1}・ディケラック、ブリルス、クロボット",
+"zh-hans": "崛起 {0}/{1} · DK Rock、Brills、Clobot",
+"zh-hant": "崛起 {0}/{1} · DK Rock、Brills、Clobot"
 },
-"자동차 차량, 부품 및 서비스 소매": {
-"ar": "Retail of automotive vehicles, parts and services"
+"상승 {0}/{1} · 액스비스, 삼성전기, 심텍": {
+"en": "Rise {0}/{1} · Axbis, Samsung Electro-Mechanics, Simmtech",
+"fr": "Montée {0}/{1} · Axbis, Samsung Electro-Mechanics, Simmtech",
+"ja": "上昇{0}/{1}・アクスビス、サムスン電気、シンテック",
+"zh-hans": "崛起 {0}/{1} · Axbis、三星电机、Simmtech",
+"zh-hant": "崛起 {0}/{1} · Axbis、三星電機、Simmtech"
+},
+"상승 {0}/{1} · 에코프로머티, 엘앤에프, 삼화콘덴서": {
+"en": "Rise {0}/{1} · Eco Promity, L&F, Samhwa Capacitor",
+"fr": "Montée {0}/{1} · Eco Promity, L&F, condensateur Samhwa",
+"ja": "上昇{0}/{1}",
+"zh-hans": "上升 {0}/{1} · Eco Promity、L&F、三和电容器",
+"zh-hant": "上升 {0}/{1} · Eco Promity、L&F、三和電容器"
+},
+"상승 {0}/{1} · 페스카로, 알멕, 아우토크립트": {
+"en": "Rise {0}/{1} · Pescaro, Almec, Autocrypt",
+"fr": "Montée {0}/{1} · Pescaro, Almec, Autocrypt",
+"ja": "上昇{0}/{1}・ペスカロ、アルメック、アウトクリプト",
+"zh-hans": "崛起 {0}/{1} · 佩斯卡罗、阿尔梅克、Autocrypt",
+"zh-hant": "崛起 {0}/{1} · 佩斯卡羅、阿爾梅克、Autocrypt"
+},
+"상승 {0}/{1} · 하나에어로, 한화시스템, 한화에어로스페이스": {
+"en": "Rise {0}/{1} · Hana Aero, Hanwha Systems, Hanwha Aerospace",
+"fr": "Augmentation {0}/{1} · Hana Aero, Hanwha Systems, Hanwha Aerospace",
+"ja": "上昇 {0}/{1} ・ハナエアロ、ハンファシステム、ハンファエアロスペース",
+"zh-hans": "崛起 {0}/{1} · 韩亚航空、韩华系统、韩华宇航",
+"zh-hant": "崛起 {0}/{1} · 韓亞航空、韓華系統、韓華宇航"
+},
+"속보 엔비디아, 이사회 내 추가 지연 논의 속 실적 발표 기한 맞추기 위해 노력 중": {
+"en": "Breaking News NVIDIA is working to meet the earnings release deadline amid further delay discussions within the board of directors",
+"fr": "Dernières nouvelles NVIDIA s'efforce de respecter la date limite de publication des résultats malgré de nouveaux retards dans les discussions au sein du conseil d'administration.",
+"ja": "速報NVIDIA、取締役会内の追加遅延議論の中で、実績発表期限を合わせるために努力中",
+"zh-hans": "突发新闻 NVIDIA 正在努力在董事会进一步推迟讨论的情况下按时发布财报",
+"zh-hant": "突發新聞 NVIDIA 正在努力在董事會進一步推遲討論的情況下按時釋出財報"
+},
+"알멕": {
+"en": "Almec",
+"fr": "Almèque",
+"ja": "アルメック",
+"zh-hans": "阿尔梅克",
+"zh-hant": "阿爾梅克"
+},
+"액스비스": {
+"en": "Axbis",
+"fr": "Axebis",
+"ja": "アクスビス",
+"zh-hans": "阿克斯比斯",
+"zh-hant": "阿克斯比斯"
+},
+"우주항공과국방": {
+"en": "Aerospace and Defense",
+"fr": "Aéronautique et Défense",
+"ja": "宇宙航空と防衛",
+"zh-hans": "航空航天和国防",
+"zh-hant": "航空航天和國防"
+},
+"유로스톡스{0} 선물 마지막": {
+"en": "Eurostoxx{0} futures last",
+"fr": "Derniers contrats à terme sur Eurostoxx{0}",
+"ja": "ユーロストック{0}ギフト最後",
+"zh-hans": "Eurostoxx{0} 期货最后",
+"zh-hant": "Eurostoxx{0} 期貨最後"
+},
+"철강": {
+"en": "steel",
+"fr": "acier",
+"ja": "スチール",
+"zh-hans": "钢",
+"zh-hant": "鋼"
+},
+"철강 주요종목": {
+"en": "Major steel stocks",
+"fr": "Principaux stocks d'acier",
+"ja": "鉄鋼主要種目",
+"zh-hans": "主要钢铁股",
+"zh-hant": "主要鋼鐵股"
+},
+"추정 {0}차 · {1} 확인": {
+"en": "Estimated {0} Difference {1} Confirmed",
+"fr": "Estimé {0} Différence {1} Confirmé",
+"ja": "推定{0}差・{1}確認",
+"zh-hans": "估计 {0} 差异 {1} 已确认",
+"zh-hant": "估計 {0} 差異 {1} 已確認"
+},
+"코세스": {
+"en": "coseth",
+"fr": "coseth",
+"ja": "コセス",
+"zh-hans": "科塞斯",
+"zh-hant": "科塞斯"
+},
+"코스닥{0}": {
+"en": "KOSDAQ{0}",
+"fr": "KOSDAQ{0}",
+"ja": "コスダック{0}",
+"zh-hans": "科斯达克{0}",
+"zh-hant": "科斯達克{0}"
+},
+"코스피 {0} (+{1}%) · 코스닥 {2} (+{3}%) · 삼성전자 +{4}% · SK하이닉스 +{5}% · 미국 정규장 마감 S&P{6} -{7}% · 나스닥{8} -{9}% · SOXL 오버나이트(나스닥) ${10} (+{11}% · {12} 한국 시간 조회) · KORU 오버나이트(나스닥) ${13} (+{14}% · {15} 한국 시간 조회) · WTI ${16} (-{17}%) · 브렌트 ${18} (-{19}%) · 속보 엔비디아, 이사회 내 추가 지연 논의 속 실적 발표 기한 맞추기 위해 노력 중 · 김치터미널": {
+"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · US regular trading close S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Overnight (NASDAQ) ${10} (+{11}% · {12} Korean time inquiry) · KORU Overnight (NASDAQ) ${13} (+{14}% · {15} View Korean time) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News Nvidia is working to meet the earnings release deadline amid further delay discussions within the board of directors · Kimchi Terminal",
+"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Clôture régulière aux États-Unis S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Overnight (NASDAQ) {10} $ (+{11}% · {12} enquête horaire coréenne) · KORU Overnight (NASDAQ) {13} $ (+{14}% · {15} Afficher l'heure coréenne) · WTI {16} $ (-{17}%) · Brent ${18} (-{19}%) · Dernières nouvelles Nvidia s'efforce de respecter la date limite de publication des résultats, dans un contexte de nouveaux retards dans les discussions au sein du conseil d'administration · Kimchi Terminal",
+"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星电子 +{4}% · SK Hynix +{5}% · 美国常规交易收盘价 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL 隔夜 (纳斯达克) ${10} (+{11}% · {12} 韩国时间查询) · KORU 隔夜(纳斯达克) ${13} (+{14}% · {15} 查看韩国时间) · WTI ${16} (-{17}%) · 布伦特原油 ${18} (-{19}%) · 突发新闻 在董事会进一步推迟讨论的情况下，Nvidia 正在努力满足财报发布截止日期 · Kimchi Terminal",
+"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星電子 +{4}% · SK Hynix +{5}% · 美國常規交易收盤價 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL 隔夜 (納斯達克) ${10} (+{11}% · {12} 韓國時間查詢) · KORU 隔夜(納斯達克) ${13} (+{14}% · {15} 檢視韓國時間) · WTI ${16} (-{17}%) · 布倫特原油 ${18} (-{19}%) · 突發新聞 在董事會進一步推遲討論的情況下，Nvidia 正在努力滿足財報釋出截止日期 · Kimchi Terminal"
+},
+"타임X AI": {
+"en": "TimeX AI",
+"fr": "IA TimeX",
+"ja": "タイムX AI",
+"zh-hans": "时代X人工智能",
+"zh-hant": "時代X人工智慧"
+},
+"페스카로": {
+"en": "Pescaro",
+"fr": "Pescaro",
+"ja": "ペスカロ",
+"zh-hans": "佩斯卡罗",
+"zh-hant": "佩斯卡羅"
+},
+"하나에어로": {
+"en": "Hana Aero",
+"fr": "Hana Aéro",
+"ja": "ハナエアロ",
+"zh-hans": "韩亚航空公司",
+"zh-hant": "韓亞航空公司"
+},
+"화학": {
+"en": "chemistry",
+"fr": "chimie",
+"ja": "化学",
+"zh-hans": "化学",
+"zh-hant": "化學"
 }
 }
