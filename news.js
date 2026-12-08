@@ -433,6 +433,7 @@
 
   /* ── 작은 차트 카드: 변곡점 구간 색칠 + 그 직전 뉴스에만 빨간 점 ── */
   const CARD_HOURS = 12;
+  const compactNewsCharts = window.matchMedia("(max-width: 760px)");
   function drawCharts() {
     const card = (s) => {
       if (s.link) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="nc-f"><a href="${s.link}">${s.source} 원자료 보기</a></p></div>`;
@@ -504,9 +505,12 @@
         <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="nc-svg">${zones}<path d="${path}" class="nc-line ${chg >= 0 ? "up" : "down"}"/>${dots}${line}</svg>
         <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}${s.rate ? rateSource + "분 단위 차트 보기" : `${CARD_HOURS}시간 보기 · 마지막 ${md2(t1)} ${hm(t1)} KST${spread}`}</p></div>`;
     };
-    const more = q("#newsCharts .nc-more")?.open ? " open" : "";
-    q("#newsCharts").innerHTML = CARDS.map(card).join("") +
-      `<details class="nc-more" style="grid-column:1/-1"${more}><summary>더 보기 · 원자재·해외 지수·신용 및 금리 참고</summary><div class="nc-grid" style="margin:8px 0 0">${MORE_CARDS.map(card).join("")}</div></details>`;
+    const charts = q("#newsCharts");
+    const more = charts.querySelector(".nc-more")?.open ? " open" : "";
+    const extraCards = MORE_CARDS.map(card).join("");
+    charts.innerHTML = CARDS.map(card).join("") + (compactNewsCharts.matches
+      ? `<details class="nc-more" style="grid-column:1/-1"${more}><summary>더 보기 · 원자재·해외 지수·신용 및 금리 참고</summary><div class="nc-grid" style="margin:8px 0 0">${extraCards}</div></details>`
+      : extraCards);
   }
 
   /* ── 📊 변곡점 지수 반응표: 변곡점 구간마다 다른 지수·유가·금·금리가 같은 구간에 얼마나 움직였는지(사실 집계) ── */
@@ -2395,6 +2399,7 @@
       si.addEventListener("keydown", (e) => { if (e.key === "Escape" && si.value) { si.value = ""; query = ""; shown = 10; drawList(); } });
     }
     const openCard = (e) => { const c = e.target.closest(".nc[data-coin]"); if (c) open(c.dataset.coin, sel); };
+    compactNewsCharts.addEventListener("change", drawCharts);
     q("#newsCharts").addEventListener("click", openCard);
     q("#newsCharts").addEventListener("keydown", (e) => { if (e.key === "Enter") openCard(e); });
     const ml = q("#moveList");
