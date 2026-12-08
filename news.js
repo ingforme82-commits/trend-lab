@@ -1678,7 +1678,8 @@
     const day = it.day ? it.day + " " : "";
     if (cc === "jp" && it.day === kstDay(Date.now()).slice(5).replace("-", "/")) {
       const now = kst(Date.now()), minute = now.getHours() * 60 + now.getMinutes();
-      if (minute >= 690 && minute < 750) return day + "오전장 마감";
+      // 12/8 운영자 "왜 오전장 마감?": 도쿄증권거래소 점심 휴장(11:30~12:30, 한국·일본 같은 시각) — 오후장 재개 시각을 함께 적는다
+      if (minute >= 690 && minute < 750) return day + "점심 휴장 · 12:30 오후장";
     }
     if (it.stale) return day + "시세 확인 중";
     if (it.session && it.session !== "정규장") return day + it.session + (it.live ? "" : " 마지막");
