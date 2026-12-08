@@ -183,8 +183,9 @@ def regular_rows(rows: list, ts, cfg: dict | None = None, key=lambda r: r[0]) ->
         k = str(key(r)).strip()
         try:
             if len(k) == 5 and k[2] == "/":
-                y = t.year - (1 if int(k[:2]) > t.month else 0)
-                d = date(y, int(k[:2]), int(k[3:]))
+                d = date(t.year, int(k[:2]), int(k[3:]))
+                if d > t + timedelta(days=180):
+                    d = date(t.year - 1, d.month, d.day)
             elif len(k) == 8 and k.isdigit():
                 d = date(int(k[:4]), int(k[4:6]), int(k[6:]))
             else:
