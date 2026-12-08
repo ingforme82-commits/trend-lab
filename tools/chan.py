@@ -39,6 +39,7 @@ NBARS = 45
 UA = {"User-Agent": "Mozilla/5.0"}
 INDEX_META: dict[str, dict] = {}
 US_BASIS: dict[str, dict] = {}
+US_CHECK_LEFT = 2  # limit broker cross-checks per build to protect the minute collector
 ODD: dict[str, list[str]] = {}                         # 종목별 비정상 일봉 날짜(odd_bars) — 채널 기준점·접촉 후보에서 뺌
 ERRS: list[str] = []                                   # 이번 계산에서 빠진 종목·대체 경로(사이트 데이터 'errs' 로 보임)
 
@@ -1029,9 +1030,14 @@ def us_completed_check(code, day, yahoo_row, now, *, nh=None, kis_fetch=None):
     """Compare the same completed regular session, never an after-hours quote.
     NH period is intentionally reserved for outside US regular hours to protect the shared mock key.
     KIS is a separate read-only API. No provider response is inferred from a missing field."""
+    global US_CHECK_LEFT
     if code.startswith("^") or code == "VIX":
         return {"status": "not_applicable", "day": day, "sources": {}}
     prices = {"Yahoo": round(float(yahoo_row[4]), 4)}
+    if nh is None and kis_fetch is None:
+        if US_CHECK_LEFT <= 0:
+            return {"status":"single_source","day":day,"sources":prices,"deferred":True}
+        US_CHECK_LEFT -= 1
     if kis_fetch is None:
         def kis_fetch():
             import kis
@@ -1155,7 +1161,9 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
         e = dc.get(code) or {}
     if us_equity and e.get("schema") == "us-completed-close-v1" and e.get("day") == today:
         check = e.get("basis_check") or {}
-        if check.get("status") in ("single_source","conflict") and time.time() - e.get("checked_at",0) >= 1800:
+        needs_nh = "NH" not in (check.get("sources") or {}) and not _open_now("us", now, code)
+        delay = 60 if check.get("deferred") else 1800
+        if US_CHECK_LEFT > 0 and (check.get("status") in ("single_source","conflict") or (needs_nh and check.get("status") == "verified")) and time.time() - e.get("checked_at",0) >= delay:
             # Retry only after a bounded interval; refresh conflicts from the daily source as well.
             if check.get("status") == "conflict":
                 try:
@@ -1165,7 +1173,13 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
                         e["rows"] = fresh[-90:]
                 except Exception:
                     pass
-            e["basis_check"] = us_completed_check(code, today, e["rows"][-1], now)
+            latest = us_completed_check(code, today, e["rows"][-1], now)
+            if check.get("day") == today and not latest.get("deferred") and latest.get("sources"):
+                # Keep successful same-day observations when a provider temporarily fails.
+                known = {**(check.get("sources") or {}), **latest["sources"]}
+                latest["sources"] = known
+                latest["status"] = "single_source" if len(known) == 1 else "verified" if max(known.values()) - min(known.values()) <= 0.0100001 else "conflict"
+            e["basis_check"] = latest
             e["checked_at"] = time.time()
             dc[code] = e
             _save(DAILY,dc)
@@ -1328,6 +1342,8 @@ def build(now: datetime | None = None) -> dict:
     ERRS.clear()
     INDEX_META.clear()
     US_BASIS.clear()
+    global US_CHECK_LEFT
+    US_CHECK_LEFT = 2
     c = json.loads(CONF.read_text(encoding="utf-8"))
     from session_chan import collect as collect_sessions, display as display_session, closed_nxt_quote
     session_cache_path = keystore.state_dir() / "chan_sessions.json"
@@ -1391,7 +1407,7 @@ def build(now: datetime | None = None) -> dict:
                 rows, live = bars(g["cc"], code, observed_at)
             except Exception as x:  # noqa: BLE001
                 ERRS.append(f"{code} 시세 {type(x).__name__}")
-                if code in monitor_codes:
+                if code in monitor_codes or g["cc"] == "us":
                     items.append(pending(code, name, [], False, "시세 확인 중"))
                 continue
             if len(rows) < CHAN_MIN_ROWS:
@@ -1534,7 +1550,7 @@ def build(now: datetime | None = None) -> dict:
             was = prev.get(key) or {}
             quiet = bool(g.get("display_only")) or code in monitor_new or it.get("signal_eligible") is False                   # 12/1 운영자 '추천대로': 표시용 그룹(^SOX)은 시그널·사건 기록 없음(판정·주문 재료 아님)
             stamp = f"{rows[-1][0]}"
-            if not quiet and not index_stale and was.get("state") and was.get("state") != st:
+            if not quiet and not it.get("stale") and not index_stale and was.get("state") and was.get("state") != st:
                 events.append({"ts": int(now.timestamp() * 1000), "code": code, "text": f"{name}: {was['state']} → {st} ({_fmt(fcc, px)}, 상단선 {_fmt(fcc, ch['up_now'])}, 5일선 {_fmt(fcc, ch['ma5'])})"})
             if not quiet and live and cd["kind"] in ("bigup", "bigdn", "hammer", "shoot", "doji") and was.get("shape") != f"{stamp}:{cd['kind']}":
                 events.append({"ts": int(now.timestamp() * 1000), "code": code, "text": f"{name}: 오늘 캔들 {cd['name']} (시가 대비 {cd['vs_open']:+.2f}%, {_fmt(fcc, px)})"})
