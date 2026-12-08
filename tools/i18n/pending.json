@@ -9,11 +9,17 @@
 "zh-hans": "南方东英恒生科技每日 {0}x 杠杆 (港元) 每日/下跌通道/{1}前线",
 "zh-hant": "南方東英恒生科技每日 {0}x 槓桿 (港元) 每日/下跌通道/{1}前線"
 },
+"S&P{0} +{1}% · 나스닥{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 브렌트 ${9} · 속보 베센트, 이란 경제 내년 {10}월까지 {11}% 위축될 것이라고 밝힘 · 김치터미널": {
+"ar": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · أخبار عاجلة يقول بيسينت إن الاقتصاد الإيراني سينكمش بنسبة {11}% بحلول أكتوبر {10} من العام المقبل · محطة كيمتشي",
+"en": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News Besent says Iran's economy will shrink by {11}% by October {10} next year · Kimchi Terminal",
+"fr": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles Besent affirme que l'économie iranienne va diminuer de {11}% d'ici octobre {10} de l'année prochaine · Kimchi Terminal",
+"id": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Besent mengatakan ekonomi Iran akan menyusut {11}% pada Oktober {10} tahun depan · Terminal Kimchi",
+"vi": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Tin nóng Besent cho biết nền kinh tế Iran sẽ giảm {11}% vào tháng 10 {10} năm sau · Kimchi Terminal",
+"zh-hans": "标准普尔{0} +{1}% · 纳斯达克{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 Besent 称伊朗经济将于明年 10 月 {10} 萎缩 {11}% · Kimchi Terminal",
+"zh-hant": "標準普爾{0} +{1}% · 納斯達克{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 Besent 稱伊朗經濟將於明年 10 月 {10} 萎縮 {11}% · Kimchi Terminal"
+},
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
-},
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
 },
 "미국 현지 {0}월 {1}일 {2} 성명, {3} 의장 기자회견(한국 {4}/{5} {6}·{7}). 결정과 점도표 뒤 나스닥{8}·S&P{9} 선물과 미국 {10}년물 금리 반응을 확인합니다.": {
 "ar": "{2} بيان، {3} المؤتمر الصحفي للرئيس في {0} الشهر {1} في الولايات المتحدة (كوريا {4}/{5} {6}·{7}). بعد القرار والمخطط النقطي، تحقق من رد فعل العقود الآجلة لـ NASDAQ{8}·S&P{9} وسعر الفائدة الأمريكي {10} لسنوات.",
@@ -24,15 +30,5 @@
 "vi": "{2} Tuyên bố, {3} Cuộc họp báo của Chủ tịch vào {0} tháng {1} tại Hoa Kỳ (Hàn Quốc {4}/{5} {6}·{7}). Sau quyết định và biểu đồ dấu chấm, hãy kiểm tra phản ứng của hợp đồng tương lai NASDAQ{8}·S&P{9} và lãi suất năm {10} của Hoa Kỳ.",
 "zh-hans": "{2}声明，{3}主席于{0}月{1}在美国举行的新闻发布会（韩国{4}/{5}{6}·{7}）。决策和点图之后，检查纳斯达克{8}·标准普尔{9}期货和美国{10}年利率的反应。",
 "zh-hant": "{2}宣告，{3}主席於{0}月{1}在美國舉行的新聞釋出會（韓國{4}/{5}{6}·{7}）。決策和點圖之後，檢查納斯達克{8}·標準普爾{9}期貨和美國{10}年利率的反應。"
-},
-"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (+{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} +{13}% · 속보 미 재무부, 이란산 석유화학 제품 또는 석유를 운반한 혐의로 홍콩 및 니카라과 선적 유조선 {14}척 차단 · 김치터미널": {
-"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · السوق الحرة SOXL ${3} (+{4}% · {5} الاستعلام عن الوقت الكوري) · السوق الحرة KORU ${6} (+{7}% · {8} الاستعلام عن الوقت الكوري) · {9} ارجع إلى مؤشر الوقت S&P{10} -{11}% · NASDAQ{12} +{13}% · الأخبار العاجلة الأمريكية وزارة الخزانة والمنتجات الإيرانية تحظر {14} ناقلة نفط قادمة من هونج كونج ونيكاراغوا للاشتباه في نقل منتجات بتروكيماوية أو نفط محطة كيمتشي",
-"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (+{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} -{11}% · NASDAQ{12} +{13}% · Aktuelle Nachrichten US-Finanzministerium, Iranische Produkte blockierten {14} Öltanker aus Hongkong und Nicaragua wegen des Verdachts, petrochemische Produkte oder Öl zu transportieren Kimchi-Terminal",
-"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (+{4}% · {5} Korean time inquiry) · KORU free market ${6} (+{7}% · {8} Korean time inquiry) · {9} Refer to time index S&P{10} -{11}% · NASDAQ{12} +{13}% · Breaking news US Treasury, Iranian products Blocked {14} oil tankers from Hong Kong and Nicaragua on suspicion of transporting petrochemical products or oil Kimchi Terminal",
-"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (+{4}% · {5} enquête temporelle coréenne) · Marché libre KORU ${6} (+{7}% · {8} enquête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} -{11}% · NASDAQ{12} +{13}% · Dernières nouvelles Trésor américain, produits iraniens bloqués {14} pétroliers de Hong Kong et du Nicaragua soupçonnés de transporter des produits pétrochimiques ou du pétrole Kimchi Terminal",
-"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (+{4}% · {5} penyelidikan waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} penyelidikan waktu Korea) · {9} Lihat indeks waktu S&P{10} -{11}% · NASDAQ{12} +{13}% · Berita terkini Departemen Keuangan AS, produk Iran Diblokir {14} kapal tanker minyak dari Hong Kong dan Nikaragua karena dicurigai mengangkut produk petrokimia atau minyak Kimchi Terminal",
-"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (+{4}% · {5} Truy vấn theo giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn theo giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} -{11}% · NASDAQ{12} +{13}% · Tin nóng Kho bạc Hoa Kỳ, các sản phẩm của Iran Bị chặn {14} tàu chở dầu từ Hong Kong và Nicaragua vì nghi ngờ vận chuyển sản phẩm hóa dầu hoặc dầu Kimchi Terminal",
-"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (+{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} -{11}% · 纳斯达克{12} +{13}% · 美国突发新闻财政部、伊朗产品 因涉嫌运输石化产品或石油泡菜码头而被拦截{14}艘来自香港和尼加拉瓜的油轮",
-"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (+{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} -{11}% · 納斯達克{12} +{13}% · 美國突發新聞財政部、伊朗產品 因涉嫌運輸石化產品或石油泡菜碼頭而被攔截{14}艘來自香港和尼加拉瓜的油輪"
 }
 }
