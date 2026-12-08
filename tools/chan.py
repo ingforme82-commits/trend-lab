@@ -1125,7 +1125,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
                 ERRS.append(f"{code} 네이버 일봉 {type(x).__name__}")
         if us_equity:
             # Cache only completed sessions; the current regular bar is never persisted as yesterday's close.
-            rows = [r for r in rows if _iso(r[0], now.astimezone(NY_TZ)) <= today]
+            rows = us_session.regular_rows(rows, datetime.combine(completed, datetime.min.time(), NY_TZ).replace(hour=16))
             fetched = bool(rows and rows[-1][0] == completed.strftime("%m/%d"))
             if not fetched:
                 dc[code] = {**e, "retry_day": today, "retry_at": time.time()}
@@ -1160,7 +1160,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
             if check.get("status") == "conflict":
                 try:
                     fresh = _yahoo(code, "6mo", "1d")
-                    fresh = [r for r in fresh if _iso(r[0], now.astimezone(NY_TZ)) <= today]
+                    fresh = us_session.regular_rows(fresh, datetime.combine(completed, datetime.min.time(), NY_TZ).replace(hour=16))
                     if fresh and fresh[-1][0] == completed.strftime("%m/%d"):
                         e["rows"] = fresh[-90:]
                 except Exception:
@@ -1216,7 +1216,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
     if code == "SNDK" and rows and live and not 0.4 <= live[-1][4] / rows[-1][4] <= 2.5:
         ERRS.append("SNDK 분할 가격 기준 불일치")
         live = []
-    if cc == "us" and live:                                # 11/20: CME 선물은 야후가 약 10분 늦다 → NH 실시간 현재가로 오늘 봉 종가
+    if fut and live:                                # 11/20: CME 선물은 야후가 약 10분 늦다 → NH 실시간 현재가로 오늘 봉 종가
         try:
             from nhfut import cme_live
             q = cme_live(code, ref=live[-1][4])
@@ -1396,8 +1396,8 @@ def build(now: datetime | None = None) -> dict:
                 continue
             if len(rows) < CHAN_MIN_ROWS:
                 ERRS.append(f"{code} 일봉 {len(rows)}개뿐")
-                if code in monitor_codes:
-                    items.append(pending(code, name, rows, live, "일봉 축적 중"))
+                if code in monitor_codes or g["cc"] == "us":
+                    items.append(pending(code, name, rows, live, "일봉 축적 중" if rows else "정규장 종가 확인 중"))
                 continue
             rules = {**(c.get("contact_rules") or {}), "exclude_days": ODD.get(code) or []}
             if code in monitor_new and code not in (c.get("anchors_by_code") or {}):
@@ -1568,7 +1568,7 @@ def build(now: datetime | None = None) -> dict:
                 prev[key] = {**was, "state": st}
         if g["cc"] != "kr_index":
             items.sort(key=lambda x: -x["dd"])
-        chan_items = [x for x in items if not x.get("ipo") and not x.get("history_pending")]
+        chan_items = [x for x in items if not x.get("ipo") and not x.get("history_pending") and not x.get("stale")]
         for i, it in enumerate(items):
             it["rank"] = i + 1
             if not it.get("ipo") and not it.get("history_pending"):
