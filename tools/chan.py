@@ -38,6 +38,7 @@ LOG = keystore.state_dir() / "chan_log.json"
 NBARS = 45
 UA = {"User-Agent": "Mozilla/5.0"}
 INDEX_META: dict[str, dict] = {}
+US_BASIS: dict[str, dict] = {}
 ODD: dict[str, list[str]] = {}                         # 종목별 비정상 일봉 날짜(odd_bars) — 채널 기준점·접촉 후보에서 뺌
 ERRS: list[str] = []                                   # 이번 계산에서 빠진 종목·대체 경로(사이트 데이터 'errs' 로 보임)
 
@@ -1024,6 +1025,52 @@ def _save(p: Path, d: dict) -> None:
         pass
 
 
+def us_completed_check(code, day, yahoo_row, now, *, nh=None, kis_fetch=None):
+    """Compare the same completed regular session, never an after-hours quote.
+    NH period is intentionally reserved for outside US regular hours to protect the shared mock key.
+    KIS is a separate read-only API. No provider response is inferred from a missing field."""
+    if code.startswith("^") or code == "VIX":
+        return {"status": "not_applicable", "day": day, "sources": {}}
+    prices = {"Yahoo": round(float(yahoo_row[4]), 4)}
+    if kis_fetch is None:
+        def kis_fetch():
+            import kis
+            # NYSE and NYSE Arca listings are distinct from Nasdaq.
+            exch = "AMS" if code in {"SOXL","SOXS","KORU","NVDL","NVDQ","TSMX","ANTO","SPCH","LLYX","SKDD"} else "NYS" if code in {"TSM","COHR"} else "NAS"
+            return kis.get("/uapi/overseas-price/v1/quotations/dailyprice", "HHDFS76240000",
+                           {"AUTH":"","EXCD":exch,"SYMB":code,"GUBN":"0","BYMD":day.replace("-",""),"MODP":"1"}).get("output2") or []
+    try:
+        for row in kis_fetch():
+            if str(row.get("xymd")) == day.replace("-", "") and _n(row.get("clos")) > 0:
+                prices["KIS"] = _n(row["clos"])
+                break
+    except Exception:
+        pass
+    if nh is None:
+        def nh():
+            from extended import nh_gap, _nh_gap, _nh_token
+            import nh_quotes
+            gap = nh_gap(now.timestamp())
+            if gap is None:
+                return []
+            with _nh_gap:
+                time.sleep(gap)
+                r = nh_quotes.request("/gbstock/quote/v1/period", {"Input_0":{"iem_cd":code,
+                    "end_dt":day.replace("-",""),"count":"5","maxavg":"0","gubun":"3",
+                    "xtick":"0001","today_cls":"0","market_cls":"1"}}, _nh_token())
+            return r.get("Output_1") or [] if r.get("rsp_cd") == "00000" else []
+    try:
+        for row in nh():
+            if str(row.get("bsop_date") or row.get("trade_date")) == day.replace("-", "") and _n(row.get("close_prc")) > 0:
+                prices["NH"] = _n(row["close_prc"])
+                break
+    except Exception:
+        pass
+    # One cent tolerance; a disagreement is never silently settled by averaging or a fallback.
+    status = "single_source" if len(prices) == 1 else "verified" if max(prices.values()) - min(prices.values()) <= 0.0100001 else "conflict"
+    return {"status":status,"day":day,"sources":prices}
+
+
 def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
     """(일봉 + 오늘 봉, 오늘 봉이 진행 중인가)."""
     if cc == "kr_index":
@@ -1040,12 +1087,12 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
     jp_after_close = cc == "jp" and now.weekday() < 5 and now.hour * 100 + now.minute >= 1531
     refresh_jp = jp_after_close and (e.get("day") != today or not e.get("closed"))
     yahoo_daily = cc not in ("kr", "jp")
-    refresh_odd = yahoo_daily and "odd" not in e                # 11/30 2차: 비정상 봉 표시가 없는 캐시는 한 번 다시 받음
+    refresh_odd = yahoo_daily and not us_equity and "odd" not in e                # 11/30 2차: 비정상 봉 표시가 없는 캐시는 한 번 다시 받음
     fut = cc == "us" and code.endswith("=F")
     refresh_fut = fut and e.get("schema") != "fut-session-20261207"   # 12/7: 세션 날짜 기준으로 한 번 다시 받음
     us_refresh = us_equity and (e.get("schema") != "us-completed-close-v1" or e.get("day") != today)
     us_retry = us_refresh and (e.get("retry_day") != today or time.time() - e.get("retry_at", 0) >= 300)
-    if refresh_fut or refresh_split or refresh_jp or refresh_odd or (us_retry if us_equity else e.get("day") != today or not e.get("rows")):
+    if (us_retry if us_equity else refresh_fut or refresh_split or refresh_jp or refresh_odd or e.get("day") != today or not e.get("rows")):
         rows, odd = [], []
         try:
             if cc == "kr":
@@ -1085,7 +1132,8 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
                 _save(DAILY, dc)
                 rows = []
             else:
-                dc[code] = {"day": today, "rows": rows[-90:], "odd": odd, "schema": "us-completed-close-v1"}
+                check = us_completed_check(code, today, rows[-1], now)
+                dc[code] = {"day": today, "rows": rows[-90:], "odd": odd, "schema": "us-completed-close-v1", "basis_check": check, "checked_at": time.time()}
                 if code == "SNDK":
                     dc[code]["split_schema"] = "sndk-split-20261120"
                 _save(DAILY, dc)
@@ -1105,6 +1153,23 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
                 dc[code]["closed"] = jp_after_close and rows[-1][0] == now.strftime("%m/%d")
             _save(DAILY, dc)
         e = dc.get(code) or {}
+    if us_equity and e.get("schema") == "us-completed-close-v1" and e.get("day") == today:
+        check = e.get("basis_check") or {}
+        if check.get("status") in ("single_source","conflict") and time.time() - e.get("checked_at",0) >= 1800:
+            # Retry only after a bounded interval; refresh conflicts from the daily source as well.
+            if check.get("status") == "conflict":
+                try:
+                    fresh = _yahoo(code, "6mo", "1d")
+                    fresh = [r for r in fresh if _iso(r[0], now.astimezone(NY_TZ)) <= today]
+                    if fresh and fresh[-1][0] == completed.strftime("%m/%d"):
+                        e["rows"] = fresh[-90:]
+                except Exception:
+                    pass
+            e["basis_check"] = us_completed_check(code, today, e["rows"][-1], now)
+            e["checked_at"] = time.time()
+            dc[code] = e
+            _save(DAILY,dc)
+        US_BASIS[code] = e.get("basis_check") or {"status":"single_source","day":today,"sources":{}}
     rows = [list(r) for r in e.get("rows") or []]
     ODD[code] = list(e.get("odd") or [])
     if cc == "jp":                                         # NH 일봉은 거래량이 없어 하루 종일 한 값(시=고=저=종, 스톱高 고정 등)만 비정상 봉으로
@@ -1262,6 +1327,7 @@ def build(now: datetime | None = None) -> dict:
     now = now or datetime.now(KST)
     ERRS.clear()
     INDEX_META.clear()
+    US_BASIS.clear()
     c = json.loads(CONF.read_text(encoding="utf-8"))
     from session_chan import collect as collect_sessions, display as display_session, closed_nxt_quote
     session_cache_path = keystore.state_dir() / "chan_sessions.json"
@@ -1380,6 +1446,14 @@ def build(now: datetime | None = None) -> dict:
             it = {"code": code, "name": name, "day": rows[-1][0], "live": live, "stale": market_stale, "px": px, "chg": round((px / pc - 1) * 100, 2),
                   "candle": cd, "state": st, **stage(rows, ch, px), "rows": [[r[0]] + [round(x, 2) for x in r[1:5]] for r in rows],
                   **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in ch.items()}}
+            if g["cc"] == "us" and code in US_BASIS:
+                it["basis_check"] = US_BASIS[code]
+                it["base"] = pc
+                it["base_day"] = rows[-2][0]
+                it["signal_eligible"] = US_BASIS[code].get("status") in ("verified","not_applicable")
+                if US_BASIS[code].get("status") == "conflict":
+                    it.update(stale=True, state="자료 확인 중")
+                    ERRS.append(f"{code} 정규장 종가 출처 불일치")
             odd_days = [r[0] for r in rows if r[0] in set(ODD.get(code) or [])]
             if odd_days:                                          # 11/30 2차: 화면·점검용 — 기준점·접촉에서 뺀 비정상 봉
                 it["odd_days"] = odd_days
@@ -1445,7 +1519,7 @@ def build(now: datetime | None = None) -> dict:
                             # 거래가 뜸한 종목(ARM·STX·KLAC 등)의 오래된 애프터 1분봉이 '자료 확인 중'으로 카드를 덮던 문제도 함께 막는다.
                             it["after"] = {"px": view["px"], "chg": view["chg"], "base": view.get("base"),
                                            "at": view.get("source_at"), "live": bool(view.get("live"))}
-                        elif view:
+                        elif view and (g["cc"] != "us" or code not in US_BASIS or US_BASIS[code].get("status") != "conflict"):
                             it["display"] = view
                     except (ValueError, TypeError, KeyError, IndexError):
                         session_errors.append(f"{code} 확장차트 계산 확인")
@@ -1458,7 +1532,7 @@ def build(now: datetime | None = None) -> dict:
             items.append(it)
             key = f"{code}"
             was = prev.get(key) or {}
-            quiet = bool(g.get("display_only")) or code in monitor_new                   # 12/1 운영자 '추천대로': 표시용 그룹(^SOX)은 시그널·사건 기록 없음(판정·주문 재료 아님)
+            quiet = bool(g.get("display_only")) or code in monitor_new or it.get("signal_eligible") is False                   # 12/1 운영자 '추천대로': 표시용 그룹(^SOX)은 시그널·사건 기록 없음(판정·주문 재료 아님)
             stamp = f"{rows[-1][0]}"
             if not quiet and not index_stale and was.get("state") and was.get("state") != st:
                 events.append({"ts": int(now.timestamp() * 1000), "code": code, "text": f"{name}: {was['state']} → {st} ({_fmt(fcc, px)}, 상단선 {_fmt(fcc, ch['up_now'])}, 5일선 {_fmt(fcc, ch['ma5'])})"})
