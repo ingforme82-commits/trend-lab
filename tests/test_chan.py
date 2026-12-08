@@ -22,6 +22,18 @@ def rows():
 
 
 class T(unittest.TestCase):
+    def test_us_leverage_seven_unique(self):
+        import json
+        cfg = json.loads((Path(__file__).resolve().parents[1] / "data" / "channels.json").read_text(encoding="utf-8"))
+        groups = [g for g in cfg["groups"] if g["cc"] == "us"]
+        group = next(g for g in groups if g["sector"] == "미국 핵심 레버리지 7종")
+        expected = {"ANTO", "KORU", "SOXL", "NVDL", "TSMX", "SPCH", "LLYX"}
+        self.assertEqual({code for code, _ in group["items"]}, expected)
+        self.assertEqual(len(group["items"]), 7)
+        all_codes = [code for g in groups for code, _ in g["items"]]
+        self.assertTrue(all(all_codes.count(code) == 1 for code in expected))
+        self.assertEqual(set(cfg["leveraged_monitor"]["new_codes"]), {"ANTO", "SPCH", "LLYX"})
+
     def test_channel_lines(self):
         ch = channel(rows(), A)
         self.assertEqual([rows()[i][0] for i in ch["hi"]], ["10/28", "11/11"])

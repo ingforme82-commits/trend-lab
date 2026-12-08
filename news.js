@@ -1929,7 +1929,7 @@
     const hrK = (new Date().getUTCHours() + 9) % 24;
     const slot = hrK >= 8 && hrK < 20 ? ["kr", "us", "jp", "tw", "cn", "eu", "vix", "crypto"] : ["us", "kr", "jp", "tw", "cn", "eu", "vix", "crypto"];
     const cOrd = (cc) => slot.indexOf(cc === "kr_index" ? "kr" : cc);
-    const nvidiaCodes = ["NVDA", "NVDL"];
+    const nvidiaCodes = ["NVDA"];
     const nvidiaGroups = nvidiaCodes.flatMap((code) => allGroups.flatMap((g) => {
       const item = g.cc === "us" && g.items.find((row) => row.code === code);
       return item ? [{...g, sector: code === "NVDA" ? "엔비디아" : "엔비디아 2배 롱", items: [item]}] : [];
@@ -1937,7 +1937,7 @@
     const remainingGroups = allGroups.map((g) => g.cc === "us"
       ? {...g, items: g.items.filter((it) => !nvidiaCodes.includes(it.code))} : g).filter((g) => g.items.length);
     const groups = [...nvidiaGroups, ...remainingGroups].sort((a, b) => cOrd(a.cc) - cOrd(b.cc));
-    const pairs = new Map([["NVDA", "NVDL"], ["^N225", "1357.T"], ["^VIX", "BTC-USD"], ["^HSI", "7500.HK"], ["7226.HK", "7552.HK"]]);
+    const pairs = new Map([["^N225", "1357.T"], ["^VIX", "BTC-USD"], ["^HSI", "7500.HK"], ["7226.HK", "7552.HK"]]);
     let pairEnd = null;
     groups.forEach((g, groupIndex) => {
       if (g.country !== lastC) { if (lastC) html += `</div>`; html += `<div class="ch-country"><p class="ch-ch">${chFlag(g)} ${esc(g.country)}${(window.trlMarketNoticesFor?.(g.cc === "kr_index" ? "kr" : g.cc) || []).map(({href,text}) => ` <a class="ch-holiday" href="${esc(href)}">${esc(text)}</a>`).join("")}</p>`; lastC = g.country; }
@@ -1949,8 +1949,14 @@
       }
       const many = g.items.length > 1 && g.cc !== "kr_index";
       const items = g.items.filter((r) => !CH_HIDE.has(r.code)).map((regular) => ({regular, it: chMarketQuote(regular, g.cc)}));   // 11/19 운영자: 다우 선물 내림
-      const rankable = ({it}) => Number.isFinite(it.chg) && !it.stale;
-      const strength = (item) => rankable(item) ? item.it.chg : -Infinity;
+      const leverageSeven = g.sector === "미국 핵심 레버리지 7종";
+      const currentExt = (regular) => {
+        const q = regular.overnight;
+        const age = Date.now() - q?.at;
+        return q && q.live && !q.stale && Number.isFinite(q.chg) && age >= 0 && age < 15 * 60000 ? q : null;
+      };
+      const rankable = ({it, regular}) => (leverageSeven && !!currentExt(regular)) || (Number.isFinite(it.chg) && !it.stale);
+      const strength = (item) => rankable(item) ? (leverageSeven ? currentExt(item.regular)?.chg ?? item.it.chg : item.it.chg) : -Infinity;
       // 12/7 운영자: AI 대장은 앤트로픽(ANT) 맨 앞 고정, 그 뒤 종목끼리 등락률 순 금·은·동
       const pin = g.sector === "AI 대장" ? "ANT" : null;
       const pinned = (item) => item.regular.code === pin ? 1 : 0;
@@ -1960,6 +1966,14 @@
       items.forEach((item, index) => {
         const {regular, it} = item;
         const units = g.index || CH_POINTS.has(regular.code) ? "kr_index" : g.cc;
+        if (it.history_pending) {
+          const on = currentExt(it), active = on && on.px > 0;
+          const px = active ? on.px : it.px, chg = active ? on.chg : it.chg;
+          const tone = chg > 0 ? "up" : chg < 0 ? "down" : "dim";
+          const pct = Number.isFinite(chg) ? (chg > 0 ? "+" : "") + chg.toFixed(2) + "%" : "—";
+          html += `<article class="ch-card" data-viewport-key="channel:${esc(it.code)}"><div class="ch-top"><b class="ch-nm">${esc(it.name)}</b></div><div class="ch-now"><span class="ch-quote"><b class="mn ${tone}">${px > 0 ? chFmt(units, px) : "—"}</b><b class="${tone}">${pct}</b></span><small>${active ? esc(on.session_label || ({pre:"프리마켓",post:"애프터마켓",overnight:"오버나이트",day:"주간거래"})[on.sess] || "시간외") + " " + hm(on.at) + " KST" : esc(it.day || "") + (it.live ? " 정규장 장중 · 시세 확인" : " 정규장 기준")}</small></div><p class="fine">${esc(it.history_pending)} · 일봉 ${it.daily_n || 0}개 / 최소 20개</p><p class="fine">${it.ma5 > 0 ? "5일선 " + chFmt(units, it.ma5) : "5일선 자료 부족"} · 채널/매매 시그널 미확정</p></article>`;
+          return;
+        }
         if (it.awaiting) {
           html += `<article class="ch-card" data-viewport-key="channel:${esc(it.code)}"><div class="ch-top"><b class="ch-nm">${esc(it.name)}</b><small>${esc(it.awaiting)}</small></div></article>`;
           return;
