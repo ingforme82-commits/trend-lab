@@ -1261,6 +1261,23 @@ def build(now: datetime | None = None) -> dict:
     except Exception as x:  # noqa: BLE001
         ERRS.append(f"KRX 종가 저장 {type(x).__name__}")
     ipo_cfg = c.get("ipo") or {}
+    monitor_codes = set((c.get("leveraged_monitor") or {}).get("codes") or [])
+    monitor_new = set((c.get("leveraged_monitor") or {}).get("new_codes") or [])
+    monitor_state = keystore.state_dir() / "chan_monitor_anchors.json"
+    monitor_anchors = _load(monitor_state)
+
+    def pending(code, name, rows, live, reason):
+        item = {"code": code, "name": name, "history_pending": reason, "daily_n": len(rows),
+                "live": bool(live), "stale": True, "rows": rows, "dd": 0}
+        if rows:
+            item.update(day=rows[-1][0], px=rows[-1][4],
+                        ma5=round(sum(r[4] for r in rows[-5:]) / 5, 4) if len(rows) >= 5 else None)
+        if len(rows) >= 2 and rows[-2][4] > 0:
+            item["chg"] = round((rows[-1][4] / rows[-2][4] - 1) * 100, 2)
+        on = ext_overnight(code, now, ext_cache) or (ext_overnight(code, now, on_extra) if on_extra else None)
+        if on:
+            item["overnight"] = on
+        return item
     for g in c["groups"]:
         items = []
         for code, name in g["items"]:
@@ -1282,11 +1299,28 @@ def build(now: datetime | None = None) -> dict:
                 observed_at = datetime.now(KST) if realtime_clock and g["cc"] == "kr_index" else now
                 rows, live = bars(g["cc"], code, observed_at)
             except Exception as x:  # noqa: BLE001
-                ERRS.append(f"{code} 시세 {type(x).__name__}"); continue
+                ERRS.append(f"{code} 시세 {type(x).__name__}")
+                if code in monitor_codes:
+                    items.append(pending(code, name, [], False, "시세 확인 중"))
+                continue
             if len(rows) < CHAN_MIN_ROWS:
-                ERRS.append(f"{code} 일봉 {len(rows)}개뿐"); continue
+                ERRS.append(f"{code} 일봉 {len(rows)}개뿐")
+                if code in monitor_codes:
+                    items.append(pending(code, name, rows, live, "일봉 축적 중"))
+                continue
             rules = {**(c.get("contact_rules") or {}), "exclude_days": ODD.get(code) or []}
-            anc = auto_anchors(code, rows, c, rules=rules) or (best_anchors(rows, rules) if code in ipo_cfg else None) or c["anchors"]   # 상장 초기에서 넘어온 종목은 공통 기준점 날짜가 상장 전이라 자기 일봉으로 고름   # 11/28: 종목별 기준점(중국·홍콩) 우선, 일주일마다 자동 갱신
+            if code in monitor_new and code not in (c.get("anchors_by_code") or {}):
+                anc = monitor_anchors.get(code)
+                if not anc:
+                    anc = best_anchors(rows, rules)
+                    if anc:
+                        monitor_anchors[code] = anc
+                        _save(monitor_state, monitor_anchors)
+                if not anc:
+                    items.append(pending(code, name, rows, live, "채널 기준점 검증 대기"))
+                    continue
+            else:
+                anc = auto_anchors(code, rows, c, rules=rules) or (best_anchors(rows, rules) if code in ipo_cfg else None) or c["anchors"]   # 상장 초기에서 넘어온 종목은 공통 기준점 날짜가 상장 전이라 자기 일봉으로 고름   # 11/28: 종목별 기준점(중국·홍콩) 우선, 일주일마다 자동 갱신
             if g.get("inverse") and code not in (c.get("anchors_by_code") or {}):   # 종목별 기준점은 그 종목 자체 일봉으로 고른 것이라 뒤집지 않음(11/28 SOXS)
                 # 11/21 운영자 "SKDD 하방 지지선 오류": 인버스는 기초자산과 반대로 움직이므로
                 anc = {"hi1": anc["lo1"], "hi2": anc["lo2"], "lo1": anc["hi1"], "lo2": anc["hi2"]}   # 기초자산 저점 구간 = 인버스 고점 구간
@@ -1294,7 +1328,10 @@ def build(now: datetime | None = None) -> dict:
             provisional = index_stale and rows[-1][0] == observed_at.strftime("%m/%d")
             ch = channel(rows, anc, rules, last_closed=not (live or provisional))
             if not ch:
-                ERRS.append(f"{code} 채널 기준점 없음"); continue
+                ERRS.append(f"{code} 채널 기준점 없음")
+                if code in monitor_codes:
+                    items.append(pending(code, name, rows, live, "채널 기준점 검증 대기"))
+                continue
             kb = None
             if g["cc"] == "kr":                                   # 11/20 운영자: 5일선 = 통합 종가, 기준가 = KRX 종가
                 try:
@@ -1396,7 +1433,7 @@ def build(now: datetime | None = None) -> dict:
             items.append(it)
             key = f"{code}"
             was = prev.get(key) or {}
-            quiet = bool(g.get("display_only"))                   # 12/1 운영자 '추천대로': 표시용 그룹(^SOX)은 시그널·사건 기록 없음(판정·주문 재료 아님)
+            quiet = bool(g.get("display_only")) or code in monitor_new                   # 12/1 운영자 '추천대로': 표시용 그룹(^SOX)은 시그널·사건 기록 없음(판정·주문 재료 아님)
             stamp = f"{rows[-1][0]}"
             if not quiet and not index_stale and was.get("state") and was.get("state") != st:
                 events.append({"ts": int(now.timestamp() * 1000), "code": code, "text": f"{name}: {was['state']} → {st} ({_fmt(fcc, px)}, 상단선 {_fmt(fcc, ch['up_now'])}, 5일선 {_fmt(fcc, ch['ma5'])})"})
@@ -1432,10 +1469,10 @@ def build(now: datetime | None = None) -> dict:
                 prev[key] = {**was, "state": st}
         if g["cc"] != "kr_index":
             items.sort(key=lambda x: -x["dd"])
-        chan_items = [x for x in items if not x.get("ipo")]
+        chan_items = [x for x in items if not x.get("ipo") and not x.get("history_pending")]
         for i, it in enumerate(items):
             it["rank"] = i + 1
-            if not it.get("ipo"):
+            if not it.get("ipo") and not it.get("history_pending"):
                 it["res_gap"] = round(res_gap(it, it["px"]), 2)
         if items:
             grp = {"cc": g["cc"], "country": g["country"], "sector": g["sector"], "items": items, **({"display_only": True} if g.get("display_only") else {})}
@@ -1525,11 +1562,11 @@ def attach_leveraged(groups: list[dict], cfg: dict, inverse: set | None = None) 
     12/1 운영자 '추천대로'(CIO 미국 숏 정비): 인버스 카드의 주 판정 = 기초 채널 거울(반대 방향). "also" = 함께 보여 줄 기초(SKDD 의 000660 종가)."""
     by = {it["code"]: (g, it) for g in groups for it in g["items"]}
     for g, it in by.values():
-        if not it.get("ipo") and it.get("rows") and (it["code"] in cfg or it.get("channel_reset")):
+        if not it.get("ipo") and not it.get("history_pending") and it.get("rows") and (it["code"] in cfg or it.get("channel_reset")):
             it["swing"] = swing_levels(it["rows"], exclude_days=it.get("odd_days"))
     for code, spec in cfg.items():
         g, it = by.get(code) or (None, None)
-        if code.startswith("_") or not it or it.get("ipo"):
+        if code.startswith("_") or not it or it.get("ipo") or it.get("history_pending"):
             continue
         lev = {"inverse": code in (inverse or set())}
         ref = spec.get("code") if isinstance(spec, dict) else spec
