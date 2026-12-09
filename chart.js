@@ -12,7 +12,7 @@
     { k: "srv:KOSPI", n: "코스피", d: 2 },
     { k: "srv:KOSDAQ", n: "코스닥", d: 2 },
     { k: "srv:US30Y", n: "미 30년물 금리", d: 3, bp: true, minuteQuotes: true },
-    { k: "srv:US10Y", n: "미 10년물 금리", d: 3, bp: true }, { k: "srv:DXY", n: "달러인덱스", d: 2 },
+    { k: "srv:US10Y", n: "미 10년물 금리", d: 3, bp: true, minuteQuotes: true }, { k: "srv:DXY", n: "달러인덱스", d: 2 },
   ];
   // 변곡점 자산 코드(서버 news.json의 moves.asset)
   const CODE = { "xyz:XYZ100": "NQ", "xyz:SP500": "SP", "xyz:KR200": "K200", "xyz:CL": "WTI", "xyz:BRENTOIL": "BRENT", "xyz:GOLD": "GOLD", "srv:US10Y": "US10Y", "srv:KOSPI": "KOSPI", "srv:KOSDAQ": "KOSDAQ", "srv:DXY": "DXY", "srv:VIX": "VIX", "BTC": "BTC", "srv:KQ150": "KQ150" };
@@ -181,7 +181,9 @@
       const vh = (x.v / vmax) * (volH - 6);
       s += `<rect x="${cx - bw / 2}" y="${H - pad.b - vh}" width="${bw}" height="${vh}" class="${c} v"/>`;
     });
-    const inWin = st.news.filter((n) => n.ts >= t0 && n.ts <= t1 + 60000);
+    const allInWin = st.news.filter((n) => n.ts >= t0 && n.ts <= t1 + 60000);
+    const inWin = meta.minuteQuotes && typeof window.trlTreasuryNews === "function"
+      ? window.trlTreasuryNews(st.coin.slice(4), allInWin, t0, t1 + 60000) : allInWin;
     // 변곡점 구간 색칠 + 그 관련 뉴스에만 빨간 점(이 자산 기준). 나머지 속보는 구간이 짧을 때만 회색 작은 점
     const myMoves = (window.trlMoves || []).filter((m) => m.asset === CODE[st.coin] && m.end >= t0 && m.start <= t1);
     const piv = new Set(myMoves.flatMap((m) => m.news || []));

@@ -28,3 +28,4 @@ jobs:
           node --check news.js
           node --check i18n-ui.js
           node tests/test_quote_clocks.cjs
+          node tests/test_treasury_news.cjs

@@ -18,7 +18,7 @@
     { code: "KOSDAQ", k: "srv:KOSDAQ", n: "코스닥", d: 2 },
     // 12/7 운영자: 금리·달러 묶음은 끝에 나란히 — 2년·10년·30년·달러인덱스·연준 기준금리
     { code: "US2Y", k: "srv:US2Y", n: "미 2년물 금리", d: 3, suf: "%", bp: true, rate: "2Y" },
-    { code: "US10Y", k: "srv:US10Y", n: "미 10년물 금리", d: 3, suf: "%", bp: true },
+    { code: "US10Y", k: "srv:US10Y", n: "미 10년물 금리", d: 3, suf: "%", bp: true, rate: "10Y" },
     { code: "US30Y", k: "srv:US30Y", n: "미 30년물 금리", d: 3, suf: "%", bp: true, rate: "30Y" },
     { code: "REAL10Y", n: "미 10년물 실질금리", real: true },   // 12/7 CIO: 재무부 TIPS 실질수익률 + 10년 기대인플레(명목−실질)
     { code: "DXY", k: "srv:DXY", n: "달러인덱스", d: 2 },
@@ -340,6 +340,41 @@
           !/금값|금 선물|\bgold\b|\b(?:boj|ecb|boc|tsx)\b/i.test(text));
     });
   }
+  const RATE_MATURITIES = {
+    US2Y: /(?:^|[^0-9])2\s*년(?:물|\s*(?:만기|국채))|\b2[ -]year\b/i,
+    US10Y: /(?:^|[^0-9])10\s*년(?:물|\s*(?:만기|국채))|\b10[ -]year\b/i,
+    US30Y: /(?:^|[^0-9])30\s*년(?:물|\s*(?:만기|국채))|\b30[ -]year\b/i,
+  };
+  const US_TREASURY = /미(?:국)?\s*(?:국채|재무부)|\bTreasur(?:y|ies)\b/i;
+  const FOREIGN_RATES = /한국은행|일본은행|유럽중앙은행|영란은행|호주중앙은행|영국 국채|일본 국채|독일 국채|한국 국채|\b(?:BOK|BOJ|ECB|BOE|RBA|Bunds?|gilts?|JGBs?|(?:Japan(?:ese)?|British|German|Korean)\s+\d+[- ]year)\b/i;
+  const RATE_POLICY = /점도표|대차대조표|금리\s*(?:인상|인하|동결|결정|전망)|통화정책|\b(?:dot[ -]plot|balance sheet|monetary policy|rates?|hawkish|dovish|FOMC\s+(?:statement|minutes|decision|press conference))\b/i;
+  const OTHER_ASSET = /금값|금 선물|유가|비트코인|모기지|부동산|포트폴리오|스털링|\b(?:gold|crude|oil|bitcoin|mortgage|portfolio|sterling|european shares)\b/i;
+  function treasuryNews(code, items, from, to) {
+    if (!RATE_MATURITIES[code]) return [];
+    const ranked = [];
+    for (const item of items) {
+      if (!Number.isFinite(item.ts) || item.ts < from || item.ts > to ||
+          ["섹터 시세", "주도 섹터", "추세 시그널", "관전 포인트"].includes(item.kind)) continue;
+      const title = [item.text, item.orig, item.title].filter(Boolean).join(" ");
+      const tag = (item.tags || []).includes("연준·금리");
+      const treasury = US_TREASURY.test(title) && (tag || /수익률|입찰|금리|채권|국채|\b(?:bond|bill|note|yield|auction|debt)s?\b/i.test(title));
+      const foreign = FOREIGN_RATES.test(title);
+      const matched = Object.entries(RATE_MATURITIES).filter(([, rx]) => rx.test(title)).map(([id]) => id);
+      const usYield = treasury || (tag && !foreign && /(?:국채\s*(?:금리|수익률)|\b(?:bond\s+)?yields?\b)/i.test(title));
+      if (matched.length && usYield && (!foreign || /미(?:국)?\s*국채|\bU\.?S\.?\s+Treasur/i.test(title))) {
+        if (matched.includes(code)) ranked.push([3, item]);
+        continue;
+      }
+      if (treasury && /(?:^|[^0-9])\d+\s*년물|\b\d+[ -]year\b/i.test(title)) continue;
+      if (foreign || OTHER_ASSET.test(title) || (!treasury && US_EQUITY_NEWS.test(title))) continue;
+      if (treasury) ranked.push([2, item]);
+      else if (tag && US_POLICY_NEWS.test(title) && RATE_POLICY.test(title)) {
+        const longEnd = /대차대조표|\bbalance sheet\b/i.test(title);
+        ranked.push([longEnd && code !== "US2Y" ? 2 : 1, item]);
+      }
+    }
+    return ranked.sort((a, b) => b[0] - a[0] || b[1].ts - a[1].ts).map(([, item]) => item);
+  }
   function reactKey(n) {
     const tags = n.tags || [], text = `${n.text || ""} ${n.title || ""}`, has = (t) => tags.includes(t);
     if (has("중동·유가")) return CARD.WTI;
@@ -357,6 +392,7 @@
     return CARD.SP;   // 11/28 운영자: 그 밖 시황·지수·정책 뉴스는 S&P500 반응
   }
   window.trlReactKey = reactKey;
+  window.trlTreasuryNews = treasuryNews;
   const rowsOf = (k) => {
     if (k.startsWith("srv:")) return series[k.slice(4)] || [];
     const direct = candles[k] || [];
@@ -543,13 +579,13 @@
       const isProxy = !!EXCHANGE_FUTURES[s.code];
       const title = s.n + (isProxy ? " · 무기한" : "");
       const exchange = isProxy ? exchangeFutureLine(s.code, brief?.futures, Date.now()) : "";
-      const rate = s.rate ? window.trlUst?.[s.rate] : null;
+      const rate = s.rate ? window.trlUst?.[s.rate] || (s.rate === "10Y" ? window.trlTnx : null) : null;
       const validRate = Number.isFinite(rate?.px) && rate.px > 0;
       const rateValue = validRate ? `<span class="nc-v">${rate.px.toFixed(3)}%</span>` : "";
       const rateChange = validRate && Number.isFinite(rate.bp)
         ? `<b class="${cls(rate.bp)}">${rate.bp > 0 ? "+" : ""}${rate.bp.toFixed(1)}bp</b>` : "";
       const rateTime = rate?.at ? `${md2(rate.at)} ${hm(rate.at)} KST` : "시각 미확인";
-      const rateSource = validRate ? `${esc(rate.src || "출처 미확인")} · ${rateTime}${rate.stale || !rate.at || Date.now() - rate.at > 30 * 60000 ? " · 마지막 시세" : ""} · ` : "";
+      const rateSource = validRate ? `${esc(rate.src || "출처 미확인")} · ${rateTime}${rate.stale || !rate.at || Date.now() - rate.at > 30 * 60000 || rate.at > Date.now() + 60000 ? " · 마지막 시세" : ""} · ` : "";
       const cardStart = `<div class="nc" data-coin="${s.k}" role="button" tabindex="0">`;
       if (c.length < 2) {
         if (s.rate) return `${cardStart}<div class="nc-h"><span class="nc-n">${title}</span>${rateValue}${rateChange}</div><p class="nc-f">${rateSource}분 단위 자료 대기</p></div>`;
@@ -571,7 +607,9 @@
         ? ` · 10년−2년 ${Math.round((tenYear.px - twoYear.px) * 100)}bp` : "";
       const zones = my.map((m) => `<rect x="${X(m.start).toFixed(1)}" y="0" width="${Math.max(2, X(m.end) - X(m.start)).toFixed(1)}" height="${Hh}" class="nc-zone ${m.move > 0 ? "up" : "dn"}"/>`).join("");
       const pivotNews = new Set(my.flatMap((m) => m.news || []).filter((ts) => ts >= t0 && ts <= t1));
-      const context = dedupe(usIndexNews(s.code, news, Math.max(t0, t1 - 90 * 60000), t1)).slice(0, 4);
+      const from = Math.max(t0, Date.now() - 90 * 60000);
+      const context = dedupe(s.rate ? treasuryNews(s.code, news, from, Math.min(Date.now(), t1 + 59_999))
+        : usIndexNews(s.code, news, Math.max(t0, t1 - 90 * 60000), t1)).slice(0, 4);
       const latestContext = context[0];
       const markers = new Map(context.map((n) => [n.ts, n]));
       for (const ts of pivotNews) markers.set(ts, null);
@@ -586,7 +624,7 @@
       const contextLine = latestContext ? `<p class="nc-f" title="${esc(newsText(latestContext))}">관련 속보 · ${hm(latestContext.ts)} ${esc(gist(newsText(latestContext), 75))}</p>` : "";
       return `${cardStart.replace(" role=", latestContext ? ` data-context-ts="${latestContext.ts}" role=` : " role=")}<div class="nc-h"><span class="nc-n">${title}</span>${validRate ? rateValue + rateChange : `<span class="nc-v">${val}</span>${chTxt}`}</div>
         <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="nc-svg">${zones}<path d="${path}" class="nc-line ${chg >= 0 ? "up" : "down"}"/>${dots}${line}</svg>
-        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}${s.rate ? rateSource + "분 단위 차트 보기" : `${CARD_HOURS}시간 보기 · 마지막 ${md2(t1)} ${hm(t1)} KST${spread}${basis}`}</p>${exchange}${contextLine}</div>`;
+        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}${s.rate ? rateSource + "분 단위 차트 보기" + spread : `${CARD_HOURS}시간 보기 · 마지막 ${md2(t1)} ${hm(t1)} KST${spread}${basis}`}</p>${exchange}${contextLine}</div>`;
     };
     const charts = q("#newsCharts");
     const more = charts.querySelector(".nc-more")?.open ? " open" : "";
