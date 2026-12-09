@@ -22,14 +22,14 @@
 "zh-hans": "{2}声明，{3}主席于{0}月{1}在美国举行的新闻发布会（韩国{4}/{5}{6}·{7}）。决策和点图之后，检查纳斯达克{8}·标准普尔{9}期货和美国{10}年利率的反应。",
 "zh-hant": "{2}宣告，{3}主席於{0}月{1}在美國舉行的新聞釋出會（韓國{4}/{5}{6}·{7}）。決策和點圖之後，檢查納斯達克{8}·標準普爾{9}期貨和美國{10}年利率的反應。"
 },
-"📐 장중 {0}일선 상향 관측 — SK하이닉스 ADR ${1}가 {2}일선 ${3} 위로 (어제 ${4}는 {5}일선 아래) · 채널 상단선 ${6}까지 -{7}%": {
-"ar": "📐 مراقبة لحظية صعودية للخط {0} — SK Hynix ADR ${1} أعلى الخط {2} ${3} (أمس ${4} تحت الخط {5}) · -{7}% إلى الخط العلوي للقناة ${6}",
-"de": "📐 Intraday-Aufwärtsbeobachtung der {0}-Linie – SK Hynix ADR ${1} liegt über der {2}-Linie ${3} (gestern lag ${4} unter der {5}-Linie) · -{7}% zur oberen Linie des Kanals ${6}",
-"en": "📐 Intraday upward observation of the {0} line — SK Hynix ADR ${1} is above the {2} line ${3} (yesterday ${4} is below the {5} line) · -{7}% to the upper line of the channel ${6}",
-"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — SK Hynix ADR ${1} est au-dessus de la ligne {2} ${3} (hier ${4} est en dessous de la ligne {5}) · -{7}% par rapport à la ligne supérieure du canal ${6}",
-"id": "📐 Pengamatan ke atas harian pada garis {0} — SK Hynix ADR ${1} berada di atas garis {2} ${3} (kemarin ${4} berada di bawah garis {5}) · -{7}% ke garis atas saluran ${6}",
-"vi": "📐 Quan sát hướng lên trong ngày của đường {0} — SK Hynix ADR ${1} nằm trên đường {2} ${3} (ngày hôm qua ${4} nằm dưới đường {5}) · -{7}% so với đường trên của kênh ${6}",
-"zh-hans": "📐 日内向上观察 {0} 线 — SK Hynix ADR ${1} 位于 {2} 线 ${3} 上方（昨天 ${4} 位于 {5} 线下方） · -{7}% 至通道上方线 ${6}",
-"zh-hant": "📐 日內向上觀察 {0} 線 — SK Hynix ADR ${1} 位於 {2} 線 ${3} 上方（昨天 ${4} 位於 {5} 線下方） · -{7}% 至通道上方線 ${6}"
+"위 그래프는 대장주 팔로알토(PANW)의 연도별 매출 전망치 변동 추이인데 지난 {0}월 실적 때 상향된 이후 매출 전망 변화는 거의 없습니다": {
+"ar": "يوضح الرسم البياني أعلاه التغير السنوي في توقعات المبيعات لشركة الأسهم الكبرى Palo Alto (PANW)، ولكن لم يكن هناك تغيير يذكر في توقعات المبيعات منذ رفعها في أداء الشهر {0} الماضي.",
+"de": "Die obige Grafik zeigt die jährliche Änderung der Umsatzprognose für das große Aktienunternehmen Palo Alto (PANW), aber seit der Erhöhung in der Performance des letzten {0} Monats hat sich die Umsatzprognose kaum verändert.",
+"en": "The graph above shows the yearly sales forecast change for major stock company Palo Alto (PANW), but there has been little change in the sales forecast since it was raised in last {0} month's performance.",
+"fr": "Le graphique ci-dessus montre l'évolution annuelle des prévisions de ventes pour la grande société par actions Palo Alto (PANW), mais il y a eu peu de changement dans les prévisions de ventes depuis qu'elles ont été augmentées lors des performances du {0} mois dernier.",
+"id": "Grafik di atas menunjukkan perubahan perkiraan penjualan tahunan untuk perusahaan saham besar Palo Alto (PANW), namun hanya ada sedikit perubahan dalam perkiraan penjualan sejak dinaikkan pada kinerja bulan {0} terakhir.",
+"vi": "Biểu đồ trên cho thấy sự thay đổi dự báo doanh số hàng năm của công ty chứng khoán lớn Palo Alto (PANW), nhưng có rất ít thay đổi trong dự báo doanh số kể từ khi nó được nâng lên trong hiệu suất của {0} tháng trước.",
+"zh-hans": "上图显示了主要股票公司 Palo Alto (PANW) 的年度销售预测变化，但自上 {0} 个月业绩上调以来，销售预测几乎没有变化。",
+"zh-hant": "上圖顯示了主要股票公司 Palo Alto (PANW) 的年度銷售預測變化，但自上 {0} 個月業績上調以來，銷售預測幾乎沒有變化。"
 }
 }
