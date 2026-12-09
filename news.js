@@ -1698,18 +1698,26 @@
     }
     if (cc === "tw" && it.code.endsWith(".TW")) {
       const quote = worldQuotes().find((row) => row.sym === it.code);
-      if (quote?.day === kstDay(Date.now())) {
-        const fresh = !quote.intraday || taiwanIntradayCurrent(quote.at);
-        if (fresh && quote.trend) {
+      const now = Date.now(), today = kstDay(now);
+      const sameDay = quote && kstDay(quote.at) === today &&
+        (quote.day === today || quote.day === today.slice(5).replace("-", "/"));
+      if (sameDay) {
+        const fresh = quote.intraday ? taiwanIntradayCurrent(quote.at, now) : quote.at <= now;
+        if (fresh && quote.trend?.source_at === quote.at) {
           return {...quote.trend, stale: false};
         }
         if (fresh) {
-          return {...it, day: quote.day, px: quote.px, chg: quote.chg, base: quote.prev,
+          return {...it, day: today.slice(5).replace("-", "/"), px: quote.px, chg: quote.chg, base: quote.prev,
             source_at: quote.at, live: quote.intraday, stale: false, quoteOnly: true};
         }
       }
     }
     if (cc === "tw" && it.live && !taiwanIntradayCurrent(it.source_at)) {
+      const today = kstDay(Date.now());
+      if ((it.day === today || it.day === today.slice(5).replace("-", "/")) &&
+          Number.isFinite(it.px) && it.px > 0 && Number.isFinite(it.chg)) {
+        return {...it, live: false, stale: true, quoteOnly: true, quoteNote: it.source || "장중 참고 시세 · 지연 가능"};
+      }
       return {...it, live: false, stale: true, awaiting: (it.day ? it.day + " " : "") + "마지막 장중값"};
     }
     // 11/28 운영자 "지난 것 최신으로": 추수감사절(11/26~27)·일본 11/26 임시 처리 삭제 — 휴장·조기 마감 안내는 index.html 장 일정 공지로
@@ -2021,7 +2029,7 @@
         }
         if (it.quoteOnly) {
           const tone = it.chg > 0 ? "up" : it.chg < 0 ? "down" : "dim";
-          html += `<article class="ch-card" data-viewport-key="channel:${esc(it.code)}"><div class="ch-top"><b class="ch-nm">${esc(it.name)}</b><span class="ch-quote"><b class="${tone}">${chFmt(units, it.px)}</b><b class="${tone}">${it.chg > 0 ? "+" : ""}${it.chg.toFixed(2)}%</b></span><small>TWSE · ${hm(it.source_at)} KST</small></div></article>`;
+          html += `<article class="ch-card" data-viewport-key="channel:${esc(it.code)}"><div class="ch-top"><b class="ch-nm">${esc(it.name)}</b><span class="ch-quote"><b class="${tone}">${chFmt(units, it.px)}</b><b class="${tone}">${it.chg > 0 ? "+" : ""}${it.chg.toFixed(2)}%</b></span><small>${it.quoteNote ? esc(it.quoteNote) : `TWSE · ${hm(it.source_at)} KST`}</small></div></article>`;
           return;
         }
         if (it.ipo) { html += chIpoCard(it, g.cc); return; }      // 상장 초기 종목은 5분봉 흐름을 표시
