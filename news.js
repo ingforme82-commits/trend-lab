@@ -321,6 +321,23 @@
   const US_CO_RX = /엔비디아|브로드컴|AMD|마이크론|인텔|TSMC|애플|마이크로소프트|알파벳|구글|메타|아마존|테슬라|오픈AI|OpenAI|앤트로픽|Anthropic|팔란티어|오라클|퀄컴|Nvidia|NVDA|미국|나스닥|\$[A-Z]{1,5}\b/;
   const CN_RX = /중국|홍콩|항셍|상하이|선전|위안화|시진핑|인민은행|SMIC|화웨이|CXMT|China|Chinese|Hong Kong|Hang Seng|PBOC|Beijing/;
   const KR_MEM_RX = /하이닉스|삼성전자|메모리|HBM|D램|DRAM|낸드|NAND/i;
+  const US_INDEX_NEWS = {
+    NQ: /나스닥|nasdaq|미국 기술주|미(?:국)?\s*기술주|\b(?:tech stocks|tech shares|qqq)\b/i,
+    SP: /s\s*&\s*p\s*500|스탠더드앤드푸어스|\b(?:spy|spx)\b/i
+  };
+  const US_EQUITY_NEWS = /미국\s*(?:주가지수|증시|주식|선물)|뉴욕\s*증시|월가|wall street|\bu\.?s\.?\s+(?:stock(?: index)? futures|futures|stocks|equities)\b/i;
+  const US_POLICY_NEWS = /연준|fomc|\bfed\b|federal reserve/i;
+  function usIndexNews(code, items, from, to) {
+    const index = US_INDEX_NEWS[code];
+    if (!index) return [];
+    return items.filter((item) => {
+      if (item.ts < from || item.ts > to || !Number.isFinite(item.ts)) return false;
+      if (["섹터 시세", "주도 섹터", "추세 시그널", "관전 포인트"].includes(item.kind)) return false;
+      const text = [item.text, item.orig, item.title].filter(Boolean).join(" ");
+      return index.test(text) || US_EQUITY_NEWS.test(text) ||
+        (item.tags?.includes("연준·금리") && US_POLICY_NEWS.test(text));
+    });
+  }
   function reactKey(n) {
     const tags = n.tags || [], text = `${n.text || ""} ${n.title || ""}`, has = (t) => tags.includes(t);
     if (has("중동·유가")) return CARD.WTI;
@@ -494,16 +511,22 @@
         && Math.abs(twoYear.at - tenYear.at) <= 5 * 60000 && Date.now() - Math.min(twoYear.at, tenYear.at) <= 30 * 60000
         ? ` · 10년−2년 ${Math.round((tenYear.px - twoYear.px) * 100)}bp` : "";
       const zones = my.map((m) => `<rect x="${X(m.start).toFixed(1)}" y="0" width="${Math.max(2, X(m.end) - X(m.start)).toFixed(1)}" height="${Hh}" class="nc-zone ${m.move > 0 ? "up" : "dn"}"/>`).join("");
-      const dots = my.flatMap((m) => m.news || []).filter((ts) => ts >= t0).map((ts) => {
+      const pivotNews = new Set(my.flatMap((m) => m.news || []).filter((ts) => ts >= t0 && ts <= t1));
+      const context = dedupe(usIndexNews(s.code, news, Math.max(t0, t1 - 90 * 60000), t1)).slice(0, 4);
+      const latestContext = context[0];
+      const markers = new Map(context.map((n) => [n.ts, n]));
+      for (const ts of pivotNews) markers.set(ts, null);
+      const dots = [...markers].map(([ts, item]) => {
         let i = c.findIndex((x) => x[0] > ts); i = i === -1 ? c.length - 1 : Math.max(0, i - 1);
-        return `<circle cx="${X(ts).toFixed(1)}" cy="${Y(c[i][1]).toFixed(1)}" r="3.2" class="nc-dot"/>`;
+        return `<circle cx="${X(ts).toFixed(1)}" cy="${Y(c[i][1]).toFixed(1)}" r="${item ? 2.6 : 3.2}" ${item ? 'fill="currentColor" opacity="0.65"' : 'class="nc-dot"'}>${item ? `<title>${esc(newsText(item))}</title>` : ""}</circle>`;
       }).join("");
       const line = sel && sel >= t0 && sel <= t1 ? `<line x1="${X(sel).toFixed(1)}" x2="${X(sel).toFixed(1)}" y1="0" y2="${Hh}" class="nc-sel"/>` : "";
       const val = (s.u || "") + last.toLocaleString("ko-KR", { maximumFractionDigits: s.d, minimumFractionDigits: s.d }) + (s.suf || "");
       const chTxt = s.bp ? `<b class="${cls(chg)}">${chg > 0 ? "+" : ""}${chg.toFixed(1)}bp</b>` : pct(chg);
-      return `${cardStart}<div class="nc-h"><span class="nc-n">${title}</span>${validRate ? rateValue + rateChange : `<span class="nc-v">${val}</span>${chTxt}`}</div>
+      const contextLine = latestContext ? `<p class="nc-f" title="${esc(newsText(latestContext))}">관련 속보 · ${hm(latestContext.ts)} ${esc(gist(newsText(latestContext), 75))}</p>` : "";
+      return `${cardStart.replace(" role=", latestContext ? ` data-context-ts="${latestContext.ts}" role=` : " role=")}<div class="nc-h"><span class="nc-n">${title}</span>${validRate ? rateValue + rateChange : `<span class="nc-v">${val}</span>${chTxt}`}</div>
         <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="nc-svg">${zones}<path d="${path}" class="nc-line ${chg >= 0 ? "up" : "down"}"/>${dots}${line}</svg>
-        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}${s.rate ? rateSource + "분 단위 차트 보기" : `${CARD_HOURS}시간 보기 · 마지막 ${md2(t1)} ${hm(t1)} KST${spread}`}</p></div>`;
+        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}${s.rate ? rateSource + "분 단위 차트 보기" : `${CARD_HOURS}시간 보기 · 마지막 ${md2(t1)} ${hm(t1)} KST${spread}`}</p>${contextLine}</div>`;
     };
     const charts = q("#newsCharts");
     const more = charts.querySelector(".nc-more")?.open ? " open" : "";
@@ -2406,7 +2429,7 @@
       si.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { query = qNorm(si.value); shown = 10; drawList(); }, 160); });
       si.addEventListener("keydown", (e) => { if (e.key === "Escape" && si.value) { si.value = ""; query = ""; shown = 10; drawList(); } });
     }
-    const openCard = (e) => { const c = e.target.closest(".nc[data-coin]"); if (c) open(c.dataset.coin, sel); };
+    const openCard = (e) => { const c = e.target.closest(".nc[data-coin]"); if (c) open(c.dataset.coin, +c.dataset.contextTs || sel); };
     compactNewsCharts.addEventListener("change", drawCharts);
     q("#newsCharts").addEventListener("click", openCard);
     q("#newsCharts").addEventListener("keydown", (e) => { if (e.key === "Enter") openCard(e); });
