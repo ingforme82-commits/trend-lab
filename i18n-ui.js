@@ -18923,6 +18923,18 @@ window.TRL_UI = {
 "vi": "🗓️ Lên lịch cho {0} giờ tới:",
 "id": "🗓️ Jadwal {0} jam ke depan:",
 "ar": "🗓️ الجدول الزمني لـ {0} ساعات قادمة:"
+},
+"{0} 기준 · 시세 지연 · 하이퍼리퀴드": {
+"_mt": 1,
+"en": "{0} Standard · Market delay · Hyperliquid",
+"ja": "{0}基準・相場遅延・ハイパーリキッド",
+"zh-hans": "{0} 标准·市场延迟·超流动性",
+"zh-hant": "{0} 標準·市場延遲·超流動性",
+"fr": "{0} Standard · Retard de marché · Hyperliquide",
+"de": "{0} Standard · Marktverzögerung · Hyperliquid",
+"vi": "{0} Tiêu chuẩn · Độ trễ thị trường · Siêu thanh khoản",
+"id": "{0} Standar · Penundaan pasar · Hiperlikuid",
+"ar": "{0} قياسي · تأخير السوق · السائل الزائد"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
