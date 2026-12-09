@@ -4,9 +4,9 @@ name: Tools guard (속보 갱신 멈춤 방지)
 on:
   push:
     branches: [main]
-    paths: ['tools/**', 'tests/**', '*.py', '.github/workflows/tools-guard.yml']
+    paths: ['tools/**', 'tests/**', '*.py', 'news.js', 'i18n-ui.js', '.github/workflows/tools-guard.yml']
   pull_request:
-    paths: ['tools/**', 'tests/**', '*.py']
+    paths: ['tools/**', 'tests/**', '*.py', 'news.js', 'i18n-ui.js']
 permissions:
   contents: read
 jobs:
@@ -22,3 +22,10 @@ jobs:
         run: python -m pytest -q tests/test_tools_guard.py
       - name: 속보 묶기·거르기
         run: python -m pytest -q tests/test_newsgroup.py tests/test_junk.py
+      - name: 종가·시세 시간 회귀 검사
+        run: |
+          python -m pytest -q tests/test_fut_session.py tests/test_session_chan.py tests/test_index_chan.py
+          node --check news.js
+          node --check i18n-ui.js
+          node tests/test_quote_clocks.cjs
+          node tests/test_treasury_news.cjs

@@ -182,11 +182,12 @@ def cme_live(code: str, ref: float | None = None, max_age: float = 120, max_gap_
         q = quotes().get(key)
     except Exception:  # noqa: BLE001
         return None
-    if not q or not q.get("px") or time.time() * 1000 - q.get("at", 0) > max_age * 1000:
+    if not q or not q.get("px") or not -60_000 <= time.time() * 1000 - q.get("at", 0) <= max_age * 1000:
         return None
     if ref and abs(q["px"] / ref - 1) * 100 > max_gap_pct:
         return None
-    return {"px": float(q["px"]), "at": int(q["at"]), "code": q.get("code"), "src": "NH투자증권 CME 실시간"}
+    return {"px": float(q["px"]), "at": int(q["at"]), "code": q.get("code"), "ref": q.get("ref"),
+            "src": "NH투자증권 CME 실시간"}
 
 
 def main() -> None:

@@ -863,17 +863,22 @@ def build() -> dict:
         except Exception as e:  # noqa: BLE001
             log(f"금리차 차트 지수 건너뜀: {type(e).__name__}: {e}")
         try:                                              # 국채 금리 분 단위 기록
-            from moves import record_us10y, record_yield, yield_series
-            t10 = (out["ust"] or {}).get("10Y") or out["us10y"] or {}
-            if not t10.get("stale"):
-                record_us10y(t10.get("px"), t10.get("at"))
+            from moves import record_yield, yield_series
             quote_now = int(datetime.now(timezone.utc).timestamp() * 1000)
-            for maturity in ("2Y", "30Y"):
+            for maturity in ("2Y", "10Y", "30Y"):
                 code = f"US{maturity}"
-                quote = (out["ust"] or {}).get(maturity) or {}
-                if not quote.get("stale"):
-                    record_yield(code, quote.get("px"), quote.get("at"))
-                out["series"][code] = yield_series(code, quote_now)
+                quote = (out["ust"] or {}).get(maturity) or (out["us10y"] if maturity == "10Y" else {}) or {}
+                at = quote.get("at") or 0
+                if not quote.get("stale") and 0 < at <= quote_now + 60_000:
+                    record_yield(code, quote.get("px"), at)
+                snapshot = yield_series(code, quote_now)
+                if maturity == "10Y":
+                    # chart history from the analyzer is sampled every five minutes. Merge the newly
+                    # collected minute quotes after fetching them so the card and chart agree.
+                    latest = dict(out["series"].get(code) or [])
+                    latest.update(snapshot)
+                    snapshot = [[t, v] for t, v in sorted(latest.items())]
+                out["series"][code] = snapshot
         except Exception as e:  # noqa: BLE001
             log(f"국채 금리 기록 건너뜀: {type(e).__name__}: {e}")
         try:

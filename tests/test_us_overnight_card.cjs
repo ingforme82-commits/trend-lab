@@ -15,6 +15,8 @@ vm.runInContext(`
   const kstDay = (ms) => { const d = kst(ms); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const chFmt = (cc, v) => "$" + (+v).toFixed(2);
   ${cut("  const US_SESS", "  const ago = ")}
+  ${news.split("\n").find((line) => line.includes("const CH_POINTS = "))}
+  ${cut("  function futuresClock(", "  function drawCharts(")}
   ${cut("  function chCloseExt(regular, it, cc) {", "\n  }\n") + "\n  }"}
   globalThis.chCloseExt = chCloseExt;`, ctx);
 
@@ -34,4 +36,12 @@ assert.match(out2.cells, /애프터마켓 마지막 체결/);
 // 증권사 주간거래
 const out3 = ctx.chCloseExt({ ...regular, overnight: { ...regular.overnight, sess: "day", venue: "BROKER_DAY", venue_name: "증권사 주간거래" } }, { base: 98 }, "us");
 assert.match(out3.cells, /주간거래\(증권사\)/);
+const futures = {name:"S&P500 선물", px:7225, chg:-0.42, live:true, at, time_kind:"증권사 조회 시각"};
+const index = {code:"^GSPC", rows, live:false, fut_ref:futures};
+const fresh = ctx.chCloseExt(index, {base:98}, "us");
+assert.match(fresh.cells, /선물 실시간/);
+assert.match(fresh.cells, /증권사 조회 시각.*KST/);
+const legacy = ctx.chCloseExt({...index, fut_ref:{...futures,time_kind:undefined}}, {base:98}, "us");
+assert.match(legacy.cells, /선물 마지막/);
+assert.match(legacy.cells, /시각 미확인/);
 console.log("test_us_overnight_card.cjs OK");

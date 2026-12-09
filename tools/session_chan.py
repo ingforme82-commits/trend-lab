@@ -39,24 +39,47 @@ def ohlc(values):
     return values if l <= min(o, c) <= max(o, c) <= h else None
 
 
+def _kr_time(value):
+    try:
+        at = datetime.fromisoformat(value)
+        return at.astimezone(KST) if at.tzinfo is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
 def kr_final_quotes(data, now):
-    """20시 마감된 국내 기본 시세. NXT 전용 시세는 별도 필드다."""
+    """20시 통합 종가: 확인된 당일 NXT 애프터 마지막 체결 우선."""
     out = {}
     for row in data.get("datas") or []:
         code = row.get("itemCode")
         if not code or row.get("marketSessionType") != "afterMarket" or row.get("marketStatus") != "CLOSE":
             continue
-        try:
-            traded = datetime.fromisoformat(row.get("localTradedAt") or "")
-            if traded.tzinfo is None:
-                continue
-            traded = traded.astimezone(KST)
-        except (TypeError, ValueError):
+        traded = _kr_time(row.get("localTradedAt"))
+        if not traded or traded > now or (traded.hour, traded.minute) != (20, 0):
             continue
         px = number(row.get("closePriceRaw") or row.get("closePrice"))
-        if px and traded <= now and (traded.hour, traded.minute) == (20, 0):
-            out[code] = {"day": traded.date().isoformat(), "px": px, "at": int(traded.timestamp() * 1000)}
+        source = "consolidated"
+        over = row.get("overMarketPriceInfo") or {}
+        if over.get("tradingSessionType") == "AFTER_MARKET":
+            at = _kr_time(over.get("localTradedAt"))
+            detected = number(over.get("overPriceRaw") or over.get("overPrice"))
+            if (over.get("overMarketStatus") != "CLOSE" or not at or not detected
+                    or at.date() != traded.date() or at > now or not 1530 <= at.hour * 100 + at.minute <= 2000):
+                continue   # 당일 NXT 종가 근거가 불충분하면 KRX 값을 20시 종가로 확정하지 않는다.
+            traded, px, source = at, detected, "nxt_last"
+        if px:
+            out[code] = {"day": traded.date().isoformat(), "px": px, "at": int(traded.timestamp() * 1000),
+                         "source": source}
     return out
+
+
+def _prefer_kr_final(new, previous):
+    """NXT 종가가 확인된 저장본을 기본 필드 또는 더 이른 체결로 되돌리지 않는다."""
+    if not previous:
+        return True
+    if previous.get("source") == "nxt_last":
+        return new.get("source") == "nxt_last" and new["at"] >= previous["at"]
+    return new.get("source") == "nxt_last" or new["at"] >= previous["at"]
 
 
 def parse_kr(data, now):
@@ -217,6 +240,7 @@ def apply_cme_live(quotes, errors, live=None):
         quote["source_at"] = q["at"]
         quote["source"] = f"{q['src']}({q.get('code') or ''}) · 봉은 Yahoo 1분봉"
         quote["time_kind"] = "증권사 조회 시각"
+        quote["settlement"] = number(q.get("ref"))
 
 
 def collect(groups, now, cache_path: Path):
@@ -256,8 +280,9 @@ def collect(groups, now, cache_path: Path):
             if key == "kr":
                 for code, quote in kr_final_quotes(raw, now).items():
                     saved = finals.get(code) or {}
-                    saved[quote["day"]] = quote
-                    finals[code] = dict(sorted(saved.items())[-90:])
+                    if _prefer_kr_final(quote, saved.get(quote["day"])):
+                        saved[quote["day"]] = quote
+                        finals[code] = dict(sorted(saved.items())[-90:])
                 parsed = parse_kr(raw, now)
                 for code, item in parsed.items():
                     final = (finals.get(code) or {}).get(item["day"])
@@ -265,7 +290,8 @@ def collect(groups, now, cache_path: Path):
                         o, h, l, _ = item["ohlc"]
                         px = final["px"]
                         item.update(ohlc=[o, max(h, px), min(l, px), px],
-                                    session="통합 마감", provider_open=False, source_at=final["at"])
+                                    session="통합 마감", provider_open=False, source_at=final["at"],
+                                    time_kind="NXT 마지막 체결" if final.get("source") == "nxt_last" else "제공 시각")
                 for item in parsed.values():
                     item["checked_at"] = int(fetched_at * 1000)
                 quotes.update(parsed)
@@ -401,7 +427,8 @@ def display(rows, quote, anchors, rules, *, now, channel, candle, state):
     regular_session = quote["session"] == "정규장"
     fut24 = "선물" in quote["session"]                # 11/21: CME 24시간 선물은 오늘 거래일 봉이 진행 중 → 전일 정산 대비(−0.02%로 보이던 문제)
     base_row = rows[-2] if same_day and (pre or regular_session or fut24) else rows[-1]
-    px, prev = values[3], base_row[4]
+    settlement = number(quote.get("settlement")) if fut24 else None
+    px, prev = values[3], settlement or base_row[4]
     if not number(prev):
         return None
     st = state(ch, px, True)  # never confirm a regular-close breakout from extended prices
@@ -410,7 +437,7 @@ def display(rows, quote, anchors, rules, *, now, channel, candle, state):
     return {**ch, "rows": merged, "reg_closes": reg_closes, "ma5_basis": "정규장 종가 4일 + 현재가", "integrated_history_days": len([v for v in history.values() if v]), "day": md, "px": px, "chg": round((px / prev - 1) * 100, 2),
             "ma5": ch["ma5"], "above_ma5": px > ch["ma5"],
             "base": prev, "base_day": base_row[0], "change": round(px - prev, 4),
-            "change_basis": "전일 정산가" if fut24 else "전일 정규장 종가" if regular_session else "정규장 종가",
+            "change_basis": ("전일 정산가" if settlement else "전일 선물 종가") if fut24 else "전일 정규장 종가" if regular_session else "정규장 종가",
             "gap_low": round((ch["lo_now"] / px - 1) * 100, 2),
             "candle": candle(*values, prev), "state": "자료 확인 중" if stale else st,
             "live": live, "stale": stale, "session": quote["session"], "source": quote["source"],

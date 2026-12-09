@@ -1525,9 +1525,28 @@ def attach_fut_ref(groups: list[dict], now: datetime) -> None:
     for idx, fut, fut_name in (("^GSPC", "ES=F", "S&P500 선물"), ("^IXIC", "NQ=F", "나스닥100 선물")):
         i, f = by_code.get(idx), by_code.get(fut)
         if i and f and (f.get("px") or 0) > 0 and isinstance(f.get("chg"), (int, float)) and f["chg"] > -100:
-            i["fut_ref"] = {"code": fut, "name": fut_name, "px": f["px"], "chg": f["chg"],
-                            "base": round(f["px"] / (1 + f["chg"] / 100), 2), "day": f.get("day"), "live": bool(f.get("live")),
-                            "at": int(now.timestamp() * 1000) if f.get("live") else None, "reference_only": True}
+            # 가격과 같은 제공본의 시각·가격·정산가만 함께 사용한다. 생성 시각은 원천 시각이 아니다.
+            view = f.get("display") or {}
+            same_session = (view.get("scope") == "CME 선물" and view.get("day") == f.get("day")
+                            and isinstance(view.get("px"), (int, float)) and view["px"] > 0
+                            and isinstance(view.get("chg"), (int, float)) and isinstance(view.get("base"), (int, float))
+                            and view["base"] > 0)
+            price, change = (view["px"], view["chg"]) if same_session else (f["px"], f["chg"])
+            at = view.get("source_at") if same_session else None
+            age = now.timestamp() * 1000 - at if isinstance(at, (int, float)) and at > 0 else None
+            time_kind = view.get("time_kind") if same_session else None
+            limit = 180_000 if time_kind == "증권사 조회 시각" else 15 * 60_000
+            fresh = age is not None and -60_000 <= age <= limit
+            i["fut_ref"] = {
+                "code": fut, "name": fut_name, "px": price, "chg": change,
+                "base": view["base"] if same_session else round(price / (1 + change / 100), 2),
+                "day": f.get("day"), "live": bool(same_session and view.get("live") and fresh and cme_open(now)),
+                "at": at if age is not None and age >= -60_000 else None,
+                "time_kind": time_kind, "src": view.get("source") if same_session else None,
+                "basis": (view.get("change_basis") or "전일 선물 종가") if same_session else "전일 선물 종가",
+                "reference_only": True,
+            }
+
 
 
 EU_FUT = (("^GDAXI", "GX", "DAX 선물"), ("^STOXX50E", "VG", "유로스톡스50 선물"))   # CAC40 은 유로넥스트 상품이라 한투에 없음
