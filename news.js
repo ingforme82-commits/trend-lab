@@ -325,7 +325,7 @@
     NQ: /나스닥|nasdaq|미국 기술주|미(?:국)?\s*기술주|\b(?:tech stocks|tech shares|qqq)\b/i,
     SP: /s\s*&\s*p\s*500|스탠더드앤드푸어스|\b(?:spy|spx)\b/i
   };
-  const US_EQUITY_NEWS = /미국\s*(?:주가지수|증시|주식|선물)|뉴욕\s*증시|월가|wall street|\bu\.?s\.?\s+(?:stock(?: index)? futures|futures|stocks|equities)\b/i;
+  const US_EQUITY_NEWS = /미국\s*(?:주가지수|증시|주식|선물)|뉴욕\s*증시|월가\s*(?:선물|증시|주식)|wall street\s+(?:futures|stocks|shares)|\bu\.?s\.?\s+(?:stock(?: index)? futures|futures|stocks|equities)\b/i;
   const US_POLICY_NEWS = /연준|fomc|\bfed\b|federal reserve/i;
   function usIndexNews(code, items, from, to) {
     const index = US_INDEX_NEWS[code];
@@ -335,7 +335,9 @@
       if (["섹터 시세", "주도 섹터", "추세 시그널", "관전 포인트"].includes(item.kind)) return false;
       const text = [item.text, item.orig, item.title].filter(Boolean).join(" ");
       return index.test(text) || US_EQUITY_NEWS.test(text) ||
-        (item.tags?.includes("연준·금리") && US_POLICY_NEWS.test(text));
+        (item.tags?.includes("연준·금리") && US_POLICY_NEWS.test(text) &&
+          !item.tags.some((tag) => ["중동·유가", "환율", "코인"].includes(tag)) &&
+          !/금값|금 선물|\bgold\b|\b(?:boj|ecb|boc|tsx)\b/i.test(text));
     });
   }
   function reactKey(n) {
