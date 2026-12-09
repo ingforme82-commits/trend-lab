@@ -525,10 +525,9 @@
       const line = sel && sel >= t0 && sel <= t1 ? `<line x1="${X(sel).toFixed(1)}" x2="${X(sel).toFixed(1)}" y1="0" y2="${Hh}" class="nc-sel"/>` : "";
       const val = (s.u || "") + last.toLocaleString("ko-KR", { maximumFractionDigits: s.d, minimumFractionDigits: s.d }) + (s.suf || "");
       const chTxt = s.bp ? `<b class="${cls(chg)}">${chg > 0 ? "+" : ""}${chg.toFixed(1)}bp</b>` : pct(chg);
-      const contextLine = latestContext ? `<p class="nc-f" title="${esc(newsText(latestContext))}">관련 속보 · ${hm(latestContext.ts)} ${esc(gist(newsText(latestContext), 75))}</p>` : "";
       return `${cardStart.replace(" role=", latestContext ? ` data-context-ts="${latestContext.ts}" role=` : " role=")}<div class="nc-h"><span class="nc-n">${title}</span>${validRate ? rateValue + rateChange : `<span class="nc-v">${val}</span>${chTxt}`}</div>
         <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="nc-svg">${zones}<path d="${path}" class="nc-line ${chg >= 0 ? "up" : "down"}"/>${dots}${line}</svg>
-        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}${s.rate ? rateSource + "분 단위 차트 보기" : `${CARD_HOURS}시간 보기 · 마지막 ${md2(t1)} ${hm(t1)} KST${spread}`}</p>${contextLine}</div>`;
+        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}${s.rate ? rateSource + "분 단위 차트 보기" : `${CARD_HOURS}시간 보기 · 마지막 ${md2(t1)} ${hm(t1)} KST${spread}`}</p></div>`;
     };
     const charts = q("#newsCharts");
     const more = charts.querySelector(".nc-more")?.open ? " open" : "";
