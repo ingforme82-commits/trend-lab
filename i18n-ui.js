@@ -19451,6 +19451,102 @@ window.TRL_UI = {
 "vi": "Cổ phiếu liên quan đến tiền xu",
 "id": "Saham terkait koin",
 "ar": "الأسهم المرتبطة بالعملة"
+},
+"저도 마침 오늘 AI 시장에 해킹사고가 많이 나는 것이 보안주에 꼭 좋은 것만은 아니라고 글을 올렸는데요, AI 시장의 현재 병목은 자본입니다. 보안 역시 비용임을 잊지 말아야 합니다.": {
+"_mt": 1,
+"en": "I also happened to post today that a lot of hacking incidents in the AI ​​market is not necessarily good for security stocks, and the current bottleneck in the AI ​​market is capital. We must not forget that security is also a cost.",
+"ja": "私もやっと今日AI市場にハッキング事故がたくさん出るのが保安主にとって必ずしも良いことだけではないと文を載せましたが、AI市場の現在のボトルネックは資本です。セキュリティもコストであることを忘れないでください。",
+"zh-hans": "我今天也正好发帖，AI市场大量的黑客事件对于安防股来说并不一定是利好，而目前AI市场的瓶颈是资金。我们决不能忘记，安全也是一种成本。",
+"zh-hant": "我今天也正好發帖，AI市場大量的駭客事件對於安防股來說並不一定是利好，而目前AI市場的瓶頸是資金。我們決不能忘記，安全也是一種成本。",
+"fr": "Il m'est également arrivé de publier aujourd'hui que de nombreux incidents de piratage sur le marché de l'IA ne sont pas nécessairement bons pour les actions de sécurité, et que le goulot d'étranglement actuel sur le marché de l'IA est capital. Il ne faut pas oublier que la sécurité a aussi un coût.",
+"de": "Ich habe heute auch zufällig gepostet, dass viele Hacking-Vorfälle auf dem KI-Markt nicht unbedingt gut für Sicherheitsaktien sind und der aktuelle Engpass auf dem KI-Markt Kapital ist. Wir dürfen nicht vergessen, dass Sicherheit auch Kosten verursacht.",
+"vi": "Hôm nay tôi cũng tình cờ đăng bài rằng nhiều vụ hack trên thị trường AI không hẳn là tốt cho cổ phiếu chứng khoán, và nút thắt hiện tại trên thị trường AI là vốn. Chúng ta không được quên rằng bảo mật cũng là một chi phí.",
+"id": "Saya juga kebetulan memposting hari ini bahwa banyak insiden peretasan di pasar AI belum tentu baik untuk saham sekuritas, dan hambatan saat ini di pasar AI adalah permodalan. Kita tidak boleh lupa bahwa keamanan juga memerlukan biaya.",
+"ar": "لقد صادف أن نشرت اليوم أيضًا أن الكثير من حوادث القرصنة في سوق الذكاء الاصطناعي ليست بالضرورة مفيدة للأسهم الأمنية، وأن عنق الزجاجة الحالي في سوق الذكاء الاصطناعي هو رأس المال. ويجب ألا ننسى أن الأمن يمثل أيضًا تكلفة."
+},
+"Benzinga 뉴스 원문": {
+"_mt": 1,
+"en": "Original Benzinga News",
+"ja": "Benzinga ニュース原文",
+"zh-hans": "原始 Benzinga 新闻",
+"zh-hant": "原始 Benzinga 新聞",
+"fr": "Nouvelles originales de Benzinga",
+"de": "Original Benzinga News",
+"vi": "Tin tức gốc về Benzinga",
+"id": "Berita Benzinga Asli",
+"ar": "أخبار بنزينغا الأصلية"
+},
+"S&P{0} +{1}% · 나스닥{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 브렌트 ${9} · 속보 연준 금리 결정에 따라 남아프리카 공화국 랜드가 꾸준히 상승 · 로이터": {
+"_mt": 1,
+"en": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News South African rand rises steadily following Fed interest rate decision · Reuters",
+"ja": "S&P{0} +{1}% · ナスダック{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · ブレント ${9}",
+"zh-hans": "标准普尔{0} +{1}% · 纳斯达克{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 南非兰特在美联储利率决定后稳步上涨 · 路透社",
+"zh-hant": "標準普爾{0} +{1}% · 納斯達克{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 南非蘭特在美聯儲利率決定後穩步上漲 · 路透社",
+"fr": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles Le rand sud-africain augmente régulièrement suite à la décision de la Fed sur les taux d'intérêt · Reuters",
+"de": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten Der südafrikanische Rand steigt nach der Zinsentscheidung der Fed stetig an · Reuters",
+"vi": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Tin nóng Rand Nam Phi tăng đều đặn sau quyết định lãi suất của Fed · Reuters",
+"id": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Rand Afrika Selatan terus meningkat setelah keputusan suku bunga Fed · Reuters",
+"ar": "S&P{0} +{1}% · ناسداك{2} +{3}% · SOXL ${4} (+{5}%) · كورو ${6} (+{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة الراند الجنوب أفريقي يرتفع بشكل مطرد بعد قرار بنك الاحتياطي الفيدرالي بشأن سعر الفائدة · رويترز"
+},
+"속보 연준 금리 결정에 따라 남아프리카 공화국 랜드가 꾸준히 상승": {
+"_mt": 1,
+"en": "Breaking News South African rand rises steadily following Fed interest rate decision",
+"ja": "速報連邦金利の決定に基づいて南アフリカ共和国のランドが着実に上昇",
+"zh-hans": "突发新闻 美联储利率决定后南非兰特稳步上涨",
+"zh-hant": "突發新聞 美聯儲利率決定後南非蘭特穩步上漲",
+"fr": "Dernières nouvelles Le rand sud-africain augmente régulièrement suite à la décision de la Fed sur les taux d’intérêt",
+"de": "Aktuelle Nachrichten Der südafrikanische Rand steigt nach der Zinsentscheidung der Fed stetig",
+"vi": "Tin nóng Rand Nam Phi tăng ổn định sau quyết định lãi suất của Fed",
+"id": "Breaking News Rand Afrika Selatan terus naik setelah keputusan suku bunga Fed",
+"ar": "الأخبار العاجلة: الراند الجنوب أفريقي يرتفع بشكل مطرد بعد قرار بنك الاحتياطي الفيدرالي بشأن سعر الفائدة"
+},
+"상승 {0}/{1} · 마이크론 테크놀로지, AMD(어드밴스드 마이크로 디바이시스), Si타임": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Micron Technology, AMD (Advanced Micro Devices), SiTime",
+"ja": "上昇{0}/{1}・ミクロンテクノロジー、AMD（アドバンスドマイクロディバイシス）、Siタイム",
+"zh-hans": "崛起 {0}/{1} · 美光科技、AMD (Advanced Micro Devices)、SiTime",
+"zh-hant": "崛起 {0}/{1} · 美光科技、AMD (Advanced Micro Devices)、SiTime",
+"fr": "Montée {0}/{1} · Technologie Micron, AMD (Advanced Micro Devices), SiTime",
+"de": "Rise {0}/{1} · Micron Technology, AMD (Advanced Micro Devices), SiTime",
+"vi": "Rise {0}/{1} · Công nghệ Micron, AMD (Thiết bị vi mô nâng cao), SiTime",
+"id": "Bangkit {0}/{1} · Teknologi Mikron, AMD (Perangkat Mikro Tingkat Lanjut), SiTime",
+"ar": "الارتفاع {0}/{1} · تقنية الميكرون، AMD (الأجهزة الدقيقة المتقدمة)، SiTime"
+},
+"상승 {0}/{1} · 슈퍼 마이크로 컴퓨터, 씨게이트, 웨스턴 디지털": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Super Micro Computer, Seagate, Western Digital",
+"ja": "上昇{0}/{1}・スーパーマイコン、シーゲート、ウェスタンデジタル",
+"zh-hans": "崛起{0}/{1}·超微电脑、希捷、西部数据",
+"zh-hant": "崛起{0}/{1}·超微電腦、希捷、西部資料",
+"fr": "Montée {0}/{1} · Super Micro Ordinateur, Seagate, Western Digital",
+"de": "Rise {0}/{1} · Super Micro Computer, Seagate, Western Digital",
+"vi": "Rise {0}/{1} · Máy tính siêu nhỏ, Seagate, Western Digital",
+"id": "Bangkit {0}/{1} · Komputer Super Mikro, Seagate, Western Digital",
+"ar": "الارتفاع {0}/{1} · سوبر مايكرو كمبيوتر، سيجيت، ويسترن ديجيتال"
+},
+"세레브라스 시스템스": {
+"_mt": 1,
+"en": "Cerebras Systems",
+"ja": "セレブラスシステムズ",
+"zh-hans": "大脑系统公司",
+"zh-hant": "大腦系統公司",
+"fr": "Systèmes cérébraux",
+"de": "Gehirnsysteme",
+"vi": "Hệ thống não",
+"id": "Sistem Otak",
+"ar": "أنظمة سيريبراس"
+},
+"통합 하드웨어 및 소프트웨어": {
+"_mt": 1,
+"en": "Integrated hardware and software",
+"ja": "統合ハードウェアとソフトウェア",
+"zh-hans": "集成硬件和软件",
+"zh-hant": "整合硬體和軟體",
+"fr": "Matériel et logiciels intégrés",
+"de": "Integrierte Hardware und Software",
+"vi": "Tích hợp phần cứng và phần mềm",
+"id": "Perangkat keras dan perangkat lunak yang terintegrasi",
+"ar": "الأجهزة والبرامج المتكاملة"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
