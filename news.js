@@ -1254,6 +1254,7 @@
   let chanOpen = null;
   const CH_FLAG = {kr: "🇰🇷", kr_index: "🇰🇷", us: "🇺🇸", jp: "🇯🇵", tw: "🇹🇼", cn: "🇨🇳", eu: "🇪🇺", vix: "⚠️", crypto: "₿"};
   // 12/7: 지수는 통화가 아니라 포인트(S&P500 이 '$7,297' 로 보이던 문제)
+  const CME_INDEX_FUTURES = new Set(["NQ=F", "ES=F"]);
   const CH_POINTS = new Set(["^GSPC", "^IXIC", "^SOX", "^GDAXI", "^FCHI", "^STOXX50E", "^HSI", "000001.SS"]);
   const chFlag = (g) => g.country === "홍콩" ? "🇭🇰" : CH_FLAG[g.cc] || "";   // 11/30 운영자: 중국·홍콩 구분
   const chartPriceFormat = {
@@ -1527,8 +1528,11 @@
     if (!n) return { cells: "", notes: "" };
     if (cc === "us" && /=F$/.test(regular.code || "")) {
       const base = it.base > 0 ? it.base : rows[n - 2]?.[4];
-      return { cells: row([base > 0 ? cell("cx-cls", "전일 정산가", chFmt(cc, base), esc(it.base_day || rows[n - 2]?.[0] || "")) : "",
-        none("CME 선물", "거의 24시간 거래 · 현재가는 위 줄")]), notes: "" };
+      const cme = CME_INDEX_FUTURES.has(regular.code);
+      const previous = base > 0 ? cell("cx-cls", cme ? "전일 기준가" : "전일 정산가",
+        chFmt(cme ? "kr_index" : cc, base), esc(it.base_day || rows[n - 2]?.[0] || "")) : "";
+      return { cells: row(cme ? [previous] : [previous,
+        none("선물", "아래 가격 줄에서 확인")]), notes: "" };
     }
     const close = regular.live ? rows[n - 2] : rows[n - 1];
     if (!close || !(close[4] > 0)) return { cells: "", notes: "" };
@@ -2049,7 +2053,7 @@
       html += `<div class="ch-sec"><p class="ch-sh">${esc(g.sector)}</p><div class="ch-grid2">`;
       items.forEach((item, index) => {
         const {regular, it} = item;
-        const units = g.index || CH_POINTS.has(regular.code) ? "kr_index" : g.cc;
+        const units = g.index || CH_POINTS.has(regular.code) || CME_INDEX_FUTURES.has(regular.code) ? "kr_index" : g.cc;
         if (it.history_pending && !it.sharedPremarket && !it.awaiting) {
           const on = currentExt(it), active = on && on.px > 0;
           const px = active ? on.px : it.px, chg = active ? on.chg : it.chg;
@@ -2076,7 +2080,8 @@
         const rank = mi + 1;
         const mdl = many && mi >= 0 && rankable(item) ? `<span class="ch-md m${Math.min(rank, 4)} notranslate" translate="no">${(/^(?:|ko)$/i.test(new URLSearchParams(location.search).get("lang") || "") && !/googtrans=\/ko\/(?!ko)/.test(document.cookie) ? ["금", "은", "동"][mi] : "") || rank}</span>` : "";
         const k = it.chg == null || !isFinite(it.chg) ? "dim" : it.chg > 0.005 ? "up" : it.chg < -0.005 ? "down" : "dim";   // 11/19 운영자: 현재가도 전일 종가 대비 색·굵게(상승 빨강·하락 파랑·보합 회색)
-        const ses = [chMarketSession(it, g.cc), it.stale ? "cls" : it.session && it.session !== "정규장" ? "ext" : it.live ? "live" : "cls"];
+        const cmeLabel = it.live && !it.stale ? "CME 현재가" : "CME 마지막 시세";
+        const ses = [CME_INDEX_FUTURES.has(regular.code) ? cmeLabel : chMarketSession(it, g.cc), it.stale ? "cls" : it.session && it.session !== "정규장" ? "ext" : it.live ? "live" : "cls"];
         // 12/7: 지수 pt 표기(units=kr_index)와 별개로 미국 카드는 미국 경로(정규장 종가 | 시간외·선물 실시간)를 타야 한다
         const cx = chCloseExt(regular, it, g.cc === "us" ? "us" : units) || {cells: "", notes: ""};
         // 11/28 운영자 "전에 했던 방식": ① 종목명 + 상태 색 네모 ② 종가 두 칸 나란히 ③ 현재가·등락 따로 한 줄 크게
