@@ -31,6 +31,20 @@ class KrBasis(unittest.TestCase):
         self.assertEqual(b["krx_close"], 1113000)
         self.assertEqual(b["uni_close_day"], "11/20")
 
+    def test_domestic_final_wins_over_nxt_and_preserves_regular_close(self):
+        from session_chan import kr_final_quotes
+        now = datetime(2026, 11, 20, 20, 10, tzinfo=chan.KST)
+        row = {"itemCode": "000660", "marketSessionType": "afterMarket", "marketStatus": "CLOSE",
+               "localTradedAt": "2026-11-20T20:00:00+09:00", "closePrice": "1,105,000"}
+        final = kr_final_quotes({"datas": [row]}, now)["000660"]
+        self.assertEqual(kr_final_quotes({"datas": [{**row, "marketStatus": "OPEN"}]}, now), {})
+        with mock.patch.object(chan, "uni_closes", return_value=U), mock.patch.object(chan, "krx_closes", return_value=K):
+            for nxt in (None, {"px": 1099000, "day": final["day"], "at": final["at"], "session": "애프터"}):
+                basis = chan.kr_basis("000660", ROWS, now, nxt, {final["day"]: final})
+                self.assertEqual(basis["uni_close"], 1105000)
+                self.assertEqual(basis["krx_close"], 1113000)
+                self.assertEqual(basis["uni_final_at"], final["at"])
+
     def test_weekend_after_close_uses_nxt_last_and_prev_krx_base(self):
         # 11/28 운영자: 토요일에 금요일(11/20) 카드 — 통합 = 넥장 20시 마지막 체결, 등락 기준 = 전일 KRX 종가
         now = datetime(2026, 11, 21, 4, 0, tzinfo=chan.KST)

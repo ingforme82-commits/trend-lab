@@ -899,9 +899,10 @@ def archive_krx(prev: dict, now: datetime) -> None:
         _save(KRX_ARCH, a)
 
 
-def kr_basis(code: str, rows: list[list], now: datetime, nq: dict | None) -> dict:
+def kr_basis(code: str, rows: list[list], now: datetime, nq: dict | None, finals: dict | None = None) -> dict:
     """통합·KRX 두 기준의 종가 줄·5일선·기준가. rows 마지막 봉 = 오늘(장중·마감) 또는 전일(장 전)."""
     U, K = uni_closes(code, now), krx_closes(code)
+    finals = finals or {}
     md = now.strftime("%m/%d")
     last_today = rows[-1][0] == md
     hm = now.hour * 100 + now.minute
@@ -911,6 +912,11 @@ def kr_basis(code: str, rows: list[list], now: datetime, nq: dict | None) -> dic
     nq_day = nq.get("day") if nq and nq.get("session") == "애프터" and nq.get("px", 0) > 0 else None
     nq_hm = datetime.fromtimestamp(nq["at"] / 1000, KST).strftime("%H%M") if nq_day and nq.get("at") else ""
     for i, r in enumerate(rows):
+        day = _iso(r[0], now)
+        if day in finals:
+            kv = r[4] if last_today and i == len(rows) - 1 else K.get(day) or r[4]
+            k.append(float(kv)); u.append(float(finals[day]["px"]))
+            continue
         if (i == len(rows) - 1 and not last_today and nq_day == _iso(r[0], now) and nq_hm >= "1530"):
             kv = K.get(_iso(r[0], now))
             k.append(float(kv) if kv else r[4]); u.append(float(nq["px"]))
@@ -929,7 +935,9 @@ def kr_basis(code: str, rows: list[list], now: datetime, nq: dict | None) -> dic
     closed_rows = rows if done_u else rows[:-1]
     closed = []
     for row in closed_rows[-5:]:
-        if last_today and row[0] == md:
+        if _iso(row[0], now) in finals:
+            closed.append(float(finals[_iso(row[0], now)]["px"]))
+        elif last_today and row[0] == md:
             if (nq and nq.get("day") == now.date().isoformat()
                     and nq.get("session") == "애프터" and nq.get("px", 0) > 0):
                 closed.append(float(nq["px"]))
@@ -943,7 +951,8 @@ def kr_basis(code: str, rows: list[list], now: datetime, nq: dict | None) -> dic
             break
     uni_sma5_closed = sum(closed) / 5 if len(closed) == 5 else None
     uni_below_sma5 = closed[-1] < uni_sma5_closed if uni_sma5_closed is not None else None
-    return {"uni_sma5_closed": uni_sma5_closed, "uni_below_sma5": uni_below_sma5,
+    final = finals.get(_iso(rows[-1 if done_u else -2][0], now))
+    return {"uni_final_at": final["at"] if final else None, "uni_sma5_closed": uni_sma5_closed, "uni_below_sma5": uni_below_sma5,
             "u": u, "k": k, "ma5": sum(u[-5:]) / 5, "ma5_krx": sum(k[-5:]) / 5,
             # 11/28: 장 마감 뒤·주말·다음 날 장 전에도 마지막 거래일의 정규장 등락(전일 KRX 종가 대비). 예전엔 k[-1](자기 자신) 대비라 0.00%
             "base": k[-2] if len(k) > 1 else k[-1],
@@ -1241,7 +1250,9 @@ def build(now: datetime | None = None) -> dict:
     from session_chan import collect as collect_sessions, display as display_session, closed_nxt_quote
     session_cache_path = keystore.state_dir() / "chan_sessions.json"
     session_quotes, session_errors = collect_sessions(c["groups"], now, session_cache_path)
-    session_archive = (_load(session_cache_path).get("_history") or {})
+    session_cache = _load(session_cache_path)
+    session_archive = session_cache.get("_history") or {}
+    session_finals = session_cache.get("_kr_final") or {}
     ext_cache = _load(Path(__file__).resolve().parent / "ext_board_cache.json")   # 12/1 오버나이트 표시용(판정 제외)
     try:                                                        # 12/4: 시세판 밖 채널 미국 종목의 오버나이트도 받는다(표시용)
         on_extra = overnight_extra([code for g in c["groups"] if g["cc"] == "us" for code, _ in g["items"]], now, ext_cache)
@@ -1335,7 +1346,7 @@ def build(now: datetime | None = None) -> dict:
             kb = None
             if g["cc"] == "kr":                                   # 11/20 운영자: 5일선 = 통합 종가, 기준가 = KRX 종가
                 try:
-                    kb = kr_basis(code, rows, now, nxq.get(code))
+                    kb = kr_basis(code, rows, now, nxq.get(code), session_finals.get(code))
                     ch["ma5"] = kb["ma5"]
                 except Exception as x:  # noqa: BLE001
                     ERRS.append(f"{code} 통합·KRX 종가 {type(x).__name__}")
@@ -1381,7 +1392,7 @@ def build(now: datetime | None = None) -> dict:
                     ERRS.append(f"{code} 지수 실시간 원천 미확인 · {index_meta.get('live_diagnostic', '갱신 대기')}")
             if kb:
                 it.update(ma5_krx=round(kb["ma5_krx"], 2), krx_close=kb["krx_close"], krx_close_day=kb["krx_close_day"],
-                          uni_close=kb["uni_close"], uni_close_day=kb["uni_close_day"],
+                          uni_close=kb["uni_close"], uni_close_day=kb["uni_close_day"], uni_final_at=kb["uni_final_at"],
                           uni_sma5_closed=kb["uni_sma5_closed"], uni_below_sma5=kb["uni_below_sma5"], base=kb["base"],
                           reg_closes=[[r[0], round(v, 2)] for r, v in zip(rows, kb["u"])][:-1],
                           ma5_basis="통합 종가(KRX+넥장 20시) 4일 + 현재가" + (f" · 통합 {kb['miss_u']}일 KRX로 대체" if kb["miss_u"] else ""),
@@ -1398,7 +1409,7 @@ def build(now: datetime | None = None) -> dict:
                 if g["cc"] == "kr" and nq and nq.get("session") == "애프터" and nq.get("day") == _iso(rows[-1][0], now):
                     archived = (session_archive.get(code) or {}).get(nq["day"])
                     closed = closed_nxt_quote(archived, nq, now)
-                    if closed and (not sq or not sq.get("provider_open") or sq.get("day") != nq["day"]):
+                    if closed and not (kb and kb["uni_final_at"]) and (not sq or not sq.get("provider_open") or sq.get("day") != nq["day"]):
                         sq = closed
                 if sq:
                     try:
