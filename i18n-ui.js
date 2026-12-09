@@ -18467,6 +18467,126 @@ window.TRL_UI = {
 "vi": "Điều hòa Samsung",
 "id": "AC Samsung",
 "ar": "تكييف سامسونج"
+},
+"{0} · 파이낸셜": {
+"_mt": 1,
+"en": "{0} · Financial",
+"ja": "{0}・ファイナンシャル",
+"zh-hans": "{0}·金融",
+"zh-hant": "{0}·金融",
+"fr": "{0} · Financier",
+"de": "{0} · Finanziell",
+"vi": "{0} · Tài chính",
+"id": "{0} · Keuangan",
+"ar": "{0} · المالية"
+},
+"전일 정규장 종가 ¥{0} 대비": {
+"_mt": 1,
+"en": "Compared to the previous day's regular market closing price ¥{0}",
+"ja": "前日正規場終値¥{0}",
+"zh-hans": "与前一日常规市场收盘价相比 ¥{0}",
+"zh-hant": "與前一日常規市場收盤價相比 ¥{0}",
+"fr": "Par rapport au cours de clôture habituel du marché de la veille ¥{0}",
+"de": "Im Vergleich zum regulären Marktschlusskurs des Vortages ¥{0}",
+"vi": "So với giá đóng cửa thị trường thông thường của ngày hôm trước ¥{0}",
+"id": "Dibandingkan dengan harga penutupan pasar reguler hari sebelumnya ¥{0}",
+"ar": "مقارنة بسعر إغلاق السوق العادي لليوم السابق ¥{0}"
+},
+"속보 외국인·기관 쌍매도에…코스피 {0}% 하락세 이어져": {
+"_mt": 1,
+"en": "Breaking news Foreign and institutional dual selling… KOSPI {0}% decline continues",
+"ja": "速報外国人・機関双売道に…コスピ{0}％下落税続く",
+"zh-hans": "突发新闻 外国和机构双重抛售...KOSPI {0}% 继续下跌",
+"zh-hant": "突發新聞 外國和機構雙重拋售...KOSPI {0}% 繼續下跌",
+"fr": "Dernières nouvelles Double vente étrangère et institutionnelle… La baisse du KOSPI {0}% se poursuit",
+"de": "Aktuelle Nachrichten Ausländischer und institutioneller Doppelverkauf … Der KOSPI-Rückgang von {0} % setzt sich fort",
+"vi": "Tin nóng Bán kép của tổ chức và nước ngoài… KOSPI {0}% tiếp tục giảm",
+"id": "Berita terkini Penjualan ganda asing dan institusi… Penurunan KOSPI {0}% terus berlanjut",
+"ar": "خبر عاجل البيع المزدوج الأجنبي والمؤسساتي... تراجع مؤشر كوسبي {0}% مستمر"
+},
+"조선비즈": {
+"_mt": 1,
+"en": "Chosun Biz",
+"ja": "朝鮮ビーズ",
+"zh-hans": "朝鲜商务",
+"zh-hant": "朝鮮商務",
+"fr": "Chosun-Biz",
+"de": "Chosun Biz",
+"vi": "Chosun Biz",
+"id": "Bisnis Chosun",
+"ar": "تشوسون بيز"
+},
+"가정용기기와용품": {
+"_mt": 1,
+"en": "Household appliances and supplies",
+"ja": "家庭用機器と用品",
+"zh-hans": "家用电器及用品",
+"zh-hant": "家用電器及用品",
+"fr": "Appareils et fournitures ménagers",
+"de": "Haushaltsgeräte und Zubehör",
+"vi": "Thiết bị và vật dụng gia đình",
+"id": "Peralatan dan perlengkapan rumah tangga",
+"ar": "الأجهزة المنزلية واللوازم"
+},
+"상승 {0}/{1} · KH바텍, 나무가, 인탑스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · KH Vatech, Namuga, Intops",
+"ja": "上昇{0}/{1} ・KHバーテック、木、秋",
+"zh-hans": "崛起 {0}/{1} · KH Vatech、Namuga、Intops",
+"zh-hant": "崛起 {0}/{1} · KH Vatech、Namuga、Intops",
+"fr": "Montée {0}/{1} · KH Vatech, Namuga, Intops",
+"de": "Aufstieg {0}/{1} · KH Vatech, Namuga, Intops",
+"vi": "Rise {0}/{1} · KH Vatech, Namuga, Intops",
+"id": "Bangkit {0}/{1} · KH Vatech, Namuga, Intops",
+"ar": "الارتفاع {0}/{1} · KH Vatech، Namuga، Intops"
+},
+"상승 {0}/{1} · 케이엔솔, 에이엘로봇, 씨메스로보틱스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · K&sol, AL Robot, CMES Robotics",
+"ja": "上昇{0}/{1}・ケイエンソル、エーエルロボット、シメスロボットス",
+"zh-hans": "崛起{0}/{1}·K&sol、AL Robot、CMES Robotics",
+"zh-hant": "崛起{0}/{1}·K&sol、AL Robot、CMES Robotics",
+"fr": "Montée {0}/{1} · K&sol, AL Robot, CMES Robotics",
+"de": "Aufstieg {0}/{1} · K&sol, AL Robot, CMES Robotics",
+"vi": "Rise {0}/{1} · K&sol, AL Robot, CMES Robotics",
+"id": "Bangkit {0}/{1} · K&sol, AL Robot, CMES Robotika",
+"ar": "الارتفاع {0}/{1} · K&sol، AL Robot، CMES Robotics"
+},
+"상승 {0}/{1} · 한국전자인증, 아이티센엔텍, 에스투더블유": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Korea Electronic Certification, IT C&Tech, S2W",
+"ja": "上昇{0}/{1}・韓国電子認証、ハイチセンエンテック、エスツーダブルユー",
+"zh-hans": "崛起 {0}/{1} · 韩国电子认证、IT C&Tech、S2W",
+"zh-hant": "崛起 {0}/{1} · 韓國電子認證、IT C&Tech、S2W",
+"fr": "Augmentation {0}/{1} · Certification électronique coréenne, IT C&Tech, S2W",
+"de": "Rise {0}/{1} · Korea Electronic Certification, IT C&Tech, S2W",
+"vi": "Rise {0}/{1} · Chứng nhận điện tử Hàn Quốc, IT C&Tech, S2W",
+"id": "Bangkit {0}/{1} · Sertifikasi Elektronik Korea, IT C&Tech, S2W",
+"ar": "الارتفاع {0}/{1} · شهادة كوريا الإلكترونية، IT C&Tech، S2W"
+},
+"현대약품": {
+"_mt": 1,
+"en": "Hyundai Pharmaceuticals",
+"ja": "現代薬",
+"zh-hans": "现代制药",
+"zh-hant": "現代製藥",
+"fr": "Produits pharmaceutiques Hyundai",
+"de": "Hyundai Pharmaceuticals",
+"vi": "Dược phẩm Huyndai",
+"id": "Farmasi Hyundai",
+"ar": "شركة هيونداي للأدوية"
+},
+"아이티센엔텍": {
+"_mt": 1,
+"en": "IT C&Tech",
+"ja": "ハイチセンエンテック",
+"zh-hans": "IT科技",
+"zh-hant": "IT科技",
+"fr": "Informatique, technologies et technologies",
+"de": "IT C&Tech",
+"vi": "CNTT C&Tech",
+"id": "Teknologi & Teknologi TI",
+"ar": "تكنولوجيا المعلومات والتقنية"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
