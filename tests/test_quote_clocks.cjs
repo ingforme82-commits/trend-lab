@@ -7,11 +7,28 @@ const at = (s) => Date.parse("2026-12-09T" + s + "+09:00");
 const close = at("15:30:00"), now = at("22:22:00");
 const clock = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul", hour:"2-digit", minute:"2-digit"});
 const day = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit"});
-const ctx = { hm: (v) => clock.format(v), kstDay: (v) => day.format(v), window: {trlSeries: {KOSPI: [[close, 5260.88]]}} };
+const ctx = { hm: (v) => clock.format(v), md2: (v) => day.format(v).slice(5).replace("-", "/"), esc: String, pct: (v) => v.toFixed(2) + "%", kstDay: (v) => day.format(v), window: {trlSeries: {KOSPI: [[close, 5260.88]]}} };
 vm.createContext(ctx);
-vm.runInContext(cut("  function quoteCardValue(", "  function drawCharts(") +
+vm.runInContext(cut("  const EXCHANGE_FUTURES", "  function drawCharts(") +
   cut("  function chQuoteClock(", "  function chMarketSession("), ctx);
-const {quoteCardValue, futuresClock, chQuoteClock} = ctx;
+const {quoteCardValue, futuresClock, chQuoteClock, exchangeFutureQuote, exchangeFutureLine} = ctx;
+const snapshot = [
+  { name:"나스닥100", px:26538, at:at("22:21:00"), contract:"NQZ26", ref:26577 },
+  { name:"나스닥100 선물(CME)", px:26609.50, chg:-0.69, real:true, contract:"NQZ26", ref:26713, at:at("22:21:00") },
+  { name:"S&P500 선물(CME)", px:7247, real:true, contract:"ESZ26", ref:7261.5, at:at("22:18:00") },
+  { name:"코스피200 야간선물", px:815.30, real:true, contract:"KA016C000", ref:810.10, at:at("22:21:00") },
+];
+assert.equal(exchangeFutureQuote("NQ",snapshot,now).px,26609.5);
+assert.match(exchangeFutureLine("NQ",snapshot,now),/CME 선물.*NQZ26.*26,609.50 -0.39%/);
+assert.match(exchangeFutureLine("SP",snapshot,now),/전일 정산가 7,261.50 · 지난 조회 12\/09 22:18 KST/);
+assert.match(exchangeFutureLine("K200",snapshot,now),/KRX 야간선물/);
+assert.match(exchangeFutureLine("K200",snapshot,now),/주간 종가 810.10/);
+assert.match(exchangeFutureLine("K200",[{...snapshot[3],name:"코스피200 주간선물"}],now),/KRX 주간선물/);
+assert.match(exchangeFutureLine("NQ",[{...snapshot[1],ref:null}],now),/26,609.50<\/strong>/);
+for (const invalid of [snapshot[0],{...snapshot[1],contract:"ESZ26"},{...snapshot[1],at:null},{...snapshot[1],at:at("22:25:00")}]) {
+  assert.equal(exchangeFutureQuote("NQ",[invalid],now),null);
+}
+assert.equal(exchangeFutureLine("KOSPI",snapshot,now),"");
 const kospi = {px:5260.88, chg:-1.27, open:false};
 const trend = {day:"12/09",live:false};
 assert.equal(quoteCardValue("KOSPI",5237.26,5260.88,close,kospi,trend,now).chg,-1.27);

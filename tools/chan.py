@@ -1543,6 +1543,7 @@ def attach_fut_ref(groups: list[dict], now: datetime) -> None:
                 "day": f.get("day"), "live": bool(same_session and view.get("live") and fresh and cme_open(now)),
                 "at": at if age is not None and age >= -60_000 else None,
                 "time_kind": time_kind, "src": view.get("source") if same_session else None,
+                "basis": (view.get("change_basis") or "전일 선물 종가") if same_session else "전일 선물 종가",
                 "reference_only": True,
             }
 

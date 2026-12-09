@@ -240,6 +240,7 @@ def apply_cme_live(quotes, errors, live=None):
         quote["source_at"] = q["at"]
         quote["source"] = f"{q['src']}({q.get('code') or ''}) · 봉은 Yahoo 1분봉"
         quote["time_kind"] = "증권사 조회 시각"
+        quote["settlement"] = number(q.get("ref"))
 
 
 def collect(groups, now, cache_path: Path):
@@ -426,7 +427,8 @@ def display(rows, quote, anchors, rules, *, now, channel, candle, state):
     regular_session = quote["session"] == "정규장"
     fut24 = "선물" in quote["session"]                # 11/21: CME 24시간 선물은 오늘 거래일 봉이 진행 중 → 전일 정산 대비(−0.02%로 보이던 문제)
     base_row = rows[-2] if same_day and (pre or regular_session or fut24) else rows[-1]
-    px, prev = values[3], base_row[4]
+    settlement = number(quote.get("settlement")) if fut24 else None
+    px, prev = values[3], settlement or base_row[4]
     if not number(prev):
         return None
     st = state(ch, px, True)  # never confirm a regular-close breakout from extended prices
@@ -435,7 +437,7 @@ def display(rows, quote, anchors, rules, *, now, channel, candle, state):
     return {**ch, "rows": merged, "reg_closes": reg_closes, "ma5_basis": "정규장 종가 4일 + 현재가", "integrated_history_days": len([v for v in history.values() if v]), "day": md, "px": px, "chg": round((px / prev - 1) * 100, 2),
             "ma5": ch["ma5"], "above_ma5": px > ch["ma5"],
             "base": prev, "base_day": base_row[0], "change": round(px - prev, 4),
-            "change_basis": "전일 정산가" if fut24 else "전일 정규장 종가" if regular_session else "정규장 종가",
+            "change_basis": ("전일 정산가" if settlement else "전일 선물 종가") if fut24 else "전일 정규장 종가" if regular_session else "정규장 종가",
             "gap_low": round((ch["lo_now"] / px - 1) * 100, 2),
             "candle": candle(*values, prev), "state": "자료 확인 중" if stale else st,
             "live": live, "stale": stale, "session": quote["session"], "source": quote["source"],

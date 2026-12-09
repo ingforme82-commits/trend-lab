@@ -306,8 +306,26 @@ class RegularCloseChangeTests(unittest.TestCase):
         q = {"NQ=F": {"ohlc": [27100, 27700, 27050, 27530], "source_at": 0, "source": "Yahoo"},
              "ES=F": {"ohlc": [7300, 7400, 7290, 7373], "source_at": 0, "source": "Yahoo"}}
         err = []
-        s.apply_cme_live(q, err, live=lambda c, ref=None: {"px": 27750.0, "at": 99, "src": "NH", "code": "NQZ26"} if c == "NQ=F" else None)
+        s.apply_cme_live(q, err, live=lambda c, ref=None: {"px": 27750.0, "at": 99, "src": "NH", "code": "NQZ26", "ref": 27800} if c == "NQ=F" else None)
         self.assertEqual(q["NQ=F"]["ohlc"], [27100, 27750.0, 27050, 27750.0])
         self.assertEqual(q["NQ=F"]["source_at"], 99)
+        self.assertEqual(q["NQ=F"]["settlement"], 27800)
         self.assertEqual(q["ES=F"]["source_at"], 0)   # NH 없으면 야후 그대로
         self.assertTrue(any("ES=F" in e for e in err))
+
+    def test_cme_comparison_prefers_broker_settlement_not_chart_close(self):
+        now = datetime(2026, 11, 17, 10, 15, tzinfo=s.NY)
+        ms = int(now.timestamp()*1000)
+        q = {"day":"2026-11-17", "ohlc":[150,155,148,152], "country":"us",
+             "source_at":ms, "checked_at":ms, "source":"fixture", "session":"선물 24시간",
+             "provider_open":True, "time_kind":"증권사 조회 시각", "max_age_seconds":180,
+             "scope":"CME 선물", "history_note":"", "settlement":154}
+        daily = rows() + [["11/17",150,155,148,152]]
+        candle_before = copy.deepcopy(daily)
+        opts = dict(now=now, channel=chan.channel, candle=chan.candle, state=chan.state)
+        view = s.display(daily,q,A,{},**opts)
+        self.assertEqual((view["base"],view["chg"],view["change_basis"]),(154,-1.3,"전일 정산가"))
+        self.assertEqual(daily,candle_before)
+        q.pop("settlement")
+        fallback = s.display(daily,q,A,{},**opts)
+        self.assertEqual((fallback["base"],fallback["change_basis"]),(150,"전일 선물 종가"))
