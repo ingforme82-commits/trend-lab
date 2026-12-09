@@ -1,4 +1,7 @@
 {
+"AI 데이터센터가 반도체 생산능력을 흡수하면서 글로벌 완성차 업체들이 차량용 반도체 부족 재발에 대비. GM은 공급 차질에 대비해 {0}월에 {1}억달러 규모의 반도체 구매 계약을 체결했고, GM과 포드는 중간 유통 없이…": {
+"ja": "AIデータセンターが半導体生産能力を吸収しながら、グローバル完成車メーカーが車両用半導体不足再発に備えている。 GMは供給支障に備えて{0}月に{1}億ドル規模の半導体購買契約を締結し、GMとフォードは中間流通なしで…。"
+},
 "CSOP 항셍테크 일간 {0}배 레버리지 (HK$) 일봉·하락 채널·{1}일선": {
 "ar": "CSOP Hang Seng Tech Daily {0}الرافعة المالية X (دولار هونج كونج) يوميًا/قناة التراجع ·{1}Frontline",
 "de": "CSOP Hang Seng Tech Daily {0}X Leverage (HK$) Daily/Decline Channel·{1}Frontline",
@@ -12,15 +15,11 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
-"{0} KST · {1}분 지연": {
-"de": "{0} KST · {1} Minuten Verzögerung",
-"en": "{0} KST · {1} minute delay",
-"fr": "{0} KST · {1} minute de retard",
-"id": "{0} KST · penundaan {1} menit",
-"ja": "{0} KST・{1}分遅延",
-"vi": "{0} KST · {1} phút trễ",
-"zh-hans": "{0} KST · {1} 分钟延迟",
-"zh-hant": "{0} KST · {1} 分鐘延遲"
+"{0}) 삼성전자가 미국 데이터센터 냉각업체 Modexus Solutions를 {1}억달러 현금으로 인수하기로 합의. 마무리는 {2}년 중반 예상": {
+"ja": "{0}）サムスン電子は、米国のデータセンタークーラーModexus Solutionsを{1}億ドルの現金で買収することに合意した。仕上げは{2}年半ば予想"
+},
+"관심 종목 NXT 거래대금 {0}조": {
+"ja": "関心種目NXT取引代金{0}組"
 },
 "미국 현지 {0}월 {1}일 {2} 성명, {3} 의장 기자회견(한국 {4}/{5} {6}·{7}). 결정과 점도표 뒤 나스닥{8}·S&P{9} 선물과 미국 {10}년물 금리 반응을 확인합니다.": {
 "ar": "{2} بيان، {3} المؤتمر الصحفي للرئيس في {0} الشهر {1} في الولايات المتحدة (كوريا {4}/{5} {6}·{7}). بعد القرار والمخطط النقطي، تحقق من رد فعل العقود الآجلة لـ NASDAQ{8}·S&P{9} وسعر الفائدة الأمريكي {10} لسنوات.",
@@ -32,7 +31,14 @@
 "zh-hans": "{2}声明，{3}主席于{0}月{1}在美国举行的新闻发布会（韩国{4}/{5}{6}·{7}）。决策和点图之后，检查纳斯达克{8}·标准普尔{9}期货和美国{10}年利率的反应。",
 "zh-hant": "{2}宣告，{3}主席於{0}月{1}在美國舉行的新聞釋出會（韓國{4}/{5}{6}·{7}）。決策和點圖之後，檢查納斯達克{8}·標準普爾{9}期貨和美國{10}年利率的反應。"
 },
-"📐 장중(정규장) {0}일선 상향 관측 — TIGER {1}선물인버스{2}X {3}원이 {4}일선 {5}원 위로 (어제 {6}원은 {7}일선 아래) · 채널 상단선": {
-"ja": "📐 チャンジュン(正規長) {0}一線上向き観測 - TIGER {1}ギフトインバース{2}X {3}ウォンが{4}一線{5}ウォン上（昨日{6}ウォンは{7}一線下）・チャンネル上段線"
+"코스피 종가 {0} (-{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (-{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} -{13}% · 속보 채권 투자자들은 이미 연준의 중심축을 기대하고 있습니다 · 블룸버그": {
+"ar": "سعر إغلاق KOSPI {0} (-{1}%) · العناصر ذات الأهمية مبلغ تداول NXT {2} تريليون · SOXL Free Jang ${3} (-{4}% · {5} استعلام التوقيت الكوري) · KORU Free Jang ${6} (-{7}% · {8} استعلام الوقت الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} -{11}% · Nasdaq{12} -{13}% · الانهيار أخبار المستثمرين في السندات يتوقعون بالفعل حدوث تحول من بنك الاحتياطي الفيدرالي · بلومبرج",
+"de": "KOSPI-Schlusskurs {0} (-{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL Free Jang ${3} (-{4}% · {5} koreanische Zeitabfrage) · KORU Free Jang ${6} (-{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking News Bond Investoren haben bereits eine Kehrtwende durch die Federal Reserve erwartet · Bloomberg",
+"en": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL Free Jang ${3} (-{4}% · {5} Korean time inquiry) · KORU Free Jang ${6} (-{7}% · {8} Korean time inquiry) · {9} Refer to time index S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking News Bond investors have already Expecting a pivot from the Federal Reserve · Bloomberg",
+"fr": "Cours de clôture du KOSPI {0} (-{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · SOXL Free Jang ${3} (-{4}% · {5} Enquête sur l'heure coréenne) · KORU Free Jang ${6} (-{7}% · {8} Enquête sur l'heure coréenne) · {9} Se référer à l'indice temporel S&P{10} -{11}% · Nasdaq{12} -{13}% · Dernières nouvelles Les investisseurs en obligations s'attendent déjà un pivot de la Réserve fédérale · Bloomberg",
+"id": "Harga penutupan KOSPI {0} (-{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · SOXL Gratis Jang ${3} (-{4}% · {5} penyelidikan waktu Korea) · KORU Gratis Jang ${6} (-{7}% · {8} penyelidikan waktu Korea) · {9} Lihat indeks waktu S&P{10} -{11}% · Nasdaq{12} -{13}% · Berita Terkini yang telah dimiliki investor obligasi Mengharapkan poros dari Federal Reserve · Bloomberg",
+"vi": "Giá đóng cửa KOSPI {0} (-{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · SOXL Free Jang ${3} (-{4}% · {5} Truy vấn theo giờ Hàn Quốc) · KORU Free Jang ${6} (-{7}% · {8} Truy vấn theo giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} -{11}% · Nasdaq{12} -{13}% · Tin nóng Các nhà đầu tư trái phiếu đã mong đợi một sự xoay chuyển từ Cục Dự trữ Liên bang · Bloomberg",
+"zh-hans": "KOSPI 收盘价 {0} (-{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL Free Jang ${3} (-{4}% · {5} 韩国时间查询) · KORU Free Jang ${6} (-{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} -{11}% · Nasdaq{12} -{13}% · 突发新闻债券投资者已经期待美联储的政策转向 · 彭博社",
+"zh-hant": "KOSPI 收盤價 {0} (-{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL Free Jang ${3} (-{4}% · {5} 韓國時間查詢) · KORU Free Jang ${6} (-{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} -{11}% · Nasdaq{12} -{13}% · 突發新聞債券投資者已經期待美聯儲的政策轉向 · 彭博社"
 }
 }
