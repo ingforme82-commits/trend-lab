@@ -12,9 +12,6 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
-},
 "미국 현지 {0}월 {1}일 {2} 성명, {3} 의장 기자회견(한국 {4}/{5} {6}·{7}). 결정과 점도표 뒤 나스닥{8}·S&P{9} 선물과 미국 {10}년물 금리 반응을 확인합니다.": {
 "ar": "{2} بيان، {3} المؤتمر الصحفي للرئيس في {0} الشهر {1} في الولايات المتحدة (كوريا {4}/{5} {6}·{7}). بعد القرار والمخطط النقطي، تحقق من رد فعل العقود الآجلة لـ NASDAQ{8}·S&P{9} وسعر الفائدة الأمريكي {10} لسنوات.",
 "de": "{2} Erklärung, {3} Pressekonferenz des Vorsitzenden am {0} Monat {1} in den Vereinigten Staaten (Korea {4}/{5} {6}·{7}). Überprüfen Sie nach der Entscheidung und dem Punktdiagramm die Reaktion der NASDAQ{8}·S&P{9}-Futures und des US-{10}jährigen Zinssatzes.",
@@ -25,14 +22,14 @@
 "zh-hans": "{2}声明，{3}主席于{0}月{1}在美国举行的新闻发布会（韩国{4}/{5}{6}·{7}）。决策和点图之后，检查纳斯达克{8}·标准普尔{9}期货和美国{10}年利率的反应。",
 "zh-hant": "{2}宣告，{3}主席於{0}月{1}在美國舉行的新聞釋出會（韓國{4}/{5}{6}·{7}）。決策和點圖之後，檢查納斯達克{8}·標準普爾{9}期貨和美國{10}年利率的反應。"
 },
-"코스피 종가 {0} (-{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (+{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} +{13}% · 속보 [美특징주]포트로닉스, AI발 메모리 공급난에 실적 전망 악화...개장 전 '급락' · 이데일리": {
-"ar": "سعر إغلاق KOSPI {0} (-{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · سوق SOXL الحر ${3} (+{4}% · {5} استعلام التوقيت الكوري) · سوق KORU الحر ${6} (+{7}% · {8} استعلام الوقت الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} +{11}% · ناسداك{12} +{13}% · الأخبار العاجلة [الولايات المتحدة. الأسهم المميزة] Portronics، تدهور توقعات الأرباح بسبب نقص إمدادات الذاكرة من الذكاء الاصطناعي... \"انخفاض\" قبل الافتتاح · Edaily",
-"de": "KOSPI-Schlusskurs {0} (-{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (+{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} +{11}% · Nasdaq{12} +{13}% · Aktuelle Nachrichten [U.S. Ausgewählte Aktien] Portronics, Gewinnaussichten verschlechtern sich aufgrund von Speicherknappheit durch KI ... „Einbruch“ vor der Eröffnung · Edaily",
-"en": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (+{4}% · {5} Korean time query) · KORU free market ${6} (+{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} +{11}% · Nasdaq{12} +{13}% · Breaking news [U.S. Featured Stocks] Portronics, earnings outlook deteriorates due to memory supply shortage from AI... ‘Plummeting’ before opening · Edaily",
-"fr": "Cours de clôture du KOSPI {0} (-{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (+{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (+{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} +{11}% · Nasdaq{12} +{13}% · Dernières nouvelles [États-Unis Actions en vedette] Portronics, les perspectives de bénéfices se détériorent en raison de la pénurie de mémoire provenant de l'IA... « Chute » avant l'ouverture · Edaily",
-"id": "Harga penutupan KOSPI {0} (-{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (+{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} +{11}% · Nasdaq{12} +{13}% · Berita terkini [U.S. Saham Unggulan] Portronics, prospek pendapatan memburuk karena kekurangan pasokan memori dari AI... 'Anjlok' sebelum dibuka · Edaily",
-"vi": "Giá đóng cửa KOSPI {0} (-{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (+{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} +{11}% · Nasdaq{12} +{13}% · Tin nóng [U.S. Cổ phiếu nổi bật] Điện tử học, triển vọng thu nhập xấu đi do thiếu nguồn cung cấp bộ nhớ từ AI... 'Giảm mạnh' trước khi khai trương · Edaily",
-"zh-hans": "KOSPI 收盘价 {0} (-{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (+{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} +{11}% · 纳斯达克{12} +{13}% · 突发新闻[美国精选个股]Porttronics，因AI内存供应短缺，盈利前景恶化...开业前“暴跌”·Edaily",
-"zh-hant": "KOSPI 收盤價 {0} (-{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (+{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} +{11}% · 納斯達克{12} +{13}% · 突發新聞[美國精選個股]Porttronics，因AI記憶體供應短缺，盈利前景惡化...開業前“暴跌”·Edaily"
+"📐 장중 {0}일선 상향 관측 — SK하이닉스 ADR ${1}가 {2}일선 ${3} 위로 (어제 ${4}는 {5}일선 아래) · 채널 상단선 ${6}까지 -{7}%": {
+"ar": "📐 مراقبة لحظية صعودية للخط {0} — SK Hynix ADR ${1} أعلى الخط {2} ${3} (أمس ${4} تحت الخط {5}) · -{7}% إلى الخط العلوي للقناة ${6}",
+"de": "📐 Intraday-Aufwärtsbeobachtung der {0}-Linie – SK Hynix ADR ${1} liegt über der {2}-Linie ${3} (gestern lag ${4} unter der {5}-Linie) · -{7}% zur oberen Linie des Kanals ${6}",
+"en": "📐 Intraday upward observation of the {0} line — SK Hynix ADR ${1} is above the {2} line ${3} (yesterday ${4} is below the {5} line) · -{7}% to the upper line of the channel ${6}",
+"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — SK Hynix ADR ${1} est au-dessus de la ligne {2} ${3} (hier ${4} est en dessous de la ligne {5}) · -{7}% par rapport à la ligne supérieure du canal ${6}",
+"id": "📐 Pengamatan ke atas harian pada garis {0} — SK Hynix ADR ${1} berada di atas garis {2} ${3} (kemarin ${4} berada di bawah garis {5}) · -{7}% ke garis atas saluran ${6}",
+"vi": "📐 Quan sát hướng lên trong ngày của đường {0} — SK Hynix ADR ${1} nằm trên đường {2} ${3} (ngày hôm qua ${4} nằm dưới đường {5}) · -{7}% so với đường trên của kênh ${6}",
+"zh-hans": "📐 日内向上观察 {0} 线 — SK Hynix ADR ${1} 位于 {2} 线 ${3} 上方（昨天 ${4} 位于 {5} 线下方） · -{7}% 至通道上方线 ${6}",
+"zh-hant": "📐 日內向上觀察 {0} 線 — SK Hynix ADR ${1} 位於 {2} 線 ${3} 上方（昨天 ${4} 位於 {5} 線下方） · -{7}% 至通道上方線 ${6}"
 }
 }
