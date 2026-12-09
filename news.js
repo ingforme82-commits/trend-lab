@@ -1330,9 +1330,20 @@
       extended ? `마지막 기록 ${stamp(extended[0])}` : "시간외 기록 없음",
       extended ? (base ? `${ny.format(base.at).slice(5).replace("-", "/")} ${base.interval ? "정규장 마지막 5분봉" : "정규장 종가"} ${chFmt(cc, base.px)} 대비`
         : "같은 세션 기준 종가 확인 중") : "");
-    const live = latest?.[5] === "reg" && !finished ? cell("cx-live", "정규장 · 마지막 5분봉", "장중", latest[4],
-      close ? amount(latest[4], close.px) : "", `${stamp(latest[0])}`) : "";
-    return `<div class="cx-row ch-ant-prices" tabindex="0" aria-label="앤트로픽 세션별 시세">${regular}${after}${live}</div>`;
+    const hasQuote = Number.isFinite(it.px) && it.px > 0 && Number.isFinite(it.source_at) && it.source_at > 0;
+    const useQuote = hasQuote && (!latest || it.source_at >= latest[0]);
+    const at = useQuote ? it.source_at : latest?.[0];
+    const px = useQuote ? it.px : latest?.[4];
+    const session = useQuote && it.live ? "reg" : latest?.[5];
+    const fresh = at && Date.now() - at >= 0 && Date.now() - at < 10 * 60000;
+    const label = session === "reg" && !finished && fresh ? "장중" :
+      session === "pre" && fresh ? "프리" : session === "post" && fresh ? "애프터" : "마지막 시세";
+    const reference = session === "reg" ? (useQuote ? it.prev_close || close?.px : close?.px) : base?.px;
+    const pct = reference > 0 ? (px / reference - 1) * 100 : 0;
+    const current = px > 0 ? `<div class="ch-now ch-ant-current"><span class="ch-ptag">${label}</span>
+      <span class="ch-quote"><b class="${cls(pct)}">${chFmt(cc, px)}</b>${amount(px, reference)}</span>
+      <small class="ch-session">${stamp(at)}</small></div>` : "";
+    return `${current}<div class="cx-row ch-ant-prices" aria-label="앤트로픽 세션별 시세">${regular}${after}</div>`;
   }
   // 11/20 운영자 "이제 대장이 ANT와 엔비디아": 상장 초기 종목의 5분봉 종가 흐름
   function chIpoCard(it, cc) {
