@@ -41,6 +41,27 @@ def us_data(day="2026-11-17", regular_end="16:00"):
 
 
 class SessionTests(unittest.TestCase):
+    def test_kr_final_prioritises_same_day_closed_nxt_price(self):
+        now = NOW.replace(hour=22, minute=0)
+        raw = kr_quote()
+        row = raw["datas"][0]
+        row.update(marketSessionType="afterMarket", marketStatus="CLOSE",
+                   localTradedAt=now.replace(hour=20).isoformat(), closePriceRaw="182400")
+        nxt = row["overMarketPriceInfo"]
+        last = now.replace(hour=19, minute=59)
+        nxt.update(tradingSessionType="AFTER_MARKET", overMarketStatus="CLOSE",
+                   overPrice="182,300", localTradedAt=last.isoformat())
+        final = s.kr_final_quotes(raw, now)["005930"]
+        self.assertEqual((final["px"], final["at"], final["source"]),
+                         (182300, int(last.timestamp() * 1000), "nxt_last"))
+        nxt["localTradedAt"] = (last - timedelta(days=1)).isoformat()
+        self.assertEqual(s.kr_final_quotes(raw, now), {})
+        nxt.clear()
+        fallback = s.kr_final_quotes(raw, now)["005930"]
+        self.assertEqual(fallback["px"], 182400)
+        self.assertFalse(s._prefer_kr_final(fallback, final))
+        self.assertTrue(s._prefer_kr_final(final, fallback))
+
     def test_kr_pre_uses_real_integrated_ohlc(self):
         q=s.parse_kr(kr_quote(),NOW)["005930"]
         self.assertEqual(q["ohlc"],[170,180,165,175])

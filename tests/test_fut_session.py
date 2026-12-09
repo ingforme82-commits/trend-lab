@@ -2,7 +2,7 @@
 import json
 import sys
 import unittest
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -51,10 +51,6 @@ class UsIndexConfig(unittest.TestCase):
         self.assertTrue({"^GSPC", "^IXIC"} <= chan.POINT_CODES)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class IndexFutRef(unittest.TestCase):
     """12/7: 지수 카드에 대응 선물 현재가(표시용) — 판정 값(px·state)은 그대로."""
 
@@ -62,9 +58,27 @@ class IndexFutRef(unittest.TestCase):
         groups = [{"items": [{"code": "^GSPC", "px": 7297.07, "state": "상단 근접"}, {"code": "^IXIC", "px": 24186.78}]},
                   {"items": [{"code": "ES=F", "px": 7274.75, "chg": -0.41, "day": "12/07", "live": True},
                              {"code": "NQ=F", "px": 26718.75, "chg": -0.81, "day": "12/07", "live": False}]}]
-        chan.attach_fut_ref(groups, ny(2026, 12, 7, 1, 30))
+        now = ny(2026, 12, 7, 1, 30)
+        source = int((now - timedelta(minutes=1)).timestamp() * 1000)
+        source_view = {"day":"12/07", "px":7274.75, "base":7304.70, "chg":-0.41, "scope":"CME 선물",
+                       "source_at":source, "time_kind":"증권사 조회 시각", "live":True}
+        groups[1]["items"][0]["display"] = source_view
+        chan.attach_fut_ref(groups, now)
         sp, nq = groups[0]["items"]
         self.assertEqual((sp["fut_ref"]["code"], sp["fut_ref"]["chg"], sp["fut_ref"]["live"]), ("ES=F", -0.41, True))
         self.assertEqual((sp["px"], sp["state"]), (7297.07, "상단 근접"))
         self.assertAlmostEqual(sp["fut_ref"]["base"], 7304.70, places=1)
-        self.assertIsNone(nq["fut_ref"]["at"])                       # 선물이 진행 중 아니면 시각 없음(마지막 값)
+        self.assertEqual(sp["fut_ref"]["at"], source)
+        self.assertEqual(sp["fut_ref"]["time_kind"], "증권사 조회 시각")
+        self.assertIsNone(nq["fut_ref"]["at"])
+        chan.attach_fut_ref(groups, now + timedelta(minutes=4))
+        self.assertFalse(sp["fut_ref"]["live"])
+        self.assertEqual(sp["fut_ref"]["at"], source)  # 재생성해도 원천 시간이 앞으로 가지 않음
+        source_view["day"] = "12/08"
+        chan.attach_fut_ref(groups, now)
+        self.assertFalse(sp["fut_ref"]["live"])
+        self.assertIsNone(sp["fut_ref"]["at"])
+
+
+if __name__ == "__main__":
+    unittest.main()

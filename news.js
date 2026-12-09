@@ -453,6 +453,27 @@
   /* ── 작은 차트 카드: 변곡점 구간 색칠 + 그 직전 뉴스에만 빨간 점 ── */
   const CARD_HOURS = 12;
   const compactNewsCharts = window.matchMedia("(max-width: 760px)");
+  function quoteCardValue(code, first, last, lastAt, official, trend, now) {
+    const krIndex = code === "KOSPI" || code === "KOSDAQ";
+    const close = krIndex && official?.open === false && trend?.live === false && !trend?.stale &&
+      trend.day === kstDay(lastAt).slice(5).replace("-", "/") && hm(lastAt) === "15:30" &&
+      Number.isFinite(official.px) && official.px > 0 && Number.isFinite(official.chg) &&
+      Math.abs(official.px - last) < 0.05;
+    if (close) return {px: official.px, chg: official.chg, basis: "전일 종가 대비"};
+    const proxy = ["NQ", "SP", "K200"].includes(code);
+    const old = proxy && (now - lastAt > 15 * 60000 || lastAt > now + 60000);
+    return {px: last, chg: (last / first - 1) * 100,
+      basis: proxy ? (old ? "마지막 시세" : "참고 시세") : ""};
+  }
+
+  function futuresClock(fr, now) {
+    // 예전 피드의 미국 선물 생성 시각은 실제 원천 시각이 아니므로 표시하지 않는다.
+    const sourceKnown = fr?.time_kind || String(fr?.src || "").startsWith("유렉스");
+    const age = now - fr?.at;
+    const maxAge = fr?.time_kind === "증권사 조회 시각" ? 3 : 15;
+    const at = sourceKnown && Number.isFinite(fr.at) && fr.at > 0 && age >= -60000 ? fr.at : null;
+    return {at, live: !!(at && fr.live && age <= maxAge * 60000)};
+  }
   function drawCharts() {
     const card = (s) => {
       if (s.link) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="nc-f"><a href="${s.link}">${s.source} 원자료 보기</a></p></div>`;
@@ -505,7 +526,10 @@
       const vs = c.map((x) => x[1]), lo = Math.min(...vs), hi = Math.max(...vs), rg = hi - lo || 1;
       const X = (t) => Math.max(0, Math.min(W, ((t - t0) / (t1 - t0 || 1)) * W)), Y = (v) => Hh - 6 - ((v - lo) / rg) * (Hh - 12);
       const path = c.map((x, i) => `${i ? "L" : "M"}${X(x[0]).toFixed(1)},${Y(x[1]).toFixed(1)}`).join("");
-      const last = vs[vs.length - 1], chg = s.bp ? (last - vs[0]) * 100 : (last / vs[0] - 1) * 100;
+      const trend = ["KOSPI", "KOSDAQ"].includes(s.code) ? (window.trlChan?.groups || [])
+        .find((g) => g.cc === "kr_index")?.items.find((r) => r.code === s.code) : null;
+      const value = quoteCardValue(s.code, vs[0], vs.at(-1), t1, window.trlKr?.[s.code], trend, Date.now());
+      const last = value.px, chg = s.bp ? (last - vs[0]) * 100 : value.chg;
       const my = moves.filter((m) => m.asset === s.code && m.end >= t0);
       const twoYear = (window.trlUst || {})["2Y"], tenYear = (window.trlUst || {})["10Y"] || window.trlTnx;
       const spread = s.code === "US10Y" && Number.isFinite(twoYear?.px) && Number.isFinite(tenYear?.px)
@@ -525,10 +549,12 @@
       const line = sel && sel >= t0 && sel <= t1 ? `<line x1="${X(sel).toFixed(1)}" x2="${X(sel).toFixed(1)}" y1="0" y2="${Hh}" class="nc-sel"/>` : "";
       const val = (s.u || "") + last.toLocaleString("ko-KR", { maximumFractionDigits: s.d, minimumFractionDigits: s.d }) + (s.suf || "");
       const chTxt = s.bp ? `<b class="${cls(chg)}">${chg > 0 ? "+" : ""}${chg.toFixed(1)}bp</b>` : pct(chg);
+      const isProxy = ["NQ", "SP", "K200"].includes(s.code);
+      const basis = value.basis ? ` · ${isProxy ? "24시간 · " : ""}${value.basis}` : "";
       const contextLine = latestContext ? `<p class="nc-f" title="${esc(newsText(latestContext))}">관련 속보 · ${hm(latestContext.ts)} ${esc(gist(newsText(latestContext), 75))}</p>` : "";
       return `${cardStart.replace(" role=", latestContext ? ` data-context-ts="${latestContext.ts}" role=` : " role=")}<div class="nc-h"><span class="nc-n">${title}</span>${validRate ? rateValue + rateChange : `<span class="nc-v">${val}</span>${chTxt}`}</div>
         <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" class="nc-svg">${zones}<path d="${path}" class="nc-line ${chg >= 0 ? "up" : "down"}"/>${dots}${line}</svg>
-        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}${s.rate ? rateSource + "분 단위 차트 보기" : `${CARD_HOURS}시간 보기 · 마지막 ${md2(t1)} ${hm(t1)} KST${spread}`}</p>${contextLine}</div>`;
+        <p class="nc-f">${my.length ? `변곡점 ${my.length}회 · ` : ""}${s.rate ? rateSource + "분 단위 차트 보기" : `${CARD_HOURS}시간 보기 · 마지막 ${md2(t1)} ${hm(t1)} KST${spread}${basis}`}</p>${contextLine}</div>`;
     };
     const charts = q("#newsCharts");
     const more = charts.querySelector(".nc-more")?.open ? " open" : "";
@@ -1474,9 +1500,13 @@
       ? cell("cx-ext", label, `<span class="cx-quote"><span class="${kc(px / base - 1)}">${chFmt(cc, px)}</span><span class="cx-pct ${kc(px / base - 1)}">${sgn((px / base - 1) * 100)}</span></span>`, `${vs}${ms > 0 ? ` · ⏱ ${when(ms)}` : ""}`) : "";
     const none = (label, why) => cell("cx-off", label, "—", why);
     // 12/7: 지수 카드의 선물 실시간(미국 CME·유럽 유렉스) — 표시만, 판정엔 안 씀
-    const futCell = (fr) => fr && fr.px > 0 && Number.isFinite(fr.chg) ? cell("cx-ext", esc(fr.name) + (fr.live ? " 실시간" : " 마지막"),
-      `<span class="cx-quote"><span class="${kc(fr.chg)}">${chFmt("kr_index", fr.px)}</span><span class="cx-pct ${kc(fr.chg)}">${sgn(fr.chg)}</span></span>`,
-      `선물 전일 정산가 대비 · 지수 아님 · 표시만${fr.at > 0 ? ` · ⏱ ${when(fr.at)}` : ""}`) : "";
+    const futCell = (fr) => {
+      if (!fr || !(fr.px > 0) || !Number.isFinite(fr.chg)) return "";
+      const clock = futuresClock(fr, Date.now());
+      return cell("cx-ext", esc(fr.name) + (clock.live ? (fr.time_kind === "1분봉 시작" ? " 참고 시세" : " 실시간") : " 마지막"),
+        `<span class="cx-quote"><span class="${kc(fr.chg)}">${chFmt("kr_index", fr.px)}</span><span class="cx-pct ${kc(fr.chg)}">${sgn(fr.chg)}</span></span>`,
+        `선물 전일 정산가 대비 · 지수 아님 · 표시만${clock.at ? ` · ${fr.time_kind ? esc(fr.time_kind) + " " : ""}${when(clock.at)} KST` : " · 시각 미확인"}`);
+    };
     const row = (cells) => `<div class="cx-row cx-two">${cells.filter(Boolean).join("")}</div>`;
     const rows = regular.rows || [], n = rows.length;
     if (cc === "kr") {
@@ -1747,6 +1777,20 @@
     }
     // 11/28 운영자 "지난 것 최신으로": 추수감사절(11/26~27)·일본 11/26 임시 처리 삭제 — 휴장·조기 마감 안내는 index.html 장 일정 공지로
     return it;
+  }
+  function chQuoteClock(it, cc) {
+    const at = it.rt_at || it.source_at;
+    if (!(at > 0)) return "";
+    const time = hm(at) + " KST";
+    if (it.stale && cc === "kr_index") return `${it.day} 기준 · 지연 ${time}`;
+    if (!it.live && ["jp", "kr_index"].includes(cc)) {
+      const lastRegular = cc === "jp" ? "15:30"
+        : (series[it.code] || []).at(-1)?.[0];
+      const end = cc === "jp" ? lastRegular
+        : lastRegular > 0 && kstDay(lastRegular) === kstDay(at) && hm(lastRegular) === "15:30" ? "15:30" : "";
+      if (end && hm(at) > end) return `${end} KST · 제공 ${time}`;
+    }
+    return time + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "");
   }
   function chMarketSession(it, cc) {
     if (it.awaiting) return it.awaiting;
@@ -2072,7 +2116,7 @@
         // 11/28 운영자 "전에 했던 방식": ① 종목명 + 상태 색 네모 ② 종가 두 칸 나란히 ③ 현재가·등락 따로 한 줄 크게
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
-          ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${k}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span><small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "") : ""}</small></div>
+          ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${k}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span><small class="ch-session">${esc(chQuoteClock(it, g.cc) || (g.cc === "kr_index" && it.stale ? `${it.day} 기준 · 일봉` : ""))}</small></div>
           ${cx.notes}${chChart(it.sharedPremarket ? regular : it, units, horizontal)}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
       });
       html += `</div></div>`;

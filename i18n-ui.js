@@ -2,6 +2,13 @@
  * 키 = 한국어 문구(숫자는 {0},{1}… 자리표, 요일 (월)…(일)은 ({w})). zh-hant 는 zh-hans 를 OpenCC(s2twp)로 변환.
  * 새 고정 문구를 넣으면 여기에 10개 언어(en·ja·zh-hans·zh-hant·fr·de·vi·id·ar)를 함께 추가한다(12/5 de·vi·id·ar 전체 추가) — tests/test_i18n_ui.py 가 빠진 문구를 잡는다. */
 window.TRL_UI = {
+"전일 종가 대비": {"en": "vs. previous close", "ja": "前日終値比", "zh-hans": "较前收盘价", "zh-hant": "較前收盤價", "fr": "par rapport à la clôture précédente", "de": "ggü. dem Vortagesschluss", "vi": "so với giá đóng cửa trước", "id": "vs. penutupan sebelumnya", "ar": "مقارنة بالإغلاق السابق"},
+"참고 시세": {"en": "Indicative quote", "ja": "参考値", "zh-hans": "参考行情", "zh-hant": "參考行情", "fr": "Cours indicatif", "de": "Indikativer Kurs", "vi": "Giá tham khảo", "id": "Kuotasi indikatif", "ar": "سعر استرشادي"},
+"마지막 시세": {"en": "Last available quote", "ja": "最終取得値", "zh-hans": "最后可用行情", "zh-hant": "最後可用行情", "fr": "Dernier cours disponible", "de": "Letzter verfügbarer Kurs", "vi": "Giá gần nhất hiện có", "id": "Kuotasi terakhir yang tersedia", "ar": "آخر سعر متاح"},
+"증권사 조회 시각": {"en": "Broker quote lookup time", "ja": "証券会社の照会時刻", "zh-hans": "券商查询时间", "zh-hant": "券商查詢時間", "fr": "Heure de consultation du courtier", "de": "Abfragezeit beim Broker", "vi": "Giờ truy vấn công ty chứng khoán", "id": "Waktu permintaan kuotasi broker", "ar": "وقت الاستعلام لدى الوسيط"},
+"1분봉 시작": {"en": "1-minute bar start", "ja": "1分足の開始", "zh-hans": "1分钟K线开始", "zh-hant": "1分鐘K線開始", "fr": "Début de la bougie d’une minute", "de": "Beginn der Minutenkerze", "vi": "Bắt đầu nến 1 phút", "id": "Awal candle 1 menit", "ar": "بداية شمعة الدقيقة"},
+"시각 미확인": {"en": "Time unverified", "ja": "時刻未確認", "zh-hans": "时间未确认", "zh-hant": "時間未確認", "fr": "Heure non vérifiée", "de": "Uhrzeit nicht bestätigt", "vi": "Chưa xác minh thời gian", "id": "Waktu belum terverifikasi", "ar": "الوقت غير مؤكد"},
+"{0} KST · 제공 {1} KST": {"en": "{0} KST · published {1} KST", "ja": "{0} KST · 配信 {1} KST", "zh-hans": "{0} KST · 发布 {1} KST", "zh-hant": "{0} KST · 發布 {1} KST", "fr": "{0} KST · publié à {1} KST", "de": "{0} KST · veröffentlicht {1} KST", "vi": "{0} KST · cung cấp lúc {1} KST", "id": "{0} KST · dipublikasikan {1} KST", "ar": "{0} KST · النشر {1} KST"},
 "전일 KRX 종가": {
 "en": "Previous KRX close",
 "ja": "前日KRX終値",
