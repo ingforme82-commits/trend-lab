@@ -18935,6 +18935,90 @@ window.TRL_UI = {
 "vi": "{0} Tiêu chuẩn · Độ trễ thị trường · Siêu thanh khoản",
 "id": "{0} Standar · Penundaan pasar · Hiperlikuid",
 "ar": "{0} قياسي · تأخير السوق · السائل الزائد"
+},
+"시간외 시세 확인 중": {
+"_mt": 1,
+"en": "Checking after-hours prices",
+"ja": "時間外相場確認中",
+"zh-hans": "检查盘后价格",
+"zh-hant": "檢查盤後價格",
+"fr": "Vérifier les prix en dehors des heures d'ouverture",
+"de": "Überprüfen Sie die Preise außerhalb der Geschäftszeiten",
+"vi": "Kiểm tra giá ngoài giờ",
+"id": "Memeriksa harga setelah jam kerja",
+"ar": "التحقق من الأسعار بعد ساعات العمل"
+},
+"📐 장중 {0}일선 상향 관측 — DAX {1}pt가 {2}일선 {3}pt 위로 (어제 {4}pt는 {5}일선 아래) · 채널 상단선 {6}pt까지 -{7}%": {
+"_mt": 1,
+"en": "📐 Intraday upward observation of the {0} line — DAX {1} pt is above the {2} line {3} pt (yesterday’s {4} pt was below the {5} line) · -{7}% to the channel upper line {6} pt",
+"ja": "📐 長中{0}一線上向き観測 - DAX{1}ptが{2}一線{3}pt上に（昨日{4}ptは{5}一線下）・チャンネル上段線{6}ptまで-{7}%",
+"zh-hans": "📐 日内向上观察 {0} 线 — DAX {1} 点位于 {2} 线 {3} 点上方（昨天的 {4} 点位于 {5} 线下方） · -{7}% 至通道上方线 {6} 点",
+"zh-hant": "📐 日內向上觀察 {0} 線 — DAX {1} 點位於 {2} 線 {3} 點上方（昨天的 {4} 點位於 {5} 線下方） · -{7}% 至通道上方線 {6} 點",
+"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — DAX {1} pt est au-dessus de la ligne {2} {3} pt (le {4} pt d'hier était en dessous de la ligne {5}) · -{7}% par rapport à la ligne supérieure du canal {6} pt",
+"de": "📐 Intraday-Aufwärtsbeobachtung der {0}-Linie – DAX {1} pt liegt über der {2}-Linie {3} pt (der gestrige {4} pt lag unter der {5}-Linie) · -{7} % zur oberen Kanallinie {6} pt",
+"vi": "📐 Quan sát hướng lên trong ngày của đường {0} — DAX {1} pt nằm trên đường {2} {3} pt ({4} pt của ngày hôm qua nằm dưới đường {5}) · -{7}% so với đường trên của kênh {6} pt",
+"id": "📐 Pengamatan ke atas harian pada garis {0} — DAX {1} pt berada di atas garis {2} {3} pt ({4} pt kemarin berada di bawah garis {5}) · -{7}% ke garis atas saluran {6} pt",
+"ar": "📐 المراقبة الصعودية اللحظية للخط {0} — DAX {1} نقطة فوق الخط {2} {3} نقطة (نقطة {4} أمس كانت تحت الخط {5}) · -{7}% إلى الخط العلوي للقناة {6} نقطة"
+},
+"{0} · 뉴스핌": {
+"_mt": 1,
+"en": "{0} · Newsim",
+"ja": "{0}・ニュース",
+"zh-hans": "{0} · 新闻模拟",
+"zh-hant": "{0} · 新聞模擬",
+"fr": "{0} · Actualités",
+"de": "{0} · Newsim",
+"vi": "{0} · Tin tức",
+"id": "{0} · Barusim",
+"ar": "{0} · نيوسيم"
+},
+"{0} · 알파경제 · 실시간 주식뉴스 경유": {
+"_mt": 1,
+"en": "{0} · Alpha Economy · Via real-time stock news",
+"ja": "{0} · アルファ経済 · リアルタイム株式ニュース経由",
+"zh-hans": "{0}·阿尔法经济·通过实时股票新闻",
+"zh-hant": "{0}·阿爾法經濟·透過實時股票新聞",
+"fr": "{0} · Alpha Economy · Via l'actualité boursière en temps réel",
+"de": "{0} · Alpha Economy · Über Echtzeit-Aktiennachrichten",
+"vi": "{0} · Nền kinh tế Alpha · Thông qua tin tức chứng khoán thời gian thực",
+"id": "{0} · Ekonomi Alfa · Melalui berita saham real-time",
+"ar": "{0} · اقتصاد ألفا · عبر أخبار الأسهم في الوقت الحقيقي"
+},
+"지수의 이익 전망도 이들 소수 기업의 실적에 크게 의존하는 구조.": {
+"_mt": 1,
+"en": "The index's profit outlook is also highly dependent on the performance of these few companies.",
+"ja": "指数の利益見通しもこれらの少数企業の実績に大きく依存する仕組み。",
+"zh-hans": "该指数的利润前景也高度依赖于这几家公司的业绩。",
+"zh-hant": "該指數的利潤前景也高度依賴於這幾家公司的業績。",
+"fr": "Les perspectives de bénéfices de l'indice dépendent également fortement de la performance de ces quelques sociétés.",
+"de": "Die Gewinnaussichten des Index hängen auch stark von der Performance dieser wenigen Unternehmen ab.",
+"vi": "Triển vọng lợi nhuận của chỉ số cũng phụ thuộc nhiều vào hiệu quả hoạt động của một số công ty này.",
+"id": "Prospek laba indeks juga sangat bergantung pada kinerja beberapa perusahaan tersebut.",
+"ar": "The index's profit outlook is also highly dependent on the performance of these few companies."
+},
+"NXT 마지막 체결": {
+"_mt": 1,
+"en": "NXT final signing",
+"ja": "NXT最終締結",
+"zh-hans": "NXT最终签约",
+"zh-hant": "NXT最終簽約",
+"fr": "Signature finale de NXT",
+"de": "Endgültige NXT-Unterzeichnung",
+"vi": "Ký kết cuối cùng của NXT",
+"id": "Penandatanganan terakhir NXT",
+"ar": "التوقيع النهائي لـ NXT"
+},
+"속보 [美특징주]포트로닉스, AI발 메모리 공급난에 실적 전망 악화...개장 전 '급락'": {
+"_mt": 1,
+"en": "Breaking News [U.S. Featured Stock] Photronics, performance outlook deteriorates due to memory supply shortage from AI... ‘Plummeting’ before opening",
+"ja": "速報[美特徴州]ポトロニクス、AI発メモリ供給難に実績見通し悪化…開場前「急落」",
+"zh-hans": "突发新闻 [美国精选个股]光电子、人工智能内存供应短缺，业绩前景恶化……开盘前‘暴跌’",
+"zh-hant": "突發新聞 [美國精選個股]光電子、人工智慧記憶體供應短缺，業績前景惡化……開盤前‘暴跌’",
+"fr": "Dernières nouvelles [États-Unis Stock en vedette] Photronics, les perspectives de performances se détériorent en raison de la pénurie de mémoire provenant de l'IA... « Chute » avant l'ouverture",
+"de": "Aktuelle Nachrichten [U.S. Empfohlene Aktie] Photronics, Leistungsaussichten verschlechtern sich aufgrund von Speicherknappheit durch KI ... „Einbruch“ vor der Eröffnung",
+"vi": "Tin nóng [Hoa Kỳ Cổ phiếu nổi bật] Photronics, triển vọng hiệu suất giảm sút do thiếu nguồn cung cấp bộ nhớ từ AI... 'Giảm mạnh' trước khi khai trương",
+"id": "Berita Terkini [AS. Stok Unggulan] Photronics, prospek kinerja memburuk karena kekurangan pasokan memori dari AI... 'Anjlok' sebelum dibuka",
+"ar": "الأخبار العاجلة [الولايات المتحدة الأسهم المميزة] الإلكترونيات الضوئية، تدهور توقعات الأداء بسبب نقص إمدادات الذاكرة من الذكاء الاصطناعي... \"الانخفاض\" قبل الافتتاح"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
