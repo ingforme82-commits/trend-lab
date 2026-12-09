@@ -30,7 +30,7 @@
     { code: "BTC", k: "BTC", n: "비트코인", d: 0, u: "$" },
     { code: "HSI", k: "srv:HSI", n: "항셍지수", d: 0 },
     { code: "CSI300", k: "srv:CSI300", n: "CSI300", d: 0 },
-    { code: "HY_OAS", n: "미국 하이일드 신용 스프레드", link: "https://fred.stlouisfed.org/series/BAMLH0A0HYM2", source: "FRED · 일별 종가" },
+    { code: "HY_OAS", n: "미국 하이일드 신용 스프레드", link: "https://fred.stlouisfed.org/series/BAMLH0A0HYM2", source: "FRED에서 최신 일별 종가 보기" },
   ];
   const COIN = { NQ: "xyz:XYZ100", SP: "xyz:SP500", K200: "xyz:KR200", WTI: "xyz:CL", BRENT: "xyz:BRENTOIL", GOLD: "xyz:GOLD", US10Y: "srv:US10Y", DXY: "srv:DXY", VIX: "srv:VIX", BTC: "BTC", HSI: "srv:HSI", CSI300: "srv:CSI300", KOSPI: "srv:KOSPI", KOSDAQ: "srv:KOSDAQ", NVDA: "xyz:NVDA", SKHX: "xyz:SKHX", USDKRW: "srv:USDKRW" };
   const CARD = Object.fromEntries([...CARDS, ...MORE_CARDS].map((s) => [s.code, s]));
@@ -455,7 +455,7 @@
   const compactNewsCharts = window.matchMedia("(max-width: 760px)");
   function drawCharts() {
     const card = (s) => {
-      if (s.link) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="nc-f"><a href="${s.link}">${s.source} 원자료 보기</a></p></div>`;
+      if (s.link) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="nc-f"><a href="${s.link}">${s.source}</a></p></div>`;
       if (s.real) {
         const r = brief?.official?.real, nom = brief?.official?.ust?.rates?.["10Y"], md = (d) => String(d || "").slice(5).replace("-", "/");
         if (!r || !Number.isFinite(r.r10)) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="fine">미 재무부 공식 자료 대기</p></div>`;
