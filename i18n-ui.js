@@ -18587,6 +18587,102 @@ window.TRL_UI = {
 "vi": "CNTT C&Tech",
 "id": "Teknologi & Teknologi TI",
 "ar": "تكنولوجيا المعلومات والتقنية"
+},
+", 하나마이크론": {
+"_mt": 1,
+"en": ", Hana Micron",
+"ja": "、ハナミクロン",
+"zh-hans": ", 哈纳微米",
+"zh-hant": ", 哈納微米",
+"fr": ", Hana Micron",
+"de": ", Hana Micron",
+"vi": ", Hana Micron",
+"id": ", Hana Mikron",
+"ar": "، هناء ميكرون"
+},
+"리노공업": {
+"_mt": 1,
+"en": "Reno Industry",
+"ja": "リノ工業",
+"zh-hans": "里诺工业",
+"zh-hant": "裡諾工業",
+"fr": "Industrie de la rénovation",
+"de": "Reno-Industrie",
+"vi": "Công nghiệp Reno",
+"id": "Industri Reno",
+"ar": "صناعة الرينو"
+},
+"이오테크닉스": {
+"_mt": 1,
+"en": "EO Technics",
+"ja": "イオテクニクス",
+"zh-hans": "埃欧技术公司",
+"zh-hant": "埃歐技術公司",
+"fr": "Techniques EO",
+"de": "EO-Technik",
+"vi": "Kỹ thuật EO",
+"id": "Teknik EO",
+"ar": "تقنيات منظمة أصحاب العمل"
+},
+"네오오토": {
+"_mt": 1,
+"en": "Neo Auto",
+"ja": "ネオオト",
+"zh-hans": "新汽车",
+"zh-hant": "新汽車",
+"fr": "Néo Auto",
+"de": "Neo Auto",
+"vi": "Neo Auto",
+"id": "Neo Otomatis",
+"ar": "نيو أوتو"
+},
+"상승 {0}/{1} · KH바텍, 인탑스, 나무가": {
+"_mt": 1,
+"en": "Rise {0}/{1} · KH Vatech, Intops, Namuga",
+"ja": "上昇{0}/{1}・KHバーテック、イントップス、木",
+"zh-hans": "崛起 {0}/{1} · KH Vatech、Intops、Namuga",
+"zh-hant": "崛起 {0}/{1} · KH Vatech、Intops、Namuga",
+"fr": "Montée {0}/{1} · KH Vatech, Intops, Namuga",
+"de": "Aufstieg {0}/{1} · KH Vatech, Intops, Namuga",
+"vi": "Rise {0}/{1} · KH Vatech, Intops, Namuga",
+"id": "Bangkit {0}/{1} · KH Vatech, Intops, Namuga",
+"ar": "الارتفاع {0}/{1} · KH Vatech، Intops، Namuga"
+},
+"상승 {0}/{1} · 네오오토, 삼성공조, 삼현": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Neo Auto, Samsung Climate Control, Samhyun",
+"ja": "上昇{0}/{1}・ネオオト、サムスン空調、サムヒョン",
+"zh-hans": "崛起 {0}/{1} · Neo Auto、三星空调、Samhyun",
+"zh-hant": "崛起 {0}/{1} · Neo Auto、三星空調、Samhyun",
+"fr": "Montée {0}/{1} · Neo Auto, Samsung Climate Control, Samhyun",
+"de": "Rise {0}/{1} · Neo Auto, Samsung Climate Control, Samhyun",
+"vi": "Rise {0}/{1} · Neo Auto, Samsung Climate Control, Samhyun",
+"id": "Naik {0}/{1} · Neo Auto, Kontrol Iklim Samsung, Samhyun",
+"ar": "الارتفاع {0}/{1} · نيو أوتو، سامسونج للتحكم بالمناخ، سامهيون"
+},
+"상승 {0}/{1} · 아이티센엔텍, 에스투더블유, 한국전자인증": {
+"_mt": 1,
+"en": "Rise {0}/{1} · IT C&Tech, S2W, Korea Electronic Certification",
+"ja": "上昇{0}/{1}・ハイチセンエンテック、エスツーダブルユー、韓国電子認証",
+"zh-hans": "崛起 {0}/{1} · IT C&Tech、S2W、韩国电子认证",
+"zh-hant": "崛起 {0}/{1} · IT C&Tech、S2W、韓國電子認證",
+"fr": "Rise {0}/{1} · IT C&Tech, S2W, Corée Certification électronique",
+"de": "Rise {0}/{1} · IT C&Tech, S2W, Korea Electronic Certification",
+"vi": "Rise {0}/{1} · IT C&Tech, S2W, Chứng nhận điện tử Hàn Quốc",
+"id": "Naik {0}/{1} · IT C&Tech, S2W, Sertifikasi Elektronik Korea",
+"ar": "الارتفاع {0}/{1} · شهادة IT C&Tech، S2W، كوريا الإلكترونية"
+},
+"상승 {0}/{1} · 팬오션, HMM, 대한해운": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Pan Ocean, HMM, Korea Shipping",
+"ja": "上昇{0}/{1}・ファンオーシャン、HMM、大韓海運",
+"zh-hans": "崛起 {0}/{1} · Pan Ocean、HMM、韩国航运",
+"zh-hant": "崛起 {0}/{1} · Pan Ocean、HMM、韓國航運",
+"fr": "Augmentation {0}/{1} · Pan Ocean, HMM, Corée Shipping",
+"de": "Aufstieg {0}/{1} · Pan Ocean, HMM, Korea Shipping",
+"vi": "Rise {0}/{1} · Pan Ocean, HMM, Korea Shipping",
+"id": "Naik {0}/{1} · Pan Ocean, HMM, Pengiriman Korea",
+"ar": "الارتفاع {0}/{1} · Pan Ocean، HMM، Korea Shipping"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
