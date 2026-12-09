@@ -1785,7 +1785,7 @@
     if (it.stale && cc === "kr_index") return `${it.day} 기준 · 지연 ${time}`;
     if (!it.live && ["jp", "kr_index"].includes(cc)) {
       const lastRegular = cc === "jp" ? "15:30"
-        : (series[it.code] || []).at(-1)?.[0];
+        : (window.trlSeries?.[it.code] || []).at(-1)?.[0];
       const end = cc === "jp" ? lastRegular
         : lastRegular > 0 && kstDay(lastRegular) === kstDay(at) && hm(lastRegular) === "15:30" ? "15:30" : "";
       if (end && hm(at) > end) return `${end} KST · 제공 ${time}`;

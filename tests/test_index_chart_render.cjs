@@ -17,7 +17,7 @@ const item = (code, name) => ({code, name, px: 101.75, chg: 1.5, rows, day: "11/
   upper_verified: true, lower_verified: true, channel_valid: true, touch_tolerance_pct: .75, touch_min_spacing: 3, touch_lookback_bars: 25,
   instrument_type: "index", source: "합성 지수 출처", daily_source: "합성 일봉", source_at: 1000,
   quality_note: "장 종료·마지막 제공 지수"});
-const context = {URLSearchParams, setInterval:()=>0, setTimeout:()=>0, location:{search:""}, document:{cookie:""}, q, CH_ST: {}, marketLocale: "ko-KR", Intl, worldQuotes: () => [], usPremarketLive: () => true, kstDay: (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10), esc: (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;"),
+const context = {URLSearchParams, setInterval:()=>0, setTimeout:()=>0, location:{search:""}, document:{cookie:""}, q, CH_ST: {}, opticalPremarketSymbols: new Set(["COHR", "LITE"]), marketLocale: "ko-KR", Intl, worldQuotes: () => [], usPremarketLive: () => true, kstDay: (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10), esc: (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;"),
   hm: () => "15:30", window: {trlChan: {at: 1000, rule: "합성 검사", groups: [
     {cc: "kr_index", country: "한국", sector: "코스피·코스닥 지수", items: [item("KOSPI", "코스피"), {...item("KOSDAQ", "코스닥"), hi: [2, 8, 16], lo: [0, 6, 14], upper_touch_count: 3, lower_touch_count: 3, lower_verified: true, channel_valid: true, state: "채널 안"}]}
   ]}}};

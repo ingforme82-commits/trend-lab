@@ -7,7 +7,7 @@ const at = (s) => Date.parse("2026-12-09T" + s + "+09:00");
 const close = at("15:30:00"), now = at("22:22:00");
 const clock = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul", hour:"2-digit", minute:"2-digit"});
 const day = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit"});
-const ctx = { hm: (v) => clock.format(v), kstDay: (v) => day.format(v), series: {KOSPI: [[close, 5260.88]]} };
+const ctx = { hm: (v) => clock.format(v), kstDay: (v) => day.format(v), window: {trlSeries: {KOSPI: [[close, 5260.88]]}} };
 vm.createContext(ctx);
 vm.runInContext(cut("  function quoteCardValue(", "  function drawCharts(") +
   cut("  function chQuoteClock(", "  function chMarketSession("), ctx);
@@ -32,4 +32,6 @@ assert.equal(chQuoteClock({source_at:at("15:45:00"),live:false},"jp"),"15:30 KST
 assert.equal(chQuoteClock({source_at:at("12:59:00"),live:true},"jp"),"12:59 KST");
 assert.equal(chQuoteClock({source_at:at("14:30:00"),live:false},"tw"),"14:30 KST");
 assert.equal(chQuoteClock({code:"KOSPI",source_at:at("20:15:00"),live:false},"kr_index"),"15:30 KST · 제공 20:15 KST");
+ctx.window.trlSeries = undefined;
+assert.equal(chQuoteClock({code:"KOSPI",source_at:at("20:15:00"),live:false},"kr_index"),"20:15 KST");
 console.log("quote-clock tests passed");
