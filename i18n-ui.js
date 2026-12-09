@@ -19763,6 +19763,54 @@ window.TRL_UI = {
 "vi": "công nghệ tài chính",
 "id": "teknologi keuangan",
 "ar": "fintech"
+},
+"{0} · TRUTH SOCIAL · 김치터미널 경유": {
+"_mt": 1,
+"en": "{0} · TRUTH SOCIAL · Via Kimchi Terminal",
+"ja": "{0} · TRUTH SOCIAL · キムチターミナル経由",
+"zh-hans": "{0} · TRUTH SOCIAL · 通过泡菜码头",
+"zh-hant": "{0} · TRUTH SOCIAL · 透過泡菜碼頭",
+"fr": "{0} · VÉRITÉ SOCIALE · Via Kimchi Terminal",
+"de": "{0} · WAHRHEIT SOCIAL · Über Kimchi Terminal",
+"vi": "{0} · SỰ THẬT XÃ HỘI · Qua Kimchi Terminal",
+"id": "{0} · SOSIAL KEBENARAN · Melalui Terminal Kimchi",
+"ar": "{0} · الحقيقة الاجتماعية · عبر محطة كيمتشي"
+},
+"S&P{0} 선물 마지막": {
+"_mt": 1,
+"en": "S&P{0} Futures Last",
+"ja": "S&P{0}ギフト最後",
+"zh-hans": "标准普尔{0}期货最后",
+"zh-hant": "標準普爾{0}期貨最後",
+"fr": "Dernier contrat à terme S&P{0}",
+"de": "S&P{0}-Futures zuletzt",
+"vi": "S&P{0} Hợp đồng tương lai cuối cùng",
+"id": "S&P{0} Berjangka Terakhir",
+"ar": "ستاندرد آند بورز {0} العقود الآجلة الأخيرة"
+},
+"나스닥{0} 선물 마지막": {
+"_mt": 1,
+"en": "Nasdaq{0} futures last",
+"ja": "ナスダック{0}ギフト最後",
+"zh-hans": "纳斯达克{0}期货最后",
+"zh-hant": "納斯達克{0}期貨最後",
+"fr": "Derniers contrats à terme sur le Nasdaq{0}",
+"de": "Nasdaq{0}-Futures zuletzt",
+"vi": "Hợp đồng tương lai Nasdaq{0} cuối cùng",
+"id": "Nasdaq{0} berjangka terakhir",
+"ar": "العقود الآجلة لبورصة ناسداك {0} الأخيرة"
+},
+"속보 마이크론의 주식은 멍든 매도세에서 반등하면서 S&P {0} 상승세를 앞서고 있습니다": {
+"_mt": 1,
+"en": "BREAKING NEWS Micron's stock rebounds from bruising sell-off, outpacing S&P {0} gains",
+"ja": "速報ミクロンの株式は愚かな売り上げで反騰し、S&P{0}の上昇傾向に先んじています",
+"zh-hans": "突发新闻 美光科技股价从惨重抛售中反弹，涨幅超过标准普尔 {0}",
+"zh-hant": "突發新聞 美光科技股價從慘重拋售中反彈，漲幅超過標準普爾 {0}",
+"fr": "DERNIÈRES NOUVELLES L'action de Micron rebondit après une vente brutale, dépassant les gains du S&P {0}",
+"de": "AKTUELLE NACHRICHTEN Die Aktie von Micron erholt sich nach dem heftigen Ausverkauf und übersteigt die Gewinne von S&P {0}.",
+"vi": "TIN TỨC Cổ phiếu của Micron phục hồi sau đợt bán tháo bầm dập, vượt xa mức tăng của S&P {0}",
+"id": "BREAKING NEWS Saham Micron rebound dari aksi jual yang parah, melampaui kenaikan S&P {0}",
+"ar": "أخبار عاجلة انتعش سهم ميكرون من عمليات البيع المؤلمة، متجاوزًا مكاسب ستاندرد آند بورز {0}"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
