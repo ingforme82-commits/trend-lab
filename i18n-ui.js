@@ -19811,6 +19811,78 @@ window.TRL_UI = {
 "vi": "TIN TỨC Cổ phiếu của Micron phục hồi sau đợt bán tháo bầm dập, vượt xa mức tăng của S&P {0}",
 "id": "BREAKING NEWS Saham Micron rebound dari aksi jual yang parah, melampaui kenaikan S&P {0}",
 "ar": "أخبار عاجلة انتعش سهم ميكرون من عمليات البيع المؤلمة، متجاوزًا مكاسب ستاندرد آند بورز {0}"
+},
+"미 의회, 중국의 첨단 AI 칩·장비 확보 차단 위해 국방수권법안(NDAA)에 반도체 수출통제 {0}법 포함. 마이크 로저스 하원 군사위원장이 공개한 법안은 일정 성능 이상 AI 칩의 우려국 수출을 모두 금지해 엔비디아…": {
+"_mt": 1,
+"en": "The US Congress includes the Semiconductor Export Control {0} Act in the National Defense Authorization Act (NDAA) to block China's acquisition of advanced AI chips and equipment. The bill unveiled by House Armed Services Committee Chairman Mike Rogers bans all exports of AI chips above a certain performance level to countries of concern, making Nvidia…",
+"ja": "米議会、中国の先端AIチップ・装備確保遮断のため、国防水権法案(NDAA)に半導体輸出統制{0}法を含む。マイク・ロジャース下院軍事委員長が公開した法案は一定性能以上AIチップの懸念国輸出をすべて禁止してNVIDIA…",
+"zh-hans": "美国国会将半导体出口管制{0}法案纳入国防授权法案（NDAA），以阻止中国获取先进的人工智能芯片和设备。众议院军事委员会主席迈克·罗杰斯公布的法案禁止向有关国家出口超过一定性能水平的所有人工智能芯片，这使得英伟达……",
+"zh-hant": "美國國會將半導體出口管制{0}法案納入國防授權法案（NDAA），以阻止中國獲取先進的人工智慧晶片和裝置。眾議院軍事委員會主席邁克·羅傑斯公佈的法案禁止向有關國家出口超過一定效能水平的所有人工智慧晶片，這使得英偉達……",
+"fr": "Le Congrès américain inclut la loi sur le contrôle des exportations de semi-conducteurs {0} dans la loi sur l'autorisation de la défense nationale (NDAA) pour bloquer l'acquisition par la Chine de puces et d'équipements d'IA avancés. Le projet de loi dévoilé par le président de la commission des services armés de la Chambre, Mike Rogers, interdit toutes les exportations de puces d'IA au-dessus d'un certain niveau de performance vers les pays préoccupants, ce qui rend Nvidia…",
+"de": "Der US-Kongress nimmt den Semiconductor Export Control {0} Act in den National Defense Authorization Act (NDAA) auf, um den Erwerb fortschrittlicher KI-Chips und -Ausrüstung durch China zu blockieren. Der vom Vorsitzenden des Streitkräfteausschusses des Repräsentantenhauses, Mike Rogers, vorgestellte Gesetzentwurf verbietet alle Exporte von KI-Chips über einem bestimmten Leistungsniveau in besorgniserregende Länder, wodurch Nvidia…",
+"vi": "Quốc hội Hoa Kỳ đưa Đạo luật Kiểm soát Xuất khẩu Chất bán dẫn {0} vào Đạo luật Ủy quyền Quốc phòng Quốc gia (NDAA) để ngăn chặn việc Trung Quốc mua lại chip và thiết bị AI tiên tiến. Dự luật do Chủ tịch Ủy ban Dịch vụ Vũ trang Hạ viện Mike Rogers công bố cấm tất cả hoạt động xuất khẩu chip AI trên một mức hiệu suất nhất định sang các quốc gia có liên quan, khiến Nvidia…",
+"id": "Kongres AS memasukkan Undang-Undang Kontrol Ekspor Semikonduktor {0} ke dalam Undang-Undang Otorisasi Pertahanan Nasional (NDAA) untuk memblokir akuisisi chip dan peralatan AI canggih oleh Tiongkok. RUU yang diungkapkan oleh Ketua Komite Angkatan Bersenjata DPR Mike Rogers melarang semua ekspor chip AI di atas tingkat kinerja tertentu ke negara-negara yang menjadi perhatian, membuat Nvidia…",
+"ar": "قام الكونجرس الأمريكي بإدراج قانون مراقبة تصدير أشباه الموصلات {0} في قانون تفويض الدفاع الوطني (NDAA) لمنع حصول الصين على رقائق ومعدات الذكاء الاصطناعي المتقدمة. يحظر مشروع القانون الذي كشف عنه رئيس لجنة القوات المسلحة بمجلس النواب، مايك روجرز، جميع صادرات رقائق الذكاء الاصطناعي فوق مستوى أداء معين إلى البلدان المثيرة للقلق، مما يجعل Nvidia..."
+},
+"· 매출 ${0}B": {
+"_mt": 1,
+"en": "· Sales ${0}B",
+"ja": "・売上 ${0}B",
+"zh-hans": "· 销售额 ${0}B",
+"zh-hant": "· 銷售額 ${0}B",
+"fr": "· Ventes de {0} milliards $",
+"de": "· Verkäufe ${0}B",
+"vi": "· Doanh thu ${0}B",
+"id": "· Penjualan ${0}B",
+"ar": "· المبيعات ${0} مليار"
+},
+"⚠ 추정 — {0}-{1}-{2} · {3}-{4}-{5}": {
+"_mt": 1,
+"en": "⚠ Estimate — {0}-{1}-{2} · {3}-{4}-{5}",
+"ja": "⚠推定 — {0}-{1}-{2} · {3}-{4}-{5}",
+"zh-hans": "⚠ 估计 — {0}-{1}-{2} · {3}-{4}-{5}",
+"zh-hant": "⚠ 估計 — {0}-{1}-{2} · {3}-{4}-{5}",
+"fr": "⚠ Estimation — {0}-{1}-{2} · {3}-{4}-{5}",
+"de": "⚠ Schätzung – {0}-{1}-{2} · {3}-{4}-{5}",
+"vi": "⚠ Ước tính — {0}-{1}-{2} · {3}-{4}-{5}",
+"id": "⚠ Perkiraan — {0}-{1}-{2} · {3}-{4}-{5}",
+"ar": "⚠ التقدير — {0}-{1}-{2} · {3}-{4}-{5}"
+},
+"실제 EPS ${0}": {
+"_mt": 1,
+"en": "Actual EPS ${0}",
+"ja": "実際のEPS ${0}",
+"zh-hans": "实际每股收益${0}",
+"zh-hant": "實際每股收益${0}",
+"fr": "BPA réel {0} $",
+"de": "Tatsächlicher Gewinn je Aktie {0}",
+"vi": "EPS thực tế ${0}",
+"id": "EPS aktual ${0}",
+"ar": "ربحية السهم الفعلية ${0}"
+},
+"광고": {
+"_mt": 1,
+"en": "advertising",
+"ja": "広告",
+"zh-hans": "广告",
+"zh-hant": "廣告",
+"fr": "publicité",
+"de": "Werbung",
+"vi": "quảng cáo",
+"id": "periklanan",
+"ar": "إعلان"
+},
+"매드업": {
+"_mt": 1,
+"en": "Mad Up",
+"ja": "マッドアップ",
+"zh-hans": "疯狂",
+"zh-hant": "瘋狂",
+"fr": "Fou",
+"de": "Verrückt",
+"vi": "điên lên",
+"id": "Gila",
+"ar": "جنون"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
