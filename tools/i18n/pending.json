@@ -12,202 +12,34 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
-"WSJ · ✔ 복수 출처": {
-"de": "WSJ · ✔ Mehrere Quellen",
-"en": "WSJ · ✔ Multiple sources",
-"fr": "WSJ · ✔ Sources multiples",
-"vi": "WSJ · ✔ Nhiều nguồn",
-"zh-hans": "《华尔街日报》·✔ 多个来源",
-"zh-hant": "《華爾街日報》·✔ 多個來源"
+"{0} KST · {1}분 지연": {
+"de": "{0} KST · {1} Minuten Verzögerung",
+"en": "{0} KST · {1} minute delay",
+"fr": "{0} KST · {1} minute de retard",
+"id": "{0} KST · penundaan {1} menit",
+"ja": "{0} KST・{1}分遅延",
+"vi": "{0} KST · {1} phút trễ",
+"zh-hans": "{0} KST · {1} 分钟延迟",
+"zh-hant": "{0} KST · {1} 分鐘延遲"
 },
-"{0}-{1}-{2} {3} KST · 한투": {
-"de": "{0}-{1}-{2} {3} KST · Hantu",
-"en": "{0}-{1}-{2} {3} KST · Hantu",
-"fr": "{0}-{1}-{2} {3} KST · Hantu",
-"vi": "{0}-{1}-{2} {3} KST · Hantu",
-"zh-hans": "{0}-{1}-{2}{3}KST·汉图",
-"zh-hant": "{0}-{1}-{2}{3}KST·漢圖"
+"코스피 {0} (+{1}%) · 코스닥 {2} (+{3}%) · 삼성전자 +{4}% · SK하이닉스 +{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 오버나이트(나스닥) ${10} (-{11}% · {12} 한국 시간 조회) · KORU 오버나이트(나스닥) ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (-{17}%) · 브렌트 ${18} (-{19}%) · 속보 트럼프 대통령, \"이란이 핵무기를 보유해서는 안 되므로 미군은 철수할 수 없다\"고 밝혀 · CNBC": {
+"ar": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} عرض بالتوقيت الكوري) · KORU بين عشية وضحاها (NASDAQ) ${13} (-{14}% · {15} عرض بالتوقيت الكوري) · خام غرب تكساس الوسيط ${16} (-{17}%) · برنت ${18} (-{19}%) · أخبار عاجلة يقول الرئيس ترامب: \"لا يمكن للقوات الأمريكية الانسحاب لأنه لا ينبغي أن تمتلك إيران أسلحة نووية\" · CNBC",
+"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} Koreanische Zeitansicht) · KORU Overnight (NASDAQ) ${13} (-{14}% · {15} Koreanische Zeit anzeigen) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Aktuelle Nachrichten Präsident Trump sagt: „US-Truppen können nicht abgezogen werden, weil der Iran keine Atomwaffen haben sollte“ · CNBC",
+"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} Korean time view) · KORU Overnight (NASDAQ) ${13} (-{14}% · {15} View Korean time) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News President Trump says, \"U.S. troops cannot withdraw because Iran should not have nuclear weapons\" · CNBC",
+"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Overnight (NASDAQ) {10} $ (-{11}% · {12} Vue horaire coréenne) · KORU Overnight (NASDAQ) {13} $ (-{14}% · {15} Afficher l'heure coréenne) · WTI {16} $ (-{17}%) · Brent ${18} (-{19}%) · Dernières nouvelles Le président Trump déclare : \"Les troupes américaines ne peuvent pas se retirer parce que l'Iran ne devrait pas avoir d'armes nucléaires\" · CNBC",
+"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} tampilan waktu Korea) · KORU Overnight (NASDAQ) ${13} (-{14}% · {15} Lihat waktu Korea) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News Presiden Trump mengatakan, \"Pasukan AS tidak dapat mundur karena Iran tidak boleh memiliki senjata nuklir\" · CNBC",
+"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng cửa S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Qua đêm (NASDAQ) ${10} (-{11}% · {12} chế độ xem giờ Hàn Quốc) · KORU qua đêm (NASDAQ) ${13} (-{14}% · {15} Xem giờ Hàn Quốc) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Tin nóng Tổng thống Trump nói: \"Quân đội Mỹ không thể rút quân vì Iran không nên có vũ khí hạt nhân\" · CNBC",
+"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星电子 +{4}% · SK Hynix +{5}% · 美国常规交易收盘价 S&P{6} +{7}% · 纳斯达克{8} +{9}% · SOXL 隔夜指数 (纳斯达克) ${10} (-{11}% · {12} 韩国时间视图) · KORU 隔夜指数(纳斯达克) ${13} (-{14}% · {15} 查看韩国时间) · WTI ${16} (-{17}%) · 布伦特原油 ${18} (-{19}%) · 突发新闻 特朗普总统表示，“美国军队不能撤军，因为伊朗不应该拥有核武器” · CNBC",
+"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星電子 +{4}% · SK Hynix +{5}% · 美國常規交易收盤價 S&P{6} +{7}% · 納斯達克{8} +{9}% · SOXL 隔夜指數 (納斯達克) ${10} (-{11}% · {12} 韓國時間檢視) · KORU 隔夜指數(納斯達克) ${13} (-{14}% · {15} 檢視韓國時間) · WTI ${16} (-{17}%) · 布倫特原油 ${18} (-{19}%) · 突發新聞 特朗普總統表示，“美國軍隊不能撤軍，因為伊朗不應該擁有核武器” · CNBC"
 },
-"{0}/{1} · {2}시 마감 시세": {
-"de": "Schlusskurs bei {0}/{1} · {2}",
-"en": "Closing price at {0}/{1} · {2}",
-"fr": "Cours de clôture à {0}/{1} · {2}",
-"vi": "Giá đóng cửa tại {0}/{1} · {2}",
-"zh-hans": "收盘价为 {0}/{1} · {2}",
-"zh-hant": "收盤價為 {0}/{1} · {2}"
-},
-"· 코스피 외국인 -{0}억 · 기관 {1}억 · 프로그램 {2}억": {
-"de": "· KOSPI-Ausländer – {0} Milliarden · Organisation {1} Milliarden · Programm {2} Milliarden",
-"en": "· KOSPI Foreigners - {0} billion · Organization {1} billion · Program {2} billion",
-"fr": "· KOSPI Étrangers - {0} milliards · Organisation {1} milliards · Programme {2} milliards",
-"vi": "· KOSPI Người nước ngoài - {0} tỷ · Tổ chức {1} tỷ · Chương trình {2} tỷ",
-"zh-hans": "· KOSPI 外国人 - {0} 亿 · 组织 {1} 亿 · 计划 {2} 亿",
-"zh-hant": "· KOSPI 外國人 - {0} 億 · 組織 {1} 億 · 計劃 {2} 億"
-},
-"가정용품": {
-"de": "Haushaltsgegenstände",
-"en": "household items",
-"fr": "articles ménagers",
-"vi": "đồ gia dụng",
-"zh-hans": "家居用品",
-"zh-hant": "家居用品"
-},
-"건강관리기술": {
-"de": "Gesundheitstechnologie",
-"en": "health care technology",
-"fr": "technologie des soins de santé",
-"vi": "công nghệ chăm sóc sức khỏe",
-"zh-hans": "医疗保健技术",
-"zh-hant": "醫療保健技術"
-},
-"리브스메드": {
-"de": "LivesMed",
-"en": "LivesMed",
-"fr": "LivesMed",
-"vi": "LivesMed",
-"zh-hans": "生命医学",
-"zh-hant": "生命醫學"
-},
-"마지막 시세": {
-"de": "letzter Preis",
-"en": "last price",
-"fr": "dernier prix",
-"vi": "giá cuối cùng",
-"zh-hans": "最后价格",
-"zh-hant": "最後價格"
-},
-"상승 {0}/{1} · GST, 이엔에프테크놀로지, 샘씨엔에스": {
-"de": "Anstieg {0}/{1} · GST, ENF Technology, SamCNS",
-"en": "Rise {0}/{1} · GST, ENF Technology, SamCNS",
-"fr": "Augmentation {0}/{1} · TPS, technologie ENF, SamCNS",
-"vi": "Rise {0}/{1} · GST, Công nghệ ENF, SamCNS",
-"zh-hans": "崛起 {0}/{1} · GST、易恩孚科技、SamCNS",
-"zh-hant": "崛起 {0}/{1} · GST、易恩孚科技、SamCNS"
-},
-"상승 {0}/{1} · 씨어스, 루닛, 쓰리빌리언": {
-"de": "Aufstieg {0}/{1} · Sears, Lunit, 3 Milliarden",
-"en": "Rise {0}/{1} · Sears, Lunit, 3billion",
-"fr": "Augmentation {0}/{1} · Sears, Lunit, 3 milliards",
-"vi": "Rise {0}/{1} · Sears, Lunit, 3 tỷ",
-"zh-hans": "崛起 {0}/{1} · 西尔斯、卢尼特、30 亿",
-"zh-hant": "崛起 {0}/{1} · 西爾斯、盧尼特、30 億"
-},
-"상승 {0}/{1} · 아주IB투자, SV인베스트먼트, 미래에셋벤처투자": {
-"de": "Aufstieg {0}/{1} · Aju IB Investment, SV Investment, Mirae Asset Venture Investment",
-"en": "Rise {0}/{1} · Aju IB Investment, SV Investment, Mirae Asset Venture Investment",
-"fr": "Hausse {0}/{1} · Investissement Aju IB, investissement SV, investissement Mirae Asset Venture",
-"vi": "Rise {0}/{1} · Aju IB Investment, SV Investment, Mirae Asset Venture Investment",
-"zh-hans": "上升{0}/{1} · Aju IB Investment、SV Investment、Mirae Asset Venture Investment",
-"zh-hant": "上升{0}/{1} · Aju IB Investment、SV Investment、Mirae Asset Venture Investment"
-},
-"상승 {0}/{1} · 제이에스링크, 지씨지놈, 올릭스": {
-"de": "Rise {0}/{1} · JS Link, GC Genome, Olix",
-"en": "Rise {0}/{1} · JS Link, GC Genome, Olix",
-"fr": "Montée {0}/{1} · Lien JS, GC Génome, Olix",
-"vi": "Rise {0}/{1} · Liên kết JS, Bộ gen GC, Olix",
-"zh-hans": "崛起 {0}/{1} · JS Link、GC Genome、Olix",
-"zh-hant": "崛起 {0}/{1} · JS Link、GC Genome、Olix"
-},
-"상승 {0}/{1} · 코오롱생명과학, 아리바이오랩, 큐리언트": {
-"de": "Aufstieg {0}/{1} · Kolon Life Science, Aribio Lab, Qurient",
-"en": "Rise {0}/{1} · Kolon Life Science, Aribio Lab, Qurient",
-"fr": "Montée {0}/{1} · Kolon Life Science, Aribio Lab, Qurient",
-"vi": "Rise {0}/{1} · Khoa học đời sống Kolon, Phòng thí nghiệm Aribio, Qurient",
-"zh-hans": "Rise {0}/{1} · Kolon Life Science、Aribio Lab、Qurient",
-"zh-hant": "Rise {0}/{1} · Kolon Life Science、Aribio Lab、Qurient"
-},
-"속보 트럼프 금리 인하 주장에 월가 \"새로운 묘수 있을 수도\"": {
-"de": "Aktuelle Nachrichten Wall Street sagt, dass es als Reaktion auf Trumps Zinssenkungsforderungen möglicherweise einen neuen Trick gibt",
-"en": "Breaking News Wall Street says there may be a new trick in response to Trump's interest rate cut claims",
-"fr": "Dernières nouvelles Wall Street dit qu'il pourrait y avoir une nouvelle astuce en réponse aux allégations de réduction des taux d'intérêt de Trump",
-"vi": "Breaking News Phố Wall cho biết có thể có một thủ thuật mới để đáp lại tuyên bố cắt giảm lãi suất của Trump",
-"zh-hans": "突发新闻 华尔街称应对特朗普降息主张或有新招",
-"zh-hant": "突發新聞 華爾街稱應對特朗普降息主張或有新招"
-},
-"순매수 전환 {0}": {
-"de": "Nettokaufumwandlung {0}",
-"en": "Net purchase conversion {0}",
-"fr": "Conversion d'achat nette {0}",
-"vi": "Chuyển đổi mua ròng {0}",
-"zh-hans": "净购买转化{0}",
-"zh-hant": "淨購買轉化{0}"
-},
-"스피어": {
-"de": "Speer",
-"en": "spear",
-"fr": "lance",
-"vi": "giáo",
-"zh-hans": "矛",
-"zh-hant": "矛"
-},
-"씨어스": {
-"de": "Sears",
-"en": "Sears",
-"fr": "Sears",
-"vi": "Sears",
-"zh-hans": "西尔斯",
-"zh-hant": "西爾斯"
-},
-"우주항공과국방": {
-"de": "Luft- und Raumfahrt und Verteidigung",
-"en": "Aerospace and Defense",
-"fr": "Aéronautique et Défense",
-"vi": "Hàng không vũ trụ và quốc phòng",
-"zh-hans": "航空航天和国防",
-"zh-hant": "航空航天和國防"
-},
-"제이에스링크": {
-"de": "JS-Link",
-"en": "JS Link",
-"fr": "Lien JS",
-"vi": "Liên kết JS",
-"zh-hans": "JS链接",
-"zh-hant": "JS連結"
-},
-"지씨지놈": {
-"de": "GC-Genom",
-"en": "GC Genome",
-"fr": "Génome GC",
-"vi": "Bộ gen GC",
-"zh-hans": "气相色谱基因组",
-"zh-hant": "氣相色譜基因組"
-},
-"창업투자": {
-"de": "Startup-Investition",
-"en": "Startup investment",
-"fr": "Investissement de démarrage",
-"vi": "Đầu tư khởi nghiệp",
-"zh-hans": "创业投资",
-"zh-hant": "創業投資"
-},
-"코스피 {0} (+{1}%) · 코스닥 {2} (+{3}%) · 삼성전자 +{4}% · SK하이닉스 +{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 오버나이트(나스닥) ${10} (-{11}% · {12} 한국 시간 조회) · KORU 오버나이트(나스닥) ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (-{17}%) · 브렌트 ${18} (-{19}%) · 속보 트럼프 금리 인하 주장에 월가 \"새로운 묘수 있을 수도\" · 연합인포맥스": {
-"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} Koreanische Zeitansicht) · KORU Overnight (NASDAQ) ${13} (-{14}% · {15} Koreanische Zeit anzeigen) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Aktuelle Nachrichten Wall Street sagt, Trumps Zinssenkungsanspruch „könnte ein neuer Trick sein“ · Yonhap Infomax",
-"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} Korean time view) · KORU Overnight (NASDAQ) ${13} (-{14}% · {15} View Korean time) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News Wall Street says Trump's interest rate cut claim \"may be a new trick\" · Yonhap Infomax",
-"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Overnight (NASDAQ) {10} $ (-{11}% · {12} Vue horaire coréenne) · KORU Overnight (NASDAQ) {13} $ (-{14}% · {15} Afficher l'heure coréenne) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Dernières nouvelles Wall Street affirme que la réduction des taux d'intérêt de Trump \"pourrait être une nouvelle astuce\" · Yonhap Infomax",
-"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng cửa S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Qua đêm (NASDAQ) ${10} (-{11}% · {12} chế độ xem giờ Hàn Quốc) · KORU qua đêm (NASDAQ) ${13} (-{14}% · {15} Xem giờ Hàn Quốc) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News Wall Street cho biết tuyên bố cắt giảm lãi suất của Trump \"có thể là một chiêu trò mới\" · Yonhap Infomax",
-"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星电子 +{4}% · SK Hynix +{5}% · 美国常规交易收盘价 S&P{6} +{7}% · 纳斯达克{8} +{9}% · SOXL 隔夜指数 (纳斯达克) ${10} (-{11}% · {12} 韩国时间视图) · KORU 隔夜指数(纳斯达克) ${13} (-{14}% · {15} 查看韩国时间) · WTI ${16} (-{17}%) · 布伦特原油 ${18} (-{19}%) · 突发新闻 华尔街称特朗普的降息主张“可能是一个新把戏” · 韩联社 Infomax",
-"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星電子 +{4}% · SK Hynix +{5}% · 美國常規交易收盤價 S&P{6} +{7}% · 納斯達克{8} +{9}% · SOXL 隔夜指數 (納斯達克) ${10} (-{11}% · {12} 韓國時間檢視) · KORU 隔夜指數(納斯達克) ${13} (-{14}% · {15} 檢視韓國時間) · WTI ${16} (-{17}%) · 布倫特原油 ${18} (-{19}%) · 突發新聞 華爾街稱特朗普的降息主張“可能是一個新把戲” · 韓聯社 Infomax"
-},
-"코오롱생명과학": {
-"de": "Kolon Life Science",
-"en": "Kolon Life Science",
-"fr": "Sciences de la vie de Kolon",
-"vi": "Khoa học đời sống Kolon",
-"zh-hans": "可隆生命科学",
-"zh-hant": "可隆生命科學"
-},
-"📐 장중 {0}일선 상향 관측 — 기가디바이스 (상하이·위안) {1}위안가 {2}일선 {3}위안 위로 (어제 {4}위안는 {5}일선 아래) · 채널 상단선 {6}위안까지 -{7}%": {
-"de": "📐 Intraday {0} erste Linie Aufwärtsbeobachtung – Giga Device (Shanghai, Yuan) {1} Yuan-Preis {2} erste Linie {3} Yuan oben (der gestrige {4} Yuan lag unter der {5} ersten Linie) · Kanalobere Linie bis zu {6} Yuan -{7}%",
-"en": "📐 Intraday {0} first line upward observation — Giga Device (Shanghai, Yuan) {1} yuan price {2} first line {3} yuan above (yesterday's {4} yuan was below the {5} first line) · Channel upper line up to {6} yuan -{7}%",
-"fr": "📐 Observation ascendante de première ligne intrajournalière {0} — Giga Device (Shanghai, Yuan) {1} prix en yuan {2} première ligne {3} yuans au-dessus (le {4} yuans d'hier était inférieur à la {5} première ligne) · Ligne supérieure du canal jusqu'à {6} yuans -{7}%",
-"vi": "📐 Quan sát hướng đi lên đầu tiên trong ngày {0} — Thiết bị Giga (Thượng Hải, Yuan) {1} giá nhân dân tệ {2} dòng đầu tiên {3} nhân dân tệ ở trên ({4} nhân dân tệ của ngày hôm qua ở dưới {5} dòng đầu tiên) · Đường trên của kênh lên tới {6} nhân dân tệ -{7}%"
-},
-"🗓️ 오늘 일정: 한국은행 금융통화위원회 정기회의 · 한국 주가지수 선물·옵션 동시만기 ·": {
-"de": "🗓️ Heutiger Zeitplan: Regelmäßige Sitzung des geldpolitischen Ausschusses der Bank of Korea · Gleichzeitiger Ablauf koreanischer Aktienindex-Futures und -Optionen ·",
-"en": "🗓️ Today's schedule: Bank of Korea Monetary Policy Committee regular meeting · Korean stock index futures and options simultaneous expiration ·",
-"fr": "🗓️ Programme du jour : réunion ordinaire du Comité de politique monétaire de la Banque de Corée · Expiration simultanée des contrats à terme et des options sur indices boursiers coréens ·",
-"vi": "🗓️ Lịch trình hôm nay: Cuộc họp thường kỳ của Ủy ban Chính sách tiền tệ Ngân hàng Trung ương Hàn Quốc · Hợp đồng tương lai và quyền chọn chỉ số chứng khoán Hàn Quốc hết hạn đồng thời ·",
-"zh-hans": "🗓️今日日程：韩国央行货币政策委员会例行会议·韩国股指期货和期权同时到期·",
-"zh-hant": "🗓️今日日程：韓國央行貨幣政策委員會例行會議·韓國股指期貨和期權同時到期·"
+"📐 장중 {0}일선 상향 관측 — Yageo NT${1}가 {2}일선 NT${3} 위로 (어제 NT${4}는 {5}일선 아래) · 채널 상단선 NT${6}까지 -{7}%": {
+"ar": "📐 مراقبة لحظية صعودية للخط {0} — Yageo NT${1} أعلى الخط {2} NT${3} (NT${4} أمس أسفل الخط {5}) · -{7}% إلى الخط العلوي للقناة NT${6}",
+"de": "📐 Intraday-Aufwärtsbeobachtung der {0}-Linie – Yageo NT${1} liegt über der {2}-Linie NT${3} (der gestrige NT${4} liegt unter der {5}-Linie) · -{7}% zur oberen Linie des Kanals NT${6}",
+"en": "📐 Intraday upward observation of the {0} line — Yageo NT${1} is above the {2} line NT${3} (yesterday's NT${4} is below the {5} line) · -{7}% to the upper line of the channel NT${6}",
+"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — Yageo NT${1} est au-dessus de la ligne {2} NT${3} (le NT${4} d'hier est en dessous de la ligne {5}) · -{7}% à la ligne supérieure du canal NT${6}",
+"id": "📐 Pengamatan ke atas harian pada garis {0} — Yageo NT${1} berada di atas garis {2} NT${3} (NT${4} kemarin berada di bawah garis {5}) · -{7}% ke garis atas saluran NT${6}",
+"vi": "📐 Quan sát hướng lên trong ngày của đường {0} — Yageo NT${1} nằm trên đường {2} NT${3} (NT${4} của ngày hôm qua nằm dưới đường {5}) · -{7}% so với đường trên của kênh NT${6}",
+"zh-hans": "📐日内向上观察{0}线——国巨NT${1}在{2}线NT${3}上方（昨天的NT${4}在{5}线下方）·-{7}%至通道上方线NT${6}",
+"zh-hant": "📐日內向上觀察{0}線——國巨NT${1}在{2}線NT${3}上方（昨天的NT${4}在{5}線下方）·-{7}%至通道上方線NT${6}"
 }
 }
