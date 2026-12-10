@@ -15,7 +15,7 @@ import re
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "tools" / "world_cache.json"
@@ -26,6 +26,8 @@ WORLD = [  # (심볼, 이름, 지역, 출처)
     ("GC=F", "금 선물 (COMEX GC)", "원자재", "yf"),
     ("^GDAXI", "DAX", "독일", "yf"), ("^FCHI", "CAC40", "프랑스", "yf"), ("^STOXX50E", "유로스톡스50", "유럽", "yf"),
 ]
+
+EUROPE = {"^GDAXI", "^FCHI", "^STOXX50E"}
 
 # 종목 이름 사전(언급 수 집계용): 표시 이름 → 찾을 말
 NAMES = {
@@ -60,6 +62,26 @@ def _yf(sym: str) -> dict | None:
         return {"px": px, "prev": prev, "at": m["regularMarketTime"] * 1000,
                 "low": m.get("regularMarketDayLow"), "spark": pts}
     except Exception:  # noqa: BLE001
+        return None
+
+
+def _europe_daily(sym: str) -> dict | None:
+    """Recover the last cash quote and previous session base from a multi-day chart."""
+    url = f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?range=5d&interval=1d"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        chart = json.loads(urllib.request.urlopen(req, timeout=6).read())["chart"]["result"][0]
+        meta = chart["meta"]
+        zone = ZoneInfo(meta["exchangeTimezoneName"])
+        at, px = meta["regularMarketTime"], meta["regularMarketPrice"]
+        day = datetime.fromtimestamp(at, zone).date()
+        prev = next((c for t, c in reversed(list(zip(chart["timestamp"],
+                     chart["indicators"]["quote"][0]["close"])))
+                     if isinstance(c, (float, int)) and 0 < c < float("inf")
+                     and datetime.fromtimestamp(t, zone).date() < day), None)
+        if prev and 0 < px < float("inf"):
+            return {"px": px, "prev": prev, "at": at * 1000, "spark": []}
+    except (OSError, KeyError, ValueError, TypeError, IndexError, OverflowError, ZoneInfoNotFoundError):
         return None
 
 
@@ -196,6 +218,13 @@ def world_and_spot() -> tuple[list[dict], list[dict]]:
                               "at": int(datetime.now(timezone.utc).timestamp() * 1000), "live": True})
             continue
         d = _yf(sym)
+        if sym in EUROPE:
+            if not d or not d["px"] or not d["prev"]:
+                d = _europe_daily(sym)
+            prior = next((row for row in (cache or {}).get("world", []) if row.get("sym") == sym), None)
+            if prior and (not d or d["at"] < prior["at"]):
+                world.append({**prior, "stale": True})
+                continue
         if d and d["px"] and d["prev"]:
             row = {"sym": sym, "name": name, "region": region, "px": d["px"], "chg": round((d["px"] / d["prev"] - 1) * 100, 2),
                    "at": d["at"], "spark": d["spark"][::2]}

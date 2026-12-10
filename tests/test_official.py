@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from official import parse_bls, parse_eia, parse_treasury  # noqa: E402
+from official import merge_fed_target, parse_bls, parse_eia, parse_fed_target, parse_treasury  # noqa: E402
 
 UST = """Date,"1 Mo","3 Mo","2 Yr","10 Yr","30 Yr"
 10/26/2026,4.11,4.22,4.68,5.00,5.31
@@ -17,6 +17,17 @@ EIA = '''"STUB_1","10/16/26","10/9/26","Difference","Percent Change","10/17/25",
 
 
 class OfficialTest(unittest.TestCase):
+    def test_fomc_target_advances_before_effr(self):
+        target = parse_fed_target("<p>Effective December 10, 2026, the Committee directs:</p>"
+                                  "<li>Maintain a target range of 4 to 4-1/4 percent.</li>")
+        effr = {"date": "2026-12-08", "effr": 3.89, "lo": 3.75, "hi": 4.0}
+        updated = merge_fed_target(effr, target, "2027-01-28 04:00")
+        self.assertEqual((updated["lo"], updated["hi"], updated["bp"]), (4.0, 4.25, 25))
+        self.assertEqual((updated["date"], updated["effr"]), ("2026-12-08", 3.89))
+        self.assertEqual(updated["changed"], "2026-12-10")
+        newer = {**effr, "date": "2027-01-28", "hi": 4.5}
+        self.assertEqual(merge_fed_target(newer, target, None)["hi"], 4.5)
+
     def test_treasury(self):
         r = parse_treasury(UST)
         self.assertEqual(r["date"], "2026-10-26")

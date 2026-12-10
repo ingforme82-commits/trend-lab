@@ -453,6 +453,13 @@
   /* ── 작은 차트 카드: 변곡점 구간 색칠 + 그 직전 뉴스에만 빨간 점 ── */
   const CARD_HOURS = 12;
   const compactNewsCharts = window.matchMedia("(max-width: 760px)");
+  function fedCardRate(effr, now = Date.now()) {
+    // FOMC 발표 이후에는 EFFR 관측일이 따라오기 전에도 확정 목표 범위를 표시한다.
+    // https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm
+    if (now < Date.parse("2026-12-09T19:00:00Z") || (effr?.target_date || effr?.date) >= "2026-12-10") return effr;
+    return {...effr, lo: 4, hi: 4.25, bp: 25, changed: "2026-12-10",
+      next_fomc: "2027-01-28 04:00", target_date: "2026-12-10"};
+  }
   function drawCharts() {
     const card = (s) => {
       if (s.link) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="nc-f"><a href="${s.link}">${s.source}</a></p></div>`;
@@ -469,21 +476,21 @@
         const b = brief?.official?.bok?.base, ym = String(b?.date || "").replace(/^(\d{4})(\d{2})$/, "$1-$2");
         if (!b || !(b.v > 0)) return `<div class="nc"><p class="nc-n">🏛 ${s.n}</p><p class="fine">한국은행 공식 자료 대기</p></div>`;
         const bp = Math.round((b.chg || 0) * 100), move = bp > 0 ? `인상 +${bp}bp` : bp < 0 ? `인하 ${bp}bp` : "동결";
-        const fed = brief?.official?.fed, gap = fed?.hi > 0 ? Math.round((b.v - fed.hi) * 100) : null;
+        const fed = fedCardRate(brief?.official?.fed), gap = fed?.hi > 0 ? Math.round((b.v - fed.hi) * 100) : null;
         return `<div class="nc"><div class="nc-h"><span class="nc-n">🏛 ${s.n}</span><span class="nc-v">${b.v.toFixed(2)}%</span></div>
           <p class="fine">${esc(ym)} 기준 · 전월 대비 <b class="${cls(bp)}">${move}</b></p>
           ${gap != null ? `<p class="fine">연준 목표 상단과 차이 ${gap > 0 ? "+" : ""}${gap}bp</p>` : ""}
           <p class="nc-f">한국은행 ECOS 공식 확정치</p></div>`;
       }
       if (s.fed) {
-        const f = brief?.official?.fed, md = (d) => String(d || "").slice(5).replace("-", "/");
+        const f = fedCardRate(brief?.official?.fed), md = (d) => String(d || "").slice(5).replace("-", "/");
         if (!f || !(f.hi > 0)) return `<div class="nc"><p class="nc-n">🏛 ${s.n}</p><p class="fine">연준 공식 자료 대기</p></div>`;
         const move = f.bp > 0 ? `인상 +${f.bp}bp` : f.bp < 0 ? `인하 ${f.bp}bp` : "";
         return `<div class="nc"><div class="nc-h"><span class="nc-n">🏛 ${s.n}</span><span class="nc-v">${f.lo.toFixed(2)}~${f.hi.toFixed(2)}%</span></div>
-          <p class="fine">실효금리(EFFR) ${f.effr.toFixed(2)}% · ${md(f.date)} 기준</p>
+          ${Number.isFinite(f.effr) ? `<p class="fine">실효금리(EFFR) ${f.effr.toFixed(2)}% · ${md(f.date)} 기준</p>` : ""}
           ${f.changed ? `<p class="fine">마지막 변경 <b class="${cls(f.bp)}">${move}</b> · ${md(f.changed)} 적용</p>` : ""}
           ${f.next_fomc ? `<p class="fine">다음 FOMC 결정 ${md(f.next_fomc.slice(0, 10))} ${f.next_fomc.slice(11)} KST</p>` : ""}
-          <p class="nc-f">${esc(f.src || "뉴욕 연준")} · 연준 공식</p></div>`;
+          <p class="nc-f">${esc(f.src || "뉴욕 연준(EFFR)")} · <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">연준 공식</a></p></div>`;
       }
       const rows = rowsOf(s.k);
       const latest = rows.at(-1)?.[0];
@@ -612,6 +619,11 @@
 
   /* ── 해외 지수 ── */
   const asiaTrendIndices = new Set(["TAIEX", "^N225", "998405.T"]);
+  const europeIndices = new Map([
+    ["^GDAXI", ["독일", "DAX"]],
+    ["^FCHI", ["프랑스", "CAC 40"]],
+    ["^STOXX50E", ["유럽", "유로스톡스 50"]],
+  ]);
   let asiaQuotes = [];
   async function loadAsiaQuotes() {
     try {
@@ -650,7 +662,7 @@
     const zone = {"^N225": "Asia/Tokyo", "000001.SS": "Asia/Shanghai", "000300.SS": "Asia/Shanghai",
       "^HSI": "Asia/Hong_Kong", "^GDAXI": "Europe/Berlin", "^FCHI": "Europe/Paris", "^STOXX50E": "Europe/Paris"}[w.sym];
     const day = new Intl.DateTimeFormat("sv-SE", {timeZone: zone || "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"}).format(w.at);
-    return day + " 현지 · " + time + " 기준";
+    return day + " 현지 · " + time + " 기준" + (w.stale ? " · 마지막 수신" : "");
   }
   function taiwanIntradayCurrent(at, now = Date.now()) {
     if (!Number.isFinite(at) || now - at < 0 || now - at > 900000) return false;
@@ -799,13 +811,25 @@
   }
 
   function drawWorld() {
-    const box = q("#worldGrid"); if (!box) return;
-    box.innerHTML = worldQuotes().filter((w) => w.sym !== "GC=F" && !asiaTrendIndices.has(w.sym) && !/\.(T|TW)$/.test(w.sym)).map((w) => {
+    const box = q("#worldGrid"), europe = q("#europeGrid");
+    if (!box || !europe) return;
+    const rows = worldQuotes();
+    const europeRows = new Map(rows.filter((w) => europeIndices.has(w.sym) && !w.live &&
+      Number.isFinite(w.px) && w.px > 0 && Number.isFinite(w.chg) && Number.isFinite(w.at))
+      .map((w) => [w.sym, w]));
+    const card = (w) => {
       return `<div class="tick"><p class="t-name">${esc(w.region)} · ${esc(w.name)}</p><p class="t-px">${w.px.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}</p>
         <p class="t-ch ${cls(w.chg)}">${w.chg > 0 ? "▲" : w.chg < 0 ? "▼" : ""} ${w.chg > 0 ? "+" : ""}${w.chg.toFixed(2)}%</p>
         ${w.low != null && w.rebound != null ? `<p class="fine">장중 저점 ${w.low.toLocaleString("ko-KR")} · 저점 대비 +${w.rebound.toFixed(2)}%</p>` : ""}
         <p class="fine" style="margin:2px 0 0">${esc(worldQuoteStamp(w))}</p></div>`;
+    };
+    europe.innerHTML = [...europeIndices].map(([sym, [region, name]]) => {
+      const row = europeRows.get(sym);
+      return row ? card({...row, region, name}) :
+        `<div class="tick"><p class="t-name">${region} · ${name}</p><p class="fine">시세 수신 대기</p></div>`;
     }).join("");
+    box.innerHTML = rows.filter((w) => !europeIndices.has(w.sym) &&
+      !asiaTrendIndices.has(w.sym) && !/\.(T|TW)$/.test(w.sym)).map(card).join("");
   }
 
   /* ── 🔥 화제 종목(종목군): 한 칸에서 번갈아 보이기 ── */

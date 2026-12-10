@@ -12,14 +12,18 @@ from __future__ import annotations
 import csv
 import io
 import json
+import re
+from html import unescape
 import time
 import urllib.request
 from datetime import datetime
+from fractions import Fraction
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 CACHE = Path(__file__).resolve().parent / "official_cache.json"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-TTL = {"ust": 3 * 3600, "eia": 3 * 3600, "bls": 12 * 3600, "bok": 3 * 3600, "fed": 3 * 3600, "real": 3 * 3600}
+TTL = {"ust": 3 * 3600, "eia": 3 * 3600, "bls": 12 * 3600, "bok": 3 * 3600, "fed": 3 * 3600, "fed_target": 86400, "real": 3 * 3600}
 # 12/7 운영자 "연준 기준금리도 속보 지수에": 뉴욕 연준 공식 API(키 없음) — 실효 연방기금금리(EFFR)와 그날 목표 범위
 FED_URL = "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/400.json"
 # FOMC 결정일(둘째 날, 미 동부 14:00 발표). 출처: 연준 FOMC 일정 · 2027년은 11/12/2026 수정 발표분
@@ -27,6 +31,48 @@ FOMC_DECISIONS = ["2026-12-09", "2027-01-27", "2027-03-17"]
 BLS = {"CUUR0000SA0": "CPI", "CUUR0000SA0L1E": "근원 CPI", "WPUFD4": "PPI(최종 수요)", "CES0000000001": "비농업 고용", "LNS14000000": "실업률"}
 EIA_ROWS = {"Commercial (Excluding SPR)": "상업용 원유", "Strategic Petroleum Reserve (SPR)": "전략비축유(SPR)",
             "Total Motor Gasoline": "휘발유", "Distillate Fuel Oil": "정제유(디젤 등)"}
+
+
+FED_NOTE = "https://www.federalreserve.gov/newsevents/pressreleases/monetary{}a1.htm"
+DECEMBER_TARGET = {"target_date": "2026-12-10", "lo": 4.0, "hi": 4.25}
+
+
+def parse_fed_target(html: str) -> dict | None:
+    """Read the effective date and target range from the Fed implementation note."""
+    clean = " ".join(unescape(re.sub(r"<[^>]+>", " ", html)).split())
+    number = r"(\d+(?:\.\d+|[- ]\d+/\d+)?)"
+    match = re.search(r"Effective ([A-Za-z]+ \d{1,2}, \d{4}).{0,350}?"
+                      r"target range of " + number + r" to " + number + r" percent", clean, re.I)
+    if not match:
+        return None
+
+    def rate(value: str) -> float:
+        return float(sum(Fraction(part) for part in value.replace("-", " ").split()))
+
+    day, low, high = match.groups()
+    lo, hi = rate(low), rate(high)
+    if 0 <= lo <= hi <= 25:
+        return {"target_date": datetime.strptime(day, "%B %d, %Y").date().isoformat(), "lo": lo, "hi": hi}
+
+
+def merge_fed_target(effr: dict, target: dict, next_fomc: str | None) -> dict:
+    if not target or target["target_date"] <= effr.get("date", ""):
+        return {**effr, "next_fomc": next_fomc}
+    out = {**effr, **target, "next_fomc": next_fomc}
+    if "hi" in effr and effr["hi"] != target["hi"]:
+        out.update(changed=target["target_date"], bp=round((target["hi"] - effr["hi"]) * 100))
+    elif "hi" not in effr and target == DECEMBER_TARGET:
+        out.update(changed=target["target_date"], bp=25)
+    return out
+
+
+def _fed_schedule(now: float) -> tuple[str | None, str | None]:
+    ny, seoul = ZoneInfo("America/New_York"), ZoneInfo("Asia/Seoul")
+    releases = [datetime.fromisoformat(d + "T14:00").replace(tzinfo=ny) for d in FOMC_DECISIONS]
+    previous = next((d for d in reversed(releases) if d.timestamp() <= now), None)
+    upcoming = next((d for d in releases if d.timestamp() > now), None)
+    return (previous.strftime("%Y%m%d") if previous else None,
+            upcoming.astimezone(seoul).strftime("%Y-%m-%d %H:%M") if upcoming else None)
 
 
 def _get(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 20) -> str:
@@ -191,11 +237,24 @@ def build() -> dict:
                 c["fed"] = {"t": now, "v": v}
         except Exception:  # noqa: BLE001
             pass
+    decision, upcoming = _fed_schedule(now)
+    cached_target = c.get("fed_target", {})
+    if decision and (cached_target.get("decision") != decision or not fresh("fed_target")):
+        try:
+            target = parse_fed_target(_get(FED_NOTE.format(decision), timeout=6))
+            if target:
+                c["fed_target"] = {"decision": decision, "t": now, "v": target}
+        except (OSError, ValueError, ZeroDivisionError):
+            pass
     try:
         CACHE.write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")
     except OSError:
         pass
-    return {k: c[k]["v"] for k in ("ust", "eia", "bls", "bok", "fed", "real") if c.get(k)}
+    out = {k: c[k]["v"] for k in ("ust", "eia", "bls", "bok", "fed", "real") if c.get(k)}
+    target = c.get("fed_target", {}).get("v") or (DECEMBER_TARGET if decision else {})
+    if target or "fed" in out:
+        out["fed"] = merge_fed_target(out.get("fed", {}), target, upcoming)
+    return out
 
 
 if __name__ == "__main__":
