@@ -20375,6 +20375,54 @@ window.TRL_UI = {
 "vi": "(Dựa trên giá đóng cửa ngày hôm trước {0} · NH)",
 "id": "(Berdasarkan harga penutupan hari sebelumnya {0} · NH)",
 "ar": "(بناءً على سعر إغلاق اليوم السابق {0} · نيو هامبشاير)"
+},
+"{0} · 유진 허재환(전략)": {
+"_mt": 1,
+"en": "{0} · Eugene Heo Jae-hwan (Strategy)",
+"ja": "{0} ・ユジンホ・ジェファン（戦略）",
+"zh-hans": "{0}·许在焕 (策略)",
+"zh-hant": "{0}·許在煥 (策略)",
+"fr": "{0} · Eugene Heo Jae-hwan (Stratégie)",
+"de": "{0} · Eugene Heo Jae-hwan (Strategie)",
+"vi": "{0} · Eugene Heo Jae-hwan (Chiến lược)",
+"id": "{0} · Eugene Heo Jae-hwan (Strategi)",
+"ar": "{0} · يوجين هيو جاي هوان (الإستراتيجية)"
+},
+"{0}~{1}월 누적: NT${2}B (+{3}% YTD)": {
+"_mt": 1,
+"en": "Accumulated for months {0} to {1}: NT${2}B (+{3}% YTD)",
+"ja": "{0}～{1}月累積: NT${2}B (+{3}% YTD)",
+"zh-hans": "{0} 至 {1} 个月累计：NT${2}B (+{3}% YTD)",
+"zh-hant": "{0} 至 {1} 個月累計：NT${2}B (+{3}% YTD)",
+"fr": "Cumulé pour les mois {0} à {1} : {2} milliards de NT$ (+{3} % depuis le début de l'année)",
+"de": "Kumuliert für die Monate {0} bis {1}: NT${2}B (+{3}% YTD)",
+"vi": "Tích lũy trong các tháng {0} đến {1}: NT${2}B (+{3}% YTD)",
+"id": "Akumulasi selama bulan {0} hingga {1}: NT${2}B (+{3}% YTD)",
+"ar": "المتراكمة للأشهر من {0} إلى {1}: NT${2} مليار (+{3}% منذ بداية العام)"
+},
+"뉴스핌": {
+"_mt": 1,
+"en": "newspim",
+"ja": "ニュース",
+"zh-hans": "新闻新闻",
+"zh-hant": "新聞新聞",
+"fr": "journal",
+"de": "newspim",
+"vi": "tin tức",
+"id": "berita baru",
+"ar": "newspim"
+},
+"속보 中 중앙경제공작회의 폐막…내년 내수 확대·금리 인하·증시 안정 총력": {
+"_mt": 1,
+"en": "Breaking News Central Economic Work Conference Closing... All-out efforts to expand domestic demand, reduce interest rates, and stabilize the stock market next year",
+"ja": "速報中中央経済工作会の閉幕…来年内需拡大・金利引き下げ・証券市場安定総力",
+"zh-hans": "突发新闻 中央经济工作会议闭幕...明年全力扩内需、降息、稳股市",
+"zh-hant": "突發新聞 中央經濟工作會議閉幕...明年全力擴內需、降息、穩股市",
+"fr": "Dernières nouvelles Clôture de la Conférence centrale de travail économique... Des efforts tous azimuts pour accroître la demande intérieure, réduire les taux d'intérêt et stabiliser le marché boursier l'année prochaine",
+"de": "Aktuelle Nachrichten Abschluss der Zentralen Wirtschaftsarbeitskonferenz ... Große Anstrengungen zur Ausweitung der Inlandsnachfrage, zur Senkung der Zinssätze und zur Stabilisierung des Aktienmarktes im nächsten Jahr",
+"vi": "Tin nóng Hội nghị công tác kinh tế miền Trung Bế mạc... Toàn lực mở rộng nhu cầu trong nước, giảm lãi suất, ổn định thị trường chứng khoán trong năm tới",
+"id": "Berita Terkini Konferensi Kerja Ekonomi Pusat Penutupan... Upaya habis-habisan untuk memperluas permintaan domestik, menurunkan suku bunga, dan menstabilkan pasar saham tahun depan",
+"ar": "عاجل اختتام مؤتمر العمل الاقتصادي المركزي.. جهود شاملة لتوسيع الطلب المحلي وخفض أسعار الفائدة وتحقيق الاستقرار في سوق الأوراق المالية العام المقبل"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
