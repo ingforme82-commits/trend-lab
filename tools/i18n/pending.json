@@ -1,7 +1,4 @@
 {
-"+{0}조": {
-"ja": "+{0}組"
-},
 "CSOP 항셍테크 일간 {0}배 레버리지 (HK$) 일봉·하락 채널·{1}일선": {
 "ar": "CSOP Hang Seng Tech Daily {0}الرافعة المالية X (دولار هونج كونج) يوميًا/قناة التراجع ·{1}Frontline",
 "de": "CSOP Hang Seng Tech Daily {0}X Leverage (HK$) Daily/Decline Channel·{1}Frontline",
@@ -12,72 +9,20 @@
 "zh-hans": "南方东英恒生科技每日 {0}x 杠杆 (港元) 每日/下跌通道/{1}前线",
 "zh-hant": "南方東英恒生科技每日 {0}x 槓桿 (港元) 每日/下跌通道/{1}前線"
 },
-"KRX +{0}조 · NXT +{1}억": {
-"ja": "KRX+{0}組・NXT+{1}億"
-},
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
-"SV인베스트먼트": {
-"ja": "SVインベストメント"
+"관심 종목 NXT 거래대금 {0}조": {
+"ja": "関心種目NXT取引代金{0}組"
 },
-"{0} · Reuters · 김치터미널 경유": {
-"ja": "{0} · Reuters · キムチターミナル経由"
-},
-"· 딥페이크(deepfake)": {
-"ja": "・ディープフェイク(deepfake)"
-},
-"건강관리기술": {
-"ar": "تكنولوجيا الرعاية الصحية",
-"de": "Gesundheitstechnologie",
-"en": "health care technology",
-"fr": "technologie des soins de santé",
-"ja": "健康管理技術",
-"vi": "công nghệ chăm sóc sức khỏe",
-"zh-hans": "医疗保健技术",
-"zh-hant": "醫療保健技術"
-},
-"더핑크퐁컴퍼니": {
-"ja": "ダーピンクフォンカンパニー"
-},
-"디스플레이장비및부품": {
-"en": "Display equipment and parts",
-"ja": "ディスプレイ機器と部品"
-},
-"상승 {0}/{1} · SK오션플랜트, 두산퓨얼셀, SK이터닉스": {
-"ja": "上昇{0}/{1}・SKオーシャンプラント、斗山フュエルセル、SKイタニクス"
-},
-"상승 {0}/{1} · iM금융지주, 기업은행, 우리금융지주": {
-"ja": "上昇{0}/{1}・iM金融持株、企業銀行、ウリ金融持株"
-},
-"상승 {0}/{1} · 더핑크퐁컴퍼니, 와이지엔터테인먼트, CJ ENM": {
-"ja": "上昇{0}/{1}・ダーピンクフォンカンパニー、ワイジエンターテイメント、CJ ENM"
-},
-"상승 {0}/{1} · 동화기업, 이건홀딩스, 삼표시멘트": {
-"ja": "上昇{0}/{1}・おとぎ話企業、イガンホールディングス、三票セメント"
-},
-"상승 {0}/{1} · 이녹스첨단소재, 비아트론, 선익시스템": {
-"ja": "上昇 {0}/{1} ・イノックス先端素材、ビアトロン、サンイックシステム"
-},
-"속보 코스피, 美반도체 강세에 {0}% 상승 {1} 마감…코스닥 {2}%대↑(종합)": {
-"ja": "速報コスピ、米半導体強勢に{0}%上昇{1}締め切り…コスダック{2}%対↑(総合)"
-},
-"인스피언": {
-"ja": "インスピオン"
-},
-"카페{0}": {
-"ja": "カフェ{0}"
-},
-"캐릭터상품": {
-"ja": "キャラクター商品"
-},
-"펌텍코리아": {
-"ja": "ファームテックコリア"
-},
-"포장재": {
-"ja": "包装材料"
-},
-"화신정공": {
-"ja": "化身正孔"
+"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (-{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} +{13}% · 속보 매파적인 연준의 점도표가 하락함에 따라 주가지수 선물이 폭락했습니다 · Seeking Alpha": {
+"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (-{7}% · {8} الاستعلام الزمني الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} -{11}% · Nasdaq{12} +{13}% · الأخبار العاجلة تنخفض العقود الآجلة لمؤشر الأسهم المتشددة مع سقوط مؤامرة بنك الاحتياطي الفيدرالي · البحث عن ألفا",
+"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (-{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} -{11}% · Nasdaq{12} +{13}% · Aktuelle Nachrichten hawkische Aktie Index-Futures stürzen ab, da der Dot-Plot der Fed fällt · Auf der Suche nach Alpha",
+"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time query) · KORU free market ${6} (-{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} -{11}% · Nasdaq{12} +{13}% · Breaking news hawkish Stock index futures plummet as the Fed's dot plot falls · Seeking Alpha",
+"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (-{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} -{11}% · Nasdaq{12} +{13}% · Dernières nouvelles bellicistes Les contrats à terme sur indices boursiers chutent alors que le dot plot de la Fed chute · Seeking Alpha",
+"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (-{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} -{11}% · Nasdaq{12} +{13}% · Berita terkini Indeks saham hawkish masa depan anjlok karena dot plot The Fed menurun · Mencari Alpha",
+"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (-{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} -{11}% · Nasdaq{12} +{13}% · Tin tức nóng hổi Hợp đồng tương lai chỉ số chứng khoán giảm mạnh âm mưu dấu chấm của Fed sụp đổ · Đang tìm kiếm Alpha",
+"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (-{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} -{11}% · 纳斯达克{12} +{13}% · 突发新闻美联储点阵图下降，鹰派股指期货暴跌 · Seeking Alpha",
+"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (-{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} -{11}% · 納斯達克{12} +{13}% · 突發新聞美聯儲點陣圖下降，鷹派股指期貨暴跌 · Seeking Alpha"
 }
 }

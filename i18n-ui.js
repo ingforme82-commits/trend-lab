@@ -20243,6 +20243,138 @@ window.TRL_UI = {
 "vi": "Robot CMES",
 "id": "Robotika CMES",
 "ar": "الروبوتات CMES"
+},
+"+{0}조": {
+"_mt": 1,
+"en": "+{0}trillion",
+"ja": "+{0}組",
+"zh-hans": "+{0}万亿",
+"zh-hant": "+{0}萬億",
+"fr": "+{0}billion",
+"de": "+{0}Billionen",
+"vi": "+{0}nghìn tỷ",
+"id": "+{0}triliun",
+"ar": "+{0}تريليون"
+},
+"KRX +{0}조 · NXT +{1}억": {
+"_mt": 1,
+"en": "KRX +{0} trillion · NXT +{1} billion",
+"ja": "KRX+{0}組・NXT+{1}億",
+"zh-hans": "KRX +{0}万亿·NXT +{1}亿",
+"zh-hant": "KRX +{0}萬億·NXT +{1}億",
+"fr": "KRX +{0} billions · NXT +{1} milliards",
+"de": "KRX +{0} Billionen · NXT +{1} Milliarden",
+"vi": "KRX +{0} nghìn tỷ · NXT +{1} tỷ",
+"id": "KRX +{0} triliun · NXT +{1} miliar",
+"ar": "KRX +{0} تريليون · NXT +{1} مليار"
+},
+"{0} · Reuters · 김치터미널 경유": {
+"_mt": 1,
+"en": "{0} · Reuters · Via Kimchi Terminal",
+"ja": "{0} · Reuters · キムチターミナル経由",
+"zh-hans": "{0}·路透社·通过泡菜码头",
+"zh-hant": "{0}·路透社·透過泡菜碼頭",
+"fr": "{0} · Reuters · Via le terminal Kimchi",
+"de": "{0} · Reuters · Via Kimchi Terminal",
+"vi": "{0} · Reuters · Qua Trạm Kimchi",
+"id": "{0} · Reuters · Melalui Terminal Kimchi",
+"ar": "{0} · رويترز · عبر محطة كيمتشي"
+},
+"유럽 · 유로스톡스 {0}": {
+"_mt": 1,
+"en": "Europe · Eurostoxx {0}",
+"ja": "ヨーロッパ・ユーロストック {0}",
+"zh-hans": "欧洲·Eurostoxx {0}",
+"zh-hant": "歐洲·Eurostoxx {0}",
+"fr": "Europe · Eurostoxx {0}",
+"de": "Europa · Eurostoxx {0}",
+"vi": "Châu Âu · Eurostoxx {0}",
+"id": "Eropa · Eurostoxx {0}",
+"ar": "أوروبا · يوروستوكس {0}"
+},
+"프랑스 · CAC {0}": {
+"_mt": 1,
+"en": "France · CAC {0}",
+"ja": "フランス・CAC{0}",
+"zh-hans": "法国·CAC {0}",
+"zh-hant": "法國·CAC {0}",
+"fr": "France · CAC {0}",
+"de": "Frankreich · CAC {0}",
+"vi": "Pháp · CAC {0}",
+"id": "Perancis · CAC {0}",
+"ar": "فرنسا · كاك {0}"
+},
+"유럽 현물 지수": {
+"_mt": 1,
+"en": "European Spot Index",
+"ja": "ヨーロッパの現物指数",
+"zh-hans": "欧洲现货指数",
+"zh-hant": "歐洲現貨指數",
+"fr": "Indice au comptant européen",
+"de": "Europäischer Spot-Index",
+"vi": "Chỉ số giao ngay Châu Âu",
+"id": "Indeks Spot Eropa",
+"ar": "المؤشر الفوري الأوروبي"
+},
+"AI 데이터센터의 광통신 수요 둔화는 전혀 관찰되지 않고 있으며, {0}년 생산 물량은 사실상 모두 예약된 상태임. 대형 고객들은 이미 {1}년 물량을 확보하고 있으며, 일부 장기공급계약은 {2}년대 초반까지 …": {
+"_mt": 1,
+"en": "No slowdown in optical communication demand for AI data centers has been observed, and virtually all production volume for year {0} has been reserved. Large customers have already secured {1} year's supply, and some long-term supply contracts extend to the early {2} years...",
+"ja": "AIデータセンターの光通信需要鈍化は全く観察されておらず、{0}年の生産物量は事実上すべて予約された状態である。大型顧客はすでに{1}年の物量を確保しており、一部の長期供給契約は{2}年代初頭まで…",
+"zh-hans": "人工智能数据中心的光通信需求没有放缓，几乎所有{0}年的产量都已被保留。大客户已经获得了{1}年的供货，部分长期供货合同延长至{2}年初……",
+"zh-hant": "人工智慧資料中心的光通訊需求沒有放緩，幾乎所有{0}年的產量都已被保留。大客戶已經獲得了{1}年的供貨，部分長期供貨合同延長至{2}年初……",
+"fr": "Aucun ralentissement de la demande de communications optiques pour les centres de données IA n'a été observé, et pratiquement tout le volume de production pour l'année {0} a été réservé. Les gros clients ont déjà assuré un approvisionnement de {1} an, et certains contrats d'approvisionnement à long terme s'étendent jusqu'aux {2} premières années...",
+"de": "Es wurde kein Rückgang der Nachfrage nach optischer Kommunikation für KI-Rechenzentren beobachtet und praktisch das gesamte Produktionsvolumen für das Jahr {0} wurde reserviert. Große Kunden haben sich bereits die Versorgung für {1} Jahr gesichert, und einige langfristige Lieferverträge erstrecken sich auf die ersten {2} Jahre ...",
+"vi": "Nhu cầu truyền thông quang học cho các trung tâm dữ liệu AI không bị chậm lại và hầu như toàn bộ khối lượng sản xuất trong năm {0} đã được dự trữ. Các khách hàng lớn đã đảm bảo nguồn cung cấp {1} năm và một số hợp đồng cung cấp dài hạn kéo dài đến đầu {2} năm...",
+"id": "Tidak ada penurunan permintaan komunikasi optik untuk pusat data AI, dan hampir seluruh volume produksi untuk tahun {0} telah dicadangkan. Pelanggan besar telah mendapatkan pasokan {1} tahun, dan beberapa kontrak pasokan jangka panjang diperpanjang hingga awal {2} tahun...",
+"ar": "لم تتم ملاحظة أي تباطؤ في الطلب على الاتصالات البصرية لمراكز بيانات الذكاء الاصطناعي، وتم حجز حجم الإنتاج بالكامل تقريبًا للعام {0}. لقد حصل العملاء الكبار بالفعل على توريد لمدة {1} سنة، وتمتد بعض عقود التوريد طويلة الأجل إلى السنوات {2} الأولى..."
+},
+"» 실적 공시 (NT$Bil)": {
+"_mt": 1,
+"en": "» Performance announcement (NT$Bil)",
+"ja": "»パフォーマンスの開示（NT $ Bil）",
+"zh-hans": "» 业绩公告（新台币十亿元）",
+"zh-hant": "» 業績公告（新臺幣十億元）",
+"fr": "» Annonce des performances (NT$Bil)",
+"de": "» Leistungsankündigung (NT$Bil)",
+"vi": "» Thông báo kết quả hoạt động (tỷ NT$)",
+"id": "» Pengumuman kinerja (NT$Bil)",
+"ar": "» إعلان الأداء (NT$Bil)"
+},
+"그는 앞으로 {0}년 동안 세 가지 변화를 예상. AI 데이터센터 투자가 둔화되고, 데이터센터를 짓는 기업들의 차입 비용 상승이 투자를 억누르며, 에너지 가격 상승이 인플레이션을 끌어올리던 효과도 사라진다는 것. 슬록은…": {
+"_mt": 1,
+"en": "He predicts three changes over the next {0} years. Investment in AI data centers is slowing, rising borrowing costs for companies building data centers are suppressing investment, and the effect of rising energy prices on raising inflation is disappearing. Slock is...",
+"ja": "彼は今後{0}年間で3つの変化を期待しています。 AIデータセンター投資が鈍化し、データセンターを建てる企業の借入費用の上昇が投資を抑え、エネルギー価格の上昇がインフレを引き上げた効果も消えるという。スロックは…",
+"zh-hans": "他预测未来 {0} 年内将发生三项变化。人工智能数据中心的投资正在放缓，建设数据中心的企业借贷成本上升正在抑制投资，能源价格上涨对通胀的影响正在消失。斯洛克是...",
+"zh-hant": "他預測未來 {0} 年內將發生三項變化。人工智慧資料中心的投資正在放緩，建設資料中心的企業借貸成本上升正在抑制投資，能源價格上漲對通脹的影響正在消失。斯洛克是...",
+"fr": "Il prédit trois changements au cours des {0} prochaines années. Les investissements dans les centres de données d’IA ralentissent, la hausse des coûts d’emprunt pour les entreprises qui construisent des centres de données supprime les investissements et l’effet de la hausse des prix de l’énergie sur la hausse de l’inflation disparaît. Slock est...",
+"de": "Er prognostiziert drei Veränderungen in den nächsten {0} Jahren. Die Investitionen in KI-Rechenzentren verlangsamen sich, steigende Kreditkosten für Unternehmen, die Rechenzentren bauen, bremsen Investitionen und die Auswirkungen steigender Energiepreise auf die steigende Inflation verschwinden. Slock ist...",
+"vi": "Ông dự đoán ba sự thay đổi trong {0} năm tới. Đầu tư vào trung tâm dữ liệu AI đang chậm lại, chi phí vay tăng cao đối với các công ty xây dựng trung tâm dữ liệu đang cản trở đầu tư và ảnh hưởng của giá năng lượng tăng lên đến việc tăng lạm phát đang dần biến mất. Slock là...",
+"id": "Dia memperkirakan tiga perubahan dalam {0} tahun ke depan. Investasi pada pusat data AI melambat, kenaikan biaya pinjaman bagi perusahaan yang membangun pusat data menekan investasi, dan dampak kenaikan harga energi terhadap kenaikan inflasi mulai menghilang. Slock adalah...",
+"ar": "ويتوقع ثلاثة تغييرات خلال السنوات {0} القادمة. ويتباطأ الاستثمار في مراكز بيانات الذكاء الاصطناعي، ويعمل ارتفاع تكاليف الاقتراض للشركات التي تبني مراكز البيانات على قمع الاستثمار، ويختفي تأثير ارتفاع أسعار الطاقة على زيادة التضخم. سلوك هو..."
+},
+"속보 매파적인 연준의 점도표가 하락함에 따라 주가지수 선물이 폭락했습니다": {
+"_mt": 1,
+"en": "BREAKING: Stock index futures plunge as hawkish Fed dot plot falls",
+"ja": "速報 マッパ的連盟の粘度表が下落するにつれて、株価指数先物が暴落しました",
+"zh-hans": "突发：随着鹰派的美联储点阵图下降，股指期货暴跌",
+"zh-hant": "突發：隨著鷹派的美聯儲點陣圖下降，股指期貨暴跌",
+"fr": "RUPTURE : Les contrats à terme sur indices boursiers plongent alors que le graphique à points belliciste de la Fed chute",
+"de": "Eilmeldung: Aktienindex-Futures brechen ein, da der restriktive Dot-Plot der Fed nachlässt",
+"vi": "BREAKING: Hợp đồng tương lai chỉ số chứng khoán lao dốc khi âm mưu diều hâu của Fed giảm",
+"id": "BREAKING: Indeks saham berjangka anjlok seiring penurunan dot plot Fed yang hawkish",
+"ar": "عاجل: العقود الآجلة لمؤشر الأسهم تنخفض مع سقوط مؤامرة بنك الاحتياطي الفيدرالي المتشددة"
+},
+"(기준 전일 종가 {0} · NH)": {
+"_mt": 1,
+"en": "(Based on the previous day’s closing price {0} · NH)",
+"ja": "(基準前日終値{0}・NH)",
+"zh-hans": "（根据前一日收盘价{0}·NH）",
+"zh-hant": "（根據前一日收盤價{0}·NH）",
+"fr": "(Basé sur le cours de clôture de la veille {0} · NH)",
+"de": "(Basierend auf dem Schlusskurs des Vortages {0} · NH)",
+"vi": "(Dựa trên giá đóng cửa ngày hôm trước {0} · NH)",
+"id": "(Berdasarkan harga penutupan hari sebelumnya {0} · NH)",
+"ar": "(بناءً على سعر إغلاق اليوم السابق {0} · نيو هامبشاير)"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
