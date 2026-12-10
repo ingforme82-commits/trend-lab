@@ -12,17 +12,14 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
-},
-"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (-{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} +{13}% · 속보 中 중앙경제공작회의 폐막…내년 내수 확대·금리 인하·증시 안정 총력 · 뉴스핌": {
-"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (-{7}% · {8} الاستعلام الزمني الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} -{11}% · Nasdaq{12} +{13}% · الأخبار العاجلة اختتام مؤتمر العمل الاقتصادي المركزي.. توسع الطلب المحلي العام المقبل وخفض أسعار الفائدة وجهود شاملة لتحقيق الاستقرار في سوق الأوراق المالية أخبار بيم",
-"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (-{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} -{11}% · Nasdaq{12} +{13}% · Aktuelle Nachrichten Abschluss von die Zentrale Wirtschaftsarbeitskonferenz... Ausweitung der Inlandsnachfrage im nächsten Jahr, Senkung der Zinssätze, umfassende Anstrengungen zur Stabilisierung des Aktienmarktes News Pym",
-"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time query) · KORU free market ${6} (-{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} -{11}% · Nasdaq{12} +{13}% · Breaking news Closing of the Central Economic Work Conference... Expansion of domestic demand next year, reduction of interest rates, all-out efforts to stabilize the stock market News Pym",
-"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (-{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} -{11}% · Nasdaq{12} +{13}% · Dernières nouvelles Clôture des travaux économiques centraux Conférence... Augmenter la demande intérieure l'année prochaine, baisser les taux d'intérêt et déployer tous les efforts pour stabiliser le marché boursier News Pym",
-"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (-{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} -{11}% · Nasdaq{12} +{13}% · Berita terkini Penutupan Ekonomi Pusat Konferensi Kerja... Perluasan permintaan domestik tahun depan, penurunan suku bunga, upaya habis-habisan untuk menstabilkan pasar saham News Pym",
-"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (-{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} -{11}% · Nasdaq{12} +{13}% · Tin nóng Bế mạc Hội nghị Công tác Kinh tế Trung ương... Mở rộng nhu cầu trong nước trong năm tới, giảm lãi suất, nỗ lực hết sức để ổn định thị trường chứng khoán News Pym",
-"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (-{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} -{11}% · 纳斯达克{12} +{13}% · 突发新闻中央经济工作会议闭幕...明年扩内需降息全力稳定股市 皮姆新闻",
-"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (-{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} -{11}% · 納斯達克{12} +{13}% · 突發新聞中央經濟工作會議閉幕...明年擴內需降息全力穩定股市 皮姆新聞"
+"📐 장중 {0}일선 상향 관측 — 나스닥 종합지수 {1}pt가 {2}일선 {3}pt 위로 (어제 {4}pt는 {5}일선 아래) · 채널 상단선 {6}pt까지 -{7}%": {
+"ar": "📐 المراقبة اليومية لـ {0} السطر الأول صعودًا — مؤشر ناسداك المركب {1} نقطة أعلى من {2} السطر الأول {3} نقطة (أمس {4} نقطة كانت أقل من {5} السطر الأول) · ما يصل إلى {6} نقطة من خط القناة العلوي -{7}%",
+"de": "📐 Intraday-Beobachtung von {0} erste Linie nach oben – Nasdaq Composite Index {1} pt liegt über {2} erste Linie {3} pt (gestern lag {4} pt unter {5} erste Linie) · Bis zu {6} pt der oberen Kanallinie -{7} %",
+"en": "📐 Intraday observation of {0} first line upward — Nasdaq composite index {1} pt is above {2} first line {3} pt (yesterday {4} pt was below {5} first line) · Up to {6} pt of the upper channel line -{7}%",
+"fr": "📐 Observation intrajournalière de {0} première ligne à la hausse — L'indice composite Nasdaq {1} pt est au-dessus de {2} première ligne {3} pt (hier {4} pt était en dessous de {5} première ligne) · Jusqu'à {6} pt de la ligne du canal supérieur -{7}%",
+"id": "📐 Pengamatan harian {0} garis pertama ke atas — Indeks komposit Nasdaq {1} pt berada di atas {2} baris pertama {3} pt (kemarin {4} pt berada di bawah {5} baris pertama) · Hingga {6} pt dari garis saluran atas -{7}%",
+"vi": "📐 Quan sát trong ngày về {0} dòng đầu tiên trở lên — Chỉ số tổng hợp Nasdaq {1} pt ở trên {2} dòng đầu tiên {3} pt (ngày hôm qua {4} pt ở dưới {5} dòng đầu tiên) · Lên đến {6} pt của đường kênh trên -{7}%",
+"zh-hans": "📐 日内观察{0}第一线向上 — 纳斯达克综合指数{1} pt高于{2}第一线{3} pt（昨天{4} pt低于{5}第一线） · 最高至上通道线{6} pt -{7}%",
+"zh-hant": "📐 日內觀察{0}第一線向上 — 納斯達克綜合指數{1} pt高於{2}第一線{3} pt（昨天{4} pt低於{5}第一線） · 最高至上通道線{6} pt -{7}%"
 }
 }

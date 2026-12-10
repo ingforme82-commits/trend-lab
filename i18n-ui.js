@@ -20423,6 +20423,138 @@ window.TRL_UI = {
 "vi": "Tin nóng Hội nghị công tác kinh tế miền Trung Bế mạc... Toàn lực mở rộng nhu cầu trong nước, giảm lãi suất, ổn định thị trường chứng khoán trong năm tới",
 "id": "Berita Terkini Konferensi Kerja Ekonomi Pusat Penutupan... Upaya habis-habisan untuk memperluas permintaan domestik, menurunkan suku bunga, dan menstabilkan pasar saham tahun depan",
 "ar": "عاجل اختتام مؤتمر العمل الاقتصادي المركزي.. جهود شاملة لتوسيع الطلب المحلي وخفض أسعار الفائدة وتحقيق الاستقرار في سوق الأوراق المالية العام المقبل"
+},
+"스페이스X": {
+"_mt": 1,
+"en": "SpaceX",
+"ja": "スペースX",
+"zh-hans": "太空探索技术公司",
+"zh-hant": "太空探索技術公司",
+"fr": "EspaceX",
+"de": "SpaceX",
+"vi": "SpaceX",
+"id": "Luar AngkasaX",
+"ar": "سبيس اكس"
+},
+"블룸버그 · ✔ 복수 출처": {
+"_mt": 1,
+"en": "Bloomberg · ✔ Multiple sources",
+"ja": "ブルームバーグ・✔復讐ソース",
+"zh-hans": "彭博社·✔ 多个来源",
+"zh-hant": "彭博社·✔ 多個來源",
+"fr": "Bloomberg · ✔ Sources multiples",
+"de": "Bloomberg · ✔ Mehrere Quellen",
+"vi": "Bloomberg · ✔ Nhiều nguồn",
+"id": "Bloomberg · ✔ Berbagai sumber",
+"ar": "بلومبرج · ✔ مصادر متعددة"
+},
+"S&P{0} -{1}% · 나스닥{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 미국 주식은 소비자 인플레이션이 지속되면서 혼조세를 보이고 있습니다 · Seeking Alpha": {
+"_mt": 1,
+"en": "S&P{0} -{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News US stocks are mixed as consumer inflation continues · Seeking Alpha",
+"ja": "S&P{0} -{1}% · ナスダック{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · ブレント ${9} · 速報",
+"zh-hans": "标准普尔{0} -{1}% · 纳斯达克{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 美国股市涨跌互现，消费者通胀仍在继续 · Seeking Alpha",
+"zh-hant": "標準普爾{0} -{1}% · 納斯達克{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 美國股市漲跌互現，消費者通脹仍在繼續 · Seeking Alpha",
+"fr": "S&P{0} -{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles Les actions américaines sont mitigées alors que l'inflation à la consommation se poursuit · À la recherche d'Alpha",
+"de": "S&P{0} -{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten US-Aktien sind gemischt, da die Verbraucherinflation anhält · Auf der Suche nach Alpha",
+"vi": "S&P{0} -{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng Chứng khoán Mỹ biến động khi lạm phát tiêu dùng tiếp tục · Tìm kiếm Alpha",
+"id": "S&P{0} -{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Saham-saham AS beragam seiring dengan berlanjutnya inflasi konsumen · Mencari Alpha",
+"ar": "S&P{0} -{1}% · ناسداك{2} +{3}% · SOXL ${4} (+{5}%) · كورو ${6} (-{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة تباين الأسهم الأمريكية مع استمرار التضخم الاستهلاكي · البحث عن ألفا"
+},
+"속보 미국 주식은 소비자 인플레이션이 지속되면서 혼조세를 보이고 있습니다": {
+"_mt": 1,
+"en": "BREAKING NEWS US stocks are mixed as consumer inflation continues",
+"ja": "速報アメリカの株式は、消費者インフレが続いて混雑を示しています",
+"zh-hans": "突发新闻 由于消费者通胀持续，美国股市涨跌互现",
+"zh-hant": "突發新聞 由於消費者通脹持續，美國股市漲跌互現",
+"fr": "DERNIÈRES NOUVELLES Les actions américaines sont mitigées alors que l’inflation à la consommation se poursuit",
+"de": "AKTUELLE NACHRICHTEN US-Aktien sind gemischt, da die Verbraucherinflation anhält",
+"vi": "TIN TỨC Chứng khoán Mỹ biến động trái chiều khi lạm phát tiêu dùng tiếp tục",
+"id": "BREAKING NEWS Saham-saham AS beragam seiring berlanjutnya inflasi konsumen",
+"ar": "أخبار عاجلة: الأسهم الأمريكية متباينة مع استمرار تضخم أسعار المستهلكين"
+},
+"리비안 오토모티브": {
+"_mt": 1,
+"en": "Rivian Automotive",
+"ja": "リビアンオートモーティブ",
+"zh-hans": "里维安汽车",
+"zh-hant": "裡維安汽車",
+"fr": "Rivian Automobile",
+"de": "Rivian Automotive",
+"vi": "Ô tô Rivian",
+"id": "Otomotif Rivian",
+"ar": "ريفيان للسيارات"
+},
+"상승 {0}/{1} · 리비안 오토모티브, 테슬라, 포드 모터": {
+"_mt": 1,
+"en": "Rising {0}/{1} · Rivian Automotive, Tesla, Ford Motor",
+"ja": "上昇{0}/{1}・リビアンオートモチーフ、テスラ、フォードモーター",
+"zh-hans": "崛起 {0}/{1} · Rivian 汽车、特斯拉、福特汽车",
+"zh-hant": "崛起 {0}/{1} · Rivian 汽車、特斯拉、福特汽車",
+"fr": "En hausse {0}/{1} · Rivian Automotive, Tesla, Ford Motor",
+"de": "Steigend {0}/{1} · Rivian Automotive, Tesla, Ford Motor",
+"vi": "Rising {0}/{1} · Rivian Automotive, Tesla, Ford Motor",
+"id": "Meningkat {0}/{1} · Rivian Otomotif, Tesla, Ford Motor",
+"ar": "الارتفاع {0}/{1} · ريفيان للسيارات، تيسلا، فورد موتور"
+},
+"상승 {0}/{1} · 스노우플레이크, 앤트로픽, IBM": {
+"_mt": 1,
+"en": "Rising {0}/{1} · Snowflake, Antropic, IBM",
+"ja": "上昇{0}/{1}・スノーフレーク、アントロピック、IBM",
+"zh-hans": "崛起 {0}/{1} · Snowflake、Antropic、IBM",
+"zh-hant": "崛起 {0}/{1} · Snowflake、Antropic、IBM",
+"fr": "En hausse {0}/{1} · Flocon de neige, Antropic, IBM",
+"de": "Rising {0}/{1} · Snowflake, Antropic, IBM",
+"vi": "Rising {0}/{1} · Bông tuyết, Antropic, IBM",
+"id": "Meningkatnya {0}/{1} · Kepingan Salju, Antropik, IBM",
+"ar": "الارتفاع {0}/{1} · ندفة الثلج، أنتروبيك، آي بي إم"
+},
+"상승 {0}/{1} · 스페이스X, AST 스페이스모바일, 보다폰 그룹 ADR": {
+"_mt": 1,
+"en": "Rise {0}/{1} · SpaceX, AST SpaceMobile, Vodafone Group ADR",
+"ja": "上昇{0}/{1}・スペースX、ASTスペースモバイル、ボーダフォングループADR",
+"zh-hans": "崛起 {0}/{1} · SpaceX、AST SpaceMobile、沃达丰集团 ADR",
+"zh-hant": "崛起 {0}/{1} · SpaceX、AST SpaceMobile、沃達豐集團 ADR",
+"fr": "Montée {0}/{1} · SpaceX, AST SpaceMobile, Vodafone Group ADR",
+"de": "Rise {0}/{1} · SpaceX, AST SpaceMobile, Vodafone Group ADR",
+"vi": "Rise {0}/{1} · SpaceX, AST SpaceMobile, Tập đoàn Vodafone ADR",
+"id": "Bangkit {0}/{1} · SpaceX, AST SpaceMobile, Vodafone Group ADR",
+"ar": "الارتفاع {0}/{1} · SpaceX، AST SpaceMobile، Vodafone Group ADR"
+},
+"상승 {0}/{1} · 오토존, 카바나, 오레일리 오토모티브": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Autozone, Cabana, O'Reilly Automotive",
+"ja": "上昇{0}/{1}・オートゾーン、カバナ、オレイリーオートモチーフ",
+"zh-hans": "崛起 {0}/{1} · Autozone、Cabana、O'Reilly Automotive",
+"zh-hant": "崛起 {0}/{1} · Autozone、Cabana、O'Reilly Automotive",
+"fr": "Augmentation {0}/{1} · Autozone, Cabana, O'Reilly Automotive",
+"de": "Aufstieg {0}/{1} · Autozone, Cabana, O'Reilly Automotive",
+"vi": "Rise {0}/{1} · Autozone, Cabana, O'Reilly Automotive",
+"id": "Naik {0}/{1} · Autozone, Cabana, O'Reilly Automotive",
+"ar": "Rise {0}/{1} · Autozone, Cabana, O'Reilly Automotive"
+},
+"상승 {0}/{1} · 제이디닷컴 ADR, 아마존닷컴, 파이브 빌로우": {
+"_mt": 1,
+"en": "Rise {0}/{1} · JD.com ADR, Amazon.com, Five Below",
+"ja": "上昇{0}/{1}・ジェイディドットコムADR、Amazon.com、ファイブビロー",
+"zh-hans": "上升 {0}/{1} · 京东 ADR、亚马逊、五以下",
+"zh-hant": "上升 {0}/{1} · 京東 ADR、亞馬遜、五以下",
+"fr": "Montée {0}/{1} · JD.com ADR, Amazon.com, Five Below",
+"de": "Rise {0}/{1} · JD.com ADR, Amazon.com, Five Below",
+"vi": "Tăng {0}/{1} · JD.com ADR, Amazon.com, Năm bên dưới",
+"id": "Naik {0}/{1} · JD.com ADR, Amazon.com, Lima Di Bawah",
+"ar": "الارتفاع {0}/{1} · JD.com ADR، Amazon.com، خمسة أدناه"
+},
+"자동차 및 트럭 제조": {
+"_mt": 1,
+"en": "Car and Truck Manufacturing",
+"ja": "自動車とトラックの製造",
+"zh-hans": "汽车和卡车制造",
+"zh-hant": "汽車和卡車製造",
+"fr": "Fabrication de voitures et de camions",
+"de": "Pkw- und Lkw-Herstellung",
+"vi": "Sản xuất ô tô và xe tải",
+"id": "Manufaktur Mobil dan Truk",
+"ar": "صناعة السيارات والشاحنات"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
