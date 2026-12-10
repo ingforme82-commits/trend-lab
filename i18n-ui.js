@@ -20555,6 +20555,78 @@ window.TRL_UI = {
 "vi": "Sản xuất ô tô và xe tải",
 "id": "Manufaktur Mobil dan Truk",
 "ar": "صناعة السيارات والشاحنات"
+},
+"{0} · 기존의 동결 전망에서 변경 · 김치터미널 경유": {
+"_mt": 1,
+"en": "{0} · Change from previous freeze forecast · Via Kimchi Terminal",
+"ja": "{0} ・既存の凍結展望から変更 ・キムチターミナル経由",
+"zh-hans": "{0} · 与之前的冻结预报相比发生变化 · 通过泡菜码头",
+"zh-hant": "{0} · 與之前的凍結預報相比發生變化 · 透過泡菜碼頭",
+"fr": "{0} · Changement par rapport aux prévisions de gel précédentes · Via Kimchi Terminal",
+"de": "{0} · Änderung gegenüber der vorherigen Frostprognose · Via Kimchi Terminal",
+"vi": "{0} · Thay đổi so với dự báo đóng băng trước đó · Qua Trạm Kimchi",
+"id": "{0} · Perubahan dari perkiraan pembekuan sebelumnya · Melalui Terminal Kimchi",
+"ar": "{0} · تغيير عن توقعات التجميد السابقة · عبر محطة كيمتشي"
+},
+"{0} · 실시간 주식뉴스": {
+"_mt": 1,
+"en": "{0} · Real-time stock news",
+"ja": "{0} · リアルタイム株式ニュース",
+"zh-hans": "{0} · 实时股票新闻",
+"zh-hant": "{0} · 實時股票新聞",
+"fr": "{0} · Actualités boursières en temps réel",
+"de": "{0} · Börsennachrichten in Echtzeit",
+"vi": "{0} · Tin tức chứng khoán theo thời gian thực",
+"id": "{0} · Berita saham waktu nyata",
+"ar": "{0} · أخبار الأسهم في الوقت الحقيقي"
+},
+"뉴시스": {
+"_mt": 1,
+"en": "Newsis",
+"ja": "ニューシス",
+"zh-hans": "纽西斯",
+"zh-hant": "紐西斯",
+"fr": "Actualités",
+"de": "Nachrichten",
+"vi": "tin tức",
+"id": "Berita",
+"ar": "نيوسيس"
+},
+"속보 뉴욕증시, AI 불안·연준 긴축 공포에 {0}% 안팎 급락": {
+"_mt": 1,
+"en": "Breaking News New York stock market plunges around {0}% due to AI anxiety and Fed tightening fears",
+"ja": "速報ニューヨーク証券市場、AI不安・連邦緊縮恐怖に{0}%内外急落",
+"zh-hans": "突发新闻 由于人工智能焦虑和美联储收紧政策的担忧，纽约股市暴跌 {0}% 左右",
+"zh-hant": "突發新聞 由於人工智慧焦慮和美聯儲收緊政策的擔憂，紐約股市暴跌 {0}% 左右",
+"fr": "Dernières nouvelles La bourse de New York plonge d’environ {0}% en raison de l’anxiété liée à l’IA et des craintes d’un resserrement de la Fed",
+"de": "Aktuelle Nachrichten Der New Yorker Aktienmarkt stürzt aufgrund von KI-Angst und Befürchtungen einer Straffung durch die Fed um etwa {0} % ab",
+"vi": "Tin nóng Thị trường chứng khoán New York lao dốc khoảng {0}% do lo lắng về AI và lo ngại thắt chặt Fed",
+"id": "Breaking News Pasar saham New York anjlok sekitar {0}% karena kecemasan terhadap AI dan ketakutan akan pengetatan kebijakan The Fed",
+"ar": "الأخبار العاجلة: انخفاض سوق الأسهم في نيويورك بحوالي {0}% بسبب القلق بشأن الذكاء الاصطناعي والمخاوف المتزايدة من بنك الاحتياطي الفيدرالي"
+},
+"전기차": {
+"_mt": 1,
+"en": "electric car",
+"ja": "電気自動車",
+"zh-hans": "电动车",
+"zh-hant": "電動車",
+"fr": "voiture électrique",
+"de": "Elektroauto",
+"vi": "xe điện",
+"id": "mobil listrik",
+"ar": "سيارة كهربائية"
+},
+"테슬라·": {
+"_mt": 1,
+"en": "Tesla·",
+"ja": "テスラ・",
+"zh-hans": "特斯拉·",
+"zh-hant": "特斯拉·",
+"fr": "Tesla·",
+"de": "Tesla·",
+"vi": "Tesla ·",
+"id": "tesla·",
+"ar": "تسلا·"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
