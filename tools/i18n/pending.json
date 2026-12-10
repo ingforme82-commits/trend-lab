@@ -12,14 +12,19 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
-"📐 장중 {0}일선 상향 관측 — 나스닥 종합지수 {1}pt가 {2}일선 {3}pt 위로 (어제 {4}pt는 {5}일선 아래) · 채널 상단선 {6}pt까지 -{7}%": {
-"ar": "📐 المراقبة اليومية لـ {0} السطر الأول صعودًا — مؤشر ناسداك المركب {1} نقطة أعلى من {2} السطر الأول {3} نقطة (أمس {4} نقطة كانت أقل من {5} السطر الأول) · ما يصل إلى {6} نقطة من خط القناة العلوي -{7}%",
-"de": "📐 Intraday-Beobachtung von {0} erste Linie nach oben – Nasdaq Composite Index {1} pt liegt über {2} erste Linie {3} pt (gestern lag {4} pt unter {5} erste Linie) · Bis zu {6} pt der oberen Kanallinie -{7} %",
-"en": "📐 Intraday observation of {0} first line upward — Nasdaq composite index {1} pt is above {2} first line {3} pt (yesterday {4} pt was below {5} first line) · Up to {6} pt of the upper channel line -{7}%",
-"fr": "📐 Observation intrajournalière de {0} première ligne à la hausse — L'indice composite Nasdaq {1} pt est au-dessus de {2} première ligne {3} pt (hier {4} pt était en dessous de {5} première ligne) · Jusqu'à {6} pt de la ligne du canal supérieur -{7}%",
-"id": "📐 Pengamatan harian {0} garis pertama ke atas — Indeks komposit Nasdaq {1} pt berada di atas {2} baris pertama {3} pt (kemarin {4} pt berada di bawah {5} baris pertama) · Hingga {6} pt dari garis saluran atas -{7}%",
-"vi": "📐 Quan sát trong ngày về {0} dòng đầu tiên trở lên — Chỉ số tổng hợp Nasdaq {1} pt ở trên {2} dòng đầu tiên {3} pt (ngày hôm qua {4} pt ở dưới {5} dòng đầu tiên) · Lên đến {6} pt của đường kênh trên -{7}%",
-"zh-hans": "📐 日内观察{0}第一线向上 — 纳斯达克综合指数{1} pt高于{2}第一线{3} pt（昨天{4} pt低于{5}第一线） · 最高至上通道线{6} pt -{7}%",
-"zh-hant": "📐 日內觀察{0}第一線向上 — 納斯達克綜合指數{1} pt高於{2}第一線{3} pt（昨天{4} pt低於{5}第一線） · 最高至上通道線{6} pt -{7}%"
+"담배": {
+"ar": "سيجارة"
+},
+"소비자 대출": {
+"ar": "القروض الاستهلاكية",
+"id": "pinjaman konsumen",
+"ja": "消費者ローン",
+"vi": "vay tiêu dùng"
+},
+"오일, 가스 정제 및 마케팅": {
+"ar": "تكرير النفط والغاز وتسويقهما"
+},
+"오토존": {
+"ar": "منطقة السيارات"
 }
 }
