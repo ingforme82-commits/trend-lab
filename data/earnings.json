@@ -1,27 +1,11 @@
 {
- "updated": "2026-12-10 07:40",
+ "updated": "2026-12-11 07:40",
  "range": [
-  "2026-12-08",
-  "2027-01-14"
+  "2026-12-09",
+  "2027-01-15"
  ],
  "note": "일정: 두 곳 교차 확인 · 예상치: 시장 컨센서스(집계마다 다를 수 있음) · 한국 시각은 미국 겨울 시간 기준",
  "items": [
-  {
-   "sym": "SNPS",
-   "name": "시놉시스",
-   "sector": "반도체 설계 SW",
-   "date": "2026-12-08",
-   "hour": "장마감 뒤",
-   "kst": "12/9 06시 이후",
-   "kst_date": "2026-12-09",
-   "check": "추정 — 2026-12-08 · 2027-02-24",
-   "eps_est": 4.2059,
-   "rev_est": 2609825611,
-   "eps_act": 4.42,
-   "rev_act": 2612350000,
-   "eps_sur": 5.1,
-   "rev_sur": 0.1
-  },
   {
    "sym": "ADBE",
    "name": "어도비",
@@ -30,29 +14,13 @@
    "hour": "장마감 뒤",
    "kst": "12/10 06시 이후",
    "kst_date": "2026-12-10",
-   "check": "확정",
+   "check": "추정 — 2026-12-09 · 2027-03-11",
    "eps_est": 6.4551,
    "rev_est": 6965492239,
-   "eps_act": null,
-   "rev_act": null,
-   "eps_sur": null,
-   "rev_sur": null
-  },
-  {
-   "sym": "AVGO",
-   "name": "브로드컴",
-   "sector": "반도체",
-   "date": "2026-12-09",
-   "hour": "장마감 뒤",
-   "kst": "12/10 06시 이후",
-   "kst_date": "2026-12-10",
-   "check": "확정",
-   "eps_est": 3.8908,
-   "rev_est": 35587977826,
-   "eps_act": null,
-   "rev_act": null,
-   "eps_sur": null,
-   "rev_sur": null
+   "eps_act": 6.38,
+   "rev_act": 6866000000,
+   "eps_sur": -1.2,
+   "rev_sur": -1.4
   },
   {
    "sym": "LULU",
@@ -81,10 +49,10 @@
    "check": "확정",
    "eps_est": 2.1299,
    "rev_est": 1794467956,
-   "eps_act": null,
-   "rev_act": null,
-   "eps_sur": null,
-   "rev_sur": null
+   "eps_act": 1.89,
+   "rev_act": 1797580000,
+   "eps_sur": -11.3,
+   "rev_sur": 0.2
   },
   {
    "sym": "COST",
@@ -165,6 +133,22 @@
    "rev_act": null,
    "eps_sur": null,
    "rev_sur": null
+  },
+  {
+   "sym": "AVGO",
+   "name": "브로드컴",
+   "sector": "반도체",
+   "date": "2027-03-03",
+   "hour": "장마감 뒤",
+   "kst": "3/4 06시 이후",
+   "kst_date": "2027-03-04",
+   "check": "날짜 엇갈림 — 회사 확정 2027-03-03 · 집계 2026-12-09",
+   "eps_est": 3.8908,
+   "rev_est": 35587977826,
+   "eps_act": 3.91,
+   "rev_act": 35442000000,
+   "eps_sur": 0.5,
+   "rev_sur": -0.4
   }
  ]
 }
