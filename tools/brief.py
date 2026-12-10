@@ -218,6 +218,7 @@ def make(out: dict) -> dict:
         from nhfut import quotes as nh_fut
         nq = nh_fut()
         fut[:0] = [{"name": v["name"], "px": v["px"], "chg": v["chg"], "u": "", "src": "NH", "real": True,
+                    **({"code": v["code"], "at": v["at"]} if k in ("ES", "NQ") else {}),
                     **({"base": v["base"]} if v.get("base") else {}), **({"ref": v["ref"]} if v.get("ref") else {})}
                    for k, v in nq.items() if v.get("chg") is not None]
     except Exception:  # noqa: BLE001

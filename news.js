@@ -1115,7 +1115,7 @@
     const fut = {}; ((brief && brief.futures) || []).forEach((f) => { fut[f.name] = f; });
     const rn = (v, u) => `${u === "$" ? "$" : ""}${(+v).toLocaleString("ko-KR", { maximumFractionDigits: 3 })}${u === "원" ? "원" : ""}`;
     const rfx = (f) => f && f.ref != null ? ` <small class="dim">(기준 ${esc(f.base || "")} ${rn(f.ref, f.u)})</small>` : "";   // 11/16 운영자: 기준 지표 숫자 명시
-    const fv = (n) => { const f = fut[n]; return f ? `${esc(n)} ${f.u === "$" ? "$" : ""}${(+f.px).toLocaleString("ko-KR", { maximumFractionDigits: 2 })}${f.u === "원" ? "원" : ""} ${sg2(f.chg)}${rfx(f)}` : ""; };
+    const fv = (n) => { const f = fut[n]; return f ? `${esc(n)}${f.code ? ` <small class="dim">${esc(f.code)} · ${esc(f.src || "")}${f.at ? ` · ${hm(f.at)} KST 조회` : ""}</small>` : ""} ${f.u === "$" ? "$" : ""}${(+f.px).toLocaleString("ko-KR", { maximumFractionDigits: 2 })}${f.u === "원" ? "원" : ""} ${sg2(f.chg)}${rfx(f)}` : ""; };
     // 한국 24시간 시세: 장 밖이면 '마지막 거래소 종가 이후 변화'(11/15 — 24시간 등락과 실제 종가가 섞여 보이던 문제)
     const fk = (n) => { const f = fut[n]; if (!f) return ""; if (f.since_close == null) return fv(n);
       return `${esc(n)} 야간·24시간 ${f.u === "$" ? "$" : ""}${(+f.px).toLocaleString("ko-KR", { maximumFractionDigits: 2 })} ${sg2(f.since_close)} <small class="dim">${kstDay(f.close_at) === kstDay(Date.now()) ? "" : `${+kstDay(f.close_at).slice(5, 7)}/${+kstDay(f.close_at).slice(8)} `}종가 이후${f.close_ref != null ? ` · 종가 시각 ${rn(f.close_ref, f.u)}` : ""}</small>`; };
@@ -1130,8 +1130,14 @@
     if (md_ === "us") {
       const u = leaders && leaders.us;
       if (top3(u?.industry)) L.push(`🏁 미국 주도 업종${u.open ? "(장중)" : "(직전 장 기준)"}: ${top3(u.industry)}`);
-      const f = ["나스닥100", "S&P500", "WTI", "브렌트", "달러인덱스"].map(fv).filter(Boolean);
-      if (f.length) L.push(`📈 지수·유가(24시간 선물): ${f.join(" · ")}${brief && brief.us10y ? ` · 미 10년물 ${(+brief.us10y.px).toFixed(3)}%${brief.ust && brief.ust["10Y"] && brief.ust["10Y"].prev != null ? ` <small class="dim">(전일 ${(+brief.ust["10Y"].prev).toFixed(3)}%)</small>` : ""}` : ""}`);
+      const indexFutures = ["나스닥100 선물(CME)", "S&P500 선물(CME)"];
+      const indices = indexFutures.map((name, i) => {
+        if (fut[name]) return fv(name);
+        const proxy = fv(["나스닥100", "S&P500"][i]);
+        return proxy ? `${proxy} <small class="dim">하이퍼리퀴드</small>` : "";
+      });
+      const f = [...indices, ...["WTI", "브렌트", "달러인덱스"].map(fv)].filter(Boolean);
+      if (f.length) L.push(`📈 지수 선물·유가·달러: ${f.join(" · ")}${brief && brief.us10y ? ` · 미 10년물 ${(+brief.us10y.px).toFixed(3)}%${brief.ust && brief.ust["10Y"] && brief.ust["10Y"].prev != null ? ` <small class="dim">(전일 ${(+brief.ust["10Y"].prev).toFixed(3)}%)</small>` : ""}` : ""}`);
       const hu = leaders && leaders.hourly && leaders.hourly.us && (leaders.hourly.us.slots || [])[0];
       if (hu && hu.live) L.push(`⏱ 이번 시간(${hu.h}시~) 강세: ${(hu.sectors || []).slice(0, 2).map((g) => `${esc(g.name)} ${sg2(g.slot)}`).join(" · ")} | ${(hu.stocks || []).slice(0, 3).map((r) => `${esc(r.name)} ${sg2(r.slot)}`).join(" · ")}`);
       const kc = [["KOSPI", "코스피"], ["KR200", "코스피200"]].filter(([c]) => kr[c] && !kr[c].open).map(([c, n]) => `${n} ${(+kr[c].px).toLocaleString("ko-KR", { maximumFractionDigits: 2 })} ${sg2(kr[c].chg)}`);
