@@ -1994,7 +1994,24 @@
     const globalByCode = new Map();
     allGroups.forEach((g) => (g.items || []).forEach((regular) => {
       if (CH_HIDE.has(regular.code) || globalByCode.has(regular.code)) return;
-      globalByCode.set(regular.code, {g, it: chMarketQuote(regular, g.cc)});
+      const it = chMarketQuote(regular, g.cc);
+      const stock = g.cc === "us" && !g.index && !regular.code.startsWith("^") && !regular.code.endsWith("=F");
+      const now = Date.now();
+      const extended = stock && !regular.live && !it.sharedPremarket
+        ? [regular.overnight, usExtendedBoard?.rows?.find((row) => row.sym === regular.code),
+          regular.after && {...regular.after, sess: "post"}]
+          .filter((quote) => quote && quote.px > 0 && (quote.regular_close || quote.base) > 0 &&
+            Number.isFinite(quote.at) && now - quote.at >= 0 && now - quote.at < 15 * 60000 &&
+            ["pre", "post", "overnight", "day"].includes(quote.sess) &&
+            (!usExtendedBoard?.us?.market_session ||
+              ({pre: "PRE", post: "AFTER", overnight: "OVERNIGHT", day: "OVERNIGHT"})[quote.sess] === usExtendedBoard.us.market_session) &&
+            usExtendedLive(quote, 0, now))
+          .sort((a, b) => b.at - a.at)[0]
+        : null;
+      globalByCode.set(regular.code, {g, stock, it: extended ? {
+        ...it, px: extended.px, chg: (extended.px / (extended.regular_close || extended.base) - 1) * 100,
+        session: usSess(extended, true), quoteAt: extended.at
+      } : it});
     }));
     const globalViews = (c?.global_sectors || []).map((view) => {
       const rows = (view.codes || []).map((code) => globalByCode.get(code)).filter(Boolean);
@@ -2004,11 +2021,12 @@
       html += '<section class="ch-global-flow"><p class="ch-global-title">글로벌 섹터 흐름 <small>국가별 등락 비교 · 실제 자금 유출입 집계가 아닙니다</small></p><div class="ch-global-grid">';
       globalViews.forEach(({view, rows}) => {
         const ordered = [...rows].sort((a, b) => (Number.isFinite(b.it.chg) ? b.it.chg : -Infinity) - (Number.isFinite(a.it.chg) ? a.it.chg : -Infinity));
-        html += `<article class="ch-global-card"><h3>${esc(view.label)}</h3><ul>${ordered.map(({g, it}) => {
+        html += `<article class="ch-global-card"><h3>${esc(view.label)}</h3><ul>${ordered.map(({g, it, stock}) => {
           const value = Number.isFinite(it.chg) ? `${it.chg > 0 ? "+" : ""}${it.chg.toFixed(2)}%` : "—";
           const tone = !Number.isFinite(it.chg) ? "dim" : it.chg > 0 ? "up" : it.chg < 0 ? "down" : "dim";
-          const session = chMarketSession(it, g.cc);
-          return `<li><span>${chFlag(g)} ${esc(it.name)} <small>${esc(it.code)} · ${esc(session)}</small></span><b class="${tone}">${value}</b></li>`;
+          const session = it.quoteAt ? `${it.session} · ${hm(it.quoteAt)} KST` : chMarketSession(it, g.cc);
+          const price = stock && it.px > 0 && !it.awaiting ? chFmt("us", it.px) + " " : "";
+          return `<li><span>${chFlag(g)} ${esc(it.name)} <small>${esc(it.code)} · ${esc(session)}</small></span><b class="${tone}">${price}${value}</b></li>`;
         }).join("")}</ul></article>`;
       });
       html += "</div></section>";
