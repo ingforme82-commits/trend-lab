@@ -128,7 +128,7 @@
   const sourceName = (item) => String(item.osrc || "").trim() || String(item.src || "").trim();
   const ANALYSIS_CHANNELS = new Set(["카이에 드 마켓", "나쁜양파", "가치투자클럽"]);
   function featuredAnalysis(item) {
-    if (item.kind !== "시황 분석" || !ANALYSIS_CHANNELS.has(String(item.src || "").trim()) ||
+    if (item.kind !== "시황 분석" || !ANALYSIS_CHANNELS.has(String(item.src || "").trim()) || /공시/.test(String(item.text || "")) ||   // 12/11: 수주·실적 공시 알림은 해석 글 아님
         !(item.tags || []).some((tag) => tag !== "기타" && tag !== "시황")) return false;
     const title = String(item.text || "").trim(), context = String(item.sub || "").trim();
     const evidence = /실적|가이던스|수급|정책|수요|공급|스프레드|메모리|프라이싱|집계|발표|보고서|데이터|레터|전망|[0-9][\d,.]*\s*(?:%|bp|억|조|건)|\b(?:CPI|EPS|CAPEX|FOMC)\b/i;
@@ -432,15 +432,16 @@
       + (featuredAnalysis(n) ? 6 : n.kind === "증권사 시황" || n.kind === "시황 분석" ? -2 : 0) - (/입찰|낙찰|응찰|Bid-to-Cover|\$거시경제/.test(n.text) ? 2 : 0);
     const now = Date.now();
     let win = 1, recent = [];
-    for (const h of [1, 3, 12, 48, 24 * 7]) { win = h; recent = news.filter((n) => isRecent(n.ts, now, h)); if (recent.length >= 4) break; }
+    // 12/11 운영자 "주요 시황 텀 12시간은 길다, 1~2시간": 1→2시간 안에서 고르고, 2시간에 4건도 없는 새벽·주말만 넓힌다
+    for (const h of [1, 2, 12, 48, 24 * 7]) { win = h; recent = news.filter((n) => isRecent(n.ts, now, h)); if (recent.length >= 4) break; }
     if (!recent.length) recent = news.filter((n) => Number.isFinite(n.ts) && n.ts <= now).sort((a, b) => b.ts - a.ts).slice(0, 12);
-    const analyses = news.filter((n) => featuredAnalysis(n) && isRecent(n.ts, now, 12))
+    const analyses = news.filter((n) => featuredAnalysis(n) && isRecent(n.ts, now, 2))   // 시황 해석도 2시간까지만(12/11, 이전 12시간)
       .sort((a, b) => impScore(b) - impScore(a) || b.ts - a.ts);
     const analysisPick = dedupe(analyses).slice(0, 3);
     const ranked = recent.slice().sort((a, b) => score(b) - score(a) || b.ts - a.ts);
     const pick = dedupe([...analysisPick, ...ranked]).slice(0, 12)
       .sort((a, b) => score(b) - score(a) || b.ts - a.ts);
-    if (analysisPick.length) win = Math.max(win, 12);
+    if (analysisPick.length) win = Math.max(win, 2);
     const key = win + "|" + pick.map((n) => n.ts + (n.pivot ? "p" : "")).join(",");
     if (!pick.length) { if (!box.querySelector(".tk-track")) box.hidden = true; return; }   // 새 목록이 없으면 이전 띠를 그대로 둔다
     if (key === tickerKey) return;
