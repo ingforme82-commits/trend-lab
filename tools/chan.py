@@ -460,17 +460,30 @@ def cme_open(now: datetime) -> bool:
     return not 1700 <= hm < 1800
 
 
+def adjust_div(o: float, h: float, l: float, c: float, adj: float | None) -> tuple[float, float, float, float]:
+    """배당·분배 조정: adjclose/close 비율을 시·고·저·종에 곱한다(조정 없음·값 없음이면 그대로)."""
+    if not adj or not c or abs(adj / c - 1) < 1e-6:
+        return o, h, l, c
+    f = adj / c
+    return o * f, h * f, l * f, adj
+
+
 def _yahoo(sym: str, rng: str, iv: str, odd: list | None = None, shift_h: float = 0) -> list[list]:
     """odd 리스트를 주면 일봉 비정상 봉 날짜(odd_bars, 거래량 기준)를 채운다(11/30 2차).
     shift_h: 봉 날짜를 정할 때 더할 시간 — CME 선물은 FUT_SHIFT_H(전날 18:00 ET 시작 세션을 그 거래일로)."""
     u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?range={rng}&interval={iv}"
     j = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12).read())["chart"]["result"][0]
     q = j["indicators"]["quote"][0]; tz = timezone(timedelta(seconds=j["meta"].get("gmtoffset", 0)))
+    n = len(j["timestamp"])
+    # 12/11 운영자 "TSMX 등락률 차이": 12/10 배당락($7.515 분배) 전 종가 45.44를 기준가로 써 -25.9%(실제 -11.2%)로 표시됐다.
+    # 일봉은 야후 배당·분배 조정 종가(adjclose) 비율로 시가·고가·저가·종가를 맞춘다(증권사 기준가 방식, 분할은 원래 반영됨).
+    adj = (((j["indicators"].get("adjclose") or [{}])[0].get("adjclose")) if iv == "1d" else None) or [None] * n
     days: dict[str, list] = {}
     vol: dict[str, float] = {}
-    for t, o, h, l, c, v in zip(j["timestamp"], q["open"], q["high"], q["low"], q["close"], q.get("volume") or [None] * len(j["timestamp"])):
+    for t, o, h, l, c, v, a in zip(j["timestamp"], q["open"], q["high"], q["low"], q["close"], q.get("volume") or [None] * n, adj):
         if None in (o, h, l, c):
             continue
+        o, h, l, c = adjust_div(o, h, l, c, a)
         k = datetime.fromtimestamp(t + shift_h * 3600, tz).strftime("%m/%d")
         x = days.get(k)
         days[k] = [k, o, h, l, c] if not x else [k, x[1], max(x[2], h), min(x[3], l), c]
@@ -1064,9 +1077,10 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
     refresh_jp = jp_after_close and (e.get("day") != today or not e.get("closed"))
     yahoo_daily = cc not in ("kr", "jp")
     refresh_odd = yahoo_daily and "odd" not in e                # 11/30 2차: 비정상 봉 표시가 없는 캐시는 한 번 다시 받음
+    refresh_adj = yahoo_daily and not e.get("adj")               # 12/11: 배당 조정(adjclose) 전 캐시는 한 번 다시 받음
     fut = cc == "us" and code.endswith("=F")
     refresh_fut = fut and e.get("schema") != "fut-session-20261207"   # 12/7: 세션 날짜 기준으로 한 번 다시 받음
-    if refresh_fut or refresh_split or refresh_jp or refresh_odd or e.get("day") != cache_day or not e.get("rows"):  # 원본 일봉은 (그 시장 날짜로) 하루 한 번
+    if refresh_fut or refresh_split or refresh_jp or refresh_odd or refresh_adj or e.get("day") != cache_day or not e.get("rows"):  # 원본 일봉은 (그 시장 날짜로) 하루 한 번
         rows, odd = [], []
         try:
             if cc == "kr":
@@ -1105,6 +1119,8 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
             dc[code] = {"day": cache_day, "rows": rows[-90:]}
             if yahoo_daily:
                 dc[code]["odd"] = odd if fetched else list(e.get("odd") or [])
+                if fetched:
+                    dc[code]["adj"] = 1
             if code == "SNDK":
                 dc[code]["schema"] = "sndk-split-20261120"
             if fut:
