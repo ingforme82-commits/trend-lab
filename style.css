@@ -877,8 +877,8 @@ article.up{background:#fff;border:2px solid var(--gold);border-radius:18px;paddi
 @media (max-width:860px){.ch-grid2{grid-template-columns:1fr}}
 .ch-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 12px 8px;min-width:0}
 /* 11/19 운영자: 돌파 = 빨강 카드, 저항·하락 = 파랑 카드(글 대신 색·표시로) */
-.ch-card.t-up{border:2px solid var(--market-up);border-left-width:6px;background:linear-gradient(color-mix(in srgb, var(--market-up) calc(.05 * 100%), transparent),transparent 70%)}
-.ch-card.t-dn{border:2px solid var(--market-down);border-left-width:6px;background:linear-gradient(color-mix(in srgb, var(--market-down) calc(.05 * 100%), transparent),transparent 70%)}
+.ch-card.t-up{border:2px solid var(--market-up);border-left-width:10px;background:linear-gradient(color-mix(in srgb, var(--market-up) calc(.09 * 100%), transparent),transparent 70%)}
+.ch-card.t-dn{border:2px solid var(--market-down);border-left-width:7px;background:linear-gradient(color-mix(in srgb, var(--market-down) calc(.07 * 100%), transparent),transparent 70%)}
 .ch-top .ch-sg{font-size:13px;padding:3px 10px}
 .ch-chart .ch-mk text{font-size:15px;font-weight:900}
 .ch-chart .ch-mk.up text{fill:var(--market-up)} .ch-chart .ch-mk.dn text{fill:var(--market-down)}
@@ -1336,9 +1336,12 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 .mv-ni{cursor:pointer}
 .ld-out{margin:8px 0}.ld-out summary{cursor:pointer;font-size:.92em}
 /* 11/30 운영자: 3단계 분할 매수 신호 — 1단계 주황 · 2단계 연한 빨강 · 3단계 빨강(.up) */
-.ch-sg.s1{background:#e8891c} .ch-sg.s2{background:color-mix(in srgb, var(--market-up) 65%, #fff)}
-.ch-card.t-s1{border:2px solid #e8891c;border-left-width:6px}
-.ch-card.t-s2{border:2px solid color-mix(in srgb, var(--market-up) 65%, #fff);border-left-width:6px}
+.ch-sg.s1{background:#e8891c} .ch-sg.s2{background:color-mix(in srgb, var(--market-up) 60%, #e8891c)}
+/* 12/11 CTO "테두리 색깔도 잘 판단할 수 있게" - 카드에 글자는 넣지 않는다.
+   단계가 오를수록 (1) 왼쪽 띠가 굵어지고(4->7->10px) (2) 테두리 색이 짙어지고 (3) 배경이 옅게 깔린다(3->6->9%).
+   2단계가 빨강 65%+흰색이라 3단계 빨강과 눈으로 구분되지 않던 게 원인. 1단계는 '하락 채널 탈출'이라 주의 색(주황)을 유지. */
+.ch-card.t-s1{border:2px solid #e8891c;border-left-width:4px;background:linear-gradient(color-mix(in srgb, #e8891c calc(.03 * 100%), transparent),transparent 70%)}
+.ch-card.t-s2{border:2px solid color-mix(in srgb, var(--market-up) 60%, #e8891c);border-left-width:7px;background:linear-gradient(color-mix(in srgb, var(--market-up) calc(.06 * 100%), transparent),transparent 70%)}
 .ch-chart .ch-mk.s1 text{fill:#e8891c} .ch-chart .ch-mk.s2 text{fill:color-mix(in srgb, var(--market-up) 65%, #fff)}
 
 .ch-base-range{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--sub);font-size:12px}
