@@ -21299,6 +21299,78 @@ window.TRL_UI = {
 "vi": "Rise {0}/{1} · Tập đoàn tài chính KB, Tập đoàn tài chính Shinhan, Tập đoàn tài chính Hana",
 "id": "Bangkit {0}/{1} · Grup Keuangan KB, Grup Keuangan Shinhan, Grup Keuangan Hana",
 "ar": "الارتفاع {0}/{1} · مجموعة كي بي المالية، مجموعة شينهان المالية، مجموعة هانا المالية"
+},
+"오버나이트(나스닥) 마지막 체결": {
+"_mt": 1,
+"en": "Overnight (NASDAQ) last transaction",
+"ja": "オーバーナイト（ナスダック）最終締結",
+"zh-hans": "隔夜（纳斯达克）最后一笔交易",
+"zh-hant": "隔夜（納斯達克）最後一筆交易",
+"fr": "Dernière transaction au jour le jour (NASDAQ)",
+"de": "Letzte Transaktion über Nacht (NASDAQ).",
+"vi": "Giao dịch qua đêm (NASDAQ) cuối cùng",
+"id": "Semalam (NASDAQ) transaksi terakhir",
+"ar": "بين عشية وضحاها (ناسداك) الصفقة الأخيرة"
+},
+"주간거래(증권사) 마지막 체결": {
+"_mt": 1,
+"en": "Last concluded day trading (securities company)",
+"ja": "週間取引（証券会社）最終締結",
+"zh-hans": "最后收盘日交易（证券公司）",
+"zh-hant": "最後收盤日交易（證券公司）",
+"fr": "Dernière séance de day trading conclue (société de valeurs mobilières)",
+"de": "Letzter abgeschlossener Tageshandel (Wertpapierunternehmen)",
+"vi": "Ngày giao dịch cuối cùng (công ty chứng khoán)",
+"id": "Perdagangan hari terakhir yang diselesaikan (perusahaan sekuritas)",
+"ar": "آخر يوم تداول (شركة أوراق مالية)"
+},
+"상승 {0}/{1} · 애니플러스, 더핑크퐁컴퍼니, 하이브": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Aniplus, The Pink Pong Company, Hive",
+"ja": "上昇{0}/{1}・アニプラス、ダーピンクフォンカンパニー、ハイブ",
+"zh-hans": "崛起 {0}/{1} · Aniplus、The Pink Pong Company、Hive",
+"zh-hant": "崛起 {0}/{1} · Aniplus、The Pink Pong Company、Hive",
+"fr": "Montée {0}/{1} · Aniplus, The Pink Pong Company, Hive",
+"de": "Rise {0}/{1} · Aniplus, The Pink Pong Company, Hive",
+"vi": "Rise {0}/{1} · Aniplus, The Pink Pong Company, Hive",
+"id": "Bangkit {0}/{1} · Aniplus, Perusahaan Pink Pong, Hive",
+"ar": "الارتفاع {0}/{1} · Aniplus، شركة Pink Pong، Hive"
+},
+"상승 {0}/{1} · 엔키화이트햇, 인텔리빅스, 버넥트": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Enki White Hat, Intellibix, Vernect",
+"ja": "上昇{0}/{1}・エンキホワイトハット、インテリビックス、バーネクト",
+"zh-hans": "崛起 {0}/{1} · 恩基白帽、Intellibix、Vernect",
+"zh-hant": "崛起 {0}/{1} · 恩基白帽、Intellibix、Vernect",
+"fr": "Montée {0}/{1} · Enki Chapeau Blanc, Intellibix, Vernect",
+"de": "Rise {0}/{1} · Enki White Hat, Intellibix, Vernect",
+"vi": "Rise {0}/{1} · Mũ trắng Enki, Intellibix, Vernect",
+"id": "Bangkit {0}/{1} · Topi Putih Enki, Intellibix, Vernect",
+"ar": "صعود {0}/{1} · إنكي وايت هات، إنتليبيكس، فيرنيكت"
+},
+"상승 {0}/{1} · 푸드나무, 삼양식품, 오리온": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Foodnamu, Samyang Food, Orion",
+"ja": "上昇{0}/{1}・フード、サムヤン食品、オリオン",
+"zh-hans": "崛起 {0}/{1} · Foodnamu、三养食品、Orion",
+"zh-hant": "崛起 {0}/{1} · Foodnamu、三養食品、Orion",
+"fr": "Montée {0}/{1} · Foodnamu, Samyang Food, Orion",
+"de": "Rise {0}/{1} · Foodnamu, Samyang Food, Orion",
+"vi": "Rise {0}/{1} · Foodnamu, Samyang Food, Orion",
+"id": "Bangkit {0}/{1} · Foodnamu, Makanan Samyang, Orion",
+"ar": "الارتفاع {0}/{1} · فودنامو، ساميانج فود، أوريون"
+},
+"유비벨록스": {
+"_mt": 1,
+"en": "Ubivelox",
+"ja": "ユビベロックス",
+"zh-hans": "优比维乐",
+"zh-hant": "優比維樂",
+"fr": "Ubivélox",
+"de": "Ubivelox",
+"vi": "Ubivelox",
+"id": "Ubivelox",
+"ar": "يوبيفيلوكس"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
