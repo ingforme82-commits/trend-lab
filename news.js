@@ -831,7 +831,7 @@
     const kospi = [...new Map([...treasuryKospiHistory, ...(window.trlUst?.kospi_10y || [])].map((r) => [r[0], r])).values()]
       .filter(([d, v]) => /^\d{4}-\d{2}-\d{2}$/.test(d) && v > 0 && d >= (startEquity ? startEquity[0] : rows[0][0]) && d <= rows.at(-1)[0])
       .sort((a, b) => a[0].localeCompare(b[0]));
-    if (startEquity && kospi.length) equitySeries.push({name: "코스피", color: "#6d4bb3", points: kospi.map(([d, v]) => [d, v / kospi[0][1] * 100])});
+    if (startEquity && kospi.length) equitySeries.push({name: "코스피", color: "#6d4bb3", width: 0.9, points: kospi.map(([d, v]) => [d, v / kospi[0][1] * 100])});
     const equityTop = Math.max(100, ...equitySeries.flatMap((line) => line.points.map(([, v]) => v)));
     const equityTick = Math.max(25, Math.ceil(equityTop / 400) * 25);
     const equityMax = Math.ceil(equityTop / equityTick) * equityTick;
@@ -851,8 +851,8 @@
       <svg viewBox="0 0 640 184" role="img" aria-label="미국 국채 10년−2년 금리차, 나스닥 종합, S&P 500, 코스피 장기 일별 비교" style="display:block;width:100%;max-width:820px;color:var(--navy)">
         <line x1="45" x2="586" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 4"/>
         ${[...new Set([0, low, high])].map((v) => `<text x="3" y="${y(v) + 3}" fill="currentColor" font-size="10">${signed(v)}bp</text>`).join("")}
-        <polyline points="${values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" stroke="currentColor" stroke-width="1.6" fill="none"/>
-        ${equitySeries.map((line) => `<polyline points="${line.points.map(([d, v]) => `${xDate(d).toFixed(1)},${yEquity(v).toFixed(1)}`).join(" ")}" stroke="${line.color}" stroke-width="1.35" fill="none"/>`).join("")}
+        <polyline points="${values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" stroke="currentColor" stroke-width="2.1" fill="none"/>
+        ${equitySeries.map((line) => `<polyline points="${line.points.map(([d, v]) => `${xDate(d).toFixed(1)},${yEquity(v).toFixed(1)}`).join(" ")}" stroke="${line.color}" stroke-width="${line.width || 1.35}" fill="none"/>`).join("")}
         ${equitySeries.length ? [0, equityMax / 2, equityMax].map((v) => `<text x="595" y="${yEquity(v) + 3}" font-size="10" fill="currentColor">${v}</text>`).join("") : ""}
         ${markers}<circle cx="${x(last)}" cy="${y(value)}" r="3" fill="currentColor"/>
         ${years.map(([year, i]) => `<text x="${x(i)}" y="177" fill="currentColor" font-size="10" text-anchor="middle">${year}</text>`).join("")}
