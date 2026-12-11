@@ -1564,6 +1564,48 @@
       return { cells: row(cme ? [previous] : [previous,
         none("선물", "아래 가격 줄에서 확인")]), notes: "" };
     }
+    if (cc === "us" && !CH_POINTS.has(regular.code)) {
+      const now = Date.now();
+      const display = regular.display;
+      const displaySession = {"프리마켓": "pre", "애프터마켓": "post", "오버나이트": "overnight", "주간거래": "day"};
+      const board = opticalPremarketSymbols.has(regular.code) && usPremarket(now)
+        ? opticalPremarketQuote(regular.code, usExtendedBoard, now)
+        : usExtendedBoard?.rows?.find((quote) => quote.sym === regular.code);
+      const quotes = [board, regular.overnight, regular.after && {...regular.after, sess: "post"},
+        display && displaySession[display.session] && {...display, sess: displaySession[display.session], at: display.source_at}]
+        .filter((quote) => quote?.px > 0 && (quote.source_timestamp || quote.at) > 0 &&
+          (quote.source_timestamp || quote.at) <= now && ["pre", "post", "day", "overnight"].includes(quote.sess))
+        .sort((a, b) => (b.source_timestamp || b.at) - (a.source_timestamp || a.at));
+      const quote = quotes[0];
+      const quoteAt = quote?.source_timestamp || quote?.at;
+      const quoteBase = quote?.regular_close || quote?.base;
+      const nhClose = quotes.find((q) => q.regular_close > 0 && /^(NH|NH투자증권)$/.test(q.src || q.source || "") &&
+        ["post", "day"].includes(q.sess));
+      const reg = window.trlReg?.[regular.code];
+      const daily = regular.live ? rows[n - 2] : rows[n - 1];
+      const exchangeDay = reg?.at > 0 ? usTradeDay.format(reg.at).slice(5).replace("-", "/") : "";
+      const nhDay = nhClose ? usTradeDay.format(nhClose.source_timestamp || nhClose.at).slice(5).replace("-", "/") : "";
+      const confirmed = reg?.px > 0 && !reg.open && exchangeDay >= (daily?.[0] || "") &&
+        (!nhDay || exchangeDay >= nhDay);
+      const brokerClose = nhClose && nhDay >= (daily?.[0] || "");
+      const closePx = confirmed ? reg.px : brokerClose ? nhClose.regular_close : daily?.[4];
+      const day = confirmed ? exchangeDay : brokerClose ? nhDay : daily?.[0];
+      const closeSource = confirmed ? "시황 피드" : brokerClose ? "NH" : "일봉";
+      const live = quote && !regular.live && now - quoteAt < 15 * 60000 && usExtendedLive(quote, 0, now) &&
+        ({pre: "PRE", post: "AFTER", day: "OVERNIGHT", overnight: "OVERNIGHT"})[quote.sess] === usExtendedBoard?.us?.market_session;
+      const label = quote ? esc(usSess(quote)) + (live ? "" : " 마지막 체결") : "시간외";
+      const detail = quote ? [when(quoteAt) + " KST", quote.src || quote.source].filter(Boolean).map(esc).join(" · ") : "";
+      const matched = closePx > 0 && quoteBase > 0 && Math.abs(closePx - quoteBase) < 0.011 &&
+        (confirmed || brokerClose || quote.regular_close > 0);
+      const side = !quote ? none(label, "시세 확인 중")
+        : matched ? ext(label, quote.px, 0, closePx, `종가 ${chFmt("us", closePx)} 대비 · ${detail}`)
+        : cell("cx-ext", label, chFmt("us", quote.px), `${detail} · 비교 종가 확인 중`);
+      return { cells: row([
+        closePx > 0 ? cell("cx-cls", "정규장 종가", chFmt("us", closePx), `${esc(day || "")} 미국 거래일 · ${closeSource}`)
+          : none("정규장 종가", "시세 확인 중"),
+        side
+      ]), notes: "" };
+    }
     const close = regular.live ? rows[n - 2] : rows[n - 1];
     if (!close || !(close[4] > 0)) return { cells: "", notes: "" };
     if (cc === "us") {
@@ -2000,49 +2042,6 @@
   function drawChan() {
     return window.trlViewport ? window.trlViewport.update(drawChanRaw) : drawChanRaw();
   }
-  function usTrendQuotes(groups, now = Date.now()) {
-    const seen = new Set();
-    const rows = [];
-    for (const group of groups) {
-      if (group.cc !== "us" || group.index) continue;
-      for (const item of group.items) {
-        const code = item.code;
-        if (seen.has(code) || CH_HIDE.has(code) || code.startsWith("^") || code.endsWith("=F")) continue;
-        seen.add(code);
-        const daily = item.rows || [];
-        const close = daily.at(item.live ? -2 : -1);
-        const prior = daily.at(item.live ? -3 : -2);
-        const closePx = close?.[4];
-        const price = (px, base) => `${chFmt("us", px)} ${base > 0 ? pct((px / base - 1) * 100) : ""}`;
-        const board = opticalPremarketSymbols.has(code) && usPremarket(now)
-          ? opticalPremarketQuote(code, usExtendedBoard, now)
-          : usExtendedBoard?.rows?.find((quote) => quote.sym === code);
-        const display = item.display;
-        const shownSession = {"프리마켓": "pre", "애프터마켓": "post", "오버나이트": "overnight", "주간거래": "day"};
-        const extended = [board, item.overnight, item.after && {...item.after, sess: "post"},
-          display && shownSession[display.session] && {...display, sess: shownSession[display.session], at: display.source_at}]
-          .filter((quote) => quote?.px > 0 && (quote.regular_close || quote.base) > 0 &&
-            ["pre", "post", "overnight", "day"].includes(quote.sess) &&
-            (quote.source_timestamp || quote.at) > 0 && (quote.source_timestamp || quote.at) <= now)
-          .sort((a, b) => (b.source_timestamp || b.at) - (a.source_timestamp || a.at))[0];
-        const closeText = closePx > 0 ? `${price(closePx, prior?.[4])}<small>${esc(close[0])} 미국 거래일</small>` : "—";
-        const regularText = item.live && !item.stale && item.px > 0 && item.source_at > 0
-          ? `<small>정규장 현재 ${price(item.px, closePx)} · ${hm(item.source_at)} KST</small>` : "";
-        const extAt = extended?.source_timestamp || extended?.at;
-        const base = extended?.regular_close || extended?.base;
-        const active = !item.live && extended && now - extAt < 15 * 60000 &&
-          ({pre: "PRE", post: "AFTER", overnight: "OVERNIGHT", day: "OVERNIGHT"})[extended.sess] === usExtendedBoard?.us?.market_session &&
-          usExtendedLive(extended, 0, now);
-        const extText = extended
-          ? `${price(extended.px, base)}<small>${esc(usSess(extended))}${active ? "" : " 마지막"} · ${kstDay(extAt).slice(5)} ${hm(extAt)} KST</small><small>기준 ${chFmt("us", base)}${extended.src || extended.source ? " · " + esc(extended.src || extended.source) : ""}</small>`
-          : "—";
-        rows.push(`<tr><th scope="row">${esc(code)}</th><td>${closeText}${regularText}</td><td>${extText}</td></tr>`);
-      }
-    }
-    return rows.length ? `<section class="ch-global-flow"><h3 class="ch-global-title">미국 정규장·시간외 시세</h3>
-      <div class="fl-scroll"><table class="fl-t"><thead><tr><th scope="col">종목</th><th scope="col">정규장 종가</th><th scope="col">시간외 · 정규장 종가 대비</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></section>` : "";
-  }
-
   function drawChanRaw() {                                       // 11/17 운영자: 표 대신 채널 그래프를 항상 펼쳐서(1분마다 갱신)
     const box = q("#chan"), c = window.trlChan; if (!box) return;
     const asiaGroups = worldQuotes().filter((row) => {
@@ -2062,7 +2061,7 @@
     const rtOn = Object.values(CH_RT).some((k) => { const r = ((window.trlRt || {}).q || {})[k]; return r && Date.now() - r.at < 15000; });
     const at = Math.max(c?.at || 0, ...asiaGroups.map((g) => g.items[0].source_at || 0));
     q("#chanStamp").textContent = `${hm(at)} KST${live ? " · 진행 중인 봉 포함" : ""}${rtOn ? " · 일부 실시간 체결" : ""}`;
-    let html = usTrendQuotes(allGroups), lastC = null;
+    let html = "", lastC = null;
     // Cross-country sector comparison stays separate from local-currency price charts.
     const globalByCode = new Map();
     allGroups.forEach((g) => (g.items || []).forEach((regular) => {
