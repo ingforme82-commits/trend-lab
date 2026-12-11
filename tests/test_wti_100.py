@@ -7,20 +7,20 @@ from moves import level_cross
 
 
 class Wti100Test(unittest.TestCase):
-    """WTI 관전 기준선 하향 이탈(11/12 운영자: 100달러 → 85달러)."""
+    """WTI 관전 기준선 하향 이탈(11/12 100→85, 12/11 운영자: 85→80달러)."""
     def test_small_immediate_cross_from_exactly_level(self):
-        events = level_cross("WTI", "WTI", "pct", [(0, 85), (60000, 84.99)])
+        events = level_cross("WTI", "WTI", "pct", [(0, 80), (60000, 79.99)])
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0]["start"], 60000)
-        self.assertEqual(events[0]["level"], 85)
+        self.assertEqual(events[0]["level"], 80)
 
     def test_staying_below_does_not_repeat(self):
-        events = level_cross("WTI", "WTI", "pct", [(0, 85.01), (60000, 84.99), (120000, 84.98)])
+        events = level_cross("WTI", "WTI", "pct", [(0, 80.01), (60000, 79.99), (120000, 79.98)])
         self.assertEqual(len(events), 1)
 
     def test_touch_is_not_break(self):
-        self.assertEqual(level_cross("WTI", "WTI", "pct", [(0, 85.01), (60000, 85)]), [])
+        self.assertEqual(level_cross("WTI", "WTI", "pct", [(0, 80.01), (60000, 80)]), [])
 
     def test_recross_is_new_event(self):
-        rows = [(0, 85), (60000, 84.99), (120000, 85), (180000, 84.98)]
+        rows = [(0, 80), (60000, 79.99), (120000, 80), (180000, 79.98)]
         self.assertEqual(len(level_cross("WTI", "WTI", "pct", rows)), 2)

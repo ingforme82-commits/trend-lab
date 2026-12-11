@@ -1033,6 +1033,21 @@ def _save(p: Path, d: dict) -> None:
         pass
 
 
+# 12/11 운영자 "지수 선물 양봉인데 마이너스": 일봉 캐시를 한국 날짜로 하루 한 번 받으면 00시(동부 10시) 진행 중이던
+# 전날 봉이 그대로 굳어 '전일 기준가'가 됐다(ES 12/10 실제 7,053 → 화면 7,253). 캐시 날짜를 그 시장 날짜로 —
+# CME 선물은 세션 날짜(동부 18시 = 정산 뒤 넘어감), 미국·유럽 등은 현지 날짜 — 로 바꿔 전날 봉이 끝난 뒤 다시 받게 한다.
+CACHE_ZONES = {"us": "America/New_York", "vix": "America/New_York", "eu": "Europe/Berlin", "tw": "Asia/Taipei",
+               "cn": "Asia/Shanghai", "crypto": "UTC"}
+
+
+def daily_cache_day(cc: str, code: str, now: datetime) -> str:
+    """일봉 캐시를 다시 받을 기준 날짜(그 시장의 날짜)."""
+    if cc == "us" and code.endswith("=F"):
+        return "fut:" + (now.astimezone(NY_TZ) + timedelta(hours=FUT_SHIFT_H)).strftime("%Y-%m-%d")
+    zone = CACHE_ZONES.get(cc)
+    return now.astimezone(ZoneInfo(zone)).strftime("%Y-%m-%d") if zone else now.strftime("%Y-%m-%d")
+
+
 def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
     """(일봉 + 오늘 봉, 오늘 봉이 진행 중인가)."""
     if cc == "kr_index":
@@ -1041,6 +1056,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
         INDEX_META[code] = meta
         return rows, live
     today = now.strftime("%Y-%m-%d")
+    cache_day = daily_cache_day(cc, code, now)
     dc = _load(DAILY)
     e = dc.get(code) or {}
     refresh_split = code == "SNDK" and e.get("schema") != "sndk-split-20261120"
@@ -1050,7 +1066,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
     refresh_odd = yahoo_daily and "odd" not in e                # 11/30 2차: 비정상 봉 표시가 없는 캐시는 한 번 다시 받음
     fut = cc == "us" and code.endswith("=F")
     refresh_fut = fut and e.get("schema") != "fut-session-20261207"   # 12/7: 세션 날짜 기준으로 한 번 다시 받음
-    if refresh_fut or refresh_split or refresh_jp or refresh_odd or e.get("day") != today or not e.get("rows"):  # 원본 일봉은 하루 한 번
+    if refresh_fut or refresh_split or refresh_jp or refresh_odd or e.get("day") != cache_day or not e.get("rows"):  # 원본 일봉은 (그 시장 날짜로) 하루 한 번
         rows, odd = [], []
         try:
             if cc == "kr":
@@ -1086,7 +1102,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
         if not rows and cc != "jp":
             rows = e.get("rows") or []
         if rows:
-            dc[code] = {"day": today, "rows": rows[-90:]}
+            dc[code] = {"day": cache_day, "rows": rows[-90:]}
             if yahoo_daily:
                 dc[code]["odd"] = odd if fetched else list(e.get("odd") or [])
             if code == "SNDK":

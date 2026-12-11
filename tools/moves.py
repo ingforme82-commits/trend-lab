@@ -127,23 +127,26 @@ LEVEL_BUF = 0.1         # % — 기준선을 이만큼 넘어야 돌파로 인�
 LEVEL_GAP = 60          # 분 — 같은 가격대를 이 시간 안에 다시 넘으면 가장 최근 돌파만 남긴다
 
 
+WTI_LEVEL = 80   # WTI 관전 기준선(12/11 운영자: 85 → 80달러)
+
+
 def level_cross(code: str, name: str, unit: str, rows: list[tuple[int, float]], hold: int = LEVEL_HOLD) -> list[dict]:
     """주요 가격대(LEVEL_STEP 배수) 돌파: 기준선을 넘은 뒤 hold분 동안 다시 돌아오지 않으면 기록."""
     step = LEVEL_STEP.get(code)
     if not step:
         return []
-    # WTI 85달러 하향 이탈은 변동률·유지 시간과 무관하게 관측 즉시 기록한다.
+    # WTI 기준선(WTI_LEVEL) 하향 이탈은 변동률·유지 시간과 무관하게 관측 즉시 기록한다.
     out = []
     if code == "WTI":
         for (_, a), (t, b) in zip(rows, rows[1:]):
-            if a >= 85 > b:
-                out.append({"asset": code, "name": name, "unit": unit, "kind": "level", "level": 85,
+            if a >= WTI_LEVEL > b:
+                out.append({"asset": code, "name": name, "unit": unit, "kind": "level", "level": WTI_LEVEL,
                             "start": t, "end": t, "from": a, "to": b,
                             "move": round(_chg(a, b, unit), 2), "ratio": 0.0})
     i = 1
     while i < len(rows) - hold:
         a, b = rows[i - 1][1], rows[i][1]
-        if code == "WTI" and a >= 85 > b:
+        if code == "WTI" and a >= WTI_LEVEL > b:
             i += 1
             continue
         lo, hi = min(a, b), max(a, b)
@@ -443,7 +446,7 @@ def analyze(items: list[dict], *, sources: dict | None = None) -> tuple[list[dic
     for a in ASSETS:
         rows = data[a[0]]
         moves += merge_moves(detect(a, rows) + cumulative_moves(a, rows))
-        moves += level_cross(a[0], a[1], a[4], data[a[0]])   # 주요 가격대 돌파(예: WTI $85)
+        moves += level_cross(a[0], a[1], a[4], data[a[0]])   # 주요 가격대 돌파(예: WTI 기준선)
     fresh = int(datetime.now(timezone.utc).timestamp() * 1000) - 24 * 3600_000
     moves = [m for m in drop_k200_dup(moves) if m["asset"] not in LAST_SESSION or m["end"] >= fresh]     # 직전 거래일 시계열(VIX 휴장)로 만든 지난 변곡점 제외
     moves.sort(key=lambda m: -m["start"])
@@ -525,7 +528,7 @@ def analyze(items: list[dict], *, sources: dict | None = None) -> tuple[list[dic
         for it in picked:
             it["pivot"] = True
             unit = "bp" if m["unit"] == "bp" else "%"
-            tag = ("WTI $85 하향 이탈" if m["asset"] == "WTI" and m.get("level") == 85 and m["to"] < 85
+            tag = (f'WTI ${m["level"]:g} 하향 이탈' if m["asset"] == "WTI" and m.get("kind") == "level" and m.get("level") and m["to"] < m["level"]
                    else f'{m["name"]} {"+" if m["move"] > 0 else ""}{m["move"]}{unit}')
             it.setdefault("pv", [])
             if tag not in it["pv"]:
