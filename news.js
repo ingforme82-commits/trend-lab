@@ -1724,13 +1724,18 @@
         state = px > threshold ? (above ? "상회" : "상향 돌파") : px === threshold ? "접촉" : above ? "이탈" : "하회";
         parts.push("정규장 5일선 " + chFmt(units,(threshold*4+px)/5) + " " + state + (reg.live ? " 중" : ""));
       }
-      const gap = r[1]-pc;
-      if (pc > 0 && r[1] > 0 && px > 0 && gap) {
-        const retrace = (r[1]-px)/gap;
-        const touched = gap > 0 ? r[3] > 0 && r[3] <= pc : r[2] >= pc;
-        parts.push((gap > 0 ? "갭상승 +" : "갭하락 ") + (100*gap/pc).toFixed(2) + "% · " +
-          (retrace >= 1 ? "갭 메움" : (touched ? "갭 메운 뒤 " : "") + (retrace > 0 ? "되돌림 " + Math.floor(100*retrace) + "%" : retrace < 0 ? "갭 확대" : "시가 수준")));
-      }
+      const addGap = (bar, basis) => {
+        const r = bar;
+        const gap = r[1]-pc;
+        if (pc > 0 && r[1] > 0 && px > 0 && gap) {
+          const retrace = (r[1]-px)/gap;
+          const touched = gap > 0 ? r[3] > 0 && r[3] <= pc : r[2] >= pc;
+          parts.push(basis + (gap > 0 ? "갭상승 +" : "갭하락 ") + (100*gap/pc).toFixed(2) + "% · " +
+            (retrace >= 1 ? "갭 메움" : (touched ? "갭 메운 뒤 " : "") + (retrace > 0 ? "되돌림 " + Math.floor(100*retrace) + "%" : retrace < 0 ? "갭 확대" : "시가 수준")));
+        }
+      };
+      addGap(r,"정규장 ");
+      if (d?.[0] === day && d[1] > 0 && d[1] !== r[1] && (reg.live || it.session === "정규장")) addGap(d,"통합 ");
     }
     return {high,label,state,day,html:'<p class="fine" style="margin:3px 0;word-break:keep-all">'+parts.join(' · ')+'</p>'};
   }
