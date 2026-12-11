@@ -12,17 +12,17 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
-"코스피 {0} (-{1}%) · 코스닥 {2} (-{3}%) · 삼성전자 -{4}% · SK하이닉스 -{5}% · 미국 정규장 마감 S&P{6} -{7}% · 나스닥{8} -{9}% · SOXL 주간거래(증권사) ${10} (-{11}% · {12} 한국 시간 조회) · KORU 주간거래(증권사) ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (-{17}%) · 브렌트 ${18} (-{19}%) · 속보 CPI 발표도 못 잠재운 美긴축 우려·AI 업계 자금난…코스피에 직격탄 · 아시아경제": {
-"ar": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} -{7}% · NASDAQ{8} -{9}% · تداول SOXL الأسبوعي (شركة وساطة مالية) ${10} (-{11}% · {12} الاستعلام بالتوقيت الكوري) · تداول KORU الأسبوعي (الأوراق المالية) الشركة) ${13} (-{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (-{17}%) · برنت ${18} (-{19}%) · أخبار عاجلة مخاوف بشأن التقشف الأمريكي، حتى إعلان مؤشر أسعار المستهلك لا يمكن أن يهدأ، والصعوبات المالية في صناعة الذكاء الاصطناعي... ضربة مباشرة لـ KOSPI · الاقتصاد الآسيوي",
-"de": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · regulärer Handelsschluss in den USA S&P{6} -{7}% · NASDAQ{8} -{9}% · wöchentlicher SOXL-Handel (Maklerunternehmen) ${10} (-{11}% · {12} koreanische Zeitabfrage) · wöchentlicher KORU-Handel (Wertpapierunternehmen) {13} $ (-{14} % · {15} Koreanische Zeit anzeigen) · WTI $ {16} (-{17} %) · Brent $ {18} (-{19} %) · Aktuelle Nachrichten Besorgnis über Sparmaßnahmen in den USA, die selbst die CPI-Ankündigung nicht beruhigen konnte, finanzielle Schwierigkeiten der KI-Branche … Direkter Schlag für KOSPI · Asiatische Wirtschaft",
-"en": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · US regular trading close S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL weekly trading (brokerage company) ${10} (-{11}% · {12} Korean time inquiry) · KORU weekly trading (securities company) ${13} (-{14}% · {15} View Korean time) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking news Concerns about US austerity that even the CPI announcement could not calm, AI industry financial difficulties… Direct hit to KOSPI · Asian economy",
-"fr": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Clôture régulière aux États-Unis S&P{6} -{7}% · NASDAQ{8} -{9}% · Négociation hebdomadaire SOXL (société de courtage) {10} $ (-{11}% · {12} enquête horaire coréenne) · Négociation hebdomadaire KORU (société de valeurs mobilières) {13} $ (-{14}% · {15} Afficher l'heure coréenne) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Dernières nouvelles Inquiétudes concernant l'austérité américaine que même l'annonce de l'IPC n'a pas pu apaiser, difficultés financières de l'industrie de l'IA… Coup direct sur le KOSPI · Économie asiatique",
-"id": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Penutupan perdagangan reguler AS S&P{6} -{7}% · NASDAQ{8} -{9}% · Perdagangan mingguan SOXL (perusahaan pialang) ${10} (-{11}% · {12} penyelidikan waktu Korea) · Perdagangan mingguan KORU (perusahaan sekuritas) ${13} (-{14}% · {15} Lihat waktu Korea) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Berita terkini Kekhawatiran tentang penghematan AS yang bahkan pengumuman CPI tidak dapat menenangkan, kesulitan keuangan industri AI… Pukulan langsung ke KOSPI · Ekonomi Asia",
-"vi": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} -{7}% · NASDAQ{8} -{9}% · Giao dịch hàng tuần SOXL (công ty môi giới) ${10} (-{11}% · {12} yêu cầu theo giờ Hàn Quốc) · Giao dịch hàng tuần KORU (công ty chứng khoán) ${13} (-{14}% · {15} Xem giờ Hàn Quốc) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Tin nóng Lo ngại về chính sách thắt lưng buộc bụng của Mỹ đến mức ngay cả thông báo CPI cũng không thể nguôi ngoai, khó khăn tài chính của ngành AI... Ảnh hưởng trực tiếp đến KOSPI · Nền kinh tế châu Á",
-"zh-hans": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · 三星电子 -{4}% · SK Hynix -{5}% · 美国常规交易收盘 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL 每周交易 (经纪公司) ${10} (-{11}% · {12} 韩国时间查询) · KORU 每周交易(证券公司) ${13} (-{14}% · {15}查看韩国时间) · WTI ${16} (-{17}%) · 布伦特原油 ${18} (-{19}%) · 突发新闻 美国紧缩政策连CPI公布都无法平息的担忧，AI行业陷入困境……直接打击KOSPI · 亚洲经济",
-"zh-hant": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · 三星電子 -{4}% · SK Hynix -{5}% · 美國常規交易收盤 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL 每週交易 (經紀公司) ${10} (-{11}% · {12} 韓國時間查詢) · KORU 每週交易(證券公司) ${13} (-{14}% · {15}檢視韓國時間) · WTI ${16} (-{17}%) · 布倫特原油 ${18} (-{19}%) · 突發新聞 美國緊縮政策連CPI公佈都無法平息的擔憂，AI行業陷入困境……直接打擊KOSPI · 亞洲經濟"
+"{0} KST · {1}분 지연": {
+"de": "{0} KST · {1} Minuten Verzögerung",
+"en": "{0} KST · {1} minute delay",
+"fr": "{0} KST · {1} minute de retard",
+"id": "{0} KST · penundaan {1} menit",
+"ja": "{0} KST・{1}分遅延",
+"vi": "{0} KST · {1} phút trễ",
+"zh-hans": "{0} KST · {1} 分钟延迟",
+"zh-hant": "{0} KST · {1} 分鐘延遲"
 },
-"📐 장중(정규장) {0}일선 상향 관측 — TIGER {1}선물인버스{2}X {3}원이 {4}일선 {5}원 위로 (어제 {6}원은 {7}일선 아래) · 채널 상단선": {
-"ja": "📐 チャンジュン(正規長) {0}一線上向き観測 - TIGER {1}ギフトインバース{2}X {3}ウォンが{4}一線{5}ウォン上（昨日{6}ウォンは{7}一線下）・チャンネル上段線"
+"📐 장중 {0}일선 상향 관측 — NEXT FUNDS 닛케이 더블인버스 {1}X {2}엔이 {3}일선 {4}엔 위로 (어제 {5}엔은 {6}일선 아래) · 채널 상단선 {7}엔까지 +{8}%": {
+"ja": "📐 張中{0}一線上向き観測 — NEXT FUNDS 日経ダブルインバース{1}X{2}円が{3}一線{4}円上へ(昨日{5}円は{6}一線下)・チャンネル上段線{7}円まで+{8}%"
 }
 }
