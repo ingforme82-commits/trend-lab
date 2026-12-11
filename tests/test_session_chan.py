@@ -290,3 +290,27 @@ class RegularCloseChangeTests(unittest.TestCase):
         self.assertEqual(q["NQ=F"]["source_at"], 99)
         self.assertEqual(q["ES=F"]["source_at"], 0)   # NH 없으면 야후 그대로
         self.assertTrue(any("ES=F" in e for e in err))
+
+
+class UsRegularCandleTests(unittest.TestCase):
+    """12/11 운영자: KORU 12/9 — NH(정규장 일봉)는 양봉, trlab 은 확장세션 봉이라 윗꼬리·음봉으로 달랐다."""
+    def q(self, session, ohlc):
+        at = int(datetime(2026, 11, 18, 11, 0, tzinfo=s.NY).timestamp() * 1000)
+        return {"day": "2026-11-18", "ohlc": ohlc, "country": "us", "source_at": at, "checked_at": at,
+                "source": "fixture", "session": session, "provider_open": True, "time_kind": "1분봉 시작",
+                "max_age_seconds": 180, "scope": "미국 확장세션", "history_note": "",
+                "history": [{"day": "2026-11-17", "ohlc": [140, 175, 139, 150]}]}
+
+    def test_us_past_bar_stays_regular(self):
+        regular = rows() + [["11/17", 145, 158, 144, 157]]
+        now = datetime(2026, 11, 18, 11, 0, tzinfo=s.NY)
+        view = s.display(regular, self.q("프리마켓", [156, 160, 155, 159]), A, {}, now=now, channel=chan.channel, candle=chan.candle, state=chan.state)
+        self.assertEqual(view["rows"][-2], ["11/17", 145, 158, 144, 157])
+        self.assertEqual(view["integrated_history_days"], 0)
+        self.assertEqual(view["rows"][-1], ["11/18", 156, 160, 155, 159])
+
+    def test_us_regular_session_today_uses_regular_open(self):
+        regular = rows() + [["11/17", 145, 158, 144, 157], ["11/18", 158, 161, 157, 159]]
+        now = datetime(2026, 11, 18, 11, 0, tzinfo=s.NY)
+        view = s.display(regular, self.q("정규장", [152, 162, 151, 160]), A, {}, now=now, channel=chan.channel, candle=chan.candle, state=chan.state)
+        self.assertEqual(view["rows"][-1], ["11/18", 158, 161, 157, 160])

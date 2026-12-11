@@ -182,7 +182,7 @@ def parse_us(result, now):
     return {"day": day.isoformat(), "ohlc": values, "source_at": int(last[0] * 1000),
             "checked_at": int(now.timestamp() * 1000), "source": "Yahoo 확장세션 1분봉",
             "session": last_session, "provider_open": is_open, "time_kind": "1분봉 시작",
-            "max_age_seconds": MAX_AGE["us"], "history_note": "과거는 정규장 일봉 · 오늘은 프리+정규+애프터",
+            "max_age_seconds": MAX_AGE["us"], "history_note": "과거는 정규장 일봉 · 오늘은 프리·애프터면 확장세션, 정규장이면 정규장 봉",
             "scope": "미국 확장세션", "country": "us", "active_session": active, "history": history}
 
 
@@ -364,17 +364,24 @@ def display(rows, quote, anchors, rules, *, now, channel, candle, state):
     if target < recent or target > local_day:
         return None
     merged = deepcopy(rows)
-    # 확보한 통합/확장 봉은 과거 날짜도 유지한다. 미수집 구간을 가짜 통합봉으로 만들지 않는다.
+    us = quote["country"] != "kr"
+    # 확보한 통합 봉(국내 KRX+NXT)은 과거 날짜도 유지한다. 미수집 구간을 가짜 통합봉으로 만들지 않는다.
+    # 12/11 운영자 "NH는 12/9 KORU 양봉인데 trlab은 윗꼬리" — 미국은 과거 날짜를 확장세션 봉(프리 시가·애프터 종가·시간외 고저)으로
+    #   바꾸면 NH·거래소 일봉과 봉 모양·고가(12/3 9.28 vs 정규장 8.96)가 달라진다 → 미국 과거 봉은 정규장 일봉 그대로 둔다.
     history = {entry["day"]: ohlc(entry.get("ohlc")) for entry in quote.get("history") or []
                if isinstance(entry, dict) and isinstance(entry.get("day"), str)}
     for row in merged:
         year = local_day.year - (1 if row[0] > local_day.strftime("%m/%d") else 0)
         day_key = f"{year}/{row[0]}".replace("/", "-")
-        if history.get(day_key) and day_key < quote["day"]:
+        if not us and history.get(day_key) and day_key < quote["day"]:
             hv = split_fit(history[day_key], row[4])
             if hv:
                 row[1:5] = hv
     bar = [md] + values
+    # 미국 정규장 중에는 오늘 봉도 정규장 시가·고가·저가(일봉) + 현재가로 — 프리 첫 체결을 시가로 쓰면 '양봉 진행 중'이 NH와 엇갈린다.
+    if us and quote["session"] == "정규장" and rows[-1][0] == md and all(number(v) for v in rows[-1][1:4]):
+        px0 = values[3]
+        bar = [md, rows[-1][1], max(rows[-1][2], px0), min(rows[-1][3], px0), px0]
     if merged[-1][0] == md:
         merged[-1] = bar
     else:
@@ -407,7 +414,7 @@ def display(rows, quote, anchors, rules, *, now, channel, candle, state):
     st = state(ch, px, True)  # never confirm a regular-close breakout from extended prices
     if quote["session"] != "정규장" or not live:
         st = st.replace("(장중)", "(세션 참고)")
-    return {**ch, "rows": merged, "reg_closes": reg_closes, "ma5_basis": "정규장 종가 4일 + 현재가", "integrated_history_days": len([v for v in history.values() if v]), "day": md, "px": px, "chg": round((px / prev - 1) * 100, 2),
+    return {**ch, "rows": merged, "reg_closes": reg_closes, "ma5_basis": "정규장 종가 4일 + 현재가", "integrated_history_days": 0 if us else len([v for v in history.values() if v]), "day": md, "px": px, "chg": round((px / prev - 1) * 100, 2),
             "ma5": ch["ma5"], "above_ma5": px > ch["ma5"],
             "base": prev, "base_day": base_row[0], "change": round(px - prev, 4),
             "change_basis": "전일 정산가" if fut24 else "전일 정규장 종가" if regular_session else "정규장 종가",
