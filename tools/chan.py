@@ -1279,7 +1279,7 @@ def build(now: datetime | None = None) -> dict:
     ERRS.clear()
     INDEX_META.clear()
     c = json.loads(CONF.read_text(encoding="utf-8"))
-    from session_chan import collect as collect_sessions, display as display_session, closed_nxt_quote
+    from session_chan import collect as collect_sessions, display as display_session, closed_nxt_quote, ohlc as session_ohlc
     session_cache_path = keystore.state_dir() / "chan_sessions.json"
     session_quotes, session_errors = collect_sessions(c["groups"], now, session_cache_path)
     session_cache = _load(session_cache_path)
@@ -1437,6 +1437,12 @@ def build(now: datetime | None = None) -> dict:
                              **nxt_view([r[:4] + [v] for r, v in zip(rows, kb["u"])] if kb else rows, ch, nq["px"], now.strftime("%m/%d"))}
             if g["cc"] in ("kr", "us"):
                 sq = session_quotes.get(code)
+                # Keep the combined high even when the after-hours quote is secondary.
+                if not code.endswith("=F"):
+                    day_key = _iso(rows[-1][0], now)
+                    combined = session_ohlc((session_archive.get(code) or {}).get(day_key))
+                    if combined:
+                        it["session_high"] = {"day": rows[-1][0], "high": combined[1]}
                 nq = nxq.get(code) if g["cc"] == "kr" else None
                 if g["cc"] == "kr" and nq and nq.get("session") == "애프터" and nq.get("day") == _iso(rows[-1][0], now):
                     archived = (session_archive.get(code) or {}).get(nq["day"])
