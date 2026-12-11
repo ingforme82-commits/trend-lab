@@ -1209,6 +1209,8 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
 
 
 # 11/30 운영자: 지수(상해종합·항셍·VIX)는 통화가 아니라 포인트로 표시하고 가격제한폭을 따지지 않는다.
+# 12/6 CIO: 채널을 억지로 긋지 않고 전고점·전저점 수평선으로 보는 종목 — 기준점 자동 대체(12/12)도 하지 않는다
+NO_CHANNEL = {"^VIX", "NVDQ", "SOXS", "SKDD", "8046.TW", "6976.T", "530107"}
 POINT_CODES = {"000001.SS", "^HSI", "^VIX", "^SOX", "^GSPC", "^IXIC", "^GDAXI", "^FCHI", "^STOXX50E"}   # ^SOX: 12/1 표시용 반도체 지수(코드명 SOX 아님 — long_core SOXL chan ["SOX",…] 이 켜지지 않게)
 
 
@@ -1370,6 +1372,13 @@ def build(now: datetime | None = None) -> dict:
             index_stale = g["cc"] == "kr_index" and INDEX_META.get(code, {}).get("stale")
             provisional = index_stale and rows[-1][0] == observed_at.strftime("%m/%d")
             ch = channel(rows, anc, rules, last_closed=not (live or provisional))
+            if not ch and code in (c.get("anchors_by_code") or {}) and code not in NO_CHANNEL:
+                # 12/12 운영자 "S&P500 안 보임": 고정 기준점 날짜(10/08 등)가 45봉 창 밖으로 밀리면 채널이 안 그려져 카드가 통째로 빠졌다
+                # → 그 종목 자체 일봉에서 기준점을 다시 고른다(12/7 CTO 방침 '자체 일봉 best_anchors'와 같은 방식). 고정값은 그대로 두고 기록만 남긴다.
+                alt = best_anchors(rows, rules)
+                ch = channel(rows, alt, rules, last_closed=not (live or provisional)) if alt else None
+                if ch:
+                    ERRS.append(f"{code} 고정 기준점이 일봉 범위 밖 → 자체 일봉 기준점 사용")
             if not ch:
                 ERRS.append(f"{code} 채널 기준점 없음")
                 if code in monitor_codes:
