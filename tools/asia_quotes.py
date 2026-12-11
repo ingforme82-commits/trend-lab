@@ -271,4 +271,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        try:
+            from kr_credit import publish as publish_kr_credit
+            publish_kr_credit()
+        except Exception as err:
+            print(f"Korean credit statistics: {err}")

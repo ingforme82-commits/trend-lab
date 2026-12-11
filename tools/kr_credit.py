@@ -1,5 +1,6 @@
 """Daily Korean credit balances and unpaid-trade liquidations."""
 
+import base64
 import json
 import re
 import subprocess
@@ -109,3 +110,28 @@ def collect():
             snapshot = fresh
     write_private(path, json.dumps({"checked": now.timestamp(), "snapshot": snapshot}))
     return snapshot
+
+
+def publish():
+    from nh_quotes import REPO, gh
+
+    snapshot = collect()
+    if not snapshot:
+        return
+    endpoint = f"repos/{REPO}/contents/kr-credit.json"
+    try:
+        current = gh([endpoint + "?ref=quotes"])
+    except RuntimeError:
+        current = {}
+    if current:
+        previous = json.loads(base64.b64decode(current["content"]))
+        if previous == snapshot or any(
+            previous.get(key, {}).get("date", "") > snapshot[key]["date"]
+            for key in ("credit", "unpaid", "forced")
+        ):
+            return
+    payload = {"branch": "quotes", "message": "Update Korean credit and unpaid-trade statistics",
+               "content": base64.b64encode(json.dumps(snapshot).encode()).decode()}
+    if current:
+        payload["sha"] = current["sha"]
+    gh(["--method", "PUT", endpoint], payload)

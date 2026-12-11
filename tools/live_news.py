@@ -846,11 +846,6 @@ def build() -> dict:
                        + (f"\n같은 시각 뉴스: {nw[:120]}" if nw else ""))
     except Exception as e:  # noqa: BLE001
         log(f"변곡점 감지 건너뜀: {type(e).__name__}: {e}")
-    try:
-        from kr_credit import collect as collect_kr_credit
-        out["kr_credit"] = collect_kr_credit()
-    except Exception as e:  # noqa: BLE001
-        log(f"국내 신용·미수 건너뜀: {type(e).__name__}: {e}")
     try:                                                  # 해외 지수·화제 종목·많이 나온 종목
         from market_extra import dow, kr_now, reg_quotes, trending, us10y, ust, world_and_spot
         out["world"], out["spot"] = world_and_spot()

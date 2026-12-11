@@ -283,7 +283,6 @@
       usExtendedBoard = board;
       const visible = publicNews(j);
       news = visible.items.sort((a, b) => b.ts - a.ts); moves = visible.moves; series = j.series || {};
-      renderMarketCredit(j.kr_credit);
       tgsum = { topics: visible.topics }; window.trlAuto = publicAutoIssues(j.auto_issues || []); world = j.world || []; spot = j.spot || []; trend = j.trending || []; sectors = j.sectors || []; brief = j.brief || null;
 
       window.trlRtUrl = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(j.rt_url || "") ? j.rt_url : null; window.trlDow = j.dow || {}; window.trlTnx = j.us10y || {}; window.trlUst = j.ust || {}; window.trlKr = j.kr || {}; window.trlReg = j.reg || {}; momentum = j.momentum || null; flows = j.flows || null; s7 = normalizeS7(j); leaders = j.leaders || null; watch = j.watch || null; lev = j.lev || null; window.trlBrief = brief || {}; window.trlFlows = flows || {}; window.trlS7 = s7 || {}; window.trlLev = lev || {}; window.trlUpdated = j.updated || Date.now(); if (typeof window.loadTicks === "function" && !window.__tickRefreshed) { window.__tickRefreshed = true; window.loadTicks(); } if (typeof window.loadBand === "function" && !window.__pinNotice) window.loadBand(); window.trlSectors = sectors; window.trlWorld = world; window.trlSpot = spot; window.trlTrend = trend; window.trlNotesReady = true; window.trlChan = j.chan || null;
@@ -655,6 +654,19 @@
     ["^STOXX50E", ["유럽", "유로스톡스 50"]],
   ]);
   let asiaQuotes = [];
+  async function loadMarketCredit() {
+    try {
+      const url = "https://raw.githubusercontent.com/ingforme82-commits/trend-lab/quotes/kr-credit.json";
+      const response = await fetch(url + "?t=" + Math.floor(Date.now() / 60000), {
+        cache: "no-store", signal: AbortSignal.timeout(8000)
+      });
+      if (response.ok) {
+        renderMarketCredit(await response.json());
+        return;
+      }
+    } catch { /* Keep a previously rendered snapshot. */ }
+    if (!document.querySelector("#marketCreditData table")) renderMarketCredit(null);
+  }
   async function loadAsiaQuotes() {
     try {
       const url = "https://raw.githubusercontent.com/ingforme82-commits/trend-lab/quotes/asia-quotes.json";
@@ -2717,6 +2729,8 @@
   })();
   loadAsiaQuotes();
   setInterval(loadAsiaQuotes, 60000);
+  loadMarketCredit();
+  setInterval(loadMarketCredit, 60000);
   setInterval(loadNotes, 600000);
   setInterval(async () => { await loadHeadline(); drawHeroLive(); }, 300000);   // 주요 이슈 5분마다
 })();
