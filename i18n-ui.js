@@ -20627,6 +20627,42 @@ window.TRL_UI = {
 "vi": "Tesla ·",
 "id": "tesla·",
 "ar": "تسلا·"
+},
+"\"메모리 반도체 업체들의 PER은 그런 일이 일어날 것임을 시사하지만, 시장은 종종 틀리곤 한다.\"": {
+"_mt": 1,
+"en": "“The PE ratios of memory semiconductor companies suggest that will happen, but the market is often wrong.”",
+"ja": "「メモリ半導体メーカーのPERはそのようなことが起こることを示唆しているが、市場はしばしば間違っている」。",
+"zh-hans": "“内存半导体公司的市盈率表明这种情况将会发生，但市场往往是错误的。”",
+"zh-hant": "“記憶體半導體公司的市盈率表明這種情況將會發生，但市場往往是錯誤的。”",
+"fr": "\"Les ratios PE des sociétés de semi-conducteurs de mémoire suggèrent que cela se produira, mais le marché se trompe souvent.\"",
+"de": "„Die KGV-Verhältnisse der Speicherhalbleiterunternehmen deuten darauf hin, dass dies passieren wird, aber der Markt irrt oft.“",
+"vi": "“Tỷ lệ PE của các công ty bán dẫn bộ nhớ cho thấy điều đó sẽ xảy ra, nhưng thị trường thường sai.”",
+"id": "“Rasio PE perusahaan semikonduktor memori menunjukkan hal itu akan terjadi, namun pasar sering kali salah.”",
+"ar": "\"إن نسب PE لشركات أشباه الموصلات ذات الذاكرة تشير إلى أن ذلك سيحدث، لكن السوق غالبًا ما يكون مخطئًا\"."
+},
+"{0} · 네이버 뉴스 · 여의도스토리 경유": {
+"_mt": 1,
+"en": "{0} · Naver News · Via Yeouido Story",
+"ja": "{0}・ネイバーニュース・汝矣島ストーリー経由",
+"zh-hans": "{0}·Naver新闻·通过汝矣岛故事",
+"zh-hant": "{0}·Naver新聞·透過汝矣島故事",
+"fr": "{0} · Actualités Naver · Histoire de Via Yeouido",
+"de": "{0} · Naver News · Via Yeouido Story",
+"vi": "{0} · Naver News · Qua câu chuyện Yeouido",
+"id": "{0} · Berita Naver · Melalui Cerita Yeouido",
+"ar": "{0} · Naver News · عبر Yeouido Story"
+},
+"⏰ 개장 전:": {
+"_mt": 1,
+"en": "⏰ Before opening:",
+"ja": "⏰ 開場前：",
+"zh-hans": "⏰ 开封前：",
+"zh-hant": "⏰ 開封前：",
+"fr": "⏰ Avant ouverture :",
+"de": "⏰ Vor dem Öffnen:",
+"vi": "⏰ Trước khi khai trương:",
+"id": "⏰ Sebelum dibuka:",
+"ar": "⏰ قبل الافتتاح:"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
