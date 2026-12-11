@@ -38,6 +38,35 @@
   const H = 24;
   const q = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function renderMarketCredit(data) {
+    const box = document.getElementById("marketCreditData");
+    if (!box) return;
+    const credit = data?.credit || {}, unpaid = data?.unpaid || {}, forced = data?.forced || {};
+    const fmt = (n, digits) => n.toLocaleString("ko-KR", { maximumFractionDigits: digits });
+    const won = (n) => !Number.isFinite(n) ? "—" : n >= 1000000
+      ? `${fmt(n / 1000000, 2)}조 원` : `${fmt(n / 100, 2)}억 원`;
+    const row = (label, value, stat, key, detail = "") => {
+      const change = stat.change?.[key];
+      const delta = Number.isFinite(change)
+        ? ` · 전 거래일 대비 ${change > 0 ? "+" : change < 0 ? "−" : ""}${won(Math.abs(change))}` : "";
+      return `<tr><th scope="row">${label}</th><td><strong>${won(value)}</strong>
+        <small class="fl-basis">${esc(stat.date || "기준일 미확인")}${delta}${detail}</small></td></tr>`;
+    };
+    if (!Number.isFinite(credit.total) && !Number.isFinite(unpaid.amount) && !Number.isFinite(forced.amount)) {
+      box.innerHTML = '<p class="fine">신용·미수 통계를 불러오지 못했습니다.</p>';
+      return;
+    }
+    const ratio = Number.isFinite(forced.ratio) ? ` · 미수금 대비 ${fmt(forced.ratio, 2)}%` : "";
+    const source = data.source === "varro" ? ' · <a href="https://varro.co.kr/funds/">바로증시 집계</a>' : "";
+    box.innerHTML = `<table class="fl-t credit-table"><tbody>
+      ${row("신용융자 잔고", credit.total, credit, "total")}
+      ${row("코스피 신용융자", credit.kospi, credit, "kospi")}
+      ${row("코스닥 신용융자", credit.kosdaq, credit, "kosdaq")}
+      ${row("위탁매매 미수금", unpaid.amount, unpaid, "amount")}
+      ${row("미수금 반대매매", forced.amount, forced, "amount", ratio)}
+    </tbody></table><p class="fine"><a href="https://freesis.kofia.or.kr/">금융투자협회 종합통계</a>${source} · 일별 공표</p>`;
+  }
   const kst = (ms) => new Date(ms + (new Date().getTimezoneOffset() + 540) * 60000);
   const marketLocale = document.documentElement.dataset.marketLocale || "ko-KR";
   const hm = (ms) => { const d = kst(ms); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
@@ -254,6 +283,7 @@
       usExtendedBoard = board;
       const visible = publicNews(j);
       news = visible.items.sort((a, b) => b.ts - a.ts); moves = visible.moves; series = j.series || {};
+      renderMarketCredit(j.kr_credit);
       tgsum = { topics: visible.topics }; window.trlAuto = publicAutoIssues(j.auto_issues || []); world = j.world || []; spot = j.spot || []; trend = j.trending || []; sectors = j.sectors || []; brief = j.brief || null;
 
       window.trlRtUrl = /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(j.rt_url || "") ? j.rt_url : null; window.trlDow = j.dow || {}; window.trlTnx = j.us10y || {}; window.trlUst = j.ust || {}; window.trlKr = j.kr || {}; window.trlReg = j.reg || {}; momentum = j.momentum || null; flows = j.flows || null; s7 = normalizeS7(j); leaders = j.leaders || null; watch = j.watch || null; lev = j.lev || null; window.trlBrief = brief || {}; window.trlFlows = flows || {}; window.trlS7 = s7 || {}; window.trlLev = lev || {}; window.trlUpdated = j.updated || Date.now(); if (typeof window.loadTicks === "function" && !window.__tickRefreshed) { window.__tickRefreshed = true; window.loadTicks(); } if (typeof window.loadBand === "function" && !window.__pinNotice) window.loadBand(); window.trlSectors = sectors; window.trlWorld = world; window.trlSpot = spot; window.trlTrend = trend; window.trlNotesReady = true; window.trlChan = j.chan || null;
