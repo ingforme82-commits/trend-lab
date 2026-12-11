@@ -1737,7 +1737,8 @@
       addGap(r,"정규장 ");
       if (d?.[0] === day && d[1] > 0 && d[1] !== r[1] && (reg.live || it.session === "정규장")) addGap(d,"통합 ");
     }
-    return {high,label,state,day,html:'<p class="fine" style="margin:3px 0;word-break:keep-all">'+parts.join(' · ')+'</p>'};
+    // 12/12 운영자: 카드마다 붙던 「통합 고가 · 정규장 5일선 하회 중 · 정규장 갭 · 통합 갭」 글줄은 화면에서 뺀다(판정 값은 그대로 계산·전달).
+    return {high,label,state,day,html:"",parts};
   }
   function chChart(it, cc, horizontal, review = {}) {
     const fullRows = it.rows || [], allCloses = chCl(it), okCh = chVerifiedChannel(it);
