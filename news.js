@@ -1702,7 +1702,39 @@
     return offset;
   }
 
-  function chChart(it, cc, horizontal) {
+  // 정규장 갭·돌파는 통합 봉의 프리 시가와 분리한다.
+  function chReview(reg, it, units) {
+    const bar = it.rows?.at(-1), day = bar?.[0];
+    if (!day || it.awaiting || it.sharedPremarket || (it.day && it.day !== day) || !(bar[2] > 0)) return {};
+    const r = reg.rows?.at(-1), same = r?.[0] === day;
+    const d = reg.display?.rows?.at(-1);
+    const extra = [d?.[0] === day && d[2], reg.session_high?.day === day && reg.session_high.high]
+      .filter(v => Number.isFinite(v) && v > 0);
+    const high = Math.max(bar[2], same ? r[2] : 0, ...extra);
+    const label = extra.length ? "통합 고가" : "일봉 고가";
+    const parts = [esc(day) + " " + label + " " + chFmt(units, high)];
+    let state = "";
+    if (same && !reg.stale && !it.stale && !/=F$/.test(reg.code)) {
+      const px = (!it.session || it.session === "정규장") ? it.px : r[4];
+      const closes = chCl(reg).slice(0,-1), pc = reg.base_day === reg.rows.at(-2)?.[0] && reg.base > 0 ? reg.base : reg.rows.at(-2)?.[4];
+      const prior = closes.slice(-5);
+      if (prior.length === 5 && prior.every(v => Number.isFinite(v) && v > 0) && px > 0) {
+        const sum = prior.reduce((a,b)=>a+b,0), threshold = (sum-prior[0])/4;
+        const above = prior[4] > sum/5;
+        state = px > threshold ? (above ? "상회" : "상향 돌파") : px === threshold ? "접촉" : above ? "이탈" : "하회";
+        parts.push("정규장 5일선 " + chFmt(units,(threshold*4+px)/5) + " " + state + (reg.live ? " 중" : ""));
+      }
+      const gap = r[1]-pc;
+      if (pc > 0 && r[1] > 0 && px > 0 && gap) {
+        const retrace = (r[1]-px)/gap;
+        const touched = gap > 0 ? r[3] > 0 && r[3] <= pc : r[2] >= pc;
+        parts.push((gap > 0 ? "갭상승 +" : "갭하락 ") + (100*gap/pc).toFixed(2) + "% · " +
+          (retrace >= 1 ? "갭 메움" : (touched ? "갭 메운 뒤 " : "") + (retrace > 0 ? "되돌림 " + Math.floor(100*retrace) + "%" : retrace < 0 ? "갭 확대" : "시가 수준")));
+      }
+    }
+    return {high,label,state,day,html:'<p class="fine" style="margin:3px 0;word-break:keep-all">'+parts.join(' · ')+'</p>'};
+  }
+  function chChart(it, cc, horizontal, review = {}) {
     const fullRows = it.rows || [], allCloses = chCl(it), okCh = chVerifiedChannel(it);
     const offset = chDisplayOffset(fullRows); // 마지막 일봉 포함 최근 40일
     if (offset) {
@@ -1743,7 +1775,7 @@
       }
       return it.lo_now + it.sl * (i - (n - 1));
     };
-    let ymax = Math.max(...rows.map((r) => r[2])), ymin = Math.min(...rows.map((r) => r[3]));
+    let ymax = Math.max(review.high || 0, ...rows.map((r) => r[2])), ymin = Math.min(...rows.map((r) => r[3]));
     if (okCh) ymin = Math.max(Math.min(ymin, lo(n)), ymin * 0.85);
     const pad = Math.max((ymax - ymin) * 0.05, Math.abs(ymax) * 0.001, 0.0001); ymax += pad; ymin -= pad;
     const pw = W - M.l - M.r, ph = H - M.t - M.b, st = pw / N, X = (i) => M.l + st * (i + 0.5), Y = (v) => M.t + (ymax - v) / (ymax - ymin) * ph;
@@ -1793,6 +1825,7 @@
       s += `<line x1="${index < 0 ? M.l : X(index)}" x2="${W - M.r}" y1="${Y(value)}" y2="${Y(value)}" ${attrs}>${title ? `<title>${esc(title)} ${price}</title>` : ""}</line>`;
       return true;
     };
+    if (review.high && review.high !== it.px) levelLine(review.high, -1, 'stroke="#bc842e" stroke-width="1.7" stroke-dasharray="6 4"', review.label);
     let nh = null;
     if (bk != null) { for (let i = bk; i < n; i++) if (!nh || rows[i][2] > nh.v) nh = {i, v: rows[i][2]}; if (nh && !(nh.v > it.px)) nh = null; }
     if (horizontal && levelLine(horizontal.value, horizontal.first, 'stroke="#d6a348" stroke-width="2" stroke-dasharray="5 3"', "수평 하단 기준")) {
@@ -1813,7 +1846,7 @@
     levelLine(it.px, -1, 'class="ch-pxl"');
     // 표시 단위에서 같은 가격이면 현재가와 확인된 저항·지지 가격표를 우선한다.
     const labels = new Set(), tags = [];
-    for (const level of [[it.px, "t-px"], nh && [nh.v, "t-res"], L.res && [L.res.v, "t-hr"], L.sup && [L.sup.v, "t-hs"],
+    for (const level of [[it.px, "t-px"], review.high && [review.high,"t-res"], nh && [nh.v, "t-res"], L.res && [L.res.v, "t-hr"], L.sup && [L.sup.v, "t-hs"],
       okCh && [it.up_now, bk != null ? "t-old" : "t-res"], okCh && [it.lo_now, "t-sup"]]) {
       if (!level || !inY(level[0])) continue;
       const [value, k] = level, label = chFmt(cc, value);
@@ -2133,7 +2166,7 @@
             usExtendedLive(quote, 0, now))
           .sort((a, b) => b.at - a.at)[0]
         : null;
-      globalByCode.set(regular.code, {g, stock, it: extended ? {
+      globalByCode.set(regular.code, {g, regular, stock, it: extended ? {
         ...it, px: extended.px, chg: (extended.px / (extended.regular_close || extended.base) - 1) * 100,
         session: usSess(extended, true), quoteAt: extended.at
       } : it});
@@ -2142,6 +2175,23 @@
       const rows = (view.codes || []).map((code) => globalByCode.get(code)).filter(Boolean);
       return {view, rows};
     }).filter(({rows}) => rows.length > 1);
+    for (const codes of [["NVDA","MU","AVGO","AMD","TSM","SOXL","SKHY"],["005930","000660","009150"]]) {
+      const byDay = new Map();
+      for (const code of codes) {
+        const entry = globalByCode.get(code);
+        if (!entry) continue;
+        const {g,regular,it} = entry;
+        if (!regular?.live || !it.live || (it.session && it.session !== "정규장")) continue;
+        const {state,day} = chReview(regular,it,g.cc);
+        if (!state) continue;
+        if (!byDay.has(day)) byDay.set(day,[]);
+        byDay.get(day).push({state,name:it.name});
+      }
+      for (const [day,list] of byDay) {
+        const up = list.filter(x=>x.state === "상향 돌파");
+        html += `<p class="fine"><b>${esc(day)} 주요 롱 · 장중 5일선 상향 돌파 ${up.length}/${list.length}</b> · 돌파 포함 선 위 ${list.filter(x=>["상회","상향 돌파"].includes(x.state)).length}개${up.length ? " · "+up.map(x=>esc(x.name)).join(", ") : ""}</p>`;
+      }
+    }
     if (globalViews.length) {
       html += '<section class="ch-global-flow"><p class="ch-global-title">글로벌 섹터 흐름 <small>국가별 등락 비교 · 실제 자금 유출입 집계가 아닙니다</small></p><div class="ch-global-grid">';
       globalViews.forEach(({view, rows}) => {
@@ -2197,12 +2247,13 @@
       items.forEach((item, index) => {
         const {regular, it} = item;
         const units = g.index || CH_POINTS.has(regular.code) || CME_INDEX_FUTURES.has(regular.code) ? "kr_index" : g.cc;
+        const review = chReview(regular,it,units);
         if (it.history_pending && !it.sharedPremarket && !it.awaiting) {
           const on = currentExt(it), active = on && on.px > 0;
           const px = active ? on.px : it.px, chg = active ? on.chg : it.chg;
           const tone = chg > 0 ? "up" : chg < 0 ? "down" : "dim";
           const pct = Number.isFinite(chg) ? (chg > 0 ? "+" : "") + chg.toFixed(2) + "%" : "—";
-          html += `<article class="ch-card" data-viewport-key="channel:${esc(it.code)}"><div class="ch-top"><b class="ch-nm">${esc(it.name)}</b></div><div class="ch-now"><span class="ch-quote"><b class="mn ${tone}">${px > 0 ? chFmt(units, px) : "—"}</b><b class="${tone}">${pct}</b></span><small>${active ? esc(on.session_label || ({pre:"프리마켓",post:"애프터마켓",overnight:"오버나이트",day:"주간거래"})[on.sess] || "시간외") + " " + hm(on.at) + " KST" : esc(it.day || "") + (it.live ? " 정규장 장중 · 시세 확인" : " 정규장 기준")}</small></div><p class="fine">${esc(it.history_pending)} · 일봉 ${it.daily_n || 0}개 / 최소 20개</p><p class="fine">${it.ma5 > 0 ? "5일선 " + chFmt(units, it.ma5) : "5일선 자료 부족"} · 채널/매매 시그널 미확정</p>${active && it.px > 0 ? `<p class="fine">${esc(it.day || "")} 정규장 종가 ${chFmt(units, it.px)}</p>` : ""}${(it.rows || []).length ? chChart({...it, live: false, channel_valid: false, hi: [], lo: []}, units, null) : ""}</article>`;
+          html += `<article class="ch-card" data-viewport-key="channel:${esc(it.code)}"><div class="ch-top"><b class="ch-nm">${esc(it.name)}</b></div><div class="ch-now"><span class="ch-quote"><b class="mn ${tone}">${px > 0 ? chFmt(units, px) : "—"}</b><b class="${tone}">${pct}</b></span><small>${active ? esc(on.session_label || ({pre:"프리마켓",post:"애프터마켓",overnight:"오버나이트",day:"주간거래"})[on.sess] || "시간외") + " " + hm(on.at) + " KST" : esc(it.day || "") + (it.live ? " 정규장 장중 · 시세 확인" : " 정규장 기준")}</small></div><p class="fine">${esc(it.history_pending)} · 일봉 ${it.daily_n || 0}개 / 최소 20개</p><p class="fine">${it.ma5 > 0 ? "5일선 " + chFmt(units, it.ma5) : "5일선 자료 부족"} · 채널/매매 시그널 미확정</p>${active && it.px > 0 ? `<p class="fine">${esc(it.day || "")} 정규장 종가 ${chFmt(units, it.px)}</p>` : ""}${review.html || ""}${(it.rows || []).length ? chChart({...it, live: false, channel_valid: false, hi: [], lo: []}, units, null, review) : ""}</article>`;
           return;
         }
         if (it.awaiting) {
@@ -2251,7 +2302,7 @@
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${kPct}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span>${candleTag}<small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "") : ""}</small></div>
-          ${chOpenLine}${cx.notes}${chChart(it.sharedPremarket ? regular : it, units, horizontal)}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
+          ${chOpenLine}${review.html || ""}${cx.notes}${chChart(it.sharedPremarket ? regular : it, units, horizontal, review)}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
       });
       html += `</div></div>`;
       if (g === pairEnd) { html += `</div>`; pairEnd = null; }
