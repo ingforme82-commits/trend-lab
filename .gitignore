@@ -44,3 +44,7 @@ tools/quote_xcheck.txt
 # 개발 잠금(PC 로컬, 11/22): 있으면 market-site failover/sync.py 가 자동 커밋·push 안 함
 .dev-lock
 tools/media_text.sqlite3
+
+# 12/11: 에이전트 로그·락은 공개 저장소에 올리지 않는다
+logs/
+*.lock
