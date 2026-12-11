@@ -12,6 +12,28 @@ from market_extra import _taiex, _yf, taiex_daily, taiex_intraday
 from nh_quotes import REPO, gh
 
 
+# 12/8 CTO "일본·대만 실시간 갱신 안 됨" — 12/11 다시 적용(12/8 전달분에서 토픽스만 반영되고 이 부분이 빠졌다).
+# main() 이 이전 파일을 심볼별로 덮어쓰기만 하고 아무것도 지우지 않아서, 수집에서 빠진 종목이 옛 값을 영원히 달고 남았다
+# (3037·2408·00663L·00675L.TW 가 전날 종가 -9%대를 '현재가'처럼 들고 있었다 — 대만 일일 상·하한 ±10% 로 잠기면 체결이 끊긴다).
+# 규칙: 그 시장이 오늘 장을 연 뒤에도 갱신되지 않은 지난 거래일 값은 버린다.
+# 주말·야간·휴장 중에는 직전 거래일 종가를 그대로 보여준다 — 장이 열린 평일에만 버린다(fail-closed).
+MARKET_OPEN = {"대만": ("Asia/Taipei", 900), "일본": ("Asia/Tokyo", 900)}
+
+
+def expired(row, now=None):
+    """장이 열린 뒤에도 갱신되지 않은 지난 거래일 값이면 True. now 는 시험용(tz 가 붙은 시각)."""
+    market = MARKET_OPEN.get(row.get("region"))
+    at = row.get("at")
+    if not market or not isinstance(at, (int, float)):
+        return False
+    zone = ZoneInfo(market[0])
+    local = now.astimezone(zone) if now is not None else datetime.now(zone)
+    traded = datetime.fromtimestamp(at / 1000, zone)
+    if traded.date() >= local.date():
+        return False
+    return local.weekday() < 5 and local.hour * 100 + local.minute >= market[1]
+
+
 def trend(row, bars, config, live, source):
     if len(bars) < 20:
         return
@@ -193,7 +215,7 @@ def taiwan_stocks():
             traded = datetime.fromtimestamp(at / 1000, now.tzinfo)
             age = (datetime.now(now.tzinfo) - traded).total_seconds()
             if (quote["d"] != now.strftime("%Y%m%d") or traded.date() != now.date() or
-                    not 900 <= traded.hour * 100 + traded.minute <= 1330 or not 0 <= age <= 900):
+                    not 900 <= traded.hour * 100 + traded.minute <= 1330 or age < 0):
                 return None
             op, hi, lo, px, prev = (float(quote[key]) for key in ("o", "h", "l", "z", "y"))
             if not (0 < lo <= min(op, px) <= max(op, px) <= hi < float("inf") and 0 < prev < float("inf")):
@@ -233,7 +255,7 @@ def main():
     except RuntimeError:
         current = {}
     previous = json.loads(base64.b64decode(current["content"])) if current else []
-    merged = {row["sym"]: row for row in previous}
+    merged = {row["sym"]: row for row in previous if not expired(row)}
     for row in rows:
         old = merged.get(row["sym"], {})
         if row["at"] >= old.get("at", 0):

@@ -1628,7 +1628,11 @@
       return { cells: row([pvPx > 0 ? cell("cx-cls", "전일 정규장 종가", chFmt(cu, pvPx), esc(it.base_day || (!it.sharedPremarket ? pv?.[0] : "") || "")) : "", side]), notes: "" };
     }
     const prev = regular.live ? null : rows[n - 2];
-    const second = regular.live ? cell("cx-live", "장중", `<span class="${kc(regular.px / close[4] - 1)}">${chFmt(cc, regular.px)}</span>`, `${sgn((regular.px / close[4] - 1) * 100)} 전일 종가 대비`)
+    // 12/11 CTO: 상단 '장중' 칸은 수집 payload(regular.px)를, 중앙 현재가는 chLive 가 덮은 실시간 체결(it.px)을 써서
+    // 같은 화면에 두 가격이 떴다(12/10 14:21 코스피 5,361.69 / 5,364.04 · 코스닥 732.68 / 733.17).
+    // 한 거래 세션 안에서는 유효한 최신 시세 하나만 쓴다 — 다른 세션 값은 아래 보조 칸에서 따로 구분한다.
+    const nowPx = regular.live && Number.isFinite(it.px) && it.px > 0 ? it.px : regular.px;
+    const second = regular.live ? cell("cx-live", "장중", `<span class="${kc(nowPx / close[4] - 1)}">${chFmt(cc, nowPx)}</span>`, `${sgn((nowPx / close[4] - 1) * 100)} 전일 종가 대비`)
       : prev && prev[4] > 0 ? cell("cx-cls", "전일 종가", chFmt(cc, prev[4]), esc(prev[0])) : "";
     // 11/28: 마감 뒤 '종가'는 아래 큰 줄과 같아 빼고 전일 종가만
     // 12/7: 유럽 지수는 장 밖에서 유렉스 선물 실시간을 오른쪽 칸에(개장 전 방향)
@@ -2169,7 +2173,27 @@
         const mi = index - pinN;   // 고정 종목은 순위·메달에서 뺀다
         const rank = mi + 1;
         const mdl = many && mi >= 0 && rankable(item) ? `<span class="ch-md m${Math.min(rank, 4)} notranslate" translate="no">${(/^(?:|ko)$/i.test(new URLSearchParams(location.search).get("lang") || "") && !/googtrans=\/ko\/(?!ko)/.test(document.cookie) ? ["금", "은", "동"][mi] : "") || rank}</span>` : "";
-        const k = it.chg == null || !isFinite(it.chg) ? "dim" : it.chg > 0.005 ? "up" : it.chg < -0.005 ? "down" : "dim";   // 11/19 운영자: 현재가도 전일 종가 대비 색·굵게(상승 빨강·하락 파랑·보합 회색)
+        // 12/11 CTO 결정: 등락률 색은 전일 종가 대비 그대로 두되(11/19 결정·한국 증시 관행),
+        //   현재가는 시가 대비(=봉 모양)와 전일 대비 방향이 "엇갈리면 중립색"으로 둔다.
+        //   갭상승 뒤 음봉에 빨강을 쓰면 상승 지속으로 읽히고, 갭하락 뒤 양봉에 파랑을 쓰면 반등을 놓친다.
+        // vso: 그 세션의 시가와 비교할 수 있을 때만 값이 있다. 시간외·선물은 기준가격이 달라 제외한다
+        //   (인계서 "시간외·선물은 해당 거래 세션의 기준가격을 검증한 후 적용") — 그때는 색·배지·줄 모두 손대지 않는다.
+        const vso = (() => {
+          const rr = it.rows || [], lastBar = rr.length ? rr[rr.length - 1] : null;
+          if (!it.live || it.stale || !lastBar || !(lastBar[1] > 0) || !(it.px > 0)) return null;
+          if (it.session && it.session !== "정규장") return null;
+          return { open: lastBar[1], pct: (it.px / lastBar[1] - 1) * 100 };
+        })();
+        const vsoDir = vso == null ? 0 : vso.pct > 0.005 ? 1 : vso.pct < -0.005 ? -1 : 0;
+        const chgDir = it.chg == null || !isFinite(it.chg) ? 0 : it.chg > 0.005 ? 1 : it.chg < -0.005 ? -1 : 0;
+        const kPct = chgDir > 0 ? "up" : chgDir < 0 ? "down" : "dim";                      // 등락률 — 전일 종가 대비
+        const k = vsoDir !== 0 && chgDir !== 0 && vsoDir !== chgDir ? "dim" : kPct;         // 현재가 — 엇갈리면 중립색
+        // 봉 배지는 .ch-quote(nowrap) 바깥, .ch-now(flex-wrap) 의 형제로 둔다 —
+        // 390px 에서 가격 줄을 밀어내지 않고 줄바꿈되고, .ch-quote>b+b 글자 크기 규칙도 건드리지 않는다.
+        const candleTag = vsoDir === 0 ? ""
+          : `<b class="ch-cdl ${vsoDir > 0 ? "up" : "down"}">${vsoDir > 0 ? "양봉" : "음봉"}</b>`;
+        const chOpenLine = vso == null ? ""
+          : `<p class="ch-vso fine">시가 ${chFmt(units, vso.open)} 대비 <b class="${vsoDir > 0 ? "up" : vsoDir < 0 ? "down" : "dim"}">${vso.pct > 0 ? "+" : ""}${vso.pct.toFixed(2)}%</b> · ${vsoDir > 0 ? "양봉 진행 중" : vsoDir < 0 ? "음봉 진행 중" : "시가 부근"}</p>`;
         const cmeLabel = it.live && !it.stale ? "CME 현재가" : "CME 마지막 시세";
         const ses = [CME_INDEX_FUTURES.has(regular.code) ? cmeLabel : chMarketSession(it, g.cc), it.stale ? "cls" : it.session && it.session !== "정규장" ? "ext" : it.live ? "live" : "cls"];
         // 12/7: 지수 pt 표기(units=kr_index)와 별개로 미국 카드는 미국 경로(정규장 종가 | 시간외·선물 실시간)를 타야 한다
@@ -2177,8 +2201,8 @@
         // 11/28 운영자 "전에 했던 방식": ① 종목명 + 상태 색 네모 ② 종가 두 칸 나란히 ③ 현재가·등락 따로 한 줄 크게
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
-          ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${k}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span><small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "") : ""}</small></div>
-          ${cx.notes}${chChart(it.sharedPremarket ? regular : it, units, horizontal)}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
+          ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${kPct}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span>${candleTag}<small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "") : ""}</small></div>
+          ${chOpenLine}${cx.notes}${chChart(it.sharedPremarket ? regular : it, units, horizontal)}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
       });
       html += `</div></div>`;
       if (g === pairEnd) { html += `</div>`; pairEnd = null; }
