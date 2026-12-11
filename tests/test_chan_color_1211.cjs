@@ -24,7 +24,7 @@ const nowPx = (regular, it) => new Function("regular", "it", nowPxSrc + " return
 const colorSrc = slice("const vso = (() => {", "const cmeLabel", "색 판정 블록");
 const paint = (it, units = "kr_index") =>
   new Function("it", "units", "chFmt",
-    colorSrc + " return {vso, vsoDir, chgDir, k, kPct, candleTag, chOpenLine};")(it, units, chFmt);
+    colorSrc + " return {vso, vsoDir, chgDir, k, kPct, candleTag};")(it, units, chFmt);
 
 /* 12/10 실제 값: 코스피 전일 5,260.88 · 시가 5,424.23 · 14:21 5,364.04 → 전일 +1.96% · 시가 −1.11% */
 const kospi = (px, open, chg) => ({
@@ -57,9 +57,9 @@ test("갭상승 후 음봉·전일 대비 상승 — 현재가 중립 · 등락�
   assert.equal(r.k, "dim", "갭상승 뒤 음봉에 빨강을 쓰면 상승 지속으로 읽힌다");
   assert.equal(r.kPct, "up");
   assert.match(r.candleTag, /음봉/);
-  assert.match(r.chOpenLine, /시가 5,424\.23 대비/);
-  assert.match(r.chOpenLine, /-1\.11%/);
-  assert.match(r.chOpenLine, /음봉 진행 중/);
+  assert.equal(r.vso.open, 5424.23);                // 12/12: 「시가 대비」 줄은 화면에서 뺐고 배지 판정에만 쓴다
+  assert.equal(r.vso.pct.toFixed(2), "-1.11");
+  assert.equal(r.vsoDir, -1);
 });
 test("갭하락 후 양봉·전일 대비 하락 — 현재가 중립 · 등락률 파랑", () => {
   const r = paint(kospi(5200, 5100, -1.16));
@@ -77,21 +77,21 @@ test("시가와 현재가가 같으면 — 현재가는 전일 대비 색 · 배
   const r = paint(kospi(5424.23, 5424.23, 3.1));
   assert.equal(r.k, "up");
   assert.equal(r.candleTag, "");
-  assert.match(r.chOpenLine, /시가 부근/);
+  assert.equal(r.vsoDir, 0);
 });
 test("시가 데이터가 없으면 — 전일 대비 색 유지 · 배지·줄 없음(추정하지 않는다)", () => {
   const r = paint(kospi(5364.04, 0, 1.96));
   assert.equal(r.vso, null);
   assert.equal(r.k, "up");
   assert.equal(r.candleTag, "");
-  assert.equal(r.chOpenLine, "");
+  assert.equal(r.vsoDir, 0);
 });
 test("코스닥 갭상승 후 음봉 — 같은 판정", () => {
   const r = paint({ live: true, stale: false, px: 733.17, chg: 1.18,
     rows: [["12/09", 0, 0, 0, 724.63], ["12/10", 740.90, 744, 731, 733.17]] });
   assert.equal(r.k, "dim");
   assert.equal(r.kPct, "up");
-  assert.match(r.chOpenLine, /-1\.04%/);
+  assert.equal(r.vso.pct.toFixed(2), "-1.04");
 });
 
 /* ── 세션 구분: 시간외·선물은 그 세션 기준가가 달라 손대지 않는다 ── */
@@ -101,7 +101,6 @@ test("시간외·선물·프리마켓은 색·배지·줄을 손대지 않는다
     assert.equal(r.vso, null, session);
     assert.equal(r.k, "up", session + " — 전일 대비 색 그대로여야 한다");
     assert.equal(r.candleTag, "", session);
-    assert.equal(r.chOpenLine, "", session);
   }
 });
 test("정규장이면 적용된다", () => {
@@ -109,8 +108,8 @@ test("정규장이면 적용된다", () => {
   assert.equal(r.k, "dim");
 });
 test("장중이 아니거나 지연값이면 끝난 봉에 '진행 중'을 쓰지 않는다", () => {
-  assert.equal(paint({ ...kospi(5364.04, 5424.23, 1.96), live: false }).chOpenLine, "");
-  assert.equal(paint({ ...kospi(5364.04, 5424.23, 1.96), stale: true }).chOpenLine, "");
+  assert.equal(paint({ ...kospi(5364.04, 5424.23, 1.96), live: false }).candleTag, "");
+  assert.equal(paint({ ...kospi(5364.04, 5424.23, 1.96), stale: true }).candleTag, "");
 });
 test("등락률을 못 받으면 둘 다 중립", () => {
   const r = paint(kospi(5364.04, 5424.23, null));

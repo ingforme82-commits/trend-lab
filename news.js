@@ -2297,8 +2297,7 @@
         // 390px 에서 가격 줄을 밀어내지 않고 줄바꿈되고, .ch-quote>b+b 글자 크기 규칙도 건드리지 않는다.
         const candleTag = vsoDir === 0 ? ""
           : `<b class="ch-cdl ${vsoDir > 0 ? "up" : "down"}">${vsoDir > 0 ? "양봉" : "음봉"}</b>`;
-        const chOpenLine = vso == null ? ""
-          : `<p class="ch-vso fine">시가 ${chFmt(units, vso.open)} 대비 <b class="${vsoDir > 0 ? "up" : vsoDir < 0 ? "down" : "dim"}">${vso.pct > 0 ? "+" : ""}${vso.pct.toFixed(2)}%</b> · ${vsoDir > 0 ? "양봉 진행 중" : vsoDir < 0 ? "음봉 진행 중" : "시가 부근"}</p>`;
+        // 12/12 운영자: 카드마다 붙던 「시가 ○○ 대비 ±% · 양봉 진행 중」 줄은 뺀다 — 현재가 옆 양봉·음봉 배지(Codex 12/12)와 중복.
         const cmeLabel = it.live && !it.stale ? "CME 현재가" : "CME 마지막 시세";
         const ses = [CME_INDEX_FUTURES.has(regular.code) ? cmeLabel : chMarketSession(it, g.cc), it.stale ? "cls" : it.session && it.session !== "정규장" ? "ext" : it.live ? "live" : "cls"];
         // 12/7: 지수 pt 표기(units=kr_index)와 별개로 미국 카드는 미국 경로(정규장 종가 | 시간외·선물 실시간)를 타야 한다
@@ -2307,7 +2306,7 @@
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${kPct}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span>${candleTag}<small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "") : ""}</small></div>
-          ${chOpenLine}${review.html || ""}${cx.notes}${chChart(it.sharedPremarket ? regular : it, units, horizontal, review)}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
+          ${review.html || ""}${cx.notes}${chChart(it.sharedPremarket ? regular : it, units, horizontal, review)}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
       });
       html += `</div></div>`;
       if (g === pairEnd) { html += `</div>`; pairEnd = null; }

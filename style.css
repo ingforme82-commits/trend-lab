@@ -1075,7 +1075,7 @@ html.trl-live-update,html.trl-live-update body{overflow-anchor:none!important;sc
   .ch-now:has(>.ch-cdl)>.ch-session{grid-area:1/2;justify-self:end}
   .ch-now:has(>.ch-cdl)>.ch-quote{grid-area:2/1;flex-wrap:wrap;row-gap:0}
   .ch-now>b.ch-cdl{grid-area:2/2;justify-self:end;white-space:nowrap;font-size:15px;font-weight:800}
-  .ch-card>.ch-vso{margin:0 0 6px;font-size:13px;line-height:1.45;word-break:keep-all}
+
 }
 @media (max-width:760px){.cx-row.cx-two>.cx-ext{flex-basis:auto}.ch-now .ch-quote{font-size:clamp(17px,5vw,21px)}}
 @media (max-width:380px){.cx-two .cx-v{font-size:15px}.cx-two .cx{padding:4px 7px}}
