@@ -1,5 +1,1562 @@
 [
  {
+  "day": "2026-12-12",
+  "slot": "06:10",
+  "title": "미국 마감 직후 · 밤사이 이슈 · 오늘 체크포인트",
+  "at": 1797023506735,
+  "session": "미국 장 마감 후",
+  "futures": [
+   {
+    "name": "코스피200 야간선물",
+    "px": 789.0,
+    "chg": 1.99,
+    "u": "",
+    "src": "NH",
+    "real": true,
+    "base": "주간 종가",
+    "ref": 773.6
+   },
+   {
+    "name": "S&P500 선물(CME)",
+    "px": 7136.25,
+    "chg": 0.28,
+    "u": "",
+    "src": "NH",
+    "real": true,
+    "code": "ESH27",
+    "at": 1797023467495,
+    "base": "전일 정산가",
+    "ref": 7116.5
+   },
+   {
+    "name": "나스닥100 선물(CME)",
+    "px": 26603.75,
+    "chg": 1.2,
+    "u": "",
+    "src": "NH",
+    "real": true,
+    "code": "NQH27",
+    "at": 1797023467495,
+    "base": "전일 정산가",
+    "ref": 26288.5
+   },
+   {
+    "name": "코스피200",
+    "px": 795.09,
+    "chg": -0.77,
+    "u": "",
+    "base": "24시간 전",
+    "ref": 801.28,
+    "src": "하이퍼리퀴드",
+    "since_close": 0.2,
+    "close_at": 1796987700000,
+    "close_chg": -5.79,
+    "close_ref": 793.49
+   },
+   {
+    "name": "니케이225",
+    "px": 58488.0,
+    "chg": 0.51,
+    "u": "",
+    "base": "24시간 전",
+    "ref": 58191.0,
+    "src": "하이퍼리퀴드"
+   },
+   {
+    "name": "삼성전자",
+    "px": 136.71,
+    "chg": 0.04,
+    "u": "$",
+    "base": "24시간 전",
+    "ref": 136.65,
+    "src": "하이퍼리퀴드",
+    "since_close": 0.59,
+    "close_at": 1796986800000,
+    "close_chg": -3.96,
+    "close_ref": 135.91
+   },
+   {
+    "name": "SK하이닉스",
+    "px": 915.25,
+    "chg": -0.48,
+    "u": "$",
+    "base": "24시간 전",
+    "ref": 919.68,
+    "src": "하이퍼리퀴드",
+    "since_close": 1.39,
+    "close_at": 1796986800000,
+    "close_chg": -5.84,
+    "close_ref": 902.68
+   },
+   {
+    "name": "나스닥100",
+    "px": 26326.0,
+    "chg": 1.44,
+    "u": "",
+    "base": "24시간 전",
+    "ref": 25953.0,
+    "src": "하이퍼리퀴드"
+   },
+   {
+    "name": "S&P500",
+    "px": 7074.8,
+    "chg": 0.47,
+    "u": "",
+    "base": "24시간 전",
+    "ref": 7042.0,
+    "src": "하이퍼리퀴드"
+   },
+   {
+    "name": "WTI",
+    "px": 76.412,
+    "chg": -5.52,
+    "u": "$",
+    "base": "24시간 전",
+    "ref": 80.874,
+    "src": "하이퍼리퀴드"
+   },
+   {
+    "name": "브렌트",
+    "px": 82.924,
+    "chg": -5.82,
+    "u": "$",
+    "base": "24시간 전",
+    "ref": 88.05,
+    "src": "하이퍼리퀴드"
+   },
+   {
+    "name": "금",
+    "px": 3725.1,
+    "chg": 0.94,
+    "u": "$",
+    "base": "24시간 전",
+    "ref": 3690.3,
+    "src": "하이퍼리퀴드"
+   },
+   {
+    "name": "달러인덱스",
+    "px": 105.496,
+    "chg": -0.16,
+    "src": "CNBC",
+    "base": "전일 종가",
+    "ref": 105.67,
+    "at": 1797023497000,
+    "u": ""
+   },
+   {
+    "name": "원/달러",
+    "px": 1325.0,
+    "chg": -0.39,
+    "src": "야후",
+    "base": "전일 종가",
+    "ref": 1330.24,
+    "at": 1797023492000,
+    "u": "원"
+   },
+   {
+    "name": "엔/달러",
+    "px": 161.386,
+    "chg": -0.08,
+    "src": "야후",
+    "base": "전일 종가",
+    "ref": 161.523,
+    "at": 1797023488000,
+    "u": "엔"
+   }
+  ],
+  "kr": {
+   "SMSN": {
+    "px": 179500.0,
+    "prev": 186900.0,
+    "chg": -3.96,
+    "at": 1796986800000,
+    "open": false,
+    "src": "네이버"
+   },
+   "SKHX": {
+    "px": 1194000.0,
+    "prev": 1268000.0,
+    "chg": -5.84,
+    "at": 1796986800000,
+    "open": false,
+    "src": "네이버"
+   },
+   "KOSPI": {
+    "px": 5064.32,
+    "prev": 5351.09,
+    "chg": -5.36,
+    "at": 1796987700000,
+    "open": false,
+    "src": "네이버"
+   },
+   "KOSDAQ": {
+    "px": 707.88,
+    "prev": 733.78,
+    "chg": -3.53,
+    "at": 1796987700000,
+    "open": false,
+    "src": "네이버"
+   },
+   "KR200": {
+    "px": 776.22,
+    "prev": 823.9,
+    "chg": -5.79,
+    "at": 1796987700000,
+    "open": false,
+    "src": "네이버"
+   }
+  },
+  "us10y": {
+   "px": 4.895,
+   "bp": -3.4
+  },
+  "ust": {
+   "2Y": {
+    "px": 4.763,
+    "bp": -0.8,
+    "prev": 4.771,
+    "src": "CNBC",
+    "at": 1797023401000
+   },
+   "10Y": {
+    "px": 4.895,
+    "bp": -3.4,
+    "prev": 4.929,
+    "src": "CNBC",
+    "at": 1797023389000
+   },
+   "30Y": {
+    "px": 5.281,
+    "bp": -2.3,
+    "prev": 5.304,
+    "src": "CNBC",
+    "at": 1797023417000
+   }
+  },
+  "official": {
+   "ust": {
+    "date": "2026-12-10",
+    "rates": {
+     "3M": {
+      "v": 4.36,
+      "bp": -2
+     },
+     "2Y": {
+      "v": 4.78,
+      "bp": 0
+     },
+     "10Y": {
+      "v": 4.93,
+      "bp": 1
+     },
+     "30Y": {
+      "v": 5.3,
+      "bp": -1
+     }
+    },
+    "s10_2": 15,
+    "s10_3m": 57
+   },
+   "bok": {
+    "usdkrw": {
+     "date": "20261211",
+     "v": 1319.6,
+     "chg": -0.4
+    },
+    "ktb3y": {
+     "date": "20261211",
+     "v": 3.555,
+     "chg": -0.073
+    },
+    "base": {
+     "date": "202611",
+     "v": 3.25,
+     "chg": 0.25
+    }
+   },
+   "fed": {
+    "date": "2026-12-10",
+    "effr": 4.14,
+    "lo": 4.0,
+    "hi": 4.25,
+    "src": "뉴욕 연준(EFFR)",
+    "changed": "2026-12-10",
+    "prev_lo": 3.75,
+    "prev_hi": 4.0,
+    "bp": 25,
+    "next_fomc": "2027-01-28 04:00"
+   },
+   "real": {
+    "date": "2026-12-10",
+    "r5": 2.64,
+    "r10": 2.8,
+    "r30": 3.18,
+    "bp": -1,
+    "src": "미 재무부(TIPS 실질수익률)"
+   }
+  },
+  "macro": [
+   {
+    "ts": 1797020631000,
+    "text": "월러 연준 이사, 월간 고용 성장 0~5만 명이 새로운 표준(New Normal)이 될 것으로 예상하며 4분기 GDP 성장률은 약 2.5%로 전망함",
+    "src": "김치터미널"
+   }
+  ],
+  "heads": [
+   {
+    "ts": 1797023316000,
+    "text": "[속보]美증시, AI 급락 하루만에 숨 고르기…나스닥 1.1%↑",
+    "src": "이데일리",
+    "pivot": false
+   },
+   {
+    "ts": 1797023281000,
+    "text": "“5% 이자 받는데 손실이 말 됩니까”…美국채 서학개미 비명지른 이유",
+    "src": "매일경제",
+    "pivot": false
+   },
+   {
+    "ts": 1797023262000,
+    "text": "[뉴욕증시-1보] 유가 급락 속 반도체株 반발 매수…필리 4% 급등 마감",
+    "src": "연합뉴스",
+    "pivot": false
+   },
+   {
+    "ts": 1797022671812,
+    "text": "🇺🇸 미국 원전·SMR 섹터: 컨스텔레이션 -3.3% 3% 넘게 하락 (섹터 평균 -1.9%)",
+    "src": "섹터 시세 감시",
+    "pivot": false
+   },
+   {
+    "ts": 1797022311394,
+    "text": "🔐 사이버보안 섹터: 클라우드플레어 -6.1% 3% 넘게 하락 (섹터 평균 -0.9%)",
+    "src": "섹터 시세 감시",
+    "pivot": false
+   },
+   {
+    "ts": 1797020634000,
+    "text": "월러 연준 이사 \"미국은 경제 성장을 견인하기 위해 생산성 향상에 의존해야 한다\"고 밝힌 가운데, 브렌트유는 배럴당 84.77달러로 6% 하락하며 마감함.",
+    "src": "김치터미널",
+    "pivot": false
+   },
+   {
+    "ts": 1797019113000,
+    "text": "미국과 이스라엘의 정치적 변화로 인해 이란 전쟁 축소에 대한 희망이 높아지면서 유가는 6% 하락했습니다",
+    "src": "CNBC",
+    "pivot": false
+   },
+   {
+    "ts": 1797012829818,
+    "text": "💾 미국 반도체 섹터: 램리서치 +3.2%, 어플라이드 +5.2% 3% 넘게 상승 (섹터 평균 +4.3%)",
+    "src": "섹터 시세 감시",
+    "pivot": false
+   }
+  ],
+  "analysis": [
+   {
+    "ts": 1797004232000,
+    "text": "앤스로픽 실적 목줄을 쥐게 된 팔란티어 팔란티어가 최근 AI 랩인 ‘씽킹 머신즈 랩’과 손잡고 자사 상업용 AI 플랫폼인 AIP에 씽킹의 오픈웨이트 모델 '잉클링'과 이를 미세조정(파인튜닝)하는 데 필요한 플랫폼 '",
+    "sub": "팔란티어 생태계 고객 상당수는 \"비싼 솔루션에 기꺼이 지출하겠다\"는 의사결정이 가능한 대형 고객들입니다. 이들이 앤스로픽·오픈AI 같은 프론티어 AI 랩의 폐쇄형 상용 모델 대신 오픈웨이트를 쓰게 되는 것인데요",
+    "src": "나쁜양파",
+    "imp": 83
+   },
+   {
+    "ts": 1796996732000,
+    "text": "사이버보안, 투자자들 사이에서 가장 뜨거운 투자 테마 중 하나로 부상",
+    "sub": "최근 한 달간 블룸버그에서 ‘사이버 공격(Cyberattack)’을 언급한 기사 수가 14,000건을 돌파하며 사상 최고치를 기록했습니다.",
+    "src": "가치투자클럽",
+    "imp": 75
+   },
+   {
+    "ts": 1796996849000,
+    "text": "자본금 5천만 원인데 150억 인수…",
+    "sub": "KH",
+    "src": "가치투자클럽",
+    "imp": 40
+   }
+  ],
+  "moves": [
+   {
+    "name": "비트코인",
+    "asset": "BTC",
+    "move": 2.41,
+    "unit": "pct",
+    "start": 1797002160000,
+    "end": 1797004380000,
+    "ratio": 20.4,
+    "news": [
+     "암호화폐 공포 및 탐욕 지수: 5/100 - 극도의 공포"
+    ]
+   },
+   {
+    "name": "비트코인",
+    "asset": "BTC",
+    "move": -1.76,
+    "unit": "pct",
+    "start": 1796999580000,
+    "end": 1797001200000,
+    "ratio": 14.9,
+    "news": []
+   },
+   {
+    "name": "VIX",
+    "asset": "VIX",
+    "move": -5.98,
+    "unit": "pct",
+    "start": 1797002340000,
+    "end": 1797004020000,
+    "ratio": 13.0,
+    "news": [
+     "미 달러화 하락…美·이란 전쟁 완화 기대감에 유가 급락"
+    ]
+   }
+  ],
+  "trending": [
+   {
+    "name": "엔비디아",
+    "n": 26
+   },
+   {
+    "name": "오픈AI",
+    "n": 11
+   },
+   {
+    "name": "앤트로픽",
+    "n": 10
+   },
+   {
+    "name": "아마존",
+    "n": 7
+   },
+   {
+    "name": "비트코인",
+    "n": 6
+   }
+  ],
+  "sectors": [
+   {
+    "name": "사이버보안",
+    "icon": "🔐",
+    "avg": -0.73,
+    "best": {
+     "name": "세일포인트",
+     "chg": 5.26
+    },
+    "worst": {
+     "name": "클라우드플레어",
+     "chg": -6.42
+    },
+    "flags": 3
+   },
+   {
+    "name": "미국 반도체",
+    "icon": "💾",
+    "avg": 3.78,
+    "best": {
+     "name": "브로드컴",
+     "chg": 8.72
+    },
+    "worst": {
+     "name": "엔비디아",
+     "chg": 1.56
+    },
+    "flags": 7
+   },
+   {
+    "name": "한국 반도체",
+    "icon": "🇰🇷",
+    "avg": -4.21,
+    "best": {
+     "name": "디아이티",
+     "chg": 2.33
+    },
+    "worst": {
+     "name": "이오테크닉스",
+     "chg": -7.2
+    },
+    "flags": 12
+   },
+   {
+    "name": "원전",
+    "icon": "⚛️",
+    "avg": -2.64,
+    "best": {
+     "name": "비에이치아이",
+     "chg": 0.66
+    },
+    "worst": {
+     "name": "우리기술",
+     "chg": -5.48
+    },
+    "flags": 3
+   },
+   {
+    "name": "미국 원전·SMR",
+    "icon": "🇺🇸",
+    "avg": -1.87,
+    "best": {
+     "name": "카메코",
+     "chg": 1.5
+    },
+    "worst": {
+     "name": "비스트라",
+     "chg": -4.68
+    },
+    "flags": 3
+   },
+   {
+    "name": "방산",
+    "icon": "🛡️",
+    "avg": -2.33,
+    "best": {
+     "name": "현대로템",
+     "chg": -0.15
+    },
+    "worst": {
+     "name": "풍산",
+     "chg": -4.31
+    },
+    "flags": 1
+   },
+   {
+    "name": "2차전지",
+    "icon": "🔋",
+    "avg": -2.56,
+    "best": {
+     "name": "대주전자재료",
+     "chg": 1.17
+    },
+    "worst": {
+     "name": "엘앤에프",
+     "chg": -4.34
+    },
+    "flags": 7
+   },
+   {
+    "name": "조선",
+    "icon": "🚢",
+    "avg": -0.81,
+    "best": {
+     "name": "HD현대마린솔루션",
+     "chg": 1.93
+    },
+    "worst": {
+     "name": "STX엔진",
+     "chg": -3.06
+    },
+    "flags": 3
+   },
+   {
+    "name": "바이오",
+    "icon": "💊",
+    "avg": -2.96,
+    "best": {
+     "name": "펩트론",
+     "chg": 3.37
+    },
+    "worst": {
+     "name": "에이비엘바이오",
+     "chg": -6.66
+    },
+    "flags": 8
+   }
+  ],
+  "world": {
+   "up": 0,
+   "down": 10,
+   "best": {
+    "name": "금 선물 (COMEX GC)",
+    "chg": -0.08
+   },
+   "worst": {
+    "name": "가권지수",
+    "chg": -5.31
+   }
+  },
+  "spot": [
+   {
+    "name": "반도체 장비",
+    "chg": 4.63
+   },
+   {
+    "name": "테슬라·전기차",
+    "chg": 4.14
+   },
+   {
+    "name": "한국·일본 증시",
+    "chg": -4.93
+   }
+  ],
+  "ext": {
+   "at": 1797023432620,
+   "sess": "post",
+   "live": true,
+   "rows": [
+    {
+     "sym": "SPY",
+     "name": "S&P500 ETF",
+     "sess": "post",
+     "px": 706.54,
+     "base": 705.29,
+     "change": 1.25,
+     "chg": 0.18,
+     "at": 1797023433000,
+     "checked_at": 1797023432622,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023433000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 705.29,
+     "latest_price": 706.54,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 2307846.0
+    },
+    {
+     "sym": "QQQ",
+     "name": "나스닥100 ETF",
+     "sess": "post",
+     "px": 641.2,
+     "base": 640.57,
+     "change": 0.63,
+     "chg": 0.1,
+     "at": 1797023432000,
+     "checked_at": 1797023432623,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023432000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 640.57,
+     "latest_price": 641.2,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 5853382.0
+    },
+    {
+     "sym": "SOXX",
+     "name": "반도체 ETF",
+     "sess": "post",
+     "px": 133.8,
+     "base": 133.75,
+     "change": 0.05,
+     "chg": 0.04,
+     "at": 1797023433000,
+     "checked_at": 1797023432623,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023433000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 133.75,
+     "latest_price": 133.8,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 4781699.0
+    },
+    {
+     "sym": "SOXL",
+     "name": "반도체 3배",
+     "sess": "post",
+     "px": 34.0716,
+     "base": 33.73,
+     "change": 0.3416,
+     "chg": 1.01,
+     "at": 1797023432000,
+     "checked_at": 1797023432623,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023432000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 33.73,
+     "latest_price": 34.0716,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 133464481.0
+    },
+    {
+     "sym": "EWY",
+     "name": "한국 ETF",
+     "sess": "post",
+     "px": 142.642,
+     "base": 142.39,
+     "change": 0.252,
+     "chg": 0.18,
+     "at": 1797023433000,
+     "checked_at": 1797023432626,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023433000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 142.39,
+     "latest_price": 142.642,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 3000720.0
+    },
+    {
+     "sym": "KORU",
+     "name": "한국 3배",
+     "sess": "post",
+     "px": 6.67,
+     "base": 6.64,
+     "change": 0.03,
+     "chg": 0.45,
+     "at": 1797023434000,
+     "checked_at": 1797023432627,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023434000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 6.64,
+     "latest_price": 6.67,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 40567992.0
+    },
+    {
+     "sym": "NVDA",
+     "name": "엔비디아",
+     "sess": "post",
+     "px": 127.922,
+     "base": 127.53,
+     "change": 0.392,
+     "chg": 0.31,
+     "at": 1797023434000,
+     "checked_at": 1797023432991,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023434000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 127.53,
+     "latest_price": 127.922,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 38043263.0
+    },
+    {
+     "sym": "ANT",
+     "name": "앤트로픽",
+     "sess": "post",
+     "px": 121.45,
+     "base": 121.08,
+     "change": 0.37,
+     "chg": 0.31,
+     "at": 1797023435000,
+     "checked_at": 1797023433143,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023435000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 121.08,
+     "latest_price": 121.45,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 6711867.0
+    },
+    {
+     "sym": "AAPL",
+     "name": "애플",
+     "sess": "post",
+     "px": 339.0,
+     "base": 338.65,
+     "change": 0.35,
+     "chg": 0.1,
+     "at": 1797023414000,
+     "checked_at": 1797023433591,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023414000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 338.65,
+     "latest_price": 339.0,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 657937.0
+    },
+    {
+     "sym": "MSFT",
+     "name": "마이크로소프트",
+     "sess": "post",
+     "px": 440.31,
+     "base": 439.91,
+     "change": 0.4,
+     "chg": 0.09,
+     "at": 1797023434000,
+     "checked_at": 1797023433842,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023434000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 439.91,
+     "latest_price": 440.31,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 552008.0
+    },
+    {
+     "sym": "GOOGL",
+     "name": "알파벳",
+     "sess": "post",
+     "px": 269.3134,
+     "base": 268.85,
+     "change": 0.4634,
+     "chg": 0.17,
+     "at": 1797023434000,
+     "checked_at": 1797023434292,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023434000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 268.85,
+     "latest_price": 269.3134,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 4918923.0
+    },
+    {
+     "sym": "AMZN",
+     "name": "아마존",
+     "sess": "post",
+     "px": 252.4804,
+     "base": 252.39,
+     "change": 0.0904,
+     "chg": 0.04,
+     "at": 1797023437000,
+     "checked_at": 1797023434694,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023437000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 252.39,
+     "latest_price": 252.4804,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 1094383.0
+    },
+    {
+     "sym": "META",
+     "name": "메타",
+     "sess": "post",
+     "px": 686.9988,
+     "base": 687.34,
+     "change": -0.3412,
+     "chg": -0.05,
+     "at": 1797023437000,
+     "checked_at": 1797023434945,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023437000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 687.34,
+     "latest_price": 686.9988,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 875668.0
+    },
+    {
+     "sym": "COHR",
+     "name": "코히런트",
+     "sess": "post",
+     "px": 255.5973,
+     "base": 255.83,
+     "change": -0.2327,
+     "chg": -0.09,
+     "at": 1797023418000,
+     "checked_at": 1797023435500,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023418000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 255.83,
+     "latest_price": 255.5973,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 567016.0
+    },
+    {
+     "sym": "LITE",
+     "name": "루멘텀",
+     "sess": "post",
+     "px": 574.5,
+     "base": 574.78,
+     "change": -0.28,
+     "chg": -0.05,
+     "at": 1797023436000,
+     "checked_at": 1797023435899,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023436000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 574.78,
+     "latest_price": 574.5,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 302446.0
+    },
+    {
+     "sym": "TSLA",
+     "name": "테슬라",
+     "sess": "post",
+     "px": 349.1918,
+     "base": 349.17,
+     "change": 0.0218,
+     "chg": 0.01,
+     "at": 1797023437000,
+     "checked_at": 1797023436198,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023437000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 349.17,
+     "latest_price": 349.1918,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 2362408.0
+    },
+    {
+     "sym": "AVGO",
+     "name": "브로드컴",
+     "sess": "post",
+     "px": 350.8449,
+     "base": 350.8,
+     "change": 0.0449,
+     "chg": 0.01,
+     "at": 1797023436000,
+     "checked_at": 1797023437111,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023436000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 350.8,
+     "latest_price": 350.8449,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 2462234.0
+    },
+    {
+     "sym": "AMD",
+     "name": "AMD",
+     "sess": "post",
+     "px": 420.02,
+     "base": 420.28,
+     "change": -0.26,
+     "chg": -0.06,
+     "at": 1797023437000,
+     "checked_at": 1797023437292,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023437000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 420.28,
+     "latest_price": 420.02,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 1696121.0
+    },
+    {
+     "sym": "MU",
+     "name": "마이크론",
+     "sess": "post",
+     "px": 758.48,
+     "base": 756.75,
+     "change": 1.73,
+     "chg": 0.23,
+     "at": 1797023438000,
+     "checked_at": 1797023437397,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023438000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 756.75,
+     "latest_price": 758.48,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 4640131.0
+    },
+    {
+     "sym": "INTC",
+     "name": "인텔",
+     "sess": "post",
+     "px": 54.7309,
+     "base": 54.65,
+     "change": 0.0809,
+     "chg": 0.15,
+     "at": 1797023437000,
+     "checked_at": 1797023437593,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023437000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 54.65,
+     "latest_price": 54.7309,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 6670482.0
+    },
+    {
+     "sym": "TSM",
+     "name": "TSMC",
+     "sess": "post",
+     "px": 331.4645,
+     "base": 330.97,
+     "change": 0.4945,
+     "chg": 0.15,
+     "at": 1797023434000,
+     "checked_at": 1797023437995,
+     "live": true,
+     "stale": false,
+     "src": "NH",
+     "source_timestamp": 1797023434000,
+     "trade_date": "2026-12-11",
+     "market_session": "AFTER",
+     "venue": "EXCHANGE",
+     "venue_name": "통합시세",
+     "regular_close": 330.97,
+     "latest_price": 331.4645,
+     "session_label": "애프터마켓",
+     "kst": "06:10",
+     "session_volume": 1817786.0
+    }
+   ],
+   "us": {
+    "market_session": "AFTER",
+    "session_label": "애프터마켓",
+    "trade_date": "2026-12-11",
+    "overnight_venues": [
+     "XNAS"
+    ],
+    "at": 1797023432620
+   }
+  },
+  "telegram_market": [
+   {
+    "name": "미국 통화정책",
+    "lead": {
+     "ts": 1797020661000,
+     "text": "월러 연준 이사, 근원 인플레이션의 끈적한 상태 지속 및 완화된 CPI 보고서만으로는 여전히 불충분하며, 금리 인하를 위해서는 지속적인 하락세가 필요하다고 밝힘",
+     "src": "김치터미널"
+    },
+    "related": [
+     {
+      "ts": 1797020353000,
+      "text": "시카고 연은 총재 \"연준, 물가 대응 늦었을 수도…더 공격적 긴축\"",
+      "src": "뉴시스"
+     },
+     {
+      "ts": 1797019274000,
+      "text": "연준의 월러는 트럼프의 금리 요구에 대한 이메일을 읽고 \"삭제했다\"고 말했습니다",
+      "src": "로이터"
+     },
+     {
+      "ts": 1797012060000,
+      "text": "연준이 인플레이션에 대한 태도를 바꾸고 금리 인상에 대해 강경하게 이야기하게 된 이유",
+      "src": "MarketWatch"
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "원유 공급",
+    "lead": {
+     "ts": 1797013577000,
+     "text": "라이트 미국 에너지부 장관: \"미국은 호르무즈 해협 내 더 많은 원유 운반선 배치를 원함\"",
+     "src": "김치터미널"
+    },
+    "related": [
+     {
+      "ts": 1797002979000,
+      "text": "국제유가 6% 급락…수요 둔화에 중동 공급 확대 겹쳐",
+      "src": "한국경제"
+     }
+    ],
+    "quotes": [],
+    "move": {
+     "name": "WTI",
+     "move": 1.93,
+     "unit": "pct",
+     "start": 1797001620000,
+     "end": 1797006960000
+    }
+   }
+  ],
+  "reg": {
+   "SP500": {
+    "px": 7066.17,
+    "prev": 7046.57,
+    "chg": 0.28,
+    "at": 1797023431000,
+    "open": false
+   },
+   "XYZ100": {
+    "px": 26312.846,
+    "prev": 25980.117,
+    "chg": 1.28,
+    "at": 1797023430000,
+    "open": false
+   },
+   "EWY": {
+    "px": 142.4,
+    "prev": 142.93,
+    "chg": -0.37,
+    "at": 1797022800000,
+    "open": false
+   },
+   "KORU": {
+    "px": 6.64,
+    "prev": 6.76,
+    "chg": -1.78,
+    "at": 1797022801000,
+    "open": false
+   },
+   "SOXL": {
+    "px": 34.11,
+    "prev": 30.56,
+    "chg": 11.62,
+    "at": 1797022800000,
+    "open": false
+   }
+  },
+  "checkpoints": [
+   {
+    "time": "",
+    "title": "제8회 그룹 스터디 · 캔들 패턴·종·시·저·고"
+   }
+  ],
+  "lev": {
+   "at": 1797023443398,
+   "items": [
+    {
+     "sym": "SOXL",
+     "name": "미국 반도체 3배",
+     "base": "필라델피아 반도체지수",
+     "prev": 30.56,
+     "prev_h": 37.35,
+     "ma5_prev": 34.16,
+     "streak_prev": 0,
+     "px": 34.11,
+     "o": 31.49,
+     "h": 34.76,
+     "l": 30.54,
+     "chg": 11.62,
+     "gap": 3.03,
+     "gap_over_high": false,
+     "open_over_ma5": false,
+     "ma5": 33.35,
+     "over_ma5": true,
+     "vs_ma5": 2.29,
+     "bull": true,
+     "streak": 1,
+     "three": false,
+     "ma20": 40.3,
+     "over_ma20": false,
+     "vs_ma20": -15.35,
+     "hi20": 68.91,
+     "lo20": 24.61,
+     "from_hi20": -50.5,
+     "from_lo20": 38.6,
+     "vol_ratio": 0.92,
+     "day": "2026-12-11",
+     "at": 1797022800000,
+     "open": true,
+     "base_chg": 4.24,
+     "base_over_ma5": true,
+     "x3": 12.72,
+     "x3_gap": -1.1,
+     "ext": {
+      "sess": "post",
+      "px": 34.06,
+      "base": 33.73,
+      "change": 0.33,
+      "chg": 0.98,
+      "at": 1797023443000,
+      "checked_at": 1797023444100,
+      "live": true,
+      "stale": false,
+      "src": "NH",
+      "source_timestamp": 1797023443000,
+      "trade_date": "2026-12-11",
+      "market_session": "AFTER",
+      "venue": "EXCHANGE",
+      "venue_name": "통합시세",
+      "regular_close": 33.73,
+      "latest_price": 34.06,
+      "session_label": "애프터마켓",
+      "kst": "06:10",
+      "session_volume": 133482716.0
+     },
+     "h24": {
+      "px": 34.06,
+      "vs_reg": -0.16
+     },
+     "members": {
+      "up": [
+       {
+        "name": "브로드컴",
+        "chg": 8.72
+       },
+       {
+        "name": "마이크론",
+        "chg": 6.62
+       },
+       {
+        "name": "ASML",
+        "chg": 5.3
+       }
+      ],
+      "down": [
+       {
+        "name": "엔비디아",
+        "chg": 1.56
+       },
+       {
+        "name": "TSMC",
+        "chg": 1.97
+       },
+       {
+        "name": "램리서치",
+        "chg": 2.41
+       }
+      ],
+      "n": 13,
+      "n_up": 13
+     }
+    },
+    {
+     "sym": "KORU",
+     "name": "한국 3배",
+     "base": "EWY(MSCI 한국)",
+     "prev": 6.76,
+     "prev_h": 7.95,
+     "ma5_prev": 7.34,
+     "streak_prev": 0,
+     "px": 6.64,
+     "o": 6.52,
+     "h": 6.79,
+     "l": 6.4,
+     "chg": -1.78,
+     "gap": -3.55,
+     "gap_over_high": false,
+     "open_over_ma5": false,
+     "ma5": 7.14,
+     "over_ma5": false,
+     "vs_ma5": -7.05,
+     "bull": false,
+     "streak": 0,
+     "three": false,
+     "ma20": 6.83,
+     "over_ma20": false,
+     "vs_ma20": -2.75,
+     "hi20": 8.96,
+     "lo20": 4.4,
+     "from_hi20": -25.89,
+     "from_lo20": 50.91,
+     "vol_ratio": 0.74,
+     "day": "2026-12-11",
+     "at": 1797022801000,
+     "open": true,
+     "base_chg": -0.37,
+     "base_over_ma5": false,
+     "x3": -1.11,
+     "x3_gap": -0.67,
+     "ext": {
+      "sess": "post",
+      "px": 6.67,
+      "base": 6.64,
+      "change": 0.03,
+      "chg": 0.45,
+      "at": 1797023443000,
+      "checked_at": 1797023445006,
+      "live": true,
+      "stale": false,
+      "src": "NH",
+      "source_timestamp": 1797023443000,
+      "trade_date": "2026-12-11",
+      "market_session": "AFTER",
+      "venue": "EXCHANGE",
+      "venue_name": "통합시세",
+      "regular_close": 6.64,
+      "latest_price": 6.67,
+      "session_label": "애프터마켓",
+      "kst": "06:10",
+      "session_volume": 40568918.0
+     },
+     "base_ext": {
+      "sess": "post",
+      "px": 142.5535,
+      "base": 142.39,
+      "change": 0.1635,
+      "chg": 0.11,
+      "at": 1797023442000,
+      "checked_at": 1797023445148,
+      "live": true,
+      "stale": false,
+      "src": "NH",
+      "source_timestamp": 1797023442000,
+      "trade_date": "2026-12-11",
+      "market_session": "AFTER",
+      "venue": "EXCHANGE",
+      "venue_name": "통합시세",
+      "regular_close": 142.39,
+      "latest_price": 142.5535,
+      "session_label": "애프터마켓",
+      "kst": "06:10",
+      "session_volume": 3000876.0
+     },
+     "h24": {
+      "px": 6.66,
+      "vs_reg": 0.38
+     },
+     "kr200": -0.77
+    },
+    {
+     "sym": "DRAM",
+     "name": "라운드힐 메모리 ETF(SK하이닉스·마이크론·삼성전자 중심)",
+     "base": "",
+     "prev": 39.62,
+     "prev_h": 42.73,
+     "ma5_prev": 40.66,
+     "streak_prev": 0,
+     "px": 40.33,
+     "o": 39.6,
+     "h": 40.76,
+     "l": 39.2,
+     "chg": 1.79,
+     "gap": -0.05,
+     "gap_over_high": false,
+     "open_over_ma5": false,
+     "ma5": 40.28,
+     "over_ma5": true,
+     "vs_ma5": 0.12,
+     "bull": true,
+     "streak": 1,
+     "three": false,
+     "ma20": 39.67,
+     "over_ma20": true,
+     "vs_ma20": 1.66,
+     "hi20": 44.9,
+     "lo20": 31.92,
+     "from_hi20": -10.18,
+     "from_lo20": 26.35,
+     "vol_ratio": 1.05,
+     "day": "2026-12-11",
+     "at": 1797022799000,
+     "open": true
+    },
+    {
+     "sym": "SKHY",
+     "name": "SK하이닉스 ADR(나스닥, 10주 = 원주 1주)",
+     "base": "",
+     "prev": 124.62,
+     "prev_h": 133.65,
+     "ma5_prev": 128.63,
+     "streak_prev": 0,
+     "px": 128.85,
+     "o": 124.48,
+     "h": 129.1,
+     "l": 123.37,
+     "chg": 3.39,
+     "gap": -0.11,
+     "gap_over_high": false,
+     "open_over_ma5": false,
+     "ma5": 127.94,
+     "over_ma5": true,
+     "vs_ma5": 0.71,
+     "bull": true,
+     "streak": 1,
+     "three": false,
+     "ma20": 124.7,
+     "over_ma20": true,
+     "vs_ma20": 3.33,
+     "hi20": 142.18,
+     "lo20": 101.91,
+     "from_hi20": -9.38,
+     "from_lo20": 26.44,
+     "vol_ratio": 0.76,
+     "day": "2026-12-11",
+     "at": 1797022800000,
+     "open": true
+    },
+    {
+     "sym": "MU",
+     "name": "마이크론(미국 메모리 대장)",
+     "base": "",
+     "prev": 709.77,
+     "prev_h": 776.73,
+     "ma5_prev": 703.84,
+     "streak_prev": 0,
+     "px": 756.75,
+     "o": 727.86,
+     "h": 764.42,
+     "l": 719.57,
+     "chg": 6.62,
+     "gap": 2.55,
+     "gap_over_high": false,
+     "open_over_ma5": true,
+     "ma5": 709.77,
+     "over_ma5": true,
+     "vs_ma5": 6.62,
+     "bull": true,
+     "streak": 1,
+     "three": false,
+     "ma20": 698.21,
+     "over_ma20": true,
+     "vs_ma20": 8.38,
+     "hi20": 799.7,
+     "lo20": 548.13,
+     "from_hi20": -5.37,
+     "from_lo20": 38.06,
+     "vol_ratio": 1.15,
+     "day": "2026-12-11",
+     "at": 1797022801000,
+     "open": true
+    },
+    {
+     "sym": "SOXS",
+     "name": "미국 반도체 3배 인버스",
+     "base": "필라델피아 반도체지수",
+     "prev": 54.81,
+     "prev_h": 55.24,
+     "ma5_prev": 50.96,
+     "streak_prev": 1,
+     "px": 48.77,
+     "o": 53.47,
+     "h": 55.14,
+     "l": 47.55,
+     "chg": -11.02,
+     "gap": -2.44,
+     "gap_over_high": false,
+     "open_over_ma5": true,
+     "ma5": 51.43,
+     "over_ma5": false,
+     "vs_ma5": -5.17,
+     "bull": false,
+     "streak": 0,
+     "three": false,
+     "ma20": 53.8,
+     "over_ma20": false,
+     "vs_ma20": -9.35,
+     "hi20": 84.86,
+     "lo20": 37.75,
+     "from_hi20": -42.53,
+     "from_lo20": 29.19,
+     "vol_ratio": 1.08,
+     "day": "2026-12-11",
+     "at": 1797022800000,
+     "open": true,
+     "base_chg": 4.24,
+     "base_over_ma5": true,
+     "x3": -12.72,
+     "x3_gap": 1.7,
+     "ext": {
+      "sess": "post",
+      "px": 48.72,
+      "base": 48.62,
+      "change": 0.1,
+      "chg": 0.21,
+      "at": 1797023446000,
+      "checked_at": 1797023446806,
+      "live": true,
+      "stale": false,
+      "src": "NH",
+      "source_timestamp": 1797023446000,
+      "trade_date": "2026-12-11",
+      "market_session": "AFTER",
+      "venue": "EXCHANGE",
+      "venue_name": "통합시세",
+      "regular_close": 48.62,
+      "latest_price": 48.72,
+      "session_label": "애프터마켓",
+      "kst": "06:10",
+      "session_volume": 54351132.0
+     },
+     "h24": {
+      "px": 48.75,
+      "vs_reg": -0.03
+     }
+    }
+   ]
+  }
+ },
+ {
   "day": "2026-12-11",
   "slot": "22:15",
   "title": "미국 개장 전 선물·유가 점검",
