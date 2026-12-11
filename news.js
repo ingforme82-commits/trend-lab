@@ -782,17 +782,18 @@
     ].filter(Boolean);
   }
 
-  let treasurySpreadHistory = [], treasuryEquityHistory = [];
+  let treasurySpreadHistory = [], treasuryEquityHistory = [], treasuryKospiHistory = [];
   async function loadTreasurySpreadHistory() {
     try {
-      const sources = ["data/treasury-spread-history.json", "data/treasury-equity-history.json"];
-      const [spread, equity] = await Promise.allSettled(sources.map(async (url) => {
+      const sources = ["data/treasury-spread-history.json", "data/treasury-equity-history.json", "data/treasury-kospi-history.json"];
+      const [spread, equity, kospi] = await Promise.allSettled(sources.map(async (url) => {
         const response = await fetch(url, {signal: AbortSignal.timeout(8000)});
         if (!response.ok) throw Error("Historical observations unavailable");
         return response.json();
       }));
       if (Array.isArray(spread.value)) treasurySpreadHistory = spread.value;
       if (Array.isArray(equity.value)) treasuryEquityHistory = equity.value;
+      if (Array.isArray(kospi.value)) treasuryKospiHistory = kospi.value;   // 12/11 운영자: 금리차에 코스피도
       drawTreasurySpread();
     } catch { /* The live feed remains available. */ }
   }
@@ -826,6 +827,11 @@
       {name: "나스닥 종합", color: "#a14914", points: equity.map(([d, n]) => [d, n / startEquity[1] * 100])},
       {name: "S&P 500", color: "#087e79", points: equity.map(([d, , sp]) => [d, sp / startEquity[2] * 100])}
     ] : [];
+    // 12/11 운영자 "금리차에 코스피도": 같은 시작일(첫 지수 종가) = 100 으로 맞춘 코스피 일별 종가(한국 거래일)
+    const kospi = [...new Map([...treasuryKospiHistory, ...(window.trlUst?.kospi_10y || [])].map((r) => [r[0], r])).values()]
+      .filter(([d, v]) => /^\d{4}-\d{2}-\d{2}$/.test(d) && v > 0 && d >= (startEquity ? startEquity[0] : rows[0][0]) && d <= rows.at(-1)[0])
+      .sort((a, b) => a[0].localeCompare(b[0]));
+    if (startEquity && kospi.length) equitySeries.push({name: "코스피", color: "#6d4bb3", points: kospi.map(([d, v]) => [d, v / kospi[0][1] * 100])});
     const equityTop = Math.max(100, ...equitySeries.flatMap((line) => line.points.map(([, v]) => v)));
     const equityTick = Math.max(25, Math.ceil(equityTop / 400) * 25);
     const equityMax = Math.ceil(equityTop / equityTick) * equityTick;
@@ -842,7 +848,7 @@
     const notes = turns.length ? `<ol class="fine">${turns.map(({day, value, title, note}, i) =>
       `<li><b>${title} · ${signed(value)}bp</b> <small>(${day}${i ? ` · 직전 변곡점 대비 ${signed(value - turns[i - 1].value)}bp` : ""})</small> ${note}</li>`).join("")}</ol>` : "";
     box.innerHTML = `<p class="tick-group">${title} <strong>${signed(value)}bp</strong> <small>${day}</small></p>
-      <svg viewBox="0 0 640 184" role="img" aria-label="미국 국채 10년−2년 금리차, 나스닥 종합, S&P 500 장기 일별 비교" style="display:block;width:100%;max-width:820px;color:var(--navy)">
+      <svg viewBox="0 0 640 184" role="img" aria-label="미국 국채 10년−2년 금리차, 나스닥 종합, S&P 500, 코스피 장기 일별 비교" style="display:block;width:100%;max-width:820px;color:var(--navy)">
         <line x1="45" x2="586" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="4 4"/>
         ${[...new Set([0, low, high])].map((v) => `<text x="3" y="${y(v) + 3}" fill="currentColor" font-size="10">${signed(v)}bp</text>`).join("")}
         <polyline points="${values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" stroke="currentColor" stroke-width="1.6" fill="none"/>
@@ -850,7 +856,7 @@
         ${equitySeries.length ? [0, equityMax / 2, equityMax].map((v) => `<text x="595" y="${yEquity(v) + 3}" font-size="10" fill="currentColor">${v}</text>`).join("") : ""}
         ${markers}<circle cx="${x(last)}" cy="${y(value)}" r="3" fill="currentColor"/>
         ${years.map(([year, i]) => `<text x="${x(i)}" y="177" fill="currentColor" font-size="10" text-anchor="middle">${year}</text>`).join("")}
-      </svg>${legend}${notes}<p class="fine"><a href="https://fred.stlouisfed.org/series/T10Y2Y">금리차</a> · <a href="https://fred.stlouisfed.org/series/NASDAQCOM">나스닥 종합</a> · <a href="https://fred.stlouisfed.org/series/SP500">S&amp;P 500</a> · <a href="https://www.federalreserve.gov/monetarypolicy/openmarket.htm">연준 기준금리 이력</a></p>`;
+      </svg>${legend}${notes}<p class="fine"><a href="https://fred.stlouisfed.org/series/T10Y2Y">금리차</a> · <a href="https://fred.stlouisfed.org/series/NASDAQCOM">나스닥 종합</a> · <a href="https://fred.stlouisfed.org/series/SP500">S&amp;P 500</a> · 코스피(야후 ^KS11 일별 종가) · <a href="https://www.federalreserve.gov/monetarypolicy/openmarket.htm">연준 기준금리 이력</a></p>`;
   }
 
   function drawWorld() {

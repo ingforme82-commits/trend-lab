@@ -470,6 +470,24 @@ def equity_recent() -> list[list]:
             for d in sorted(set(n) & set(s)) if last_day < d and (d < day or (closed and d == day))]
 
 
+def kospi_recent() -> list[list]:
+    """12/11 운영자 "금리차에 코스피도": data/treasury-kospi-history.json(2016-12-05 종가=100, 12/10까지 고정) 뒤의
+    코스피 일별 종가를 같은 기준으로 이어 붙인다. 야후 ^KS11 일봉 — 정규장 마감(15:30) 전 오늘 봉은 뺀다."""
+    hist = json.loads((ROOT / "data" / "treasury-kospi-history.json").read_text(encoding="utf-8"))
+    last_day, last_v = hist[-1]
+    u = "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?interval=1d&range=3mo"
+    r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=10).read())["chart"]["result"][0]
+    tz = ZoneInfo("Asia/Seoul")
+    days = [datetime.fromtimestamp(t, tz).strftime("%Y-%m-%d") for t in r.get("timestamp") or []]
+    k = {d: c for d, c in zip(days, r["indicators"]["quote"][0].get("close") or []) if c}
+    if last_day not in k:
+        return []
+    now = datetime.now(tz)
+    day = now.strftime("%Y-%m-%d")
+    closed = now.hour * 60 + now.minute >= 15 * 60 + 40
+    return [[d, round(last_v * k[d] / k[last_day], 4)] for d in sorted(k) if last_day < d and (d < day or (closed and d == day))]
+
+
 def us10y() -> dict:
     """미 10년물 국채 금리(%). ust()의 10년물(CNBC) — 없으면 야후 ^TNX."""
     return ust().get("10Y") or _yield_yf("%5ETNX") or {}

@@ -862,6 +862,11 @@ def build() -> dict:
             out["ust"] = {**out["ust"], "equity_10y": equity_recent()}
         except Exception as e:  # noqa: BLE001
             log(f"금리차 차트 지수 건너뜀: {type(e).__name__}: {e}")
+        try:                                              # 12/11 운영자: 금리차 차트에 코스피도
+            from market_extra import kospi_recent
+            out["ust"] = {**out["ust"], "kospi_10y": kospi_recent()}
+        except Exception as e:  # noqa: BLE001
+            log(f"금리차 차트 코스피 건너뜀: {type(e).__name__}: {e}")
         try:                                              # 국채 금리 분 단위 기록
             from moves import record_us10y, record_yield, yield_series
             t10 = (out["ust"] or {}).get("10Y") or out["us10y"] or {}
