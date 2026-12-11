@@ -1361,7 +1361,7 @@
       return best && {...best, n: touch(best.v, col)}; };
     return {res: pick(ph, 2, true), sup: pick(pl, 3, false), top: Math.max(...rows.slice(from).map((r) => r[2]))};
   }
-  const CH_HIDE = new Set(["YM=F", "229200", "^SOX"]);
+  const CH_HIDE = new Set(["YM=F", "229200", "^SOX", "ES=F", "NQ=F"]);   // 12/11 운영자: 지수 선물은 시세 속보와 중복 → 추세 흐름에서 뺌(지수 카드의 선물 실시간 칸·SQQQ 기준은 유지)
   function antSessionPrices(it, cc) {
     const ny = new Intl.DateTimeFormat("sv-SE", {timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"});
     const nyClock = new Intl.DateTimeFormat("en-GB", {timeZone: "America/New_York", hour: "2-digit", minute: "2-digit", hourCycle: "h23"});
