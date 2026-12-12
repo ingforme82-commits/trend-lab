@@ -46,18 +46,34 @@
     const fmt = (n, digits) => n.toLocaleString("ko-KR", { maximumFractionDigits: digits });
     const won = (n) => !Number.isFinite(n) ? "—" : n >= 1000000
       ? `${fmt(n / 1000000, 2)}조 원` : `${fmt(n / 100, 2)}억 원`;
-    const row = (label, value, stat, key, detail = "") => {
+    const row = (label, value, stat, key, detail = "", mark = "") => {
       const change = stat.change?.[key];
       const delta = Number.isFinite(change)
         ? ` · 전 거래일 대비 ${change > 0 ? "+" : change < 0 ? "−" : ""}${won(Math.abs(change))}` : "";
-      return `<tr><th scope="row">${label}</th><td><strong>${won(value)}</strong>
+      return `<tr><th scope="row">${label}</th><td><strong>${won(value)}</strong>${mark}
         <small class="fl-basis">${esc(stat.date || "기준일 미확인")}${delta}${detail}</small></td></tr>`;
     };
     if (!Number.isFinite(credit.total) && !Number.isFinite(unpaid.amount) && !Number.isFinite(forced.amount)) {
       box.innerHTML = '<p class="fine">신용·미수 통계를 불러오지 못했습니다.</p>';
       return;
     }
-    const ratio = Number.isFinite(forced.ratio) ? ` · 미수금 대비 ${fmt(forced.ratio, 2)}%` : "";
+    // Amount fields are in million KRW. The reported ratio is already in percentage points.
+    const levels = ["안정", "보통", "주의", "경계", "위험", "극단적 청산"];
+    const colors = [["#d8f6e7","#085638"],["#e1eeff","#174688"],["#fff2be","#684900"],["#ffe4cd","#873600"],["#ffe0e3","#9c1729"],["#f0ddff","#63148b"]];
+    const limits = [[8000,10000,12000,15000],[50,150,300,500,1000],[0.5,1.5,3,5,10]];
+    const badge = (value, column, date) => {
+      const valid = Number.isFinite(value) && value >= 0 && /^\d{4}-\d{2}-\d{2}$/.test(date || "") && Number.isFinite(Date.parse(date));
+      const idx = valid ? limits[column].filter(t => value >= t).length : -1;
+      const [bg,fg] = colors[idx] || ["#eceef1","#404753"];
+      return `<span style="display:inline-block;margin:2px 0 2px 6px;padding:2px 8px;border-radius:10px;white-space:nowrap;font-size:12px;font-weight:700;background:${bg};color:${fg}">${levels[idx] || "판단 보류"}</span>`;
+    };
+    const inEok = value => Number.isFinite(value) && value >= 0 ? value/100 : null;
+    const ratio = Number.isFinite(forced.ratio) && forced.ratio >= 0 ? fmt(forced.ratio, 4)+"%" : "—";
+    const guide = limits.map((cuts,i) => {
+      const first = i===0 ? "미수금" : i===1 ? "반대매매액" : "반대매매 비중";
+      const unit = i===2 ? "%" : "억";
+      return `<p style="margin:6px 0"><b>${first}</b><br>안정 ${fmt(cuts[0],1)}${unit} 미만 · ${cuts.map((cut,n)=>levels[n+1]+" "+fmt(cut,1)+unit+" 이상").join(" · ")}</p>`;
+    }).join("");
 
     // 12/12 운영자: 대기 자금(투자자예탁금)을 신용·미수와 한 표에 — 예탁금 대비 신용 비율로 빚 비중을 함께 본다
     const lev = Number.isFinite(credit.total) && deposit.amount > 0 && credit.date === deposit.date
@@ -67,9 +83,10 @@
       ${row("신용융자 잔고", credit.total, credit, "total", lev)}
       ${row("코스피 신용융자", credit.kospi, credit, "kospi")}
       ${row("코스닥 신용융자", credit.kosdaq, credit, "kosdaq")}
-      ${row("위탁매매 미수금", unpaid.amount, unpaid, "amount")}
-      ${row("미수금 반대매매", forced.amount, forced, "amount", ratio)}
-    </tbody></table><p class="fine">일별 공표 · 전 거래일 기준</p>`;   // 12/12: 공급처 이름·외부 링크 빼기(AGENTS 7·9번)
+      ${row("위탁매매 미수금", unpaid.amount, unpaid, "amount", "", badge(inEok(unpaid.amount),0,unpaid.date))}
+      ${row("미수금 반대매매", forced.amount, forced, "amount", "", badge(inEok(forced.amount),1,forced.date))}
+      <tr><th scope="row">전일 미수금 대비 반대매매 비중</th><td><strong>${ratio}</strong>${badge(forced.ratio,2,forced.date)}<small class="fl-basis">${esc(forced.date || "기준일 미확인")}</small></td></tr>
+    </tbody></table><p class="fine">표시일 기준 · TRLAB 자체 등급 · 신용융자·스탁론 강제매도 제외</p><details class="fine" style="white-space:normal;line-height:1.7"><summary style="cursor:pointer;padding:6px 0">위험 단계별 기준 보기</summary>각 지표에서 도달한 가장 높은 단계를 표시합니다. 미수금은 결제 부족액이며 전액이 강제매도되지는 않습니다. 비중은 당일 반대매매액을 전 거래일 미수금과 비교한 공표값입니다. ${guide}이 등급만으로 다음 거래일 매도 규모나 시장 바닥을 판단할 수 없습니다.</details>`;   // 12/12: 공급처 이름·외부 링크 빼기(AGENTS 7·9번)
   }
   const kst = (ms) => new Date(ms + (new Date().getTimezoneOffset() + 540) * 60000);
   const marketLocale = document.documentElement.dataset.marketLocale || "ko-KR";
