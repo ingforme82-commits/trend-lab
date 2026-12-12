@@ -68,6 +68,50 @@ window.TRL_UI = {
 "id": "SOL SK hynix Futures Inverse 2X",
 "ar": "SOL عقود SK hynix الآجلة عكسي 2X"
 },
+"투자자예탁금(증시 대기 자금)": {
+"en": "Investor deposits (cash waiting in the market)",
+"ja": "投資者預託金（待機資金）",
+"zh-hans": "投资者存款（待入市资金）",
+"zh-hant": "投資人存款（待入市資金）",
+"fr": "Dépôts des investisseurs (liquidités en attente)",
+"de": "Anlegereinlagen (wartendes Kapital)",
+"vi": "Tiền gửi nhà đầu tư (vốn chờ)",
+"id": "Dana nasabah (dana menunggu)",
+"ar": "ودائع المستثمرين (سيولة منتظرة)"
+},
+"국내 증시 대기 자금·신용·미수": {
+"en": "Korea: waiting cash · margin loans · unpaid trades",
+"ja": "韓国株：待機資金・信用・未収",
+"zh-hans": "韩国股市：待入市资金·融资·未缴款",
+"zh-hant": "韓國股市：待入市資金·融資·未繳款",
+"fr": "Corée : liquidités en attente · crédit · impayés",
+"de": "Korea: wartendes Kapital · Kredit · offene Zahlungen",
+"vi": "Hàn Quốc: vốn chờ · vay ký quỹ · khoản chưa thanh toán",
+"id": "Korea: dana menunggu · kredit · belum dibayar",
+"ar": "كوريا: سيولة منتظرة · تمويل بالهامش · مستحقات غير مسددة"
+},
+"대기 자금·신용·미수 통계 확인 중": {
+"en": "Checking waiting cash, margin and unpaid statistics",
+"ja": "待機資金・信用・未収の統計を確認中",
+"zh-hans": "正在确认待入市资金·融资·未缴款统计",
+"zh-hant": "正在確認待入市資金·融資·未繳款統計",
+"fr": "Vérification des statistiques de liquidités, crédit et impayés",
+"de": "Statistiken zu Kapital, Kredit und offenen Zahlungen werden geprüft",
+"vi": "Đang kiểm tra số liệu vốn chờ, ký quỹ và chưa thanh toán",
+"id": "Memeriksa statistik dana menunggu, kredit dan belum dibayar",
+"ar": "جارٍ التحقق من إحصاءات السيولة والتمويل والمستحقات"
+},
+"일별 공표 · 전 거래일 기준": {
+"en": "Published daily · as of the previous trading day",
+"ja": "毎日公表 · 前営業日基準",
+"zh-hans": "每日公布 · 以前一交易日为准",
+"zh-hant": "每日公布 · 以前一交易日為準",
+"fr": "Publié chaque jour · au jour de bourse précédent",
+"de": "Täglich veröffentlicht · Stand Vortag",
+"vi": "Công bố hằng ngày · tính đến phiên trước",
+"id": "Diumumkan harian · per hari bursa sebelumnya",
+"ar": "تُنشر يوميًا · حتى يوم التداول السابق"
+},
 "넥장": {
 "en": "NXT",
 "ja": "NXT",

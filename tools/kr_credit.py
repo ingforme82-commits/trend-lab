@@ -62,6 +62,10 @@ def varro_snapshot(html, today):
     kospi, kosdaq = re.search(r"코스피 ([\d.]+)조 원 · 코스닥 ([\d.]+)조 원", credit_html).groups()
     unpaid_date, unpaid, _ = card("unpaid")
     forced_date, forced, forced_html = card("forced")
+    try:
+        deposit = dict(zip(("date", "amount"), card("deposit")[:2]))
+    except (IndexError, AttributeError, ValueError):
+        deposit = {}
     ratio = float(re.search(r"미수금 대비 반대매매 비중 ([\d.]+)%", forced_html)[1])
     return {
         "source": "varro",
@@ -70,6 +74,7 @@ def varro_snapshot(html, today):
                    "kosdaq": float(Decimal(kosdaq) * 1_000_000)},
         "unpaid": {"date": unpaid_date, "amount": unpaid},
         "forced": {"date": forced_date, "amount": forced, "ratio": ratio},
+        **({"deposit": deposit} if deposit else {}),
     }
 
 
@@ -86,8 +91,11 @@ def collect():
         return snapshot
     try:
         credit = freesis_rows("70", today, {"total": 2, "kospi": 3, "kosdaq": 4})
-        funds = freesis_rows("60", today, {"unpaid": 5, "forced": 6, "ratio": 7})
+        # 12/12 운영자 "대기 자금 규모도 미수·신용과 같이": 증시자금추이(60) 2열 = 투자자예탁금(백만 원)
+        funds = freesis_rows("60", today, {"deposit": 2, "unpaid": 5, "forced": 6, "ratio": 7})
         fresh = {"source": "freesis", "credit": credit,
+                 "deposit": {"date": funds["date"], "amount": funds["deposit"],
+                             "change": {"amount": funds["change"].get("deposit")}},
                  "unpaid": {"date": funds["date"], "amount": funds["unpaid"],
                             "change": {"amount": funds["change"].get("unpaid")}},
                  "forced": {"date": funds["date"], "amount": funds["forced"], "ratio": funds["ratio"],

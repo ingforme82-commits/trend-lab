@@ -42,7 +42,7 @@
   function renderMarketCredit(data) {
     const box = document.getElementById("marketCreditData");
     if (!box) return;
-    const credit = data?.credit || {}, unpaid = data?.unpaid || {}, forced = data?.forced || {};
+    const credit = data?.credit || {}, unpaid = data?.unpaid || {}, forced = data?.forced || {}, deposit = data?.deposit || {};
     const fmt = (n, digits) => n.toLocaleString("ko-KR", { maximumFractionDigits: digits });
     const won = (n) => !Number.isFinite(n) ? "—" : n >= 1000000
       ? `${fmt(n / 1000000, 2)}조 원` : `${fmt(n / 100, 2)}억 원`;
@@ -58,14 +58,18 @@
       return;
     }
     const ratio = Number.isFinite(forced.ratio) ? ` · 미수금 대비 ${fmt(forced.ratio, 2)}%` : "";
-    const source = data.source === "varro" ? ' · <a href="https://varro.co.kr/funds/">바로증시 집계</a>' : "";
+
+    // 12/12 운영자: 대기 자금(투자자예탁금)을 신용·미수와 한 표에 — 예탁금 대비 신용 비율로 빚 비중을 함께 본다
+    const lev = Number.isFinite(credit.total) && deposit.amount > 0 && credit.date === deposit.date
+      ? ` · 예탁금 대비 신용 ${fmt(100 * credit.total / deposit.amount, 1)}%` : "";
     box.innerHTML = `<table class="fl-t credit-table"><tbody>
-      ${row("신용융자 잔고", credit.total, credit, "total")}
+      ${Number.isFinite(deposit.amount) ? row("투자자예탁금(증시 대기 자금)", deposit.amount, deposit, "amount") : ""}
+      ${row("신용융자 잔고", credit.total, credit, "total", lev)}
       ${row("코스피 신용융자", credit.kospi, credit, "kospi")}
       ${row("코스닥 신용융자", credit.kosdaq, credit, "kosdaq")}
       ${row("위탁매매 미수금", unpaid.amount, unpaid, "amount")}
       ${row("미수금 반대매매", forced.amount, forced, "amount", ratio)}
-    </tbody></table><p class="fine"><a href="https://freesis.kofia.or.kr/">금융투자협회 종합통계</a>${source} · 일별 공표</p>`;
+    </tbody></table><p class="fine">일별 공표 · 전 거래일 기준</p>`;   // 12/12: 공급처 이름·외부 링크 빼기(AGENTS 7·9번)
   }
   const kst = (ms) => new Date(ms + (new Date().getTimezoneOffset() + 540) * 60000);
   const marketLocale = document.documentElement.dataset.marketLocale || "ko-KR";
