@@ -21784,6 +21784,18 @@ window.TRL_UI = {
 "vi": "Tin nóng ‘{0} năm nắm quyền’ Netanyahu thất thủ… “Hãy chú ý đến hiệu ứng cánh bướm của giá dầu, lãi suất và thị trường chứng khoán” [Đầu tư{1}]",
 "id": "Breaking News ‘{0} tahun berkuasa’ Netanyahu jatuh… “Perhatikan efek kupu-kupu dari harga minyak, suku bunga, dan pasar saham” [Investasi{1}]",
 "ar": "خبر عاجل '{0} سنوات في السلطة’ نتنياهو يسقط… “انتبه إلى تأثير الفراشة لأسعار النفط وأسعار الفائدة وسوق الأوراق المالية” [الاستثمار{1}]"
+},
+"속보 인플레이션에 대한 트럼프의 지지율이 사상 최저치를 기록했다고 CNBC 조사에서 밝혀졌습니다": {
+"_mt": 1,
+"en": "BREAKING: Trump's approval rating on inflation hits record low, CNBC survey finds",
+"ja": "速報インフレに対するトランプの支持率が史上最低値を記録したことをCNBC調査で明らかにした",
+"zh-hans": "突发：CNBC 调查发现，特朗普对通胀的支持率创历史新低",
+"zh-hant": "突發：CNBC 調查發現，特朗普對通脹的支援率創歷史新低",
+"fr": "RUPTURE : La cote d'approbation de Trump concernant l'inflation atteint un niveau record, selon une enquête CNBC",
+"de": "BREAKING: Laut CNBC-Umfrage erreicht Trumps Zustimmungsrate zur Inflation ein Rekordtief",
+"vi": "BREAKING: Đánh giá phê duyệt của Trump về lạm phát đạt mức thấp kỷ lục, khảo sát của CNBC cho thấy",
+"id": "BREAKING: Peringkat persetujuan Trump terhadap inflasi mencapai rekor terendah, menurut survei CNBC",
+"ar": "عاجل: نسبة موافقة ترامب على التضخم تصل إلى مستوى قياسي منخفض، حسب استطلاع CNBC"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
