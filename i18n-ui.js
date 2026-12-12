@@ -35,6 +35,39 @@ window.TRL_UI = {
 "id": "Harga penutupan gabungan",
 "ar": "الإغلاق المجمّع"
 },
+"삼성전자·SK하이닉스 인버스 2X": {
+"en": "Samsung Elec. · SK hynix Inverse 2X",
+"ja": "サムスン電子・SKハイニックス インバース2X",
+"zh-hans": "三星电子·SK海力士 反向2倍",
+"zh-hant": "三星電子·SK海力士 反向2倍",
+"fr": "Samsung Elec. · SK hynix inverse 2X",
+"de": "Samsung Elec. · SK hynix Inverse 2X",
+"vi": "Samsung Elec. · SK hynix nghịch đảo 2X",
+"id": "Samsung Elec. · SK hynix Inverse 2X",
+"ar": "سامسونج · SK hynix عكسي 2X"
+},
+"PLUS 삼성전자선물 인버스2X": {
+"en": "PLUS Samsung Elec. Futures Inverse 2X",
+"ja": "PLUS サムスン電子先物 インバース2X",
+"zh-hans": "PLUS 三星电子期货 反向2倍",
+"zh-hant": "PLUS 三星電子期貨 反向2倍",
+"fr": "PLUS Samsung Elec. futures inverse 2X",
+"de": "PLUS Samsung Elec. Futures Inverse 2X",
+"vi": "PLUS Samsung Elec. hợp đồng tương lai nghịch đảo 2X",
+"id": "PLUS Samsung Elec. Futures Inverse 2X",
+"ar": "PLUS عقود سامسونج الآجلة عكسي 2X"
+},
+"SOL SK하이닉스선물 인버스2X": {
+"en": "SOL SK hynix Futures Inverse 2X",
+"ja": "SOL SKハイニックス先物 インバース2X",
+"zh-hans": "SOL SK海力士期货 反向2倍",
+"zh-hant": "SOL SK海力士期貨 反向2倍",
+"fr": "SOL SK hynix futures inverse 2X",
+"de": "SOL SK hynix Futures Inverse 2X",
+"vi": "SOL SK hynix hợp đồng tương lai nghịch đảo 2X",
+"id": "SOL SK hynix Futures Inverse 2X",
+"ar": "SOL عقود SK hynix الآجلة عكسي 2X"
+},
 "넥장": {
 "en": "NXT",
 "ja": "NXT",

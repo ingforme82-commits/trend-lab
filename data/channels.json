@@ -1064,6 +1064,22 @@
       ]
     },
     {
+      "cc": "kr",
+      "country": "한국",
+      "sector": "삼성전자·SK하이닉스 인버스 2X",
+      "inverse": true,
+      "items": [
+        [
+          "0193L0",
+          "PLUS 삼성전자선물 인버스2X"
+        ],
+        [
+          "0197X0",
+          "SOL SK하이닉스선물 인버스2X"
+        ]
+      ]
+    },
+    {
       "cc": "us",
       "country": "미국",
       "sector": "AI 대장",
