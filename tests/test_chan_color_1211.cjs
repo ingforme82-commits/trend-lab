@@ -22,9 +22,9 @@ const nowPxSrc = slice("const nowPx = regular.live", "\n", "nowPx");
 const nowPx = (regular, it) => new Function("regular", "it", nowPxSrc + " return nowPx;")(regular, it);
 
 const colorSrc = slice("const vso = (() => {", "const cmeLabel", "색 판정 블록");
-const paint = (it, units = "kr_index") =>
-  new Function("it", "units", "chFmt",
-    colorSrc + " return {vso, vsoDir, chgDir, k, kPct, candleTag};")(it, units, chFmt);
+const paint = (it, units = "kr_index", regular = it) =>
+  new Function("it", "units", "chFmt", "regular",
+    colorSrc + " return {vso, vsoDir, chgDir, k, kPct, candleTag};")(it, units, chFmt, regular);
 
 /* 12/10 실제 값: 코스피 전일 5,260.88 · 시가 5,424.23 · 14:21 5,364.04 → 전일 +1.96% · 시가 −1.11% */
 const kospi = (px, open, chg) => ({
@@ -110,6 +110,26 @@ test("정규장이면 적용된다", () => {
 test("장중이 아니거나 지연값이면 끝난 봉에 '진행 중'을 쓰지 않는다", () => {
   assert.equal(paint({ ...kospi(5364.04, 5424.23, 1.96), live: false }).candleTag, "");
   assert.equal(paint({ ...kospi(5364.04, 5424.23, 1.96), stale: true }).candleTag, "");
+});
+/* 12/12 운영자 "모바일 양봉 음봉 표시 다시": 마감 뒤에도 그날 정규장 봉 모양 표시 */
+test("마감 뒤에는 정규장 일봉 시가→종가로 양봉·음봉 배지", () => {
+  const closed = { ...kospi(5364.04, 5424.23, 1.96), live: false, day: "12/10" };
+  assert.match(paint(closed).candleTag, /음봉/);
+  const upDay = { ...kospi(5450, 5424.23, 3.59), live: false, day: "12/10" };
+  assert.match(paint(upDay).candleTag, /양봉/);
+  assert.equal(paint(closed).k, "up", "마감 배지는 현재가 색(엇갈림 중립화)을 바꾸지 않는다");
+});
+test("마감 배지는 날짜가 다르거나 지연·프리 공유값이면 쓰지 않는다", () => {
+  const closed = { ...kospi(5364.04, 5424.23, 1.96), live: false, day: "12/11" };
+  assert.equal(paint(closed).candleTag, "");
+  assert.equal(paint({ ...closed, day: "12/10", stale: true }).candleTag, "");
+  assert.equal(paint({ ...closed, day: "12/10", sharedPremarket: true }).candleTag, "");
+});
+test("마감 배지는 확장세션 봉이 아니라 정규장 봉(regular.rows)으로 판정", () => {
+  const regular = { rows: [["12/09", 30, 31, 29, 30.5], ["12/11", 31.5, 34, 31, 33.73]] };
+  const it = { live: false, stale: false, px: 33.73, chg: 10.37, day: "12/11",
+    rows: [["12/09", 30, 31, 29, 30.5], ["12/11", 34.5, 34.6, 31, 33.9]] };   // 확장 봉이면 음봉
+  assert.match(paint(it, "us", regular).candleTag, /양봉/);
 });
 test("등락률을 못 받으면 둘 다 중립", () => {
   const r = paint(kospi(5364.04, 5424.23, null));

@@ -1478,6 +1478,11 @@ def build(now: datetime | None = None) -> dict:
                             # 거래가 뜸한 종목(ARM·STX·KLAC 등)의 오래된 애프터 1분봉이 '자료 확인 중'으로 카드를 덮던 문제도 함께 막는다.
                             it["after"] = {"px": view["px"], "chg": view["chg"], "base": view.get("base"),
                                            "at": view.get("source_at"), "live": bool(view.get("live"))}
+                            # 12/12 운영자 "KORU 등 미국 주식 시간외까지 차트 흐름 다시, 레버리지·인버스·다른 종목도":
+                            # 애프터마켓·장 마감 뒤에도 차트 봉은 확장세션(프리+정규+애프터)으로 그린다. 카드 현재가·등락·판정은
+                            # 11/28 규칙대로 정규장 종가 그대로 — 차트 봉만 넘긴다(display 로 넣으면 띠·판정이 애프터 값을 쓰게 된다).
+                            it["ext_chart"] = {"rows": view["rows"], "reg_closes": view.get("reg_closes"), "day": view.get("day"),
+                                               "px": view["px"], "session": view.get("session"), "at": view.get("source_at")}
                         elif view:
                             it["display"] = view
                     except (ValueError, TypeError, KeyError, IndexError):
