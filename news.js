@@ -1740,7 +1740,27 @@
     // 12/12 운영자: 카드마다 붙던 「통합 고가 · 정규장 5일선 하회 중 · 정규장 갭 · 통합 갭」 글줄은 화면에서 뺀다(판정 값은 그대로 계산·전달).
     return {high,label,state,day,html:"",parts};
   }
-  function chChart(it, cc, horizontal, review = {}) {
+  // Keep the last KORU after-hours observation separate from daily OHLC and MA5.
+  function koruAfter(regular, now = Date.now()) {
+    if (regular.code !== "KORU" || regular.live || regular.awaiting) return null;
+    const bar = regular.rows?.at(-1), close = bar?.[4];
+    if (!(close > 0) || bar[0] !== regular.day) return null;
+    const clock = new Intl.DateTimeFormat("en-GB", {timeZone:"America/New_York", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"});
+    const board = usExtendedBoard?.rows?.find(q => q.sym === "KORU" && q.sess === "post");
+    const q = [regular.after, board].filter(a => {
+      if (!(a?.px > 0 && Number.isFinite(a.px) && a.at <= now && now-a.at < 5*86400000)) return false;
+      const time = clock.format(a.at);
+      return time > "16:00:00" && time <= "20:00:00" &&
+        usTradeDay.format(a.at).slice(5).replace("-", "/") === bar[0] &&
+        Math.abs((a.regular_close || a.base) - close) < 0.005;
+    }).sort((a,b) => b.at-a.at)[0];
+    if (!q) return null;
+    const pct = (q.px/close-1)*100;
+    return {px:q.px, close, pct, time:new Date(q.at+32400000).toISOString().slice(5,19).replace("-","/").replace("T"," ")};
+  }
+
+  function chChart(it, cc, horizontal, review = {}, regular = it) {
+    const ah = koruAfter(regular);
     const fullRows = it.rows || [], allCloses = chCl(it), okCh = chVerifiedChannel(it);
     const offset = chDisplayOffset(fullRows); // 마지막 일봉 포함 최근 40일
     if (offset) {
@@ -1783,6 +1803,7 @@
     };
     let ymax = Math.max(review.high || 0, ...rows.map((r) => r[2])), ymin = Math.min(...rows.map((r) => r[3]));
     if (okCh) ymin = Math.max(Math.min(ymin, lo(n)), ymin * 0.85);
+    if (ah) { ymax = Math.max(ymax, ah.px); ymin = Math.min(ymin, ah.px); }
     const pad = Math.max((ymax - ymin) * 0.05, Math.abs(ymax) * 0.001, 0.0001); ymax += pad; ymin -= pad;
     const pw = W - M.l - M.r, ph = H - M.t - M.b, st = pw / N, X = (i) => M.l + st * (i + 0.5), Y = (v) => M.t + (ymax - v) / (ymax - ymin) * ph;
     const cid = "cc" + it.code.replace(/\W/g, "");
@@ -1850,9 +1871,15 @@
       }
     }
     levelLine(it.px, -1, 'class="ch-pxl"');
+    let caption = "";
+    if (ah) {
+      const color = ah.pct > 0 ? "var(--up,#dc3545)" : ah.pct < 0 ? "var(--dn,#2563eb)" : "#748094";
+      s += `<g data-koru-after="1" stroke="${color}"><path d="M${X(n-1)} ${Y(ah.close)} L${X(n)} ${Y(ah.px)}" stroke-width="2.5" fill="none"/><path d="M${M.l} ${Y(ah.px)} H${X(n)}" stroke-dasharray="5 4" opacity=".65"/><circle cx="${X(n)}" cy="${Y(ah.px)}" r="5" fill="${color}" stroke="white"><title>시간외 ${ah.px.toFixed(2)}</title></circle></g>`;
+      caption = `<div class="fine" style="display:block;padding:4px 0">정규장 종가 ${ah.close.toFixed(2)} · <b style="color:${color}">시간외 ${ah.px.toFixed(2)} (${ah.pct>0?"+":""}${ah.pct.toFixed(2)}%)</b> · ${ah.time} KST 관측</div>`;
+    }
     // 표시 단위에서 같은 가격이면 현재가와 확인된 저항·지지 가격표를 우선한다.
     const labels = new Set(), tags = [];
-    for (const level of [[it.px, "t-px"], review.high && [review.high,"t-res"], nh && [nh.v, "t-res"], L.res && [L.res.v, "t-hr"], L.sup && [L.sup.v, "t-hs"],
+    for (const level of [[it.px, "t-px"], ah && [ah.px, "t-px"], review.high && [review.high,"t-res"], nh && [nh.v, "t-res"], L.res && [L.res.v, "t-hr"], L.sup && [L.sup.v, "t-hs"],
       okCh && [it.up_now, bk != null ? "t-old" : "t-res"], okCh && [it.lo_now, "t-sup"]]) {
       if (!level || !inY(level[0])) continue;
       const [value, k] = level, label = chFmt(cc, value);
@@ -1865,7 +1892,7 @@
     for (let i = tags.length - 1; i >= 0; i--) { const lim = i === tags.length - 1 ? H - M.b + 6 : tags[i + 1].y - 15; if (tags[i].y > lim) tags[i].y = lim; }
     s = s.replace(/<text x="([^"]+)" y="([^"]+)" class="ch-ax">([^<]*)<\/text>/g, (m, x, y, label) => +x !== W - M.r + 5 ? m : tags.some((t) => Math.abs(t.y - (+y - 3)) < 12) || labels.has(label) ? "" : m);
     tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${t.label}</text></g>`);
-    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·하락 채널·5일선">${s}</svg>`;
+    return `${caption}<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·하락 채널·5일선">${s}</svg>`;
   }
   function chMarketQuote(regular, cc) {
     // 11/28 운영자: 장 마감 뒤(넥장·애프터 거래 끝)엔 카드 현재가·등락 = 그날 정규장 종가·등락. 끝난 시간외 값(NXT 마지막 −0.06%)을
@@ -2307,7 +2334,7 @@
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${kPct}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span>${candleTag}<small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "") : ""}</small></div>
-          ${review.html || ""}${cx.notes}${chChart(it.sharedPremarket ? regular : it, units, horizontal, review)}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
+          ${review.html || ""}${cx.notes}${chChart(it.sharedPremarket ? regular : it, units, horizontal, review, regular)}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
       });
       html += `</div></div>`;
       if (g === pairEnd) { html += `</div>`; pairEnd = null; }
