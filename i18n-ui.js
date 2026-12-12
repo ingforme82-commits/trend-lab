@@ -21796,6 +21796,78 @@ window.TRL_UI = {
 "vi": "BREAKING: Đánh giá phê duyệt của Trump về lạm phát đạt mức thấp kỷ lục, khảo sát của CNBC cho thấy",
 "id": "BREAKING: Peringkat persetujuan Trump terhadap inflasi mencapai rekor terendah, menurut survei CNBC",
 "ar": "عاجل: نسبة موافقة ترامب على التضخم تصل إلى مستوى قياسي منخفض، حسب استطلاع CNBC"
+},
+"사진 정리 중": {
+"_mt": 1,
+"en": "Organizing photos",
+"ja": "写真を整理中",
+"zh-hans": "整理照片",
+"zh-hant": "整理照片",
+"fr": "Organisation des photos",
+"de": "Fotos organisieren",
+"vi": "Sắp xếp ảnh",
+"id": "Mengatur foto",
+"ar": "تنظيم الصور"
+},
+"{0}/{1} {2} KST · 비교 종가 확인 중": {
+"_mt": 1,
+"en": "{0}/{1} {2} KST · Checking comparative closing price",
+"ja": "{0}/{1} {2} KST・比較終値確認中",
+"zh-hans": "{0}/{1} {2} KST·查看比较收盘价",
+"zh-hant": "{0}/{1} {2} KST·檢視比較收盤價",
+"fr": "{0}/{1} {2} KST · Vérification du cours de clôture comparatif",
+"de": "{0}/{1} {2} KST · Vergleichsschlusskurs prüfen",
+"vi": "{0}/{1} {2} KST · Kiểm tra giá đóng cửa so sánh",
+"id": "{0}/{1} {2} KST · Memeriksa perbandingan harga penutupan",
+"ar": "{0}/{1} {2} بتوقيت السعودية · التحقق من سعر الإغلاق المقارن"
+},
+"선물 전일 정산가 대비 · 지수 아님 · 표시만 · ⏱ {0}/{1} {2}": {
+"_mt": 1,
+"en": "Compared to the settlement price of the previous day of futures · Not an index · Indication only · ⏱ {0}/{1} {2}",
+"ja": "プレゼント前日の精算家コントラスト・指数ではない・表示のみ・⏱{0}/{1}{2}",
+"zh-hans": "与前一日期货结算价相比 · 非指数 · 仅供参考 · ⏱ {0}/{1} {2}",
+"zh-hant": "與前一日期貨結算價相比 · 非指數 · 僅供參考 · ⏱ {0}/{1} {2}",
+"fr": "Par rapport au prix de règlement de la veille des contrats à terme · Pas un indice · Indication uniquement · ⏱ {0}/{1} {2}",
+"de": "Verglichen mit dem Abrechnungspreis des Vortages des Futures · Kein Index · Nur Indikation · ⏱ {0}/{1} {2}",
+"vi": "So với giá thanh toán ngày hôm trước của hợp đồng tương lai · Không phải là chỉ số · Chỉ mang tính biểu thị · ⏱ {0}/{1} {2}",
+"id": "Dibandingkan dengan harga penyelesaian kontrak berjangka hari sebelumnya · Bukan indeks · Hanya indikasi · ⏱ {0}/{1} {2}",
+"ar": "مقارنة بسعر التسوية لليوم السابق للعقود الآجلة · ليس مؤشرًا · إشارة فقط · ⏱ {0}/{1} {2}"
+},
+"종가 ${0} 대비 · {1}/{2} {3} KST · NH": {
+"_mt": 1,
+"en": "Compared to the closing price ${0} · {1}/{2} {3} KST · NH",
+"ja": "終値 ${0} コントラスト · {1}/{2} {3} KST · NH",
+"zh-hans": "与收盘价相比 ${0} · {1}/{2} {3} KST · NH",
+"zh-hant": "與收盤價相比 ${0} · {1}/{2} {3} KST · NH",
+"fr": "Par rapport au cours de clôture {0} $ · {1}/{2} {3} KST · NH",
+"de": "Verglichen mit dem Schlusskurs ${0} · {1}/{2} {3} KST · NH",
+"vi": "So với giá đóng cửa ${0} · {1}/{2} {3} KST · NH",
+"id": "Dibandingkan dengan harga penutupan ${0} · {1}/{2} {3} KST · NH",
+"ar": "مقارنة بسعر الإغلاق ${0} · {1}/{2} {3} بتوقيت كوريا الجنوبية · نيو هامبشاير"
+},
+"속보 트럼프 “푸틴, 우크라이나 공세 중단할 것”": {
+"_mt": 1,
+"en": "Breaking News Trump: Putin will stop offensive in Ukraine",
+"ja": "速報トランプ「プーチン、ウクライナ攻勢中断すること」",
+"zh-hans": "突发新闻 特朗普：普京将停止对乌克兰的进攻",
+"zh-hant": "突發新聞 特朗普：普京將停止對烏克蘭的進攻",
+"fr": "Dernières nouvelles Trump : Poutine va arrêter son offensive en Ukraine",
+"de": "Aktuelle Nachrichten Trump: Putin wird die Offensive in der Ukraine stoppen",
+"vi": "Tin nóng Trump: Putin sẽ ngừng tấn công Ukraine",
+"id": "Breaking News Trump: Putin akan berhenti melakukan serangan di Ukraina",
+"ar": "عاجل ترامب: بوتين سيوقف الهجوم في أوكرانيا"
+},
+"조선경제i": {
+"_mt": 1,
+"en": "shipbuilding economy i",
+"ja": "朝鮮経済i",
+"zh-hans": "造船经济一",
+"zh-hant": "造船經濟一",
+"fr": "économie de la construction navale",
+"de": "Schiffbauwirtschaft i",
+"vi": "kinh tế đóng tàu tôi",
+"id": "ekonomi pembuatan kapal i",
+"ar": "اقتصاد بناء السفن أنا"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
