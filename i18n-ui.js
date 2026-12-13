@@ -22176,6 +22176,30 @@ window.TRL_UI = {
 "vi": "Tin nóng: “Trung tâm mua sắm lớn nhất Iran cũng bị cắt gas”… Tình trạng thiếu năng lượng trầm trọng hơn vào mùa đông",
 "id": "Berita terkini: “Pusat perbelanjaan terbesar di Iran juga mengalami pemadaman bahan bakar”… Kekurangan energi semakin parah di musim dingin",
 "ar": "عاجل: “انقطع الغاز أيضًا عن أكبر مركز تسوق في إيران”.. تفاقم النقص في الطاقة في الشتاء"
+},
+"{0} · 서울경제 · 여의도스토리 경유": {
+"_mt": 1,
+"en": "{0} · Seoul Economic Daily · Via Yeouido Story",
+"ja": "{0} · ソウル経済 · 汝矣島ストーリー経由",
+"zh-hans": "{0} · 首尔经济日报 · 经由汝矣岛故事",
+"zh-hant": "{0} · 首爾經濟日報 · 經由汝矣島故事",
+"fr": "{0} · Quotidien économique de Séoul · Histoire de Via Yeouido",
+"de": "{0} · Seoul Economic Daily · Via Yeouido Story",
+"vi": "{0} · Nhật báo kinh tế Seoul · Qua câu chuyện Yeouido",
+"id": "{0} · Harian Ekonomi Seoul · Melalui Kisah Yeouido",
+"ar": "{0} · صحيفة سيول الاقتصادية اليومية · عبر قصة يويدو"
+},
+"속보 가스 많은 나라가 가스 없어 휴교…이란, 최대 쇼핑몰 가스 공급 차단": {
+"_mt": 1,
+"en": "Breaking News A country with a lot of gas closes schools due to lack of gas... Iran cuts off gas supply to largest shopping mall",
+"ja": "速報ガス 多くの国がガス無く休校…イラン、最大ショッピングモールガス供給の遮断",
+"zh-hans": "突发新闻 一个拥有大量天然气的国家因缺乏天然气而关闭学校......伊朗切断了最大购物中心的天然气供应",
+"zh-hant": "突發新聞 一個擁有大量天然氣的國家因缺乏天然氣而關閉學校......伊朗切斷了最大購物中心的天然氣供應",
+"fr": "Dernières nouvelles Un pays riche en gaz ferme des écoles en raison du manque de gaz... L'Iran coupe l'approvisionnement en gaz du plus grand centre commercial",
+"de": "Aktuelle Nachrichten Ein Land mit viel Benzin schließt Schulen wegen Gasmangels ... Iran unterbricht die Gasversorgung des größten Einkaufszentrums",
+"vi": "Tin nóng Quốc gia nhiều gas đóng cửa trường học do thiếu gas... Iran cắt nguồn cung cấp gas cho trung tâm mua sắm lớn nhất",
+"id": "Breaking News Sebuah negara dengan banyak bahan bakar menutup sekolah karena kekurangan bahan bakar... Iran memutus pasokan bahan bakar ke pusat perbelanjaan terbesar",
+"ar": "عاجل دولة لديها الكثير من الغاز تغلق المدارس بسبب نقص الغاز.. إيران تقطع إمدادات الغاز عن أكبر مركز تجاري"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
