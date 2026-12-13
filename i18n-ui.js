@@ -22200,6 +22200,17 @@ window.TRL_UI = {
 "vi": "Tin nóng Quốc gia nhiều gas đóng cửa trường học do thiếu gas... Iran cắt nguồn cung cấp gas cho trung tâm mua sắm lớn nhất",
 "id": "Breaking News Sebuah negara dengan banyak bahan bakar menutup sekolah karena kekurangan bahan bakar... Iran memutus pasokan bahan bakar ke pusat perbelanjaan terbesar",
 "ar": "عاجل دولة لديها الكثير من الغاز تغلق المدارس بسبب نقص الغاز.. إيران تقطع إمدادات الغاز عن أكبر مركز تجاري"
+},
+"현재가": {
+"en": "Price",
+"ja": "現在値",
+"zh-hans": "现价",
+"zh-hant": "現價",
+"fr": "Cours",
+"de": "Kurs",
+"vi": "Giá hiện tại",
+"id": "Harga",
+"ar": "السعر الحالي"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

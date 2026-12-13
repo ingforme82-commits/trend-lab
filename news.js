@@ -1452,24 +1452,23 @@
       s += `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}"/><rect x="${X(i) - cw / 2}" y="${Y(Math.max(o, c))}" width="${cw}" height="${Math.max(1, Math.abs(Y(o) - Y(c)))}" ${open ? `fill="none" stroke="${col}" stroke-width="1.6" class="ch-live"` : `fill="${col}"`} rx="1"/>`; });
     const line = (arr, cls) => { const pts = arr.map((v, i) => v == null ? "" : `${X(i)},${Y(v)}`).join(" ").trim(); if (pts) s += `<polyline class="${cls}" points="${pts}"/>`; };
     line(ma20, "ch-ma20"); line(ma5, "ch-ma");
+    // 12/13 운영자: 현재가·5주선·20주선은 선 색과 오른쪽 가격 칸 색을 같게(현재가 금색 점선 · 5주선 검정 · 20주선 보라).
+    //   색이 겹치지 않게 주봉 전고점·전저점은 회색 점선만(칸 없이, 누르면 값).
     const L = chLevels(rows, px), inY = (v) => v != null && v <= ymax && v >= ymin;
-    if (L.res && inY(L.res.v)) s += `<line x1="${X(L.res.i)}" x2="${W - M.r}" y1="${Y(L.res.v)}" y2="${Y(L.res.v)}" class="ch-hr"><title>주봉 전고점 ${chFmt(cc, L.res.v)}</title></line>`;
-    if (L.sup && inY(L.sup.v)) s += `<line x1="${X(L.sup.i)}" x2="${W - M.r}" y1="${Y(L.sup.v)}" y2="${Y(L.sup.v)}" class="ch-hs"><title>주봉 전저점 ${chFmt(cc, L.sup.v)}</title></line>`;
-    s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(px)}" y2="${Y(px)}" class="ch-pxl"/></g>`;
-    const tags = [], seen = new Set();
-    for (const [v, k] of [[px, "t-px"], [L.res?.v, "t-hr"], [L.sup?.v, "t-hs"]]) {
-      if (!inY(v)) continue; const label = chFmt(cc, v); if (seen.has(label)) continue; seen.add(label); tags.push({label, k, y: Y(v)});
-    }
+    if (L.res && inY(L.res.v)) s += `<line x1="${X(L.res.i)}" x2="${W - M.r}" y1="${Y(L.res.v)}" y2="${Y(L.res.v)}" class="ch-wlv"><title>주봉 전고점 ${chFmt(cc, L.res.v)}</title></line>`;
+    if (L.sup && inY(L.sup.v)) s += `<line x1="${X(L.sup.i)}" x2="${W - M.r}" y1="${Y(L.sup.v)}" y2="${Y(L.sup.v)}" class="ch-wlv"><title>주봉 전저점 ${chFmt(cc, L.sup.v)}</title></line>`;
+    s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(px)}" y2="${Y(px)}" class="ch-wpx"/></g>`;
+    const v5 = ma5[n - 1], v20 = ma20[n - 1], tags = [];
+    for (const [v, k] of [[px, "t-wpx"], [v5, "t-w5"], [v20, "t-w20"]]) if (inY(v)) tags.push({label: chFmt(cc, v), k, y: Y(v)});
     tags.sort((a, b) => a.y - b.y);
     for (let i = 1; i < tags.length; i++) if (tags[i].y - tags[i - 1].y < 15) tags[i].y = tags[i - 1].y + 15;
     for (let i = tags.length - 1; i >= 0; i--) { const lim = i === tags.length - 1 ? H - M.b + 6 : tags[i + 1].y - 15; if (tags[i].y > lim) tags[i].y = lim; }
     grid.forEach((v) => { if (!tags.some((t) => Math.abs(t.y - Y(v)) < 12)) s += `<text x="${W - M.r + 5}" y="${Y(v) + 3}" class="ch-ax">${chFmt(cc, v)}</text>`; });
     tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${t.label}</text></g>`);
     const at = chWkState.data?.items?.[it.code]?.at;
-    const v5 = ma5[n - 1], v20 = ma20[n - 1];
-    const ma = (v, k) => v == null ? `<span>${k}</span> <span>자료 부족</span>` : `<span>${k}</span> <b>${chFmt(cc, v)}</b> <span>${px >= v ? "위" : "아래"}</span>`;
+    const ma = (v, k, c) => v == null ? `<i class="${c}"></i><span>${k}</span> <span>자료 부족</span>` : `<i class="${c}"></i><span>${k}</span> <b class="${c}">${chFmt(cc, v)}</b> <span>${px >= v ? "위" : "아래"}</span>`;
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 정규장 주봉·5주선·20주선">${s}</svg>`
-      + `<p class="ch-leg ch-wk-leg"><i class="lm5"></i>${ma(v5, "5주선")}<i class="lm20"></i>${ma(v20, "20주선")}</p>`
+      + `<p class="ch-leg ch-wk-leg"><i class="lwpx"></i><span>현재가</span> <b class="lwpx">${chFmt(cc, px)}</b>${ma(v5, "5주선", "lm5")}${ma(v20, "20주선", "lm20")}</p>`
       + `<p class="ch-leg"><span>정규장 주봉</span>${w.cur ? " · <span>이번 주 봉 진행 중</span>" : ""}${w.wait ? " · <span>이번 주 봉 준비 중</span>" : ""}${at ? ` · <span>${hm(at)} KST 받음</span>` : ""} · <span>추세 판정은 일봉 기준</span></p>`;
   }
   // 카드의 그래프 칸: 주봉을 골랐으면 주봉(자료가 없으면 안내 + 일봉), 아니면 일봉 그대로

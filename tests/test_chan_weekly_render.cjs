@@ -74,3 +74,12 @@ context.tf.off.add("005930");
 context.render();
 assert.ok(!elements.get("#chanBoard").innerHTML.includes("정규장 주봉"));
 console.log("주봉 보기: PASS");
+// 12/13 운영자: 현재가·5주선·20주선 가격 칸 = 선 색(클래스로 짝), 전고점·전저점은 칸 없이 회색 선
+{
+  context.tf.off.clear(); context.render();
+  const h = elements.get("#chanBoard").innerHTML;
+  for (const k of ["t-wpx", "t-w5", "t-w20"]) assert.ok(h.includes(`ch-tag ${k}`), k);
+  assert.ok(h.includes('class="ch-wpx"') && !h.includes("ch-tag t-hr") && !h.includes("ch-tag t-hs"));
+  assert.ok(h.includes('<b class="lm5">') && h.includes('<b class="lm20">') && h.includes('<b class="lwpx">'));
+  console.log("주봉 색 짝: PASS");
+}

@@ -1449,7 +1449,13 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 .ch-tf button+button{border-left:1px solid var(--line)}
 .ch-tf button.on{background:var(--navy);color:#fff}
 .ch-tf-all{margin:0 0 10px}
-.ch-chart .ch-ma20{fill:none;stroke:#c2410c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* 주봉 선 색 = 오른쪽 가격 칸 색 = 범례 숫자 색(12/13 운영자): 현재가 금색 · 5주선 검정 · 20주선 보라 */
+.ch-chart .ch-ma20{fill:none;stroke:#7c3aed;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ch-chart .ch-wpx{stroke:#a87412;stroke-width:1.4;stroke-dasharray:5 3}
+.ch-chart .ch-wlv{stroke:#9aa3b2;stroke-width:1;stroke-dasharray:2 3}
+.ch-chart .t-wpx rect{fill:#a87412}.ch-chart .t-w5 rect{fill:#111827}.ch-chart .t-w20 rect{fill:#7c3aed}
 .ch-leg i.lm5{border-color:#111827;border-top-width:3px}
-.ch-leg i.lm20{border-color:#c2410c}
+.ch-leg i.lm20{border-color:#7c3aed;border-top-width:2.5px}
+.ch-leg i.lwpx{border-top:2px dashed #a87412}
+.ch-leg b.lm5{color:#111827}.ch-leg b.lm20{color:#7c3aed}.ch-leg b.lwpx{color:#a87412}
 .ch-wk-leg b{font-variant-numeric:tabular-nums}
