@@ -83,3 +83,13 @@ console.log("주봉 보기: PASS");
   assert.ok(h.includes('<b class="lm5">') && h.includes('<b class="lm20">') && h.includes('<b class="lwpx dn">') && h.includes('class="ch-wpx dn"'));
   console.log("주봉 색 짝: PASS");
 }
+// 12/13 운영자: 일봉도 가격 칸은 현재가(오늘 봉 색)·5일선(검정) 두 개만 — 채널·전고점·전저점·시간외 칸 없음
+{
+  item.px = 101.5; context.tf.all = false; context.tf.on.clear(); context.tf.off.clear(); context.render();
+  const h = elements.get("#chanBoard").innerHTML;
+  assert.ok(h.includes("일봉·하락 채널"), "일봉 그래프");
+  assert.ok(/ch-tag t-wpx (up|dn)/.test(h) && h.includes("ch-tag t-w5"), "현재가·5일선 칸");
+  for (const k of ["t-res", "t-sup", "t-hr", "t-hs", "t-ext", "t-old", "t-px\""]) assert.ok(!h.includes(`ch-tag ${k}`), k);
+  assert.ok(/class="ch-wpx (up|dn)"/.test(h) && !h.includes('class="ch-pxl"'), "현재가 선 = 봉 색");
+  console.log("일봉 가격 칸: PASS");
+}

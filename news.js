@@ -1620,8 +1620,12 @@
     const mp = ma.map((v, i) => v == null ? null : `${X(i)},${Y(v)}`).filter(Boolean);
     if (mp.length > 1) s += `<polyline class="ch-ma" points="${mp.join(" ")}"/>`;
     if (it.ipo_px > 0) s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(it.ipo_px)}" y2="${Y(it.ipo_px)}" stroke="var(--sub)" stroke-dasharray="4 3"/><text class="ch-ax" x="${M.l + 2}" y="${Y(it.ipo_px) - 3}">공모가 ${chFmt(cc, it.ipo_px)}</text>`;
-    const ty = Y(px);
-    s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(px)}" y2="${Y(px)}" class="ch-pxl"/><g class="ch-tag t-px"><rect x="${W - M.r + 2}" y="${ty - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${ty + 4}">${chFmt(cc, px)}</text></g>`;
+    // 12/13 운영자: 현재가 = 오늘 봉 색 점선·칸, 5일선 = 검정 칸(일반 일봉·주봉과 같은 방식)
+    const lastR = rows[n - 1], pxDir = lastR && lastR[4] < lastR[1] ? "dn" : "up", m5 = ma[n - 1];
+    const tg = [[px, `t-wpx ${pxDir}`], ...(m5 && m5 <= hi + pad && m5 >= lo - pad ? [[m5, "t-w5"]] : [])].map(([v, k]) => ({v, k, y: Y(v)})).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < tg.length; i++) if (tg[i].y - tg[i - 1].y < 15) tg[i].y = tg[i - 1].y + 15;
+    s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(px)}" y2="${Y(px)}" class="ch-wpx ${pxDir}"/>`
+      + tg.map((t) => `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${chFmt(cc, t.v)}</text></g>`).join("");
     s += `<text class="ch-ax" x="${M.l}" y="${H - 5}">${esc(rows[0][0])}</text><text class="ch-ax" x="${X(n - 1)}" y="${H - 5}" text-anchor="middle">${esc(rows[n - 1][0])}</text>`;
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 상장 뒤 일봉 ${n}개·5일선·공모가">${s}</svg>`;
   }
@@ -1978,14 +1982,16 @@
         }
       }
     }
-    levelLine(it.px, -1, 'class="ch-pxl"');
-    // 표시 단위에서 같은 가격이면 현재가와 확인된 저항·지지 가격표를 우선한다.
+    // 12/13 운영자 "일봉은 표시 가격이 너무 많다": 오른쪽 가격 칸은 현재가·5일선 두 개만(주봉과 같은 방식).
+    //   현재가 = 오늘 봉 색(양봉 빨강·음봉 파랑) 점선·칸, 5일선 = 검정 선·칸. 채널 상단·하단, 전고점·전저점, 시간외 가격은
+    //   칸 없이 선만(누르면 값) — 종가·시간외는 카드 글자로 따로 보인다.
+    const last = rows[n - 1], pxDir = last && last[4] < last[1] ? "dn" : "up";
+    if (inY(it.px)) s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(it.px)}" y2="${Y(it.px)}" class="ch-wpx ${pxDir}"/>`;   // 같은 값의 다른 선이 있어도 현재가 선은 항상
+    const ma5Now = Number.isFinite(it.ma5) && it.ma5 > 0 ? it.ma5 : ma[n - 1];
     const labels = new Set(), tags = [];
-    for (const level of [[it.px, "t-px"], it.extPx && Math.abs(it.extPx - it.px) > 1e-9 && [it.extPx, "t-ext"], review.high && [review.high,"t-res"], nh && [nh.v, "t-res"], L.res && [L.res.v, "t-hr"], L.sup && [L.sup.v, "t-hs"],
-      okCh && [it.up_now, bk != null ? "t-old" : "t-res"], okCh && [it.lo_now, "t-sup"]]) {
+    for (const level of [[it.px, `t-wpx ${pxDir}`], ma5Now && [ma5Now, "t-w5"]]) {
       if (!level || !inY(level[0])) continue;
       const [value, k] = level, label = chFmt(cc, value);
-      if (labels.has(label)) continue;
       labels.add(label);
       tags.push({label, k, y: Y(value)});
     }

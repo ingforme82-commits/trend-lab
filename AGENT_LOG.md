@@ -1,5 +1,7 @@
 # 작업 인계
 
+- 2026-12-13 23시 Claude(CTO): 추세 흐름 차트 가격 칸·색 규칙 확정(운영자). **일봉·주봉 공통**: 오른쪽 가격 칸은 현재가와 이동평균 값만, 선 색 = 가격 칸 색 = 범례 숫자 색. 현재가 = 그 봉 색(시가보다 위 양봉 빨강·아래 음봉 파랑) 점선, 5일선·5주선 = 검정 굵은 선. **주봉**: 20주선 황토 주황(#b45309), 주봉 전고점·전저점은 회색 점선만. **일봉**: 채널 상단·하단, 돌파 뒤 고점, 전고점·전저점, 시간외 가격의 가격 칸을 모두 뺌(선은 그대로, 누르면 값) — "일봉은 표시 가격이 너무 많다, 종가·시간외는 카드 글자로 따로 보인다". 현재가 선은 같은 값의 다른 선이 있어도 항상 그림. 상장 직후(일봉 대기) 차트도 같은 방식. tests/test_chan_weekly_render.cjs '일봉 가격 칸'. 남은 실패 test_index_chart_render.cjs(63행)·test_us_overnight_card.cjs(25행)는 이번 변경 전부터 실패.
+
 - 2026-12-13 22시 Claude(CTO): 주봉이 모바일에서 「불러오는 중」에만 머묾 — 오라클 live 브랜치 weekly.json 이 만들어지지 않음(원인 미확인, 오라클 live_news.log '주봉' 줄 확인 필요). ① news.js: 받기 실패 시 안내 + 일봉으로 전환, data/weekly.json·live weekly.json 중 종목마다 최근 값(e2602bd) ② 운영자 승인으로 GitHub Actions `weekly-bars.yml`(3시간마다, 키 없이 야후만, 바뀐 경우만 main 커밋) 추가 — i18n-sync 는 data/weekly.json 변경에 돌지 않게 제외.
 
 - 2026-12-13 20시 Claude(CTO): 운영자 "정규장 5주 20주 우선 가보자" — 추세 흐름 주봉 1단계(보기 전용). ① tools/chan_weekly.py: 정규장 주봉(그 주 월요일 YYYY-MM-DD, 72주) — 한국 종목·ETF 한투 W(실패 시 야후 .KS/.KQ), 지수·해외 야후 1wk(배당 조정). 종목마다 3시간마다 + 새 주 시작 시, 실행당 최대 12종목 ② live_news.py: 추세 판단 뒤 weekly.json을 live 브랜치에 내용이 바뀐 때만 올림(publish_weekly, 상태 tools/weekly_upload_state.json) ③ news.js: 카드마다·전체 「일봉 | 주봉」 전환(전체 선택은 브라우저에 기억), 주봉 = 캔들·5주선(검정)·20주선(주황)·주봉 전고점/전저점, 이번 주 봉은 카드 정규장 현재가로 덧그리고 테두리만. 상태·시그널·자동매매 판정은 일봉 그대로 ④ i18n 15문구 9개 언어. 아시아 대표 지수 카드(니케이·대만, worldQuotes)는 weekly.json 대상이 아니라 '주봉 자료 준비 중 · 일봉'으로 나옴. 테스트 tests/test_chan_weekly.py·tests/test_chan_weekly_render.cjs. 2단계(주봉 채널 anchors_weekly)·3단계(주봉 반등 신호·거래량)는 미착수.
