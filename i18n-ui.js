@@ -21868,6 +21868,42 @@ window.TRL_UI = {
 "vi": "kinh tế đóng tàu tôi",
 "id": "ekonomi pembuatan kapal i",
 "ar": "اقتصاد بناء السفن أنا"
+},
+"기타금융": {
+"_mt": 1,
+"en": "Other finance",
+"ja": "その他の金融",
+"zh-hans": "其他金融",
+"zh-hant": "其他金融",
+"fr": "Autres financements",
+"de": "Andere Finanzen",
+"vi": "Tài chính khác",
+"id": "Keuangan lainnya",
+"ar": "تمويل آخر"
+},
+"브렌트 ${0} ({1}%, 기준 {2}시간 전 ${3})": {
+"_mt": 1,
+"en": "Brent ${0} ({1}%, as of {2} hours ago ${3})",
+"ja": "ブレント ${0} ({1}%, 基準 {2}時間前 ${3})",
+"zh-hans": "布伦特原油 ${0}（{1}%，截至 {2} 小时前 ${3}）",
+"zh-hant": "布倫特原油 ${0}（{1}%，截至 {2} 小時前 ${3}）",
+"fr": "Brent {0} $ ({1} %, il y a {2} heures ${3})",
+"de": "Brent ${0} ({1}%, Stand {2} Stunden vor ${3})",
+"vi": "Brent ${0} ({1}%, tính đến {2} giờ trước ${3})",
+"id": "Brent ${0} ({1}%, per {2} jam yang lalu ${3})",
+"ar": "خام برنت ${0} ({1}%، اعتبارًا من {2} ساعات مضت ${3})"
+},
+"속보 트럼프 \"푸틴, G{0} 정상회의 화상으로 참석\"": {
+"_mt": 1,
+"en": "Breaking News Trump: “Putin will attend G{0} summit via video”",
+"ja": "速報トランプ「プーチン、G{0}サミットの画像として出席」",
+"zh-hans": "突发新闻 特朗普：“普京将通过视频出席 G{0} 峰会”",
+"zh-hant": "突發新聞 特朗普：“普京將透過影片出席 G{0} 峰會”",
+"fr": "Dernières nouvelles Trump : « Poutine assistera au sommet du G{0} par vidéo »",
+"de": "Aktuelle Nachrichten Trump: „Putin wird per Video am G{0}-Gipfel teilnehmen“",
+"vi": "Tin nóng Trump: “Putin sẽ tham dự hội nghị thượng đỉnh G{0} qua video”",
+"id": "Breaking News Trump: “Putin akan menghadiri KTT G{0} melalui video”",
+"ar": "عاجل ترامب: \"بوتين سيحضر قمة مجموعة {0} عبر الفيديو\""
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
