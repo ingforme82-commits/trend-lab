@@ -154,12 +154,12 @@ def render(d: dict, vis: dict, st: list[dict], now: dt.datetime) -> str:
     days=(vis.get('channels') or {}).get('days') or [] if isinstance(vis.get('channels'),dict) else []
     for x in days[-7:]:
         vi+=f"<li>{E(x['day'][5:])} 사람 창 {x.get('human_windows',0)} · 새 {x.get('new',0)} · 재방문 {x.get('returning',0)}</li>"
-        for k,v in (x.get('sources') or {}).items(): srcs[k]=srcs.get(k,0)+(v or 0)
+        for sk,sv in (x.get('sources') or {}).items(): srcs[sk]=srcs.get(sk,0)+(sv or 0)
     cnt=(vis.get('counter') or {}).get('days') or [] if isinstance(vis.get('counter'),dict) else []
     kakao=sum((x.get('kakao') or 0) for x in cnt[-7:]) if cnt else None
     if kakao is not None: vi+=f"<li>오픈채팅 클릭 7일 합계 <b>{kakao}</b></li>"
     vi=vi or f"<li>방문 집계를 읽지 못함 ({E(vis.get('error','기록 없음'))})</li>"
-    sr=''.join(f"<li>{E(k)} {v}</li>" for k,v in sorted(srcs.items(),key=lambda kv:-kv[1])[:8]) or '<li>기록 없음</li>'
+    sr=''.join(f"<li>{E(sk)} {sv}</li>" for sk,sv in sorted(srcs.items(),key=lambda kv:-kv[1])[:8]) or '<li>기록 없음</li>'
     tp=''.join(f"<li>{E(x['title'])}</li>" for x in d.get('auto_issues',[])) or '<li>자동 이슈 없음</li>'
     k0=kr['KOSPI']; n2=fut.get('코스피200 야간선물',{})
     head=f"코스피 {num(k0['px'],2)}({pct(k0['chg'])}) · 코스피200 야간선물 {pct(n2.get('chg'))}"
