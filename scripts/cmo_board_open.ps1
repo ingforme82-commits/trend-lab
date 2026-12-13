@@ -2,7 +2,7 @@
 # Why PC only: it opens a browser window on this PC's screen, which Oracle cannot do.
 # Keep this file ASCII-only: Windows PowerShell 5.1 reads BOM-less UTF-8 as CP949 and breaks Korean text.
 # Register once: powershell -ExecutionPolicy Bypass -File scripts\cmo_board_open.ps1 -Register
-param([switch]$Register, [switch]$Board)
+param([switch]$Register, [switch]$Board, [string]$Slot = '', [string]$Day = '')
 $ErrorActionPreference = 'Stop'
 if ($Register) {
   # Logon trigger for the current user only, so no administrator rights are needed.
@@ -24,8 +24,10 @@ if ($Register) {
   }
 }
 # Default: the blog-ready market post (copy all -> paste into Naver). -Board opens the CMO data board instead.
-$name = if ($Board) { 'cmo-board.html' } else { 'cmo-post.html' }
-$out = Join-Path $env:LOCALAPPDATA ('trendlab\' + $name)
+# -Slot 1200 (morning) / 1540 (close): the copy Oracle saved at that time today; -Day 20261214 for another day.
+if ($Slot) { if (-not $Day) { $Day = Get-Date -Format 'yyyyMMdd' }; $name = "cmo-posts/$Day-$Slot.html" }
+elseif ($Board) { $name = 'cmo-board.html' } else { $name = 'cmo-post.html' }
+$out = Join-Path $env:LOCALAPPDATA ('trendlab\' + ($name -replace '/', '_'))
 New-Item -ItemType Directory -Force -Path (Split-Path $out) | Out-Null
 $b64 = gh api ('repos/ingforme82-commits/market-site/contents/' + $name + '?ref=ops-stats') --jq '.content'
 if ($LASTEXITCODE -ne 0 -or -not $b64) { Write-Host ($name + ' not found yet - run tools/cmo_board.py --push on Oracle first'); exit 1 }

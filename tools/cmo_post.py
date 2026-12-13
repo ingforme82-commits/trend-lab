@@ -86,7 +86,7 @@ def cta() -> str:
             f'{P}※ 교육 목적의 스터디이며 종목 추천을 하지 않고 수익을 보장하지 않습니다.</p></div>')
 
 
-def render(d: dict, now: dt.datetime) -> tuple[str, str, str]:
+def render(d: dict, now: dt.datetime, phase: str | None = None) -> tuple[str, str, str]:
     b = d.get("brief", {})
     kr, reg, s7 = d.get("kr", {}), d.get("reg", {}), d.get("s7", {})
     fut = {f["name"]: f for f in b.get("futures", [])}
@@ -98,28 +98,51 @@ def render(d: dict, now: dt.datetime) -> tuple[str, str, str]:
     us_sem = next((s for s in b.get("sectors", []) if s["name"] == "미국 반도체"), None)
     kr_sem = next((s for s in b.get("sectors", []) if s["name"] == "한국 반도체"), None)
     upd = ts(d.get("updated", 0))
-
-    title = (f"{now.month}월 {now.day}일 시황 | 코스피 {num(ko.get('px'))}({pct(ko.get('chg'))}) 마감 뒤 "
-             f"코스피200 야간선물 {pct(nf.get('chg'))} · 나스닥100 {pct(reg.get('XYZ100', {}).get('chg'))}"
-             + (f" · 미국 반도체 {pct(us_sem['avg'])}" if us_sem else ""))
+    k = s7.get("kospi", {})
+    # 국면: 오늘 국내장이 열렸고 15:30 전이면 장중(12:30 전은 오전장), 15:30 뒤면 마감, 아니면 장전
+    today = kday.date() == now.date()
+    if phase is None:
+        if today and now.time() < dt.time(15, 30):
+            phase = "오전장" if now.time() < dt.time(12, 30) else "장중"
+        elif today:
+            phase = "마감"
+        else:
+            phase = "장전"
+    live = phase in ("오전장", "장중")
+    fs = f"외국인 {k.get('frgn', 0):+,.0f}억"
+    us = f"나스닥100 {pct(reg.get('XYZ100', {}).get('chg'))}" + (f" · 미국 반도체 {pct(us_sem['avg'])}" if us_sem else "")
+    if live:
+        title = f"{now.month}월 {now.day}일 {phase} 시황 | 코스피 {num(ko.get('px'))}({pct(ko.get('chg'))}) · 코스닥 {pct(kq.get('chg'))} · {fs} · {us}"
+    elif phase == "마감":
+        title = f"{now.month}월 {now.day}일 마감 시황 | 코스피 {num(ko.get('px'))}({pct(ko.get('chg'))}) · 코스닥 {pct(kq.get('chg'))} · {fs} · 프로그램 {k.get('prog', 0):+,.0f}억"
+    else:
+        title = f"{now.month}월 {now.day}일 장전 시황 | 코스피 {num(ko.get('px'))}({pct(ko.get('chg'))}) 마감 뒤 코스피200 야간선물 {pct(nf.get('chg'))} · {us}"
 
     o = []
+    base = f"국내 수치는 {now:%H:%M} 현재 장중 값" if live else f"국내 수치는 {kd} 정규장 마감"
     o.append(f'{P}<b>{now.year}년 {now.month}월 {now.day}일({WD[now.weekday()]}) {now:%H:%M} 기준</b> · '
-             f'국내 수치는 {kd} 정규장 마감, 해외·선물은 각 행의 기준 시각입니다.</p>{SP}')
+             f'{base}, 해외·선물은 각 행의 기준 시각입니다.</p>{SP}')
 
     # 요약
-    k = s7.get("kospi", {})
-    o.append(f"{H2}한 줄 요약: 코스피 {num(ko.get('px'))} {pct(ko.get('chg'))} 마감, 야간선물 {pct(nf.get('chg'))}</h2>")
-    lead = (f"{kd} 코스피는 {cpct(ko.get('chg'))}, 코스닥은 {cpct(kq.get('chg'))}로 마감했습니다. "
-            f"외국인은 코스피에서 <b style=\"color:{col(k.get('frgn'))};\">{k.get('frgn', 0):+,.0f}억</b>, "
-            f"프로그램은 <b style=\"color:{col(k.get('prog'))};\">{k.get('prog', 0):+,.0f}억</b>을 기록했습니다. "
-            f"이후 코스피200 야간선물은 {num(nf.get('px'))}({cpct(nf.get('chg'))}, 주간 종가 {num(nf.get('ref'))} 대비)입니다. "
-            f"미국은 나스닥100 {cpct(reg.get('XYZ100', {}).get('chg'))}, S&amp;P500 {cpct(reg.get('SP500', {}).get('chg'))}로 마감했습니다.")
+    fb = f"<b style=\"color:{col(k.get('frgn'))};\">{k.get('frgn', 0):+,.0f}억</b>"
+    pb = f"<b style=\"color:{col(k.get('prog'))};\">{k.get('prog', 0):+,.0f}억</b>"
+    if live:
+        o.append(f"{H2}한 줄 요약: {phase} 코스피 {num(ko.get('px'))} {pct(ko.get('chg'))}, 외국인 {k.get('frgn', 0):+,.0f}억</h2>")
+        lead = (f"{now:%H:%M} 현재 코스피는 {num(ko.get('px'))}({cpct(ko.get('chg'))}), 코스닥은 {num(kq.get('px'))}({cpct(kq.get('chg'))})입니다. "
+                f"코스피에서 외국인은 {fb}, 프로그램은 {pb}입니다. "
+                f"밤사이 미국은 나스닥100 {cpct(reg.get('XYZ100', {}).get('chg'))}, S&amp;P500 {cpct(reg.get('SP500', {}).get('chg'))}로 마감했습니다.")
+    else:
+        o.append(f"{H2}한 줄 요약: 코스피 {num(ko.get('px'))} {pct(ko.get('chg'))} 마감" + ("" if phase == "마감" else f", 야간선물 {pct(nf.get('chg'))}") + "</h2>")
+        lead = (f"{kd} 코스피는 {cpct(ko.get('chg'))}, 코스닥은 {cpct(kq.get('chg'))}로 마감했습니다. "
+                f"외국인은 코스피에서 {fb}, 프로그램은 {pb}을 기록했습니다. ")
+        if phase != "마감":
+            lead += (f"이후 코스피200 야간선물은 {num(nf.get('px'))}({cpct(nf.get('chg'))}, 주간 종가 {num(nf.get('ref'))} 대비)입니다. "
+                     f"미국은 나스닥100 {cpct(reg.get('XYZ100', {}).get('chg'))}, S&amp;P500 {cpct(reg.get('SP500', {}).get('chg'))}로 마감했습니다.")
     o.append(f"{P}{lead}</p>{SP}")
 
-    # 1. 국내 마감
-    o.append(f"{H2}1. {kd} 코스피·코스닥 마감과 수급은?</h2>")
-    o.append(table(["지수", "종가", "등락률"], [
+    # 1. 국내
+    o.append(f"{H2}1. {kd} 코스피·코스닥 " + (f"{phase} 흐름" if live else "마감") + "과 수급은?</h2>")
+    o.append(table(["지수", "현재가" if live else "종가", "등락률"], [
         "<tr>" + td(n) + td(num(x.get("px"))) + td(pct(x.get("chg")), col(x.get("chg"))) + "</tr>"
         for n, x in (("코스피", ko), ("코스닥", kq), ("코스피200", k2)) if x]))
     o.append(f"{P}• 코스피 수급: 외국인 <b style=\"color:{col(k.get('frgn'))};\">{k.get('frgn', 0):+,.0f}억</b> · "
@@ -216,10 +239,11 @@ def render(d: dict, now: dt.datetime) -> tuple[str, str, str]:
     o.append(SP)
 
     # 8. 함께 볼 지표
-    o.append(f"{H2}8. 다음 장에서 함께 볼 지표</h2>")
-    chk = [f"• <b>코스피200 야간선물</b>: {num(nf.get('px'))} — 주간 종가({num(nf.get('ref'))}) 대비 차이가 시초가에 얼마나 반영되는지",
-           f"• <b>외국인 코스피 수급</b>: 직전 거래일 {k.get('frgn', 0):+,.0f}억 — 같은 방향이 이어지는지",
-           f"• <b>프로그램 비차익</b>: 직전 거래일 {k.get('nonarb', 0):+,.0f}억",
+    o.append(f"{H2}8. " + ("오후장에서" if live else "다음 장에서") + " 함께 볼 지표</h2>")
+    when = "현재" if live else "직전 거래일"
+    chk = ([] if live else [f"• <b>코스피200 야간선물</b>: {num(nf.get('px'))} — 주간 종가({num(nf.get('ref'))}) 대비 차이가 시초가에 얼마나 반영되는지"]) + [
+           f"• <b>외국인 코스피 수급</b>: {when} {k.get('frgn', 0):+,.0f}억 — 같은 방향이 이어지는지",
+           f"• <b>프로그램 비차익</b>: {when} {k.get('nonarb', 0):+,.0f}억",
            f"• <b>원/달러</b>: {num(fut.get('원/달러', {}).get('px'))}원",
            f"• <b>미 10년물</b>: {u.get('10Y', {}).get('px', 0):.3f}%",
            f"• <b>WTI</b>: {num(fut.get('WTI', {}).get('px'))}달러 — 80달러 기준선과의 거리"]
@@ -249,7 +273,7 @@ def render(d: dict, now: dt.datetime) -> tuple[str, str, str]:
     o.append(f'<div style="border:2px dashed #999999; padding:16px; line-height:210%;">{P}<b>메모 — 내부 참고용 · 블로그 게시 전 이 블록은 삭제</b></p>'
              + P + "<br>".join("• " + E(m) for m in memo) + "</p></div>")
 
-    tags = ["#코스피", "#시황", f"#{now.month}월{now.day}일시황", "#야간선물", "#외국인수급", "#프로그램매매", "#반도체",
+    tags = ["#코스피", "#시황", f"#{now.month}월{now.day}일시황", f"#{phase}시황", "#야간선물", "#외국인수급", "#프로그램매매", "#반도체",
             "#나스닥", "#필라델피아반도체", "#SOXL", "#미국채금리", "#원달러환율", "#WTI", "#추세추종", "#TrendResearchLab", "#trlab"]
     body = '<div style="line-height:210%; color:#000000;">' + "".join(o) + "</div>"
     return title, body, " ".join(tags)
@@ -258,8 +282,8 @@ def render(d: dict, now: dt.datetime) -> tuple[str, str, str]:
 def page(title: str, body: str, tags: str) -> str:
     return ("<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             f"<title>{E(title)}</title></head><body style=\"max-width:760px; margin:24px auto; padding:0 16px;\">"
-            f"<p style=\"color:#000000;\"><b>제목</b><br>{E(title)}</p><hr>{body}<hr>"
-            f"<p style=\"color:#000000;\"><b>해시태그</b><br>{E(tags)}</p></body></html>")
+            f"<p style=\"color:#000000;\"><b>제목</b><br>{E(title)}</p><hr>"
+            f"<p style=\"color:#000000; line-height:210%;\">{E(tags)}</p>{body}</body></html>")
 
 
 def push(text: str, name: str, at: str) -> str:

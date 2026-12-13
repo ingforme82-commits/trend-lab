@@ -224,8 +224,34 @@ def main() -> None:
         pout.write_text(post, encoding="utf-8")
         pm = push(post, at, "cmo-post.html") if "--push" in sys.argv else "로컬만"
         print(f"{at} cmo-post: {pout} · {pm}")
+        if "--push" in sys.argv:
+            slot_posts(news, now, at)
     except Exception as e:  # noqa: BLE001  글이 실패해도 보드는 남긴다
         print(f"{at} cmo-post 실패: {type(e).__name__}: {e}")
+
+
+# 정해진 시각 원고 보관(12/14 운영자 "12시쯤 오전장 시황부터 — 늦게 열어도 그때 만든 걸 볼 수 있게").
+# 국내장이 열린 날, 시각을 지난 첫 실행에서 한 번만 만들어 cmo-posts/YYYYMMDD-HHMM.html 로 남긴다.
+# 오라클이 그 시각에 멈춰 있었으면 창(끝 시각) 안에서 다시 돌 때 만들고, 창이 지나면 만들지 않는다(마감 수치를 오전장으로 붙이지 않게).
+SLOTS = (("1200", "오전장", dt.time(12, 0), dt.time(15, 20)),
+         ("1540", "마감", dt.time(15, 40), dt.time(23, 59)))
+
+
+def slot_posts(news: dict, now: dt.datetime, at: str) -> None:
+    import cmo_post
+    ko = (news.get("kr") or {}).get("KOSPI") or {}
+    if dt.datetime.fromtimestamp((ko.get("at") or 0) / 1000, KST).date() != now.date():
+        return  # 오늘 국내장 데이터가 아니면(주말·휴장) 만들지 않음
+    mark = keystore.state_dir() / "cmo-slots"
+    mark.mkdir(exist_ok=True)
+    for hhmm, phase, start, end in SLOTS:
+        key = f"{now:%Y%m%d}-{hhmm}"
+        if not (start <= now.time() <= end) or (mark / key).exists():
+            continue
+        t, b, tags = cmo_post.render(news, now, phase)
+        r = push(cmo_post.page(t, b, tags), at, f"cmo-posts/{key}.html")
+        (mark / key).write_text(at, encoding="utf-8")
+        print(f"{at} cmo-posts/{key}.html ({phase}) · {r}")
 
 
 if __name__ == "__main__":
