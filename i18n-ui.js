@@ -22211,6 +22211,18 @@ window.TRL_UI = {
 "vi": "Giá hiện tại",
 "id": "Harga",
 "ar": "السعر الحالي"
+},
+"속보 연준은 BDC에 선물을 주고 있고 투자자들은 도망가고 있습니다": {
+"_mt": 1,
+"en": "BREAKING NEWS The Fed is giving futures to BDCs and investors are fleeing",
+"ja": "速報連邦はBDCに贈り物を与え、投資家は逃げています",
+"zh-hans": "突发新闻 美联储向 BDC 提供期货，投资者纷纷逃离",
+"zh-hant": "突發新聞 美聯儲向 BDC 提供期貨，投資者紛紛逃離",
+"fr": "DERNIÈRES NOUVELLES La Fed donne des contrats à terme aux BDC et les investisseurs fuient",
+"de": "AKTUELLE NACHRICHTEN Die Fed gibt BDCs Futures und die Anleger fliehen",
+"vi": "TIN MỚI NHẤT Fed đang trao hợp đồng tương lai cho BDC và các nhà đầu tư đang chạy trốn",
+"id": "BREAKING NEWS The Fed memberikan masa depan kepada BDC dan investor pun melarikan diri",
+"ar": "أخبار عاجلة يمنح بنك الاحتياطي الفيدرالي العقود الآجلة لشركات تطوير الأعمال (BDC) ويهرب المستثمرون"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
