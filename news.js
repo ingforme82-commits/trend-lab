@@ -1390,20 +1390,23 @@
     return {res: pick(ph, 2, true), sup: pick(pl, 3, false), top: Math.max(...rows.slice(from).map((r) => r[2]))};
   }
   // 12/14 운영자 "코스피 전고점은 5,682(12/4), 전저점 지지는 4,600 부근(11/23)": 전고점·전저점 = 가장 최근의 큰 고점·저점.
-  //   큰 고점 = 앞 5봉·뒤 최소 3봉(최대 5봉) 중 가장 높은 봉, 큰 저점은 반대. 현재가보다 위(전고점)·아래(전저점) 중 날짜가 가장 가까운 것.
-  //   없으면 chLevels(앞뒤 3봉, 현재가와 가장 가까운 값)로.
+  //   12/14 운영자 "전고점은 딱 직전 고점 하나, 그걸 넘으면 그 위 고점": 고점 = 앞뒤 2봉보다 높은 봉(뒤 2봉이 있어야 확정),
+  //   그 뒤로 한 번도 넘지 않은 것 가운데 현재가보다 위이면서 날짜가 가장 가까운 하나. 전저점은 반대(뒤에 깨지지 않은 저점).
+  //   예) 코스피 12/11: 12/4 5,682.55(전고점) · 11/23 4,586.80(전저점). SKDD: 12/7 8.25는 12/10에 넘었으므로 11/25 13.16.
   function chPivots(rows, px) {
-    const n = rows.length, k = 5, piv = (i, col, hi) => {
-      for (let j = i - k; j <= Math.min(n - 1, i + k); j++) if (j !== i && (hi ? rows[j][col] > rows[i][col] : rows[j][col] < rows[i][col])) return false;
+    const n = rows.length, k = 2, piv = (i, col, hi) => {
+      for (let j = i - k; j <= i + k; j++) if (j !== i && (hi ? rows[j][col] > rows[i][col] : rows[j][col] < rows[i][col])) return false;
       return true;
     };
-    let res = null, sup = null;
-    for (let i = n - 4; i >= k && (!res || !sup); i--) {
-      if (!res && rows[i][2] > px && piv(i, 2, true)) res = {i, v: rows[i][2]};
-      if (!sup && rows[i][3] < px && piv(i, 3, false)) sup = {i, v: rows[i][3]};
+    let res = null, sup = null, maxAfter = -Infinity, minAfter = Infinity;
+    for (let i = n - 1; i >= k && (!res || !sup); i--) {
+      if (i <= n - 1 - k) {
+        if (!res && rows[i][2] > px && rows[i][2] > maxAfter && piv(i, 2, true)) res = {i, v: rows[i][2]};
+        if (!sup && rows[i][3] < px && rows[i][3] < minAfter && piv(i, 3, false)) sup = {i, v: rows[i][3]};
+      }
+      maxAfter = Math.max(maxAfter, rows[i][2]); minAfter = Math.min(minAfter, rows[i][3]);
     }
-    const L = chLevels(rows, px);
-    return {res: res || L.res, sup: sup || L.sup, top: L.top};
+    return {res, sup};                                          // 위로 남은 고점이 없으면(신고가 구간) 전고점 칸도 없음
   }
   // 📐 주봉 보기(12/13 운영자 "정규장 5주 20주 우선"): 카드마다 「일봉 | 주봉」 전환. 보기 전용 — 상태·시그널·판정은 일봉 그대로.
   //   data/weekly.json(Actions)·live 브랜치 weekly.json(오라클) — tools/chan_weekly.py, 정규장 주봉·그 주 월요일 날짜 — 주봉을 처음 열 때만 받는다(10분마다 새로).
@@ -1991,15 +1994,7 @@
     }
     if (L.res) levelLine(L.res.v, L.res.i, 'class="ch-hr"', "전고점");
     if (L.sup) levelLine(L.sup.v, L.sup.i, 'class="ch-hs"', "전저점");
-    if (it.swing) {
-      const at = new Map(fullRows.map((r, i) => [r[0], i - offset]));
-      for (const [levels, klass, label] of [[it.swing.lows, "ch-hs", "전저점"], [it.swing.highs, "ch-hr", "전고점"]]) {
-        for (const [day, value] of levels || []) {
-          const i = at.get(day);
-          if (i != null) levelLine(value, i, `class="${klass}" stroke-dasharray="2 3"`, `${label} ${day}`);
-        }
-      }
-    }
+    // 12/14 운영자: 서버 swing 고저점 점선은 그리지 않는다 — 전고점·전저점은 하나씩만(chPivots)
     // 12/14 운영자: 일봉 오른쪽 가격 칸 = 5일선(검정) · 추세 저항선(황금, 돌파 뒤에도 같은 선의 오늘 값) · 전고점(빨강, 가장 최근 큰 고점)
     //   · 전저점 지지(청록, 가장 최근 큰 저점). 현재가는 카드 글자로 보이므로 칸·선 없음. 같은 가격 표시면 앞 순서를 남긴다.
     const ma5Now = Number.isFinite(it.ma5) && it.ma5 > 0 ? it.ma5 : ma[n - 1];

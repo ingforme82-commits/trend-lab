@@ -99,6 +99,7 @@ console.log("주봉 보기: PASS");
   const r = (h, l) => ["d", (h + l) / 2, h, l, (h + l) / 2];
   const rows = [r(60, 55), r(61, 56), r(62, 57), r(64, 58), r(63, 57), r(62, 56), r(58, 50), r(55, 46), r(54, 47), r(56, 49), r(57, 50), r(58, 52), r(60, 53),
     r(63, 55), r(66, 58), r(70, 61), r(65, 57), r(64, 56), r(63, 55), r(61, 53), r(60, 52)];
+  // 앞뒤 3봉 기준 · 현재가 위 고점 중 가장 최근 하나
   const P = vm.runInContext("chPivots", context)(rows, 54);
   assert.equal(P.res.v, 70, "최근 큰 고점");
   assert.equal(P.sup.v, 46, "최근 큰 저점");
