@@ -178,7 +178,8 @@ def _api(method: str, url: str, token: str, body: dict | None = None):
         return json.loads(r.read() or b"{}")
 
 
-def push(page: str, at: str) -> str:
+def push(page: str, at: str, name: str | None = None) -> str:
+    name = name or FILE
     token = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=20).stdout.strip()
     if not token:
         return "gh 로그인 토큰 없음"
@@ -193,14 +194,14 @@ def push(page: str, at: str) -> str:
         _api("POST", f"{base}/git/refs", token, {"ref": f"refs/heads/{BRANCH}", "sha": sha})
     sha = None
     try:
-        sha = _api("GET", f"{base}/contents/{FILE}?ref={BRANCH}", token)["sha"]
+        sha = _api("GET", f"{base}/contents/{name}?ref={BRANCH}", token)["sha"]
     except urllib.error.HTTPError as e:
         if e.code != 404:
             raise
-    body = {"message": f"cmo-board {at}", "branch": BRANCH, "content": base64.b64encode(page.encode("utf-8")).decode()}
+    body = {"message": f"{name} {at}", "branch": BRANCH, "content": base64.b64encode(page.encode("utf-8")).decode()}
     if sha:
         body["sha"] = sha
-    _api("PUT", f"{base}/contents/{FILE}", token, body)
+    _api("PUT", f"{base}/contents/{name}", token, body)
     return "올림"
 
 
@@ -213,6 +214,18 @@ def main() -> None:
     at = now.strftime("%Y-%m-%d %H:%M")
     msg = push(page, at) if "--push" in sys.argv else "로컬만"
     print(f"{at} cmo-board: {out} · {msg}")
+    # 블로그 복붙용 시황 글(12/14 운영자 "블로그에 복붙할 수 있는 시황 분석 글, CTA 포함")
+    try:
+        import cmo_post
+        news = load_news()
+        t, b, tags = cmo_post.render(news, now)
+        post = cmo_post.page(t, b, tags)
+        pout = keystore.state_dir() / "cmo-post.html"
+        pout.write_text(post, encoding="utf-8")
+        pm = push(post, at, "cmo-post.html") if "--push" in sys.argv else "로컬만"
+        print(f"{at} cmo-post: {pout} · {pm}")
+    except Exception as e:  # noqa: BLE001  글이 실패해도 보드는 남긴다
+        print(f"{at} cmo-post 실패: {type(e).__name__}: {e}")
 
 
 if __name__ == "__main__":

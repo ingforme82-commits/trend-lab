@@ -1,8 +1,8 @@
-# PC only: at logon, download the latest TRL CMO board built by Oracle and open it in the default browser (2026-12-14).
+# PC only: at logon, download the latest TRL blog market post (and CMO board) built by Oracle and open it in the default browser (2026-12-14).
 # Why PC only: it opens a browser window on this PC's screen, which Oracle cannot do.
 # Keep this file ASCII-only: Windows PowerShell 5.1 reads BOM-less UTF-8 as CP949 and breaks Korean text.
 # Register once: powershell -ExecutionPolicy Bypass -File scripts\cmo_board_open.ps1 -Register
-param([switch]$Register)
+param([switch]$Register, [switch]$Board)
 $ErrorActionPreference = 'Stop'
 if ($Register) {
   # Logon trigger for the current user only, so no administrator rights are needed.
@@ -23,9 +23,11 @@ if ($Register) {
     Write-Host "OK: Task Scheduler denied, added Startup launcher instead: $cmd"
   }
 }
-$out = Join-Path $env:LOCALAPPDATA 'trendlab\cmo-board.html'
+# Default: the blog-ready market post (copy all -> paste into Naver). -Board opens the CMO data board instead.
+$name = if ($Board) { 'cmo-board.html' } else { 'cmo-post.html' }
+$out = Join-Path $env:LOCALAPPDATA ('trendlab\' + $name)
 New-Item -ItemType Directory -Force -Path (Split-Path $out) | Out-Null
-$b64 = gh api 'repos/ingforme82-commits/market-site/contents/cmo-board.html?ref=ops-stats' --jq '.content'
-if ($LASTEXITCODE -ne 0 -or -not $b64) { Write-Host 'cmo-board.html not found yet - run scripts/cmo_board_install.sh on Oracle first'; exit 1 }
+$b64 = gh api ('repos/ingforme82-commits/market-site/contents/' + $name + '?ref=ops-stats') --jq '.content'
+if ($LASTEXITCODE -ne 0 -or -not $b64) { Write-Host ($name + ' not found yet - run tools/cmo_board.py --push on Oracle first'); exit 1 }
 [IO.File]::WriteAllBytes($out, [Convert]::FromBase64String(($b64 -join '')))
 Start-Process $out

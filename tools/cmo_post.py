@@ -1,0 +1,284 @@
+"""CMO 블로그 시황 글 자동 원고 — 네이버 블로그에 그대로 복사·붙여넣기 하는 HTML (12/14 운영자).
+
+오라클이 cmo_board.py 와 함께 10분마다 만들어 비공개 market-site 저장소 ops-stats/cmo-post.html 에 올린다.
+PC를 켜면 scripts/cmo_board_open.ps1 이 받아서 브라우저로 연다 → 전체 선택·복사 → 네이버 글쓰기에 붙여넣기.
+
+네이버 붙여넣기 규칙: 바탕색·font-size 지정 없음, 크기는 h2/h3 로만, 본문 검정, 상승 빨강·하락 파랑, 줄간격 210%.
+내용 규칙: 사실·수치·기준 시각만. 매수·매도 권유·목표가·'저는' 없음. 판단이 필요한 말은 맨 끝 「메모」(게시 전 삭제)로.
+CTA 는 비공개 market-site ops-stats/cta.html(운영자가 매달 바꾸는 문구)을 그대로 붙인다. 공개 사이트에는 올리지 않는다.
+
+  python3 tools/cmo_post.py                # ~/.local/state/trendlab/cmo-post.html
+  python3 tools/cmo_post.py --push         # + market-site ops-stats/cmo-post.html
+"""
+from __future__ import annotations
+
+import base64
+import datetime as dt
+import html
+import json
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+KST = dt.timezone(dt.timedelta(hours=9))
+REPO, BRANCH = "ingforme82-commits/market-site", "ops-stats"
+RED, BLUE, NAVY, AMBER = "#D11A2A", "#1559C0", "#0B162C", "#B7791F"
+P = '<p style="color:#000000; line-height:210%;">'
+SP = P + '&nbsp;</p>'
+TH = '<th style="border:1px solid #999999; padding:6px; color:#000000;">'
+H2 = f'<h2 style="color:{NAVY};">'
+H3 = f'<h3 style="color:{NAVY};">'
+E = lambda s: html.escape(str(s))
+WD = "월화수목금토일"
+
+
+def col(v):
+    return RED if (v or 0) > 0 else (BLUE if (v or 0) < 0 else "#000000")
+
+
+def pct(v, d=2):
+    return "—" if v is None else f"{'+' if v > 0 else ''}{v:.{d}f}%"
+
+
+def num(v, d=2):
+    return "—" if v is None else f"{v:,.{d}f}"
+
+
+def cpct(v, d=2):
+    return f'<b style="color:{col(v)};">{pct(v, d)}</b>'
+
+
+def td(x, c=None):
+    return f'<td style="border:1px solid #999999; padding:6px;{" color:" + c + ";" if c else ""}">{x}</td>'
+
+
+def table(head, rows):
+    h = "<tr>" + "".join(f"{TH}{E(x)}</th>" for x in head) + "</tr>"
+    return '<table style="border-collapse:collapse; width:100%; border:1px solid #999999;">' + h + "".join(rows) + "</table>" + SP
+
+
+def ts(ms):
+    t = dt.datetime.fromtimestamp(ms / 1000, KST)
+    return f"{t.month}/{t.day}({WD[t.weekday()]}) {t:%H:%M}"
+
+
+def gh(path: str) -> str | None:
+    try:
+        r = subprocess.run(["gh", "api", f"repos/{REPO}/contents/{path}?ref={BRANCH}", "--jq", ".content"],
+                           capture_output=True, text=True, timeout=30)
+        return base64.b64decode(r.stdout.replace("\n", "")).decode("utf-8") if r.returncode == 0 and r.stdout.strip() else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def cta() -> str:
+    local = Path.home() / ".local" / "state" / "trendlab" / "cta.html"
+    s = gh("cta.html") or (local.read_text(encoding="utf-8") if local.is_file() else None)
+    if s:
+        return s
+    return (f'<div style="text-align:center; line-height:210%;">{H2}조영근 추세추종 리서치 랩 | Trend Research Lab</h2>'
+            f'{P}카카오톡 오픈채팅 <a href="https://invite.kakao.com/tc/p7OX5rMjd0" style="color:{NAVY};"><b>참여하기</b></a> · '
+            f'<a href="https://trlab.net/?from=blog#study" style="color:{NAVY};"><b>trlab.net</b></a></p>'
+            f'{P}※ 교육 목적의 스터디이며 종목 추천을 하지 않고 수익을 보장하지 않습니다.</p></div>')
+
+
+def render(d: dict, now: dt.datetime) -> tuple[str, str, str]:
+    b = d.get("brief", {})
+    kr, reg, s7 = d.get("kr", {}), d.get("reg", {}), d.get("s7", {})
+    fut = {f["name"]: f for f in b.get("futures", [])}
+    ko, kq, k2 = kr.get("KOSPI", {}), kr.get("KOSDAQ", {}), kr.get("KR200", {})
+    kday = dt.datetime.fromtimestamp(ko.get("at", 0) / 1000, KST)
+    kd = f"{kday.month}/{kday.day}({WD[kday.weekday()]})"
+    nf = fut.get("코스피200 야간선물", {})
+    sx = next((x for x in d.get("lev", {}).get("items", []) if x["sym"] == "SOXL"), {})
+    us_sem = next((s for s in b.get("sectors", []) if s["name"] == "미국 반도체"), None)
+    kr_sem = next((s for s in b.get("sectors", []) if s["name"] == "한국 반도체"), None)
+    upd = ts(d.get("updated", 0))
+
+    title = (f"{now.month}월 {now.day}일 시황 | 코스피 {num(ko.get('px'))}({pct(ko.get('chg'))}) 마감 뒤 "
+             f"코스피200 야간선물 {pct(nf.get('chg'))} · 나스닥100 {pct(reg.get('XYZ100', {}).get('chg'))}"
+             + (f" · 미국 반도체 {pct(us_sem['avg'])}" if us_sem else ""))
+
+    o = []
+    o.append(f'{P}<b>{now.year}년 {now.month}월 {now.day}일({WD[now.weekday()]}) {now:%H:%M} 기준</b> · '
+             f'국내 수치는 {kd} 정규장 마감, 해외·선물은 각 행의 기준 시각입니다.</p>{SP}')
+
+    # 요약
+    k = s7.get("kospi", {})
+    o.append(f"{H2}한 줄 요약: 코스피 {num(ko.get('px'))} {pct(ko.get('chg'))} 마감, 야간선물 {pct(nf.get('chg'))}</h2>")
+    lead = (f"{kd} 코스피는 {cpct(ko.get('chg'))}, 코스닥은 {cpct(kq.get('chg'))}로 마감했습니다. "
+            f"외국인은 코스피에서 <b style=\"color:{col(k.get('frgn'))};\">{k.get('frgn', 0):+,.0f}억</b>, "
+            f"프로그램은 <b style=\"color:{col(k.get('prog'))};\">{k.get('prog', 0):+,.0f}억</b>을 기록했습니다. "
+            f"이후 코스피200 야간선물은 {num(nf.get('px'))}({cpct(nf.get('chg'))}, 주간 종가 {num(nf.get('ref'))} 대비)입니다. "
+            f"미국은 나스닥100 {cpct(reg.get('XYZ100', {}).get('chg'))}, S&amp;P500 {cpct(reg.get('SP500', {}).get('chg'))}로 마감했습니다.")
+    o.append(f"{P}{lead}</p>{SP}")
+
+    # 1. 국내 마감
+    o.append(f"{H2}1. {kd} 코스피·코스닥 마감과 수급은?</h2>")
+    o.append(table(["지수", "종가", "등락률"], [
+        "<tr>" + td(n) + td(num(x.get("px"))) + td(pct(x.get("chg")), col(x.get("chg"))) + "</tr>"
+        for n, x in (("코스피", ko), ("코스닥", kq), ("코스피200", k2)) if x]))
+    o.append(f"{P}• 코스피 수급: 외국인 <b style=\"color:{col(k.get('frgn'))};\">{k.get('frgn', 0):+,.0f}억</b> · "
+             f"기관 <b style=\"color:{col(k.get('org'))};\">{k.get('org', 0):+,.0f}억</b> · "
+             f"개인 <b style=\"color:{col(k.get('ind'))};\">{k.get('ind', 0):+,.0f}억</b><br>"
+             f"• 프로그램: 차익 {k.get('arb', 0):+,.0f}억 · 비차익 {k.get('nonarb', 0):+,.0f}억<br>"
+             f"• 오른 종목 {k.get('up', 0):.0f} / 내린 종목 {k.get('dn', 0):.0f}</p>")
+    main = next((x for x in d.get("auto_issues", []) if x.get("main")), None)
+    if main:
+        pts = [p for p in main.get("points", []) if "변곡점" in p or "고가" in p]
+        if pts:
+            o.append(P + "<br>".join("• " + E(p) for p in pts[:4]) + "</p>")
+    o.append(SP)
+
+    # 2. 섹터 내 자금 순환
+    o.append(f"{H2}2. 섹터 내 자금 순환: 반도체 안에서 돈은 어떻게 움직였나?</h2>")
+    ss = s7.get("s7", {})
+    if ss:
+        o.append(f"{H3}시가총액 상위 7종목이 지수 변화에 {ss.get('pts', 0):+.1f}p 기여했고, 이를 뺀 코스피는 {pct(ss.get('ex_chg'))}였습니다.</h3>")
+    rows = ["<tr>" + td(E(r["name"])) + td(num(r.get("px"), 0)) + td(pct(r.get("chg")), col(r.get("chg")))
+            + td(f"{(r.get('val_krx') or r.get('val') or 0) / 1e8:,.0f}억") + "</tr>" for r in s7.get("rows", [])]
+    if rows:
+        o.append(table(["종목", "종가", "등락률", "거래대금"], rows))
+        o.append(f"{P}거래대금은 한국거래소(KRX) 정규장 체결 기준입니다. 넥스트레이드(NXT)를 합친 통합 기준과는 다르니 같은 기준끼리 비교해야 합니다.</p>")
+    frow = []
+    for g in d.get("flows", {}).get("groups", []):
+        fr = sum((r.get("inv") or {}).get("frgn", 0) or 0 for r in g["rows"]) / 1e8
+        og = sum((r.get("inv") or {}).get("org", 0) or 0 for r in g["rows"]) / 1e8
+        frow.append("<tr>" + td(E(g["name"])) + td(f"{g['up']}/{g['n']}") + td(f"{fr:+,.0f}억", col(fr)) + td(f"{og:+,.0f}억", col(og)) + "</tr>")
+    if frow:
+        o.append(f"{H3}섹터별 외국인·기관 순매수 ({kd})</h3>")
+        o.append(table(["섹터", "오른 종목/전체", "외국인", "기관"], frow))
+    if us_sem and kr_sem:
+        o.append(f"{P}같은 날 미국 반도체 섹터 평균은 {cpct(us_sem['avg'])}(가장 강한 종목 {E(us_sem['best']['name'])} {cpct(us_sem['best']['chg'])}), "
+                 f"한국 반도체 섹터 평균은 {cpct(kr_sem['avg'])}였습니다.</p>")
+    o.append(SP)
+
+    # 3. 선물
+    o.append(f"{H2}3. 휴장 중에도 움직이는 가격: 선물·24시간 시세</h2>")
+    o.append(table(["상품", "가격", "등락률", "비교 기준"], [
+        "<tr>" + td(E(f["name"])) + td(num(f.get("px")) + (" " + E(f["u"]) if f.get("u") else "")) + td(pct(f.get("chg")), col(f.get("chg"))) + td(E(f.get("base", ""))) + "</tr>"
+        for f in b.get("futures", [])]))
+    o.append(f"{P}코스피200 야간선물은 직전 야간 세션 값입니다. 나머지 24시간 시세는 「24시간 전」 대비라 정규장 등락률과 기준이 다릅니다.</p>{SP}")
+
+    # 4. 국가별 지수
+    o.append(f"{H2}4. 국가별 증시는 어떻게 끝났나?</h2>")
+    wr = [("미국", "S&P500", reg.get("SP500", {})), ("미국", "나스닥100", reg.get("XYZ100", {})), ("미국", "다우", d.get("dow", {}).get("idx", {}))]
+    wr += [(w["region"], w["name"], w) for w in d.get("world", []) if w.get("region") != "원자재"]
+    o.append(table(["국가", "지수", "종가", "등락률"], [
+        "<tr>" + td(E(a)) + td(E(n)) + td(num(x.get("px"))) + td(pct(x.get("chg")), col(x.get("chg"))) + "</tr>" for a, n, x in wr if x]))
+
+    # 5. 금리·환율·유가
+    o.append(f"{H2}5. 금리·환율·유가 체크</h2>")
+    u, off = d.get("ust", {}), d.get("official", {})
+    rr = []
+    for n in ("2Y", "10Y", "30Y"):
+        x = u.get(n)
+        if x:
+            rr.append("<tr>" + td(f"미 국채 {n.replace('Y', '년')}") + td(f"{x['px']:.3f}%") + td(f"{x['bp']:+.1f}bp", col(x["bp"])) + "</tr>")
+    fed = off.get("fed")
+    if fed:
+        rr.append("<tr>" + td("미 연준 기준금리") + td(f"{fed['lo']:.2f}~{fed['hi']:.2f}%") + td(f"{fed['changed'][5:].replace('-', '/')} 변경 · 다음 FOMC {E(fed.get('next_fomc', '')[:10])}") + "</tr>")
+    bok = off.get("bok", {})
+    if bok.get("base"):
+        rr.append("<tr>" + td("한국 기준금리") + td(f"{bok['base']['v']:.2f}%") + td(f"{bok['base']['chg']:+.2f}%p", col(bok['base']['chg'])) + "</tr>")
+    if bok.get("ktb3y"):
+        rr.append("<tr>" + td("국고채 3년") + td(f"{bok['ktb3y']['v']:.3f}%") + td(f"{bok['ktb3y']['chg'] * 100:+.1f}bp", col(bok['ktb3y']['chg'])) + "</tr>")
+    for n in ("원/달러", "엔/달러", "달러인덱스", "WTI", "브렌트", "금"):
+        f = fut.get(n)
+        if f:
+            rr.append("<tr>" + td(n) + td(num(f.get("px")) + (" " + E(f["u"]) if f.get("u") else "")) + td(pct(f.get("chg")), col(f.get("chg"))) + "</tr>")
+    o.append(table(["지표", "수치", "변화"], rr))
+    o.append(f"{P}미 국채 금리는 주말·휴장 중이면 마지막 시세입니다.</p>{SP}")
+
+    # 6. 레버리지·인버스
+    lv = [x for x in d.get("lev", {}).get("items", []) if x["sym"] in ("SOXL", "SOXS", "KORU", "DRAM")]
+    if lv:
+        o.append(f"{H2}6. 레버리지·인버스 ETF 흐름 (직전 미국 정규장)</h2>")
+        o.append(table(["ETF", "종가", "등락률", "5일선", "20일선 대비"], [
+            "<tr>" + td(f"<b>{E(x['sym'])}</b> {E(x['name'])}") + td(num(x.get("px"))) + td(pct(x.get("chg")), col(x.get("chg")))
+            + td("위" if x.get("over_ma5") else "아래", RED if x.get("over_ma5") else BLUE) + td(pct(x.get("vs_ma20"), 1), col(x.get("vs_ma20"))) + "</tr>" for x in lv]))
+        o.append(f"{P}레버리지·인버스 ETF는 하루 수익률을 배수로 따라가므로 기간이 길어지면 기초지수와 수익률이 달라질 수 있습니다.</p>{SP}")
+
+    # 7. 이슈
+    o.append(f"{H2}7. 최근 나온 주요 이슈</h2>")
+    for x in d.get("auto_issues", []):
+        if x.get("main"):
+            continue
+        o.append(f"{H3}{E(x['title'])}</h3>")
+        o.append(P + "<br>".join("• " + E(p) for p in x.get("points", [])[:5]) + f"<br><i>{E(x.get('when', ''))} · 뉴스는 시각이 겹친 것이며 인과를 단정하지 않습니다.</i></p>")
+    news = sorted([x for x in d.get("items", []) if x.get("imp", 0) >= 55], key=lambda x: -x["ts"])[:6]
+    if news:
+        o.append(P + "<br>".join(f"• {ts(x['ts'])} {E(x['text'])} ({E(x['src'])})" for x in news) + f"</p>")
+    o.append(SP)
+
+    # 8. 함께 볼 지표
+    o.append(f"{H2}8. 다음 장에서 함께 볼 지표</h2>")
+    chk = [f"• <b>코스피200 야간선물</b>: {num(nf.get('px'))} — 주간 종가({num(nf.get('ref'))}) 대비 차이가 시초가에 얼마나 반영되는지",
+           f"• <b>외국인 코스피 수급</b>: 직전 거래일 {k.get('frgn', 0):+,.0f}억 — 같은 방향이 이어지는지",
+           f"• <b>프로그램 비차익</b>: 직전 거래일 {k.get('nonarb', 0):+,.0f}억",
+           f"• <b>원/달러</b>: {num(fut.get('원/달러', {}).get('px'))}원",
+           f"• <b>미 10년물</b>: {u.get('10Y', {}).get('px', 0):.3f}%",
+           f"• <b>WTI</b>: {num(fut.get('WTI', {}).get('px'))}달러 — 80달러 기준선과의 거리"]
+    if sx:
+        chk.append(f"• <b>SOXL</b>: 직전 종가 {num(sx.get('px'))}달러, 20일선 대비 {pct(sx.get('vs_ma20'), 1)}")
+    o.append(P + "<br>".join(chk) + f"</p>{SP}")
+
+    # FAQ
+    o.append(f"{H2}자주 묻는 질문</h2>")
+    o.append(f"{H3}Q. 코스피200 야간선물은 다음 날 시초가와 같나요?</h3>")
+    o.append(f"{P}A. 같지 않습니다. 야간선물은 전날 주간장이 끝난 뒤 다음 날 새벽까지 거래된 선물 가격입니다. 해외 증시 흐름을 먼저 반영하지만, 다음 날 시초가는 장전 동시호가 주문으로 따로 정해집니다.</p>")
+    o.append(f"{H3}Q. 프로그램 비차익 매매는 무엇인가요?</h3>")
+    o.append(f"{P}A. 선물과 현물의 가격 차이를 이용하지 않고 여러 종목을 한꺼번에 사고파는 바스켓 매매입니다. 외국인 대형주 매매가 이 형태로 나오는 경우가 많아 지수 방향과 함께 봅니다.</p>{SP}")
+
+    o.append(f"{P}※ 본문에 언급된 종목·수치는 특정 시점의 시장 데이터이며 투자 판단의 근거로 사용될 수 없습니다. "
+             f"투자 권유가 아닌 시장 정보 제공 목적의 글입니다. 실시간 뉴스: <a href=\"https://trlab.net/#news\" style=\"color:{NAVY};\">trlab.net</a> (자동 집계 {upd})</p>{SP}{SP}")
+
+    o.append(cta())
+    o.append(SP + SP)
+
+    # 메모
+    memo = [f"자동 원고 · 시황 데이터 {upd} · 생성 {now:%m/%d %H:%M}",
+            "제목·요약 수치는 자동으로 뽑은 것입니다. 게시 전 HTS 수치와 등락 방향(▲▼·색상)을 한 번 더 대조하세요.",
+            "운영자 판단(국면·대응 원칙)은 자동 원고에 들어 있지 않습니다. 필요하면 요약 아래에 직접 덧붙이세요."]
+    if not ss:
+        memo.append("S7·섹터 수급 데이터가 비어 있어 2번 섹션이 짧습니다.")
+    o.append(f'<div style="border:2px dashed #999999; padding:16px; line-height:210%;">{P}<b>메모 — 내부 참고용 · 블로그 게시 전 이 블록은 삭제</b></p>'
+             + P + "<br>".join("• " + E(m) for m in memo) + "</p></div>")
+
+    tags = ["#코스피", "#시황", f"#{now.month}월{now.day}일시황", "#야간선물", "#외국인수급", "#프로그램매매", "#반도체",
+            "#나스닥", "#필라델피아반도체", "#SOXL", "#미국채금리", "#원달러환율", "#WTI", "#추세추종", "#TrendResearchLab", "#trlab"]
+    body = '<div style="line-height:210%; color:#000000;">' + "".join(o) + "</div>"
+    return title, body, " ".join(tags)
+
+
+def page(title: str, body: str, tags: str) -> str:
+    return ("<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+            f"<title>{E(title)}</title></head><body style=\"max-width:760px; margin:24px auto; padding:0 16px;\">"
+            f"<p style=\"color:#000000;\"><b>제목</b><br>{E(title)}</p><hr>{body}<hr>"
+            f"<p style=\"color:#000000;\"><b>해시태그</b><br>{E(tags)}</p></body></html>")
+
+
+def push(text: str, name: str, at: str) -> str:
+    import cmo_board
+    return cmo_board.push(text, at, name)
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    import cmo_board
+    now = dt.datetime.now(KST)
+    t, b, tags = render(cmo_board.load_news(), now)
+    html_ = page(t, b, tags)
+    import keystore
+    out = keystore.state_dir() / "cmo-post.html"
+    out.write_text(html_, encoding="utf-8")
+    msg = push(html_, "cmo-post.html", now.strftime("%Y-%m-%d %H:%M")) if "--push" in sys.argv else "로컬만"
+    print(f"{now:%Y-%m-%d %H:%M} cmo-post: {out} · {msg}")
+
+
+if __name__ == "__main__":
+    main()
