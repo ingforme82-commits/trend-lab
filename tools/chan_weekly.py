@@ -182,7 +182,54 @@ def payload(out: dict) -> dict:
     return {"basis": out.get("basis"), "items": {c: {"rows": e["rows"], "at": e.get("at")} for c, e in (out.get("items") or {}).items() if e.get("rows")}}
 
 
+def config_targets(path: Path | None = None) -> dict:
+    """data/channels.json(화면의 추세 판단 종목) → build()가 받는 chan 모양. GitHub Actions 처럼 시세 키가 없는 곳에서 쓴다."""
+    cfg = json.loads((path or Path(__file__).resolve().parents[1] / "data" / "channels.json").read_text(encoding="utf-8"))
+    return {"groups": [{"cc": g.get("cc") or "", "items": [{"code": (i[0] if isinstance(i, list) else i.get("code")), "day": ""} for i in g.get("items") or []]}
+                       for g in cfg.get("groups") or []]}
+
+
+def fetch_public(cc: str, code: str, now: datetime) -> list[list]:
+    """키 없이(야후만) — 한국 종목은 .KS → .KQ."""
+    if cc == "kr":
+        for sfx in (".KS", ".KQ"):
+            try:
+                rows = _yahoo(code + sfx)
+            except Exception:  # noqa: BLE001
+                rows = []
+            if rows:
+                return rows
+        return []
+    return _yahoo(YAHOO_ALIAS.get(code, code))
+
+
+def write_file(out_path: Path) -> int:
+    """GitHub Actions(.github/workflows/weekly-bars.yml): 전 종목을 새로 받아 data/weekly.json — 바뀐 종목이 없으면 파일을 건드리지 않는다.
+    한 종목이 실패하면 지난 파일의 그 종목 값을 그대로 둔다."""
+    import tempfile
+    try:
+        old = json.loads(out_path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        old = {}
+    tmp = Path(tempfile.mkdtemp()) / "wk.json"
+    o = build(config_targets(), fetcher=fetch_public, path=tmp, max_fetch=10_000)
+    items = dict(old.get("items") or {})
+    got = payload(o)["items"]
+    items.update(got)
+    keep = {c for _, c, _ in targets(config_targets())}
+    items = {c: e for c, e in items.items() if c in keep}
+    if {c: e["rows"] for c, e in items.items()} == {c: e["rows"] for c, e in (old.get("items") or {}).items()}:
+        print(f"변경 없음 · 받은 {len(got)}/{len(keep)}종목")
+        return len(got)
+    out_path.write_text(json.dumps({"at": o["at"], "basis": "정규장", "items": items}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"저장 · 받은 {len(got)}/{len(keep)}종목 · 오류 {o['errs'][:8]}")
+    return len(got)
+
+
 if __name__ == "__main__":
+    if "--write" in sys.argv:
+        n = write_file(Path(sys.argv[sys.argv.index("--write") + 1]))
+        sys.exit(0 if n else 1)
     from chan import build as chan_build
     t = time.time()
     o = build(chan_build(), max_fetch=200)

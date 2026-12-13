@@ -1390,21 +1390,24 @@
     return {res: pick(ph, 2, true), sup: pick(pl, 3, false), top: Math.max(...rows.slice(from).map((r) => r[2]))};
   }
   // 📐 주봉 보기(12/13 운영자 "정규장 5주 20주 우선"): 카드마다 「일봉 | 주봉」 전환. 보기 전용 — 상태·시그널·판정은 일봉 그대로.
-  //   live 브랜치 weekly.json(tools/chan_weekly.py, 정규장 주봉·그 주 월요일 날짜)을 주봉을 처음 열 때만 받는다(10분마다 새로).
+  //   data/weekly.json(Actions)·live 브랜치 weekly.json(오라클) — tools/chan_weekly.py, 정규장 주봉·그 주 월요일 날짜 — 주봉을 처음 열 때만 받는다(10분마다 새로).
   //   이번 주 봉의 고가·저가·종가는 카드 정규장 현재가로 덧그린다. 5주선·20주선은 여기서 계산.
-  const WK_URL = "https://raw.githubusercontent.com/ingforme82-commits/trend-lab/live/weekly.json";
+  const WK_SRC = ["data/weekly.json", "https://raw.githubusercontent.com/ingforme82-commits/trend-lab/live/weekly.json"];
   const chTf = {all: false, on: new Set(), off: new Set()};
-  const chWkState = {data: null, at: 0, loading: false, failAt: 0};
+  const chWkState = {data: null, at: 0, loading: false, failAt: 0, failed: false};
   try { chTf.all = localStorage.getItem("trl-ch-tf") === "w"; } catch (e) { /* 저장 안 되는 브라우저 */ }
   const chIsWk = (code) => chTf.on.has(code) || (chTf.all && !chTf.off.has(code));
   function chLoadWk() {
     const w = chWkState, now = Date.now();
     if (w.loading || (w.data && now - w.at < 10 * 60000) || now - w.failAt < 60000) return;
     w.loading = true;
-    fetch(`${WK_URL}?t=${Math.floor(now / 600000)}`).then((r) => r.ok ? r.json() : null)
-      .then((j) => { if (j && j.items) { w.data = j; w.at = Date.now(); } else w.failAt = Date.now(); })
-      .catch(() => { w.failAt = Date.now(); })
-      .finally(() => { w.loading = false; drawChan(); });
+    const t = Math.floor(now / 600000), get = (u) => fetch(`${u}?t=${t}`).then((r) => r.ok ? r.json() : null).catch(() => null);
+    // 두 곳 중 종목마다 더 최근에 받은 값: 사이트 data/weekly.json(GitHub Actions, 3시간마다) · live 브랜치 weekly.json(오라클)
+    Promise.all(WK_SRC.map(get)).then((list) => {
+      const items = {};
+      for (const j of list) for (const [c, e] of Object.entries(j?.items || {})) if (e?.rows?.length && (!items[c] || (e.at || 0) > (items[c].at || 0))) items[c] = e;
+      if (Object.keys(items).length) { w.data = {items}; w.at = Date.now(); w.failed = false; } else { w.failAt = Date.now(); w.failed = true; }
+    }).finally(() => { w.loading = false; drawChan(); });
   }
   const chIso = (d) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
   function chMonday(md, nowMs = Date.now()) {                   // 'MM/DD'(카드 거래일) → 그 주 월요일 'YYYY-MM-DD'(연초의 12월 날짜는 작년)
@@ -1477,7 +1480,8 @@
     const w = chWkRows(it);
     if (w && w.rows.length >= 2) return tg + chWkChart(it, cc, w);
     if (!chWkState.data) chLoadWk();
-    return tg + `<p class="ch-leg">${chWkState.loading || !chWkState.data ? "주봉 불러오는 중…" : "이 종목은 주봉 자료 준비 중입니다 · 일봉을 보여 드립니다"}</p>` + daily();
+    const busy = chWkState.loading || (!chWkState.data && !chWkState.failed);
+    return tg + `<p class="ch-leg">${busy ? "주봉 불러오는 중…" : "이 종목은 주봉 자료 준비 중입니다 · 일봉을 보여 드립니다"}</p>` + daily();
   }
   const CH_HIDE = new Set(["YM=F", "229200", "^SOX", "ES=F", "NQ=F"]);   // 12/11 운영자: 지수 선물은 시세 속보와 중복 → 추세 흐름에서 뺌(지수 카드의 선물 실시간 칸·SQQQ 기준은 유지)
   function antSessionPrices(it, cc) {
