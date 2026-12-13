@@ -1750,10 +1750,13 @@
       //   왼쪽 = 등락 기준인 전일 KRX 종가, 오른쪽 = 통합 종가(넥장 20시, KRX 종가 대비) 또는 '넥장 거래 없음'
       const closedView = !krxOpen && regular.krx_close_day && it.base > 0;
       if (closedView) {
-        const pvDay = n > 1 ? rows[n - 2][0] : "";
+        // 12/14 운영자 "프리장 수치 오류": 다음 날 장 전(오늘 봉이 아직 없는 때)엔 마지막 봉이 전일이다 — 그 전날(12/10) 값을 붙이던 것 수정
+        const todayMd = kstDay(Date.now()).slice(5).replace("-", "/");
+        const pvIx = n > 0 && rows[n - 1][0] !== todayMd ? n - 1 : n - 2;
+        const pvDay = pvIx >= 0 ? rows[pvIx][0] : "";
         const uniPx = regular.uni_close > 0 ? regular.uni_close : 0;
         // 11/28 운영자 "전일 종가 넣고 구분": 전일 KRX 종가(등락 기준)와 전일 통합 종가(넥장 20시, 차트 일봉)를 나눠 표시
-        const pvUni = n > 1 && !regular.nxt_none ? rows[n - 2][4] : 0;
+        const pvUni = pvIx === n - 2 && !regular.nxt_none ? rows[pvIx][4] : 0;   // 장 전엔 통합 종가가 오른쪽 칸에 있으므로 왼쪽은 KRX만
         const pvVal = pvUni > 0 && pvUni !== it.base
           ? `<span class="cx-pv"><span><small>KRX</small> ${chFmt(cc, it.base)}</span><span><small>통합</small> ${chFmt(cc, pvUni)}</span></span>`
           : chFmt(cc, it.base);

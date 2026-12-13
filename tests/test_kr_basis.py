@@ -67,6 +67,26 @@ class KrBasis(unittest.TestCase):
         self.assertTrue(b["nxt_none"])
         self.assertEqual(b["base"], 1183000)
 
+    def test_next_day_premarket_prev_is_nxt_close(self):
+        # 12/14 운영자: 다음 날 넥장 프리 '전일가' = 넥장 20시 종가. 저장본이 KRX 종가로 채워져 있어도 바로잡는다.
+        now = datetime(2026, 11, 23, 8, 40, tzinfo=chan.KST)
+        nq = {"px": 1120000.0, "prev": 1095000.0, "at": 1, "day": "2026-11-23", "session": "프리"}
+        u = {**U, "11/20": 1113000.0}
+        bad = {"2026-11-20": {"day": "2026-11-20", "px": 1113000.0, "at": 2}}
+        with mock.patch.object(chan, "uni_closes", return_value=u), mock.patch.object(chan, "krx_closes", return_value=K):
+            b = chan.kr_basis("000660", ROWS, now, nq, bad)
+        self.assertEqual(b["uni_close"], 1095000.0)
+        self.assertEqual(b["krx_close"], 1113000)
+        self.assertEqual(b["uni_close_day"], "11/20")
+
+    def test_final_prefers_nxt_after_price(self):
+        from session_chan import kr_final_quotes
+        now = datetime(2026, 11, 20, 20, 10, tzinfo=chan.KST)
+        row = {"itemCode": "000660", "marketSessionType": "afterMarket", "marketStatus": "CLOSE",
+               "localTradedAt": "2026-11-20T20:00:00+09:00", "closePrice": "1,113,000",
+               "overMarketPriceInfo": {"tradingSessionType": "AFTER_MARKET", "overPrice": "1,099,000"}}
+        self.assertEqual(kr_final_quotes({"datas": [row]}, now)["000660"]["px"], 1099000)
+
 
 class JpFill(unittest.TestCase):
     def test_kis_fills_missing_day(self):

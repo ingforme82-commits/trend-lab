@@ -53,7 +53,11 @@ def kr_final_quotes(data, now):
             traded = traded.astimezone(KST)
         except (TypeError, ValueError):
             continue
-        px = number(row.get("closePriceRaw") or row.get("closePrice"))
+        # 12/14: 기본 closePrice 는 KRX 정규장 종가로 남아 있는 날이 있다(12/11 SK하이닉스·삼성전자 통합=KRX 0.00%).
+        # 넥장 애프터 마지막 체결(overMarketPriceInfo)이 있으면 그것이 20시 통합 종가다.
+        over = row.get("overMarketPriceInfo") or {}
+        opx = number(over.get("overPriceRaw") or over.get("overPrice")) if over.get("tradingSessionType") == "AFTER_MARKET" else 0
+        px = opx or number(row.get("closePriceRaw") or row.get("closePrice"))
         if px and traded <= now and (traded.hour, traded.minute) == (20, 0):
             out[code] = {"day": traded.date().isoformat(), "px": px, "at": int(traded.timestamp() * 1000)}
     return out

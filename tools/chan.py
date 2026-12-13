@@ -746,7 +746,7 @@ def _nxt_quotes(codes: list[str], now: datetime) -> dict:
                 at = int(traded.timestamp() * 1000)
                 if at < (quotes.get(code) or {}).get("at", 0):
                     continue
-                quotes[code] = {"px": parsed["px"], "chg": parsed.get("chg"), "at": at,
+                quotes[code] = {"px": parsed["px"], "chg": parsed.get("chg"), "prev": parsed.get("prev"), "at": at,
                                 "status": row.get("marketStatus", ""), "day": stamp[:10],
                                 "session": "프리" if stamp[11:16] < "09:00" else "애프터"}
         except Exception as error:  # noqa: BLE001
@@ -923,9 +923,18 @@ def kr_basis(code: str, rows: list[list], now: datetime, nq: dict | None, finals
     # 11/28 운영자: 통합 종가 = 넥장 20:00 마지막 체결. 네이버 일봉은 가장 최근 거래일 종가 자리에 KRX 종가를 넣어 둬서
     # (삼성전자 11/27 KRX 179,500 / NXT 179,400) 장 마감 뒤·주말엔 그날 넥장 애프터 마지막 체결로 바꾼다.
     nq_day = nq.get("day") if nq and nq.get("session") == "애프터" and nq.get("px", 0) > 0 else None
+    # 12/14 운영자 "프리장 하닉·삼전 수치 오류": 다음 날 넥장 프리 시세의 '전일 대비'는 넥장 직전 종가(20시 마지막 체결) 기준이다
+    # (SK하이닉스 1,207,000 · 넥장 +3.61% / KRX 1,194,000 대비 +1.09%). 20시 저장본·네이버 일봉이 KRX 종가로 채워져
+    # 통합 종가가 KRX 와 같게(0.00%) 보이던 것을, 프리 시세의 전일가로 바로잡는다.
+    pre_prev = (float(nq["prev"]) if nq and not last_today and nq.get("session") == "프리" and nq.get("day") == now.date().isoformat()
+                and (nq.get("prev") or 0) > 0 and rows else None)
     nq_hm = datetime.fromtimestamp(nq["at"] / 1000, KST).strftime("%H%M") if nq_day and nq.get("at") else ""
     for i, r in enumerate(rows):
         day = _iso(r[0], now)
+        if pre_prev and i == len(rows) - 1:
+            kv = K.get(day)
+            k.append(float(kv) if kv else r[4]); u.append(pre_prev)
+            continue
         if day in finals:
             kv = r[4] if last_today and i == len(rows) - 1 else K.get(day) or r[4]
             k.append(float(kv)); u.append(float(finals[day]["px"]))
@@ -948,7 +957,9 @@ def kr_basis(code: str, rows: list[list], now: datetime, nq: dict | None, finals
     closed_rows = rows if done_u else rows[:-1]
     closed = []
     for row in closed_rows[-5:]:
-        if _iso(row[0], now) in finals:
+        if pre_prev and row is rows[-1]:
+            closed.append(pre_prev)
+        elif _iso(row[0], now) in finals:
             closed.append(float(finals[_iso(row[0], now)]["px"]))
         elif last_today and row[0] == md:
             if (nq and nq.get("day") == now.date().isoformat()
