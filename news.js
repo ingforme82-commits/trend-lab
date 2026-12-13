@@ -1389,6 +1389,22 @@
       return best && {...best, n: touch(best.v, col)}; };
     return {res: pick(ph, 2, true), sup: pick(pl, 3, false), top: Math.max(...rows.slice(from).map((r) => r[2]))};
   }
+  // 12/14 운영자 "코스피 전고점은 5,682(12/4), 전저점 지지는 4,600 부근(11/23)": 전고점·전저점 = 가장 최근의 큰 고점·저점.
+  //   큰 고점 = 앞 5봉·뒤 최소 3봉(최대 5봉) 중 가장 높은 봉, 큰 저점은 반대. 현재가보다 위(전고점)·아래(전저점) 중 날짜가 가장 가까운 것.
+  //   없으면 chLevels(앞뒤 3봉, 현재가와 가장 가까운 값)로.
+  function chPivots(rows, px) {
+    const n = rows.length, k = 5, piv = (i, col, hi) => {
+      for (let j = i - k; j <= Math.min(n - 1, i + k); j++) if (j !== i && (hi ? rows[j][col] > rows[i][col] : rows[j][col] < rows[i][col])) return false;
+      return true;
+    };
+    let res = null, sup = null;
+    for (let i = n - 4; i >= k && (!res || !sup); i--) {
+      if (!res && rows[i][2] > px && piv(i, 2, true)) res = {i, v: rows[i][2]};
+      if (!sup && rows[i][3] < px && piv(i, 3, false)) sup = {i, v: rows[i][3]};
+    }
+    const L = chLevels(rows, px);
+    return {res: res || L.res, sup: sup || L.sup, top: L.top};
+  }
   // 📐 주봉 보기(12/13 운영자 "정규장 5주 20주 우선"): 카드마다 「일봉 | 주봉」 전환. 보기 전용 — 상태·시그널·판정은 일봉 그대로.
   //   data/weekly.json(Actions)·live 브랜치 weekly.json(오라클) — tools/chan_weekly.py, 정규장 주봉·그 주 월요일 날짜 — 주봉을 처음 열 때만 받는다(10분마다 새로).
   //   이번 주 봉의 고가·저가·종가는 카드 정규장 현재가로 덧그린다. 5주선·20주선은 여기서 계산.
@@ -1620,12 +1636,11 @@
     const mp = ma.map((v, i) => v == null ? null : `${X(i)},${Y(v)}`).filter(Boolean);
     if (mp.length > 1) s += `<polyline class="ch-ma" points="${mp.join(" ")}"/>`;
     if (it.ipo_px > 0) s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(it.ipo_px)}" y2="${Y(it.ipo_px)}" stroke="var(--sub)" stroke-dasharray="4 3"/><text class="ch-ax" x="${M.l + 2}" y="${Y(it.ipo_px) - 3}">공모가 ${chFmt(cc, it.ipo_px)}</text>`;
-    // 12/13 운영자: 현재가 = 오늘 봉 색 점선·칸, 5일선 = 검정 칸(일반 일봉·주봉과 같은 방식)
-    const lastR = rows[n - 1], pxDir = lastR && lastR[4] < lastR[1] ? "dn" : "up", m5 = ma[n - 1];
-    const tg = [[px, `t-wpx ${pxDir}`], ...(m5 && m5 <= hi + pad && m5 >= lo - pad ? [[m5, "t-w5"]] : [])].map(([v, k]) => ({v, k, y: Y(v)})).sort((a, b) => a.y - b.y);
+    // 12/14 운영자: 일봉 가격 칸에 현재가는 넣지 않는다(카드 글자로 보임). 5일선 = 검정 칸
+    const m5 = ma[n - 1];
+    const tg = [...(m5 && m5 <= hi + pad && m5 >= lo - pad ? [[m5, "t-w5"]] : [])]   // 12/14: 현재가 칸 없음(카드 글자로 보임).map(([v, k]) => ({v, k, y: Y(v)})).sort((a, b) => a.y - b.y);
     for (let i = 1; i < tg.length; i++) if (tg[i].y - tg[i - 1].y < 15) tg[i].y = tg[i - 1].y + 15;
-    s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(px)}" y2="${Y(px)}" class="ch-wpx ${pxDir}"/>`
-      + tg.map((t) => `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${chFmt(cc, t.v)}</text></g>`).join("");
+    s += tg.map((t) => `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${chFmt(cc, t.v)}</text></g>`).join("");
     s += `<text class="ch-ax" x="${M.l}" y="${H - 5}">${esc(rows[0][0])}</text><text class="ch-ax" x="${X(n - 1)}" y="${H - 5}" text-anchor="middle">${esc(rows[n - 1][0])}</text>`;
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 상장 뒤 일봉 ${n}개·5일선·공모가">${s}</svg>`;
   }
@@ -1915,7 +1930,10 @@
       return it.lo_now + it.sl * (i - (n - 1));
     };
     let ymax = Math.max(review.high || 0, ...rows.map((r) => r[2])), ymin = Math.min(...rows.map((r) => r[3]));
-    if (okCh) ymin = Math.max(Math.min(ymin, lo(n)), ymin * 0.85);
+    // 12/14 운영자(코스닥 "저점 지지라인 다시"): 현재가가 채널 상단 위로 올라선 종목은 옛 하단선(멀리 아래)을 그리지 않고,
+    //   화면 아래쪽은 지지 역할이 된 황금 추세선까지만 넓힌다.
+    const aboveCh = okCh && it.px > it.up_now * 1.01;
+    if (okCh) ymin = Math.max(Math.min(ymin, aboveCh ? up(n) : lo(n)), ymin * 0.85);
     const pad = Math.max((ymax - ymin) * 0.05, Math.abs(ymax) * 0.001, 0.0001); ymax += pad; ymin -= pad;
     const pw = W - M.l - M.r, ph = H - M.t - M.b, st = pw / N, X = (i) => M.l + st * (i + 0.5), Y = (v) => M.t + (ymax - v) / (ymax - ymin) * ph;
     const cid = "cc" + it.code.replace(/\W/g, "");
@@ -1944,16 +1962,17 @@
     if (okCh && bk == null) s += `<line x1="${X(upperStart)}" y1="${Y(up(upperStart))}" x2="${X(n - 1)}" y2="${Y(up(n - 1))}" class="ch-res"/><line x1="${X(n - 1)}" y1="${Y(up(n - 1))}" x2="${X(n)}" y2="${Y(up(n))}" class="ch-res ch-dash"/>`;
     else if (okCh) {
       s += `<line x1="${X(upperStart)}" y1="${Y(up(upperStart))}" x2="${X(bk)}" y2="${Y(up(bk))}" class="ch-res"/>`
-        + `<line x1="${X(bk)}" y1="${Y(up(bk))}" x2="${X(n)}" y2="${Y(up(n))}" class="ch-res-old"><title>돌파한 상단 → 지지 ${chFmt(cc, up(n - 1))}</title></line>`;
+        // 12/14 운영자: 돌파한 뒤에도 추세 저항선은 황금색으로 계속 이어 그린다(이제는 지지 역할 — 점선)
+        + `<line x1="${X(bk)}" y1="${Y(up(bk))}" x2="${X(n)}" y2="${Y(up(n))}" class="ch-res ch-dash"><title>추세 저항선 ${chFmt(cc, up(n - 1))}</title></line>`;
     }
     const supportPoints = [lowerStart, ...(it.lower_path || []).map(p => p[0]).filter(i => i > lowerStart && i < n - 1), n - 1];
-    if (okCh) s += `<polyline points="${supportPoints.map(i => `${X(i)},${Y(lo(i))}`).join(" ")}" fill="none" class="ch-sup"/><line x1="${X(n - 1)}" y1="${Y(lo(n - 1))}" x2="${X(n)}" y2="${Y(lo(n))}" class="ch-sup ch-dash"/>`;
+    if (okCh && !aboveCh) s += `<polyline points="${supportPoints.map(i => `${X(i)},${Y(lo(i))}`).join(" ")}" fill="none" class="ch-sup"/><line x1="${X(n - 1)}" y1="${Y(lo(n - 1))}" x2="${X(n)}" y2="${Y(lo(n))}" class="ch-sup ch-dash"/>`;
     s += `</g>`;
     if (okCh) {
       it.hi.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][2])}" r="3.5" class="ch-dot-r"/>`);
       it.lo.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][3])}" r="3.5" class="ch-dot-s"/>`);
     }
-    const L = chLevels(rows, it.px);
+    const L = chPivots(rows, it.px);
     const inY = (v) => v != null && v <= ymax && v >= ymin;
     const drawnPrices = new Set();
     const levelLine = (value, index, attrs, title = "") => {
@@ -1970,7 +1989,6 @@
     if (horizontal && levelLine(horizontal.value, horizontal.first, 'stroke="#d6a348" stroke-width="2" stroke-dasharray="5 3"', "수평 하단 기준")) {
       for (const i of [horizontal.first, horizontal.second]) s += `<circle cx="${X(i)}" cy="${Y(rows[i][3])}" r="3" fill="#d6a348"/>`;
     }
-    if (nh) levelLine(nh.v, nh.i, 'class="ch-res-new"', "돌파 뒤 고점(새 저항)");
     if (L.res) levelLine(L.res.v, L.res.i, 'class="ch-hr"', "전고점");
     if (L.sup) levelLine(L.sup.v, L.sup.i, 'class="ch-hs"', "전저점");
     if (it.swing) {
@@ -1982,15 +2000,11 @@
         }
       }
     }
-    // 12/13 운영자: 일봉 오른쪽 가격 칸은 다섯 개만 — 현재가(오늘 봉 색 점선) · 5일선(검정) · 채널 상단(황금색, 돌파 뒤엔 새 저항)
-    //   · 지지(채널 하단, 청록) · 전고점(보라). 선 색 = 칸 색. 전저점·지난 고저점·시간외 가격은 칸 없이 선만(누르면 값).
-    //   같은 가격 표시면 앞 순서(현재가 → 5일선 → 상단 → 지지 → 전고점)를 남긴다.
-    const last = rows[n - 1], pxDir = last && last[4] < last[1] ? "dn" : "up";
-    if (inY(it.px)) s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(it.px)}" y2="${Y(it.px)}" class="ch-wpx ${pxDir}"/>`;   // 같은 값의 다른 선이 있어도 현재가 선은 항상
+    // 12/14 운영자: 일봉 오른쪽 가격 칸 = 5일선(검정) · 추세 저항선(황금, 돌파 뒤에도 같은 선의 오늘 값) · 전고점(빨강, 가장 최근 큰 고점)
+    //   · 전저점 지지(청록, 가장 최근 큰 저점). 현재가는 카드 글자로 보이므로 칸·선 없음. 같은 가격 표시면 앞 순서를 남긴다.
     const ma5Now = Number.isFinite(it.ma5) && it.ma5 > 0 ? it.ma5 : ma[n - 1];
     const labels = new Set(), tags = [];
-    const upperNow = okCh ? (bk == null ? it.up_now : nh?.v) : null;
-    for (const level of [[it.px, `t-wpx ${pxDir}`], ma5Now && [ma5Now, "t-w5"], upperNow && [upperNow, "t-res"], okCh && [it.lo_now, "t-sup"], L.res && [L.res.v, "t-hr"]]) {
+    for (const level of [ma5Now && [ma5Now, "t-w5"], okCh && [up(n - 1), "t-res"], L.res && [L.res.v, "t-hr"], L.sup && [L.sup.v, "t-sup"]]) {
       if (!level || !inY(level[0])) continue;
       const [value, k] = level, label = chFmt(cc, value);
       if (labels.has(label)) continue;

@@ -83,15 +83,24 @@ console.log("주봉 보기: PASS");
   assert.ok(h.includes('<b class="lm5">') && h.includes('<b class="lm20">') && h.includes('<b class="lwpx dn">') && h.includes('class="ch-wpx dn"'));
   console.log("주봉 색 짝: PASS");
 }
-// 12/13 운영자: 일봉 가격 칸 다섯 개 — 현재가(오늘 봉 색)·5일선(검정)·채널 상단(황금)·지지(채널 하단)·전고점(보라). 전저점·시간외 칸 없음
+// 12/14 운영자: 일봉 가격 칸 = 5일선(검정)·추세 저항선(황금)·전고점(빨강)·전저점 지지(청록). 현재가 칸·선 없음
 {
   item.px = 100.2; item.up_now = 101.8; item.lo_now = 99.2; context.tf.all = false; context.tf.on.clear(); context.tf.off.clear(); context.render();
   const h = elements.get("#chanBoard").innerHTML;
   assert.ok(h.includes("일봉·하락 채널"), "일봉 그래프");
-  assert.ok(/ch-tag t-wpx (up|dn)/.test(h) && h.includes("ch-tag t-w5"), "현재가·5일선 칸");
-  for (const k of ["t-res", "t-sup"]) assert.ok(h.includes(`ch-tag ${k}`), k);
-  for (const k of ["t-hs", "t-ext", "t-old", "t-px\""]) assert.ok(!h.includes(`ch-tag ${k}`), k);
-  assert.ok((h.match(/class="ch-tag /g) || []).length <= 5, "다섯 개 이하");
-  assert.ok(/class="ch-wpx (up|dn)"/.test(h) && !h.includes('class="ch-pxl"'), "현재가 선 = 봉 색");
+  assert.ok(h.includes("ch-tag t-w5") && h.includes("ch-tag t-res"), "5일선·추세 저항선 칸");
+  for (const k of ["t-wpx", "t-hs", "t-ext", "t-old", "t-px\""]) assert.ok(!h.includes(`ch-tag ${k}`), k);
+  assert.ok(!h.includes('class="ch-wpx'), "일봉 현재가 선 없음");
+  assert.ok((h.match(/class="ch-tag /g) || []).length <= 4, "네 개 이하");
   console.log("일봉 가격 칸: PASS");
+}
+// 전고점·전저점 = 가장 최근 큰 고점·저점(앞 5봉·뒤 3~5봉) — 코스피 12/4 5,682.55 · 11/23 4,586.80 모양
+{
+  const r = (h, l) => ["d", (h + l) / 2, h, l, (h + l) / 2];
+  const rows = [r(60, 55), r(61, 56), r(62, 57), r(64, 58), r(63, 57), r(62, 56), r(58, 50), r(55, 46), r(54, 47), r(56, 49), r(57, 50), r(58, 52), r(60, 53),
+    r(63, 55), r(66, 58), r(70, 61), r(65, 57), r(64, 56), r(63, 55), r(61, 53), r(60, 52)];
+  const P = vm.runInContext("chPivots", context)(rows, 54);
+  assert.equal(P.res.v, 70, "최근 큰 고점");
+  assert.equal(P.sup.v, 46, "최근 큰 저점");
+  console.log("전고점·전저점: PASS");
 }
