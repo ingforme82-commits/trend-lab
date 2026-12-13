@@ -21951,6 +21951,18 @@ window.TRL_UI = {
 "vi": "Tin nóng: SK Hynix tạo ra {1} nhân viên mới trong {0} năm… “Cơ sở Bách khoa Cheongju, cơ sở cho các tài năng bán dẫn và AI”",
 "id": "Berita Terkini: SK Hynix menghasilkan {1} karyawan baru dalam {0} tahun… “Kampus Politeknik Cheongju, basis bagi bakat semikonduktor dan AI”",
 "ar": "أخبار عاجلة: SK Hynix تنتج {1} موظفًا جديدًا في {0} سنوات... \"حرم جامعة بوليتك في تشيونغجو، قاعدة لأشباه الموصلات ومواهب الذكاء الاصطناعي\""
+},
+"속보 이란의 빈곤이 중산층과 심지어 상위 중산층까지 확산되어 행정 부패와 대중적 불만을 부추길 위험이 있다고 이란의 한 국회의원이 일요일": {
+"_mt": 1,
+"en": "BREAKING NEWS Poverty in Iran risks spreading into the middle and even upper middle classes, fueling administrative corruption and popular discontent, an Iranian lawmaker said on Sunday.",
+"ja": "速報イランの貧困が中産層とさらに上位中産層まで広がり、行政腐敗や大衆的不満を煽る危険があるとイランのある国会議員が日曜日",
+"zh-hans": "突发新闻 一位伊朗议员周日表示，伊朗的贫困有可能蔓延到中产阶级甚至上中产阶级，加剧行政腐败和民众不满。",
+"zh-hant": "突發新聞 一位伊朗議員週日表示，伊朗的貧困有可能蔓延到中產階級甚至上中產階級，加劇行政腐敗和民眾不滿。",
+"fr": "DERNIÈRES NOUVELLES La pauvreté en Iran risque de se propager aux classes moyennes, voire supérieures, alimentant la corruption administrative et le mécontentement populaire, a déclaré dimanche un député iranien.",
+"de": "AKTUELLE NACHRICHTEN Es besteht die Gefahr, dass sich die Armut im Iran auf die Mittel- und sogar die obere Mittelschicht ausweitet und Korruption in der Verwaltung und Unzufriedenheit in der Bevölkerung schürt, sagte ein iranischer Gesetzgeber am Sonntag.",
+"vi": "TIN MỚI NHẤT Tình trạng nghèo đói ở Iran có nguy cơ lan sang tầng lớp trung lưu và thậm chí thượng lưu, gây ra tham nhũng hành chính và sự bất mãn của người dân, một nhà lập pháp Iran cho biết hôm Chủ nhật.",
+"id": "BREAKING NEWS Kemiskinan di Iran berisiko menyebar ke kelas menengah dan bahkan kelas menengah atas, memicu korupsi administratif dan ketidakpuasan masyarakat, kata seorang anggota parlemen Iran pada hari Minggu.",
+"ar": "قال نائب إيراني يوم الأحد إن الفقر في إيران يهدد بالانتشار إلى الطبقة المتوسطة وحتى العليا، مما يؤدي إلى تأجيج الفساد الإداري والسخط الشعبي."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
