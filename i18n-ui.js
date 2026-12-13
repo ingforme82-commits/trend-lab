@@ -21963,6 +21963,171 @@ window.TRL_UI = {
 "vi": "TIN MỚI NHẤT Tình trạng nghèo đói ở Iran có nguy cơ lan sang tầng lớp trung lưu và thậm chí thượng lưu, gây ra tham nhũng hành chính và sự bất mãn của người dân, một nhà lập pháp Iran cho biết hôm Chủ nhật.",
 "id": "BREAKING NEWS Kemiskinan di Iran berisiko menyebar ke kelas menengah dan bahkan kelas menengah atas, memicu korupsi administratif dan ketidakpuasan masyarakat, kata seorang anggota parlemen Iran pada hari Minggu.",
 "ar": "قال نائب إيراني يوم الأحد إن الفقر في إيران يهدد بالانتشار إلى الطبقة المتوسطة وحتى العليا، مما يؤدي إلى تأجيج الفساد الإداري والسخط الشعبي."
+},
+"일봉": {
+"en": "Daily",
+"ja": "日足",
+"zh-hans": "日线",
+"zh-hant": "日線",
+"fr": "Journalier",
+"de": "Tageskerzen",
+"vi": "Nến ngày",
+"id": "Harian",
+"ar": "يومي"
+},
+"주봉": {
+"en": "Weekly",
+"ja": "週足",
+"zh-hans": "周线",
+"zh-hant": "週線",
+"fr": "Hebdomadaire",
+"de": "Wochenkerzen",
+"vi": "Nến tuần",
+"id": "Mingguan",
+"ar": "أسبوعي"
+},
+"전체 일봉": {
+"en": "All daily",
+"ja": "すべて日足",
+"zh-hans": "全部日线",
+"zh-hant": "全部日線",
+"fr": "Tout en journalier",
+"de": "Alle täglich",
+"vi": "Tất cả nến ngày",
+"id": "Semua harian",
+"ar": "الكل يومي"
+},
+"전체 주봉": {
+"en": "All weekly",
+"ja": "すべて週足",
+"zh-hans": "全部周线",
+"zh-hant": "全部週線",
+"fr": "Tout en hebdomadaire",
+"de": "Alle wöchentlich",
+"vi": "Tất cả nến tuần",
+"id": "Semua mingguan",
+"ar": "الكل أسبوعي"
+},
+"{0}주선": {
+"en": "{0}-week MA",
+"ja": "{0}週線",
+"zh-hans": "{0}周均线",
+"zh-hant": "{0}週均線",
+"fr": "MM {0} semaines",
+"de": "{0}-Wochen-Linie",
+"vi": "MA {0} tuần",
+"id": "MA {0} minggu",
+"ar": "متوسط {0} أسابيع"
+},
+"위": {
+"en": "above",
+"ja": "上",
+"zh-hans": "上方",
+"zh-hant": "上方",
+"fr": "au-dessus",
+"de": "darüber",
+"vi": "trên",
+"id": "di atas",
+"ar": "أعلى"
+},
+"아래": {
+"en": "below",
+"ja": "下",
+"zh-hans": "下方",
+"zh-hant": "下方",
+"fr": "en dessous",
+"de": "darunter",
+"vi": "dưới",
+"id": "di bawah",
+"ar": "أدنى"
+},
+"자료 부족": {
+"en": "not enough data",
+"ja": "データ不足",
+"zh-hans": "数据不足",
+"zh-hant": "資料不足",
+"fr": "données insuffisantes",
+"de": "zu wenig Daten",
+"vi": "chưa đủ dữ liệu",
+"id": "data belum cukup",
+"ar": "بيانات غير كافية"
+},
+"정규장 주봉": {
+"en": "Regular-session weekly candles",
+"ja": "通常取引の週足",
+"zh-hans": "常规交易时段周线",
+"zh-hant": "常規交易時段週線",
+"fr": "Bougies hebdo (séance régulière)",
+"de": "Wochenkerzen (reguläre Sitzung)",
+"vi": "Nến tuần phiên chính",
+"id": "Lilin mingguan sesi reguler",
+"ar": "شموع أسبوعية للجلسة العادية"
+},
+"이번 주 봉 진행 중": {
+"en": "this week's candle in progress",
+"ja": "今週の足は進行中",
+"zh-hans": "本周K线进行中",
+"zh-hant": "本週K線進行中",
+"fr": "bougie de la semaine en cours",
+"de": "Wochenkerze läuft",
+"vi": "nến tuần này đang hình thành",
+"id": "lilin minggu ini berjalan",
+"ar": "شمعة هذا الأسبوع قيد التكوّن"
+},
+"이번 주 봉 준비 중": {
+"en": "this week's candle pending",
+"ja": "今週の足は準備中",
+"zh-hans": "本周K线准备中",
+"zh-hant": "本週K線準備中",
+"fr": "bougie de la semaine en préparation",
+"de": "Wochenkerze wird vorbereitet",
+"vi": "nến tuần này đang chuẩn bị",
+"id": "lilin minggu ini disiapkan",
+"ar": "شمعة هذا الأسبوع قيد التحضير"
+},
+"{0}:{1} KST 받음": {
+"en": "received {0}:{1} KST",
+"ja": "{0}:{1} KST 取得",
+"zh-hans": "{0}:{1} KST 获取",
+"zh-hant": "{0}:{1} KST 取得",
+"fr": "reçu à {0}:{1} KST",
+"de": "abgerufen {0}:{1} KST",
+"vi": "nhận lúc {0}:{1} KST",
+"id": "diterima {0}:{1} KST",
+"ar": "تم الاستلام {0}:{1} KST"
+},
+"추세 판정은 일봉 기준": {
+"en": "trend calls use daily candles",
+"ja": "トレンド判定は日足基準",
+"zh-hans": "趋势判断以日线为准",
+"zh-hant": "趨勢判斷以日線為準",
+"fr": "le diagnostic de tendance reste journalier",
+"de": "Trendbewertung auf Tagesbasis",
+"vi": "đánh giá xu hướng theo nến ngày",
+"id": "penilaian tren berdasarkan harian",
+"ar": "تقييم الاتجاه على الشموع اليومية"
+},
+"주봉 불러오는 중…": {
+"en": "Loading weekly candles…",
+"ja": "週足を読み込み中…",
+"zh-hans": "正在加载周线…",
+"zh-hant": "正在載入週線…",
+"fr": "Chargement des bougies hebdo…",
+"de": "Wochenkerzen werden geladen…",
+"vi": "Đang tải nến tuần…",
+"id": "Memuat lilin mingguan…",
+"ar": "جارٍ تحميل الشموع الأسبوعية…"
+},
+"이 종목은 주봉 자료 준비 중입니다 · 일봉을 보여 드립니다": {
+"en": "Weekly data for this symbol is being prepared · showing daily",
+"ja": "この銘柄の週足データは準備中です · 日足を表示します",
+"zh-hans": "该品种周线数据准备中 · 显示日线",
+"zh-hant": "該品種週線資料準備中 · 顯示日線",
+"fr": "Données hebdo en préparation pour ce titre · affichage journalier",
+"de": "Wochendaten für diesen Wert in Vorbereitung · Tagesansicht",
+"vi": "Dữ liệu tuần của mã này đang chuẩn bị · hiển thị nến ngày",
+"id": "Data mingguan untuk simbol ini sedang disiapkan · menampilkan harian",
+"ar": "بيانات أسبوعية لهذا الرمز قيد التحضير · عرض اليومي"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

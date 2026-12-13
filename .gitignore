@@ -48,3 +48,4 @@ tools/media_text.sqlite3
 # 12/11: 에이전트 로그·락은 공개 저장소에 올리지 않는다
 logs/
 *.lock
+tools/weekly_upload_state.json

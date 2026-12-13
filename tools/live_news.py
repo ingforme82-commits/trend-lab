@@ -1075,6 +1075,44 @@ def _upload(data: dict) -> bool:
     return ok
 
 
+WK_STATE = ROOT / "tools" / "weekly_upload_state.json"   # 마지막으로 올린 weekly.json sha·지문(이 PC 기준)
+
+
+def publish_weekly(out: dict) -> bool:
+    """live 브랜치 weekly.json — 주봉 내용이 바뀐 때만 올린다(받은 시각만 바뀐 건 안 올림)."""
+    import hashlib
+    from chan_weekly import payload
+    body_json = payload(out)
+    if not body_json["items"]:
+        return False
+    fp = hashlib.sha1(json.dumps([{c: e["rows"] for c, e in body_json["items"].items()}], sort_keys=True).encode("utf-8")).hexdigest()
+    try:
+        st = json.loads(WK_STATE.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        st = {}
+    if st.get("fp") == fp:
+        return False
+    body_json["at"] = out.get("at")
+    content = base64.b64encode(json.dumps(body_json, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).decode()
+    for attempt in (0, 1):
+        sha = st.get("sha") if attempt == 0 else None
+        if not sha:
+            ensure_branch()
+            cur = gh("api", f"repos/{REPO}/contents/weekly.json?ref={BRANCH}")
+            sha = json.loads(cur.stdout).get("sha") if cur.returncode == 0 else None
+        body = {"message": f"주봉 갱신 {datetime.now(KST):%m-%d %H:%M}", "branch": BRANCH, "content": content}
+        if sha:
+            body["sha"] = sha
+        r = gh("api", "-X", "PUT", f"repos/{REPO}/contents/weekly.json", "--input", "-", input_=json.dumps(body))
+        if r.returncode == 0:
+            try:
+                WK_STATE.write_text(json.dumps({"sha": json.loads(r.stdout)["content"]["sha"], "fp": fp}), encoding="utf-8")
+            except Exception:  # noqa: BLE001
+                WK_STATE.unlink(missing_ok=True)
+            return True
+    raise RuntimeError(r.stderr.strip()[:200])
+
+
 def _upload_full(data: dict) -> bool:
     ensure_branch()
     cur = gh("api", f"repos/{REPO}/contents/news.json?ref={BRANCH}")
@@ -1169,6 +1207,14 @@ def main() -> None:
     try:
         changed = upload(data)
         log(f"{len(data['items'])}건 {'올림' if changed else '변화 없음'}")
+        try:                                              # 📐 추세 판단 주봉(12/13 운영자 "정규장 5주 20주") — 보기 전용, 바뀐 때만 weekly.json
+            if data.get("chan"):
+                from chan_weekly import build as wk_build
+                wk = wk_build(data["chan"])
+                if publish_weekly(wk):
+                    log(f"주봉 {len(wk['items'])}종목 올림{' · ' + ', '.join(wk['errs'][:3]) if wk['errs'] else ''}")
+        except Exception as exc:  # noqa: BLE001
+            log(f"주봉 건너뜀: {type(exc).__name__}: {exc}")
         try:  # 정시 작업 때 대기 PC였다가 역할을 넘겨받은 경우의 누락 보완
             from brief_slot import catch_up
             catch_up()

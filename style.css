@@ -1442,3 +1442,14 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 .mine-nx { margin: 4px 0 0; font-size: .95em; }
 .mine-nx small { margin-left: 4px; }
 .s7-nx-st { display: inline-block; margin-left: 6px; color: #e8c26a; }
+
+/* 📐 주봉 보기(12/13 운영자 "정규장 5주 20주"): 카드·전체 「일봉 | 주봉」 전환 */
+.ch-tf{display:inline-flex;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:6px 0 4px}
+.ch-tf button{appearance:none;border:0;background:transparent;color:var(--sub);font:inherit;font-size:13px;font-weight:700;padding:5px 12px;min-height:32px;cursor:pointer}
+.ch-tf button+button{border-left:1px solid var(--line)}
+.ch-tf button.on{background:var(--navy);color:#fff}
+.ch-tf-all{margin:0 0 10px}
+.ch-chart .ch-ma20{fill:none;stroke:#c2410c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ch-leg i.lm5{border-color:#111827;border-top-width:3px}
+.ch-leg i.lm20{border-color:#c2410c}
+.ch-wk-leg b{font-variant-numeric:tabular-nums}

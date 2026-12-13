@@ -1,0 +1,72 @@
+// 📐 주봉 보기(12/13): 일봉|주봉 전환 · 정규장 주봉 · 5주선·20주선 · 이번 주 봉 덧그리기 · 연초 날짜
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+const source = fs.readFileSync(path.join(__dirname, "..", "news.js"), "utf8");
+const start = source.indexOf("const CH_FLAG"), end = source.indexOf("function drawS7()", start);
+const elements = new Map();
+const q = (id) => { if (!elements.has(id)) elements.set(id, {dataset: {}}); return elements.get(id); };
+const rows = Array.from({length: 25}, (_, i) => ["11/" + String(i + 1).padStart(2, "0"), 100, 102, 99, 101]);
+const item = {code: "005930", name: "삼성전자", px: 130, chg: 1.5, rows, day: "12/09", rank: 1, live: true,
+  candle: {name: "양봉"}, state: "채널 안", up_now: 105, lo_now: 95, up_next: 105, lo_next: 95, su: 0, sl: 0, ma5: 101,
+  gap_next: 3, gap_low: -6, hi: [2, 16], lo: [0, 14], upper_start: 2, lower_start: 0, channel_valid: true};
+const weeks = Array.from({length: 72}, (_, i) => {
+  const d = new Date(Date.UTC(2025, 6, 28) + i * 7 * 86400e3).toISOString().slice(0, 10);
+  return [d, 100 + i, 104 + i, 98 + i, 102 + i];
+});
+let fetched = 0;
+const store = new Map();
+const NOW = Date.UTC(2026, 11, 9, 3);                       // 2026-12-09(수) 12:00 KST
+const RealDate = Date;
+class FakeDate extends RealDate { constructor(...a) { super(...(a.length ? a : [NOW])); } static now() { return NOW; } }
+const context = {URLSearchParams, setInterval: () => 0, setTimeout: () => 0, location: {search: ""}, document: {cookie: ""}, q, CH_ST: {},
+  marketLocale: "ko-KR", Intl, Date: FakeDate, worldQuotes: () => [], usPremarketLive: () => true,
+  kstDay: (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10),
+  esc: (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;"), hm: () => "12:00",
+  localStorage: {getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v)},
+  fetch: () => { fetched++; return new Promise(() => {}); },
+  window: {trlChan: {at: 1000, rule: "합성", groups: [{cc: "kr", country: "한국", sector: "반도체", items: [item]}]}}};
+vm.createContext(context);
+vm.runInContext(source.slice(start, end) + "\nglobalThis.render = drawChanRaw; globalThis.tf = chTf; globalThis.wk = chWkState; globalThis.monday = chMonday; globalThis.wkRows = chWkRows;", context);
+
+context.render();
+let html = elements.get("#chanBoard").innerHTML;
+assert.ok(html.includes('data-tfall="w"') && html.includes('data-tf="w" data-code="005930"'), "전환 버튼");
+assert.ok(html.includes("일봉·하락 채널") && !html.includes("정규장 주봉"), "기본은 일봉");
+assert.equal(fetched, 0, "주봉을 고르기 전엔 받지 않음");
+
+context.tf.all = true;
+context.render();
+html = elements.get("#chanBoard").innerHTML;
+assert.ok(html.includes("주봉 불러오는 중"), "받는 중 안내 + 일봉");
+assert.equal(fetched, 1);
+
+context.wk.data = {basis: "정규장", items: {"005930": {rows: weeks, at: NOW}}}; context.wk.loading = false;
+context.render();
+html = elements.get("#chanBoard").innerHTML;
+assert.ok(html.includes("정규장 주봉·5주선·20주선"), "주봉 그래프");
+assert.ok(html.includes("5주선") && html.includes("20주선") && html.includes("추세 판정은 일봉 기준"));
+assert.ok(!/NaN|Infinity|undefined/.test(html), "숫자 오류 없음");
+assert.equal((html.match(/class="ch-ma20"/g) || []).length, 1);
+assert.ok(html.includes(">26.1<") && html.includes(">26.12<"), "가로축 'YY.M'");
+
+// 이번 주(12/7 월) 봉에 카드 현재가 덧그리기 — 고가 갱신·종가 = 현재가, 테두리만(진행 중)
+const lastWk = weeks[weeks.length - 1][0];
+assert.equal(lastWk, "2026-12-07");
+const w = context.wkRows({...item, px: 200});
+assert.deepEqual(w.rows.at(-1), ["2026-12-07", 171, 200, 169, 200]);
+assert.ok(w.cur && !w.wait);
+assert.ok(html.includes('fill="none"') && html.includes("이번 주 봉 진행 중"));
+// 시간외 값은 덧그리지 않음
+assert.equal(context.wkRows({...item, px: 300, session: "애프터마켓"}).rows.at(-1)[4], 173);
+
+// 연초: 'MM/DD'가 12월이면 작년 주
+assert.equal(context.monday("12/31", RealDate.UTC(2027, 0, 3, 3)), "2026-12-28");
+assert.equal(context.monday("01/04", RealDate.UTC(2027, 0, 4, 3)), "2027-01-04");
+
+// 카드 하나만 일봉으로
+context.tf.off.add("005930");
+context.render();
+assert.ok(!elements.get("#chanBoard").innerHTML.includes("정규장 주봉"));
+console.log("주봉 보기: PASS");
