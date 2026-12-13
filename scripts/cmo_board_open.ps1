@@ -26,6 +26,6 @@ if ($Register) {
 $out = Join-Path $env:LOCALAPPDATA 'trendlab\cmo-board.html'
 New-Item -ItemType Directory -Force -Path (Split-Path $out) | Out-Null
 $b64 = gh api 'repos/ingforme82-commits/market-site/contents/cmo-board.html?ref=ops-stats' --jq '.content'
-if (-not $b64) { Write-Host 'cmo-board.html not found yet - run scripts/cmo_board_install.sh on Oracle first'; exit 1 }
+if ($LASTEXITCODE -ne 0 -or -not $b64) { Write-Host 'cmo-board.html not found yet - run scripts/cmo_board_install.sh on Oracle first'; exit 1 }
 [IO.File]::WriteAllBytes($out, [Convert]::FromBase64String(($b64 -join '')))
 Start-Process $out
