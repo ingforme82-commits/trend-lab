@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRL CMO 보드</title>
+<meta name="claude:search" content="trlab.net 서버가 자동으로 모은 시황 데이터를 한 화면에 모은 스냅샷 보드. 자동 이슈 요약, 24시간 선물, 국가별 지수, 금리·환율, 레버리지·인버스 ETF, 섹터 수급, 속보를 표와 막대로 보여준다. 시황 대시보드, 마켓 브리핑.">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2f52;--ink:#fff;--mut:#a9c2dc;--sky:#8fd3ff;--pk:#ff5c8a;--up:#ff6b6b;--dn:#5fa8ff;--ln:#24476f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk","Noto Sans KR",sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding:0 18px}
+h2{font:700 24px/1.2 "Hanken Grotesk","Noto Sans KR";margin:44px 0 6px;color:var(--sky)}
+h2+p.sub{margin:0 0 14px;color:var(--mut);font-size:14px}
+.up{color:var(--up)}.dn{color:var(--dn)}.s{color:var(--mut);font-size:13px}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+small{color:var(--mut)}.src{color:var(--mut);font-size:13px;margin:8px 0 0}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mut);font-weight:500;font-size:13px;padding:6px 8px;border-bottom:1px solid var(--ln)}
+td{padding:7px 8px;border-bottom:1px solid var(--ln);vertical-align:top}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<style>
+.hero{padding:34px 0 30px;border-bottom:1px solid var(--ln)}
+.hero h1{font:300 clamp(30px,5vw,50px)/1.08 "Hanken Grotesk","Noto Sans KR";margin:6px 0 10px}
+.hero h1 b{font-weight:700;color:var(--pk)}
+.hero .meta{color:var(--mut);font-size:14px;margin:0}
+.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:2px;margin-top:22px;background:var(--ln)}
+.k{background:var(--bg);padding:14px 16px}.k span{display:block;color:var(--mut);font-size:13px}.k b{display:block;font:700 30px/1.1 "Hanken Grotesk";font-variant-numeric:tabular-nums}.k i{font-style:normal;font-weight:700}
+</style>
+<header class="hero"><div class="w">
+<p class="meta">TRL CMO 보드 · 시황 {{UPD}} · 방문 {{VAT}} KST · 오라클 서버 자동 생성 ({{SESSION}})</p>
+<h1>{{HEADLINE}}</h1>
+<p class="meta">코스피 {{KOSPI}} → 코스피200 야간선물 {{N200}}({{N200C}}).</p>
+<div class="ks">{{HERO}}</div>
+</div></header>
+
+<style>.cm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.cm>div{background:var(--bg2);padding:16px 18px}.cm h3{margin:0 0 8px;font-size:15px;color:var(--pk)}.cm ul{margin:0;padding-left:18px;font-size:14.5px}</style>
+<section class="w" id="cmo"><h2>CMO 체크</h2><p class="sub">다음 스터디까지 남은 날, 사이트 방문·유입, 오늘 글감 후보입니다. 방문 수는 브라우저 기준 근사치이며 이 보드는 비공개 저장소에만 올라갑니다.</p>
+<div class="cm"><div><h3>다음 스터디</h3><ul>{{STUDY}}</ul></div><div><h3>방문 현황 (최근 7일)</h3><ul>{{VISIT}}</ul></div><div><h3>유입 채널 (7일, 사람 창)</h3><ul>{{SRC}}</ul></div><div><h3>오늘 글감 후보 (자동 이슈)</h3><ul>{{TOPIC}}</ul></div></div></section>
+<style>.iss{background:var(--bg2);padding:18px 20px;border-left:3px solid var(--pk)}.iss h3{margin:0;font-size:14px;color:var(--pk)}.iss .t{font-weight:700;margin:6px 0 8px;font-size:17px}.iss ul{margin:0;padding-left:18px;font-size:14.5px}.iss li{margin:3px 0}.isl{display:grid;gap:16px}</style>
+<section class="w" id="auto"><h2>자동 이슈</h2><p class="sub">서버가 시황·금리·지수 급변을 감지해 스스로 쓴 요약입니다. 뉴스는 시각이 겹친 것이며 인과를 단정하지 않습니다.</p>
+<div class="isl">{{AI}}</div></section>
+
+<section class="w" id="futures"><h2>주말 24시간 선물·perp</h2><p class="sub">국내장 휴장 중에도 움직이는 가격입니다. 기준은 행마다 다릅니다(전일 정산가·주간 종가·24시간 전).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>상품</th><th class="n">가격</th><th class="n">등락</th><th>비교 기준</th><th>출처</th></tr></thead><tbody>{{FUT}}</tbody></table></div></section>
+
+<style>.br{display:grid;grid-template-columns:7.5em 1fr 4.5em;gap:8px;align-items:center;font-size:14px;margin:5px 0}.bt{height:12px;background:var(--bg2)}.bt i{display:block;height:100%}.bt i.up{background:var(--up)}.bt i.dn{background:var(--dn)}.br em{font-style:normal;text-align:right;font-weight:700}</style>
+<section class="w" id="world"><h2>국가별 지수</h2><p class="sub">직전 정규장 마감 기준.</p>
+<div class="g2"><div class="scroll"><table class="stack"><thead><tr><th>국가</th><th>지수</th><th class="n">종가</th><th class="n">등락</th></tr></thead><tbody>{{CR}}</tbody></table></div><div>{{BARS}}</div></div></section>
+
+<section class="w" id="rates"><h2>금리·정책·환율·원자재</h2><p class="sub">미 국채(CNBC, 주말 마지막 시세)·미 재무부·뉴욕 연준·한국은행 공식 수치와 24시간 시세를 함께 봅니다.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>지표</th><th class="n">수치</th><th class="n">변화</th></tr></thead><tbody>{{RT}}</tbody></table></div></section>
+
+<section class="w" id="lev"><h2>레버리지·인버스 추세 점검</h2><p class="sub">직전 미국 정규장 종가 기준. 5일선 위·아래, 20일선 대비, 20일 고점 대비 위치를 서버가 매일 계산합니다. 마지막 열은 증권사 주간거래(오버나이트) 가격입니다.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>종목</th><th>구분</th><th class="n">종가</th><th class="n">등락</th><th class="n">5일선</th><th class="n">20일선 대비</th><th class="n">20일 고점 대비</th><th class="n">오버나이트</th></tr></thead><tbody>{{LV}}</tbody></table></div></section>
+
+<section class="w" id="ext"><h2>미국 오버나이트 (증권사 주간거래)</h2><p class="sub">한국 시간 낮에 거래되는 미국 주식 가격입니다. 정규장 종가 대비 등락입니다.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>종목</th><th class="n">현재가</th><th class="n">등락</th><th class="n">정규장 종가</th></tr></thead><tbody>{{EX}}</tbody></table></div></section>
+
+<style>.spot{background:var(--bg2);padding:14px 18px;margin:10px 0}.spot h4{margin:0 0 4px}.spot p{margin:0;font-size:14.5px}</style>
+<section class="w" id="sectors"><h2>섹터 강도·모멘텀·수급</h2><p class="sub">섹터 평균 등락과 대장·최약 종목, 모멘텀 순위(서버 계산)입니다. 국내 섹터 수급은 직전 거래일 외국인·기관 순매수 합계입니다.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>섹터</th><th class="n">평균</th><th>가장 강한 종목</th><th>가장 약한 종목</th><th class="n">모멘텀</th></tr></thead><tbody>{{SEC}}</tbody></table></div>
+<div class="g2" style="margin-top:22px"><div class="scroll"><h3 style="font-size:16px">국내 섹터 수급 (직전 거래일)</h3><table class="stack"><thead><tr><th>섹터</th><th class="n">상승/종목</th><th class="n">거래대금</th><th class="n">외국인</th><th class="n">기관</th></tr></thead><tbody>{{FL}}</tbody></table></div>
+<div class="scroll"><h3 style="font-size:16px">S7 (시가총액 상위 7)</h3><table class="stack"><thead><tr><th>종목</th><th class="n">종가</th><th class="n">등락</th><th class="n">거래대금</th><th class="n">지수 기여</th></tr></thead><tbody>{{S7}}</tbody></table><p class="src">{{S7SUM}}</p></div></div>
+<h3 style="font-size:16px;margin-top:22px">서버가 고른 스팟 섹터</h3>{{SP}}</section>
+
+<style>.nw{list-style:none;margin:0;padding:0}.nw li{display:grid;grid-template-columns:6.5em 2em 1fr;gap:4px 10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:15px}.nw time{color:var(--mut);font-size:13px}.nw small{grid-column:3}.lv상{color:var(--pk)}.lv중{color:var(--sky)}.lst{padding-left:18px;font-size:14.5px}.lst li{margin:4px 0}</style>
+<section class="w" id="news"><h2>속보·텔레그램</h2><p class="sub">중요도 55점 이상 속보를 최신순으로 모았습니다. 해외 기사는 자동 번역입니다.</p>
+<div class="g2"><ul class="nw">{{NW}}</ul>
+<div><h3 style="font-size:16px;margin-top:0">많이 언급된 이름 (최근)</h3><p>{{TR}}</p>
+<h3 style="font-size:16px">텔레그램·뉴스 토픽 요약</h3><ul class="lst">{{TG}}</ul>
+<h3 style="font-size:16px">자산 급변 감지</h3><ul class="lst">{{MV}}</ul></div></div></section>
+
+<footer class="w" style="margin:48px auto 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--ln);padding-top:14px">
+출처: trlab.net live 브랜치 news.json ({{UPD}} 갱신) · 방문 집계 visitors.sqlite3·카운터 · 실행 주체 오라클 서버 tools/cmo_board.py · 원자료 NH·네이버·키움·CNBC·야후·하이퍼리퀴드·미 재무부·뉴욕 연준·한국은행·텔레그램 채널. 오라클이 10분마다 다시 만듭니다. 매수·매도 권유가 아닙니다.
+</footer>
+</body></html>
