@@ -22128,6 +22128,54 @@ window.TRL_UI = {
 "vi": "Dữ liệu tuần của mã này đang chuẩn bị · hiển thị nến ngày",
 "id": "Data mingguan untuk simbol ini sedang disiapkan · menampilkan harian",
 "ar": "بيانات أسبوعية لهذا الرمز قيد التحضير · عرض اليومي"
+},
+"삼성전자의 HBM 물량 점유율 확대 전망.": {
+"_mt": 1,
+"en": "Samsung Electronics' HBM volume share expected to increase.",
+"ja": "サムスン電子のHBM物量シェア拡大の見通し。",
+"zh-hans": "三星电子的 HBM 销量份额预计将增加。",
+"zh-hant": "三星電子的 HBM 銷量份額預計將增加。",
+"fr": "La part de volume de Samsung Electronics dans HBM devrait augmenter.",
+"de": "Es wird erwartet, dass der HBM-Volumenanteil von Samsung Electronics steigt.",
+"vi": "Thị phần khối lượng HBM của Samsung Electronics dự kiến ​​sẽ tăng.",
+"id": "Pangsa volume HBM Samsung Electronics diperkirakan akan meningkat.",
+"ar": "من المتوقع أن ترتفع حصة حجم HBM لشركة سامسونج للإلكترونيات."
+},
+"봉 단위": {
+"_mt": 1,
+"en": "bar unit",
+"ja": "棒単位",
+"zh-hans": "酒吧单位",
+"zh-hant": "酒吧單位",
+"fr": "unité de bar",
+"de": "Bareinheit",
+"vi": "đơn vị thanh",
+"id": "satuan batang",
+"ar": "وحدة البار"
+},
+"전체 봉 단위": {
+"_mt": 1,
+"en": "Total bar unit",
+"ja": "フルロッドユニット",
+"zh-hans": "总棒单位",
+"zh-hant": "總棒單位",
+"fr": "Unité de barre totale",
+"de": "Gesamtbareinheit",
+"vi": "Tổng đơn vị thanh",
+"id": "Jumlah satuan batang",
+"ar": "إجمالي وحدة البار"
+},
+"속보 \"이란 최대 쇼핑몰도 가스 끊겼다\"…겨울철 에너지난 심화": {
+"_mt": 1,
+"en": "Breaking news: “Iran’s largest shopping mall also had gas cut off”… Intensifying energy shortage in winter",
+"ja": "速報「イラン最大のショッピングモールもガス切れた」…冬季のエネルギー難深化",
+"zh-hans": "突发新闻：“伊朗最大购物中心也断气了”……冬季能源短缺加剧",
+"zh-hant": "突發新聞：“伊朗最大購物中心也斷氣了”……冬季能源短缺加劇",
+"fr": "Dernière nouvelle : « Le plus grand centre commercial d’Iran a également été coupé du gaz »… La pénurie d’énergie s’intensifie en hiver",
+"de": "Eilmeldung: „Auch in Irans größtem Einkaufszentrum wurde der Gasstrom abgeschaltet“ … Verschärfung der Energieknappheit im Winter",
+"vi": "Tin nóng: “Trung tâm mua sắm lớn nhất Iran cũng bị cắt gas”… Tình trạng thiếu năng lượng trầm trọng hơn vào mùa đông",
+"id": "Berita terkini: “Pusat perbelanjaan terbesar di Iran juga mengalami pemadaman bahan bakar”… Kekurangan energi semakin parah di musim dingin",
+"ar": "عاجل: “انقطع الغاز أيضًا عن أكبر مركز تسوق في إيران”.. تفاقم النقص في الطاقة في الشتاء"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
