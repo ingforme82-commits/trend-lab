@@ -21915,6 +21915,42 @@ window.TRL_UI = {
 "vi": "Thành viên buổi học nhóm lần thứ {0}",
 "id": "Peserta studi kelompok ke-{0}",
 "ar": "المشاركون في الدراسة الجماعية رقم {0}"
+},
+"파이낸셜": {
+"_mt": 1,
+"en": "financial",
+"ja": "ファイナンシャル",
+"zh-hans": "金融",
+"zh-hant": "金融",
+"fr": "financier",
+"de": "finanziell",
+"vi": "tài chính",
+"id": "finansial",
+"ar": "المالية"
+},
+"캔들 패턴 · 종·시·저·고 {0}가지 가격 판단 현장 사진": {
+"_mt": 1,
+"en": "Candle pattern, closing, opening, low, high {0} price judgment site photo",
+"ja": "キャンドルパターン・鐘・市・低・高{0}の値段判定現場写真",
+"zh-hans": "蜡烛形态、收盘价、开盘价、最低价、最高价{0}价格判断现场照片",
+"zh-hant": "蠟燭形態、收盤價、開盤價、最低價、最高價{0}價格判斷現場照片",
+"fr": "Modèle de bougie, fermeture, ouverture, bas, haut {0} types de photos du site de jugement de prix",
+"de": "Kerzenmuster, Schließung, Eröffnung, Tief, Hoch {0} Arten von Preisbeurteilungsseitenfotos",
+"vi": "Mô hình nến, đóng cửa, mở cửa, thấp, cao {0} các loại hình ảnh trang web đánh giá giá",
+"id": "Pola lilin, penutupan, pembukaan, rendah, tinggi {0} jenis foto situs penilaian harga",
+"ar": "نمط الشمعة، الإغلاق، الافتتاح، المنخفض، المرتفع {0} أنواع صور موقع الحكم على الأسعار"
+},
+"속보 {0}년간 SK하이닉스 입사자 {1}명 배출…\"폴리텍 청주캠퍼스, 반도체·AI 인재 거점으로\"": {
+"_mt": 1,
+"en": "Breaking News: SK Hynix produces {1} new employees in {0} years… “Polytech Cheongju Campus, a base for semiconductor and AI talent”",
+"ja": "速報{0}年間SKハイニックス入社者{1}人排出… 「ポリテック清州キャンパス、半導体・AI人材拠点へ」",
+"zh-hans": "突发新闻：SK 海力士在{0}年内培养了{1}名新员工......“Polytech清州校区，半导体和人工智能人才的基地”",
+"zh-hant": "突發新聞：SK 海力士在{0}年內培養了{1}名新員工......“Polytech清州校區，半導體和人工智慧人才的基地”",
+"fr": "Dernières nouvelles : SK Hynix produit {1} nouveaux employés en {0} ans… « Polytech Cheongju Campus, une base pour les talents en semi-conducteurs et en IA »",
+"de": "Eilmeldung: SK Hynix bringt in {0} Jahren {1} neue Mitarbeiter hervor … „Polytech Cheongju Campus, eine Basis für Halbleiter- und KI-Talente“",
+"vi": "Tin nóng: SK Hynix tạo ra {1} nhân viên mới trong {0} năm… “Cơ sở Bách khoa Cheongju, cơ sở cho các tài năng bán dẫn và AI”",
+"id": "Berita Terkini: SK Hynix menghasilkan {1} karyawan baru dalam {0} tahun… “Kampus Politeknik Cheongju, basis bagi bakat semikonduktor dan AI”",
+"ar": "أخبار عاجلة: SK Hynix تنتج {1} موظفًا جديدًا في {0} سنوات... \"حرم جامعة بوليتك في تشيونغجو، قاعدة لأشباه الموصلات ومواهب الذكاء الاصطناعي\""
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
