@@ -1994,6 +1994,11 @@
     }
     if (L.res) levelLine(L.res.v, L.res.i, 'class="ch-hr"', "전고점");
     if (L.sup) levelLine(L.sup.v, L.sup.i, 'class="ch-hs"', "전저점");
+    // 12/14 운영자: 화면 안 최고점·최저점이 전고점·전저점과 다르면 숫자 칸 없이 같은 색 점선만(전고점·전저점이 우선, 숫자는 하나씩)
+    { let hi = 0, lo = 0;
+      rows.forEach((r, i) => { if (r[2] > rows[hi][2]) hi = i; if (r[3] < rows[lo][3]) lo = i; });
+      if (!L.res || rows[hi][2] !== L.res.v) levelLine(rows[hi][2], hi, 'class="ch-hr ch-ext-lv"', "최고점");
+      if (!L.sup || rows[lo][3] !== L.sup.v) levelLine(rows[lo][3], lo, 'class="ch-hs ch-ext-lv"', "최저점"); }
     // 12/14 운영자: 서버 swing 고저점 점선은 그리지 않는다 — 전고점·전저점은 하나씩만(chPivots)
     // 12/14 운영자: 일봉 오른쪽 가격 칸 = 5일선(검정) · 추세 저항선(황금, 돌파 뒤에도 같은 선의 오늘 값) · 전고점(빨강, 가장 최근 큰 고점)
     //   · 전저점 지지(청록, 가장 최근 큰 저점). 현재가는 카드 글자로 보이므로 칸·선 없음. 같은 가격 표시면 앞 순서를 남긴다.

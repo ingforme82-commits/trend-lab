@@ -1460,3 +1460,5 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 .ch-leg i.lwpx{border-top:2px dashed}.ch-leg i.lwpx.up{border-color:var(--market-up)}.ch-leg i.lwpx.dn{border-color:var(--market-down)}
 .ch-leg b.lm5{color:#111827}.ch-leg b.lm20{color:#b45309}.ch-leg b.lwpx.up{color:var(--market-up)}.ch-leg b.lwpx.dn{color:var(--market-down)}
 .ch-wk-leg b{font-variant-numeric:tabular-nums}
+
+.ch-chart .ch-ext-lv{stroke-width:1.1;stroke-dasharray:2 4;opacity:.75}   /* 12/14 최고점·최저점(전고점·전저점과 다를 때) — 칸 없이 점선만 */
