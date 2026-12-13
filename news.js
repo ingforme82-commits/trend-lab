@@ -1982,16 +1982,18 @@
         }
       }
     }
-    // 12/13 운영자 "일봉은 표시 가격이 너무 많다": 오른쪽 가격 칸은 현재가·5일선 두 개만(주봉과 같은 방식).
-    //   현재가 = 오늘 봉 색(양봉 빨강·음봉 파랑) 점선·칸, 5일선 = 검정 선·칸. 채널 상단·하단, 전고점·전저점, 시간외 가격은
-    //   칸 없이 선만(누르면 값) — 종가·시간외는 카드 글자로 따로 보인다.
+    // 12/13 운영자: 일봉 오른쪽 가격 칸은 다섯 개만 — 현재가(오늘 봉 색 점선) · 5일선(검정) · 채널 상단(황금색, 돌파 뒤엔 새 저항)
+    //   · 지지(채널 하단, 청록) · 전고점(보라). 선 색 = 칸 색. 전저점·지난 고저점·시간외 가격은 칸 없이 선만(누르면 값).
+    //   같은 가격 표시면 앞 순서(현재가 → 5일선 → 상단 → 지지 → 전고점)를 남긴다.
     const last = rows[n - 1], pxDir = last && last[4] < last[1] ? "dn" : "up";
     if (inY(it.px)) s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(it.px)}" y2="${Y(it.px)}" class="ch-wpx ${pxDir}"/>`;   // 같은 값의 다른 선이 있어도 현재가 선은 항상
     const ma5Now = Number.isFinite(it.ma5) && it.ma5 > 0 ? it.ma5 : ma[n - 1];
     const labels = new Set(), tags = [];
-    for (const level of [[it.px, `t-wpx ${pxDir}`], ma5Now && [ma5Now, "t-w5"]]) {
+    const upperNow = okCh ? (bk == null ? it.up_now : nh?.v) : null;
+    for (const level of [[it.px, `t-wpx ${pxDir}`], ma5Now && [ma5Now, "t-w5"], upperNow && [upperNow, "t-res"], okCh && [it.lo_now, "t-sup"], L.res && [L.res.v, "t-hr"]]) {
       if (!level || !inY(level[0])) continue;
       const [value, k] = level, label = chFmt(cc, value);
+      if (labels.has(label)) continue;
       labels.add(label);
       tags.push({label, k, y: Y(value)});
     }

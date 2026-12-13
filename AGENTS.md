@@ -120,7 +120,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $o push -Message "무엇을 
 | `study/<id>/` | 회차별 사진(웹용 1600px, 메타데이터 제거) |
 | `data/growth.json` · `study/growth/` · `tools/growth_photos.py` | 📒 가치 투자 성장 스토리(아카이브 칩, `study.html?id=growth`): 운영자 개인 공부 사진. **운영자 외 얼굴은 모두 모자이크**. `detect` → `review`(내 PC 확인 페이지에서 본인 상자만 지움·놓친 얼굴 추가) → `apply --push`. 원본·작업 파일(boxes.json)은 저장소 밖 |
 | `study.py` | 일정 수정, 새 회차, 사진·후기 올리기, 공지 띠 |
-| `tools/chan_weekly.py` | 📐 추세 흐름 주봉(12/13, 보기 전용): 정규장 주봉 72주 → `data/weekly.json`(Actions `weekly-bars.yml` 3시간마다, 키 없이) + live 브랜치 `weekly.json`(오라클 live_news, 바뀐 때만). 사이트는 종목마다 최근 값. 사이트 카드 「일봉 \| 주봉」 전환, 5주선·20주선. 판정·시그널은 일봉만. **가격 칸 규칙(12/13 운영자, 일봉·주봉 공통)**: 오른쪽 칸은 현재가(그 봉 색 양봉 빨강·음봉 파랑 점선)와 5일선·5주선(검정)·20주선(황토 주황)만, 선 색 = 칸 색. 채널·전고점·전저점·시간외 가격은 칸 없이 선만 |
+| `tools/chan_weekly.py` | 📐 추세 흐름 주봉(12/13, 보기 전용): 정규장 주봉 72주 → `data/weekly.json`(Actions `weekly-bars.yml` 3시간마다, 키 없이) + live 브랜치 `weekly.json`(오라클 live_news, 바뀐 때만). 사이트는 종목마다 최근 값. 사이트 카드 「일봉 \| 주봉」 전환, 5주선·20주선. 판정·시그널은 일봉만. **가격 칸 규칙(12/13 운영자, 일봉·주봉 공통)**: 선 색 = 칸 색. 주봉 칸 = 현재가(그 봉 색 양봉 빨강·음봉 파랑 점선)·5주선(검정)·20주선(황토 주황). 일봉 칸 다섯 개 = 현재가·5일선(검정)·채널 상단(황금, 돌파 뒤엔 새 저항)·지지(채널 하단 청록)·전고점(보라). 전저점·시간외 등은 칸 없이 선만 |
 | `tools/ext_board.py` | 🌙 미국 시간외 시세판(프리·애프터마켓, 야후 1분봉 마지막 체결, 정규장 종가 대비): 주요 ETF·대형주 18개 + 화제 미국 종목, 3분 캐시. 브리핑 칸에 표시, ±5%·±10% 첫 돌파는 속보 목록에 '시간외 시세'로(종목·세션·단계당 1번) |
 | `tools/moves.py` | 변곡점 감지(1분봉 10분·30분 급변, 평소 변동폭의 4배 이상) + 직전 15분 관련 뉴스 연결. 🔴 빨간 점은 이 뉴스에만 |
 | `data/site.json` spotlight · `spot.py` | 🔥 이번 주 화제 종목(주 단위로 on/off, 추천 아님 표시). `python spot.py on TSLA --name 테슬라 ... --push` / `off` |
