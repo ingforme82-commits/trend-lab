@@ -23,7 +23,8 @@
     { code: "REAL10Y", n: "미 10년물 실질금리", real: true },   // 12/7 CIO: 재무부 TIPS 실질수익률 + 10년 기대인플레(명목−실질)
     { code: "DXY", k: "srv:DXY", n: "달러인덱스", d: 2 },
     { code: "FED", n: "미 연준 기준금리", fed: true },
-    { code: "BOK", n: "한국은행 기준금리", bok: true },   // 12/7 운영자 "연준 다음에 같이": ECOS 공식 확정치(official.bok.base, 월별)   // 12/7 운영자: 뉴욕 연준 EFFR·목표 범위(official.fed) — FOMC 때만 바뀌는 계단 값이라 차트 없음
+    { code: "BOK", n: "한국은행 기준금리", bok: true },
+    { code: "M2", n: "미국 M2 통화량", m2: true },   // 12/14 운영자: 연준 H.6 월간(official.m2 또는 data/m2.json 중 최신 달)   // 12/7 운영자 "연준 다음에 같이": ECOS 공식 확정치(official.bok.base, 월별)   // 12/7 운영자: 뉴욕 연준 EFFR·목표 범위(official.fed) — FOMC 때만 바뀌는 계단 값이라 차트 없음
   ];
   const MORE_CARDS = [
     { code: "GOLD", k: "xyz:GOLD", n: "금 무기한", d: 1, u: "$" },
@@ -511,6 +512,19 @@
     return {...effr, lo: 4, hi: 4.25, bp: 25, changed: "2026-12-10",
       next_fomc: "2027-01-28 04:00", target_date: "2026-12-10"};
   }
+  // 💵 M2: live news.json(official.m2, 오라클)과 사이트 data/m2.json(GitHub Actions 3시간마다) 중 더 최근 달
+  const m2State = {j: null, at: 0};
+  function m2Load() {
+    if (Date.now() - m2State.at < 30 * 60000) return;
+    m2State.at = Date.now();
+    fetch(`data/m2.json?t=${Math.floor(Date.now() / 1800000)}`).then((r) => r.ok ? r.json() : null)
+      .then((j) => { if (j?.v > 0) { m2State.j = j; drawCharts(); } }).catch(() => {});
+  }
+  function m2Latest() {
+    const a = brief?.official?.m2, b = m2State.j;
+    if (!b) m2Load();
+    return [a, b].filter((x) => x?.v > 0).sort((x, y) => String(y.date).localeCompare(String(x.date)))[0] || null;
+  }
   function drawCharts() {
     const card = (s) => {
       if (s.link) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="nc-f"><a href="${s.link}">${s.source}</a></p></div>`;
@@ -522,6 +536,21 @@
           <p class="fine">${md(r.date)} 공식 종가 · 5년 ${Number.isFinite(r.r5) ? r.r5.toFixed(2) : "—"}% · 30년 ${Number.isFinite(r.r30) ? r.r30.toFixed(2) : "—"}%</p>
           ${be != null ? `<p class="fine">10년 기대인플레(명목 ${nom.v.toFixed(2)}% − 실질) <b>${be.toFixed(2)}%</b></p>` : ""}
           <p class="nc-f">${esc(r.src || "미 재무부")}</p></div>`;
+      }
+      if (s.m2) {
+        const m = m2Latest();
+        if (!m) { m2Load(); return `<div class="nc"><p class="nc-n">💵 ${s.n}</p><p class="fine">미 연준 공식 자료 대기</p></div>`; }
+        const ser = (m.series || []).filter((r) => r[1] > 0), W = 160, Hs = 34;
+        let spark = "";
+        if (ser.length > 2) {
+          const lo = Math.min(...ser.map((r) => r[1])), hi = Math.max(...ser.map((r) => r[1])) || 1;
+          const pts = ser.map((r, i) => `${(i / (ser.length - 1) * W).toFixed(1)},${(Hs - 2 - (r[1] - lo) / ((hi - lo) || 1) * (Hs - 4)).toFixed(1)}`).join(" ");
+          spark = `<svg class="m2-spark" viewBox="0 0 ${W} ${Hs}" role="img" aria-label="최근 ${ser.length}개월"><polyline points="${pts}" fill="none" stroke="var(--navy)" stroke-width="1.6"/></svg>`;
+        }
+        const pct = (v) => Number.isFinite(v) ? `<b class="${cls(v)}">${v > 0 ? "+" : ""}${v.toFixed(2)}%</b>` : "—";
+        return `<div class="nc"><div class="nc-h"><span class="nc-n">💵 ${s.n}</span><span class="nc-v">$${(m.v / 1000).toFixed(2)}조</span></div>
+          <p class="fine"><span>${esc(m.date)} 기준</span> · <span>전월 대비</span> ${pct(m.mom)} · <span>전년 대비</span> ${pct(m.yoy)}</p>${spark}
+          <p class="nc-f">미 연준 H.6 · 월간(다음 달 넷째 주 발표)</p></div>`;
       }
       if (s.bok) {
         const b = brief?.official?.bok?.base, ym = String(b?.date || "").replace(/^(\d{4})(\d{2})$/, "$1-$2");

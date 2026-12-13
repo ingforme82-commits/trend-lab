@@ -23,7 +23,7 @@ from pathlib import Path
 
 CACHE = Path(__file__).resolve().parent / "official_cache.json"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-TTL = {"ust": 3 * 3600, "eia": 3 * 3600, "bls": 12 * 3600, "bok": 3 * 3600, "fed": 3 * 3600, "fed_target": 86400, "real": 3 * 3600}
+TTL = {"ust": 3 * 3600, "eia": 3 * 3600, "bls": 12 * 3600, "bok": 3 * 3600, "fed": 3 * 3600, "fed_target": 86400, "real": 3 * 3600, "m2": 6 * 3600}
 # 12/7 운영자 "연준 기준금리도 속보 지수에": 뉴욕 연준 공식 API(키 없음) — 실효 연방기금금리(EFFR)와 그날 목표 범위
 FED_URL = "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/400.json"
 # FOMC 결정일(둘째 날, 미 동부 14:00 발표). 출처: 연준 FOMC 일정 · 2027년은 11/12/2026 수정 발표분
@@ -237,6 +237,14 @@ def build() -> dict:
                 c["fed"] = {"t": now, "v": v}
         except Exception:  # noqa: BLE001
             pass
+    if not fresh("m2"):                                           # 12/14 운영자: 미국 M2 통화량(연준 H.6, 월간) — tools/m2.py
+        try:
+            from m2 import fetch as m2_fetch
+            v = m2_fetch()
+            if v:
+                c["m2"] = {"t": now, "v": v}
+        except Exception:  # noqa: BLE001
+            pass
     decision, upcoming = _fed_schedule(now)
     cached_target = c.get("fed_target", {})
     if decision and (cached_target.get("decision") != decision or not fresh("fed_target")):
@@ -250,7 +258,7 @@ def build() -> dict:
         CACHE.write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")
     except OSError:
         pass
-    out = {k: c[k]["v"] for k in ("ust", "eia", "bls", "bok", "fed", "real") if c.get(k)}
+    out = {k: c[k]["v"] for k in ("ust", "eia", "bls", "bok", "fed", "real", "m2") if c.get(k)}
     target = c.get("fed_target", {}).get("v") or (DECEMBER_TARGET if decision else {})
     if target or "fed" in out:
         out["fed"] = merge_fed_target(out.get("fed", {}), target, upcoming)

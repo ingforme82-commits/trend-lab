@@ -22223,6 +22223,72 @@ window.TRL_UI = {
 "vi": "TIN MỚI NHẤT Fed đang trao hợp đồng tương lai cho BDC và các nhà đầu tư đang chạy trốn",
 "id": "BREAKING NEWS The Fed memberikan masa depan kepada BDC dan investor pun melarikan diri",
 "ar": "أخبار عاجلة يمنح بنك الاحتياطي الفيدرالي العقود الآجلة لشركات تطوير الأعمال (BDC) ويهرب المستثمرون"
+},
+"미국 M2 통화량": {
+"en": "US M2 money supply",
+"ja": "米国M2マネーサプライ",
+"zh-hans": "美国M2货币供应量",
+"zh-hant": "美國M2貨幣供應量",
+"fr": "Masse monétaire M2 (É.-U.)",
+"de": "US-Geldmenge M2",
+"vi": "Cung tiền M2 Mỹ",
+"id": "Jumlah uang beredar M2 AS",
+"ar": "المعروض النقدي M2 الأمريكي"
+},
+"미 연준 공식 자료 대기": {
+"en": "Waiting for official Fed data",
+"ja": "FRB公式データ待ち",
+"zh-hans": "等待美联储官方数据",
+"zh-hant": "等待聯準會官方資料",
+"fr": "En attente des données officielles de la Fed",
+"de": "Warten auf offizielle Fed-Daten",
+"vi": "Đang chờ dữ liệu chính thức của Fed",
+"id": "Menunggu data resmi The Fed",
+"ar": "بانتظار بيانات الاحتياطي الفيدرالي الرسمية"
+},
+"{0}-{1} 기준": {
+"en": "as of {0}-{1}",
+"ja": "{0}-{1}時点",
+"zh-hans": "截至{0}-{1}",
+"zh-hant": "截至{0}-{1}",
+"fr": "au {0}-{1}",
+"de": "Stand {0}-{1}",
+"vi": "tính đến {0}-{1}",
+"id": "per {0}-{1}",
+"ar": "حتى {0}-{1}"
+},
+"전년 대비": {
+"en": "year over year",
+"ja": "前年比",
+"zh-hans": "同比",
+"zh-hant": "年增",
+"fr": "sur un an",
+"de": "ggü. Vorjahr",
+"vi": "so với năm trước",
+"id": "dibanding tahun lalu",
+"ar": "على أساس سنوي"
+},
+"미 연준 H.{0} · 월간(다음 달 넷째 주 발표)": {
+"en": "Fed H.{0} · monthly (released in the 4th week of the next month)",
+"ja": "FRB H.{0}・月次(翌月第4週発表)",
+"zh-hans": "美联储 H.{0} · 月度(次月第四周发布)",
+"zh-hant": "聯準會 H.{0} · 月度(次月第四週公布)",
+"fr": "Fed H.{0} · mensuel (publié la 4e semaine du mois suivant)",
+"de": "Fed H.{0} · monatlich (Veröffentlichung in der 4. Woche des Folgemonats)",
+"vi": "Fed H.{0} · hàng tháng (công bố tuần thứ 4 tháng sau)",
+"id": "The Fed H.{0} · bulanan (dirilis minggu ke-4 bulan berikutnya)",
+"ar": "الاحتياطي الفيدرالي H.{0} · شهري (يصدر في الأسبوع الرابع من الشهر التالي)"
+},
+"${0}.{1}조": {
+"en": "${0}.{1}T",
+"ja": "${0}.{1}兆",
+"zh-hans": "${0}.{1}万亿",
+"zh-hant": "${0}.{1}兆",
+"fr": "{0},{1} T$",
+"de": "{0},{1} Bio. $",
+"vi": "${0}.{1} nghìn tỷ",
+"id": "${0}.{1} T",
+"ar": "{0}.{1} تريليون $"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

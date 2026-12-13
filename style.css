@@ -1462,3 +1462,4 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 .ch-wk-leg b{font-variant-numeric:tabular-nums}
 
 .ch-chart .ch-ext-lv{stroke-width:1.1;stroke-dasharray:2 4;opacity:.75}   /* 12/14 최고점·최저점(전고점·전저점과 다를 때) — 칸 없이 점선만 */
+.m2-spark{display:block;width:100%;max-width:220px;height:34px;margin:4px 0 2px}   /* 12/14 M2 최근 25개월 */

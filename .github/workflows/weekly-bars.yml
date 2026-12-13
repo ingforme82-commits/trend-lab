@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/chan_weekly.py', 'data/channels.json', '.github/workflows/weekly-bars.yml']
+    paths: ['tools/chan_weekly.py', 'tools/m2.py', 'data/channels.json', '.github/workflows/weekly-bars.yml']
 permissions:
   contents: write
 concurrency:
@@ -24,13 +24,15 @@ jobs:
         with: { python-version: '3.12' }
       - name: 주봉 받기
         run: python tools/chan_weekly.py --write data/weekly.json
+      - name: 미국 M2 통화량 받기(12/14 운영자, 실패해도 주봉은 올림)
+        run: python tools/m2.py --write data/m2.json || true
       - name: 올리기(바뀐 경우만)
         run: |
           python -c "import json;d=json.load(open('data/weekly.json'));n=len(d['items']);print(n,'종목');assert n>=40"
-          git add -N data/weekly.json
-          git diff --quiet -- data/weekly.json && { echo "변경 없음"; exit 0; }
+          git add -N data/weekly.json data/m2.json 2>/dev/null || git add -N data/weekly.json
+          git diff --quiet -- data/weekly.json data/m2.json && { echo "변경 없음"; exit 0; }
           git config user.name "trl-weekly-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/weekly.json
+          git add data/weekly.json; [ -f data/m2.json ] && git add data/m2.json
           git commit -m "weekly: 추세 흐름 주봉 갱신 ($(TZ=Asia/Seoul date '+%m-%d %H:%M'))"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
