@@ -21904,6 +21904,17 @@ window.TRL_UI = {
 "vi": "Tin nóng Trump: “Putin sẽ tham dự hội nghị thượng đỉnh G{0} qua video”",
 "id": "Breaking News Trump: “Putin akan menghadiri KTT G{0} melalui video”",
 "ar": "عاجل ترامب: \"بوتين سيحضر قمة مجموعة {0} عبر الفيديو\""
+},
+"제{0}회 그룹 스터디 참석자들": {
+"en": "Group study session {0} participants",
+"ja": "第{0}回グループスタディの参加者",
+"zh-hans": "第{0}期小组学习参与者",
+"zh-hant": "第{0}期小組學習參與者",
+"fr": "Participants à l'étude de groupe n°{0}",
+"de": "Teilnehmende der {0}. Gruppenstudie",
+"vi": "Thành viên buổi học nhóm lần thứ {0}",
+"id": "Peserta studi kelompok ke-{0}",
+"ar": "المشاركون في الدراسة الجماعية رقم {0}"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

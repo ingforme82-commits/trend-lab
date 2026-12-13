@@ -31,7 +31,7 @@
   "series": "regular",
   "no": 8,
   "date": "2026-12-12",
-  "time": "",
+  "time": "10:00",
   "title": "캔들 패턴 · 종·시·저·고 4가지 가격 판단",
   "theme": "",
   "book": "",
@@ -40,9 +40,18 @@
   "highlights": [],
   "notes": [],
   "reviews": [],
-  "photos": [],
+  "photos": [
+   {
+    "src": "study/2026-12-12/01.jpg",
+    "thumb": "study/2026-12-12/t_01.jpg",
+    "caption": "제8회 그룹 스터디 참석자들",
+    "time": "",
+    "date": "2026-12-12"
+   }
+  ],
   "materials": [],
-  "confirmed": true
+  "confirmed": true,
+  "cover": 0
  },
  {
   "id": "2026-11-30",
