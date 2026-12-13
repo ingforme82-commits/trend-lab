@@ -22553,6 +22553,30 @@ window.TRL_UI = {
 "vi": "TIN TỨC Bộ trưởng Quốc phòng Saudi gặp Trump: Thúc giục giảm bớt căng thẳng ở Iran",
 "id": "BREAKING NEWS Menteri Pertahanan Saudi akan bertemu dengan Trump: Mendesak untuk meredakan ketegangan di Iran",
 "ar": "عاجل وزير الدفاع السعودي يلتقي ترامب: يحث على تخفيف التوتر في إيران"
+},
+"KORU 주간거래(증권사) 마지막": {
+"_mt": 1,
+"en": "KORU Weekly Trading (Securities Company) Last",
+"ja": "KORU週間取引（証券会社）最後",
+"zh-hans": "KORU每周交易（证券公司）最后",
+"zh-hant": "KORU每週交易（證券公司）最後",
+"fr": "Dernières transactions hebdomadaires de KORU (société de valeurs mobilières)",
+"de": "KORU Weekly Trading (Wertpapierunternehmen) Zuletzt",
+"vi": "Giao dịch hàng tuần KORU (Công ty chứng khoán) Lần cuối",
+"id": "Perdagangan Mingguan KORU (Perusahaan Sekuritas) Terakhir",
+"ar": "كورو التداول الأسبوعي (شركة الأوراق المالية) الماضي"
+},
+"SOXL 주간거래(증권사) 마지막": {
+"_mt": 1,
+"en": "SOXL Weekly Trading (Securities Company) Last",
+"ja": "SOXL週間取引（証券会社）最後",
+"zh-hans": "SOXL每周交易（证券公司）最后",
+"zh-hant": "SOXL每週交易（證券公司）最後",
+"fr": "Dernière négociation hebdomadaire SOXL (société de valeurs mobilières)",
+"de": "SOXL Weekly Trading (Wertpapierunternehmen) Zuletzt",
+"vi": "Giao dịch hàng tuần SOXL (Công ty chứng khoán) Lần cuối",
+"id": "Perdagangan Mingguan SOXL (Perusahaan Sekuritas) Terakhir",
+"ar": "التداول الأسبوعي SOXL (شركة الأوراق المالية) آخر"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
