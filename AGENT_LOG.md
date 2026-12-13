@@ -1,5 +1,7 @@
 # 작업 인계
 
+- 2026-12-13 22시 Claude(CTO): 주봉이 모바일에서 「불러오는 중」에만 머묾 — 오라클 live 브랜치 weekly.json 이 만들어지지 않음(원인 미확인, 오라클 live_news.log '주봉' 줄 확인 필요). ① news.js: 받기 실패 시 안내 + 일봉으로 전환, data/weekly.json·live weekly.json 중 종목마다 최근 값(e2602bd) ② 운영자 승인으로 GitHub Actions `weekly-bars.yml`(3시간마다, 키 없이 야후만, 바뀐 경우만 main 커밋) 추가 — i18n-sync 는 data/weekly.json 변경에 돌지 않게 제외.
+
 - 2026-12-13 20시 Claude(CTO): 운영자 "정규장 5주 20주 우선 가보자" — 추세 흐름 주봉 1단계(보기 전용). ① tools/chan_weekly.py: 정규장 주봉(그 주 월요일 YYYY-MM-DD, 72주) — 한국 종목·ETF 한투 W(실패 시 야후 .KS/.KQ), 지수·해외 야후 1wk(배당 조정). 종목마다 3시간마다 + 새 주 시작 시, 실행당 최대 12종목 ② live_news.py: 추세 판단 뒤 weekly.json을 live 브랜치에 내용이 바뀐 때만 올림(publish_weekly, 상태 tools/weekly_upload_state.json) ③ news.js: 카드마다·전체 「일봉 | 주봉」 전환(전체 선택은 브라우저에 기억), 주봉 = 캔들·5주선(검정)·20주선(주황)·주봉 전고점/전저점, 이번 주 봉은 카드 정규장 현재가로 덧그리고 테두리만. 상태·시그널·자동매매 판정은 일봉 그대로 ④ i18n 15문구 9개 언어. 아시아 대표 지수 카드(니케이·대만, worldQuotes)는 weekly.json 대상이 아니라 '주봉 자료 준비 중 · 일봉'으로 나옴. 테스트 tests/test_chan_weekly.py·tests/test_chan_weekly_render.cjs. 2단계(주봉 채널 anchors_weekly)·3단계(주봉 반등 신호·거래량)는 미착수.
 
 - 2026-12-13 14시 Claude(CTO): 운영자 지시로 12/12 제8회 정기 스터디 사진 1장(study/2026-12-12, 캡션 「제8회 그룹 스터디 참석자들」, 시각 10:00 표기 통일)과 가치 투자 성장 스토리 12/13 사진 1장(운영자 제공 모자이크본, study/growth/2026-12-13_1.jpg) 등록. study.py·growth_photos.py와 같은 규격(1600px·썸네일·메타데이터 제거), i18n 1건 추가. 390px·1280px 확인. 시세·자동매매 코드 변경 없음.

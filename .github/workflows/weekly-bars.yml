@@ -1,0 +1,36 @@
+name: weekly bars (📐 추세 흐름 주봉)
+# 12/13 운영자 "정규장 5주 20주" — 추세 판단 종목(data/channels.json)의 정규장 주봉 72주를 data/weekly.json 으로.
+# 오라클(live_news → live 브랜치 weekly.json)이 멈춰도 사이트 주봉이 비지 않게 하는 키 없는 경로(야후만).
+# 한 종목이 실패하면 지난 값을 그대로 둔다. 바뀐 경우만 main 에 올린다.
+on:
+  schedule:
+    - cron: '41 */3 * * *'       # 3시간마다(이번 주 봉 갱신 — 장중 고가·저가·종가는 사이트가 카드 현재가로 덧그림)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/chan_weekly.py', 'data/channels.json', '.github/workflows/weekly-bars.yml']
+permissions:
+  contents: write
+concurrency:
+  group: weekly-bars
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: 주봉 받기
+        run: python tools/chan_weekly.py --write data/weekly.json
+      - name: 올리기(바뀐 경우만)
+        run: |
+          python -c "import json;d=json.load(open('data/weekly.json'));n=len(d['items']);print(n,'종목');assert n>=40"
+          git add -N data/weekly.json
+          git diff --quiet -- data/weekly.json && { echo "변경 없음"; exit 0; }
+          git config user.name "trl-weekly-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/weekly.json
+          git commit -m "weekly: 추세 흐름 주봉 갱신 ($(TZ=Asia/Seoul date '+%m-%d %H:%M'))"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
