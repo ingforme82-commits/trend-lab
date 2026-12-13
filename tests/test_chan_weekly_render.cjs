@@ -78,8 +78,8 @@ console.log("주봉 보기: PASS");
 {
   context.tf.off.clear(); context.render();
   const h = elements.get("#chanBoard").innerHTML;
-  for (const k of ["t-wpx", "t-w5", "t-w20"]) assert.ok(h.includes(`ch-tag ${k}`), k);
-  assert.ok(h.includes('class="ch-wpx"') && !h.includes("ch-tag t-hr") && !h.includes("ch-tag t-hs"));
-  assert.ok(h.includes('<b class="lm5">') && h.includes('<b class="lm20">') && h.includes('<b class="lwpx">'));
+  for (const k of ["t-wpx dn", "t-w5", "t-w20"]) assert.ok(h.includes(`ch-tag ${k}`), k);   // 이번 주 봉 시가 171 > 현재가 130 → 음봉 색
+  assert.ok(!h.includes("ch-tag t-hr") && !h.includes("ch-tag t-hs"));
+  assert.ok(h.includes('<b class="lm5">') && h.includes('<b class="lm20">') && h.includes('<b class="lwpx dn">') && h.includes('class="ch-wpx dn"'));
   console.log("주봉 색 짝: PASS");
 }
