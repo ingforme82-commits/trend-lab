@@ -5,11 +5,23 @@
 param([switch]$Register)
 $ErrorActionPreference = 'Stop'
 if ($Register) {
-  $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`""
-  $trg = New-ScheduledTaskTrigger -AtLogOn
-  $trg.Delay = 'PT1M'
-  Register-ScheduledTask -TaskName 'TRL-CMO-Board' -Action $act -Trigger $trg -Force | Out-Null
-  Write-Host 'OK: TRL-CMO-Board registered (opens 1 minute after logon)'
+  # Logon trigger for the current user only, so no administrator rights are needed.
+  $me = "$env:USERDOMAIN\$env:USERNAME"
+  $arg = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`""
+  try {
+    $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $arg
+    $trg = New-ScheduledTaskTrigger -AtLogOn -User $me
+    $trg.Delay = 'PT1M'
+    $pr = New-ScheduledTaskPrincipal -UserId $me -LogonType Interactive -RunLevel Limited
+    Register-ScheduledTask -TaskName 'TRL-CMO-Board' -Action $act -Trigger $trg -Principal $pr -Force -ErrorAction Stop | Out-Null
+    Write-Host 'OK: TRL-CMO-Board scheduled task registered (opens 1 minute after logon)'
+  } catch {
+    # Fallback without Task Scheduler: a launcher in the user's Startup folder.
+    $startup = [Environment]::GetFolderPath('Startup')
+    $cmd = Join-Path $startup 'TRL-CMO-Board.cmd'
+    Set-Content -Path $cmd -Encoding ascii -Value "@echo off`r`ntimeout /t 60 /nobreak >nul`r`npowershell.exe $arg"
+    Write-Host "OK: Task Scheduler denied, added Startup launcher instead: $cmd"
+  }
 }
 $out = Join-Path $env:LOCALAPPDATA 'trendlab\cmo-board.html'
 New-Item -ItemType Directory -Force -Path (Split-Path $out) | Out-Null
