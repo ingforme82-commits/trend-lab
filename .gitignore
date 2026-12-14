@@ -32,6 +32,7 @@ tools/alert_outbox.log
 tools/ext_board_cache.json
 tools/chan_overnight_cache.json
 tools/ext_board_state.json
+tools/ext_hist.json
 tools/kb_down.txt
 tools/health.json
 tools/health_state.json

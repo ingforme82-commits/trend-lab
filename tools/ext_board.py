@@ -21,6 +21,10 @@ from us_session import now_state, trade_date
 TOOLS = Path(__file__).resolve().parent
 CACHE = TOOLS / "ext_board_cache.json"
 STATE = TOOLS / "ext_board_state.json"
+HIST = TOOLS / "ext_hist.json"                                     # 12/14 시간외 차트용 분 단위 기록(저장소 밖, 정규장 종가가 바뀌면 새로 시작)
+SEED = TOOLS.parent / "data" / "ext_hist_seed.json"               # 처음 켤 때 한 번 채우는 값(12/12 애프터~12/14 오버나이트, live 기록에서 뽑음)
+HIST_MAX = 1500                                                    # 종목당 저장 점(1분 간격 약 25시간)
+HIST_OUT = 240                                                     # news.json 에 싣는 점(최근 60분은 1분 그대로, 그 앞은 고르게 솎음)
 KST = timezone(timedelta(hours=9))
 TTL = 50
 STEPS = (5.0, 10.0)
@@ -62,6 +66,51 @@ def events(rows: list[dict], state: dict, now: float) -> list[dict]:
     for k in [k for k, v in state.items() if k != "_pending" and now * 1000 - v["ts"] > 36 * 3600_000]:
         state.pop(k)
     return new
+
+
+def hist_add(hist: dict, rows: list[dict], seed: dict | None = None) -> dict:
+    """살아 있는 시간외 체결을 분 단위로 쌓는다. 같은 분은 마지막 값으로 덮고, 정규장 종가(base)가 바뀌면 새 구간으로 시작한다."""
+    for r in rows:
+        if not r.get("live") or r.get("stale") or not r.get("px") or not r.get("base"):
+            continue
+        sym, base = r["sym"], r.get("regular_close") or r["base"]
+        h = hist.get(sym)
+        if not h or h.get("base") != base:
+            sd = (seed or {}).get(sym)
+            h = {"base": base, "pts": [list(p) for p in sd["pts"]] if sd and sd.get("base") == base else []}
+            hist[sym] = h
+        t = int(r["at"] // 60000) * 60000
+        pt = [t, r["px"], r["sess"]]
+        pts = h["pts"]
+        if pts and pts[-1][0] == t:
+            pts[-1] = pt
+        elif not pts or pts[-1][0] < t:
+            pts.append(pt)
+        del pts[:-HIST_MAX]
+    return hist
+
+
+def hist_out(hist: dict, syms: set[str]) -> dict:
+    """사이트용 압축본: {종목: {base, t0(ms), p:[[분 차이, 가격, 세션 번호]], s:[세션 이름]}}. 최근 60점은 그대로, 앞은 고르게 솎는다."""
+    out = {}
+    for sym in syms:
+        h = hist.get(sym)
+        if not h or not h.get("pts"):
+            continue
+        pts = h["pts"]
+        if len(pts) > HIST_OUT:
+            old, new = pts[:-60], pts[-60:]
+            k = len(old) / (HIST_OUT - 60)
+            pts = [old[int(i * k)] for i in range(HIST_OUT - 60)] + new
+        t0 = pts[0][0]
+        names = []
+        p = []
+        for t, px, ss in pts:
+            if ss not in names:
+                names.append(ss)
+            p.append([(t - t0) // 60000, round(px, 4), names.index(ss)])
+        out[sym] = {"base": h["base"], "t0": t0, "p": p, "s": names}
+    return out
 
 
 def items_of(state: dict) -> list[dict]:
@@ -115,7 +164,22 @@ def build(spot: list[dict] | None = None) -> dict:
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     live = [r for r in rows if r.get("live")]
     sess = live[0]["sess"] if live else (rows[0]["sess"] if rows else None)
-    data = {"at": int(now * 1000), "sess": sess, "live": bool(live), "rows": rows, "items": items_of(state), "us": now_state(now)}
+    hist = {}
+    try:
+        try:
+            hist = json.loads(HIST.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            hist = {}
+        try:
+            seed = json.loads(SEED.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            seed = None
+        hist_add(hist, rows, seed)
+        HIST.write_text(json.dumps(hist, separators=(",", ":")), encoding="utf-8")
+    except Exception:  # noqa: BLE001  — 차트 기록이 실패해도 시세판은 그대로
+        pass
+    data = {"at": int(now * 1000), "sess": sess, "live": bool(live), "rows": rows, "items": items_of(state), "us": now_state(now),
+            "hist": hist_out(hist, {r["sym"] for r in rows})}
     CACHE.write_text(json.dumps({"at": now, "data": data}, ensure_ascii=False), encoding="utf-8")
     return data
 

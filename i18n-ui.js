@@ -4655,6 +4655,28 @@ window.TRL_UI = {
 "id": "Gagal memuat berita terkini.",
 "ar": "تعذّر تحميل الأخبار العاجلة."
 },
+"🌙 미국장 시간외 · 실시간 차트": {
+"en": "🌙 US extended hours · live chart",
+"ja": "🌙 米国株の時間外 · リアルタイムチャート",
+"zh-hans": "🌙 美股盘后 · 实时图表",
+"zh-hant": "🌙 美股盤後 · 即時圖表",
+"fr": "🌙 Bourse américaine hors séance · graphique en direct",
+"de": "🌙 US-Nachbörse · Live-Chart",
+"vi": "🌙 Chứng khoán Mỹ ngoài giờ · biểu đồ trực tiếp",
+"id": "🌙 Saham AS di luar jam · grafik langsung",
+"ar": "🌙 تداول الأسهم الأمريكية خارج الجلسة · رسم بياني مباشر"
+},
+"수급": {
+"en": "Flows",
+"ja": "需給",
+"zh-hans": "资金流向",
+"zh-hant": "資金流向",
+"fr": "Flux",
+"de": "Kapitalflüsse",
+"vi": "Dòng tiền",
+"id": "Arus dana",
+"ar": "تدفقات الأموال"
+},
 "종합시세": {
 "en": "Market overview",
 "ja": "総合相場",
