@@ -468,12 +468,17 @@ def adjust_div(o: float, h: float, l: float, c: float, adj: float | None) -> tup
     return o * f, h * f, l * f, adj
 
 
+YH_AT: dict[str, int] = {}                                 # _yahoo 가 받은 종목별 마지막 체결 시각(ms, 원천 regularMarketTime)
+LIVE_AT: dict[str, int] = {}                               # 대만·중국 오늘 봉의 마지막 체결 시각(ms) — 카드 source_at
+
+
 def _yahoo(sym: str, rng: str, iv: str, odd: list | None = None, shift_h: float = 0) -> list[list]:
     """odd 리스트를 주면 일봉 비정상 봉 날짜(odd_bars, 거래량 기준)를 채운다(11/30 2차).
     shift_h: 봉 날짜를 정할 때 더할 시간 — CME 선물은 FUT_SHIFT_H(전날 18:00 ET 시작 세션을 그 거래일로)."""
     u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?range={rng}&interval={iv}"
     j = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12).read())["chart"]["result"][0]
     q = j["indicators"]["quote"][0]; tz = timezone(timedelta(seconds=j["meta"].get("gmtoffset", 0)))
+    YH_AT[sym] = int((j["meta"].get("regularMarketTime") or 0) * 1000)   # 12/14 운영자 "대만·중국도 현재 시각": 마지막 체결 시각
     n = len(j["timestamp"])
     # 12/11 운영자 "TSMX 등락률 차이": 12/10 배당락($7.515 분배) 전 종가 45.44를 기준가로 써 -25.9%(실제 -11.2%)로 표시됐다.
     # 일봉은 야후 배당·분배 조정 종가(adjclose) 비율로 시가·고가·저가·종가를 맞춘다(증권사 기준가 방식, 분할은 원래 반영됨).
@@ -1152,6 +1157,8 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
     live = None
     if time.time() - le.get("t", 0) < 55 and (code != "SNDK" or le.get("interval") == "1d"):
         live = le.get("bars")
+        if le.get("at"):
+            LIVE_AT[code] = le["at"]
     else:
         try:
             if cc == "kr":
@@ -1175,6 +1182,8 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
             else:
                 live = (_yahoo(code, "5d", "60m", shift_h=FUT_SHIFT_H) if fut else _yahoo(code, "5d", "60m"))[-1:]   # 오늘(마지막 날)만 — 전날은 일봉 종가 그대로
             lc[code] = {"t": time.time(), "bars": live}
+            if cc in ("tw", "cn") and live and YH_AT.get(code):
+                lc[code]["at"] = LIVE_AT[code] = YH_AT[code]
             if code == "SNDK":
                 lc[code]["interval"] = "1d"
             _save(LIVE, lc)
@@ -1432,6 +1441,10 @@ def build(now: datetime | None = None) -> dict:
                 it["source"] = "Yahoo 일봉 · 지연 가능"
             if g["cc"] == "cn":                                   # 11/28 1b: 중국·홍콩 — Yahoo 일봉 + 당일 60분봉(일봉 당일 값이 비어 옴)
                 it["source"] = "Yahoo 일봉·60분봉 · 지연 가능"
+            if g["cc"] in ("tw", "cn") and live and LIVE_AT.get(code):   # 12/14 운영자: 오늘 봉의 마지막 체결 시각(화면 'HH:MM KST')
+                at_day = datetime.fromtimestamp(LIVE_AT[code] / 1000, ZoneInfo("Asia/Taipei" if g["cc"] == "tw" else "Asia/Shanghai")).strftime("%m/%d")
+                if at_day == rows[-1][0] and LIVE_AT[code] <= time.time() * 1000 + 60000:
+                    it["source_at"] = LIVE_AT[code]
                 it["limit_pct"] = cn_limit_pct(code)
                 lim = cn_limit_state(code, it["chg"])
                 if lim:

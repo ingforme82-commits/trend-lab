@@ -2098,11 +2098,19 @@
         }
       }
     }
+    if (cc === "tw" && it.live && it.source_at > 0 && !taiwanIntradayCurrent(it.source_at)) {
+      // 12/14 운영자 "대만도 현재 시각 차트": 오늘 장중 봉과 마지막 체결 시각이 있으면 차트는 그대로 그리고 시각 옆에 '지연'만 붙인다.
+      const now = Date.now(), local = new Date(now + 8 * 3600e3);
+      const end = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate(), 5, 30);   // 대만 13:30
+      if (it.day === kstDay(now).slice(5).replace("-", "/") && kstDay(it.source_at) === kstDay(now) && now - it.source_at < 3600e3 && now < end + 600e3) {
+        return {...it, delayed: true};
+      }
+    }
     if (cc === "tw" && it.live && !taiwanIntradayCurrent(it.source_at)) {
       const today = kstDay(Date.now());
       if ((it.day === today || it.day === today.slice(5).replace("-", "/")) &&
           Number.isFinite(it.px) && it.px > 0 && Number.isFinite(it.chg)) {
-        return {...it, live: false, stale: true, quoteOnly: true, quoteNote: it.source || "장중 참고 시세 · 지연 가능"};
+        return {...it, live: false, stale: true, quoteOnly: true, quoteNote: "장중 참고 시세 · 지연 가능"};
       }
       return {...it, live: false, stale: true, awaiting: (it.day ? it.day + " " : "") + "마지막 장중값"};
     }
@@ -2501,7 +2509,7 @@
         // 11/28 운영자 "전에 했던 방식": ① 종목명 + 상태 색 네모 ② 종가 두 칸 나란히 ③ 현재가·등락 따로 한 줄 크게
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
-          ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${kPct}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span>${candleTag}<small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : "") : ""}</small></div>
+          ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${kPct}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span>${candleTag}<small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : it.delayed ? " · 지연" : "") : ""}</small></div>
           ${review.html || ""}${cx.notes}${chTfBox(regular, units, () => chChart(chExtChart(it.sharedPremarket ? regular : it, regular, g.cc), units, horizontal, review))}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
       });
       html += `</div></div>`;
