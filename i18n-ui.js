@@ -23163,6 +23163,42 @@ window.TRL_UI = {
 "vi": "Phòng thí nghiệm cát",
 "id": "Laboratorium Pasir",
 "ar": "مختبر الرمال"
+},
+"속보 코스피, {0}% 반등…코스닥도 {1}% 급등": {
+"_mt": 1,
+"en": "Breaking News KOSPI rebounds by {0}%... KOSDAQ also surged {1}%",
+"ja": "速報コスピ、{0}%反騰…コスダックも{1}％急上昇",
+"zh-hans": "突发新闻 KOSPI 反弹 {0}%...科斯达克指数也飙升 {1}%",
+"zh-hant": "突發新聞 KOSPI 反彈 {0}%...科斯達克指數也飆升 {1}%",
+"fr": "Dernières nouvelles Le KOSPI rebondit de {0}%... Le KOSDAQ a également bondi de {1}%",
+"de": "Aktuelle Nachrichten KOSPI erholt sich um {0} %... KOSDAQ stieg ebenfalls um {1} %",
+"vi": "Tin nóng KOSPI tăng trở lại {0}%... KOSDAQ cũng tăng {1}%",
+"id": "Berita Terkini KOSPI rebound sebesar {0}%... KOSDAQ juga melonjak {1}%",
+"ar": "الأخبار العاجلة: ارتداد مؤشر KOSPI بنسبة {0}%... ارتفع مؤشر KOSDAQ أيضًا بنسبة {1}%"
+},
+"컨슈머타임스": {
+"_mt": 1,
+"en": "Consumer Times",
+"ja": "コンシューマータイムズ",
+"zh-hans": "消费者时代",
+"zh-hant": "消費者時代",
+"fr": "Temps de consommation",
+"de": "Verbraucherzeiten",
+"vi": "Thời báo Người tiêu dùng",
+"id": "Waktu Konsumen",
+"ar": "أوقات المستهلك"
+},
+"· 항공/저가 항공사(LCC)": {
+"_mt": 1,
+"en": "· Airlines/Low Cost Carriers (LCC)",
+"ja": "・航空/低価格航空会社（LCC）",
+"zh-hans": "· 航空公司/低成本航空公司 (LCC)",
+"zh-hant": "· 航空公司/低成本航空公司 (LCC)",
+"fr": "· Compagnies aériennes/transporteurs à bas prix (LCC)",
+"de": "· Fluggesellschaften/Low Cost Carrier (LCC)",
+"vi": "· Hãng hàng không/Hãng vận tải giá rẻ (LCC)",
+"id": "· Maskapai Penerbangan/ Maskapai Berbiaya Rendah (LCC)",
+"ar": "· شركات الطيران/الناقلات منخفضة التكلفة (LCC)"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

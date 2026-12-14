@@ -17,18 +17,5 @@
 },
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
-},
-"속보 📐 돌파 관찰 — TIGER {0}선물인버스{1}X {2}일선 위": {
-"ja": "速報 📐 突破観察 — TIGER{0}プレゼントインバース{1}X{2}一線上"
-},
-"📐 장중(정규장) {0}일선 상향 관측 — 코스닥{1} (KODEX 코스닥{2} ETF 기준) {3}원이 {4}일선 {5}원 위로 (어제 {6}원은 {7}일선 아래) · 채널 상단선 {8}원까지 +{9}%": {
-"ar": "📐 التداول اليومي (السوق العادي) {0} مراقبة تصاعدية للخط الأول — KOSDAQ{1} (استنادًا إلى KODEX KOSDAQ{2} ETF) {3} فاز فوق الخط {4} الأول و{5} فاز (أمس {6} فاز تحت الخط {7} الأول) · +{9}% حتى {8} فاز على الخط العلوي للقناة",
-"de": "📐 Intraday (regulärer Markt) {0} Aufwärtsbeobachtung der ersten Linie – KOSDAQ{1} (basierend auf KODEX KOSDAQ{2} ETF) {3} Won liegt über der {4} ersten Linie und {5} Won (der gestrige {6} Won liegt unter der {7} ersten Linie) · +{9} % bis zu {8} Won auf der oberen Linie des Kanals",
-"en": "📐 Intraday (regular market) {0} upward observation of the first line — KOSDAQ{1} (based on KODEX KOSDAQ{2} ETF) {3} won is above the {4} first line and {5} won (yesterday’s {6} won is below the {7} first line) · +{9}% up to {8} won on the upper line of the channel",
-"fr": "📐 Intraday (marché régulier) {0} observation à la hausse de la première ligne — KOSDAQ{1} (basé sur KODEX KOSDAQ{2} ETF) {3} won est au-dessus de la {4} première ligne et {5} won (le {6} won d'hier est en dessous de la {7} première ligne) · +{9}% jusqu'à {8} gagné sur la ligne supérieure du canal",
-"id": "📐 Intraday (pasar reguler) {0} observasi ke atas pada baris pertama — KOSDAQ{1} (berdasarkan KODEX KOSDAQ{2} ETF) {3} won berada di atas {4} baris pertama dan {5} won ({6} won kemarin berada di bawah {7} baris pertama) · +{9}% hingga {8} won di baris atas saluran",
-"vi": "📐 Trong ngày (thị trường thông thường) {0} quan sát hướng lên của dòng đầu tiên — KOSDAQ{1} (dựa trên KODEX KOSDAQ{2} ETF) {3} won ở trên {4} dòng đầu tiên và {5} won (của {6} won ngày hôm qua nằm dưới {7} dòng đầu tiên) · +{9}% lên đến {8} won ở dòng trên của kênh",
-"zh-hans": "📐 盘中（常规市场）{0}第一线向上观察 - KOSDAQ{1}（基于KODEX KOSDAQ{2} ETF）{3}韩元位于{4}第一线上方，{5}韩元（昨天的{6}韩元位于{7}第一线下方） · +{9}% 至通道上方线上{8}韩元",
-"zh-hant": "📐 盤中（常規市場）{0}第一線向上觀察 - KOSDAQ{1}（基於KODEX KOSDAQ{2} ETF）{3}韓元位於{4}第一線上方，{5}韓元（昨天的{6}韓元位於{7}第一線下方） · +{9}% 至通道上方線上{8}韓元"
 }
 }
