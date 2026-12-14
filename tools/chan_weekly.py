@@ -49,7 +49,10 @@ def merge_weeks(days: list[tuple]) -> list[list]:
     return [weeks[k] for k in sorted(weeks)][-WEEKS_KEEP:]
 
 
-def parse_yahoo(j: dict) -> list[list]:
+def parse_yahoo(j: dict, adjust: bool = True) -> list[list]:
+    """12/14 운영자 '주봉 저가가 일봉보다 높게 나옴' 정정: ① 주봉 시각은 거래소 현지 월요일 0시인데, 지금(겨울) 시차로 바꾸면
+    서머타임 기간 봉이 일요일 23시가 되어 한 주 앞으로 밀렸다 → 12시간 더한 날짜로 주를 정한다. ② 한국 종목은 일봉(배당 미조정)과
+    맞추려고 배당 조정을 하지 않는다(adjust=False)."""
     r = j["chart"]["result"][0]
     q = r["indicators"]["quote"][0]
     tz = timezone(timedelta(seconds=r["meta"].get("gmtoffset", 0)))
@@ -59,8 +62,8 @@ def parse_yahoo(j: dict) -> list[list]:
     for t, o, h, l, c, a in zip(ts, q["open"], q["high"], q["low"], q["close"], adj):
         if None in (o, h, l, c):
             continue
-        k = a / c if a and c else 1.0                   # 배당·분배 조정(chan.adjust_div 와 같은 방식)
-        days.append((datetime.fromtimestamp(t, tz).date(), o * k, h * k, l * k, c * k))
+        k = a / c if adjust and a and c else 1.0        # 배당·분배 조정(chan.adjust_div 와 같은 방식) — 한국은 안 함
+        days.append((datetime.fromtimestamp(t + 12 * 3600, tz).date(), o * k, h * k, l * k, c * k))
     return merge_weeks(days)
 
 
@@ -77,7 +80,8 @@ def parse_kis(d: dict) -> list[list]:
 
 def _yahoo(sym: str) -> list[list]:
     u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?range=2y&interval=1wk"
-    return parse_yahoo(json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12).read()))
+    adjust = not sym.endswith((".KS", ".KQ")) and not sym.startswith("^K")
+    return parse_yahoo(json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12).read()), adjust)
 
 
 def _kis(code: str, now: datetime) -> list[list]:

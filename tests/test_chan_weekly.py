@@ -41,6 +41,18 @@ class Parse(unittest.TestCase):
                                                   "adjclose": [{"adjclose": [11, 12]}]}}]}}
         self.assertEqual(w.parse_yahoo(j), [["2025-12-08", 10, 13, 9, 12]])
 
+    def test_yahoo_dst_week_not_shifted(self):
+        # 서머타임 기간 주봉: 2026-10-05(월) 0시 EDT = 04:00 UTC, 응답 gmtoffset 은 지금(EST −5h) — 한 주 앞으로 밀리면 안 됨
+        t = int(datetime(2026, 10, 5, 4, tzinfo=w.timezone.utc).timestamp())
+        j = {"chart": {"result": [{"meta": {"gmtoffset": -18000}, "timestamp": [t],
+                                   "indicators": {"quote": [{"open": [10], "high": [12], "low": [9], "close": [11]}]}}]}}
+        self.assertEqual(w.parse_yahoo(j)[0][0], "2026-10-05")
+
+    def test_kr_not_dividend_adjusted(self):
+        j = {"chart": {"result": [{"meta": {"gmtoffset": 32400}, "timestamp": [1797000000],
+                                   "indicators": {"quote": [{"open": [100], "high": [110], "low": [90], "close": [100]}], "adjclose": [{"adjclose": [98]}]}}]}}
+        self.assertEqual(w.parse_yahoo(j, adjust=False)[0][1:], [100, 110, 90, 100])
+
     def test_kis(self):
         d = {"output2": [{"stck_bsop_date": "20261211", "stck_oprc": "100", "stck_hgpr": "120", "stck_lwpr": "90", "stck_clpr": "110"},
                          {"stck_bsop_date": "20261204", "stck_oprc": "95", "stck_hgpr": "101", "stck_lwpr": "94", "stck_clpr": "100"}]}

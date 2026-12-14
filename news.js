@@ -1470,6 +1470,13 @@
     const src = chWkState.data?.items?.[it.code]?.rows;
     if (!Array.isArray(src) || !src.length) return null;
     const rows = src.map((r) => r.slice()), last = rows[rows.length - 1];
+    // 12/14 운영자 '주봉 저가는 일봉 저가보다 같거나 낮아야': 일봉 차트에 그린 봉(미국은 시간외 포함·한국은 NXT 포함)이 있는 주는
+    //   주봉 고가·저가를 그 주 일봉 최고·최저까지 넓힌다(시가·종가는 주봉 그대로).
+    const byWk = new Map(rows.map((r) => [r[0], r]));
+    for (const d of (it.display?.rows || it.rows || [])) {
+      const r = byWk.get(chMonday(d[0], nowMs));
+      if (r && d[2] > 0 && d[3] > 0) { r[2] = Math.max(r[2], d[2]); r[3] = Math.min(r[3], d[3]); }
+    }
     const wk = chMonday(it.day, nowMs), todayWk = chMonday(new Date(nowMs + 9 * 3600e3).toISOString().slice(5, 10).replace("-", "/"), nowMs);
     const kDow = new Date(nowMs + 9 * 3600e3).getUTCDay();
     const regularPx = it.px > 0 && (!it.session || it.session === "정규장") && !it.stale;
