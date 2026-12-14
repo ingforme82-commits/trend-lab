@@ -2499,7 +2499,8 @@
         const age = Date.now() - q?.at;
         return q && q.live && !q.stale && Number.isFinite(q.chg) && age >= 0 && age < 15 * 60000 ? q : null;
       };
-      const rankable = ({it, regular}) => (leverageSeven && !!currentExt(regular)) || (Number.isFinite(it.chg) && !it.stale);
+      // 12/15: '일봉 축적 중' 종목은 서버가 예전엔 늘 stale 로 보냈다 → 시세가 살아 있으면(live) 등락률 순위에 넣는다
+      const rankable = ({it, regular}) => (leverageSeven && !!currentExt(regular)) || (Number.isFinite(it.chg) && (!it.stale || (it.history_pending && it.live)));
       const strength = (item) => rankable(item) ? (leverageSeven ? currentExt(item.regular)?.chg ?? item.it.chg : item.it.chg) : -Infinity;
       // 12/7 운영자: AI 대장은 앤트로픽(ANT) 맨 앞 고정, 그 뒤 종목끼리 등락률 순 금·은·동
       const pin = g.sector === "AI 대장" ? "ANT" : null;
