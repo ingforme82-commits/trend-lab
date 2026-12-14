@@ -1443,7 +1443,7 @@
   const WK_SRC = ["data/weekly.json", "https://raw.githubusercontent.com/ingforme82-commits/trend-lab/live/weekly.json"];
   const chTf = {all: false, on: new Set(), off: new Set()};
   const chWkState = {data: null, at: 0, loading: false, failAt: 0, failed: false};
-  try { chTf.all = localStorage.getItem("trl-ch-tf") === "w"; } catch (e) { /* 저장 안 되는 브라우저 */ }
+  // 12/14 운영자 "전체 일봉·전체 주봉 불필요": 전체 전환 버튼을 없애고 카드별 「일봉 | 주봉」만 남긴다(예전에 저장된 '전체 주봉'도 쓰지 않음).
   const chIsWk = (code) => chTf.on.has(code) || (chTf.all && !chTf.off.has(code));
   function chLoadWk() {
     const w = chWkState, now = Date.now();
@@ -2367,8 +2367,6 @@
     const at = Math.max(c?.at || 0, ...asiaGroups.map((g) => g.items[0].source_at || 0));
     q("#chanStamp").textContent = `${hm(at)} KST${live ? " · 진행 중인 봉 포함" : ""}${rtOn ? " · 일부 실시간 체결" : ""}`;
     let html = "", lastC = null;
-    if (chTf.all && !chWkState.data) chLoadWk();
-    html += `<div class="ch-tf ch-tf-all" role="group" aria-label="전체 봉 단위"><button type="button" data-tfall="d"${chTf.all ? "" : ' class="on" aria-pressed="true"'}>전체 일봉</button><button type="button" data-tfall="w"${chTf.all ? ' class="on" aria-pressed="true"' : ""}>전체 주봉</button></div>`;
     // Cross-country sector comparison stays separate from local-currency price charts.
     const globalByCode = new Map();
     allGroups.forEach((g) => (g.items || []).forEach((regular) => {
