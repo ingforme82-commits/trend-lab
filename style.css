@@ -1463,3 +1463,14 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 
 .ch-chart .ch-ext-lv{stroke-width:1.1;stroke-dasharray:2 4;opacity:.75}   /* 12/14 최고점·최저점(전고점·전저점과 다를 때) — 칸 없이 점선만 */
 .m2-spark{display:block;width:100%;max-width:220px;height:34px;margin:4px 0 2px}   /* 12/14 M2 최근 25개월 */
+
+/* 12/14 운영자 "PC 상단 메뉴 간격 넓혀서 UX UI 좋게": 두 번째 줄 섹션 탭 — 넉넉한 간격·큰 터치 영역·지금 보는 칸 표시 */
+@media (min-width:761px){
+  header.nav .nav-links{gap:.35rem 1.6rem;padding:.15rem 0 .35rem;border-top:1px solid rgba(255,255,255,.08);margin-top:.1rem;font-size:15px}
+  header.nav .nav-links a{min-height:2.6rem;padding:.2rem .15rem;font-weight:600;letter-spacing:-.1px;opacity:.82;
+    border-bottom:2px solid transparent;transition:color .15s,border-color .15s,opacity .15s}
+  header.nav .nav-links a:hover{opacity:1;color:var(--gold);border-bottom-color:rgba(214,168,79,.45)}
+  header.nav .nav-links a[aria-current="true"]{opacity:1;color:var(--gold);border-bottom-color:var(--gold)}
+  header.nav .nav-links a:focus-visible{outline:2px solid #f6c773;outline-offset:3px;border-radius:4px}
+}
+@media (min-width:1280px){header.nav .nav-links{gap:.35rem 2.4rem;font-size:15.5px}}

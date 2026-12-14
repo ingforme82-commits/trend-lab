@@ -1732,7 +1732,7 @@
     const none = (label, why) => cell("cx-off", label, "—", why);
     // 12/7: 지수 카드의 선물 실시간(미국 CME·유럽 유렉스) — 표시만, 판정엔 안 씀
     const futCell = (fr) => fr && fr.px > 0 && Number.isFinite(fr.chg) ? cell("cx-ext", esc(fr.name) + (fr.live ? " 실시간" : " 마지막"),
-      `<span class="cx-quote"><span class="${kc(fr.chg)}">${chFmt("kr_index", fr.px)}</span><span class="cx-pct ${kc(fr.chg)}">${sgn(fr.chg)}</span></span>`,
+      `<span class="cx-quote"><span class="cx-pct ${kc(fr.chg)}">${sgn(fr.chg)}</span></span>`,   // 12/14 운영자: 선물 가격은 지수와 헷갈려 등락률만
       `선물 전일 정산가 대비 · 지수 아님 · 표시만${fr.at > 0 ? ` · ⏱ ${when(fr.at)}` : ""}`) : "";
     const row = (cells) => `<div class="cx-row cx-two">${cells.filter(Boolean).join("")}</div>`;
     const rows = regular.rows || [], n = rows.length;
@@ -1808,19 +1808,21 @@
         (!nhDay || exchangeDay >= nhDay);
       const brokerClose = nhClose && nhDay >= (daily?.[0] || "");
       const closePx = confirmed ? reg.px : brokerClose ? nhClose.regular_close : daily?.[4];
-      const day = confirmed ? exchangeDay : brokerClose ? nhDay : daily?.[0];
-      const closeSource = confirmed ? "시황 피드" : brokerClose ? "NH" : "일봉";
+      // 12/14: 오버나이트(주간거래) 체결의 '정규장 종가'는 직전 정규장(일봉 마지막 날) 값 — 체결 거래일(12/14)이 아니라 12/11 로 적는다
+      const day = confirmed ? exchangeDay : brokerClose ? (nhClose.sess === "post" ? nhDay : daily?.[0]) : daily?.[0];
       const live = quote && !regular.live && now - quoteAt < 15 * 60000 && usExtendedLive(quote, 0, now) &&
         ({pre: "PRE", post: "AFTER", day: "OVERNIGHT", overnight: "OVERNIGHT"})[quote.sess] === usExtendedBoard?.us?.market_session;
       const label = quote ? esc(usSess(quote)) + (live ? "" : " 마지막 체결") : "시간외";
-      const detail = quote ? [when(quoteAt) + " KST", quote.src || quote.source].filter(Boolean).map(esc).join(" · ") : "";
+      const detail = quote ? esc(when(quoteAt) + " KST") : "";   // 12/14 규칙 9: 시세 공급사 이름은 화면에 쓰지 않는다
       const matched = closePx > 0 && quoteBase > 0 && Math.abs(closePx - quoteBase) < 0.011 &&
         (confirmed || brokerClose || quote.regular_close > 0);
-      const side = !quote ? none(label, "시세 확인 중")
+      const af = regular.after;
+      const side = it.onLive ? (af?.px > 0 && af.base > 0 ? ext("애프터마켓 마지막 체결", af.px, af.at, af.base, "정규장 종가 대비") : none("애프터마켓", "체결 없음"))   // 12/14: 큰 줄이 오버나이트 현재가
+        : !quote ? none(label, "시세 확인 중")
         : matched ? ext(label, quote.px, 0, closePx, `종가 ${chFmt("us", closePx)} 대비 · ${detail}`)
         : cell("cx-ext", label, chFmt("us", quote.px), `${detail} · 비교 종가 확인 중`);
       return { cells: row([
-        closePx > 0 ? cell("cx-cls", "정규장 종가", chFmt("us", closePx), `${esc(day || "")} 미국 거래일 · ${closeSource}`)
+        closePx > 0 ? cell("cx-cls", "정규장 종가", chFmt("us", closePx), `${esc(day || "")} 미국 거래일`)
           : none("정규장 종가", "시세 확인 중"),
         side
       ]), notes: "" };
@@ -1835,6 +1837,7 @@
       const cu = CH_POINTS.has(regular.code) ? "kr_index" : cc;   // 12/7: 지수는 pt
       // 12/1 dev-20261201-1300: 오버나이트(거래소)·주간거래(증권사) 진행 중이면 오른쪽 칸에 먼저 — 정규장 종가 대비, 판정(채널·5일선)에는 안 씀
       const side = it.sharedPremarket ? ""
+        : it.onLive ? (af && af.px > 0 && af.base > 0 ? ext("애프터마켓 마지막 체결", af.px, af.at, af.base, "정규장 종가 대비") : "")   // 12/14: 큰 줄이 오버나이트라 오른쪽은 지난 애프터
         : on && on.px > 0 && (on.regular_close || on.base) > 0 ? ext(usSess(on), on.px, on.at, on.regular_close || on.base, `정규장 종가 대비${usVol(on)} · 표시만`)
         : af && af.px > 0 && af.base > 0 ? ext(af.live ? "애프터마켓" : "애프터마켓 마지막 체결", af.px, af.at, af.base, "정규장 종가 대비")
         : d && d.session && d.session !== "정규장" && d.px > 0 &&
@@ -1843,7 +1846,7 @@
         // 12/7 운영자 "미국 지수 실시간": 지수는 시간외 거래가 없어 대응 CME 선물 현재가를 표시만(판정엔 안 씀)
         : futCell(fr) || none("시간외", "거래 없음");
       // 11/28 운영자 "중복 표시 수정": 마감 뒤에는 정규장 종가·등락이 아래 큰 줄에 있으므로 왼쪽 칸은 등락 기준인 전일 정규장 종가
-      const pv = it.sharedPremarket || regular.live ? close : rows[n - 2], pvPx = it.base > 0 ? it.base : pv?.[4];
+      const pv = it.sharedPremarket || regular.live || it.onLive ? close : rows[n - 2], pvPx = it.base > 0 ? it.base : pv?.[4];
       return { cells: row([pvPx > 0 ? cell("cx-cls", "전일 정규장 종가", chFmt(cu, pvPx), esc(it.base_day || (!it.sharedPremarket ? pv?.[0] : "") || "")) : "", side]), notes: "" };
     }
     const prev = regular.live ? null : rows[n - 2];
@@ -2092,6 +2095,19 @@
     if (cc === "us" && display?.live && display.session === "프리마켓" &&
         !usPremarketLive(display.checked_at || display.source_at, Date.now())) {
       return {...regular, live: false, stale: true};
+    }
+    // 12/14 운영자 "추세 흐름이 12/11 종가로 멈춰 있다 — 시간외도 실시간으로": 다음 거래일 오버나이트·프리(증권사 주간거래 포함)
+    // 체결이 살아 있으면 카드 큰 줄도 그 세션 현재가·정규장 종가 대비 등락으로 바꾼다. 채널·5일선 판정·시그널은 그대로(표시만).
+    const on = regular.overnight;
+    if (cc === "us" && !CH_POINTS.has(regular.code) && !/=F$/.test(regular.code || "") && on?.live && !on.stale &&
+        on.px > 0 && (on.regular_close || on.base) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(on.trade_date || "") &&
+        Date.now() - on.at < 20 * 60000 && !(display?.live && display.session === "정규장")) {
+      const md = on.trade_date.slice(5).replace("-", "/");
+      if (md > (regular.day || "") || (String(regular.day || "").startsWith("12") && md.startsWith("01"))) {
+        const base = on.regular_close || on.base;
+        return {...regular, day: md, session: on.session_label || "시간외", px: on.px, chg: Math.round((on.px / base - 1) * 10000) / 100,
+          change: on.px - base, base, base_day: regular.day, change_basis: "정규장 종가", source_at: on.at, live: true, stale: false, onLive: true};
+      }
     }
     const extDone = (cc === "kr" || cc === "us") && regular.display && !/=F$/.test(regular.code || "") &&
       (!regular.display.live || (cc === "us" && regular.display.session === "애프터마켓"));   // 미국 애프터마켓은 진행 중이어도 보조 칸

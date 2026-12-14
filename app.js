@@ -988,6 +988,27 @@ setInterval(loadHeadline, 60000);   // 11/19 운영자: 주요 이슈도 1분마
 setInterval(loadChecks, 60000);   // 체크포인트: 시각이 지나면 1분 안에 내림   // 블로그 분석 글 피드는 2026-10-28 운영자 결정으로 뺌
 setInterval(loadTicks, 30000);
 
+/* ── PC 상단 섹션 탭: 지금 보고 있는 칸 표시(2026-12-14 운영자 "상단 메뉴 UX") ── */
+(() => {
+  const links = [...document.querySelectorAll(".nav .nav-links a[href^='#']")];
+  if (!links.length) return;
+  let raf = 0;
+  const pick = () => {
+    raf = 0;
+    const head = (document.querySelector(".nav")?.getBoundingClientRect().bottom || 0) + 12;
+    let cur = null, best = -Infinity;
+    for (const a of links) {
+      const el = document.getElementById(a.getAttribute("href").slice(1));
+      const t = el && !el.hidden ? el.getBoundingClientRect().top : Infinity;
+      if (t <= head && t > best) { best = t; cur = a; }                // 화면 위쪽을 지난 칸 중 가장 아래 것
+    }
+    links.forEach((a) => a === cur ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(pick); }, { passive: true });
+  addEventListener("resize", () => { if (!raf) raf = requestAnimationFrame(pick); });
+  pick();
+})();
+
 /* ── 모바일 하단 메뉴: 지금 보고 있는 칸 표시(2026-11-21 UX) ── */
 (() => {
   const nav = document.getElementById("bnav"); if (!nav) return;
