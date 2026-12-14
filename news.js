@@ -1915,12 +1915,30 @@
   // 카드 현재가·등락·5일선 판정은 11/28 규칙대로 정규장 종가 — 차트 봉과 시간외 가격표만 바꾼다. 지수·CME 선물은 제외.
   function chExtChart(src, regular, cc) {
     if (cc !== "us" || CH_POINTS.has(regular.code) || /=F$/.test(regular.code || "")) return src;
-    if (src.rows !== regular.rows) return src;                  // 이미 확장 봉(진행 중 세션) 또는 실시간 덮어쓰기
+    if (src.rows !== regular.rows) return chOnBar(src, regular);   // 이미 확장 봉(진행 중 세션) 또는 실시간 덮어쓰기
     const ext = regular.ext_chart || regular.display;
-    if (!(ext?.rows?.length >= 6)) return src;
+    if (!(ext?.rows?.length >= 6)) return chOnBar(src, regular);
     const reg = (ext.reg_closes || []).slice(), last = regular.rows?.at(-1);
     if (last && last[4] > 0 && !reg.some((x) => x[0] === last[0])) reg.push([last[0], last[4]]);
-    return {...src, rows: ext.rows, reg_closes: reg, maLastReg: true, extPx: ext.px > 0 ? ext.px : null};
+    return chOnBar({...src, rows: ext.rows, reg_closes: reg, maLastReg: true, extPx: ext.px > 0 ? ext.px : null}, regular);
+  }
+  // 12/14 운영자 "추세 흐름이 12/11 종가로 멈춰 있다 — 차트 안에 시간외 흐름을": 다음 미국 거래일의 오버나이트·프리 체결로
+  // 진행 중 봉을 차트 끝에 붙인다(서버 chan.on_bar 가 관측 체결로 모은 시·고·저·종). 같은 거래일 봉이 이미 있으면(프리 1분봉 봉)
+  // 오버나이트 시가·고가·저가를 합친다. 표시용 — 카드 현재가·판정·시그널은 그대로.
+  function chOnBar(src, regular) {
+    const on = regular.overnight, v = on?.ohlc;
+    if (!Array.isArray(v) || v.length !== 4 || !v.every((x) => x > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(on.trade_date || "")) return src;
+    const rows = src.rows || [], last = rows.at(-1);
+    if (!last) return src;
+    const md = on.trade_date.slice(5).replace("-", "/");
+    if (last[0] === md) {
+      const merged = [md, v[0], Math.max(last[2], v[1]), Math.min(last[3], v[2]), last[4]];
+      return {...src, rows: [...rows.slice(0, -1), merged], onBar: on};
+    }
+    if (!(md > last[0] || (last[0].startsWith("12") && md.startsWith("01")))) return src;
+    return {...src, rows: [...rows, [md, ...v]], maLastReg: false, onBar: on,
+      up_now: Number.isFinite(src.up_now) && Number.isFinite(src.su) ? src.up_now + src.su : src.up_now,
+      lo_now: Number.isFinite(src.lo_now) && Number.isFinite(src.sl) ? src.lo_now + src.sl : src.lo_now};
   }
 
   function chChart(it, cc, horizontal, review = {}) {
@@ -1988,7 +2006,11 @@
     }
     const cw = Math.max(2, st * 0.6);
     rows.forEach((r, i) => { const [, o, h, l, c] = r, col = c >= o ? "var(--market-up)" : "var(--market-down)";
-      s += `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}"/><rect x="${X(i) - cw / 2}" y="${Y(Math.max(o, c))}" width="${cw}" height="${Math.max(1, Math.abs(Y(o) - Y(c)))}" fill="${col}" rx="1"${i === n - 1 && it.live ? ' class="ch-live"' : ""}/>`; });
+      s += `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}"/><rect x="${X(i) - cw / 2}" y="${Y(Math.max(o, c))}" width="${cw}" height="${Math.max(1, Math.abs(Y(o) - Y(c)))}" fill="${col}" rx="1"${i === n - 1 && (it.live || it.onBar) ? ' class="ch-live"' : ""}/>`; });
+    if (it.onBar && rows[n - 1]) {                   // 12/14: 오버나이트·프리 진행 봉 표시(세션 이름 · 마지막 체결 시각)
+      const lb = `${it.onBar.session_label || "시간외"} ${hm(it.onBar.at)}`;
+      s += `<text x="${X(n - 1) - 6}" y="${Math.max(M.t + 9, Y(rows[n - 1][2]) - 5)}" class="ch-ax" text-anchor="end">${esc(lb)}</text>`;
+    }
     const cl5 = allCloses, ma = rows.map((_, i) => {
       const end = offset + i + 1;
       return end >= 5 ? cl5.slice(end - 5, end).reduce((a, b) => a + b, 0) / 5 : null;

@@ -21,7 +21,7 @@ from us_session import now_state, trade_date
 TOOLS = Path(__file__).resolve().parent
 CACHE = TOOLS / "ext_board_cache.json"
 STATE = TOOLS / "ext_board_state.json"
-HIST = TOOLS / "ext_hist.json"                                     # 12/14 시간외 차트용 분 단위 기록(저장소 밖, 정규장 종가가 바뀌면 새로 시작)
+HIST = TOOLS / "ext_hist.json"                                     # 12/14 시간외 분 단위 기록(저장소 밖) — 추세 흐름 진행 봉(chan.on_bar)의 시작값으로 씀
 SEED = TOOLS.parent / "data" / "ext_hist_seed.json"               # 처음 켤 때 한 번 채우는 값(12/12 애프터~12/14 오버나이트, live 기록에서 뽑음)
 HIST_MAX = 1500                                                    # 종목당 저장 점(1분 간격 약 25시간)
 HIST_OUT = 240                                                     # news.json 에 싣는 점(최근 60분은 1분 그대로, 그 앞은 고르게 솎음)
@@ -178,8 +178,7 @@ def build(spot: list[dict] | None = None) -> dict:
         HIST.write_text(json.dumps(hist, separators=(",", ":")), encoding="utf-8")
     except Exception:  # noqa: BLE001  — 차트 기록이 실패해도 시세판은 그대로
         pass
-    data = {"at": int(now * 1000), "sess": sess, "live": bool(live), "rows": rows, "items": items_of(state), "us": now_state(now),
-            "hist": hist_out(hist, {r["sym"] for r in rows})}
+    data = {"at": int(now * 1000), "sess": sess, "live": bool(live), "rows": rows, "items": items_of(state), "us": now_state(now)}
     CACHE.write_text(json.dumps({"at": now, "data": data}, ensure_ascii=False), encoding="utf-8")
     return data
 

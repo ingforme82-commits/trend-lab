@@ -1008,6 +1008,34 @@ def ext_overnight(code: str, now: datetime, cache: dict | None = None) -> dict |
     return {**{k: r.get(k) for k in OVERNIGHT_KEYS if k in r}, "reference_only": True}
 
 
+ON_BARS = Path(__file__).resolve().parent / "chan_on_bars.json"   # 12/14 오버나이트·프리 진행 봉(저장소 밖)
+
+
+def on_bar(code: str, on: dict, path: Path | None = None, hist_path: Path | None = None) -> dict:
+    """12/14 운영자 "추세 흐름이 12/11 종가로 멈춰 있다 — 차트 안에 시간외 흐름을": 그 미국 거래일(trade_date)의
+    오버나이트·프리 체결을 관측할 때마다 시·고·저·종으로 모은다. 새 거래일이면 ext_hist(1분 기록)에서 같은 거래일 점으로 시작한다.
+    표시용 — 채널·5일선 판정·signals 에 쓰지 않는다. 관측한 체결만 쓰므로 관측 사이의 고가·저가는 빠질 수 있다."""
+    px, at, td = on.get("px"), on.get("at"), on.get("trade_date")
+    if not (isinstance(px, (int, float)) and px > 0 and isinstance(at, (int, float)) and isinstance(td, str) and len(td) == 10):
+        return on
+    path = path or ON_BARS
+    store = _load(path)
+    e = store.get(code) or {}
+    if e.get("trade_date") != td:
+        e = {"trade_date": td, "o": px, "h": px, "l": px, "c": px, "first_at": at, "at": at}
+        hp = hist_path or Path(__file__).resolve().parent / "ext_hist.json"
+        pts = [p for p in (_load(hp).get(code) or {}).get("pts") or []
+               if isinstance(p, list) and len(p) >= 2 and p[1] and p[0] <= at and
+               datetime.fromtimestamp(p[0] / 1000 + 4 * 3600, NY_TZ).date().isoformat() == td]
+        if pts:
+            e.update(o=pts[0][1], h=max(max(p[1] for p in pts), px), l=min(min(p[1] for p in pts), px), first_at=pts[0][0])
+    elif at >= e.get("at", 0):
+        e.update(h=max(e["h"], px), l=min(e["l"], px), c=px, at=at)
+    store[code] = e
+    _save(path, store)
+    return {**on, "ohlc": [e["o"], e["h"], e["l"], e["c"]], "ohlc_from": e["first_at"]}
+
+
 OVERNIGHT_EXTRA_TTL = 55
 # 12/4: 프리마켓(18:00 KST~)에도 NH 체결을 바로 붙인다. 야후 1분봉 프리마켓은 거래가 쌓이기 전까지 비어
 #   카드가 전날 '애프터마켓 마지막 체결'에 멈춰 있었다. 애프터마켓도 NH 값이 있으면 같은 칸에 쓴다. 필드 이름(overnight)은 화면 호환용.
@@ -1341,7 +1369,7 @@ def build(now: datetime | None = None) -> dict:
             item["chg"] = round((rows[-1][4] / rows[-2][4] - 1) * 100, 2)
         on = ext_overnight(code, now, ext_cache) or (ext_overnight(code, now, on_extra) if on_extra else None)
         if on:
-            item["overnight"] = on
+            item["overnight"] = on_bar(code, on)
         return item
     for g in c["groups"]:
         items = []
@@ -1516,6 +1544,10 @@ def build(now: datetime | None = None) -> dict:
                 if g["cc"] == "us" and not code.endswith("=F"):
                     on = ext_overnight(code, now, ext_cache) or (ext_overnight(code, now, on_extra) if on_extra else None)
                     if on:
+                        try:
+                            on = on_bar(code, on)
+                        except Exception:  # noqa: BLE001 — 진행 봉 기록이 실패해도 시세 칸은 그대로
+                            pass
                         it["overnight"] = on
             items.append(it)
             key = f"{code}"
