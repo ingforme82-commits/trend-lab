@@ -22577,6 +22577,54 @@ window.TRL_UI = {
 "vi": "Giao dịch hàng tuần SOXL (Công ty chứng khoán) Lần cuối",
 "id": "Perdagangan Mingguan SOXL (Perusahaan Sekuritas) Terakhir",
 "ar": "التداول الأسبوعي SOXL (شركة الأوراق المالية) آخر"
+},
+"코스닥 {0}": {
+"_mt": 1,
+"en": "KOSDAQ {0}",
+"ja": "コスダック {0}",
+"zh-hans": "科斯达克 {0}",
+"zh-hant": "科斯達克 {0}",
+"fr": "KOSDAQ {0}",
+"de": "KOSDAQ {0}",
+"vi": "KOSDAQ {0}",
+"id": "KOSDAQ {0}",
+"ar": "كوسداك {0}"
+},
+"거래소 공시": {
+"_mt": 1,
+"en": "Exchange announcement",
+"ja": "取引所開示",
+"zh-hans": "交易所公告",
+"zh-hant": "交易所公告",
+"fr": "Annonce d'échange",
+"de": "Börsenankündigung",
+"vi": "Thông báo trao đổi",
+"id": "Pengumuman pertukaran",
+"ar": "اعلان تبادل"
+},
+"속보 한국투자 ACE 중국과창판STAR{0}증권상장지수투자신탁(주식) ETF 괴리율 초과 발생": {
+"_mt": 1,
+"en": "Breaking News Korea Investment ACE China and Changpan STAR{0} Exchange Index Investment Trust (Stocks) ETF Disparity Rate Exceeded",
+"ja": "速報韓国投資ACE中国課創版STAR {0}証券上場指数投資信託（株）ETF乖離率超過発生",
+"zh-hans": "突发新闻 韩国投资ACE中国与长盘STAR{0}交易所指数投资信托（股票）ETF差距率超标",
+"zh-hant": "突發新聞 韓國投資ACE中國與長盤STAR{0}交易所指數投資信託（股票）ETF差距率超標",
+"fr": "Dernières nouvelles Korea Investment ACE China et Changpan STAR{0} Exchange Index Investment Trust (Actions) Taux de disparité des ETF dépassé",
+"de": "Aktuelle Nachrichten Korea Investment ACE China und Changpan STAR{0} Exchange Index Investment Trust (Stocks) ETF-Disparitätsrate überschritten",
+"vi": "Tin nóng Đầu tư Hàn Quốc ACE Trung Quốc và Changpan STAR{0} Chỉ số trao đổi Ủy thác đầu tư (Cổ phiếu) ETF Tỷ lệ chênh lệch đã vượt quá",
+"id": "Berita Terkini Korea Investment ACE China dan Changpan STAR{0} Exchange Index Investment Trust (Saham) Tingkat Disparitas ETF Melebihi",
+"ar": "الأخبار العاجلة كوريا للاستثمار ACE الصين وChangpan STAR{0} صندوق استثمار مؤشر البورصة (الأسهم) تجاوز معدل التباين في صناديق الاستثمار المتداولة"
+},
+"📐 장중 {0}일선 상향 관측 — S&P{1} 선물 ${2}가 {3}일선 ${4} 위로 (어제 ${5}는 {6}일선 아래) · 채널 상단선 ${7}까지 +{8}%": {
+"_mt": 1,
+"en": "📐 Intraday upward observation of the {0} line — S&P{1} futures ${2} is above the {3} line ${4} (yesterday ${5} was below the {6} line) · +{8}% to the upper channel line ${7}",
+"ja": "📐章中{0}一線上向き観測 — S&P{1}プレゼント${2}が{3}一線${4}上（昨日${5}は{6}一線下）・チャンネル上段線${7}まで+{8}%",
+"zh-hans": "📐 日内向上观察 {0} 线 — S&P{1} 期货 ${2} 位于 {3} 线 ${4} 上方（昨天 ${5} 位于 {6} 线下方） · +{8}% 至上方通道线 ${7}",
+"zh-hant": "📐 日內向上觀察 {0} 線 — S&P{1} 期貨 ${2} 位於 {3} 線 ${4} 上方（昨天 ${5} 位於 {6} 線下方） · +{8}% 至上方通道線 ${7}",
+"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — S&P{1} futures ${2} est au-dessus de la ligne {3} ${4} (hier ${5} était en dessous de la ligne {6}) · +{8}% par rapport à la ligne du canal supérieur ${7}",
+"de": "📐 Intraday-Aufwärtsbeobachtung der {0}-Linie – S&P{1}-Futures ${2} liegt über der {3}-Linie ${4} (gestern lag ${5} unter der {6}-Linie) · +{8}% zur oberen Kanallinie ${7}",
+"vi": "📐 Quan sát hướng lên trong ngày của đường {0} — S&P{1} tương lai ${2} nằm trên đường {3} ${4} (ngày hôm qua ${5} nằm dưới đường {6}) · +{8}% đối với đường kênh trên ${7}",
+"id": "📐 Pengamatan ke atas harian pada garis {0} — S&P{1} berjangka ${2} berada di atas garis {3} ${4} (kemarin ${5} berada di bawah garis {6}) · +{8}% ke garis saluran atas ${7}",
+"ar": "📐 المراقبة الصعودية خلال اليوم للخط {0} — العقود الآجلة لـ S&P{1} ${2} أعلى الخط {3} ${4} (كانت ${5} بالأمس أقل من الخط {6}) · +{8}% إلى خط القناة العلوي ${7}"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

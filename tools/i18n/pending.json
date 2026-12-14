@@ -18,20 +18,24 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
-"속보 iM증권 \"유가 급락, 달러 강세 제동 걸 변수…환율 {0}~{1}원 전망\"": {
-"de": "Eilmeldung iM Securities „Sinkende Ölpreise, Variablen, die die Stärke des Dollars bremsen werden … Wechselkurs voraussichtlich {0}~{1} Won“",
-"en": "Breaking News iM Securities \"Plummeting oil prices, variables that will put the brakes on the dollar's strength... Exchange rate expected to be {0}~{1} won\"",
-"fr": "Dernières nouvelles iM Securities \"La chute des prix du pétrole, des variables qui freineront la force du dollar... Le taux de change devrait être de {0}~{1} won\"",
-"vi": "Tin nóng iM Securities \"Giá dầu lao dốc, các biến số sẽ kìm hãm sức mạnh của đồng đô la... Tỷ giá hối đoái dự kiến là {0}~{1} won\"",
-"zh-hans": "突发新闻 iM Securities“油价暴跌，美元走强的变数...汇率预计为{0}~{1}韩元”",
-"zh-hant": "突發新聞 iM Securities“油價暴跌，美元走強的變數...匯率預計為{0}~{1}韓元”"
+"매파적 {0}월 FOMC 이후 반락한 유가, 연준 좀 더 신중해야 할 것": {
+"de": "Die Ölpreise fielen nach der restriktiven {0} FOMC-Sitzung im September, daher muss die Fed vorsichtiger sein",
+"en": "Oil prices fell after the hawkish {0} September FOMC meeting, so the Fed needs to be more cautious",
+"fr": "Les prix du pétrole ont chuté après la réunion belliciste {0} du FOMC de septembre, la Fed doit donc être plus prudente",
+"id": "Harga minyak turun setelah pertemuan FOMC bulan September {0} yang hawkish, sehingga Fed perlu lebih berhati-hati",
+"ja": "梅波的{0}月FOMC以後歓迎した原油価格、延唱 もう少し慎重にすべきこと",
+"vi": "Giá dầu giảm sau cuộc họp FOMC tháng 9 diều hâu {0}, do đó Fed cần thận trọng hơn",
+"zh-hans": "鹰派{0}9月FOMC会议后油价下跌，美联储需更加谨慎",
+"zh-hant": "鷹派{0}9月FOMC會議後油價下跌，美聯儲需更加謹慎"
 },
-"이투데이": {
-"de": "Heute",
-"en": "Etoday",
-"fr": "Etaujourd'hui",
-"vi": "Etoday",
-"zh-hans": "今天",
-"zh-hant": "今天"
+"코스피 {0} ({1}%) · 코스닥 {2} ({3}%) · 삼성전자 {4}% · SK하이닉스 {5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 주간거래(증권사) 마지막 체결 ${10} (+{11}% · {12}) · KORU 주간거래(증권사) 마지막 체결 ${13} (+{14}% · {15}) · WTI ${16} ({17}%) · 브렌트 ${18} (+{19}%) · 속보 한국투자 ACE 중국과창판STAR{20}증권상장지수투자신탁(주식) ETF 괴리율 초과 발생 · 거래소 공시": {
+"ar": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · التداول الأسبوعي SOXL (شركة الأوراق المالية) آخر معاملة ${10} (+{11}% · {12}) · التداول الأسبوعي KORU (شركة الأوراق المالية) آخر معاملة ${13} (+{14}% · {15}) · خام غرب تكساس الوسيط ${16} ({17}%) · برنت ${18} (+{19}%) · الأخبار العاجلة شركة الاستثمار الكوري ACE في الصين وChangpan STAR{20} صندوق استثمار مؤشر البورصة (الأسهم) تجاوزت نسبة التباين في صناديق الاستثمار المتداولة · إعلان البورصة",
+"de": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Regelmäßiger Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL wöchentlicher Handel (Wertpapierunternehmen) letzte Transaktion ${10} (+{11}% · {12}) · KORU wöchentlicher Handel (Wertpapierunternehmen) letzte Transaktion {13} $ (+{14} % · {15}) · WTI $ {16} ({17} %) · Brent $ {18} (+{19} %) · Aktuelle Nachrichten Korean Investment ACE China und Changpan STAR{20} Exchange Index Investment Trust (Aktie) ETF-Disparitätsverhältnis überschritten · Börsenmitteilung",
+"en": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL weekly trading (securities company) last transaction ${10} (+{11}% · {12}) · KORU weekly trading (securities company) last transaction ${13} (+{14}% · {15}) · WTI ${16} ({17}%) · Brent ${18} (+{19}%) · Breaking News Korean Investment ACE China and Changpan STAR{20} Exchange Index Investment Trust (Stock) ETF Disparity Ratio Exceeded · Exchange Announcement",
+"fr": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · Négociation hebdomadaire SOXL (société de valeurs mobilières) dernière transaction ${10} (+{11}% · {12}) · Négociation hebdomadaire KORU (société de valeurs mobilières) dernière transaction ${13} (+{14}% · {15}) · WTI ${16} ({17}%) · Brent ${18} (+{19}%) · Dernières nouvelles Investissement coréen ACE China et Changpan STAR{20} Exchange Index Investment Trust (Stock) ETF Ratio de disparité dépassé · Annonce d'échange",
+"id": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · Perdagangan mingguan SOXL (perusahaan sekuritas) transaksi terakhir ${10} (+{11}% · {12}) · Perdagangan mingguan KORU (perusahaan sekuritas) transaksi terakhir ${13} (+{14}% · {15}) · WTI ${16} ({17}%) · Brent ${18} (+{19}%) · Berita Terkini Investasi Korea ACE China dan Changpan STAR{20} Exchange Index Investment Trust (Saham) Rasio Disparitas ETF Terlampaui · Pengumuman Bursa",
+"vi": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Đóng giao dịch thường xuyên tại Hoa Kỳ S&P{6} +{7}% · NASDAQ{8} +{9}% · Giao dịch cuối cùng của SOXL (công ty chứng khoán) ${10} (+{11}% · {12}) · Giao dịch cuối cùng của KORU (công ty chứng khoán) ${13} (+{14}% · {15}) · WTI ${16} ({17}%) · Brent ${18} (+{19}%) · Tin nóng Đầu tư Hàn Quốc ACE Trung Quốc và Changpan STAR{20} Tỷ lệ chênh lệch ETF của Quỹ đầu tư chứng khoán Exchange Index đã vượt quá · Thông báo trao đổi",
+"zh-hans": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星电子 {4}% · SK Hynix {5}% · 美国常规交易收盘 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 每周交易 (证券公司) 最后一笔交易 ${10} (+{11}% · {12}) · KORU 每周交易 (证券公司) 最后一笔交易${13} (+{14}% · {15}) · WTI ${16} ({17}%) · 布伦特原油 ${18} (+{19}%) · 突发新闻 韩国投资 ACE 中国和长盘 STAR{20} 交易所指数投资信托（股票）ETF 差异率超出 · 交易所公告",
+"zh-hant": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星電子 {4}% · SK Hynix {5}% · 美國常規交易收盤 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 每週交易 (證券公司) 最後一筆交易 ${10} (+{11}% · {12}) · KORU 每週交易 (證券公司) 最後一筆交易${13} (+{14}% · {15}) · WTI ${16} ({17}%) · 布倫特原油 ${18} (+{19}%) · 突發新聞 韓國投資 ACE 中國和長盤 STAR{20} 交易所指數投資信託（股票）ETF 差異率超出 · 交易所公告"
 }
 }
