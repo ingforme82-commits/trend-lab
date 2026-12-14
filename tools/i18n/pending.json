@@ -17,5 +17,25 @@
 },
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
+},
+"관심 종목 NXT 거래대금 {0}조": {
+"ja": "関心種目NXT取引代金{0}組"
+},
+"속보 반도체머니로 버틴 단기채 시장...'차환대란' 먹구름": {
+"ar": "عاجل سوق السندات قصيرة الأجل مدعومة بأموال أشباه الموصلات.. غيوم داكنة فوق \"أزمة إعادة التمويل\"",
+"en": "Breaking News Short-term bond market supported by semiconductor money... Dark clouds over 'refinancing crisis'",
+"id": "Breaking News Pasar obligasi jangka pendek didukung oleh uang semikonduktor... Awan gelap atas 'krisis refinancing'",
+"ja": "速報半導体マネーでバーティン短期債市場..."
+},
+"체결 없음": {
+"ar": "لا الربط",
+"en": "No fastening",
+"id": "Tidak ada pengikat",
+"ja": "締結なし"
+},
+"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (+{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (-{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} -{13}% · 속보 반도체머니로 버틴 단기채 시장...'차환대란' 먹구름 · 이데일리": {
+"ar": "سعر إغلاق KOSPI {0} (+{1}%) · العناصر محل الاهتمام مبلغ تداول NXT {2} تريليون · السوق الحرة SOXL ${3} (+{4}% · {5} الاستعلام عن الوقت الكوري) · السوق الحرة KORU ${6} (-{7}% · {8} الاستعلام عن الوقت الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} -{11}% · ناسداك{12} -{13}% · الأخبار العاجلة البقاء على قيد الحياة بأموال أشباه الموصلات سوق السندات قصيرة الأجل... \"أزمة إعادة التمويل\" غيوم داكنة",
+"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (+{4}% · {5} Korean time inquiry) · KORU free market ${6} (-{7}% · {8} Korean time inquiry) · {9} Refer to time index S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking news Surviving with semiconductor money Short-term bond market...'refinancing crisis' dark clouds Edaily",
+"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (+{4}% · {5} penyelidikan waktu Korea) · Pasar bebas KORU ${6} (-{7}% · {8} penyelidikan waktu Korea) · {9} Lihat indeks waktu S&P{10} -{11}% · Nasdaq{12} -{13}% · Berita terkini Bertahan dengan uang semikonduktor Pasar obligasi jangka pendek... awan gelap 'krisis pembiayaan kembali' Edaily"
 }
 }
