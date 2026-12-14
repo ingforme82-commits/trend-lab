@@ -29,7 +29,9 @@ WEEKS_KEEP = 72            # 화면 52주 + 20주선 계산용 20주
 REFRESH_SEC = 3 * 3600
 MAX_FETCH = 12
 UA = {"User-Agent": "Mozilla/5.0"}
-YAHOO_ALIAS = {"KOSPI": "^KS11", "KOSDAQ": "^KQ11"}
+YAHOO_ALIAS = {"KOSPI": "^KS11", "KOSDAQ": "^KQ11", "TAIEX": "^TWII", "998405.T": "^TOPX"}
+# 12/14 운영자 '대만·일본 주봉 안 맞음': 아시아 대표 지수 카드(asia-quotes)는 channels.json 밖이라 주봉이 없었다 → 함께 받는다
+EXTRA = [("jp", "^N225"), ("tw", "TAIEX"), ("jp", "998405.T")]
 SKIP = {"YM=F"}
 
 
@@ -189,8 +191,9 @@ def payload(out: dict) -> dict:
 def config_targets(path: Path | None = None) -> dict:
     """data/channels.json(화면의 추세 판단 종목) → build()가 받는 chan 모양. GitHub Actions 처럼 시세 키가 없는 곳에서 쓴다."""
     cfg = json.loads((path or Path(__file__).resolve().parents[1] / "data" / "channels.json").read_text(encoding="utf-8"))
-    return {"groups": [{"cc": g.get("cc") or "", "items": [{"code": (i[0] if isinstance(i, list) else i.get("code")), "day": ""} for i in g.get("items") or []]}
-                       for g in cfg.get("groups") or []]}
+    groups = [{"cc": g.get("cc") or "", "items": [{"code": (i[0] if isinstance(i, list) else i.get("code")), "day": ""} for i in g.get("items") or []]}
+              for g in cfg.get("groups") or []]
+    return {"groups": groups + [{"cc": cc, "items": [{"code": code, "day": ""}]} for cc, code in EXTRA]}
 
 
 def fetch_public(cc: str, code: str, now: datetime) -> list[list]:

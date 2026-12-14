@@ -23235,6 +23235,17 @@ window.TRL_UI = {
 "vi": "TIN MỚI NHẤT Fed's Wash có thể không còn tránh được vấn đề nấu ăn",
 "id": "BREAKING NEWS Tindakan Fed Mungkin Tidak Lagi Menghindari Urusan Masak",
 "ar": "الأخبار العاجلة قد لا يتجنب بنك الاحتياطي الفيدرالي قضية الطهي بعد الآن"
+},
+"일봉으로 만든 주봉(최근 {0}주)": {
+"en": "Weekly built from daily candles (last {0} weeks)",
+"ja": "日足から作った週足(直近{0}週)",
+"zh-hans": "由日线合成的周线(最近{0}周)",
+"zh-hant": "由日線合成的週線(最近{0}週)",
+"fr": "Hebdo construit à partir du journalier ({0} dernières semaines)",
+"de": "Aus Tageskerzen gebildete Wochenkerzen (letzte {0} Wochen)",
+"vi": "Nến tuần tạo từ nến ngày ({0} tuần gần nhất)",
+"id": "Mingguan dari lilin harian ({0} minggu terakhir)",
+"ar": "شموع أسبوعية من الشموع اليومية (آخر {0} أسابيع)"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

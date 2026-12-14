@@ -1467,14 +1467,28 @@
     return chIso(d);
   }
   function chWkRows(it, nowMs = Date.now()) {                   // → {rows, cur(이번 주 진행 중), wait(새 주 봉 준비 중)} | null
-    const src = chWkState.data?.items?.[it.code]?.rows;
-    if (!Array.isArray(src) || !src.length) return null;
+    // 12/14 운영자: 주봉 자료가 없는 종목(아시아 지수 등)도 '준비 중·일봉' 대신 그 일봉으로 주봉을 만들어 보여 준다(synthetic)
+    const daily = it.display?.rows || it.rows || it.trend?.rows || [];
+    let src = chWkState.data?.items?.[it.code]?.rows, synthetic = false;
+    if (!Array.isArray(src) || !src.length) {
+      if (!chWkState.data && !chWkState.failed) return null;        // 주봉 파일을 받는 중이면 기다린다
+      const wk = new Map();
+      for (const d of daily) {
+        const k = chMonday(d[0], nowMs);
+        if (!k || !(d[2] > 0 && d[3] > 0)) continue;
+        const r = wk.get(k);
+        wk.set(k, r ? [k, r[1], Math.max(r[2], d[2]), Math.min(r[3], d[3]), d[4]] : [k, d[1], d[2], d[3], d[4]]);
+      }
+      src = [...wk.values()].sort((a, b) => a[0].localeCompare(b[0]));
+      synthetic = true;
+      if (src.length < 2) return null;
+    }
     const rows = src.map((r) => r.slice());
     // 12/14 운영자 '주봉 저가는 일봉 저가보다 같거나 낮아야': 일봉 차트에 그린 봉(미국은 시간외 포함·한국은 NXT 포함)이 있는 주는
     //   주봉 고가·저가를 그 주 일봉 최고·최저까지 넓힌다(시가·종가는 주봉 그대로).
     //   주봉 자료에 아직 없는 이번 주(미국 월요일 개장 전 등)는 그 주 일봉으로 봉을 만든다(시가 = 첫 일봉 시가, 종가 = 마지막 일봉 종가).
     const byWk = new Map(rows.map((r) => [r[0], r]));
-    for (const d of (it.display?.rows || it.rows || [])) {
+    for (const d of daily) {
       const k = chMonday(d[0], nowMs);
       if (!k || !(d[2] > 0 && d[3] > 0)) continue;
       let r = byWk.get(k);
@@ -1487,7 +1501,7 @@
     const regularPx = it.px > 0 && (!it.session || it.session === "정규장") && !it.stale;
     if (wk && wk === last[0] && regularPx) { last[2] = Math.max(last[2], it.px); last[3] = Math.min(last[3], it.px); last[4] = it.px; }
     const cur = last[0] === todayWk && kDow >= 1 && kDow <= 5;
-    return {rows, cur, wait: !!(wk && wk > last[0])};
+    return {rows, cur, wait: !!(wk && wk > rows[rows.length - 1][0]), synthetic};
   }
   function chWkChart(it, cc, w) {
     const all = w.rows, closes = all.map((r) => r[4]);
@@ -1531,7 +1545,7 @@
     const ma = (v, k, c) => v == null ? `<i class="${c}"></i><span>${k}</span> <span>자료 부족</span>` : `<i class="${c}"></i><span>${k}</span> <b class="${c}">${chFmt(cc, v)}</b> <span>${px >= v ? "위" : "아래"}</span>`;
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 정규장 주봉·5주선·20주선">${s}</svg>`
       + `<p class="ch-leg ch-wk-leg"><i class="lwpx ${pxDir}"></i><span>현재가</span> <b class="lwpx ${pxDir}">${chFmt(cc, px)}</b>${ma(v5, "5주선", "lm5")}${ma(v20, "20주선", "lm20")}</p>`
-      + `<p class="ch-leg"><span>정규장 주봉</span>${w.cur ? " · <span>이번 주 봉 진행 중</span>" : ""}${w.wait ? " · <span>이번 주 봉 준비 중</span>" : ""}${at ? ` · <span>${hm(at)} KST 받음</span>` : ""} · <span>추세 판정은 일봉 기준</span></p>`;
+      + `<p class="ch-leg"><span>${w.synthetic ? "일봉으로 만든 주봉(최근 " + w.rows.length + "주)" : "정규장 주봉"}</span>${w.cur ? " · <span>이번 주 봉 진행 중</span>" : ""}${w.wait ? " · <span>이번 주 봉 준비 중</span>" : ""}${at ? ` · <span>${hm(at)} KST 받음</span>` : ""} · <span>추세 판정은 일봉 기준</span></p>`;
   }
   // 카드의 그래프 칸: 주봉을 골랐으면 주봉(자료가 없으면 안내 + 일봉), 아니면 일봉 그대로
   function chTfBox(it, cc, daily) {

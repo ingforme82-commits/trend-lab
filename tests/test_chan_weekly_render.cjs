@@ -43,7 +43,7 @@ assert.ok(html.includes("주봉 불러오는 중"), "받는 중 안내 + 일봉"
 assert.equal(fetched, 2, "두 곳(사이트 data/·live 브랜치)");
 // 받기 실패면 '불러오는 중'에 멈추지 않음
 context.wk.loading = false; context.wk.failed = true; context.wk.failAt = NOW; context.render();
-assert.ok(elements.get("#chanBoard").innerHTML.includes("주봉 자료 준비 중"), "실패 안내");
+assert.ok(elements.get("#chanBoard").innerHTML.includes("일봉으로 만든 주봉"), "주봉 파일이 없으면 일봉으로 만든 주봉(12/14)");
 context.wk.failed = false;
 
 context.wk.data = {basis: "정규장", items: {"005930": {rows: weeks, at: NOW}}}; context.wk.loading = false;
