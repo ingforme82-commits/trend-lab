@@ -32,7 +32,7 @@ vm.runInContext(source.slice(start, end) + "\nglobalThis.render = drawChanRaw; g
 
 context.render();
 let html = elements.get("#chanBoard").innerHTML;
-assert.ok(html.includes('data-tfall="w"') && html.includes('data-tf="w" data-code="005930"'), "전환 버튼");
+assert.ok(html.includes('data-tf="w" data-code="005930"'), "카드 전환 버튼(전체 버튼은 12/14 7862834에서 삭제)");
 assert.ok(html.includes("일봉·하락 채널") && !html.includes("정규장 주봉"), "기본은 일봉");
 assert.equal(fetched, 0, "주봉을 고르기 전엔 받지 않음");
 

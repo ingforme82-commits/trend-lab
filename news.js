@@ -1703,7 +1703,9 @@
       it.upper_verified !== false && it.lower_verified !== false;
   }
   function chBaseRange(it, market) {
-    if (it.code === "NVDL" || ((market === "kr" || market === "us") && it.lev?.inverse)) return "";
+    // 12/14 운영자 "코스닥150·코스피 레버리지 밑에 표시들 없애줘": 한국 레버리지·인버스 카드 아래 기초지수 띠(코스피·코스닥150)는 그리지 않는다
+    if (market === "kr") return "";
+    if (it.code === "NVDL" || (market === "us" && it.lev?.inverse)) return "";
     const base = it.lev?.base;
     if (!base || !chVerifiedChannel(base) || !(base.px > 0 && base.up_now > base.lo_now && base.lo_now > 0)) return "";
     const left = Math.min(base.lo_now, base.px), right = Math.max(base.up_now, base.px);
