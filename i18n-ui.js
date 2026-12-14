@@ -23630,6 +23630,30 @@ window.TRL_UI = {
 "vi": "Năm bên dưới",
 "id": "Lima Di Bawah",
 "ar": "خمسة أدناه"
+},
+"속보 [속보] 필라델피아 칩지수 {0}% 하락…오라클·마이크론 실적 앞둔 AI불안": {
+"_mt": 1,
+"en": "Breaking News [Breaking News] Philadelphia chip index drops {0}%... AI anxiety ahead of Oracle and Micron performance",
+"ja": "速報[速報]フィラデルフィアチップ指数{0}%下落…オラクル・ミクロン実績控えたAI不安",
+"zh-hans": "突发新闻 [突发新闻] 费城芯片指数下跌 {0}%...甲骨文和美光表现前的人工智能焦虑",
+"zh-hant": "突發新聞 [突發新聞] 費城晶片指數下跌 {0}%...甲骨文和美光表現前的人工智慧焦慮",
+"fr": "Breaking News [Breaking News] L'indice des puces de Philadelphie chute de {0}%... L'anxiété liée à l'IA devant les performances d'Oracle et de Micron",
+"de": "Aktuelle Nachrichten [Aktuelle Nachrichten] Der Philadelphia-Chip-Index sinkt um {0} % … KI-Angst vor der Leistung von Oracle und Micron",
+"vi": "Tin nóng [Tin nóng] Chỉ số chip Philadelphia giảm {0}%... AI lo lắng trước hiệu suất của Oracle và Micron",
+"id": "Berita Terkini [Berita Terkini] Indeks chip Philadelphia turun {0}%... Kecemasan AI menjelang kinerja Oracle dan Micron",
+"ar": "الأخبار العاجلة [أخبار عاجلة] انخفاض مؤشر رقائق فيلادلفيا {0}%... قلق الذكاء الاصطناعي قبل أداء Oracle وMicron"
+},
+"한국경제": {
+"_mt": 1,
+"en": "Korean economy",
+"ja": "韓国経済",
+"zh-hans": "韩国经济",
+"zh-hant": "韓國經濟",
+"fr": "économie coréenne",
+"de": "Koreanische Wirtschaft",
+"vi": "kinh tế hàn quốc",
+"id": "perekonomian Korea",
+"ar": "الاقتصاد الكوري"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
