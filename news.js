@@ -855,7 +855,7 @@
     const observations = new Map([...treasurySpreadHistory, ...live].filter(([day, value]) =>
       /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isFinite(value)));
     const sorted = [...observations].sort(([a], [b]) => a.localeCompare(b));
-    const cutoff = sorted.length ? new Date(Date.parse(sorted.at(-1)[0]) - 3653 * 86400000).toISOString().slice(0, 10) : "";
+    const cutoff = "2019-01-01";   // 12/14 운영자 "2019년경부터 — 1번(2019년 단기 역전)부터 잘 보이게"(기존: 최근 10년)
     const rows = sorted.filter(([day]) => day >= cutoff);
     const title = "미국 국채 10년−2년 금리차";
     if (!rows.length) {
@@ -892,7 +892,7 @@
     const last = rows.length - 1, [day, value] = rows[last];
     const signed = (n) => (n > 0 ? "+" : "") + n.toLocaleString("ko-KR", {maximumFractionDigits: 1});
     const years = rows.map(([d], i) => [d.slice(0, 4), i]).filter(([yr, i]) =>
-      i === 0 || (Number(yr) % 2 === 0 && yr !== rows[i - 1][0].slice(0, 4) && x(i) - x(0) > 28));
+      i === 0 || (yr !== rows[i - 1][0].slice(0, 4) && x(i) - x(0) > 28));   // 2019년부터라 해마다 표시
     const markers = turns.map(({day, value, index, title}, i) =>
       `<g><title>${day} · ${title} · ${signed(value)}bp</title><circle cx="${x(index)}" cy="${y(value)}" r="5" fill="currentColor"/><text x="${x(index)}" y="${y(value) - 9}" fill="currentColor" font-size="12" text-anchor="middle">${i + 1}</text></g>`).join("");
     const notes = turns.length ? `<ol class="fine">${turns.map(({day, value, title, note}, i) =>
