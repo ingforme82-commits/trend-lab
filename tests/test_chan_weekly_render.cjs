@@ -105,3 +105,10 @@ console.log("주봉 보기: PASS");
   assert.equal(P.sup.v, 46, "최근 큰 저점");
   console.log("전고점·전저점: PASS");
 }
+// 12/14 운영자: 주봉 저가 ≤ 그 주 일봉 최저 · 주봉 자료에 없는 이번 주는 일봉으로 봉 만들기
+{
+  const W = context.wkRows({...item, px: 0, day: "12/14", display: {rows: [["12/09", 172, 175, 95, 174], ["12/14", 101, 104, 99, 103]]}}, RealDate.UTC(2026, 11, 14, 3));
+  assert.equal(W.rows.find((r) => r[0] === "2026-12-07")[3], 95, "12/7 주 저가 = 일봉 최저");
+  assert.equal(JSON.stringify(W.rows.at(-1)), JSON.stringify(["2026-12-14", 101, 104, 99, 103]), "이번 주 봉을 일봉으로");
+  console.log("주봉·일봉 고저 대조: PASS");
+}
