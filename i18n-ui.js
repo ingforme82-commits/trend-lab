@@ -1102,6 +1102,17 @@ window.TRL_UI = {
 "id": "Buka ▾",
 "ar": "توسيع ▾"
 },
+"실시간 수급": {
+"en": "Live flows",
+"ja": "リアルタイム需給",
+"zh-hans": "实时资金流向",
+"zh-hant": "即時資金流向",
+"fr": "Flux en temps réel",
+"de": "Live-Kapitalflüsse",
+"vi": "Dòng tiền trực tiếp",
+"id": "Arus dana langsung",
+"ar": "تدفقات الأموال المباشرة"
+},
 "실시간 시세": {
 "en": "Live quotes",
 "ja": "リアルタイム相場",
