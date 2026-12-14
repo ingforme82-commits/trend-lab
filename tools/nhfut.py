@@ -186,7 +186,18 @@ def cme_live(code: str, ref: float | None = None, max_age: float = 120, max_gap_
         return None
     if ref and abs(q["px"] / ref - 1) * 100 > max_gap_pct:
         return None
-    return {"px": float(q["px"]), "at": int(q["at"]), "code": q.get("code"), "src": "NH투자증권 CME 실시간"}
+    return {"px": float(q["px"]), "at": int(q["at"]), "code": q.get("code"), "src": "NH투자증권 CME 실시간",
+            "ref": float(q["ref"]) if q.get("ref") else None}   # 12/14: 같은 월물의 전일 정산가(등락률 기준)
+
+
+def roll_spread(q: dict | None, yahoo_prev: float | None, min_pct: float = 0.3) -> float | None:
+    """12/14 운영자 '추세흐름 선물 상승률 맞나?': NH는 거래 많은 월물(예: ESH27), 야후 ES=F는 아직 근월물(ESZ26)일 수 있다.
+    두 월물의 전일 정산가 차이(NH ref − 야후 전일 종가)가 0.3% 넘으면 월물이 다르다고 보고 그 차이를 돌려준다(아니면 None).
+    차트 봉은 야후 월물 수준으로 환산(NH 현재가 − 차이), 등락률은 NH 같은 월물 기준(현재가 ÷ 전일 정산가)으로 쓴다."""
+    if not q or not q.get("ref") or not yahoo_prev:
+        return None
+    gap = q["ref"] - yahoo_prev
+    return gap if abs(gap / yahoo_prev) * 100 > min_pct else None
 
 
 def main() -> None:

@@ -1228,8 +1228,12 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
             from nhfut import cme_live
             q = cme_live(code, ref=live[-1][4])
             if q:
+                from nhfut import roll_spread               # 12/14: 월물이 다르면 야후 월물 수준으로 환산(차트·판정 일관)
+                prev_close = live[-2][4] if len(live) > 1 else (rows[-1][4] if rows and rows[-1][0] != live[-1][0] else None)
+                sp = roll_spread(q, prev_close)
+                px = q["px"] - sp if sp else q["px"]
                 d, o, h, l, _ = live[-1][:5]
-                live = live[:-1] + [[d, o, max(h, q["px"]), min(l, q["px"]), q["px"]]]
+                live = live[:-1] + [[d, o, max(h, px), min(l, px), px]]
         except Exception:  # noqa: BLE001
             pass
     if cc == "jp" and live:
