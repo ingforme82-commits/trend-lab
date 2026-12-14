@@ -22911,6 +22911,78 @@ window.TRL_UI = {
 "vi": "🏷️ Chủ đề do Hàn Quốc dẫn đầu: Hãng hàng không/Hãng vận tải giá rẻ (LCC)",
 "id": "🏷️ Tema yang dipimpin Korea: Maskapai Penerbangan/Low Cost Carriers (LCC)",
 "ar": "🏷️ الموضوع الذي تقوده كوريا: شركات الطيران/الناقلات منخفضة التكلفة (LCC)"
+},
+"SOXL 주간거래(증권사) ${0} (+{1}% · {2} 한국 시간 조회)": {
+"_mt": 1,
+"en": "SOXL Weekly Trading (Securities Company) ${0} (+{1}% · {2} Korean Time View)",
+"ja": "SOXL週間取引（証券会社） ${0} (+{1}% · {2} 韓国時間照会)",
+"zh-hans": "SOXL 每周交易（证券公司）${0} (+{1}% · {2} 韩国时间视图)",
+"zh-hant": "SOXL 每週交易（證券公司）${0} (+{1}% · {2} 韓國時間檢視)",
+"fr": "SOXL Trading hebdomadaire (société de valeurs mobilières) {0} $ (+{1} % · {2} affichage de l'heure coréenne)",
+"de": "SOXL Weekly Trading (Wertpapierunternehmen) ${0} (+{1}% · {2} Koreanische Zeitansicht)",
+"vi": "Giao dịch hàng tuần SOXL (Công ty chứng khoán) ${0} (+{1}% · {2} Chế độ xem theo giờ Hàn Quốc)",
+"id": "Perdagangan Mingguan SOXL (Perusahaan Sekuritas) ${0} (+{1}% · {2} Tampilan Waktu Korea)",
+"ar": "التداول الأسبوعي SOXL (شركة الأوراق المالية) ${0} (+{1}% · {2} عرض التوقيت الكوري)"
+},
+"속보 국채선물 약세 출발…전 거래일 강세 되돌림·코스피 상승": {
+"_mt": 1,
+"en": "Breaking News: Government bond futures start to weaken... Previous trading day’s strength reversal and KOSPI rises",
+"ja": "速報国債先物弱税出発…前取引日強勢戻し・コスピ上昇",
+"zh-hans": "突发新闻：政府债券期货开始走弱...前一个交易日的强势逆转和 KOSPI 上涨",
+"zh-hant": "突發新聞：政府債券期貨開始走弱...前一個交易日的強勢逆轉和 KOSPI 上漲",
+"fr": "Dernières nouvelles : les contrats à terme sur les obligations d'État commencent à s'affaiblir... Le renversement de la force du jour de bourse précédent et le KOSPI augmentent",
+"de": "Eilmeldung: Staatsanleihen-Futures beginnen schwächer zu werden ... Stärkeumkehr am vorherigen Handelstag und KOSPI-Anstieg",
+"vi": "Tin nóng: Hợp đồng tương lai trái phiếu chính phủ bắt đầu suy yếu... Sức mạnh đảo chiều của ngày giao dịch trước đó và KOSPI tăng",
+"id": "Breaking News: Kontrak berjangka obligasi pemerintah mulai melemah... Kekuatan perdagangan sebelumnya berbalik dan KOSPI menguat",
+"ar": "الأخبار العاجلة: العقود الآجلة للسندات الحكومية تبدأ في الضعف... انعكاس قوة يوم التداول السابق وارتفاع مؤشر كوسبي"
+},
+"상승 {0}/{1} · 넥스아이, 에이비엘바이오, 디앤디파마텍": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Nexi, ABL Bio, D&D Pharmatech",
+"ja": "上昇{0}/{1} ・ネックスアイ、エビエルバイオ、ディアンディパマテック",
+"zh-hans": "崛起 {0}/{1} · Nexi、ABL Bio、D&D Pharmatech",
+"zh-hant": "崛起 {0}/{1} · Nexi、ABL Bio、D&D Pharmatech",
+"fr": "Hausse {0}/{1} · Nexi, ABL Bio, D&D Pharmatech",
+"de": "Aufstieg {0}/{1} · Nexi, ABL Bio, D&D Pharmatech",
+"vi": "Rise {0}/{1} · Nexi, ABL Bio, D&D Pharmatech",
+"id": "Bangkit {0}/{1} · Nexi, ABL Bio, D&D Pharmatech",
+"ar": "الارتفاع {0}/{1} · Nexi، ABL Bio، D&D Pharmatech"
+},
+"상승 {0}/{1} · 삼양바이오팜, 클래시스, 엠에스바이오": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Samyang Biopharm, Classys, MS Bio",
+"ja": "上昇{0}/{1}・サムヤンバイオファーム、クラシス、エムエスバイオ",
+"zh-hans": "崛起 {0}/{1} · Samyang Biopharm、Classys、MS Bio",
+"zh-hant": "崛起 {0}/{1} · Samyang Biopharm、Classys、MS Bio",
+"fr": "Augmentation {0}/{1} · Samyang Biopharm, Classys, MS Bio",
+"de": "Aufstieg {0}/{1} · Samyang Biopharm, Classys, MS Bio",
+"vi": "Rise {0}/{1} · Samyang Biopharm, Classys, MS Bio",
+"id": "Bangkit {0}/{1} · Samyang Biopharm, Classys, MS Bio",
+"ar": "الارتفاع {0}/{1} · Samyang Biopharm، Classys، MS Bio"
+},
+"상승 {0}/{1} · 엔키화이트햇, 휴네시온, 안랩": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Enki White Hat, Hunession, AhnLab",
+"ja": "上昇{0}/{1}・エンキーホワイトハット、ヒューネシオン、アンラップ",
+"zh-hans": "崛起 {0}/{1} · Enki White Hat、Hunession、AhnLab",
+"zh-hant": "崛起 {0}/{1} · Enki White Hat、Hunession、AhnLab",
+"fr": "Montée {0}/{1} · Enki White Hat, Hunession, AhnLab",
+"de": "Rise {0}/{1} · Enki White Hat, Hunession, AhnLab",
+"vi": "Rise {0}/{1} · Enki White Hat, Hunnession, AhnLab",
+"id": "Bangkit {0}/{1} · Topi Putih Enki, Hunession, AhnLab",
+"ar": "الارتفاع {0}/{1} · إنكي وايت هات، هونيشن، آهنلاب"
+},
+"· 유심(USIM)": {
+"_mt": 1,
+"en": "· USIM",
+"ja": "・有心（USIM）",
+"zh-hans": "· 通用SIM卡",
+"zh-hant": "· 通用SIM卡",
+"fr": "· USIM",
+"de": "· USIM",
+"vi": "· USIM",
+"id": "· USIM",
+"ar": "· يوسيم"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
