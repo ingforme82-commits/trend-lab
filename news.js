@@ -1785,10 +1785,12 @@
         const uniPx = regular.uni_close > 0 ? regular.uni_close : 0;
         // 11/28 운영자 "전일 종가 넣고 구분": 전일 KRX 종가(등락 기준)와 전일 통합 종가(넥장 20시, 차트 일봉)를 나눠 표시
         const pvUni = pvIx === n - 2 && !regular.nxt_none ? rows[pvIx][4] : 0;   // 장 전엔 통합 종가가 오른쪽 칸에 있으므로 왼쪽은 KRX만
-        const pvVal = pvUni > 0 && pvUni !== it.base
-          ? `<span class="cx-pv"><span><small>KRX</small> ${chFmt(cc, it.base)}</span><span><small>통합</small> ${chFmt(cc, pvUni)}</span></span>`
-          : chFmt(cc, it.base);
-        cells = [cell("cx-cls", pvUni > 0 && pvUni !== it.base ? "전일 종가 · KRX 기준가" : "전일 KRX 종가 · 기준가", pvVal, esc(pvDay) + (pvUni > 0 && pvUni !== it.base ? " · 등락은 KRX 기준" : "")),
+        // 12/15 운영자 "전일 종가 칸 오류": 다음 날 장 전엔 전일(12/14) KRX 종가 = 오늘 기준가(112)다. it.base 는 그 전날(12/11, 115)이라 날짜와 값이 어긋났다
+        const pvBase = pvIx === n - 1 && kx > 0 ? kx : it.base;
+        const pvVal = pvUni > 0 && pvUni !== pvBase
+          ? `<span class="cx-pv"><span><small>KRX</small> ${chFmt(cc, pvBase)}</span><span><small>통합</small> ${chFmt(cc, pvUni)}</span></span>`
+          : chFmt(cc, pvBase);
+        cells = [cell("cx-cls", pvUni > 0 && pvUni !== pvBase ? "전일 종가 · KRX 기준가" : "전일 KRX 종가 · 기준가", pvVal, esc(pvDay) + (pvUni > 0 && pvUni !== pvBase ? " · 등락은 KRX 기준" : "")),
           regular.nxt_none && !regular.uni_final_at ? none("통합 종가 · 20시", "시간외 시세 확인 중")
             : uniPx ? cell("cx-cls cx-uni", "통합 종가 · 20시", `<span class="cx-quote"><span class="${kc(uniPx / kx - 1)}">${chFmt(cc, uniPx)}</span><span class="cx-pct ${kc(uniPx / kx - 1)}">${sgn((uniPx / kx - 1) * 100)}</span></span>`, `${esc(regular.uni_close_day || "")} · KRX 종가 대비`)
             : none("통합 종가 · 20시", "확인 중")];
