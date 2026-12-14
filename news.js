@@ -2512,11 +2512,14 @@
         const units = g.index || CH_POINTS.has(regular.code) || CME_INDEX_FUTURES.has(regular.code) ? "kr_index" : g.cc;
         const review = chReview(regular,it,units);
         if (it.history_pending && !it.sharedPremarket && !it.awaiting) {
+          // 12/15 운영자 "앤트로픽은 왜 7번째 그대로": 일봉 축적 중 종목도 등락률 순위·금은동을 같이 단다
+          const hpRank = index - pinN + 1;
+          const hpMedal = many && hpRank >= 1 && rankable(item) ? `<span class="ch-md m${Math.min(hpRank, 4)} notranslate" translate="no">${(/^(?:|ko)$/i.test(new URLSearchParams(location.search).get("lang") || "") && !/googtrans=\/ko\/(?!ko)/.test(document.cookie) ? ["금", "은", "동"][hpRank - 1] : "") || hpRank}</span>` : "";
           const on = currentExt(it), active = on && on.px > 0;
           const px = active ? on.px : it.px, chg = active ? on.chg : it.chg;
           const tone = chg > 0 ? "up" : chg < 0 ? "down" : "dim";
           const pct = Number.isFinite(chg) ? (chg > 0 ? "+" : "") + chg.toFixed(2) + "%" : "—";
-          html += `<article class="ch-card" data-viewport-key="channel:${esc(it.code)}"><div class="ch-top"><b class="ch-nm">${esc(it.name)}</b></div><div class="ch-now"><span class="ch-quote"><b class="mn ${tone}">${px > 0 ? chFmt(units, px) : "—"}</b><b class="${tone}">${pct}</b></span><small>${active ? esc(on.session_label || ({pre:"프리마켓",post:"애프터마켓",overnight:"오버나이트",day:"주간거래"})[on.sess] || "시간외") + " " + hm(on.at) + " KST" : esc(it.day || "") + (it.live ? " 정규장 장중 · 시세 확인" : " 정규장 기준")}</small></div><p class="fine">${esc(it.history_pending)} · 일봉 ${it.daily_n || 0}개 / 최소 20개</p><p class="fine">${it.ma5 > 0 ? "5일선 " + chFmt(units, it.ma5) : "5일선 자료 부족"} · 채널/매매 시그널 미확정</p>${active && it.px > 0 ? `<p class="fine">${esc(it.day || "")} 정규장 종가 ${chFmt(units, it.px)}</p>` : ""}${review.html || ""}${(it.rows || []).length ? chChart({...it, live: false, channel_valid: false, hi: [], lo: []}, units, null, review) : ""}</article>`;
+          html += `<article class="ch-card" data-viewport-key="channel:${esc(it.code)}"><div class="ch-top">${hpMedal}<b class="ch-nm">${esc(it.name)}</b></div><div class="ch-now"><span class="ch-quote"><b class="mn ${tone}">${px > 0 ? chFmt(units, px) : "—"}</b><b class="${tone}">${pct}</b></span><small>${active ? esc(on.session_label || ({pre:"프리마켓",post:"애프터마켓",overnight:"오버나이트",day:"주간거래"})[on.sess] || "시간외") + " " + hm(on.at) + " KST" : esc(it.day || "") + (it.live ? " 정규장 장중 · 시세 확인" : " 정규장 기준")}</small></div><p class="fine">${esc(it.history_pending)} · 일봉 ${it.daily_n || 0}개 / 최소 20개</p><p class="fine">${it.ma5 > 0 ? "5일선 " + chFmt(units, it.ma5) : "5일선 자료 부족"} · 채널/매매 시그널 미확정</p>${active && it.px > 0 ? `<p class="fine">${esc(it.day || "")} 정규장 종가 ${chFmt(units, it.px)}</p>` : ""}${review.html || ""}${(it.rows || []).length ? chChart({...it, live: false, channel_valid: false, hi: [], lo: []}, units, null, review) : ""}</article>`;
           return;
         }
         if (it.awaiting) {

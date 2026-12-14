@@ -1365,7 +1365,7 @@ def build(now: datetime | None = None) -> dict:
 
     def pending(code, name, rows, live, reason):
         item = {"code": code, "name": name, "history_pending": reason, "daily_n": len(rows),
-                "live": bool(live), "stale": True, "rows": rows, "dd": 0}
+                "live": bool(live), "stale": not live, "rows": rows, "dd": 0}   # 12/15 운영자: 일봉이 모자라도 시세가 살아 있으면 등락률 순위(금·은·동)에 넣는다
         if rows:
             item.update(day=rows[-1][0], px=rows[-1][4],
                         ma5=round(sum(r[4] for r in rows[-5:]) / 5, 4) if len(rows) >= 5 else None)
