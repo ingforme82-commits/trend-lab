@@ -1258,7 +1258,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
 
 # 11/30 운영자: 지수(상해종합·항셍·VIX)는 통화가 아니라 포인트로 표시하고 가격제한폭을 따지지 않는다.
 # 12/6 CIO: 채널을 억지로 긋지 않고 전고점·전저점 수평선으로 보는 종목 — 기준점 자동 대체(12/12)도 하지 않는다
-NO_CHANNEL = {"^VIX", "NVDQ", "SOXS", "SKDD", "8046.TW", "6976.T", "530107"}
+NO_CHANNEL = {"^VIX", "8046.TW"}   # 12/14 운영자 "섹터별 추세선 다시": NVDQ·SOXS·SKDD·다이요유덴·삼성 인버스 2X 코스닥150 은 새 기준점(channels.json anchors_trial_20261214)으로 채널 다시 그림
 POINT_CODES = {"000001.SS", "^HSI", "^VIX", "^SOX", "^GSPC", "^IXIC", "^GDAXI", "^FCHI", "^STOXX50E"}   # ^SOX: 12/1 표시용 반도체 지수(코드명 SOX 아님 — long_core SOXL chan ["SOX",…] 이 켜지지 않게)
 
 
