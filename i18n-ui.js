@@ -23211,6 +23211,30 @@ window.TRL_UI = {
 "vi": "Giao dịch cuối cùng trước khi tiếp thị",
 "id": "Transaksi akhir pra-pasar",
 "ar": "الصفقة النهائية قبل السوق"
+},
+"체결 없음": {
+"_mt": 1,
+"en": "No fastening",
+"ja": "締結なし",
+"zh-hans": "无紧固",
+"zh-hant": "無緊固",
+"fr": "Pas de fixation",
+"de": "Keine Befestigung",
+"vi": "Không buộc chặt",
+"id": "Tidak ada pengikat",
+"ar": "لا الربط"
+},
+"속보 연준의 워시는 더 이상 쿡 사건을 피할 수 없을지도 모른다": {
+"_mt": 1,
+"en": "BREAKING NEWS Fed's Wash May No Longer Avoid Cook Affair",
+"ja": "速報連盟のウォッシュはもはやクック事件を避けられないかもしれない",
+"zh-hans": "突发新闻 美联储清洗可能不再避免库克事件",
+"zh-hant": "突發新聞 美聯儲清洗可能不再避免庫克事件",
+"fr": "DERNIÈRES NOUVELLES Le Wash de la Fed pourrait ne plus éviter l'affaire Cook",
+"de": "AKTUELLE NACHRICHTEN: Fed's Wash wird Cook-Affäre möglicherweise nicht mehr aus dem Weg gehen",
+"vi": "TIN MỚI NHẤT Fed's Wash có thể không còn tránh được vấn đề nấu ăn",
+"id": "BREAKING NEWS Tindakan Fed Mungkin Tidak Lagi Menghindari Urusan Masak",
+"ar": "الأخبار العاجلة قد لا يتجنب بنك الاحتياطي الفيدرالي قضية الطهي بعد الآن"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
