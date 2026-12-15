@@ -20,6 +20,95 @@
  "free": "커피 · 와이파이 · 사무실 이용 모두 무료",
  "spotlight": [
   {
+   "id": "ORCL",
+   "name": "오라클",
+   "market": "미국",
+   "yf": "ORCL",
+   "kw": "오라클|Oracle|\\bORCL\\b",
+   "kind": "⚡ 급등 대형주",
+   "reason": "12/15(화) 정규장 개장 후 30분 +8.14% · 시가총액 약 3,316억 달러 · 업종 소프트웨어",
+   "hl": "xyz:ORCL",
+   "on": true,
+   "auto": true,
+   "since": "2026-12-16"
+  },
+  {
+   "id": "NEOCLOUD",
+   "name": "코어위브·네오클라우드",
+   "market": "미국",
+   "hl": "xyz:CRWV",
+   "on": true,
+   "since": "2026-10-27",
+   "kw": "코어위브|CoreWeave|CRWV|네오클라우드|neocloud|네비우스|Nebius|NBIS|IREN|아이렌",
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +1.79%(전일 종가 대비) · 개장 후 +0.22% · 4종목 중 4종목 상승 · 최고 IREN +2.51%",
+   "members": {
+    "CRWV": "코어위브",
+    "NBIS": "네비우스",
+    "IREN": "IREN",
+    "CORZ": "코어사이언티픽"
+   },
+   "auto": true
+  },
+  {
+   "id": "USSEMI",
+   "name": "미국 반도체",
+   "market": "미국",
+   "kw": "엔비디아|Nvidia|NVIDIA|AMD|브로드컴|Broadcom|TSMC|Arm\\b|퀄컴|Qualcomm|마벨|Marvell|인텔|Intel|반도체|semiconductor|chip",
+   "members": {
+    "NVDA": "엔비디아",
+    "AMD": "AMD",
+    "AVGO": "브로드컴",
+    "TSM": "TSMC",
+    "ARM": "ARM",
+    "QCOM": "퀄컴",
+    "MRVL": "마벨",
+    "INTC": "인텔"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +0.85%(전일 종가 대비) · 개장 후 +0.09% · 8종목 중 4종목 상승 · 최고 ARM +4.36% · 관련 속보 38건(12시간)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:SMH",
+   "since": "2026-10-31"
+  },
+  {
+   "id": "MAG7",
+   "name": "빅테크(M7)",
+   "market": "미국",
+   "kw": "애플|Apple|마이크로소프트|Microsoft|알파벳|구글|Alphabet|Google|아마존|Amazon|메타|Meta\\b|빅테크|Magnificent",
+   "members": {
+    "AAPL": "애플",
+    "MSFT": "마이크로소프트",
+    "GOOGL": "알파벳",
+    "AMZN": "아마존",
+    "META": "메타",
+    "NVDA": "엔비디아",
+    "TSLA": "테슬라"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +0.62%(전일 종가 대비) · 개장 후 -0.70% · 7종목 중 5종목 상승 · 최고 테슬라 +3.30% · 관련 속보 16건(12시간)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:MAGS",
+   "since": "2026-11-21"
+  },
+  {
+   "id": "MEMORY",
+   "name": "메모리·스토리지",
+   "market": "미국",
+   "kw": "마이크론|Micron|샌디스크|SanDisk|웨스턴디지털|Western Digital|시게이트|Seagate|메모리|D램|DRAM|낸드|NAND|HBM",
+   "members": {
+    "MU": "마이크론",
+    "SNDK": "샌디스크",
+    "WDC": "웨스턴디지털",
+    "STX": "시게이트"
+   },
+   "reason": "평균 3일 연속 상승 · 최근 5거래일 합계 +5.21%(일봉 종가 기준)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:MU",
+   "since": "2026-11-03",
+   "kind": "📈 연일 상승"
+  },
+  {
    "id": "UAL",
    "name": "유나이티드 에어라인스 홀딩스",
    "market": "미국",
@@ -27,9 +116,10 @@
    "kw": "유나이티드|United|\\bUAL\\b",
    "kind": "⚡ 급등 대형주",
    "reason": "12/11(금) 정규장 개장 후 30분 +7.61% · 시가총액 약 357억 달러 · 업종 항공사",
-   "on": true,
+   "on": false,
    "auto": true,
-   "since": "2026-12-12"
+   "since": "2026-12-12",
+   "until": "2026-12-16"
   },
   {
    "id": "AVGO",
@@ -40,9 +130,10 @@
    "kind": "⚡ 급등 대형주",
    "reason": "12/10(목) 정규장 개장 후 30분 +7.84% · 시가총액 약 16,286억 달러 · 업종 반도체",
    "hl": "xyz:AVGO",
-   "on": true,
+   "on": false,
    "auto": true,
-   "since": "2026-12-11"
+   "since": "2026-12-11",
+   "until": "2026-12-16"
   },
   {
    "id": "SNOW",
@@ -53,9 +144,10 @@
    "kind": "⚡ 급등 대형주",
    "reason": "12/10(목) 정규장 개장 후 30분 +5.38% · 시가총액 약 1,097억 달러 · 업종 IT 서비스 및 컨설팅",
    "hl": "xyz:SNOW",
-   "on": true,
+   "on": false,
    "auto": true,
-   "since": "2026-12-11"
+   "since": "2026-12-11",
+   "until": "2026-12-16"
   },
   {
    "id": "MU",
@@ -66,9 +158,10 @@
    "kind": "⚡ 급등 대형주",
    "reason": "12/9(수) 정규장 개장 후 30분 +8.07% · 시가총액 약 9,208억 달러 · 업종 반도체",
    "hl": "xyz:MU",
-   "on": true,
+   "on": false,
    "auto": true,
-   "since": "2026-12-10"
+   "since": "2026-12-10",
+   "until": "2026-12-16"
   },
   {
    "id": "DDOG",
@@ -78,9 +171,10 @@
    "kw": "데이터도그|Datadog|\\bDDOG\\b",
    "kind": "⚡ 급등 대형주",
    "reason": "12/8(화) 정규장 개장 후 30분 +10.35% · 시가총액 약 696억 달러 · 업종 소프트웨어",
-   "on": true,
+   "on": false,
    "auto": true,
-   "since": "2026-12-09"
+   "since": "2026-12-09",
+   "until": "2026-12-16"
   },
   {
    "id": "EV",
@@ -95,10 +189,11 @@
     "NIO": "니오"
    },
    "reason": "미국 개장(23:30) 후 30분 · 평균 +2.97%(전일 종가 대비) · 개장 후 +1.26% · 5종목 중 4종목 상승 · 최고 니오 +5.44% · 관련 속보 1건(12시간) · 평균 2일 연속 상승",
-   "on": true,
+   "on": false,
    "auto": true,
    "hl": "xyz:TSLA",
-   "since": "2026-11-05"
+   "since": "2026-11-05",
+   "until": "2026-12-16"
   },
   {
    "id": "SEMIEQ",
@@ -113,10 +208,11 @@
     "TER": "테라다인"
    },
    "reason": "미국 개장(23:30) 후 30분 · 평균 +0.71%(전일 종가 대비) · 개장 후 -0.81% · 5종목 중 4종목 상승 · 최고 ASML +2.17%",
-   "on": true,
+   "on": false,
    "auto": true,
    "hl": "xyz:AMAT",
-   "since": "2026-11-11"
+   "since": "2026-11-11",
+   "until": "2026-12-16"
   },
   {
    "id": "QUANTUM",
@@ -188,42 +284,6 @@
    "until": "2026-12-11"
   },
   {
-   "id": "NEOCLOUD",
-   "name": "코어위브·네오클라우드",
-   "market": "미국",
-   "hl": "xyz:CRWV",
-   "on": false,
-   "since": "2026-10-27",
-   "kw": "코어위브|CoreWeave|CRWV|네오클라우드|neocloud|네비우스|Nebius|NBIS|IREN|아이렌",
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +4.22%(전일 종가 대비) · 개장 후 +4.37% · 4종목 중 4종목 상승 · 최고 코어사이언티픽 +4.94% · 관련 속보 1건(12시간)",
-   "members": {
-    "CRWV": "코어위브",
-    "NBIS": "네비우스",
-    "IREN": "IREN",
-    "CORZ": "코어사이언티픽"
-   },
-   "auto": true,
-   "until": "2026-12-11"
-  },
-  {
-   "id": "MEMORY",
-   "name": "메모리·스토리지",
-   "market": "미국",
-   "kw": "마이크론|Micron|샌디스크|SanDisk|웨스턴디지털|Western Digital|시게이트|Seagate|메모리|D램|DRAM|낸드|NAND|HBM",
-   "members": {
-    "MU": "마이크론",
-    "SNDK": "샌디스크",
-    "WDC": "웨스턴디지털",
-    "STX": "시게이트"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +3.06%(전일 종가 대비) · 개장 후 +4.09% · 4종목 중 4종목 상승 · 최고 마이크론 +8.25% · 관련 속보 6건(12시간)",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:MU",
-   "since": "2026-11-03",
-   "until": "2026-12-11"
-  },
-  {
    "id": "OKTA",
    "name": "옥타",
    "market": "미국",
@@ -275,27 +335,6 @@
    "auto": true,
    "hl": "xyz:PLTR",
    "since": "2026-11-18",
-   "until": "2026-12-10"
-  },
-  {
-   "id": "MAG7",
-   "name": "빅테크(M7)",
-   "market": "미국",
-   "kw": "애플|Apple|마이크로소프트|Microsoft|알파벳|구글|Alphabet|Google|아마존|Amazon|메타|Meta\\b|빅테크|Magnificent",
-   "members": {
-    "AAPL": "애플",
-    "MSFT": "마이크로소프트",
-    "GOOGL": "알파벳",
-    "AMZN": "아마존",
-    "META": "메타",
-    "NVDA": "엔비디아",
-    "TSLA": "테슬라"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +0.43%(전일 종가 대비) · 개장 후 +0.24% · 7종목 중 5종목 상승 · 최고 마이크로소프트 +2.97% · 관련 속보 15건(12시간)",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:MAGS",
-   "since": "2026-11-21",
    "until": "2026-12-10"
   },
   {
@@ -767,28 +806,6 @@
    "on": false,
    "auto": true,
    "since": "2026-11-11",
-   "until": "2026-11-17"
-  },
-  {
-   "id": "USSEMI",
-   "name": "미국 반도체",
-   "market": "미국",
-   "kw": "엔비디아|Nvidia|NVIDIA|AMD|브로드컴|Broadcom|TSMC|Arm\\b|퀄컴|Qualcomm|마벨|Marvell|인텔|Intel|반도체|semiconductor|chip",
-   "members": {
-    "NVDA": "엔비디아",
-    "AMD": "AMD",
-    "AVGO": "브로드컴",
-    "TSM": "TSMC",
-    "ARM": "ARM",
-    "QCOM": "퀄컴",
-    "MRVL": "마벨",
-    "INTC": "인텔"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 -4.22%(전일 종가 대비) · 개장 후 -3.37% · 8종목 중 8종목 하락 · 최저 AMD -7.63% · 관련 속보 89건(12시간)",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:SMH",
-   "since": "2026-10-31",
    "until": "2026-11-17"
   },
   {
