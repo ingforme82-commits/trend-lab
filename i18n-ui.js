@@ -24704,6 +24704,78 @@ window.TRL_UI = {
 "vi": "Breaking News [Breaking News] Thị trường chứng khoán New York đóng cửa thấp hơn do lo lắng về AI bất chấp hiệu suất mạnh mẽ của Oracle... Nasdaq {0}↓",
 "id": "Breaking News [Breaking News] Pasar saham New York ditutup lebih rendah karena kecemasan AI meskipun kinerja Oracle kuat... Nasdaq {0}↓",
 "ar": "الأخبار العاجلة [أخبار عاجلة] سوق الأسهم في نيويورك يغلق على انخفاض بسبب القلق بشأن الذكاء الاصطناعي على الرغم من الأداء القوي لشركة أوراكل... ناسداك {0}↓"
+},
+"{0} · 키움 리서치": {
+"_mt": 1,
+"en": "{0} · Kiwoom Research",
+"ja": "{0}・キウムリサーチ",
+"zh-hans": "{0} · 基乌姆研究",
+"zh-hant": "{0} · 基烏姆研究",
+"fr": "{0} · Recherche Kiwoom",
+"de": "{0} · Kiwoom Research",
+"vi": "{0} · Nghiên cứu Kiwoom",
+"id": "{0} · Penelitian Kiwoom",
+"ar": "{0} · أبحاث كيووم"
+},
+"{0} · 키움 한지영(전략)": {
+"_mt": 1,
+"en": "{0} · Kiwoom Han Ji-young (Strategy)",
+"ja": "{0} ・キウム・ハン・ジヨン（戦略）",
+"zh-hans": "{0}·基宇韩智英（攻略）",
+"zh-hant": "{0}·基宇韓智英（攻略）",
+"fr": "{0} · Kiwoom Han Ji-young (Stratégie)",
+"de": "{0} · Kiwoom Han Ji-young (Strategie)",
+"vi": "{0} · Kiwoom Han Ji-young (Chiến lược)",
+"id": "{0} · Kiwoom Han Ji-young (Strategi)",
+"ar": "{0} · كيووم هان جي يونغ (الإستراتيجية)"
+},
+"{0}월에도 여전히 코스피를 팔고 있지만, {1}일 누적 순매수로는 매도 강도가 줄어들고 있는 모습": {
+"_mt": 1,
+"en": "KOSPI is still being sold in {0} month, but selling intensity appears to be decreasing based on accumulated net purchases on {1} day.",
+"ja": "{0}月にも依然としてコスピを売っているが、{1}日累積純売数では売り強さが減っている様子",
+"zh-hans": "{0} 月 KOSPI 仍在抛售，但根据 {1} 天累计净买入来看，抛售强度似乎正在下降。",
+"zh-hant": "{0} 月 KOSPI 仍在拋售，但根據 {1} 天累計淨買入來看，拋售強度似乎正在下降。",
+"fr": "KOSPI est toujours vendu en {0} mois, mais l'intensité des ventes semble diminuer sur la base des achats nets accumulés le {1} jour.",
+"de": "KOSPI wird im Monat {0} immer noch verkauft, aber die Verkaufsintensität scheint basierend auf den kumulierten Nettokäufen am Tag {1} abzunehmen.",
+"vi": "KOSPI vẫn đang được bán trong {0} tháng, nhưng cường độ bán dường như đang giảm dựa trên số lượng mua ròng tích lũy trong {1} ngày.",
+"id": "KOSPI masih dijual pada bulan {0}, namun intensitas penjualan nampaknya menurun berdasarkan akumulasi pembelian bersih pada {1} hari.",
+"ar": "لا يزال KOSPI يُباع في شهر {0}، ولكن يبدو أن كثافة البيع تتناقص استنادًا إلى صافي المشتريات المتراكمة في يوم {1}."
+},
+"엔비디아, AI 칩 시장 지배력 유지를 위해 아마존·메타에 수백억달러 규모 AI 칩 대금의 결제 유예. 파이낸셜타임스(FT)에 따르면 엔비디아는 올해 초 아마존과 첨단 GPU 공급 계약을 맺으며 대금 지급 기한을 최…": {
+"_mt": 1,
+"en": "Nvidia postpones payments worth tens of billions of dollars worth of AI chips to Amazon and Meta to maintain its dominance in the AI ​​chip market. According to the Financial Times (FT), NVIDIA signed a contract with Amazon to supply advanced GPUs early this year and shortened the payment deadline...",
+"ja": "NVIDIA、AIチップ市場支配力維持のため、Amazon・メタに数百億ドル規模のAIチップ代金の決済猶予。フィナンシャルタイムズ（FT）によると、NVIDIAは今年初めにAmazonと先端GPU供給契約を結んで代金支給期限をチェ…",
+"zh-hans": "英伟达推迟向亚马逊和Meta支付价值数百亿美元的AI芯片，以维持其在AI芯片市场的主导地位。据英国《金融时报》（FT）报道，NVIDIA 今年年初与亚马逊签署了供应先进 GPU 的合同，并缩短了付款期限……",
+"zh-hant": "英偉達推遲向亞馬遜和Meta支付價值數百億美元的AI晶片，以維持其在AI晶片市場的主導地位。據英國《金融時報》（FT）報道，NVIDIA 今年年初與亞馬遜簽署了供應先進 GPU 的合同，並縮短了付款期限……",
+"fr": "Nvidia reporte des paiements d'une valeur de plusieurs dizaines de milliards de dollars de puces IA à Amazon et Meta pour maintenir sa domination sur le marché des puces IA. Selon le Financial Times (FT), NVIDIA a signé un contrat avec Amazon pour la fourniture de GPU avancés au début de cette année et a raccourci le délai de paiement...",
+"de": "Nvidia verschiebt Zahlungen für KI-Chips im Wert von mehreren zehn Milliarden Dollar an Amazon und Meta, um seine Dominanz auf dem KI-Chip-Markt aufrechtzuerhalten. Laut Financial Times (FT) hat NVIDIA Anfang des Jahres einen Vertrag mit Amazon über die Lieferung fortschrittlicher GPUs unterzeichnet und die Zahlungsfrist verkürzt...",
+"vi": "Nvidia hoãn thanh toán số chip AI trị giá hàng chục tỷ USD cho Amazon và Meta để duy trì sự thống trị trên thị trường chip AI. Theo Financial Times (FT), NVIDIA đã ký hợp đồng với Amazon để cung cấp GPU tiên tiến vào đầu năm nay và rút ngắn thời hạn thanh toán...",
+"id": "Nvidia menunda pembayaran chip AI senilai puluhan miliar dolar ke Amazon dan Meta untuk mempertahankan dominasinya di pasar chip AI. Menurut Financial Times (FT), NVIDIA menandatangani kontrak dengan Amazon untuk memasok GPU canggih awal tahun ini dan memperpendek batas waktu pembayaran...",
+"ar": "تؤجل Nvidia مدفوعات بقيمة عشرات المليارات من الدولارات من رقائق الذكاء الاصطناعي إلى أمازون وميتا للحفاظ على هيمنتها في سوق شرائح الذكاء الاصطناعي. وفقًا لصحيفة Financial Times (FT)، وقعت NVIDIA عقدًا مع Amazon لتزويدها بوحدات معالجة الرسومات المتقدمة في وقت مبكر من هذا العام واختصرت الموعد النهائي للدفع..."
+},
+"최근 {0}거래일 저가 ₩{1} · {2}/{3} · NXT 포함": {
+"_mt": 1,
+"en": "Last {0} trading day low price ₩{1} · {2}/{3} · NXT included",
+"ja": "最近の{0}取引日 低価格 ¥{1} · {2}/{3} · NXTを含む",
+"zh-hans": "最后 {0} 个交易日最低价 ₩{1} · {2}/{3} · 包含 NXT",
+"zh-hant": "最後 {0} 個交易日最低價 ₩{1} · {2}/{3} · 包含 NXT",
+"fr": "Prix bas du dernier {0} jour de bourse ₩{1} · {2}/{3} · NXT inclus",
+"de": "Letzter {0} Handelstag-Tiefpreis ₩{1} · {2}/{3} · NXT inklusive",
+"vi": "Giá thấp nhất trong ngày giao dịch {0} cuối cùng ₩{1} · {2}/{3} · Đã bao gồm NXT",
+"id": "Harga rendah hari perdagangan {0} terakhir ₩{1} · {2}/{3} · Termasuk NXT",
+"ar": "السعر المنخفض ليوم التداول الأخير {0} ₩{1} · {2}/{3} · يشمل NXT"
+},
+"속보 📐 돌파 관찰 — 나스닥{0} 선물 {1}일선 위": {
+"_mt": 1,
+"en": "Breaking News 📐 Breakout Watch — NASDAQ{0} Futures {1}On the Front Line",
+"ja": "速報 📐 突破観察 — ナスダック{0}プレゼント{1}一線上",
+"zh-hans": "突发新闻 📐 突破观察 — 纳斯达克{0}期货{1}在前线",
+"zh-hant": "突發新聞 📐 突破觀察 — 納斯達克{0}期貨{1}在前線",
+"fr": "Dernières nouvelles 📐 Breakout Watch — NASDAQ{0} Futures {1}En première ligne",
+"de": "Aktuelle Nachrichten 📐 Breakout Watch – NASDAQ{0} Futures {1}An vorderster Front",
+"vi": "Tin nóng 📐 Theo dõi đột phá — NASDAQ{0} Futures {1}On the Front Line",
+"id": "Berita Terkini 📐 Breakout Watch — NASDAQ{0} Berjangka {1}Di Garis Depan",
+"ar": "الأخبار العاجلة 📐 مراقبة الاختراق - ناسداك{0} العقود الآجلة {1} على الخط الأمامي"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
