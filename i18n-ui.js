@@ -23654,6 +23654,102 @@ window.TRL_UI = {
 "vi": "kinh tế hàn quốc",
 "id": "perekonomian Korea",
 "ar": "الاقتصاد الكوري"
+},
+". AI 인프라 투자의 부채 의존, 수익화 시점 불확실성, 규제 우려가 겹치며 AI 관…": {
+"_mt": 1,
+"en": ". AI infrastructure investment’s dependence on debt, uncertainty about the timing of monetization, and regulatory concerns overlap, making AI...",
+"ja": "。 AIインフラ投資の負債依存、収益化時点の不確実性、規制の懸念が重なってAI管…",
+"zh-hans": "。人工智能基础设施投资对债务的依赖、货币化时间的不确定性以及监管方面的担忧相互重叠，使得人工智能……",
+"zh-hant": "。人工智慧基礎設施投資對債務的依賴、貨幣化時間的不確定性以及監管方面的擔憂相互重疊，使得人工智慧……",
+"fr": ". La dépendance des investissements dans les infrastructures d’IA à l’égard de la dette, l’incertitude quant au calendrier de monétisation et les préoccupations réglementaires se chevauchent, ce qui rend l’IA...",
+"de": ". Die Abhängigkeit von KI-Infrastrukturinvestitionen von Schulden, die Unsicherheit über den Zeitpunkt der Monetarisierung und regulatorische Bedenken überschneiden sich, was KI...",
+"vi": ". Sự phụ thuộc của đầu tư cơ sở hạ tầng AI vào nợ, sự không chắc chắn về thời điểm kiếm tiền và các mối lo ngại về quy định chồng chéo, khiến AI...",
+"id": ". Ketergantungan investasi infrastruktur AI pada utang, ketidakpastian mengenai waktu monetisasi, dan permasalahan peraturan saling tumpang tindih, membuat AI...",
+"ar": ". إن اعتماد الاستثمار في البنية التحتية للذكاء الاصطناعي على الديون، وعدم اليقين بشأن توقيت تحقيق الدخل، والمخاوف التنظيمية تتداخل، مما يجعل الذكاء الاصطناعي..."
+},
+"S&P{0}도": {
+"_mt": 1,
+"en": "S&P{0} also",
+"ja": "S&P{0}も",
+"zh-hans": "标准普尔{0}也",
+"zh-hant": "標準普爾{0}也",
+"fr": "S&P{0} également",
+"de": "S&P{0} auch",
+"vi": "S&P{0} cũng",
+"id": "S&P{0} juga",
+"ar": "ستاندرد اند بورز {0} أيضا"
+},
+"{0} · 유안타 반도체": {
+"_mt": 1,
+"en": "{0} · Yuanta Semiconductor",
+"ja": "{0}・ユアンタ半導体",
+"zh-hans": "{0}·元大半导体",
+"zh-hant": "{0}·元大半導體",
+"fr": "{0} · Semi-conducteur Yuanta",
+"de": "{0} · Yuanta Semiconductor",
+"vi": "{0} · Chất bán dẫn Yuanta",
+"id": "{0} · Semikonduktor Yuanta",
+"ar": "{0} · يوانتا لأشباه الموصلات"
+},
+"나스닥은 오전 최대 {0}% 상승분을 반납하고 {1}% 하락 마감,": {
+"_mt": 1,
+"en": "Nasdaq gave up the largest {0}% gain in the morning and closed down {1}%.",
+"ja": "ナスダックは午前最大{0}%上昇分を返却し{1}%下落締め、",
+"zh-hans": "纳斯达克早盘回吐最大 {0}% 涨幅，收盘下跌 {1}%。",
+"zh-hant": "納斯達克早盤迴吐最大 {0}% 漲幅，收盤下跌 {1}%。",
+"fr": "Le Nasdaq a abandonné le gain le plus important de {0} % dans la matinée et a clôturé en baisse de {1} %.",
+"de": "Nasdaq gab am Morgen den größten Gewinn von {0} % auf und schloss mit einem Minus von {1} %.",
+"vi": "Nasdaq đã từ bỏ mức tăng {0}% lớn nhất trong buổi sáng và đóng cửa ở mức giảm {1}%.",
+"id": "Nasdaq memberikan keuntungan terbesar {0}% di pagi hari dan ditutup turun {1}%.",
+"ar": "تخلى ناسداك عن أكبر مكاسبه بنسبة {0}% في الصباح وأغلق على انخفاض بنسبة {1}%."
+},
+"다우는": {
+"_mt": 1,
+"en": "Dow is",
+"ja": "ダウ",
+"zh-hans": "陶氏是",
+"zh-hant": "陶氏是",
+"fr": "Dow est",
+"de": "Dow ist",
+"vi": "Dow là",
+"id": "Dow adalah",
+"ar": "داو هو"
+},
+"로 조정 국면에 진입했고": {
+"_mt": 1,
+"en": "entered the adjustment phase with",
+"ja": "で調整局面に入った。",
+"zh-hans": "进入调整阶段",
+"zh-hant": "進入調整階段",
+"fr": "entré dans la phase d’ajustement avec",
+"de": "trat mit in die Anpassungsphase ein",
+"vi": "bước vào giai đoạn điều chỉnh với",
+"id": "memasuki tahap penyesuaian dengan",
+"ar": "دخلت مرحلة التكيف مع"
+},
+"마이크로소프트는 몇 달 전에 GPU 클러스터 사용 계약을 갱신하지 않겠다고 알려왔습니다. 저희는 GPU가 반환되기도 전에 마이크로소프트가 지불하던 요금보다 {0}% 높은 가격으로 새 고객과 계약했습니다. 클러스터를 반…": {
+"_mt": 1,
+"en": "Microsoft announced a few months ago that it would not be renewing contracts for use of GPU clusters. We signed a new customer at a price {0}% higher than what Microsoft was paying before the GPU was even returned. Back to the cluster…",
+"ja": "マイクロソフトは、数ヶ月前にGPUクラスタ使用契約を更新しないことを伝えました。私たちは、GPUが返される前にマイクロソフトが支払った料金より{0}％高い価格で新しい顧客と契約しました。クラスターを半分…",
+"zh-hans": "微软几个月前宣布，将不再续签 GPU 集群使用合同。我们以比 Microsoft 在 GPU 返还之前支付的价格高出 {0}% 的价格签下了新客户。回到集群...",
+"zh-hant": "微軟幾個月前宣佈，將不再續簽 GPU 叢集使用合同。我們以比 Microsoft 在 GPU 返還之前支付的價格高出 {0}% 的價格簽下了新客戶。回到叢集...",
+"fr": "Microsoft a annoncé il y a quelques mois qu'il ne renouvellerait pas les contrats d'utilisation des clusters GPU. Nous avons signé un nouveau client à un prix {0} % supérieur à ce que Microsoft payait avant même que le GPU ne soit restitué. Retour au cluster…",
+"de": "Microsoft hatte vor einigen Monaten angekündigt, Verträge zur Nutzung von GPU-Clustern nicht zu verlängern. Wir haben einen neuen Kunden zu einem Preis gewonnen, der um {0} % höher war als der, den Microsoft gezahlt hatte, bevor die GPU überhaupt zurückgegeben wurde. Zurück zum Cluster…",
+"vi": "Microsoft đã công bố cách đây vài tháng rằng họ sẽ không gia hạn hợp đồng sử dụng cụm GPU. Chúng tôi đã ký hợp đồng với một khách hàng mới với mức giá cao hơn {0}% so với số tiền Microsoft trả trước khi GPU được trả lại. Trở lại cụm…",
+"id": "Microsoft mengumumkan beberapa bulan lalu bahwa mereka tidak akan memperbarui kontrak untuk penggunaan cluster GPU. Kami merekrut pelanggan baru dengan harga {0}% lebih tinggi dari harga yang dibayarkan Microsoft bahkan sebelum GPU dikembalikan. Kembali ke cluster…",
+"ar": "أعلنت Microsoft قبل بضعة أشهر أنها لن تقوم بتجديد عقود استخدام مجموعات GPU. لقد وقعنا مع عميل جديد بسعر أعلى بنسبة {0}% مما كانت Microsoft تدفعه قبل إرجاع وحدة معالجة الرسومات. العودة إلى الكتلة…"
+},
+"속보 비트코인, 美 추가 금리 인상 가능성에 {0}만{1}달러대로 ‘뚝’": {
+"_mt": 1,
+"en": "Breaking News Bitcoin ‘drops’ to {0} million {1} dollars due to possibility of additional U.S. interest rate hike",
+"ja": "速報ビットコイン、米追加金利引き上げの可能性に{0}のみ{1}ドルどおり「トゥク」",
+"zh-hans": "突发新闻 由于美国可能进一步加息，比特币“下跌”至 {0} 万 {1} 美元",
+"zh-hant": "突發新聞 由於美國可能進一步加息，比特幣“下跌”至 {0} 萬 {1} 美元",
+"fr": "Dernières nouvelles Bitcoin « tombe » à {0} millions {1} de dollars en raison de la possibilité d’une hausse supplémentaire des taux d’intérêt aux États-Unis",
+"de": "Aktuelle Nachrichten Bitcoin „fällt“ auf {0} Millionen {1} Dollar aufgrund der Möglichkeit einer weiteren Zinserhöhung in den USA",
+"vi": "Tin nóng Bitcoin ‘giảm’ xuống {0} triệu {1} đô la do khả năng tăng lãi suất bổ sung của Hoa Kỳ",
+"id": "Berita Terkini Bitcoin 'turun' menjadi {0} juta {1} dolar karena kemungkinan kenaikan suku bunga AS tambahan",
+"ar": "الأخبار العاجلة \"تنخفض\" عملة البيتكوين إلى {0} مليون {1} دولار بسبب احتمال رفع أسعار الفائدة الأمريكية بشكل إضافي"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
