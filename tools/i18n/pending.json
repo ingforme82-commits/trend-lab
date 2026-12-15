@@ -18,17 +18,13 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
+"관심 종목 NXT 거래대금 {0}조": {
+"ja": "関心種目NXT取引代金{0}組"
+},
+"레인보우로보틱스": {
+"en": "Rainbow Robotics"
+},
 "미국 장단기 스프레드 축소세가 빠르게 전개되면서 {0}년 {1}월 수준과 같아졌습니다. 당시에는 연준의 기준금리 인하를 앞둔 단계였지만, 지금은 추가 금리인상을 예고한다는 차이점이 있습니다. 그럼에도 장단기 스프레드…": {
 "ja": "米国長短期スプレッドの縮小税が急速に展開し、{0}年{1}月水準と同じになりました。当時は連邦の基準金利引き下げを控えた段階でしたが、今は追加金利引き上げを予告するという違いがあります。それでも長短期スプレッド…"
-},
-"코스피 {0} (-{1}%) · 코스닥 {2} (-{3}%) · 삼성전자 -{4}% · SK하이닉스 -{5}% · 미국 정규장 마감 S&P{6} -{7}% · 나스닥{8} -{9}% · SOXL 주간거래(증권사) ${10} (+{11}% · {12} 한국 시간 조회) · KORU 주간거래(증권사) ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (-{17}%) · 브렌트 ${18} (-{19}%) · 속보 코스피, {20}%대 하락에 {21}선 아래로... 삼성전자 {22}%, SK하이닉스 {23}% 급락 · 조선비즈": {
-"ar": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} -{7}% · NASDAQ{8} -{9}% · تداول SOXL الأسبوعي (شركة الأوراق المالية) ${10} (+{11}% · {12} الاستعلام الزمني الكوري) · تداول KORU الأسبوعي (شركة الأوراق المالية) ${13} (-{14}% · {15} عرض بالتوقيت الكوري) · خام غرب تكساس الوسيط ${16} (-{17}%) · برنت ${18} (-{19}%) · الأخبار العاجلة انخفض مؤشر KOSPI تحت خط {21} مع انخفاض في نطاق {20}%... Samsung Electronics {22}%، SK Hynix {23}% هبوط · Chosun Biz",
-"de": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Regelmäßiger Handelsschluss in den USA S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Wöchentlicher Handel (Wertpapierunternehmen) ${10} (+{11}% · {12} Koreanische Zeitabfrage) · KORU Wöchentlicher Handel (Wertpapiere Unternehmen) ${13} (-{14}% · {15} Koreanische Zeitansicht) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Aktuelle Nachrichten KOSPI fällt unter die {21}-Linie mit einem Rückgang im Bereich von {20}%... Samsung Electronics {22}%, SK Hynix {23}% Einbruch · Chosun Biz",
-"en": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · US regular trading close S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Weekly trading (Securities company) ${10} (+{11}% · {12} Korean time inquiry) · KORU Weekly trading (Securities company) ${13} (-{14}% · {15} Korean time view) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News KOSPI falls below the {21} line with a drop in the {20}% range... Samsung Electronics {22}%, SK Hynix {23}% plunge · Chosun Biz",
-"fr": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Clôture régulière aux États-Unis S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Négociation hebdomadaire (société de valeurs mobilières) {10} $ (+{11}% · {12} enquête horaire coréenne) · KORU Négociation hebdomadaire (société de valeurs mobilières) {13} $ (-{14}% · {15} heure coréenne) · WTI {16} $ (-{17}%) · Brent ${18} (-{19}%) · Dernières nouvelles Le KOSPI tombe en dessous de la ligne {21} avec une baisse dans la fourchette de {20}%... Samsung Electronics {22}%, SK Hynix {23}% plongent · Chosun Biz",
-"id": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Penutupan perdagangan reguler AS S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Perdagangan mingguan (Perusahaan sekuritas) ${10} (+{11}% · {12} penyelidikan waktu Korea) · KORU Perdagangan mingguan (Perusahaan sekuritas) ${13} (-{14}% · {15} tampilan waktu Korea) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Berita Terkini KOSPI berada di bawah garis {21} dengan penurunan dalam kisaran {20}%... Samsung Electronics {22}%, SK Hynix {23}% anjlok · Chosun Biz",
-"vi": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Giao dịch hàng tuần (Công ty chứng khoán) ${10} (+{11}% · {12} Truy vấn giờ Hàn Quốc) · KORU Giao dịch hàng tuần (Công ty chứng khoán) ${13} (-{14}% · {15} Xem giờ Hàn Quốc) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Tin nóng KOSPI giảm xuống dưới đường {21} với mức giảm trong phạm vi {20}%... Samsung Electronics {22}%, SK Hynix {23}% sụt giảm · Chosun Biz",
-"zh-hans": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · 三星电子 -{4}% · SK Hynix -{5}% · 美国常规交易收市 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL 每周交易 (证券公司) ${10} (+{11}% · {12} 韩国时间查询) · KORU 每周交易(证券公司) ${13} (-{14}% · {15}韩国时间观点) · WTI ${16} (-{17}%) · 布伦特原油 ${18} (-{19}%) · 突发新闻 KOSPI 跌破 {21} 线，跌幅在 {20}% 范围内...三星电子 {22}%、SK 海力士 {23}% 暴跌 · Chosun Biz",
-"zh-hant": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · 三星電子 -{4}% · SK Hynix -{5}% · 美國常規交易收市 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL 每週交易 (證券公司) ${10} (+{11}% · {12} 韓國時間查詢) · KORU 每週交易(證券公司) ${13} (-{14}% · {15}韓國時間觀點) · WTI ${16} (-{17}%) · 布倫特原油 ${18} (-{19}%) · 突發新聞 KOSPI 跌破 {21} 線，跌幅在 {20}% 範圍內...三星電子 {22}%、SK 海力士 {23}% 暴跌 · Chosun Biz"
 }
 }
