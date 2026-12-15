@@ -91,7 +91,9 @@ console.log("주봉 보기: PASS");
   assert.ok(h.includes("ch-tag t-w5") && h.includes("ch-tag t-res"), "5일선·추세 저항선 칸");
   for (const k of ["t-wpx", "t-hs", "t-ext", "t-old", "t-px\""]) assert.ok(!h.includes(`ch-tag ${k}`), k);
   assert.ok(!h.includes('class="ch-wpx'), "일봉 현재가 선 없음");
-  assert.ok((h.match(/class="ch-tag /g) || []).length <= 4, "네 개 이하");
+  // 12/15 운영자: 청록 실선(지지 추세선)의 오늘 값 칸 — 전저점 칸(테두리)과 따로
+  assert.ok(h.includes("ch-tag t-lsup") && h.includes(">₩99<"), "지지 추세선 칸 = lo_now");
+  assert.ok((h.match(/class="ch-tag /g) || []).length <= 5, "다섯 개 이하");
   console.log("일봉 가격 칸: PASS");
 }
 // 전고점·전저점 = 가장 최근 큰 고점·저점(앞 5봉·뒤 3~5봉) — 코스피 12/4 5,682.55 · 11/23 4,586.80 모양

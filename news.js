@@ -2087,7 +2087,7 @@
         + `<line x1="${X(bk)}" y1="${Y(up(bk))}" x2="${X(n)}" y2="${Y(up(n))}" class="ch-res ch-dash"><title>추세 저항선 ${chFmt(cc, up(n - 1))}</title></line>`;
     }
     const supportPoints = [lowerStart, ...(it.lower_path || []).map(p => p[0]).filter(i => i > lowerStart && i < n - 1), n - 1];
-    if (okCh && !aboveCh) s += `<polyline points="${supportPoints.map(i => `${X(i)},${Y(lo(i))}`).join(" ")}" fill="none" class="ch-sup"/><line x1="${X(n - 1)}" y1="${Y(lo(n - 1))}" x2="${X(n)}" y2="${Y(lo(n))}" class="ch-sup ch-dash"/>`;
+    if (okCh && !aboveCh) s += `<polyline points="${supportPoints.map(i => `${X(i)},${Y(lo(i))}`).join(" ")}" fill="none" class="ch-sup"><title>지지 추세선 ${chFmt(cc, lo(n - 1))}</title></polyline><line x1="${X(n - 1)}" y1="${Y(lo(n - 1))}" x2="${X(n)}" y2="${Y(lo(n))}" class="ch-sup ch-dash"/>`;
     s += `</g>`;
     if (okCh) {
       it.hi.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][2])}" r="3.5" class="ch-dot-r"/>`);
@@ -2122,7 +2122,11 @@
     //   · 전저점 지지(청록, 가장 최근 큰 저점). 현재가는 카드 글자로 보이므로 칸·선 없음. 같은 가격 표시면 앞 순서를 남긴다.
     const ma5Now = Number.isFinite(it.ma5) && it.ma5 > 0 ? it.ma5 : ma[n - 1];
     const labels = new Set(), tags = [];
-    for (const level of [ma5Now && [ma5Now, "t-w5"], okCh && [up(n - 1), "t-res"], L.res && [L.res.v, "t-hr"], L.sup && [L.sup.v, "t-sup"]]) {
+    // 12/15 운영자 "스퀘어 등 저가 지지 라인 가격 맞는지": 차트의 청록 실선(저점을 이은 지지 추세선)에는 가격 칸이 없고 청록 칸은
+    //   전저점(점선) 값이라, 선과 숫자가 어긋나 보였다(SK스퀘어 선 ≈59만 · 칸 628,000(11/25 저가)). 저항 쪽과 같게 지지 추세선의
+    //   오늘 값을 청록 칸(t-lsup, 실선 = 꽉 찬 칸)으로 붙이고, 전저점은 테두리 칸(t-sup, 점선)으로 구분한다. 선을 그리는 종목만.
+    const supLine = okCh && !aboveCh ? lo(n - 1) : null;
+    for (const level of [ma5Now && [ma5Now, "t-w5"], okCh && [up(n - 1), "t-res"], supLine != null && [supLine, "t-lsup"], L.res && [L.res.v, "t-hr"], L.sup && [L.sup.v, "t-sup"]]) {
       if (!level || !inY(level[0])) continue;
       const [value, k] = level, label = chFmt(cc, value);
       if (labels.has(label)) continue;
