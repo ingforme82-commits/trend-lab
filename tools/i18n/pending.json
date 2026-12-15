@@ -12,6 +12,15 @@
 "PLUS 삼성전자선물 인버스{0}X 일봉·하락 채널·{1}일선": {
 "ja": "PLUSサムスン電子ギフトインバース{0}X一峰・下落チャンネル・{1}一線"
 },
+"S&P{0} +{1}% · 나스닥{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 美 {10}월 생산자물가 전월 대비 {11}%↓…유가 하락에 숨고르기(종합) · 연합뉴스": {
+"de": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten Erzeugerpreis in den USA {10} im Vergleich zum Vormonat um {11}% gesunken... Eine Verschnaufpause wegen sinkender Ölpreise (umfassend) · Yonhap News",
+"en": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News US {10} month producer price down {11}% compared to previous month... Taking a breather due to falling oil prices (comprehensive) · Yonhap News",
+"fr": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles Prix à la production aux États-Unis {10} mois en baisse de {11}% par rapport au mois précédent... Prendre une pause en raison de la chute des prix du pétrole (complet) · Actualités Yonhap",
+"id": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Harga produsen AS {10} bulan turun {11}% dibandingkan bulan sebelumnya... Mengambil jeda karena jatuhnya harga minyak (komprehensif) · Berita Yonhap",
+"vi": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin tức nóng hổi Giá sản xuất tháng của Hoa Kỳ {10} giảm {11}% so với tháng trước... Hít một hơi do giá dầu giảm (toàn diện) · Yonhap News",
+"zh-hans": "标准普尔{0} +{1}% · 纳斯达克{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 美国 {10} 月生产者价格较上月下降 {11}%...因油价下跌而喘口气（综合）· 韩联社新闻",
+"zh-hant": "標準普爾{0} +{1}% · 納斯達克{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 美國 {10} 月生產者價格較上月下降 {11}%...因油價下跌而喘口氣（綜合）· 韓聯社新聞"
+},
 "SOL SK하이닉스선물 인버스{0}X 일봉·하락 채널·{1}일선": {
 "ja": "SOL SKハイニックスプレゼントインバース{0}X一峰・下落チャンネル・{1}一線"
 },
@@ -20,18 +29,5 @@
 },
 "{0}) Nvidia, 대중국 수출규제를 준수한 AI칩(L{1}, RTX Pro {2}/{3}D 등)까지 중국 출하 중단, {4}월 RTX Pro {5} 선적도 취소": {
 "ja": "{0}) Nvidia、大中国輸出規制を遵守したAIチップ(L{1}、RTX Pro{2}/{3}Dなど)まで中国出荷中止、{4}月RTX Pro{5}発送もキャンセル"
-},
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
-},
-"코스피 종가 {0} (-{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (+{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (-{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} -{13}% · 속보 Apple, 휴스턴에서 최초의 미국산 Mac mini 배송 시작 · CNBC": {
-"ar": "سعر إغلاق KOSPI {0} (-{1}%) · العناصر محل الاهتمام مبلغ تداول NXT {2} تريليون · السوق الحرة SOXL ${3} (+{4}% · {5} الاستعلام عن الوقت الكوري) · السوق الحرة KORU ${6} (-{7}% · {8} الاستعلام عن الوقت الكوري) · {9} ارجع إلى مؤشر الوقت S&P{10} -{11}% · Nasdaq{12} -{13}% · الأخبار العاجلة Apple في هيوستن يبدأ شحن أول جهاز Mac mini أمريكي الصنع · CNBC",
-"de": "KOSPI-Schlusskurs {0} (-{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (+{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (-{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} -{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten Apple in Houston First Der in den USA hergestellte Mac mini beginnt mit der Auslieferung · CNBC",
-"en": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (+{4}% · {5} Korean time inquiry) · KORU free market ${6} (-{7}% · {8} Korean time inquiry) · {9} Refer to time index S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking news Apple in Houston First US-made Mac mini begins shipping · CNBC",
-"fr": "Cours de clôture du KOSPI {0} (-{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL {3} $ (+{4}% · {5} enquête temporelle coréenne) · Marché libre KORU ${6} (-{7}% · {8} enquête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} -{11}% · Nasdaq{12} -{13}% · Dernières nouvelles Apple à Houston Premier Mac fabriqué aux États-Unis mini commence à être expédié · CNBC",
-"id": "Harga penutupan KOSPI {0} (-{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (+{4}% · {5} penyelidikan waktu Korea) · Pasar bebas KORU ${6} (-{7}% · {8} penyelidikan waktu Korea) · {9} Lihat indeks waktu S&P{10} -{11}% · Nasdaq{12} -{13}% · Berita terkini Apple di Houston First Mac mini buatan AS mulai dikirimkan · CNBC",
-"vi": "Giá đóng cửa KOSPI {0} (-{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (+{4}% · {5} Truy vấn theo giờ Hàn Quốc) · Thị trường tự do KORU ${6} (-{7}% · {8} Truy vấn theo giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} -{11}% · Nasdaq{12} -{13}% · Tin nóng Apple tại Houston Máy Mac mini đầu tiên do Mỹ sản xuất bắt đầu vận chuyển · CNBC",
-"zh-hans": "KOSPI 收盘价 {0} (-{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (+{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (-{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} -{11}% · 纳斯达克{12} -{13}% · 突发新闻 苹果休斯顿第一台美国制造的 Mac mini 开始发货 · CNBC",
-"zh-hant": "KOSPI 收盤價 {0} (-{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (+{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (-{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} -{11}% · 納斯達克{12} -{13}% · 突發新聞 蘋果休斯頓第一臺美國製造的 Mac mini 開始發貨 · CNBC"
 }
 }
