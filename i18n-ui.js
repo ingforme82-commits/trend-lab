@@ -24452,6 +24452,42 @@ window.TRL_UI = {
 "vi": "bảo hiểm phi nhân thọ",
 "id": "asuransi non-jiwa",
 "ar": "غير التأمين على الحياة"
+},
+"{0} · 중앙이코노미뉴스 · 실시간 주식뉴스 경유": {
+"_mt": 1,
+"en": "{0} · Via JoongAng Economy News · Real-time stock news",
+"ja": "{0} · 中央エコノミーニュース · リアルタイム株式ニュース経由",
+"zh-hans": "{0} · 取自中央经济新闻 · 实时股票新闻",
+"zh-hant": "{0} · 取自中央經濟新聞 · 實時股票新聞",
+"fr": "{0} · Via JoongAng Economy News · Actualités boursières en temps réel",
+"de": "{0} · Über JoongAng Economy News · Echtzeit-Aktiennachrichten",
+"vi": "{0} · Via Tin tức kinh tế JooAng · Tin tức chứng khoán theo thời gian thực",
+"id": "{0} · Melalui Berita Ekonomi JoongAng · Berita saham real-time",
+"ar": "{0} · عبر JoongAng Economic News · أخبار الأسهم في الوقت الحقيقي"
+},
+"{0}/{1} 프리마켓 시세 확인 중": {
+"_mt": 1,
+"en": "{0}/{1} Checking flea market price",
+"ja": "{0}/{1} フリーマーケット相場確認中",
+"zh-hans": "{0}/{1}查看跳蚤市场价格",
+"zh-hant": "{0}/{1}檢視跳蚤市場價格",
+"fr": "{0}/{1} Vérifier le prix du marché aux puces",
+"de": "{0}/{1} Flohmarktpreis prüfen",
+"vi": "{0}/{1} Kiểm tra giá chợ trời",
+"id": "{0}/{1} Memeriksa harga pasar loak",
+"ar": "{0}/{1} التحقق من سعر سوق البرغوث"
+},
+"속보 애틀랜타 연준의 Bostic은 {0}월 도트 플롯의 {1}년 금리 예측에서 제외: WSJ": {
+"_mt": 1,
+"en": "BREAKING NEWS Atlanta Fed's Bostic excluded from {1} year interest rate forecast in {0} month dot plot: WSJ",
+"ja": "速報 アトランタ連盟のBosticは{0}月ドットプロットの{1}年金利予測から除外：WSJ",
+"zh-hans": "突发新闻 亚特兰大联储的 Bostic 被排除在 {0} 月点阵图中的 {1} 年利率预测之外：《华尔街日报》",
+"zh-hant": "突發新聞 亞特蘭大聯儲的 Bostic 被排除在 {0} 月點陣圖中的 {1} 年利率預測之外：《華爾街日報》",
+"fr": "DERNIÈRES NOUVELLES Bostic de la Fed d'Atlanta exclu des prévisions de taux d'intérêt de {1} an dans un diagramme en points de {0} mois : WSJ",
+"de": "AKTUELLE NACHRICHTEN Bostic von der Atlanta Fed wurde in {0} Monaten von der Zinsprognose für {1} Jahr ausgeschlossen Dot Plot: WSJ",
+"vi": "TIN MỚI NHẤT Bostic của Fed Atlanta bị loại khỏi dự báo lãi suất {1} năm trong biểu đồ dấu chấm tháng {0}: WSJ",
+"id": "BREAKING NEWS Bostic dari Fed Atlanta dikecualikan dari perkiraan suku bunga {1} tahun di dot plot {0} bulan: WSJ",
+"ar": "أخبار عاجلة تم استبعاد بوستيك من بنك الاحتياطي الفيدرالي في أتلانتا من توقعات أسعار الفائدة لعام {1} في مخطط نقطي لمدة {0} شهر: وول ستريت جورنال"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

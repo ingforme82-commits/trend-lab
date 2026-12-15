@@ -18,13 +18,20 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
+"{0}) Nvidia, 대중국 수출규제를 준수한 AI칩(L{1}, RTX Pro {2}/{3}D 등)까지 중국 출하 중단, {4}월 RTX Pro {5} 선적도 취소": {
+"ja": "{0}) Nvidia、大中国輸出規制を遵守したAIチップ(L{1}、RTX Pro{2}/{3}Dなど)まで中国出荷中止、{4}月RTX Pro{5}発送もキャンセル"
+},
 "관심 종목 NXT 거래대금 {0}조": {
 "ja": "関心種目NXT取引代金{0}組"
 },
-"레인보우로보틱스": {
-"en": "Rainbow Robotics"
-},
-"미국 장단기 스프레드 축소세가 빠르게 전개되면서 {0}년 {1}월 수준과 같아졌습니다. 당시에는 연준의 기준금리 인하를 앞둔 단계였지만, 지금은 추가 금리인상을 예고한다는 차이점이 있습니다. 그럼에도 장단기 스프레드…": {
-"ja": "米国長短期スプレッドの縮小税が急速に展開し、{0}年{1}月水準と同じになりました。当時は連邦の基準金利引き下げを控えた段階でしたが、今は追加金利引き上げを予告するという違いがあります。それでも長短期スプレッド…"
+"코스피 종가 {0} (-{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (+{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (-{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} -{13}% · 속보 애틀랜타 연준의 Bostic은 {14}월 도트 플롯의 {15}년 금리 예측에서 제외: WSJ · Seeking Alpha": {
+"ar": "سعر إغلاق KOSPI {0} (-{1}%) · العناصر محل الاهتمام مبلغ تداول NXT {2} تريليون · السوق الحرة SOXL ${3} (+{4}% · {5} الاستعلام عن الوقت الكوري) · السوق الحرة KORU ${6} (-{7}% · {8} الاستعلام عن الوقت الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} -{11}% · ناسداك{12} -{13}% · الأخبار العاجلة أتلانتا تم استبعاد بنك الاحتياطي الفيدرالي Bostic من توقعات أسعار الفائدة لمدة {15} عامًا في مخطط نقطي لمدة {14} شهرًا: وول ستريت جورنال · البحث عن ألفا",
+"de": "KOSPI-Schlusskurs {0} (-{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (+{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (-{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} -{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten Atlanta Fed Bostic wurde von der {15}-Jahres-Zinsprognose im {14}-Monats-Punktdiagramm ausgeschlossen: WSJ · Seeking Alpha",
+"en": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (+{4}% · {5} Korean time inquiry) · KORU free market ${6} (-{7}% · {8} Korean time inquiry) · {9} Time index reference S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking news Atlanta Fed Bostic excluded from {15} year interest rate forecast in {14} month dot plot: WSJ · Seeking Alpha",
+"fr": "Cours de clôture du KOSPI {0} (-{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (+{4}% · {5} enquête temporelle coréenne) · Marché libre KORU ${6} (-{7}% · {8} enquête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} -{11}% · Nasdaq{12} -{13}% · Dernières nouvelles Atlanta Fed Bostic exclu de Prévisions des taux d'intérêt de {15} ans dans un diagramme de points de {14} mois : WSJ · Seeking Alpha",
+"id": "Harga penutupan KOSPI {0} (-{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (+{4}% · {5} penyelidikan waktu Korea) · Pasar bebas KORU ${6} (-{7}% · {8} penyelidikan waktu Korea) · {9} Lihat indeks waktu S&P{10} -{11}% · Nasdaq{12} -{13}% · Berita terkini Atlanta Fed Bostic dikecualikan dari {15} perkiraan suku bunga tahun di {14} plot titik bulan: WSJ · Mencari Alpha",
+"vi": "Giá đóng cửa KOSPI {0} (-{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (+{4}% · {5} Truy vấn theo giờ Hàn Quốc) · Thị trường tự do KORU ${6} (-{7}% · {8} Truy vấn theo giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} -{11}% · Nasdaq{12} -{13}% · Tin nóng Atlanta Fed Bostic bị loại trừ khỏi {15} dự báo lãi suất năm trong {14} tháng chấm chấm: WSJ · Seeking Alpha",
+"zh-hans": "KOSPI 收盘价 {0} (-{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (+{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (-{7}% · {8} 韩国时间查询) · {9} 时间指数参考 S&P{10} -{11}% · 纳斯达克{12} -{13}% · 突发新闻 亚特兰大联储Bostic 被排除在 {14} 个月点状图中的 {15} 年利率预测之外：《华尔街日报》 · Seeking Alpha",
+"zh-hant": "KOSPI 收盤價 {0} (-{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (+{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (-{7}% · {8} 韓國時間查詢) · {9} 時間指數參考 S&P{10} -{11}% · 納斯達克{12} -{13}% · 突發新聞 亞特蘭大聯儲Bostic 被排除在 {14} 個月點狀圖中的 {15} 年利率預測之外：《華爾街日報》 · Seeking Alpha"
 }
 }
