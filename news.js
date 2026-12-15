@@ -2003,6 +2003,13 @@
     const rows = src.rows || [], last = rows.at(-1);
     if (!last) return src;
     const md = on.trade_date.slice(5).replace("-", "/");
+    // 애프터 첫 관측가는 당일 시가가 아니다. 정규장 몸통과 시간외 범위·체결가를 분리한다.
+    if (on.sess === "post" || on.market_session === "AFTER") {
+      const bar = regular.rows?.at(-1);
+      if (last[0] !== md || bar?.[0] !== md || !(bar[1] > 0 && bar[4] > 0)) return src;
+      const merged = [md, bar[1], Math.max(last[2], bar[2], v[1]), Math.min(last[3], bar[3], v[2]), bar[4]];
+      return {...src, rows: [...rows.slice(0, -1), merged], onBar: on, afterMark: v[3]};
+    }
     if (last[0] === md) {
       const merged = [md, v[0], Math.max(last[2], v[1]), Math.min(last[3], v[2]), last[4]];
       return {...src, rows: [...rows.slice(0, -1), merged], onBar: on};
@@ -2080,6 +2087,7 @@
     rows.forEach((r, i) => { const [, o, h, l, c] = r, col = c >= o ? "var(--market-up)" : "var(--market-down)";
       s += `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}"/><rect x="${X(i) - cw / 2}" y="${Y(Math.max(o, c))}" width="${cw}" height="${Math.max(1, Math.abs(Y(o) - Y(c)))}" fill="${col}" rx="1"${i === n - 1 && (it.live || it.onBar) ? ' class="ch-live"' : ""}/>`; });
     if (it.onBar && rows[n - 1]) {                   // 12/14: 오버나이트·프리 진행 봉 표시(세션 이름 · 마지막 체결 시각)
+      if (it.afterMark > 0) s += `<circle cx="${X(n - 1)}" cy="${Y(it.afterMark)}" r="2.5" fill="#a78bfa" stroke="#fff" stroke-width=".6"/>`;
       const lb = `${it.onBar.session_label || "시간외"} ${hm(it.onBar.at)}`;
       s += `<text x="${X(n - 1) - 6}" y="${Math.max(M.t + 9, Y(rows[n - 1][2]) - 5)}" class="ch-ax" text-anchor="end">${esc(lb)}</text>`;
     }
