@@ -1527,6 +1527,14 @@
       if (r) { r[2] = Math.max(r[2], d[2]); r[3] = Math.min(r[3], d[3]); if (k > src[src.length - 1][0]) r[4] = d[4]; }
     }
     const last = rows[rows.length - 1];
+    if (it.code.endsWith(".TW")) {
+      const week = daily.filter((d) => chMonday(d[0], nowMs) === last[0]);
+      // When Monday is available, build the current Taiwan week from the daily chart.
+      if (week.length && week[0][0] === last[0].slice(5).replace("-", "/")) {
+        last.splice(1, 4, week[0][1], Math.max(...week.map((d) => d[2])),
+          Math.min(...week.map((d) => d[3])), week.at(-1)[4]);
+      }
+    }
     const wk = chMonday(it.day, nowMs), todayWk = chMonday(new Date(nowMs + 9 * 3600e3).toISOString().slice(5, 10).replace("-", "/"), nowMs);
     const kDow = new Date(nowMs + 9 * 3600e3).getUTCDay();
     const regularPx = it.px > 0 && (!it.session || it.session === "정규장") && !it.stale;

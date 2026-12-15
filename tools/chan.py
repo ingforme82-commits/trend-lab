@@ -1105,6 +1105,29 @@ def daily_cache_day(cc: str, code: str, now: datetime) -> str:
     return now.astimezone(ZoneInfo(zone)).strftime("%Y-%m-%d") if zone else now.strftime("%Y-%m-%d")
 
 
+def twse_daily_corrections(code, rows, now):
+    """Restore verified TWSE closes within the current daily chart window."""
+    if not rows:
+        return rows
+    local_day = now.astimezone(ZoneInfo("Asia/Taipei")).date()
+    corrections = _load(ROOT / "data" / "twse-daily-corrections.json").get(code, {})
+    if not corrections:
+        return rows
+
+    def trading_day(md):
+        year = local_day.year - (md > local_day.strftime("%m/%d"))
+        return datetime.strptime(f"{year}/{md}", "%Y/%m/%d").date()
+
+    by_day = {row[0]: row for row in rows}
+    first_day = trading_day(rows[0][0])
+    for iso, values in corrections.items():
+        day = datetime.fromisoformat(iso).date()
+        if first_day <= day <= local_day:
+            md = day.strftime("%m/%d")
+            by_day[md] = [md, *values]
+    return sorted(by_day.values(), key=lambda row: trading_day(row[0]))
+
+
 def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
     """(일봉 + 오늘 봉, 오늘 봉이 진행 중인가)."""
     if cc == "kr_index":
@@ -1256,6 +1279,8 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
         if kc:
             d, o, h, l, _ = rows[-1][:5]
             rows[-1] = [d, o, max(h, kc), min(l, kc), kc]
+    if cc == "tw":
+        rows = twse_daily_corrections(code, rows, now)
     in_session = _is_current_session_bar(cc, live, rows, now, code)
     return rows[-NBARS:], in_session
 
