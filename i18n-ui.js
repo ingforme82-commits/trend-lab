@@ -24680,6 +24680,30 @@ window.TRL_UI = {
 "vi": "tượng trưng",
 "id": "Simbolis",
 "ar": "رمزي"
+},
+"현재 주요 PC 브랜드의 재고는 {0}주분에 근접합니다. PC 업체들은 {1}년 상반기 발주를 줄여 낸드 제조사에 가격 인하를 요구하고 있지만, 제조사들은 여전히 가격을 낮추는 데 소극적입니다.": {
+"_mt": 1,
+"en": "Currently, inventory of major PC brands is close to {0} weekly supply. PC companies are requesting NAND manufacturers to reduce prices by reducing orders in the first half of {1}, but manufacturers are still passive in lowering prices.",
+"ja": "現在、主要なPCブランドの在庫は{0}週分に近いです。 PCメーカーは{1}年上半期の発注を減らしてNANDメーカーに価格引き下げを要求しているが、メーカーは依然として価格を下げるのに消極的です。",
+"zh-hans": "目前，各大PC品牌库存已接近{0}周供应量。上半年PC企业通过减少订单的方式要求NAND厂商降价{1}，但厂商仍然被动降价。",
+"zh-hant": "目前，各大PC品牌庫存已接近{0}周供應量。上半年PC企業透過減少訂單的方式要求NAND廠商降價{1}，但廠商仍然被動降價。",
+"fr": "Actuellement, l’inventaire des grandes marques de PC est proche de {0} approvisionnement hebdomadaire. Les fabricants de PC demandent aux fabricants de NAND de réduire leurs prix en réduisant leurs commandes au premier semestre {1}, mais les fabricants restent passifs dans la baisse des prix.",
+"de": "Derzeit liegt der Lagerbestand der großen PC-Marken bei nahezu {0} wöchentlichem Vorrat. PC-Unternehmen fordern NAND-Hersteller auf, die Preise zu senken, indem sie ihre Bestellungen im ersten Halbjahr reduzieren {1}, aber die Hersteller bleiben bei Preissenkungen passiv.",
+"vi": "Hiện tại, lượng tồn kho của các thương hiệu PC lớn gần bằng {0} nguồn cung hàng tuần. Các công ty PC đang yêu cầu các nhà sản xuất NAND giảm giá bằng cách giảm đơn hàng trong nửa đầu năm {1}, nhưng các nhà sản xuất vẫn thụ động trong việc hạ giá.",
+"id": "Saat ini, persediaan merek PC besar mendekati {0} pasokan mingguan. Perusahaan PC meminta produsen NAND untuk menurunkan harga dengan mengurangi pesanan pada paruh pertama tahun {1}, namun produsen masih pasif dalam menurunkan harga.",
+"ar": "في الوقت الحالي، يقترب مخزون العلامات التجارية الكبرى لأجهزة الكمبيوتر من {0} العرض الأسبوعي. تطلب شركات أجهزة الكمبيوتر من الشركات المصنعة لـ NAND خفض الأسعار عن طريق تقليل الطلبات في النصف الأول من {1}، لكن الشركات المصنعة لا تزال سلبية في خفض الأسعار."
+},
+"속보 [속보]뉴욕증시, 오라클 호실적에도 AI 불안에 하락 마감…나스닥 {0}↓": {
+"_mt": 1,
+"en": "Breaking News [Breaking News] New York stock market closes lower due to AI anxiety despite Oracle's strong performance... Nasdaq {0}↓",
+"ja": "速報 【速報】ニューヨーク証券市場、オラクル好実的にもAI不安に下落締め切り…ナスダック {0}↓",
+"zh-hans": "突发新闻【突发新闻】尽管甲骨文表现强劲，纽约股市仍因AI焦虑收低...纳斯达克{0}↓",
+"zh-hant": "突發新聞【突發新聞】儘管甲骨文表現強勁，紐約股市仍因AI焦慮收低...納斯達克{0}↓",
+"fr": "Dernières nouvelles [Breaking News] La bourse de New York clôture en baisse en raison de l'anxiété liée à l'IA malgré les solides performances d'Oracle... Nasdaq {0}↓",
+"de": "Aktuelle Nachrichten [Aktuelle Nachrichten] Der New Yorker Aktienmarkt schließt aufgrund der Angst vor KI trotz der starken Leistung von Oracle niedriger ... Nasdaq {0}↓",
+"vi": "Breaking News [Breaking News] Thị trường chứng khoán New York đóng cửa thấp hơn do lo lắng về AI bất chấp hiệu suất mạnh mẽ của Oracle... Nasdaq {0}↓",
+"id": "Breaking News [Breaking News] Pasar saham New York ditutup lebih rendah karena kecemasan AI meskipun kinerja Oracle kuat... Nasdaq {0}↓",
+"ar": "الأخبار العاجلة [أخبار عاجلة] سوق الأسهم في نيويورك يغلق على انخفاض بسبب القلق بشأن الذكاء الاصطناعي على الرغم من الأداء القوي لشركة أوراكل... ناسداك {0}↓"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
