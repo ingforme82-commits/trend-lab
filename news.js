@@ -733,10 +733,40 @@
       drawChan();
     } catch { /* Keep the last successful snapshot. */ }
   }
+  // 12/15 운영자 "대만·일본·중국 한국장 보면서 바로": 서버 /asia(15초 저장)를 장중 15초마다 — 원천 체결 시각·지연을 그대로 표시
+  let asiaRt = [];
+  const ASIA_RT = new Set(["TAIEX", "^N225", "000001.SS", "000300.SS", "^HSI"]);
+  async function loadAsiaRt(force) {
+    const base = window.trlRtUrl;
+    if (!base) return;
+    const k = kst(Date.now()), hmK = k.getHours() * 100 + k.getMinutes();
+    if (!force && (k.getDay() === 0 || k.getDay() === 6 || hmK < 855 || hmK >= 1710)) return;
+    try {
+      const r = await fetch(`${base}/asia`, { mode: "cors", signal: AbortSignal.timeout(8000) });
+      if (!r.ok) return;
+      const j = await r.json();
+      asiaRt = (j.rows || []).filter((w) => ASIA_RT.has(w?.sym) && [w.px, w.chg, w.at].every(Number.isFinite) && w.px > 0);
+      drawWorld();
+    } catch { /* 다음 회차에 다시 */ }
+  }
+  function asiaRtStamp(w) {
+    const t = hm(w.at) + " KST";
+    const lagMin = Math.round((Date.now() - w.at) / 60000);
+    if (w.session === "장중") return lagMin >= 3 ? `${t} 체결 · ${lagMin}분 지연` : `${t} 체결 · 장중`;
+    if (w.session === "점심 휴장") return `${t} 체결 · 점심 휴장`;
+    if (w.session === "장 마감") return `${t} 체결 · 장 마감`;
+    return `${t} 마지막 체결 · ${w.session === "장 전" ? "장 전" : "휴장"}`;
+  }
   function worldQuotes() {
     const rows = new Map(world.filter((w) => w.sym !== "GC=F").map((w) => [w.sym, w]));
+    for (const row of asiaRt) {
+      const prior = rows.get(row.sym);
+      if (!prior || row.at >= prior.at) rows.set(row.sym, {...(prior || {}), ...row, trend: prior?.trend,
+        rebound: row.low > 0 ? Math.round((row.px / row.low - 1) * 1e4) / 100 : prior?.rebound});
+    }
     for (const row of asiaQuotes) {
       const prior = rows.get(row.sym);
+      if (prior?.rt && prior.at >= row.at) { if (!prior.trend && row.trend) rows.set(row.sym, {...prior, trend: row.trend}); if (row.sym === "TAIEX") rows.delete("xyz:EWT"); continue; }
       if (!prior || row.at > prior.at) rows.set(row.sym, {...row, trend: row.trend || prior?.trend});
       else if (row.at === prior.at && !prior.trend) rows.set(row.sym, row);
       else if (!prior.trend && row.trend) rows.set(row.sym, {...prior, trend: row.trend});
@@ -746,6 +776,7 @@
   }
   function worldQuoteStamp(w) {
     if (w.live) return "24시간 거래";
+    if (w.rt) return asiaRtStamp(w);
     const time = hm(w.at) + " KST";
     if (w.sym === "TAIEX" && w.day) {
       if (!w.intraday) return w.day + " 공식 종가 · TWSE";
@@ -3082,6 +3113,8 @@
   })();
   loadAsiaQuotes();
   setInterval(loadAsiaQuotes, 60000);
+  setTimeout(() => loadAsiaRt(true), 3000); setTimeout(() => loadAsiaRt(true), 12000);   // 처음엔 시간과 관계없이(마지막 체결·세션 표시)
+  setInterval(() => loadAsiaRt(false), 15000);
   loadMarketCredit();
   setInterval(loadMarketCredit, 60000);
   setInterval(loadNotes, 600000);

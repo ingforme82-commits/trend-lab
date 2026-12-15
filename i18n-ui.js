@@ -3841,6 +3841,72 @@ window.TRL_UI = {
 "id": "{0} artikel asing diterjemahkan otomatis",
 "ar": "ترجمة آلية لـ {0} مقالات أجنبية"
 },
+"{0}:{1} KST 체결 · 장중": {
+"en": "{0}:{1} KST trade · Open",
+"ja": "{0}:{1} KST 約定 · 取引中",
+"zh-hans": "{0}:{1} KST 成交 · 交易中",
+"zh-hant": "{0}:{1} KST 成交 · 交易中",
+"fr": "{0}:{1} KST transaction · En séance",
+"de": "{0}:{1} KST Abschluss · Handel läuft",
+"vi": "{0}:{1} KST khớp lệnh · Đang giao dịch",
+"id": "{0}:{1} KST transaksi · Sesi berjalan",
+"ar": "{0}:{1} KST صفقة · التداول جارٍ"
+},
+"{0}:{1} KST 체결 · {2}분 지연": {
+"en": "{0}:{1} KST trade · {2} min delayed",
+"ja": "{0}:{1} KST 約定 · {2}分遅延",
+"zh-hans": "{0}:{1} KST 成交 · 延迟{2}分钟",
+"zh-hant": "{0}:{1} KST 成交 · 延遲{2}分鐘",
+"fr": "{0}:{1} KST transaction · différé de {2} min",
+"de": "{0}:{1} KST Abschluss · {2} Min. verzögert",
+"vi": "{0}:{1} KST khớp lệnh · trễ {2} phút",
+"id": "{0}:{1} KST transaksi · tertunda {2} mnt",
+"ar": "{0}:{1} KST صفقة · متأخرة {2} دقيقة"
+},
+"{0}:{1} KST 체결 · 점심 휴장": {
+"en": "{0}:{1} KST trade · Lunch break",
+"ja": "{0}:{1} KST 約定 · 昼休み",
+"zh-hans": "{0}:{1} KST 成交 · 午间休市",
+"zh-hant": "{0}:{1} KST 成交 · 午間休市",
+"fr": "{0}:{1} KST transaction · Pause déjeuner",
+"de": "{0}:{1} KST Abschluss · Mittagspause",
+"vi": "{0}:{1} KST khớp lệnh · Nghỉ trưa",
+"id": "{0}:{1} KST transaksi · Istirahat siang",
+"ar": "{0}:{1} KST صفقة · استراحة الغداء"
+},
+"{0}:{1} KST 체결 · 장 마감": {
+"en": "{0}:{1} KST trade · Closed",
+"ja": "{0}:{1} KST 約定 · 取引終了",
+"zh-hans": "{0}:{1} KST 成交 · 已收盘",
+"zh-hant": "{0}:{1} KST 成交 · 已收盤",
+"fr": "{0}:{1} KST transaction · Clôturé",
+"de": "{0}:{1} KST Abschluss · Handelsschluss",
+"vi": "{0}:{1} KST khớp lệnh · Đã đóng cửa",
+"id": "{0}:{1} KST transaksi · Ditutup",
+"ar": "{0}:{1} KST صفقة · أُغلق التداول"
+},
+"{0}:{1} KST 마지막 체결 · 장 전": {
+"en": "{0}:{1} KST last trade · Pre-open",
+"ja": "{0}:{1} KST 最終約定 · 取引開始前",
+"zh-hans": "{0}:{1} KST 最后成交 · 开盘前",
+"zh-hant": "{0}:{1} KST 最後成交 · 開盤前",
+"fr": "{0}:{1} KST dernière transaction · Avant ouverture",
+"de": "{0}:{1} KST letzter Abschluss · Vor Handelsbeginn",
+"vi": "{0}:{1} KST khớp lệnh cuối · Trước giờ mở cửa",
+"id": "{0}:{1} KST transaksi terakhir · Sebelum buka",
+"ar": "{0}:{1} KST آخر صفقة · قبل الافتتاح"
+},
+"{0}:{1} KST 마지막 체결 · 휴장": {
+"en": "{0}:{1} KST last trade · Market closed",
+"ja": "{0}:{1} KST 最終約定 · 休場",
+"zh-hans": "{0}:{1} KST 最后成交 · 休市",
+"zh-hant": "{0}:{1} KST 最後成交 · 休市",
+"fr": "{0}:{1} KST dernière transaction · Marché fermé",
+"de": "{0}:{1} KST letzter Abschluss · Börse geschlossen",
+"vi": "{0}:{1} KST khớp lệnh cuối · Nghỉ giao dịch",
+"id": "{0}:{1} KST transaksi terakhir · Pasar libur",
+"ar": "{0}:{1} KST آخر صفقة · السوق مغلق"
+},
 "{0} 기준": {
 "en": "As of {0}",
 "ja": "{0} 時点",

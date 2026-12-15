@@ -5,6 +5,7 @@ GitHub 를 거치면 몇 분 늦는다 → Oracle 서버 → (Cloudflare 터널 
 - 12/5 방문 집계에 새 창(세션)·유입 채널·사람 표시·재방문 추가(visitor_stats.py, 본문 512바이트까지).
 - 12/5 화면 문구 번역 중계 GET·POST /tr(ui_translate.py, 상태는 GET /tr?lang=_stats · 12/5 한도 조정). ui_translate.py 만 바꾸면 autopull 이 재시작하지 않으니 이 파일도 함께 고친다.
 - 12/5 ⭐ 내 종목 일봉 조회 GET /q?code=TSLA(daily_q.py — 사이트 주소에서 온 요청만, 10분 저장·접속당 한도). daily_q.py 만 바꾸면 재시작이 안 되니 이 파일도 함께 고친다.
+- 12/15 아시아 지수 실시간 GET /asia(asia_rt — 대만 가권·니케이·상하이·CSI300·항셍, 15초 저장, 사이트 주소에서 온 요청만).
 - 12/7 넥장 프리·애프터 현재가 GET /nx?codes=005930,000660(daily_q.nx — 사이트 주소에서 온 요청만, 50초 저장).
 - 12/5 ⭐ 담기 익명 집계 POST /pick {code}(pick_stats.py — 날짜·종목코드·횟수만, 운영자 전용 확인 python3 tools/pick_stats.py).
 - 터널 주소(https://….trycloudflare.com)는 rt_url.txt 에 적고, live_news 가 news.json 'rt_url' 로 싣는다(주소가 바뀌어도 사이트가 따라감).
@@ -36,6 +37,7 @@ import daily_q  # noqa: E402
 import extended  # noqa: E402
 import us_session  # noqa: E402
 import pick_stats  # noqa: E402
+import asia_rt  # noqa: E402
 
 RT = keystore.state_dir() / "rt.json"
 URL_FILE = keystore.state_dir() / "rt_url.txt"
@@ -180,6 +182,21 @@ class H(BaseHTTPRequestHandler):
             body = json.dumps(ui_translate.table(lang), ensure_ascii=False).encode('utf-8')
             self.send_response(200)
             self._tr_headers(None, 'public, max-age=120')
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if self.path.split('?')[0] == '/asia':               # 12/15 대만·일본·중국·홍콩 지수 실시간(15초 저장)
+            origin = self.headers.get('Origin')
+            if origin not in visitor_stats.ORIGINS:
+                self.send_error(403)
+                return
+            try:
+                out = asia_rt.snapshot()
+            except Exception:
+                out = {'rows': []}
+            body = json.dumps(out, ensure_ascii=False).encode('utf-8')
+            self.send_response(200)
+            self._tr_headers(origin, 'public, max-age=10')
             self.end_headers()
             self.wfile.write(body)
             return
