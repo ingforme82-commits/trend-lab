@@ -24488,6 +24488,30 @@ window.TRL_UI = {
 "vi": "TIN MỚI NHẤT Bostic của Fed Atlanta bị loại khỏi dự báo lãi suất {1} năm trong biểu đồ dấu chấm tháng {0}: WSJ",
 "id": "BREAKING NEWS Bostic dari Fed Atlanta dikecualikan dari perkiraan suku bunga {1} tahun di dot plot {0} bulan: WSJ",
 "ar": "أخبار عاجلة تم استبعاد بوستيك من بنك الاحتياطي الفيدرالي في أتلانتا من توقعات أسعار الفائدة لعام {1} في مخطط نقطي لمدة {0} شهر: وول ستريت جورنال"
+},
+"{0} · 요약하는 고잉": {
+"_mt": 1,
+"en": "{0} · Going to summarize",
+"ja": "{0} ・要約するゴイング",
+"zh-hans": "{0} · 总结一下",
+"zh-hant": "{0} · 總結一下",
+"fr": "{0} · Je vais résumer",
+"de": "{0} · Ich fasse zusammen",
+"vi": "{0} · Đi tổng kết",
+"id": "{0} · Akan meringkas",
+"ar": "{0} · الذهاب إلى تلخيص"
+},
+"속보 Apple, 휴스턴에서 최초의 미국산 Mac mini 배송 시작": {
+"_mt": 1,
+"en": "BREAKING NEWS Apple begins shipping first US-made Mac mini in Houston",
+"ja": "速報アップル、ヒューストンで初のアメリカ製Mac mini発送開始",
+"zh-hans": "突发新闻 Apple 开始在休斯顿发货第一台美国制造的 Mac mini",
+"zh-hant": "突發新聞 Apple 開始在休斯頓發貨第一臺美國製造的 Mac mini",
+"fr": "DERNIÈRES NOUVELLES Apple commence à expédier le premier Mac mini fabriqué aux États-Unis à Houston",
+"de": "AKTUELLE NACHRICHTEN Apple beginnt mit der Auslieferung des ersten in den USA hergestellten Mac mini in Houston",
+"vi": "TIN TỨC Apple bắt đầu vận chuyển máy Mac mini đầu tiên do Mỹ sản xuất tại Houston",
+"id": "BREAKING NEWS Apple mulai mengirimkan Mac mini pertama buatan AS di Houston",
+"ar": "أخبار عاجلة تبدأ شركة Apple في شحن أول جهاز Mac mini أمريكي الصنع في هيوستن"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
