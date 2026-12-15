@@ -24104,6 +24104,138 @@ window.TRL_UI = {
 "vi": "Sinh học Phương Đông",
 "id": "Bio Orient",
 "ar": "اورينت بيو"
+},
+"{0}-{1}-{2} {3} KST · 네이버·NH": {
+"_mt": 1,
+"en": "{0}-{1}-{2} {3} KST · Naver · NH",
+"ja": "{0}-{1}-{2} {3} KST・ネイバー・NH",
+"zh-hans": "{0}-{1}-{2}{3} KST·Naver·NH",
+"zh-hant": "{0}-{1}-{2}{3} KST·Naver·NH",
+"fr": "{0}-{1}-{2} {3} KST · Naver · NH",
+"de": "{0}-{1}-{2} {3} KST · Naver · NH",
+"vi": "{0}-{1}-{2} {3} KST · Naver · NH",
+"id": "{0}-{1}-{2} {3} KST · Naver · NH",
+"ar": "{0}-{1}-{2} {3} بتوقيت كوريا · نيفير · نيو هامبشاير"
+},
+"수요 회복 가격대에서도 높은 영업이익률 유지 전망.": {
+"_mt": 1,
+"en": "The operating profit margin is expected to remain high even in the demand recovery price range.",
+"ja": "需要回復価格帯でも高い営業利益率維持見通し。",
+"zh-hans": "即使在需求恢复价格范围内，预计营业利润率仍将保持在较高水平。",
+"zh-hant": "即使在需求恢復價格範圍內，預計營業利潤率仍將保持在較高水平。",
+"fr": "La marge bénéficiaire d’exploitation devrait rester élevée même dans la fourchette de prix de reprise de la demande.",
+"de": "Es wird erwartet, dass die Betriebsgewinnmarge auch im Preisbereich zur Nachfrageerholung hoch bleiben wird.",
+"vi": "Biên lợi nhuận hoạt động dự kiến ​​sẽ vẫn ở mức cao ngay cả trong phạm vi giá phục hồi nhu cầu.",
+"id": "Margin laba operasional diperkirakan akan tetap tinggi bahkan dalam kisaran harga pemulihan permintaan.",
+"ar": "ومن المتوقع أن يظل هامش الربح التشغيلي مرتفعاً حتى في النطاق السعري لاسترداد الطلب."
+},
+"난야 PCB · 하한가": {
+"_mt": 1,
+"en": "Nanya PCB · Lower limit price",
+"ja": "南野PCB・下限",
+"zh-hans": "南亚PCB·下限价",
+"zh-hant": "南亞PCB·下限價",
+"fr": "Nanya PCB · Prix limite inférieur",
+"de": "Nanya PCB · Unterer Grenzpreis",
+"vi": "Nanya PCB · Giá giới hạn thấp hơn",
+"id": "Nanya PCB · Harga batas bawah",
+"ar": "Nanya PCB · سعر الحد الأدنى"
+},
+"난야 PCB · 하한가 일봉·하락 채널·{0}일선": {
+"_mt": 1,
+"en": "Nanya PCB·lower limit price daily·down channel·{0}line",
+"ja": "南野PCB・下限街一峰・下落チャンネル・{0}一線",
+"zh-hans": "南亚PCB·每日跌停价·下行通道·{0}线",
+"zh-hant": "南亞PCB·每日跌停價·下行通道·{0}線",
+"fr": "Nanya PCB · prix limite inférieur quotidien · canal descendant · {0} ligne",
+"de": "Nanya PCB·unterer Grenzpreis täglich·Abwärtskanal·{0}Linie",
+"vi": "Nanya PCB·giá giới hạn thấp hơn hàng ngày·kênh giảm·{0}dòng",
+"id": "Nanya PCB·harga batas bawah setiap hari·saluran bawah·{0}garis",
+"ar": "Nanya PCB·سعر الحد الأدنى يوميًا·القناة السفلية·{0}الخط"
+},
+"🇹🇼 난야 PCB · 하한가": {
+"_mt": 1,
+"en": "🇹🇼 Nanya PCB · Lower limit price",
+"ja": "🇹🇼南野PCB・下限",
+"zh-hans": "🇹🇼 南亚PCB · 下限价",
+"zh-hant": "🇹🇼 南亞PCB · 下限價",
+"fr": "🇹🇼 Nanya PCB · Prix limite inférieur",
+"de": "🇹🇼 Nanya PCB · Unterer Grenzpreis",
+"vi": "🇹🇼 Nanya PCB · Giá giới hạn thấp hơn",
+"id": "🇹🇼 Nanya PCB · Harga batas bawah",
+"ar": "🇹🇼 Nanya PCB · سعر الحد الأدنى"
+},
+"속보 AI 투자에 대한 우려와 연준의 금리 인상으로 구리 가격 {0}년 만에 최저치 하락": {
+"_mt": 1,
+"en": "Breaking News Copper prices fall to lowest level in {0} years due to concerns over AI investment and Federal Reserve interest rate hike",
+"ja": "速報AI投資に対する懸念と連盟の金利引き上げで銅価格{0}年ぶりに最低値下落",
+"zh-hans": "突发新闻 由于对人工智能投资和美联储加息的担忧，铜价跌至{0}年来最低水平",
+"zh-hant": "突發新聞 由於對人工智慧投資和美聯儲加息的擔憂，銅價跌至{0}年來最低水平",
+"fr": "Dernières nouvelles Les prix du cuivre tombent à leur plus bas niveau depuis {0} ans en raison des inquiétudes concernant les investissements dans l'IA et la hausse des taux d'intérêt de la Réserve fédérale.",
+"de": "Aktuelle Nachrichten Die Kupferpreise fallen aufgrund von Bedenken hinsichtlich KI-Investitionen und der Zinserhöhung der Fed auf den niedrigsten Stand seit {0} Jahren",
+"vi": "Tin nóng Giá đồng giảm xuống mức thấp nhất trong {0} năm do lo ngại về đầu tư AI và việc Fed tăng lãi suất",
+"id": "Berita Terkini Harga tembaga turun ke level terendah dalam {0} tahun karena kekhawatiran terhadap investasi AI dan kenaikan suku bunga Fed",
+"ar": "الأخبار العاجلة تنخفض أسعار النحاس إلى أدنى مستوى لها منذ {0} سنوات بسبب المخاوف بشأن الاستثمار في الذكاء الاصطناعي ورفع أسعار الفائدة الفيدرالية"
+},
+"상승 {0}/{1} · 더핑크퐁컴퍼니, 에스엠, 하이브": {
+"_mt": 1,
+"en": "Rise {0}/{1} · The Pink Pong Company, SM, Hive",
+"ja": "上昇{0}/{1}・ダーピンクフォンカンパニー、SM、ハイブ",
+"zh-hans": "崛起 {0}/{1} · 粉红乒乓球公司、SM、Hive",
+"zh-hant": "崛起 {0}/{1} · 粉紅乒乓球公司、SM、Hive",
+"fr": "Montée {0}/{1} · The Pink Pong Company, SM, Hive",
+"de": "Rise {0}/{1} · The Pink Pong Company, SM, Hive",
+"vi": "Rise {0}/{1} · The Pink Pong Company, SM, Hive",
+"id": "Bangkit {0}/{1} · Perusahaan Pink Pong, SM, Hive",
+"ar": "صعود {0}/{1} · شركة Pink Pong، SM، Hive"
+},
+"상승 {0}/{1} · 루닛, 쓰리빌리언, 씨어스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Lunit, 3billion, Sears",
+"ja": "上昇{0}/{1}・ルーネット、スリービリオン、シアーズ",
+"zh-hans": "崛起 {0}/{1} · Lunit，30 亿，西尔斯",
+"zh-hant": "崛起 {0}/{1} · Lunit，30 億，西爾斯",
+"fr": "Augmentation {0}/{1} · Lunit, 3 milliards, Sears",
+"de": "Aufstieg {0}/{1} · Lunit, 3 Milliarden, Sears",
+"vi": "Rise {0}/{1} · Lunit, 3 tỷ, Sears",
+"id": "Bangkit {0}/{1} · Lunit, 3 miliar, Sears",
+"ar": "الارتفاع {0}/{1} · لونيت، 3 مليارات، سيرز"
+},
+"상승 {0}/{1} · 오리엔트바이오, 엠비디, 올릭스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Orient Bio, MBD, Olix",
+"ja": "上昇{0}/{1}・オリエントバイオ、エンビディ、オリックス",
+"zh-hans": "崛起 {0}/{1} · 东方生物、MBD、Olix",
+"zh-hant": "崛起 {0}/{1} · 東方生物、MBD、Olix",
+"fr": "Montée {0}/{1} · Orient Bio, MBD, Olix",
+"de": "Rise {0}/{1} · Orient Bio, MBD, Olix",
+"vi": "Rise {0}/{1} · Orient Bio, MBD, Olix",
+"id": "Bangkit {0}/{1} · Orient Bio, MBD, Olix",
+"ar": "الارتفاع {0}/{1} · أورينت بيو، إم بي دي، أوليكس"
+},
+"상승 {0}/{1} · 하이젠알앤엠, 에이엘로봇, 대성하이텍": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Heizen R&M, AL Robot, Daesung Hitech",
+"ja": "上昇{0}/{1}",
+"zh-hans": "Rise {0}/{1} · Heizen R&M、AL Robot、大成高科技",
+"zh-hant": "Rise {0}/{1} · Heizen R&M、AL Robot、大成高科技",
+"fr": "Montée {0}/{1} · Heizen R&M, AL Robot, Daesung Hitech",
+"de": "Aufstieg {0}/{1} · Heizen R&M, AL Robot, Daesung Hitech",
+"vi": "Rise {0}/{1} · Heizen R&M, AL Robot, Daesung Hitech",
+"id": "Bangkit {0}/{1} · Heizen R&M, Robot AL, Daesung Hitech",
+"ar": "الارتفاع {0}/{1} · Heizen R&M، AL Robot، Daesung Hitech"
+},
+"액스비스": {
+"_mt": 1,
+"en": "Axbis",
+"ja": "アクスビス",
+"zh-hans": "阿克斯比斯",
+"zh-hant": "阿克斯比斯",
+"fr": "Axebis",
+"de": "Axbis",
+"vi": "Axbis",
+"id": "Axis",
+"ar": "أكبيس"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

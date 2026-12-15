@@ -18,24 +18,7 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
-"{0} KST · {1}분 지연": {
-"de": "{0} KST · {1} Minuten Verzögerung",
-"en": "{0} KST · {1} minute delay",
-"fr": "{0} KST · {1} minute de retard",
-"id": "{0} KST · penundaan {1} menit",
-"ja": "{0} KST・{1}分遅延",
-"vi": "{0} KST · {1} phút trễ",
-"zh-hans": "{0} KST · {1} 分钟延迟",
-"zh-hant": "{0} KST · {1} 分鐘延遲"
-},
-"코스피 {0} (-{1}%) · 코스닥 {2} (-{3}%) · 삼성전자 -{4}% · SK하이닉스 -{5}% · 미국 정규장 마감 S&P{6} -{7}% · 나스닥{8} -{9}% · SOXL 주간거래(증권사) 마지막 체결 ${10} ({11}% · {12}) · KORU 주간거래(증권사) 마지막 체결 ${13} ({14}% · {15}) · WTI ${16} (-{17}%) · 브렌트 ${18} (-{19}%) · 속보 [속보]코스피, {20}% 넘게 밀려…{21}거래일 만에 {22}선 붕괴 · 이데일리": {
-"ar": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL التداول الأسبوعي (شركة الأوراق المالية) الاستنتاج الأخير ${10} ({11}% · {12}) · التداول الأسبوعي KORU (شركة الأوراق المالية) الاستنتاج الأخير ${13} ({14}% · {15}) · خام غرب تكساس الوسيط ${16} (-{17}%) · برنت ${18} (-{19}%) · الأخبار العاجلة [أخبار عاجلة] انخفض مؤشر كوسبي بأكثر من {20}%... {21} انهار الخط {22} بعد يوم تداول واحد فقط · Edaily",
-"de": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · regulärer Handelsschluss in den USA S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Wöchentlicher Handel (Wertpapierunternehmen) letzte Schlussfolgerung ${10} ({11}% · {12}) · KORU wöchentlicher Handel (Wertpapierunternehmen) letzte Schlussfolgerung ${13} ({14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News [Breaking News] KOSPI fällt um mehr als {20}%… {21} Die {22}-Linie brach nach nur einem Handelstag zusammen · Edaily",
-"en": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · US regular trading close S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Weekly trading (securities company) last conclusion ${10} ({11}% · {12}) · KORU weekly trading (securities company) last conclusion ${13} ({14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News [Breaking News] KOSPI falls by more than {20}%… {21} The {22} line collapsed after just one trading day · Edaily",
-"fr": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Clôture régulière aux États-Unis S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Négociation hebdomadaire (société de valeurs mobilières) dernière conclusion ${10} ({11}% · {12}) · Négociation hebdomadaire KORU (société de valeurs mobilières) dernière conclusion ${13} ({14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News [Breaking News] Le KOSPI chute de plus de {20}%… {21} La ligne {22} s'est effondrée après une seule journée de bourse · Edaily",
-"id": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Penutupan perdagangan reguler AS S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Perdagangan mingguan (perusahaan sekuritas) kesimpulan terakhir ${10} ({11}% · {12}) · Perdagangan mingguan KORU (perusahaan sekuritas) kesimpulan terakhir ${13} ({14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News [Breaking News] KOSPI turun lebih dari {20}%… {21} Garis {22} runtuh setelah hanya satu hari perdagangan · Edaily",
-"vi": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Giao dịch thường xuyên của Hoa Kỳ đóng cửa S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Kết luận cuối cùng về giao dịch hàng tuần (công ty chứng khoán) ${10} ({11}% · {12}) · Kết luận cuối cùng về giao dịch hàng tuần của KORU (công ty chứng khoán) ${13} ({14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Tin nóng [Tin nóng] KOSPI giảm hơn {20}%… {21} Đường {22} sụp đổ chỉ sau một ngày giao dịch · Edaily",
-"zh-hans": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · 三星电子 -{4}% · SK Hynix -{5}% · 美国常规交易收盘 S&P{6} -{7}% · 纳斯达克{8} -{9}% · SOXL 每周交易（证券公司）最后结论 ${10} ({11}% · {12}) · KORU 每周交易（证券）公司）最后结论 ${13} ({14}% · {15}) · WTI ${16} (-{17}%) · 布伦特原油 ${18} (-{19}%) · 突发新闻 [突发新闻] KOSPI 下跌超过 {20}%… {21} {22} 线在一个交易日后崩溃 · Edaily",
-"zh-hant": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · 三星電子 -{4}% · SK Hynix -{5}% · 美國常規交易收盤 S&P{6} -{7}% · 納斯達克{8} -{9}% · SOXL 每週交易（證券公司）最後結論 ${10} ({11}% · {12}) · KORU 每週交易（證券）公司）最後結論 ${13} ({14}% · {15}) · WTI ${16} (-{17}%) · 布倫特原油 ${18} (-{19}%) · 突發新聞 [突發新聞] KOSPI 下跌超過 {20}%… {21} {22} 線在一個交易日後崩潰 · Edaily"
+"📐 장중(정규장) {0}일선 상향 관측 — 삼성 인버스 {1}X 코스닥{2} 선물 ETN {3}원이 {4}일선 {5}원 위로 (어제 {6}원은 {7}일선 아래) · 채널 상단선 {8}원까지 +{9}%": {
+"ja": "📐 チャンジュン(正規長) {0}一線上向き観測 - サムスンインバース{1}Xコスダック{2}プレゼントETN{3}ウォンが{4}一線{5}ウォン上（昨日{6}ウォンは{7}一線下）・チャンネル上段線{8}ウォンまで+{9}%"
 }
 }
