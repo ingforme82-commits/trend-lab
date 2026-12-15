@@ -1539,6 +1539,9 @@
     const kDow = new Date(nowMs + 9 * 3600e3).getUTCDay();
     const regularPx = it.px > 0 && (!it.session || it.session === "정규장") && !it.stale;
     if (wk && wk === last[0] && regularPx) { last[2] = Math.max(last[2], it.px); last[3] = Math.min(last[3], it.px); last[4] = it.px; }
+    if (it.krView && it.live && !it.stale && it.px > 0 && wk === last[0] && daily.at(-1)?.[0] === it.day) {
+      last[2] = Math.max(last[2], it.px); last[3] = Math.min(last[3], it.px); last[4] = it.px;
+    }
     const cur = last[0] === todayWk && kDow >= 1 && kDow <= 5;
     return {rows, cur, wait: !!(wk && wk > rows[rows.length - 1][0]), synthetic};
   }
@@ -1584,15 +1587,32 @@
     const ma = (v, k, c) => v == null ? `<i class="${c}"></i><span>${k}</span> <span>자료 부족</span>` : `<i class="${c}"></i><span>${k}</span> <b class="${c}">${chFmt(cc, v)}</b> <span>${px >= v ? "위" : "아래"}</span>`;
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 정규장 주봉·5주선·20주선">${s}</svg>`
       + `<p class="ch-leg ch-wk-leg"><i class="lwpx ${pxDir}"></i><span>현재가</span> <b class="lwpx ${pxDir}">${chFmt(cc, px)}</b>${ma(v5, "5주선", "lm5")}${ma(v20, "20주선", "lm20")}</p>`
-      + `<p class="ch-leg"><span>${w.synthetic ? "일봉으로 만든 주봉(최근 " + w.rows.length + "주)" : "정규장 주봉"}</span>${w.cur ? " · <span>이번 주 봉 진행 중</span>" : ""}${w.wait ? " · <span>이번 주 봉 준비 중</span>" : ""}${at ? ` · <span>${hm(at)} KST 받음</span>` : ""} · <span>추세 판정은 일봉 기준</span></p>`;
+      + `<p class="ch-leg"><span>${w.synthetic ? "일봉으로 만든 주봉(최근 " + w.rows.length + "주)" : it.krView ? "주봉 · NXT 포함" : "정규장 주봉"}</span>${w.cur ? " · <span>이번 주 봉 진행 중</span>" : ""}${w.wait ? " · <span>이번 주 봉 준비 중</span>" : ""}${at ? ` · <span>${hm(at)} KST 받음</span>` : ""} · <span>추세 판정은 일봉 기준</span></p>`;
   }
   // 카드의 그래프 칸: 주봉을 골랐으면 주봉(자료가 없으면 안내 + 일봉), 아니면 일봉 그대로
+  // 2026-11-25 NXT 19:56 저가 및 통합 종가 (시세24, 일별 통합시세).
+  // 정규장 원본·신호를 변경하지 않고 표시용 과거 봉만 보완한다.
+  function chKrView(reg, quote, now = Date.now()) {
+    if (reg.code !== "005930") return null;
+    const rows = (quote.rows || []).map(r => {
+      if (r[0] === "11/25" && chMonday(r[0], now) === "2026-11-23" &&
+          r[1] === 178500 && r[2] === 179900 && r[4] === 170700)
+        return [r[0], r[1], r[2], Math.min(r[3], 166000), 166900];
+      return r;
+    });
+    const last = rows.at(-1);
+    if (quote.live && !quote.stale && last && last[0] === quote.day && quote.px > 0)
+      rows[rows.length-1] = [last[0],last[1],Math.max(last[2],quote.px),Math.min(last[3],quote.px),quote.px];
+    return {...quote, rows, display: { ...reg.display, rows }, krView: true};
+  }
   function chTfBox(it, cc, daily) {
     const wk = chIsWk(it.code);
     const tg = `<div class="ch-tf" role="group" aria-label="봉 단위"><button type="button" data-tf="d" data-code="${esc(it.code)}"${wk ? "" : ' class="on" aria-pressed="true"'}>일봉</button><button type="button" data-tf="w" data-code="${esc(it.code)}"${wk ? ' class="on" aria-pressed="true"' : ""}>주봉</button></div>`;
-    if (!wk) return tg + daily();
+    const recent = it.krView ? it.rows.slice(-20).filter(r => r[3] > 0).sort((a,b)=>a[3]-b[3])[0] : null;
+    const low = recent ? '<p class="ch-leg">최근 20거래일 저가 ' + chFmt(cc, recent[3]) + ' · ' + esc(recent[0]) + ' · NXT 포함</p>' : '';
+    if (!wk) return tg + daily() + low;
     const w = chWkRows(it);
-    if (w && w.rows.length >= 2) return tg + chWkChart(it, cc, w);
+    if (w && w.rows.length >= 2) return tg + chWkChart(it, cc, w) + low;
     if (!chWkState.data) chLoadWk();
     const busy = chWkState.loading || (!chWkState.data && !chWkState.failed);
     return tg + `<p class="ch-leg">${busy ? "주봉 불러오는 중…" : "이 종목은 주봉 자료 준비 중입니다 · 일봉을 보여 드립니다"}</p>` + daily();
@@ -2626,12 +2646,13 @@
         const cmeLabel = it.live && !it.stale ? "CME 현재가" : "CME 마지막 시세";
         const ses = [CME_INDEX_FUTURES.has(regular.code) ? cmeLabel : chMarketSession(it, g.cc), it.stale ? "cls" : it.session && it.session !== "정규장" ? "ext" : it.live ? "live" : "cls"];
         // 12/7: 지수 pt 표기(units=kr_index)와 별개로 미국 카드는 미국 경로(정규장 종가 | 시간외·선물 실시간)를 타야 한다
+        const krView = chKrView(regular, it);
         const cx = chCloseExt(regular, it, g.cc === "us" ? "us" : units) || {cells: "", notes: ""};
         // 11/28 운영자 "전에 했던 방식": ① 종목명 + 상태 색 네모 ② 종가 두 칸 나란히 ③ 현재가·등락 따로 한 줄 크게
         html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${kPct}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span>${candleTag}<small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : it.delayed ? " · 지연" : "") : ""}</small></div>
-          ${review.html || ""}${cx.notes}${chTfBox(regular, units, () => chChart(chExtChart(it.sharedPremarket ? regular : it, regular, g.cc), units, horizontal, review))}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
+          ${review.html || ""}${cx.notes}${chTfBox(krView || regular, units, () => chChart(krView || chExtChart(it.sharedPremarket ? regular : it, regular, g.cc), units, horizontal, review))}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
       });
       html += `</div></div>`;
       if (g === pairEnd) { html += `</div>`; pairEnd = null; }
