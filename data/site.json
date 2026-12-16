@@ -20,6 +20,32 @@
  "free": "커피 · 와이파이 · 사무실 이용 모두 무료",
  "spotlight": [
   {
+   "id": "SNDK",
+   "name": "샌디스크",
+   "market": "미국",
+   "yf": "SNDK",
+   "kw": "샌디스크|Sandisk|\\bSNDK\\b",
+   "kind": "⚡ 급등 대형주",
+   "reason": "12/16(수) 정규장 개장 후 30분 +8.52% · 시가총액 약 1,046억 달러 · 업종 컴퓨터 하드웨어",
+   "hl": "xyz:SNDK",
+   "on": true,
+   "auto": true,
+   "since": "2026-12-17"
+  },
+  {
+   "id": "WDC",
+   "name": "웨스턴 디지털",
+   "market": "미국",
+   "yf": "WDC",
+   "kw": "웨스턴|Western|\\bWDC\\b",
+   "kind": "⚡ 급등 대형주",
+   "reason": "12/16(수) 정규장 개장 후 30분 +8.51% · 시가총액 약 1,272억 달러 · 업종 컴퓨터 하드웨어",
+   "on": true,
+   "auto": true,
+   "since": "2026-12-01",
+   "hl": "xyz:WDC"
+  },
+  {
    "id": "ORCL",
    "name": "오라클",
    "market": "미국",
@@ -33,21 +59,39 @@
    "since": "2026-12-16"
   },
   {
-   "id": "NEOCLOUD",
-   "name": "코어위브·네오클라우드",
+   "id": "MEMORY",
+   "name": "메모리·스토리지",
    "market": "미국",
-   "hl": "xyz:CRWV",
-   "on": true,
-   "since": "2026-10-27",
-   "kw": "코어위브|CoreWeave|CRWV|네오클라우드|neocloud|네비우스|Nebius|NBIS|IREN|아이렌",
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +1.79%(전일 종가 대비) · 개장 후 +0.22% · 4종목 중 4종목 상승 · 최고 IREN +2.51%",
+   "kw": "마이크론|Micron|샌디스크|SanDisk|웨스턴디지털|Western Digital|시게이트|Seagate|메모리|D램|DRAM|낸드|NAND|HBM",
    "members": {
-    "CRWV": "코어위브",
-    "NBIS": "네비우스",
-    "IREN": "IREN",
-    "CORZ": "코어사이언티픽"
+    "MU": "마이크론",
+    "SNDK": "샌디스크",
+    "WDC": "웨스턴디지털",
+    "STX": "시게이트"
    },
-   "auto": true
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +7.67%(전일 종가 대비) · 개장 후 +1.36% · 4종목 중 4종목 상승 · 최고 웨스턴디지털 +8.46% · 관련 속보 15건(12시간)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:MU",
+   "since": "2026-11-03"
+  },
+  {
+   "id": "SEMIEQ",
+   "name": "반도체 장비",
+   "market": "미국",
+   "kw": "ASML|어플라이드|Applied Materials|램리서치|Lam Research|KLA|반도체 장비",
+   "members": {
+    "ASML": "ASML",
+    "AMAT": "어플라이드",
+    "LRCX": "램리서치",
+    "KLAC": "KLA",
+    "TER": "테라다인"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +6.20%(전일 종가 대비) · 개장 후 +0.52% · 5종목 중 5종목 상승 · 최고 테라다인 +7.68% · 관련 속보 1건(12시간)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:AMAT",
+   "since": "2026-11-11"
   },
   {
    "id": "USSEMI",
@@ -64,11 +108,29 @@
     "MRVL": "마벨",
     "INTC": "인텔"
    },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +0.85%(전일 종가 대비) · 개장 후 +0.09% · 8종목 중 4종목 상승 · 최고 ARM +4.36% · 관련 속보 38건(12시간)",
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +3.76%(전일 종가 대비) · 개장 후 -0.96% · 8종목 중 8종목 상승 · 최고 ARM +7.10% · 관련 속보 49건(12시간)",
    "on": true,
    "auto": true,
    "hl": "xyz:SMH",
    "since": "2026-10-31"
+  },
+  {
+   "id": "NEOCLOUD",
+   "name": "코어위브·네오클라우드",
+   "market": "미국",
+   "hl": "xyz:CRWV",
+   "on": false,
+   "since": "2026-10-27",
+   "kw": "코어위브|CoreWeave|CRWV|네오클라우드|neocloud|네비우스|Nebius|NBIS|IREN|아이렌",
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +1.79%(전일 종가 대비) · 개장 후 +0.22% · 4종목 중 4종목 상승 · 최고 IREN +2.51%",
+   "members": {
+    "CRWV": "코어위브",
+    "NBIS": "네비우스",
+    "IREN": "IREN",
+    "CORZ": "코어사이언티픽"
+   },
+   "auto": true,
+   "until": "2026-12-17"
   },
   {
    "id": "MAG7",
@@ -85,28 +147,11 @@
     "TSLA": "테슬라"
    },
    "reason": "미국 개장(23:30) 후 30분 · 평균 +0.62%(전일 종가 대비) · 개장 후 -0.70% · 7종목 중 5종목 상승 · 최고 테슬라 +3.30% · 관련 속보 16건(12시간)",
-   "on": true,
+   "on": false,
    "auto": true,
    "hl": "xyz:MAGS",
-   "since": "2026-11-21"
-  },
-  {
-   "id": "MEMORY",
-   "name": "메모리·스토리지",
-   "market": "미국",
-   "kw": "마이크론|Micron|샌디스크|SanDisk|웨스턴디지털|Western Digital|시게이트|Seagate|메모리|D램|DRAM|낸드|NAND|HBM",
-   "members": {
-    "MU": "마이크론",
-    "SNDK": "샌디스크",
-    "WDC": "웨스턴디지털",
-    "STX": "시게이트"
-   },
-   "reason": "평균 3일 연속 상승 · 최근 5거래일 합계 +5.21%(일봉 종가 기준)",
-   "on": true,
-   "auto": true,
-   "hl": "xyz:MU",
-   "since": "2026-11-03",
-   "kind": "📈 연일 상승"
+   "since": "2026-11-21",
+   "until": "2026-12-17"
   },
   {
    "id": "UAL",
@@ -193,25 +238,6 @@
    "auto": true,
    "hl": "xyz:TSLA",
    "since": "2026-11-05",
-   "until": "2026-12-16"
-  },
-  {
-   "id": "SEMIEQ",
-   "name": "반도체 장비",
-   "market": "미국",
-   "kw": "ASML|어플라이드|Applied Materials|램리서치|Lam Research|KLA|반도체 장비",
-   "members": {
-    "ASML": "ASML",
-    "AMAT": "어플라이드",
-    "LRCX": "램리서치",
-    "KLAC": "KLA",
-    "TER": "테라다인"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +0.71%(전일 종가 대비) · 개장 후 -0.81% · 5종목 중 4종목 상승 · 최고 ASML +2.17%",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:AMAT",
-   "since": "2026-11-11",
    "until": "2026-12-16"
   },
   {
@@ -406,20 +432,6 @@
    "kind": "⚡ 급등 대형주",
    "reason": "11/30(월) 정규장 개장 후 30분 +9.79% · 시가총액 약 1,285억 달러 · 업종 컴퓨터 하드웨어",
    "hl": "xyz:STX",
-   "on": false,
-   "auto": true,
-   "since": "2026-12-01",
-   "until": "2026-12-08"
-  },
-  {
-   "id": "WDC",
-   "name": "웨스턴 디지털",
-   "market": "미국",
-   "yf": "WDC",
-   "kw": "웨스턴|Western|\\bWDC\\b",
-   "kind": "⚡ 급등 대형주",
-   "reason": "11/30(월) 정규장 개장 후 30분 +9.28% · 시가총액 약 1,195억 달러 · 업종 컴퓨터 하드웨어",
-   "hl": "xyz:WDC",
    "on": false,
    "auto": true,
    "since": "2026-12-01",
