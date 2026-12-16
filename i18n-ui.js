@@ -25112,6 +25112,126 @@ window.TRL_UI = {
 "vi": "người bán hàng",
 "id": "penjual",
 "ar": "بائع"
+},
+"에이전트AI": {
+"_mt": 1,
+"en": "Agent AI",
+"ja": "エージェントAI",
+"zh-hans": "人工智能代理",
+"zh-hant": "人工智慧代理",
+"fr": "Agent IA",
+"de": "Agenten-KI",
+"vi": "Đặc vụ AI",
+"id": "Agen AI",
+"ar": "الوكيل AI"
+},
+"속보 코스피, 간신히 반등해 {0}선 사수…코스닥 {1}% 하락": {
+"_mt": 1,
+"en": "Breaking News KOSPI barely rebounds and takes the {0} line... KOSDAQ {1}% decline",
+"ja": "速報コスピ、ようやく反騰し{0}選手…コスダック {1}% 低下",
+"zh-hans": "突发新闻 KOSPI 几乎没有反弹并采取 {0} 线... KOSDAQ {1}% 下跌",
+"zh-hant": "突發新聞 KOSPI 幾乎沒有反彈並採取 {0} 線... KOSDAQ {1}% 下跌",
+"fr": "Dernières nouvelles Le KOSPI rebondit à peine et passe la ligne {0}... KOSDAQ {1}% de baisse",
+"de": "Aktuelle Nachrichten KOSPI erholt sich kaum und erreicht die {0}-Linie... KOSDAQ-Rückgang um {1} %",
+"vi": "Tin nóng KOSPI hầu như không phục hồi và vượt qua đường {0}... KOSDAQ {1}% giảm",
+"id": "Berita Terkini KOSPI hampir tidak rebound dan mengambil garis {0}... KOSDAQ {1}% menurun",
+"ar": "الأخبار العاجلة بالكاد يرتد مؤشر KOSPI ويأخذ الخط {0}... تراجع مؤشر KOSDAQ {1}%"
+},
+"GC메디아이": {
+"_mt": 1,
+"en": "GC Media I",
+"ja": "GCメディア",
+"zh-hans": "GC 媒体 I",
+"zh-hant": "GC 媒體 I",
+"fr": "GC Médias I",
+"de": "GC Media I",
+"vi": "GC Truyền thông I",
+"id": "GC Media I",
+"ar": "جي سي ميديا آي"
+},
+"상승 {0}/{1} · GC메디아이, 쓰리빌리언, 씨어스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · GC Media Eye, Three Billion, Sears",
+"ja": "上昇{0}/{1}・GCメディア、スリビリオン、シアーズ",
+"zh-hans": "崛起 {0}/{1} · GC Media Eye、三十亿、西尔斯",
+"zh-hant": "崛起 {0}/{1} · GC Media Eye、三十億、西爾斯",
+"fr": "Hausse {0}/{1} · GC Media Eye, trois milliards, Sears",
+"de": "Rise {0}/{1} · GC Media Eye, Three Billion, Sears",
+"vi": "Rise {0}/{1} · GC Media Eye, Ba tỷ, Sears",
+"id": "Bangkit {0}/{1} · GC Media Eye, Tiga Miliar, Sears",
+"ar": "صعود {0}/{1} · جي سي ميديا آي، ثلاثة مليارات، سيرز"
+},
+"상승 {0}/{1} · 대성하이텍, 하이젠알앤엠, 브릴스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Daesung Hitech, Heizen R&M, Brills",
+"ja": "上昇{0}/{1}",
+"zh-hans": "崛起 {0}/{1} · Daesung Hitech、Heizen R&M、Brills",
+"zh-hant": "崛起 {0}/{1} · Daesung Hitech、Heizen R&M、Brills",
+"fr": "Montée {0}/{1} · Daesung Hitech, Heizen R&M, Brills",
+"de": "Aufstieg {0}/{1} · Daesung Hitech, Heizen R&M, Brills",
+"vi": "Rise {0}/{1} · Daesung Hitech, Heizen R&M, Brills",
+"id": "Bangkit {0}/{1} · Daesung Hitech, Heizen R&M, Brills",
+"ar": "الارتفاع {0}/{1} · دايسونج هايتك، هايزن آر آند إم، بريلز"
+},
+"상승 {0}/{1} · 에이전트AI, 비에이치아이, SK이터닉스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Agent AI, BHI, SK Eternix",
+"ja": "上昇{0}/{1} ・エージェントAI、ビエイチアイ、SKイタニクス",
+"zh-hans": "崛起 {0}/{1} · Agent AI、BHI、SK Eternix",
+"zh-hant": "崛起 {0}/{1} · Agent AI、BHI、SK Eternix",
+"fr": "Augmentation {0}/{1} · Agent AI, BHI, SK Eternix",
+"de": "Rise {0}/{1} · Agent AI, BHI, SK Eternix",
+"vi": "Rise {0}/{1} · Đặc vụ AI, BHI, SK Eternix",
+"id": "Bangkit {0}/{1} · Agen AI, BHI, SK Eternix",
+"ar": "صعود {0}/{1} · العميل AI، BHI، SK Eternix"
+},
+"상승 {0}/{1} · 이랜시스, 지에프아이, 롯데에너지머티리얼즈": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Eransys, GFI, Lotte Energy Materials",
+"ja": "上昇{0}/{1}・イランシス、ジエフアイ、ロッテエネルギーマテリアルズ",
+"zh-hans": "崛起 {0}/{1} · Eransys、GFI、乐天能源材料",
+"zh-hant": "崛起 {0}/{1} · Eransys、GFI、樂天能源材料",
+"fr": "Hausse {0}/{1} · Eransys, GFI, Lotte Energy Materials",
+"de": "Aufstieg {0}/{1} · Eransys, GFI, Lotte Energy Materials",
+"vi": "Rise {0}/{1} · Eransys, GFI, Vật liệu năng lượng Lotte",
+"id": "Bangkit {0}/{1} · Eransys, GFI, Material Energi Lotte",
+"ar": "الارتفاع {0}/{1} · Eransys، GFI، Lotte Energy Materials"
+},
+"상승 {0}/{1} · 한국피아이엠, 모트렉스, 한라캐스트": {
+"_mt": 1,
+"en": "Rise {0}/{1} · PIM Korea, Motrex, Halla Cast",
+"ja": "上昇{0}/{1}・韓国ピエイム、モトレックス、ハンラキャスト",
+"zh-hans": "崛起 {0}/{1} · PIM 韩国、Motrex、Halla 演员",
+"zh-hant": "崛起 {0}/{1} · PIM 韓國、Motrex、Halla 演員",
+"fr": "Rise {0}/{1} · PIM Corée, Motrex, Halla Cast",
+"de": "Rise {0}/{1} · PIM Korea, Motrex, Halla Cast",
+"vi": "Rise {0}/{1} · PIM Korea, Motrex, Halla Cast",
+"id": "Bangkit {0}/{1} · PIM Korea, Motrex, Pemeran Halla",
+"ar": "صعود {0}/{1} · PIM Korea، Motrex، Halla Cast"
+},
+"팅크웨어": {
+"_mt": 1,
+"en": "Thinkware",
+"ja": "チンキウェア",
+"zh-hans": "思威",
+"zh-hant": "思威",
+"fr": "Logiciel de réflexion",
+"de": "Thinkware",
+"vi": "Phần mềm tư duy",
+"id": "Perangkat pemikir",
+"ar": "ثينكوير"
+},
+"남-북-러 가스관사업": {
+"_mt": 1,
+"en": "South-North-Russia gas pipeline project",
+"ja": "南北ラガス管事業",
+"zh-hans": "南-北-俄天然气管道项目",
+"zh-hant": "南-北-俄天然氣管道專案",
+"fr": "Projet de gazoduc Sud-Nord-Russie",
+"de": "Süd-Nord-Russland-Gaspipeline-Projekt",
+"vi": "Dự án đường ống dẫn khí Nam-Bắc-Nga",
+"id": "Proyek pipa gas Selatan-Utara-Rusia",
+"ar": "مشروع خط أنابيب الغاز بين جنوب وشمال روسيا"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

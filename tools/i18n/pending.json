@@ -18,14 +18,14 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
-"📐 장중 {0}일선 상향 관측 — 무라타제작소 {1}엔이 {2}일선 {3}엔 위로 (어제 {4}엔은 {5}일선 아래) · 채널 상단선 {6}엔까지 -{7}%": {
-"ar": "📐 ملاحظة صعودية لخط {0} خلال اليوم — Murata Works {1} ين فوق الخط {2} و{3} ين (سعر الأمس {4} ين تحت الخط {5}) · ما يصل إلى {6} ين في أعلى القناة -{7}%",
-"de": "📐 Intraday-Aufwärtsbeobachtung der {0}-Linie – Murata Works {1} Yen liegt über der {2}-Linie und {3} Yen (der gestrige {4} Yen liegt unter der {5}-Linie) · Bis zu {6} Yen an der Spitze des Kanals -{7} %",
-"en": "📐 Intraday {0} line upward observation — Murata Works {1} yen is above the {2} line and {3} yen (yesterday’s {4} yen is below the {5} line) · Up to {6} yen at the top of the channel -{7}%",
-"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — Murata Works {1} yen est au-dessus de la ligne {2} et {3} yens (le {4} yen d'hier est en dessous de la ligne {5}) · Jusqu'à {6} yens en haut du canal -{7}%",
-"id": "📐 Pengamatan garis ke atas intrahari {0} — Murata Works {1} yen berada di atas garis {2} dan {3} yen (yen {4} kemarin berada di bawah garis {5}) · Hingga {6} yen di bagian atas saluran -{7}%",
-"vi": "📐 Quan sát hướng lên trong ngày {0} — Murata Works {1} yên nằm trên đường {2} và {3} yên (đồng {4} yên của ngày hôm qua nằm dưới đường {5}) · Lên đến {6} yên ở đầu kênh -{7}%",
-"zh-hans": "📐日内{0}线向上观察——村田制作所{1}日元在{2}线上方和{3}日元（昨天的{4}日元在{5}线下方） · 通道顶部最高至{6}日元 -{7}%",
-"zh-hant": "📐日內{0}線向上觀察——村田製作所{1}日元在{2}線上方和{3}日元（昨天的{4}日元在{5}線下方） · 通道頂部最高至{6}日元 -{7}%"
+"📐 장중(NXT 애프터) {0}일선 상향 관측 — SK스퀘어 {1}원이 {2}일선 {3}원 위로 (어제 {4}원은 {5}일선 아래) · 채널 상단선 {6}원까지 -{7}%": {
+"ar": "📐 التداول اليومي (NXT After) {0} ملاحظة تصاعدية للخط - مربع SK {1} فاز فوق الخط {2} و{3} فاز (فوز {4} بالأمس أسفل الخط {5}) · الخط العلوي للقناة يصل إلى {6} فوز -{7}%",
+"de": "📐 Intraday (NXT After) {0} Linie nach oben Beobachtung – SK Square {1} Won liegt über der {2} Linie und {3} Won (der gestrige {4} Won liegt unter der {5} Linie) · Kanalobere Linie bis zu {6} Won -{7} %",
+"en": "📐 Intraday (NXT After) {0} line upward observation — SK Square {1} won is above the {2} line and {3} won (yesterday’s {4} won is below the {5} line) · Channel upper line up to {6} won -{7}%",
+"fr": "📐 Observation ascendante de la ligne intrajournalière (NXT After) {0} — SK Square {1} won est au-dessus de la ligne {2} et {3} gagné (le {4} won d'hier est en dessous de la ligne {5}) · Ligne supérieure du canal jusqu'à {6} won -{7}%",
+"id": "📐 Pengamatan garis ke atas Intraday (NXT After) {0} — SK Square {1} won berada di atas garis {2} dan {3} won ({4} won kemarin berada di bawah garis {5}) · Saluran saluran atas hingga {6} won -{7}%",
+"vi": "📐 Trong ngày (NXT After) {0} quan sát hướng lên trên - SK Square {1} thắng ở trên đường {2} và {3} thắng (của {4} ngày hôm qua nằm dưới đường {5}) · Đường trên của kênh lên tới {6} won -{7}%",
+"zh-hans": "📐盘中（NXT之后）{0}线向上观察 - SK Square {1}韩元位于{2}线上方，{3}韩元（昨天的{4}韩元位于{5}线下方） · 通道上方线高达{6}韩元 -{7}%",
+"zh-hant": "📐盤中（NXT之後）{0}線向上觀察 - SK Square {1}韓元位於{2}線上方，{3}韓元（昨天的{4}韓元位於{5}線下方） · 通道上方線高達{6}韓元 -{7}%"
 }
 }
