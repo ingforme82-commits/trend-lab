@@ -469,6 +469,7 @@ def adjust_div(o: float, h: float, l: float, c: float, adj: float | None) -> tup
 
 
 YH_AT: dict[str, int] = {}                                 # _yahoo 가 받은 종목별 마지막 체결 시각(ms, 원천 regularMarketTime)
+YH_REG: dict[str, tuple] = {}                              # _yahoo 정규장 가격·시각(초) — 정규장 밖 오늘 봉 종가를 공식 종가로(12/16)
 LIVE_AT: dict[str, int] = {}                               # 대만·중국 오늘 봉의 마지막 체결 시각(ms) — 카드 source_at
 
 
@@ -479,6 +480,8 @@ def _yahoo(sym: str, rng: str, iv: str, odd: list | None = None, shift_h: float 
     j = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12).read())["chart"]["result"][0]
     q = j["indicators"]["quote"][0]; tz = timezone(timedelta(seconds=j["meta"].get("gmtoffset", 0)))
     YH_AT[sym] = int((j["meta"].get("regularMarketTime") or 0) * 1000)   # 12/14 운영자 "대만·중국도 현재 시각": 마지막 체결 시각
+    if j["meta"].get("regularMarketPrice") and j["meta"].get("regularMarketTime"):     # 12/16 CTO: 정규장 공식 가격(애프터·오버나이트 체결 아님)
+        YH_REG[sym] = (float(j["meta"]["regularMarketPrice"]), int(j["meta"]["regularMarketTime"]))
     n = len(j["timestamp"])
     # 12/11 운영자 "TSMX 등락률 차이": 12/10 배당락($7.515 분배) 전 종가 45.44를 기준가로 써 -25.9%(실제 -11.2%)로 표시됐다.
     # 일봉은 야후 배당·분배 조정 종가(adjclose) 비율로 시가·고가·저가·종가를 맞춘다(증권사 기준가 방식, 분할은 원래 반영됨).
@@ -1128,6 +1131,51 @@ def twse_daily_corrections(code, rows, now):
     return sorted(by_day.values(), key=lambda row: trading_day(row[0]))
 
 
+def reg_close_fix(code: str, live: list[list]) -> list[list]:
+    """12/16 CTO: 정규장 밖 야후 '5d 1d' 마지막 봉 종가에 애프터 체결이 들어간 때가 있다(12/16 10:13~13:29 KST SOXL 31.10 —
+    실제 12/15 정규장 종가 30.14). 그 봉 날짜가 원천 정규장 시각(regularMarketTime)의 뉴욕 날짜와 같으면 종가를 정규장 가격으로."""
+    reg = YH_REG.get(code)
+    if not live or not reg:
+        return live
+    px, ts = reg
+    d = datetime.fromtimestamp(ts, NY_TZ).strftime("%m/%d")
+    b = live[-1]
+    if b[0] != d or not px or abs(px / b[4] - 1) < 1e-6:
+        return live
+    ERRS.append(f"{code} 오늘 봉 종가 {b[4]:.4g} → 정규장 종가 {px:.4g}")
+    return live[:-1] + [[b[0], b[1], max(b[2], px), min(b[3], px), px]]
+
+
+def us_fill_missing(code: str, rows: list[list], now: datetime, fetch=None) -> list[list]:
+    """12/16 CTO: 뉴욕 자정 직후(14:04 KST) 받은 일봉에 12/15 봉이 빠져 그날 하루 종일(22:07 까지) 미국 종목이 12/14 값으로 보였다.
+    정규장이 끝난 마지막 거래일 봉이 없으면 '5d 1d' 로 그 봉을 채우고, 다음 실행에 일봉을 다시 받게 캐시 날짜를 지운다(10분 간격)."""
+    if not rows:
+        return rows
+    lim = us_session.last_regular_date(now)
+    t = now.astimezone(NY_TZ)
+    if lim == t.date() and t.hour * 60 + t.minute < 16 * 60 + 10:
+        lim = us_session.prev_trading_day(lim)           # 오늘 정규장이 아직 안 끝났으면 전 거래일까지만 '끝난 봉'
+    want = lim.strftime("%m/%d")
+    have = {r[0] for r in rows}
+    if want in have:
+        return rows
+    ERRS.append(f"{code} 일봉에 {want} 봉 없음(마지막 {rows[-1][0]}) → 5일 일봉으로 채움·일봉 다시 받기")
+    dc = _load(DAILY)
+    e = dc.get(code) or {}
+    if time.time() - e.get("miss_try", 0) >= 600:
+        dc[code] = {**e, "day": "", "miss_try": time.time()}
+        _save(DAILY, dc)
+    try:
+        got = (fetch or (lambda c: _yahoo(c, "5d", "1d")))(code)
+    except Exception as x:  # noqa: BLE001
+        ERRS.append(f"{code} 5일 일봉 {type(x).__name__}")
+        return rows
+    add = [r for r in got if r[0] not in have and rows[-1][0] < r[0] <= want]
+    if add and add[-1][0] == want:
+        add = add[:-1] + reg_close_fix(code, add[-1:])
+    return rows + add
+
+
 def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
     """(일봉 + 오늘 봉, 오늘 봉이 진행 중인가)."""
     if cc == "kr_index":
@@ -1229,7 +1277,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
             elif cc == "us" and not code.endswith("=F") and not _open_now("us", now, code):
                 # 11/28 운영자 "조기 마감 종가 위주": 정규장 밖에서는 60분봉 마지막 값(AVGO 310.70, 13:00 종가 경매 빠짐)이 아니라
                 # 일봉 종가(정규장 공식 종가 312.34)를 쓴다. 애프터마켓은 카드 보조 줄로 따로.
-                live = _yahoo(code, "5d", "1d")[-1:]
+                live = reg_close_fix(code, _yahoo(code, "5d", "1d")[-1:])
             else:
                 live = (_yahoo(code, "5d", "60m", shift_h=FUT_SHIFT_H) if fut else _yahoo(code, "5d", "60m"))[-1:]   # 오늘(마지막 날)만 — 전날은 일봉 종가 그대로
             lc[code] = {"t": time.time(), "bars": live}
@@ -1274,6 +1322,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
         # 12/1 dev-20261201-1300: 나스닥 오버나이트(한국 11:00~)·프리마켓 체결로 '정규장이 아직 안 열린 거래일' 일봉이 생기면
         # 그 봉을 빼고 직전 정규장 종가까지만 쓴다 — 채널·5일선·일봉·long_core 판정은 정규장 종가 기준 유지
         rows = us_session.regular_rows(rows, now)
+        rows = us_fill_missing(code, rows, now)
     if cc == "kr" and rows and now.weekday() < 5 and now.hour * 100 + now.minute >= 1531 and rows[-1][0] == now.strftime("%m/%d"):
         kc = _krx_close(code, now)                         # 장 마감 뒤 종가는 KRX 값만(넥장은 it['nxt']로 따로)
         if kc:
