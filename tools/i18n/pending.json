@@ -18,14 +18,17 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
-"📐 장중(NXT 애프터) {0}일선 상향 관측 — SK스퀘어 {1}원이 {2}일선 {3}원 위로 (어제 {4}원은 {5}일선 아래) · 채널 상단선 {6}원까지 -{7}%": {
-"ar": "📐 التداول اليومي (NXT After) {0} ملاحظة تصاعدية للخط - مربع SK {1} فاز فوق الخط {2} و{3} فاز (فوز {4} بالأمس أسفل الخط {5}) · الخط العلوي للقناة يصل إلى {6} فوز -{7}%",
-"de": "📐 Intraday (NXT After) {0} Linie nach oben Beobachtung – SK Square {1} Won liegt über der {2} Linie und {3} Won (der gestrige {4} Won liegt unter der {5} Linie) · Kanalobere Linie bis zu {6} Won -{7} %",
-"en": "📐 Intraday (NXT After) {0} line upward observation — SK Square {1} won is above the {2} line and {3} won (yesterday’s {4} won is below the {5} line) · Channel upper line up to {6} won -{7}%",
-"fr": "📐 Observation ascendante de la ligne intrajournalière (NXT After) {0} — SK Square {1} won est au-dessus de la ligne {2} et {3} gagné (le {4} won d'hier est en dessous de la ligne {5}) · Ligne supérieure du canal jusqu'à {6} won -{7}%",
-"id": "📐 Pengamatan garis ke atas Intraday (NXT After) {0} — SK Square {1} won berada di atas garis {2} dan {3} won ({4} won kemarin berada di bawah garis {5}) · Saluran saluran atas hingga {6} won -{7}%",
-"vi": "📐 Trong ngày (NXT After) {0} quan sát hướng lên trên - SK Square {1} thắng ở trên đường {2} và {3} thắng (của {4} ngày hôm qua nằm dưới đường {5}) · Đường trên của kênh lên tới {6} won -{7}%",
-"zh-hans": "📐盘中（NXT之后）{0}线向上观察 - SK Square {1}韩元位于{2}线上方，{3}韩元（昨天的{4}韩元位于{5}线下方） · 通道上方线高达{6}韩元 -{7}%",
-"zh-hant": "📐盤中（NXT之後）{0}線向上觀察 - SK Square {1}韓元位於{2}線上方，{3}韓元（昨天的{4}韓元位於{5}線下方） · 通道上方線高達{6}韓元 -{7}%"
+"관심 종목 NXT 거래대금 {0}조": {
+"ja": "関心種目NXT取引代金{0}組"
+},
+"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (+{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} -{13}% · 속보 🇰🇷 한국 반도체 섹터: 주성엔지니어링 +{14}% {15}% 넘게 상승 (섹터 평균 +{16}%) · 섹터 시세 감시": {
+"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · السوق الحرة SOXL ${3} (+{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (+{7}% · {8} الاستعلام الزمني الكوري) · {9} ارجع إلى مؤشر الوقت S&P{10} -{11}% · Nasdaq{12} -{13}% · الأخبار العاجلة 🇰🇷 قطاع أشباه الموصلات الكوري: شركة Jusung Engineering +{14}% ارتفعت بأكثر من {15}% (متوسط القطاع +{16}%) · مراقبة أسعار القطاع",
+"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (+{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} -{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten 🇰🇷 Koreanischer Halbleitersektor: Jusung Engineering +{14} % stieg um mehr als {15} % (Branchendurchschnitt +{16} %) · Sektorpreisüberwachung",
+"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (+{4}% · {5} Korean time query) · KORU free market ${6} (+{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking news 🇰🇷 Korean semiconductor sector: Jusung Engineering +{14}% rose by more than {15}% (sector average +{16}%) · Sector price monitoring",
+"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (+{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (+{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} -{11}% · Nasdaq{12} -{13}% · Dernières nouvelles 🇰🇷 Secteur coréen des semi-conducteurs : Jusung Engineering +{14}% en hausse de plus de {15}% (moyenne du secteur +{16}%) · Suivi des prix du secteur",
+"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (+{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} -{11}% · Nasdaq{12} -{13}% · Berita terkini sektor semikonduktor Korea Selatan: Jusung Engineering +{14}% naik lebih dari {15}% (rata-rata sektor +{16}%) · Pemantauan harga sektor",
+"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (+{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} -{11}% · Nasdaq{12} -{13}% · Tin nóng 🇰🇷 Chất bán dẫn Hàn Quốc ngành: Jusung Engineering +{14}% tăng hơn {15}% (trung bình ngành +{16}%) · Giám sát giá ngành",
+"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (+{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} -{11}% · 纳斯达克{12} -{13}% · 突发新闻🇰🇷韩国半导体行业：Jusung Engineering +{14}% 涨幅超过 {15}%（行业平均 +{16}%） · 行业价格监测",
+"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (+{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} -{11}% · 納斯達克{12} -{13}% · 突發新聞🇰🇷韓國半導體行業：Jusung Engineering +{14}% 漲幅超過 {15}%（行業平均 +{16}%） · 行業價格監測"
 }
 }
