@@ -1210,7 +1210,7 @@ def main() -> None:
         try:                                              # 📐 추세 판단 주봉(12/13 운영자 "정규장 5주 20주") — 보기 전용, 바뀐 때만 weekly.json
             if data.get("chan"):
                 from chan_weekly import build as wk_build
-                wk = wk_build(data["chan"])
+                wk = wk_build(data["chan"], extra_targets=[("jp", "998405.T")])
                 if publish_weekly(wk):
                     log(f"주봉 {len(wk['items'])}종목 올림{' · ' + ', '.join(wk['errs'][:3]) if wk['errs'] else ''}")
         except Exception as exc:  # noqa: BLE001

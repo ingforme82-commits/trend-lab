@@ -14,6 +14,8 @@
 from __future__ import annotations
 
 import json
+import re
+from concurrent.futures import ThreadPoolExecutor
 import sys
 import time
 import urllib.request
@@ -29,7 +31,7 @@ WEEKS_KEEP = 72            # 화면 52주 + 20주선 계산용 20주
 REFRESH_SEC = 3 * 3600
 MAX_FETCH = 12
 UA = {"User-Agent": "Mozilla/5.0"}
-YAHOO_ALIAS = {"KOSPI": "^KS11", "KOSDAQ": "^KQ11", "TAIEX": "^TWII", "998405.T": "^TOPX"}
+YAHOO_ALIAS = {"KOSPI": "^KS11", "KOSDAQ": "^KQ11", "TAIEX": "^TWII"}
 # 12/14 운영자 '대만·일본 주봉 안 맞음': 아시아 대표 지수 카드(asia-quotes)는 channels.json 밖이라 주봉이 없었다 → 함께 받는다
 EXTRA = [("jp", "^N225"), ("tw", "TAIEX"), ("jp", "998405.T")]
 SKIP = {"YM=F"}
@@ -86,6 +88,34 @@ def _yahoo(sym: str) -> list[list]:
     return parse_yahoo(json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12).read()), adjust)
 
 
+def parse_topix_weekly(html: str) -> list[list]:
+    rows = []
+    for label, cells in re.findall(
+        r'<th scope="row"[^>]*>(\d{4}/\d+/\d+)</th>(.*?)</tr>', html, re.S
+    ):
+        values = re.findall(r'>([\d,]+\.\d+)</span>', cells)
+        if len(values) != 4:
+            continue
+        opening, high, low, close = (float(value.replace(",", "")) for value in values)
+        if 0 < low <= min(opening, close) <= max(opening, close) <= high:
+            day = datetime.strptime(label, "%Y/%m/%d").date()
+            rows.append([monday(day).isoformat(), opening, high, low, close])
+    return rows
+
+
+def _topix_weekly() -> list[list]:
+    def page(number: int) -> list[list]:
+        url = f"https://finance.yahoo.co.jp/quote/998405.T/history?timeFrame=w&page={number}"
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=8) as response:
+            return parse_topix_weekly(response.read().decode("utf-8"))
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        pages = list(pool.map(page, (1, 2, 3)))
+    weeks = {row[0]: row for rows in reversed(pages) for row in rows}
+    # Preserve the last full history if a source page is unavailable or pagination repeats.
+    return [weeks[key] for key in sorted(weeks)] if len(weeks) >= 50 else []
+
+
 def _kis(code: str, now: datetime) -> list[list]:
     import kis
     d = kis.get("/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice", "FHKST03010100",
@@ -108,6 +138,8 @@ def fetch(cc: str, code: str, now: datetime) -> list[list]:
             except Exception:  # noqa: BLE001
                 rows = []
         return rows
+    if code == "998405.T":
+        return _topix_weekly()
     return _yahoo(YAHOO_ALIAS.get(code, code))
 
 
@@ -140,12 +172,14 @@ def _load(p: Path) -> dict:
         return {}
 
 
-def build(chan_out: dict | None, now: datetime | None = None, fetcher=fetch, path: Path = CACHE, max_fetch: int = MAX_FETCH) -> dict:
+def build(chan_out: dict | None, now: datetime | None = None, fetcher=fetch, path: Path = CACHE, max_fetch: int = MAX_FETCH, extra_targets=()) -> dict:
     now = now or datetime.now(KST)
     cache = _load(path)
     items = cache.get("items") or {}
     errs: list[str] = []
     want = targets(chan_out)
+    present = {code for _, code, _ in want}
+    want.extend((cc, code, "") for cc, code in extra_targets if code not in present)
 
     def due(cc, code, day):
         e = items.get(code)
@@ -207,6 +241,8 @@ def fetch_public(cc: str, code: str, now: datetime) -> list[list]:
             if rows:
                 return rows
         return []
+    if code == "998405.T":
+        return _topix_weekly()
     return _yahoo(YAHOO_ALIAS.get(code, code))
 
 
