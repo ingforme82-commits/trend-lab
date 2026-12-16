@@ -18,25 +18,13 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
+"Semafor에 따르면 오라클이 {0}분기 실적 발표에서 공개한 {1}억달러 규모 담보부 설비 금융의 제공자는 엔비디아. 오라클은 공급자를 밝히지 않았었음. 조건은 고정금리 {2}%, {3}년 상환에 해당 장비를 담보로 하…": {
+"ja": "Semaforによると、Oracleが{0}四半期実績発表で公開した{1}億ドル規模の担保付設備金融の提供者はNVIDIA。 Oracleはサプライヤーを明らかにしませんでした。条件は固定金利{2}％、{3}年返済に該当装備を担保にする…"
+},
 "관심 종목 NXT 거래대금 {0}조": {
 "ja": "関心種目NXT取引代金{0}組"
 },
-"속보 과일·채소·우유 공급 다 꼬였다?…호주 국민마트 ‘연말 악몽’ 이유가": {
-"de": "Eilmeldung: Obst-, Gemüse- und Milchversorgung völlig durcheinander? ... Der Grund, warum Australiens nationaler Supermarkt ein „Jahresend-Albtraum“ ist",
-"en": "Breaking news: Fruit, vegetable, and milk supply all messed up?... The reason why Australia’s national supermarket is a ‘year-end nightmare’",
-"fr": "Dernières nouvelles : l'approvisionnement en fruits, légumes et lait est complètement chamboulé ?... La raison pour laquelle le supermarché national australien est un « cauchemar de fin d'année »",
-"id": "Berita terkini: Persediaan buah-buahan, sayuran, dan susu kacau?... Alasan mengapa supermarket nasional Australia menjadi 'mimpi buruk akhir tahun'",
-"vi": "Tin nóng: Nguồn cung trái cây, rau, sữa rối tung?... Lý do siêu thị quốc gia Australia là 'cơn ác mộng cuối năm'",
-"zh-hans": "突发新闻：水果、蔬菜、牛奶供应全乱了？……澳洲全国超市之所以是“年终噩梦”",
-"zh-hant": "突發新聞：水果、蔬菜、牛奶供應全亂了？……澳洲全國超市之所以是“年終噩夢”"
-},
-"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (+{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} -{13}% · 속보 과일·채소·우유 공급 다 꼬였다?…호주 국민마트 ‘연말 악몽’ 이유가 · 매일경제": {
-"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (+{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} -{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten Ist das Angebot an Früchten, Gemüse und Milch alles durcheinander? Australiens nationaler Supermarkt ist aus mehreren Gründen ein „Jahresend-Albtraum“ · Maeil Business Newspaper",
-"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (+{4}% · {5} Korean time query) · KORU free market ${6} (+{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking news Is the supply of fruits, vegetables, and milk all messed up? Australia’s national supermarket is a ‘year-end nightmare’ due to reasons · Maeil Business Newspaper",
-"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (+{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (+{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} -{11}% · Nasdaq{12} -{13}% · Dernières nouvelles L'approvisionnement en fruits, légumes, et le lait, c'est tout gâché ? Le supermarché national australien est un « cauchemar de fin d'année » pour plusieurs raisons · Maeil Business Newspaper",
-"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (+{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} -{11}% · Nasdaq{12} -{13}% · Berita terkini Apakah pasokan buah-buahan, sayuran, dan susu semuanya kacau? Supermarket nasional Australia adalah 'mimpi buruk akhir tahun' karena berbagai alasan · Koran Bisnis Maeil",
-"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (+{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} -{11}% · Nasdaq{12} -{13}% · Tin nóng Là nguồn cung trái cây, rau và sữa đều lộn xộn à? Siêu thị quốc gia Australia là 'cơn ác mộng cuối năm' có lý do · Báo Doanh nghiệp Maeil",
-"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的项目 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (+{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} -{11}% · 纳斯达克{12} -{13}% · 突发新闻 是水果、蔬菜、牛奶供应都乱了？澳大利亚全国超市因种种原因成为“年终噩梦”·每日经济新闻",
-"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的專案 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (+{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} -{11}% · 納斯達克{12} -{13}% · 突發新聞 是水果、蔬菜、牛奶供應都亂了？澳大利亞全國超市因種種原因成為“年終噩夢”·每日經濟新聞"
+"트렌드랩 자동 집계": {
+"en": "Trend Lab automatic counting"
 }
 }
