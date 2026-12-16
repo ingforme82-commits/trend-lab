@@ -25412,6 +25412,18 @@ window.TRL_UI = {
 "vi": "Thiết bị và công nghệ y tế tiên tiến",
 "id": "Peralatan dan teknologi medis canggih",
 "ar": "المعدات والتكنولوجيا الطبية المتقدمة"
+},
+"속보 AI 낙관론 재점화 속에 기술주가 S&P {0}을 {1}% 이상, 나스닥 {2}을 {3}% 상승시키며 거의 {4}주 만에 최대 상승폭을 기록함에": {
+"_mt": 1,
+"en": "Breaking News As AI optimism reignites, technology stocks rose by more than {1}% in S&P {0} and by {3}% in Nasdaq {2}, recording the largest increase in almost {4} weeks.",
+"ja": "速報AI楽観論再点火の中、技術主がS&P{0}を{1}%以上、ナスダック{2}を{3}%上昇させ、ほぼ{4}週で最大上昇幅を記録することに",
+"zh-hans": "突发新闻 随着人工智能乐观情绪重新燃起，标准普尔指数 {0} 的科技股上涨超过 {1}%，纳斯达克指数 {2} 的科技股上涨 {3}%，创下近 {4} 周以来的最大涨幅。",
+"zh-hant": "突發新聞 隨著人工智慧樂觀情緒重新燃起，標準普爾指數 {0} 的科技股上漲超過 {1}%，納斯達克指數 {2} 的科技股上漲 {3}%，創下近 {4} 周以來的最大漲幅。",
+"fr": "Dernières nouvelles Alors que l'optimisme envers l'IA renaît, les valeurs technologiques ont augmenté de plus de {1} % dans le S&P {0} et de {3} % dans le Nasdaq {2}, enregistrant la plus forte hausse en près de {4} semaines.",
+"de": "Aktuelle Nachrichten Da der KI-Optimismus wieder aufkeimt, stiegen Technologieaktien im S&P {0} um mehr als {1} % und im Nasdaq {2} um {3} % und verzeichneten damit den größten Anstieg seit fast {4} Wochen.",
+"vi": "Tin nóng Khi sự lạc quan về AI trỗi dậy, cổ phiếu công nghệ đã tăng hơn {1}% ở S&P {0} và {3}% ở Nasdaq {2}, ghi nhận mức tăng lớn nhất trong gần {4} tuần.",
+"id": "Berita Terkini Ketika optimisme AI kembali muncul, saham-saham teknologi naik lebih dari {1}% di S&P {0} dan sebesar {3}% di Nasdaq {2}, mencatat kenaikan terbesar dalam hampir {4} minggu.",
+"ar": "أخبار عاجلة مع عودة التفاؤل بشأن الذكاء الاصطناعي، ارتفعت أسهم التكنولوجيا بأكثر من {1}% في مؤشر S&P {0} وبنسبة {3}% في بورصة ناسداك {2}، مسجلة أكبر زيادة منذ {4} أسابيع تقريبًا."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
