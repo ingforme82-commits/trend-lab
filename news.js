@@ -1730,7 +1730,7 @@
     // 11/30 22시 운영자 "앤트로픽도 일봉상 볼 수 있게 · 색깔 단계 표시 동일 · 추세는 잡히면 표시": 단계 색은 다른 카드와 같은 체계(s1·s2·up),
     //  단계 판정 전이면 회색(wk). 채널·추세선은 일봉이 chan_min(20)개 모이면 서버가 채널 카드로 자동 전환 — 그 전엔 안내만.
     const tone = it.stage ? ["", "s1", "s2", "up"][it.stage] : "wk";
-    return `<article class="ch-card ch-ipo${it.code === "ANT" ? " ch-ant" : ""}${it.stage ? " t-" + tone : ""}" data-viewport-key="channel:${esc(it.code)}">
+    return `<article class="ch-card ch-ipo${it.code === "ANT" ? " ch-ant" : ""}${it.stage === 3 ? " t-up" : ""}" data-viewport-key="channel:${esc(it.code)}">
       <div class="ch-top"><b class="ch-nm">${esc(it.name)} <small>${esc(it.code)}</small></b></div>${summary}${refLine}${it.code === "ANT" ? '<p class="ch-ant-chart-label">정규장 일봉</p>' : ""}${chIpoDaily(it, cc)}
       ${it.code === "ANT" ? '<p class="ch-ant-chart-label">정규장·시간외 5분봉 <small>음영은 시간외</small></p>' : ""}${graph}
       ${last && it.code !== "ANT" ? `<p class="fine">마지막 봉 · ${sessions[last[5]] || "정규장"} · ${kstDay(last[0]).slice(5)} ${hm(last[0])} · ${chFmt(cc, last[4])}</p>` : ""}</article>`;
@@ -2400,6 +2400,15 @@
     return {eff, label: `${resistance}·음봉 · ${base}→${eff}단계`};
   }
 
+  // 카드 테두리만 확정 방향으로 제한. 반등·관찰·혼조는 기본색.
+  function chCardFrame(it, signal, change, candle) {
+    if (!signal || it.stale || !(it.ma5 > 0) || !(it.px > 0) || change !== candle) return "";
+    if (change === 1 && signal.tone === "up" && it.px > it.ma5) return " t-up";
+    if (change === -1 && signal.tone === "dn" && it.px < it.ma5 &&
+        (it.state === "하단 이탈" || /5일선 이탈|시가부터 5일선 아래/.test(signal.base))) return " t-dn";
+    return "";
+  }
+
   function chSigNow(it, cc, now) {
     const rows = it.rows || [], n = rows.length;
     if (it.stale || n < 6 || !(it.px > 0)) return null;
@@ -2650,7 +2659,7 @@
         const krView = chKrView(regular, it);
         const cx = chCloseExt(regular, it, g.cc === "us" ? "us" : units) || {cells: "", notes: ""};
         // 11/28 운영자 "전에 했던 방식": ① 종목명 + 상태 색 네모 ② 종가 두 칸 나란히 ③ 현재가·등락 따로 한 줄 크게
-        html += `<article class="ch-card${sgNow ? " t-" + sgNow.tone : ""}" data-viewport-key="channel:${esc(it.code)}">
+        html += `<article class="ch-card${chCardFrame(it, sgNow, chgDir, cdlDir)}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${kPct}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span>${candleTag}<small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : it.delayed ? " · 지연" : "") : ""}</small></div>
           ${review.html || ""}${cx.notes}${chTfBox(krView || regular, units, () => chChart(krView || chExtChart(it.sharedPremarket ? regular : it, regular, g.cc), units, horizontal, review))}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
