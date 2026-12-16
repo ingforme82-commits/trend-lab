@@ -24980,6 +24980,138 @@ window.TRL_UI = {
 "vi": "Euacle",
 "id": "Eurakel",
 "ar": "أوراكل"
+},
+"{0} · Financial Times · 김치터미널 경유": {
+"_mt": 1,
+"en": "{0} · Financial Times · Via Kimchi Terminal",
+"ja": "{0} · Financial Times · キムチターミナル経由",
+"zh-hans": "{0}·金融时报·通过泡菜码头",
+"zh-hant": "{0}·金融時報·透過泡菜碼頭",
+"fr": "{0} · Financial Times · Via le terminal Kimchi",
+"de": "{0} · Financial Times · Via Kimchi Terminal",
+"vi": "{0} · Thời báo Tài chính · Qua Trạm Kimchi",
+"id": "{0} · Financial Times · Melalui Terminal Kimchi",
+"ar": "{0} · فاينانشيال تايمز · عبر محطة كيمتشي"
+},
+"공급망데이터 ct {0} {1}-{2}-{3}": {
+"_mt": 1,
+"en": "Supply chain data ct {0} {1}-{2}-{3}",
+"ja": "サプライチェーンデータct {0} {1} - {2} - {3}",
+"zh-hans": "供应链数据 ct {0} {1}-{2}-{3}",
+"zh-hant": "供應鏈資料 ct {0} {1}-{2}-{3}",
+"fr": "Données de la chaîne d'approvisionnement ct {0} {1}-{2}-{3}",
+"de": "Lieferkettendaten ct {0} {1}-{2}-{3}",
+"vi": "Dữ liệu chuỗi cung ứng ct {0} {1}-{2}-{3}",
+"id": "Data rantai pasokan ct {0} {1}-{2}-{3}",
+"ar": "بيانات سلسلة التوريد {0} {1}-{2}-{3}"
+},
+"Financial Times · ✔ 복수 출처": {
+"_mt": 1,
+"en": "Financial Times · ✔ Multiple sources",
+"ja": "Financial Times · ✔ 複数のソース",
+"zh-hans": "《金融时报》·✔ 多个来源",
+"zh-hant": "《金融時報》·✔ 多個來源",
+"fr": "Financial Times · ✔ Sources multiples",
+"de": "Financial Times · ✔ Mehrere Quellen",
+"vi": "Thời báo Tài chính · ✔ Nhiều nguồn",
+"id": "Financial Times · ✔ Berbagai sumber",
+"ar": "الفايننشال تايمز · ✔ مصادر متعددة"
+},
+"금강철강": {
+"_mt": 1,
+"en": "Geumgang Steel",
+"ja": "金剛鉄鋼",
+"zh-hans": "金刚钢铁",
+"zh-hant": "金剛鋼鐵",
+"fr": "Acier Geumgang",
+"de": "Geumgang-Stahl",
+"vi": "Thép Geumgang",
+"id": "Baja Geumgang",
+"ar": "جيومجانج ستيل"
+},
+"상승 {0}/{1} · KBI동양철관, 하이스틸, 금강철강": {
+"_mt": 1,
+"en": "Rise {0}/{1} · KBI Dongyang Steel Pipe, High Steel, Geumgang Steel",
+"ja": "上昇{0}/{1}・KBI東洋鉄管、ハイスチール、金鋼",
+"zh-hans": "上涨{0}/{1}·KBI东阳钢管、高钢、金刚钢",
+"zh-hant": "上漲{0}/{1}·KBI東陽鋼管、高鋼、金剛鋼",
+"fr": "Augmentation {0}/{1} · Tuyaux en acier KBI Dongyang, acier de haute qualité, acier Geumgang",
+"de": "Aufstieg {0}/{1} · KBI Dongyang-Stahlrohr, Hochstahl, Geumgang-Stahl",
+"vi": "Rise {0}/{1} · Ống thép KBI Dongyang, Thép cao cấp, Thép Geumgang",
+"id": "Naik {0}/{1} · Pipa Baja KBI Dongyang, Baja Tinggi, Baja Geumgang",
+"ar": "الارتفاع {0}/{1} · KBI Dongyang لأنابيب الصلب، الفولاذ العالي، Geumgang Steel"
+},
+"상승 {0}/{1} · 애니플러스, 하이브, 에스엠": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Aniplus, Hive, SM",
+"ja": "上昇{0}/{1}・アニプラス、ハイブ、SM",
+"zh-hans": "崛起 {0}/{1} · Aniplus、Hive、SM",
+"zh-hant": "崛起 {0}/{1} · Aniplus、Hive、SM",
+"fr": "Montée {0}/{1} · Aniplus, Ruche, SM",
+"de": "Aufstieg {0}/{1} · Aniplus, Hive, SM",
+"vi": "Rise {0}/{1} · Aniplus, Hive, SM",
+"id": "Bangkit {0}/{1} · Aniplus, Hive, SM",
+"ar": "الارتفاع {0}/{1} · Aniplus، Hive، SM"
+},
+"상승 {0}/{1} · 영광와이케이엠씨, 텔레칩스, 피델릭스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Yeonggwang YKMC, Telechips, Fidelix",
+"ja": "上昇{0}/{1} ・栄光ワイケイム氏、テレチップス、フィデリックス",
+"zh-hans": "崛起 {0}/{1} · 灵光 YKMC、Telechips、Fidelix",
+"zh-hant": "崛起 {0}/{1} · 靈光 YKMC、Telechips、Fidelix",
+"fr": "Montée {0}/{1} · Yeonggwang YKMC, Télépuces, Fidelix",
+"de": "Aufstieg {0}/{1} · Yeonggwang YKMC, Telechips, Fidelix",
+"vi": "Rise {0}/{1} · Yeonggwang YKMC, Telechips, Fidelix",
+"id": "Bangkit {0}/{1} · Yeonggwang YKMC, Telechips, Fidelix",
+"ar": "الارتفاع {0}/{1} · Yeonggwang YKMC، Telechips، Fidelix"
+},
+"상승 {0}/{1} · 화성밸브, 대성하이텍, 디케이락": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Hwaseong Valve, Daesung Hitech, DK Rock",
+"ja": "上昇{0}/{1}・火星弁、大成ハイテク、ディケラック",
+"zh-hans": "Rise {0}/{1} · 华城阀门、大成高科技、DK Rock",
+"zh-hant": "Rise {0}/{1} · 華城閥門、大成高科技、DK Rock",
+"fr": "Montée {0}/{1} · Valve Hwaseong, Daesung Hitech, DK Rock",
+"de": "Rise {0}/{1} · Hwaseong Valve, Daesung Hitech, DK Rock",
+"vi": "Rise {0}/{1} · Hwaseong Valve, Daesung Hitech, DK Rock",
+"id": "Bangkit {0}/{1} · Katup Hwaseong, Daesung Hitech, DK Rock",
+"ar": "الارتفاع {0}/{1} · Hwaseong Valve، Daesung Hitech، DK Rock"
+},
+"인디에프": {
+"_mt": 1,
+"en": "Indief",
+"ja": "インディエフ",
+"zh-hans": "独立人",
+"zh-hant": "獨立人",
+"fr": "Indief",
+"de": "Indief",
+"vi": "Ấn Độ",
+"id": "ketidakpedulian",
+"ar": "إندييف"
+},
+"코데즈컴바인": {
+"_mt": 1,
+"en": "Codez Combine",
+"ja": "コーデスコンバイン",
+"zh-hans": "代码组合",
+"zh-hant": "程式碼組合",
+"fr": "Codez Combiner",
+"de": "Codez Combine",
+"vi": "Kết hợp Codez",
+"id": "Gabungan Kodez",
+"ar": "كوديز كومبين"
+},
+"판매업체": {
+"_mt": 1,
+"en": "vendor",
+"ja": "販売会社",
+"zh-hans": "供应商",
+"zh-hant": "供應商",
+"fr": "vendeur",
+"de": "Anbieter",
+"vi": "người bán hàng",
+"id": "penjual",
+"ar": "بائع"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
