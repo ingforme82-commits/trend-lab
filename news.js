@@ -1484,7 +1484,7 @@
     // 두 곳 중 종목마다 더 최근에 받은 값: 사이트 data/weekly.json(GitHub Actions, 3시간마다) · live 브랜치 weekly.json(오라클)
     Promise.all(WK_SRC.map(get)).then((list) => {
       const items = {};
-      for (const j of list) for (const [c, e] of Object.entries(j?.items || {})) if (e?.rows?.length && (!items[c] || (e.at || 0) > (items[c].at || 0))) items[c] = e;
+      for (const j of list) for (const [c, e] of Object.entries(j?.items || {})) if (e?.rows?.length >= (c === "998405.T" ? 50 : 1) && (!items[c] || (e.at || 0) > (items[c].at || 0))) items[c] = e;
       if (Object.keys(items).length) { w.data = {items}; w.at = Date.now(); w.failed = false; } else { w.failAt = Date.now(); w.failed = true; }
     }).finally(() => { w.loading = false; drawChan(); });
   }
@@ -1519,7 +1519,8 @@
     //   주봉 고가·저가를 그 주 일봉 최고·최저까지 넓힌다(시가·종가는 주봉 그대로).
     //   주봉 자료에 아직 없는 이번 주(미국 월요일 개장 전 등)는 그 주 일봉으로 봉을 만든다(시가 = 첫 일봉 시가, 종가 = 마지막 일봉 종가).
     const byWk = new Map(rows.map((r) => [r[0], r]));
-    for (const d of daily) {
+    const topixWeekly = it.code === "998405.T" && !synthetic;
+    for (const d of topixWeekly ? [] : daily) {
       const k = chMonday(d[0], nowMs);
       if (!k || !(d[2] > 0 && d[3] > 0)) continue;
       let r = byWk.get(k);
@@ -1538,7 +1539,7 @@
     const wk = chMonday(it.day, nowMs), todayWk = chMonday(new Date(nowMs + 9 * 3600e3).toISOString().slice(5, 10).replace("-", "/"), nowMs);
     const kDow = new Date(nowMs + 9 * 3600e3).getUTCDay();
     const regularPx = it.px > 0 && (!it.session || it.session === "정규장") && !it.stale;
-    if (wk && wk === last[0] && regularPx) { last[2] = Math.max(last[2], it.px); last[3] = Math.min(last[3], it.px); last[4] = it.px; }
+    if (!topixWeekly && wk && wk === last[0] && regularPx) { last[2] = Math.max(last[2], it.px); last[3] = Math.min(last[3], it.px); last[4] = it.px; }
     if (it.krView && it.live && !it.stale && it.px > 0 && wk === last[0] && daily.at(-1)?.[0] === it.day) {
       last[2] = Math.max(last[2], it.px); last[3] = Math.min(last[3], it.px); last[4] = it.px;
     }
