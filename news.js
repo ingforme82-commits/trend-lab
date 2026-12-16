@@ -2376,6 +2376,36 @@
     }
     return {state: d.state, label: d.why || ""};
   }
+  function chMicronBreakout(regular, quote, units) {
+    if (regular.code !== "MU" || regular.stale) return "";
+    const daily = regular.rows || [];
+    const currentWeek = chMonday(regular.day);
+    const priorDays = daily.slice(-21, -1);
+    if (priorDays.length < 20 || !currentWeek) return "";
+    const dailyHigh = Math.max(...priorDays.map(row => row[2]));
+    if (!chWkState.data && !chWkState.failed) chLoadWk();
+    const weekly = chWkState.data?.items?.MU?.rows || [];
+    const completedWeeks = weekly.filter(row => row[0] < currentWeek).slice(-12);
+    const fallback = daily.filter(row => {
+      const week = chMonday(row[0]);
+      return week && week < currentWeek;
+    }).map(row => row[2]);
+    const highs = completedWeeks.length ? completedWeeks.map(row => row[2]) : fallback;
+    const weeklyHigh = highs.length ? Math.max(...highs) : 0;
+    const ext = currentExt(quote);
+    const closes = chCl(regular);
+    if (closes.length < 6) return "";
+    const previousMa5 = closes.slice(-6, -1).reduce((sum, close) => sum + close, 0) / 5;
+    let state = "일봉 전고점 아래";
+    if (regular.px > dailyHigh && regular.px > regular.ma5) {
+      state = regular.live ? "일봉 돌파 시도(장중)" :
+        regular.ma5 > previousMa5 ? "일봉 상승 전환 후보" : "일봉 종가 돌파";
+    } else if (ext?.px > dailyHigh) {
+      state = "일봉 돌파 시도(시간외)";
+    }
+    const resistance = weeklyHigh > 0 ? ` · 주봉 고점 저항 ${chFmt(units, weeklyHigh)}` : "";
+    return `<p class="fine">${esc(state)} · 일봉 전고점 ${chFmt(units, dailyHigh)}${resistance}</p>`;
+  }
   function chResistance(it, h, pc, ma5p) {
     // 11/20 운영자(마이크론): 채널 상단을 넘었다가 밀린 것과 5일선에 막힌 것을 구분
     if (it.up_now > 0 && it.channel_width_valid !== false) {
@@ -2662,7 +2692,7 @@
         html += `<article class="ch-card${chCardFrame(it, sgNow, chgDir, cdlDir)}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${kPct}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span>${candleTag}<small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : it.delayed ? " · 지연" : "") : ""}</small></div>
-          ${review.html || ""}${cx.notes}${chTfBox(krView || regular, units, () => chChart(krView || chExtChart(it.sharedPremarket ? regular : it, regular, g.cc), units, horizontal, review))}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
+          ${review.html || ""}${cx.notes}${chMicronBreakout(regular, it, units)}${chTfBox(krView || regular, units, () => chChart(krView || chExtChart(it.sharedPremarket ? regular : it, regular, g.cc), units, horizontal, review))}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
       });
       html += `</div></div>`;
       if (g === pairEnd) { html += `</div>`; pairEnd = null; }
