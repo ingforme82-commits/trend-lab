@@ -26192,6 +26192,54 @@ window.TRL_UI = {
 "vi": "Tin nóng Samsung Electronics mở rộng đầu tư vào chất bán dẫn của Hoa Kỳ lên {0} nhân dân tệ... Xây dựng thêm {1} nhà máy [Hợp tác bán dẫn mạnh mẽ giữa Hàn Quốc và Mỹ]",
 "id": "Berita Terkini Samsung Electronics memperluas investasi di semikonduktor AS menjadi {0} yuan... Membangun {1} lebih banyak pabrik [Kerja sama semikonduktor Korea-AS kuat]",
 "ar": "أخبار عاجلة توسع شركة Samsung Electronics استثماراتها في أشباه الموصلات الأمريكية إلى {0} يوان... بناء {1} المزيد من المصانع [التعاون القوي بين كوريا والولايات المتحدة في مجال أشباه الموصلات]"
+},
+"{0} · 위원회 보좌관 · 김치터미널 경유": {
+"_mt": 1,
+"en": "{0} · Committee Assistant · Via Kimchi Terminal",
+"ja": "{0} · 委員会補佐官 · キムチターミナル経由",
+"zh-hans": "{0} · 委员会助理 · 通过泡菜码头",
+"zh-hant": "{0} · 委員會助理 · 透過泡菜碼頭",
+"fr": "{0} · Assistant de comité · Via Kimchi Terminal",
+"de": "{0} · Ausschussassistent · Via Kimchi Terminal",
+"vi": "{0} · Trợ lý Ủy ban · Qua Trạm Kimchi",
+"id": "{0} · Asisten Komite · Melalui Terminal Kimchi",
+"ar": "{0} · مساعد اللجنة · عبر محطة كيمتشي"
+},
+"통합 종가 · {0}시 ₩{1}": {
+"_mt": 1,
+"en": "Integrated closing price · {0} ₩{1}",
+"ja": "統合終値 · {0}時 ¥{1}",
+"zh-hans": "综合收盘价 · {0} ₩{1}",
+"zh-hant": "綜合收盤價 · {0} ₩{1}",
+"fr": "Cours de clôture intégré · {0} ₩{1}",
+"de": "Integrierter Schlusskurs · {0} ₩{1}",
+"vi": "Giá đóng cửa tổng hợp · {0} ₩{1}",
+"id": "Harga penutupan terintegrasi · {0} ₩{1}",
+"ar": "سعر الإغلاق المتكامل · {0} ₩{1}"
+},
+"속보 🌙 프리마켓 반도체 {0}배(SOXL) +{1}% ${2} — 정규장 종가 ${3} 대비 {4}% 넘게 상승": {
+"_mt": 1,
+"en": "Breaking news 🌙 Pre-market semiconductor {0} times (SOXL) +{1}% ${2} — Increased by more than {4}% compared to regular market closing price ${3}",
+"ja": "速報 🌙 フリーマーケット半導体 {0}船(SOXL) +{1}% ${2} — 正規場終値 ${3} 対比 {4}% 以上上昇",
+"zh-hans": "突发新闻 🌙 盘前半导体 {0} 倍 (SOXL) +{1}% ${2} — 与常规市场收盘价相比，上涨超过 {4}% ${3}",
+"zh-hant": "突發新聞 🌙 盤前半導體 {0} 倍 (SOXL) +{1}% ${2} — 與常規市場收盤價相比，上漲超過 {4}% ${3}",
+"fr": "Dernières nouvelles 🌙 Semi-conducteur avant commercialisation {0} fois (SOXL) +{1}% ${2} — Augmentation de plus de {4} % par rapport au cours de clôture habituel du marché {3} $",
+"de": "Eilmeldung 🌙 Vorbörslicher Halbleiter {0} mal (SOXL) +{1} % ${2} – Anstieg um mehr als {4} % im Vergleich zum regulären Marktschlusspreis ${3}",
+"vi": "Tin nóng 🌙 Chất bán dẫn trước khi đưa ra thị trường {0} lần (SOXL) +{1}% ${2} — Tăng hơn {4}% so với giá đóng cửa thị trường thông thường ${3}",
+"id": "Berita terkini 🌙 Semikonduktor pra-pasar {0} kali (SOXL) +{1}% ${2} — Meningkat lebih dari {4}% dibandingkan harga penutupan pasar reguler ${3}",
+"ar": "خبر عاجل 🌙 أشباه الموصلات قبل طرحها في السوق {0} مرة (SOXL) +{1}% ${2} — زيادة بأكثر من {4}% مقارنة بسعر إغلاق السوق العادي ${3}"
+},
+"트렌드랩 자동 집계": {
+"_mt": 1,
+"en": "Trend Lab automatic counting",
+"ja": "トレンドラップ自動集計",
+"zh-hans": "趋势实验室自动计数",
+"zh-hant": "趨勢實驗室自動計數",
+"fr": "Comptage automatique Trend Lab",
+"de": "Automatische Zählung von Trend Lab",
+"vi": "Tính toán tự động của Trend Lab",
+"id": "Penghitungan otomatis Trend Lab",
+"ar": "تريند لاب العد التلقائي"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
