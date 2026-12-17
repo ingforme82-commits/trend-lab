@@ -1,5 +1,7 @@
 # 작업 인계
 
+- 2026-12-17 Codex(CTO): 삼성전자우(005935) NXT 애프터 미표시. 19:20 공개 Oracle 피드 chan 항목 nxt_none=true·확장 OHLC 미확인, S7 NXT 칸 결측. `daily_q.nx_minute_fallback`에서 KIS NX 일별 1분봉(FHKST03010230, 조회 전용)으로 005935만 보완. 날짜·세션·양의 거래량·시각 검증, 원천 미확인 시 빈칸 유지, KRX 시간외와 혼합 방지. S7의 애프터 대비 기준은 15:30 KRX 봉; 표시 시각 및 1분봉 표시. chan의 NXT 보조 줄과 /nx 양쪽 보완; OHLC 원천이 없으면 정규장 차트 보존. 운영 자동매매·실시간 WS 구독·live 브랜치 변경 없음. Oracle autopull 및 trl-rt_serve 갱신 뒤 당일 실제 NX 응답 확인 필요.
+
 - 2026-12-16 Codex(CTO): 공개 피드의 대만 8종목에서 12/14 일봉 누락을 TWSE 정규장 OHLC로 확인. 12/14·15 공식 봉을 채널·등락률 계산 전에 반영하고 월요일 일봉이 있는 대만 종목의 최신 주봉을 일봉에서 재집계. 설치 후 공개 피드의 12/14 봉과 주봉 OHLC 재확인.
 
 - 2026-12-15 00시10분 Claude(CTO): 운영자 '미국 레버리지 7종에서 앤트로픽(ANTO)은 왜 등락률·금은동 없이 7번째 고정?' — 원인: chan.py `pending()`(일봉 20개 미만 '일봉 축적 중' 종목)이 시세가 살아 있어도 항상 stale=True → 사이트 rankable()에서 빠져 순위 맨 뒤·메달 없음. 고침: stale = not live(시세 살아 있으면 등락률 순위 포함), 사이트 '일봉 축적 중' 카드에도 금·은·동/순위 배지. 참고: tests/test_chan.py::test_koru_rolling_window_fixed_historical_channel 은 이번 변경 전부터 실패(12/14 기준점 시험 재설정 뒤 과거 기준점 보관본으로도 채널이 안 만들어짐) — 손대지 않음.

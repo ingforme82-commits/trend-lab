@@ -759,16 +759,25 @@ def _nxt_quotes(codes: list[str], now: datetime) -> dict:
                                 "session": "프리" if stamp[11:16] < "09:00" else "애프터"}
         except Exception as error:  # noqa: BLE001
             ERRS.append(f"넥장 시세 {type(error).__name__}")
-        # NXT 선정 종목이 아닌 종목도 KRX 시간외(16:00~20:00)에서 체결될 수 있다.
+        # 12/17 삼성전자우: NXT 전용 원천 누락 시 날짜가 있는 NX 1분봉(조회 전용)으로 보완.
+        from daily_q import NX_REST_CODES, nx_minute_fallback
+        for code in NX_REST_CODES.intersection(codes):
+            old = quotes.get(code) or {}
+            closing_check = 2000 <= now.hour * 100 + now.minute < 2020
+            if old.get("venue") == "KRX" or now_ms - old.get("at", 0) > 120000 or closing_check:
+                fresh = nx_minute_fallback(code, now)
+                if fresh and (old.get("venue") == "KRX" or fresh["at"] > old.get("at", 0)):
+                    quotes[code] = fresh
+        # NXT 선정 종목이 아닌 종목도 KRX 시간외에서 체결될 수 있다.
         # NXT 응답에 없는 종목만 네이버 국내 통합 현재가로 보완하고, 오늘 시간외 체결이
         # 2분 이내로 확인될 때만 사용한다. 소스가 달라 NXT 시세와 합치지 않는다.
         hm = now.hour * 60 + now.minute
         if now.weekday() < 5 and hm >= 16 * 60:
             today = now.date().isoformat()
-            missing = [code for code in codes if not quotes.get(code)
+            missing = [code for code in codes if code not in NX_REST_CODES and (not quotes.get(code)
                        or quotes[code].get("day") != today
                        or quotes[code].get("status") != "OPEN"
-                       or now_ms - quotes[code].get("at", 0) > 120000]
+                       or now_ms - quotes[code].get("at", 0) > 120000)]
             if missing:
                 # KRX 별도 애프터마켓은 NXT 피드와 분리된다.
                 # Naver 당일 기준가로 거래일을 확인한 뒤 KIS 시간외 체결 TR을 조회한다.
@@ -840,7 +849,8 @@ def _nxt_quotes(codes: list[str], now: datetime) -> dict:
                                          or quote.get("status") != "OPEN"
                                          or now_ms - quote["at"] > 120000)}
             for code, quote in quotes.items()
-            if code in codes and -60000 <= now_ms - (quote.get("at") or 0) < 7 * 86400_000}
+            if code in codes and not (code == "005935" and quote.get("venue") == "KRX")
+            and -60000 <= now_ms - (quote.get("at") or 0) < 7 * 86400_000}
 
 
 def nxt_view(rows: list[list], ch: dict, px: float, today: str) -> dict:

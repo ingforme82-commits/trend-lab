@@ -1860,7 +1860,7 @@
       if (closedView && ((regular.nxt_none && !regular.uni_final_at) || (nx.last_only && nx.px === regular.uni_close))) nxLine = "";   // 오른쪽 칸과 같은 값 — 다시 쓰지 않음
       else if (!krxOpen && !nxtInHeader && nx.px > 0) {
         const lbl = nx.venue === "KRX" ? (nx.last_only ? "KRX 시간외 마지막 체결" : "KRX 시간외") : nx.last_only ? "NXT 마지막 체결" : `넥장 ${nx.session === "프리" ? "프리마켓" : "애프터마켓"}`;
-        nxLine = `<p class="cx-ma">${lbl} <b class="${kc(nx.px / kx - 1)}">${chFmt(cc, nx.px)} ${sgn((nx.px / kx - 1) * 100)}</b> <small>KRX 종가 대비 · ${when(nx.at)} KST</small></p>`;
+        nxLine = `<p class="cx-ma">${lbl} <b class="${kc(nx.px / kx - 1)}">${chFmt(cc, nx.px)} ${sgn((nx.px / kx - 1) * 100)}</b> <small>KRX 종가 대비 · ${when(nx.at)} KST${nx.time_kind === "1분봉" ? " · 1분봉" : ""}</small></p>`;
       }
       return { cells: row(cells), notes: nxLine };
     }
@@ -2769,7 +2769,7 @@
     const nq = (nx && nx.session && nx.q) || {}, nxOn = !s7.open && Object.keys(nq).length > 0, pre = nxOn && nx.session === "프리";
     const partial = s7.reconcile, st = `${hm(s7.at)} 기준${s7.open ? " · 1분마다 갱신" : nxOn ? "" : " · 장 마감"}${partial ? " · 일부 종목 시세 확인 중" : ""}`;
     const nxSt = nxOn ? ` <small class="s7-nx-st">${pre ? "넥장 프리 진행 중 · KRX 개장 전" : "넥장 애프터 진행 중 · KRX 마감"}</small>` : "";
-    const nxCell = (r) => { const v = nq[String(r.code)]; return v ? `<span class="mn">${(+v.px).toLocaleString("ko-KR")}</span> ${v.chg != null ? pct(v.chg) : ""}` : '<span class="dim">-</span>'; };
+    const nxCell = (r) => { const v = nq[String(r.code)]; return v ? `<span class="mn">${(+v.px).toLocaleString("ko-KR")}</span> ${v.chg != null ? pct(v.chg) : ""}${v.at > 0 ? `<small class="fl-k">${hm(v.at)} KST${v.time_kind === "1분봉" ? " · 1분봉" : ""}</small>` : ""}` : '<span class="dim">-</span>'; };
     const body = sortRows(s7.rows, "s7").map((r) => `<tr><td class="fl-n">${esc(r.name)}</td><td>${pre ? '<span class="dim">개장 전</span>' : pct(r.chg)}</td>${nxOn ? `<td>${nxCell(r)}</td>` : ""}
       <td class="s7-c">${partial ? (r.indexUnverified ? '<span class="dim">대조 중</span>' : r.code === "005935" ? '<span class="dim">지수 미포함</span>' : '<span class="dim">재계산 중</span>') : r.w == null ? '<span class="dim">지수 미포함</span>' : `${pt(r.pts)}${bar(r.pts)}`}</td><td>${partial ? (r.code === "005935" ? "-" : '<span class="dim">대조 중</span>') : r.w == null ? "-" : r.w.toFixed(1) + "%"}</td>
       <td>${r.val ? eok(r.val) : "-"}</td><td>${s7IntegratedShares(r.win_integrated, "qty") || (r.win ? eokS(r.win.amt) : "-")}</td><td>${s7IntegratedShares(r.inv_integrated, "frgn_qty") || invCell(r, "frgn")}</td><td>${s7IntegratedShares(r.inv_integrated, "org_qty") || s7Org(r)}</td>

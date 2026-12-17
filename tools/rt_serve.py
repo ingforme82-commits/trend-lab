@@ -200,7 +200,7 @@ class H(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        if self.path.split('?')[0] == '/nx':                 # 12/7 넥장 프리·애프터 현재가(내 종목·S7)
+        if self.path.split('?')[0] == '/nx':                 # 12/17: 005935 NXT 전용 REST 보완도 daily_q.nx에서 처리
             origin = self.headers.get('Origin')
             if origin not in visitor_stats.ORIGINS:
                 self.send_error(403)

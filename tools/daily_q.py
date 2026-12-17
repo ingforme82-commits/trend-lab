@@ -153,26 +153,118 @@ def _krx_ref(code: str, now: datetime, session: str) -> tuple[float, str] | None
     return rows[-1][4], rows[-1][0]
 
 
+
+# 12/17: 네이버 NXT 전용 종목 응답이 빠지는 삼성전자우(005935)만 조회 전용
+# 한투 NX 일별 1분봉으로 보완한다. 날짜·시장·실제 거래량·세션을 확인한 봉만 사용.
+# 임의의 /nx?codes 요청이 증권사 API를 다량 호출하지 않도록 대상은 고정한다.
+NX_REST_CODES = frozenset({"005935"})
+_nx_krx_refs: dict[str, tuple[str, float]] = {}
+
+
+def nx_minute_fallback(code: str, now: datetime, get=None) -> dict | None:
+    now = now.astimezone(KST)
+    hm = now.hour * 100 + now.minute
+    pre = 800 <= hm < 850
+    after = 1540 <= hm < 2020  # 마감 직후 마지막 봉 한 번 더 확인
+    if code not in NX_REST_CODES or now.weekday() >= 5 or not (pre or after):
+        return None
+    try:
+        if get is None:
+            from kis import get
+        result = get("/uapi/domestic-stock/v1/quotations/inquire-time-dailychartprice", "FHKST03010230", {
+            "FID_COND_MRKT_DIV_CODE": "NX", "FID_INPUT_ISCD": code,
+            "FID_INPUT_DATE_1": now.strftime("%Y%m%d"),
+            "FID_INPUT_HOUR_1": min(now.strftime("%H%M%S"), "200000"),
+            "FID_PW_DATA_INCU_YN": "N", "FID_FAKE_TICK_INCU_YN": "N",
+        })
+        if result.get("rt_cd") != "0":
+            return None
+        quotes = []
+        for row in result.get("output2") or []:
+            if row.get("stck_bsop_date") != now.strftime("%Y%m%d"):
+                continue
+            clock = str(row.get("stck_cntg_hour") or "")
+            if not re.fullmatch(r"\d{6}", clock):
+                continue
+            if not ("080000" <= clock <= "085000" if pre else "154000" <= clock <= "200000"):
+                continue
+            try:
+                at = datetime.strptime(row["stck_bsop_date"] + clock, "%Y%m%d%H%M%S").replace(tzinfo=KST)
+                px, vol = _num(row.get("stck_prpr")), _num(row.get("cntg_vol"))
+                if at <= now and 0 < px < float("inf") and 0 < vol < float("inf"):
+                    quotes.append((at, px))
+            except (ValueError, TypeError):
+                continue
+        if not quotes:
+            return None
+        at, px = max(quotes)
+        live = hm < 2000 and 0 <= (now - at).total_seconds() <= 120
+        return {"px": px, "at": int(at.timestamp() * 1000), "day": now.date().isoformat(),
+                "session": "프리" if pre else "애프터", "venue": "NXT",
+                "status": "OPEN" if live else "CLOSE", "last_only": not live,
+                "time_kind": "1분봉", "source": "KIS NX 1분봉"}
+    except Exception:
+        return None
+
+
+def nx_krx_close(code: str, now: datetime) -> tuple[float, str] | None:
+    """애프터 비교 기준: 통합 일봉이 아닌 정확한 15:30 KRX 종가 봉."""
+    day = now.date().isoformat()
+    hit = _nx_krx_refs.get(code)
+    if hit and hit[0] == day:
+        return hit[1], day
+    try:
+        key = now.strftime("%Y%m%d") + "1530"
+        url = (f"https://api.stock.naver.com/chart/domestic/item/{code}/minute"
+               f"?startDateTime={key}&endDateTime={key}")
+        data = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=8).read())
+        px = next((_num(r.get("currentPrice")) for r in data
+                   if str(r.get("localDateTime", "")).startswith(key)), 0)
+        if 0 < px < float("inf"):
+            _nx_krx_refs[code] = (day, px)
+            return px, day
+    except Exception:
+        pass
+    return None
+
+
 def nx_fetch(codes: list[str], now: datetime) -> dict:
     from krx import BASE, _parse
     u = f"{BASE}/NXT/stock/{','.join(codes)}"
-    rows = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=8).read()).get("datas", [])
+    try:
+        rows = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=8).read()).get("datas", [])
+    except Exception:
+        rows = []
     today, out = now.strftime("%Y-%m-%d"), {}
     for row in rows:
         stamp, code = str(row.get("localTradedAt") or ""), row.get("itemCode")
         clock = stamp[11:16]
         if code not in codes or stamp[:10] != today or not ("08:00" <= clock <= "08:50" or "15:30" <= clock <= "20:00"):
             continue
-        p = _parse(row)
+        try:
+            p = _parse(row)
+        except (ValueError, TypeError):
+            continue
         if not p:
             continue
         session = "프리" if clock < "09:00" else "애프터"
         q = {"px": p["px"], "at": p["at"], "session": session}
-        ref = _krx_ref(code, now, session)
-        if ref:
+        if session != nx_session(now) or not 0 < p["at"] <= int(now.timestamp() * 1000):
+            continue
+        if q["at"] >= (out.get(code) or {}).get("at", 0):
+            out[code] = q
+    for code in NX_REST_CODES.intersection(codes):
+        old = out.get(code) or {}
+        if int(now.timestamp() * 1000) - old.get("at", 0) > 120000:
+            fresh = nx_minute_fallback(code, now)
+            if fresh and fresh["at"] > old.get("at", 0):
+                out[code] = fresh
+    for code, q in out.items():
+        session = q["session"]
+        ref = nx_krx_close(code, now) if code in NX_REST_CODES and session == "애프터" else _krx_ref(code, now, session)
+        if ref and ref[0] > 0:
             q["ref"], q["ref_day"] = ref
-            q["chg"] = round((p["px"] / ref[0] - 1) * 100, 2)
-        out[code] = q
+            q["chg"] = round((q["px"] / ref[0] - 1) * 100, 2)
     return out
 
 
