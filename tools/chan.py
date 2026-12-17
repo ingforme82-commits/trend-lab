@@ -1346,7 +1346,10 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
                     live = [nh_bar] if nh_bar else []
                 else:
                     live = []
-            elif cc in ("tw", "vix", "crypto") or code == "SNDK":
+            elif cc == "tw":
+                # 종가 한 건만 붙이면 캐시에 없는 직전 거래일이 빠져 다일 등락률이 된다.
+                live = _yahoo(code, "5d", "1d")
+            elif cc in ("vix", "crypto") or code == "SNDK":
                 # 분할 조정된 일봉의 시가·고가·저가를 마지막 시간봉으로 덮지 않는다.
                 live = _yahoo(code, "5d", "1d")[-1:]
             elif cc == "us" and not code.endswith("=F") and not _open_now("us", now, code):
@@ -1382,13 +1385,17 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
                 live = live[:-1] + [[d, o, max(h, px), min(l, px), px]]
         except Exception:  # noqa: BLE001
             pass
-    if cc == "jp" and live:
+    if cc in ("jp", "tw") and live:
         recent = {r[0]: r for r in live}
         rows = [recent.pop(r[0], r) for r in rows]
         # Backfill missing recent sessions in chronological order, including year rollover.
         rows.extend(recent.values())
-        rows.sort(key=lambda r: (r[0] > now.strftime("%m/%d"), r[0]))
-    for b in ([] if cc == "jp" else live) or []:                                   # 같은 날짜는 바꾸고, 새 날짜는 붙인다
+        if cc == "tw":
+            today = now.astimezone(ZoneInfo("Asia/Taipei")).strftime("%m/%d")
+            rows.sort(key=lambda r: (r[0] <= today, r[0]))
+        else:
+            rows.sort(key=lambda r: (r[0] > now.strftime("%m/%d"), r[0]))
+    for b in ([] if cc in ("jp", "tw") else live) or []:                                   # 같은 날짜는 바꾸고, 새 날짜는 붙인다
         if rows and rows[-1][0] == b[0]:
             rows[-1] = b
         elif not rows or b[0] > rows[-1][0] or (rows[-1][0][:2] == "12" and b[0][:2] == "01"):
