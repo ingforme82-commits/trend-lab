@@ -18,27 +18,24 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
+"일봉 돌파 시도(장중) · 일봉 전고점 ${0} · 주봉 고점 저항 ${1}": {
+"ar": "محاولة اختراق الرسم البياني اليومي (اللحظي) · أعلى نقطة يومية ${0} · أعلى نقطة مقاومة أسبوعية ${1}",
+"de": "Versuch, das Tages-Chart zu durchbrechen (Intraday) · Tageshöchstpunkt ${0} · Wöchentlicher Höchstpunktwiderstand ${1}",
+"en": "Attempt to break through daily chart (intraday) · Daily high point ${0} · Weekly high point resistance ${1}",
+"fr": "Tentative de franchissement du graphique journalier (intrajournalier) · Point haut quotidien ${0} · Résistance hebdomadaire au point haut ${1}",
+"id": "Mencoba menembus grafik harian (intraday) · Titik tertinggi harian ${0} · Resistensi titik tertinggi mingguan ${1}",
+"vi": "Cố gắng vượt qua biểu đồ hàng ngày (trong ngày) · Điểm cao hàng ngày ${0} · Mức kháng cự điểm cao hàng tuần ${1}",
+"zh-hans": "尝试突破日线图（盘中） · 日高点 ${0} · 周高点阻力 ${1}",
+"zh-hant": "嘗試突破日線圖（盤中） · 日高點 ${0} · 周高點阻力 ${1}"
 },
-"일봉 돌파 시도(시간외) · 일봉 전고점 ${0} · 주봉 고점 저항 ${1}": {
-"ar": "محاولة الاختراق اليومي (بعد ساعات العمل) · أعلى مستوى يومي ${0} · أعلى مستوى مقاومة أسبوعي ${1}",
-"de": "Täglicher Ausbruchsversuch (nach Geschäftsschluss) · Tageshoch ${0} · Wochenhoch hoher Widerstand ${1}",
-"en": "Daily breakout attempt (after hours) · Daily high ${0} · Weekly high high resistance ${1}",
-"fr": "Tentative de cassure quotidienne (après les heures d'ouverture) · Plus haut quotidien {0} $ · Résistance élevée hebdomadaire {1} $",
-"id": "Upaya breakout harian (setelah jam kerja) · Tertinggi harian ${0} · Resistensi tertinggi mingguan ${1}",
-"vi": "Nỗ lực đột phá hàng ngày (sau giờ) · Mức cao hàng ngày ${0} · Mức kháng cự cao hàng tuần ${1}",
-"zh-hans": "每日突破尝试（盘后） · 日高点 ${0} · 周高点高阻力 ${1}",
-"zh-hant": "每日突破嘗試（盤後） · 日高點 ${0} · 周高點高阻力 ${1}"
-},
-"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (+{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} +{13}% · 속보 연준의 Hammack은 '몇 차례 더' 금리 인상이 필요하다고 말했습니다 · 로이터": {
-"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · السوق الحرة SOXL ${3} (+{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (+{7}% · {8} الاستعلام الزمني الكوري) · {9} مرجع مؤشر الوقت S&P{10} +{11}% · ناسداك{12} +{13}% · الأخبار العاجلة بنك الاحتياطي الفيدرالي يقول هاماك إن هناك حاجة إلى رفع أسعار الفائدة \"عدة مرات أخرى\" · رويترز",
-"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (+{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitabfrage) · {9} Zeitindexreferenz S&P{10} +{11}% · Nasdaq{12} +{13}% · Aktuelle Nachrichten Hammack der Fed sagt, dass „mehrere“ Zinserhöhungen nötig seien · Reuters",
-"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (+{4}% · {5} Korean time query) · KORU free market ${6} (+{7}% · {8} Korean time query) · {9} Time index reference S&P{10} +{11}% · Nasdaq{12} +{13}% · Breaking news Fed's Hammack says 'several more' rate hikes are needed · Reuters",
-"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (+{4}% · {5} requête temporelle coréenne) · Marché libre KORU ${6} (+{7}% · {8} requête temporelle coréenne) · {9} Référence de l'indice temporel S&P{10} +{11}% · Nasdaq{12} +{13}% · Dernières nouvelles, selon Hammack de la Fed \"plusieurs\" hausses de taux sont nécessaires · Reuters",
-"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (+{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} kueri waktu Korea) · {9} Referensi indeks waktu S&P{10} +{11}% · Nasdaq{12} +{13}% · Berita terkini, kata Hammack dari Fed diperlukan kenaikan suku bunga 'beberapa kali lagi' · Reuters",
-"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (+{4}% · {5} Truy vấn theo giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham chiếu chỉ số thời gian S&P{10} +{11}% · Nasdaq{12} +{13}% · Tin nóng hổi Fed's Hammack nói 'một số cần tăng lãi suất nhiều hơn nữa · Reuters",
-"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (+{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间查询) · {9} 时间指数参考 S&P{10} +{11}% · 纳斯达克{12} +{13}% · 突发新闻 美联储哈马克表示还需要“多次”加息 · 路透",
-"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (+{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間查詢) · {9} 時間指數參考 S&P{10} +{11}% · 納斯達克{12} +{13}% · 突發新聞 美聯儲哈馬克表示還需要“多次”加息 · 路透"
+"📐 장중 {0}일선 상향 관측 — KORU 한국 증시 {1}배 ${2}가 {3}일선 ${4} 위로 (어제 ${5}는 {6}일선 아래) · 채널 상단선 ${7}까지 +{8}%": {
+"ar": "📐 المراقبة اليومية للخط {0} الصاعد — سوق الأسهم الكورية KORU {1} مرات ${2} فوق الخط {3} ${4} (كان ${5} بالأمس تحت الخط {6}) · +{8}% إلى الخط العلوي للقناة ${7}",
+"de": "📐 Intraday-Beobachtung der {0}-Linie nach oben – KORU koreanischer Aktienmarkt {1} mal ${2} über der {3}-Linie ${4} (gestern lag ${5} unter der {6}-Linie) · +{8}% zur oberen Linie des Kanals ${7}",
+"en": "📐 Intraday observation of the {0} line upward — KORU Korean stock market {1} times ${2} above the {3} line ${4} (yesterday ${5} was below the {6} line) · +{8}% to the upper line of the channel ${7}",
+"fr": "📐 Observation intrajournalière de la ligne {0} à la hausse — Bourse coréenne KORU {1} fois ${2} au-dessus de la ligne {3} ${4} (hier, {5} $ était en dessous de la ligne {6}) · +{8}% à la ligne supérieure du canal ${7}",
+"id": "📐 Pengamatan harian pada garis {0} ke atas — KORU Pasar saham Korea {1} kali ${2} di atas garis {3} ${4} (kemarin ${5} berada di bawah garis {6}) · +{8}% ke garis atas saluran ${7}",
+"vi": "📐 Quan sát trong ngày về đường {0} đi lên — Thị trường chứng khoán KORU Hàn Quốc {1} lần ${2} phía trên đường {3} ${4} (ngày hôm qua ${5} nằm dưới đường {6}) · +{8}% so với đường trên của kênh ${7}",
+"zh-hans": "📐 日内观察 {0} 线向上 — KORU 韩国股市 {1} 乘以 ${2} 高于 {3} 线 ${4}（昨天 ${5} 低于 {6} 线） · +{8}% 至通道上方线 ${7}",
+"zh-hant": "📐 日內觀察 {0} 線向上 — KORU 韓國股市 {1} 乘以 ${2} 高於 {3} 線 ${4}（昨天 ${5} 低於 {6} 線） · +{8}% 至通道上方線 ${7}"
 }
 }
