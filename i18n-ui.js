@@ -26144,6 +26144,54 @@ window.TRL_UI = {
 "vi": "Khoa học Hanmi",
 "id": "Ilmu Hanmi",
 "ar": "علم هانمي"
+},
+"오늘도 스팟 라이브 진행 중입니다!": {
+"_mt": 1,
+"en": "Spot live is still ongoing today!",
+"ja": "今日もスポットライブ進行中です！",
+"zh-hans": "今日现场直播仍在继续！",
+"zh-hant": "今日現場直播仍在繼續！",
+"fr": "Le spot live est toujours en cours aujourd'hui !",
+"de": "Spot Live läuft heute noch!",
+"vi": "Spot live vẫn đang diễn ra cho đến hôm nay!",
+"id": "Spot live masih berlangsung hari ini!",
+"ar": "Spot Live لا يزال مستمرًا حتى اليوم!"
+},
+"외국인은 또 팔았는데": {
+"_mt": 1,
+"en": "Foreigners sold it again",
+"ja": "外国人はまた売った。",
+"zh-hans": "老外又卖了",
+"zh-hant": "老外又賣了",
+"fr": "Les étrangers l'ont revendu",
+"de": "Ausländer haben es wieder verkauft",
+"vi": "Người nước ngoài lại bán nó",
+"id": "Orang asing menjualnya lagi",
+"ar": "باعها الأجانب مرة أخرى"
+},
+"코스피는": {
+"_mt": 1,
+"en": "KOSPI",
+"ja": "コスピは",
+"zh-hans": "韩国综合指数",
+"zh-hant": "韓國綜合指數",
+"fr": "KOSPI",
+"de": "KOSPI",
+"vi": "KOSPI",
+"id": "KOSPI",
+"ar": "كوسبي"
+},
+"속보 삼성전자, 美 반도체 투자 {0}兆로 확대… 공장 {1}곳 더 짓는다 [한미 반도체 협력 강": {
+"_mt": 1,
+"en": "Breaking News Samsung Electronics expands investment in U.S. semiconductors to {0} yuan... Building {1} more factories [Korea-US semiconductor cooperation strong]",
+"ja": "速報サムスン電子、米半導体投資{0}兆に拡大…工場{1}をもっと建てる[韓米半導体協力川",
+"zh-hans": "突发新闻三星电子扩大对美国半导体投资至{0}元...建设{1}更多工厂[韩美半导体合作强劲]",
+"zh-hant": "突發新聞三星電子擴大對美國半導體投資至{0}元...建設{1}更多工廠[韓美半導體合作強勁]",
+"fr": "Dernières nouvelles Samsung Electronics étend ses investissements dans les semi-conducteurs américains à {0} yuans... Construire {1} davantage d'usines [Forte coopération entre la Corée et les États-Unis dans les semi-conducteurs]",
+"de": "Aktuelle Nachrichten: Samsung Electronics weitet Investitionen in US-Halbleiter auf {0} Yuan aus … Bau von {1} weiteren Fabriken [starke Halbleiterkooperation zwischen Korea und den USA]",
+"vi": "Tin nóng Samsung Electronics mở rộng đầu tư vào chất bán dẫn của Hoa Kỳ lên {0} nhân dân tệ... Xây dựng thêm {1} nhà máy [Hợp tác bán dẫn mạnh mẽ giữa Hàn Quốc và Mỹ]",
+"id": "Berita Terkini Samsung Electronics memperluas investasi di semikonduktor AS menjadi {0} yuan... Membangun {1} lebih banyak pabrik [Kerja sama semikonduktor Korea-AS kuat]",
+"ar": "أخبار عاجلة توسع شركة Samsung Electronics استثماراتها في أشباه الموصلات الأمريكية إلى {0} يوان... بناء {1} المزيد من المصانع [التعاون القوي بين كوريا والولايات المتحدة في مجال أشباه الموصلات]"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

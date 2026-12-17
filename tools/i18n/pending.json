@@ -18,6 +18,9 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
+"애플, 미국산 메모리 확보를 위해 마이크론과 {0}억달러(약 {1}조{2}천억원) 규모 메모리 구매 계약 체결. 애플은 자체 개발한 {3}G 모뎀에 넣을 저전력 D램 LPDDR{4}X를 마이크론의 버지니아주 매너서스 공장에서 {5}…": {
+"ja": "アップル、米国産メモリ確保のためミクロンと{0}億ドル（約{1}兆{2}千億ウォン）規模のメモリ購入契約締結。 Appleは自社開発した{3}Gモデムに入れる低電力DRAM LPDDR{4}Xをミクロンのバージニア州マナサス工場で{5}…"
+},
 "일봉 돌파 시도(시간외) · 일봉 전고점 ${0} · 주봉 고점 저항 ${1}": {
 "ar": "محاولة الاختراق اليومي (بعد ساعات العمل) · أعلى مستوى يومي ${0} · أعلى مستوى مقاومة أسبوعي ${1}",
 "de": "Täglicher Ausbruchsversuch (nach Geschäftsschluss) · Tageshoch ${0} · Wochenhoch hoher Widerstand ${1}",
@@ -27,15 +30,5 @@
 "vi": "Nỗ lực đột phá hàng ngày (sau giờ) · Mức cao hàng ngày ${0} · Mức kháng cự cao hàng tuần ${1}",
 "zh-hans": "每日突破尝试（盘后） · 日高点 ${0} · 周高点高阻力 ${1}",
 "zh-hant": "每日突破嘗試（盤後） · 日高點 ${0} · 周高點高阻力 ${1}"
-},
-"📐 장중(NXT 애프터) {0}일선 상향 관측 — SK하이닉스 {1}원이 {2}일선 {3}원 위로 (어제 {4}원은 {5}일선 아래) · 채널 상단선 {6}원까지 +{7}%": {
-"ar": "📐 التداول اليومي (NXT After) {0} ملاحظة تصاعدية للخط الأول — فوز SK Hynix {1} فوق الخط {2} وفوز {3} (فوز {4} بالأمس أسفل الخط {5}) · +{7}% إلى {6} فوز على الخط العلوي للقناة",
-"de": "📐 Intraday (NXT After) {0} Aufwärtsbeobachtung der ersten Linie – SK Hynix {1} Won liegt über der {2}-Linie und {3} Won (der gestrige {4} Won liegt unter der {5}-Linie) · +{7} % zu {6} Won auf der oberen Linie des Kanals",
-"en": "📐 Intraday (NXT After) {0} upward observation of the first line — SK Hynix {1} won is above the {2} line and {3} won (yesterday’s {4} won is below the {5} line) · +{7}% to {6} won on the upper line of the channel",
-"fr": "📐 Intraday (NXT After) {0} observation à la hausse de la première ligne — SK Hynix {1} gagné est au-dessus de la ligne {2} et {3} gagné (le {4} gagné d'hier est en dessous de la ligne {5}) · +{7}% à {6} gagné sur la ligne supérieure de la chaîne",
-"id": "📐 Intraday (NXT After) {0} pengamatan ke atas dari baris pertama — SK Hynix {1} won berada di atas garis {2} dan {3} won ({4} won kemarin berada di bawah garis {5}) · +{7}% hingga {6} won di garis atas saluran",
-"vi": "📐 Trong ngày (NXT After) {0} quan sát hướng lên trên của dòng đầu tiên — SK Hynix {1} thắng ở trên dòng {2} và {3} thắng ({4} won của ngày hôm qua nằm dưới dòng {5}) · +{7}% đến {6} thắng ở dòng trên của kênh",
-"zh-hans": "📐盘中（NXT之后）{0}第一线向上观察——SK海力士{1}韩元在{2}线上方，{3}韩元（昨天的{4}韩元在{5}线下方）·+{7}%到{6}韩元在通道上线",
-"zh-hant": "📐盤中（NXT之後）{0}第一線向上觀察——SK海力士{1}韓元在{2}線上方，{3}韓元（昨天的{4}韓元在{5}線下方）·+{7}%到{6}韓元在通道上線"
 }
 }
