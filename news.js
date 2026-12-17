@@ -1453,6 +1453,17 @@
   //   12/14 운영자 "전고점은 딱 직전 고점 하나, 그걸 넘으면 그 위 고점": 고점 = 앞뒤 2봉보다 높은 봉(뒤 2봉이 있어야 확정),
   //   그 뒤로 한 번도 넘지 않은 것 가운데 현재가보다 위이면서 날짜가 가장 가까운 하나. 전저점은 반대(뒤에 깨지지 않은 저점).
   //   예) 코스피 12/11: 12/4 5,682.55(전고점) · 11/23 4,586.80(전저점). SKDD: 12/7 8.25는 12/10에 넘었으므로 11/25 13.16.
+  // 12/18 운영자 "전고점 일봉 저항이 짧아서 안 보일 수 있으니까 주봉 저항 확실히": 주봉(이번 주 봉 제외) 고점 중 앞뒤 2주보다 높은 봉,
+  //   지금 가격 위 가장 가까운 것 = 주봉 저항. 자동매매 분할 매도(market-site long_pick.next_res)와 같은 규칙.
+  function chWkRes(rows, px) {
+    const r = rows.slice(0, -1), k = 2; let best = null;
+    for (let i = k; i < r.length; i++) {
+      const h = r[i][2]; let ok = true;
+      for (let j = i - k; j <= Math.min(r.length - 1, i + k); j++) if (j !== i && (j < i ? r[j][2] >= h : r[j][2] > h)) { ok = false; break; }
+      if (ok && h > px * 1.002 && (!best || h < best.v)) best = {i, v: h, d: r[i][0]};
+    }
+    return best;
+  }
   function chPivots(rows, px, oddDays = []) {
     const n = rows.length, k = 2, odd = new Set(oddDays), piv = (i, col, hi) => {
       for (let j = i - k; j <= i + k; j++) if (j !== i && !odd.has(rows[j][0]) && (hi ? rows[j][col] > rows[i][col] : rows[j][col] < rows[i][col])) return false;
@@ -1583,12 +1594,14 @@
     //   현재가는 이번 주 봉 색(양봉 빨강·음봉 파랑) 점선.
     //   색이 겹치지 않게 주봉 전고점·전저점은 회색 점선만(칸 없이, 누르면 값).
     const L = chLevels(rows, px), inY = (v) => v != null && v <= ymax && v >= ymin;
-    if (L.res && inY(L.res.v)) s += `<line x1="${X(L.res.i)}" x2="${W - M.r}" y1="${Y(L.res.v)}" y2="${Y(L.res.v)}" class="ch-wlv"><title>주봉 전고점 ${chFmt(cc, L.res.v)}</title></line>`;
+    const WR = chWkRes(rows, px);                               // 12/18: 주봉 저항은 진한 빨강 점선 + 가격 칸(일봉 전고점과 같은 색)
+    if (WR && inY(WR.v)) s += `<line x1="${X(WR.i)}" x2="${W - M.r}" y1="${Y(WR.v)}" y2="${Y(WR.v)}" class="ch-hr"><title>주봉 저항 ${chFmt(cc, WR.v)}</title></line>`;
+    else if (L.res && inY(L.res.v)) s += `<line x1="${X(L.res.i)}" x2="${W - M.r}" y1="${Y(L.res.v)}" y2="${Y(L.res.v)}" class="ch-wlv"><title>주봉 전고점 ${chFmt(cc, L.res.v)}</title></line>`;
     if (L.sup && inY(L.sup.v)) s += `<line x1="${X(L.sup.i)}" x2="${W - M.r}" y1="${Y(L.sup.v)}" y2="${Y(L.sup.v)}" class="ch-wlv"><title>주봉 전저점 ${chFmt(cc, L.sup.v)}</title></line>`;
     const pxDir = rows[n - 1][4] >= rows[n - 1][1] ? "up" : "dn";
     s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(px)}" y2="${Y(px)}" class="ch-wpx ${pxDir}"/></g>`;
     const v5 = ma5[n - 1], v20 = ma20[n - 1], tags = [];
-    for (const [v, k] of [[px, `t-wpx ${pxDir}`], [v5, "t-w5"], [v20, "t-w20"]]) if (inY(v)) tags.push({label: chFmt(cc, v), k, y: Y(v)});
+    for (const [v, k] of [[px, `t-wpx ${pxDir}`], [v5, "t-w5"], [v20, "t-w20"], [WR?.v, "t-hr"]]) if (inY(v)) tags.push({label: chFmt(cc, v), k, y: Y(v)});
     tags.sort((a, b) => a.y - b.y);
     for (let i = 1; i < tags.length; i++) if (tags[i].y - tags[i - 1].y < 15) tags[i].y = tags[i - 1].y + 15;
     for (let i = tags.length - 1; i >= 0; i--) { const lim = i === tags.length - 1 ? H - M.b + 6 : tags[i + 1].y - 15; if (tags[i].y > lim) tags[i].y = lim; }
@@ -1597,7 +1610,7 @@
     const at = chWkState.data?.items?.[it.code]?.at;
     const ma = (v, k, c) => v == null ? `<i class="${c}"></i><span>${k}</span> <span>자료 부족</span>` : `<i class="${c}"></i><span>${k}</span> <b class="${c}">${chFmt(cc, v)}</b> <span>${px >= v ? "위" : "아래"}</span>`;
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 정규장 주봉·5주선·20주선">${s}</svg>`
-      + `<p class="ch-leg ch-wk-leg"><i class="lwpx ${pxDir}"></i><span>현재가</span> <b class="lwpx ${pxDir}">${chFmt(cc, px)}</b>${ma(v5, "5주선", "lm5")}${ma(v20, "20주선", "lm20")}</p>`
+      + `<p class="ch-leg ch-wk-leg"><i class="lwpx ${pxDir}"></i><span>현재가</span> <b class="lwpx ${pxDir}">${chFmt(cc, px)}</b>${ma(v5, "5주선", "lm5")}${ma(v20, "20주선", "lm20")}${WR ? ` <span>주봉 저항</span> <b class="lwres">${chFmt(cc, WR.v)}</b> <span>(+${((WR.v / px - 1) * 100).toFixed(1)}%)</span>` : ""}</p>`
       + `<p class="ch-leg"><span>${w.synthetic ? "일봉으로 만든 주봉(최근 " + w.rows.length + "주)" : it.krView ? "주봉 · NXT 포함" : "정규장 주봉"}</span>${w.cur ? " · <span>이번 주 봉 진행 중</span>" : ""}${w.wait ? " · <span>이번 주 봉 준비 중</span>" : ""}${at ? ` · <span>${hm(at)} KST 받음</span>` : ""} · <span>추세 판정은 일봉 기준</span></p>`;
   }
   // 카드의 그래프 칸: 주봉을 골랐으면 주봉(자료가 없으면 안내 + 일봉), 아니면 일봉 그대로
@@ -2192,6 +2205,11 @@
     }
     if (L.res) levelLine(L.res.v, L.res.i, 'class="ch-hr"', "전고점");
     if (L.sup) levelLine(L.sup.v, L.sup.i, 'class="ch-hs"', "전저점");
+    // 12/18 운영자 "주봉 저항 확실히": 일봉 화면에도 주봉 저항(이번 주 제외, 지금 가격 위 가장 가까운 주봉 고점)을 점선·칸으로
+    const wkRows = chWkState.data?.items?.[it.code]?.rows;     // 주봉을 이미 받았으면 그것으로, 아니면 서버가 붙인 wk_res(추가로 받지 않음)
+    const WR = wkRows?.length > 3 ? chWkRes(wkRows, it.px) : (it.wk_res?.v > it.px * 1.002 ? it.wk_res : null);
+    const wres = WR && (!L.res || chFmt(cc, WR.v) !== chFmt(cc, L.res.v)) ? WR.v : null;
+    if (wres != null) levelLine(wres, -1, 'class="ch-wres"', "주봉 저항");
     // 12/14 운영자: 화면 안 최고점·최저점이 전고점·전저점과 다르면 숫자 칸 없이 같은 색 점선만(전고점·전저점이 우선, 숫자는 하나씩)
     { let hi = 0, lo = 0;
       rows.forEach((r, i) => { if (r[2] > rows[hi][2]) hi = i; if (r[3] < rows[lo][3]) lo = i; });
@@ -2206,7 +2224,7 @@
     //   전저점(점선) 값이라, 선과 숫자가 어긋나 보였다(SK스퀘어 선 ≈59만 · 칸 628,000(11/25 저가)). 저항 쪽과 같게 지지 추세선의
     //   오늘 값을 청록 칸(t-lsup, 실선 = 꽉 찬 칸)으로 붙이고, 전저점은 테두리 칸(t-sup, 점선)으로 구분한다. 선을 그리는 종목만.
     const supLine = okCh && !aboveCh ? lo(n - 1) : null;
-    for (const level of [ma5Now && [ma5Now, "t-w5"], okCh && [up(n - 1), "t-res"], supLine != null && [supLine, "t-lsup"], L.res && [L.res.v, "t-hr"], L.sup && [L.sup.v, "t-sup"]]) {
+    for (const level of [ma5Now && [ma5Now, "t-w5"], okCh && [up(n - 1), "t-res"], supLine != null && [supLine, "t-lsup"], L.res && [L.res.v, "t-hr"], wres != null && [wres, "t-wres"], L.sup && [L.sup.v, "t-sup"]]) {
       if (!level || !inY(level[0])) continue;
       const [value, k] = level, label = chFmt(cc, value);
       if (labels.has(label)) continue;
@@ -2219,6 +2237,7 @@
     s = s.replace(/<text x="([^"]+)" y="([^"]+)" class="ch-ax">([^<]*)<\/text>/g, (m, x, y, label) => +x !== W - M.r + 5 ? m : tags.some((t) => Math.abs(t.y - (+y - 3)) < 12) || labels.has(label) ? "" : m);
     tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${t.label}</text></g>`);
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·하락 채널·5일선">${s}</svg>` +
+      (WR ? `<p class="ch-leg"><span>주봉 저항</span> <b class="lwres">${chFmt(cc, WR.v)}</b> <span>(+${((WR.v / it.px - 1) * 100).toFixed(1)}%${inY(WR.v) ? "" : " · 화면 위"})</span></p>` : "") +
       (it.koruGuide && supLine != null ? `<p class="ch-leg">잠정 지지선 · 11/25 → 12/15 · ${chFmt(cc, supLine)} · 추세 판정은 기존 채널 기준</p>` : "");
   }
   function chMarketQuote(regular, cc) {

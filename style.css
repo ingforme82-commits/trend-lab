@@ -1474,3 +1474,8 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
   header.nav .nav-links a:focus-visible{outline:2px solid #f6c773;outline-offset:3px;border-radius:4px}
 }
 @media (min-width:1280px){header.nav .nav-links{gap:.35rem 2.4rem;font-size:15.5px}}
+
+/* 12/18 운영자 "주봉 저항 확실히": 일봉 화면의 주봉 저항 — 진한 자주 길게 끊긴 점선 + 같은 색 칸(전고점 빨강과 구분) */
+.ch-chart .ch-wres{stroke:#7e22ce;stroke-width:1.7;stroke-dasharray:10 3 2 3}
+.ch-chart .t-wres rect{fill:#7e22ce}.ch-chart .t-wres text{fill:#fff}
+.lwres{color:#7e22ce}

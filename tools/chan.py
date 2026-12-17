@@ -1483,6 +1483,32 @@ def _is_current_session_bar(cc: str, live: list[list], rows: list[list], now: da
     return live[-1][0] == rows[-1][0] == day and _open_now(cc, now, code)
 
 
+def wk_res(rows: list, px: float, k: int = 2) -> dict | None:
+    """12/18 운영자 "주봉 저항 확실히": 주봉(이번 주 봉 제외) 고점 중 앞뒤 2주보다 높은 봉, 지금 가격 위 가장 가까운 것.
+    사이트 news.js chWkRes·market-site long_pick.next_res 와 같은 규칙."""
+    r = rows[:-1]
+    best = None
+    for i in range(k, len(r)):
+        h = float(r[i][2])
+        if all((r[j][2] < h if j < i else r[j][2] <= h) for j in range(i - k, min(len(r), i + k + 1)) if j != i) and h > px * 1.002:
+            if not best or h < best["v"]:
+                best = {"v": round(h, 6), "d": r[i][0]}
+    return best
+
+
+def attach_wk_res(groups: list, path: Path | None = None) -> None:
+    """일봉 카드에 주봉 저항(wk_res)을 붙인다 — 사이트는 주봉 자료를 따로 받지 않고도 일봉 화면에 그린다."""
+    p = path or Path(__file__).resolve().parents[1] / "data" / "weekly.json"
+    items = (_load(p).get("items") or {})
+    for g in groups:
+        for it in g["items"]:
+            w = (items.get(it["code"]) or {}).get("rows") or []
+            if len(w) > 3 and it.get("px"):
+                r = wk_res(w, float(it["px"]))
+                if r:
+                    it["wk_res"] = r
+
+
 def build(now: datetime | None = None) -> dict:
     realtime_clock = now is None
     now = now or datetime.now(KST)
@@ -1759,6 +1785,10 @@ def build(now: datetime | None = None) -> dict:
                 grp["sector_view"] = sector_view(chan_items)
             groups.append(grp)
     attach_fut_ref(groups, now)
+    try:
+        attach_wk_res(groups)
+    except Exception as x:  # noqa: BLE001
+        ERRS.append(f"주봉 저항 {type(x).__name__}")
     try:
         attach_eu_fut(groups, now)
     except Exception as x:  # noqa: BLE001
