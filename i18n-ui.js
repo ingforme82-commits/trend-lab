@@ -25424,6 +25424,42 @@ window.TRL_UI = {
 "vi": "Tin nóng Khi sự lạc quan về AI trỗi dậy, cổ phiếu công nghệ đã tăng hơn {1}% ở S&P {0} và {3}% ở Nasdaq {2}, ghi nhận mức tăng lớn nhất trong gần {4} tuần.",
 "id": "Berita Terkini Ketika optimisme AI kembali muncul, saham-saham teknologi naik lebih dari {1}% di S&P {0} dan sebesar {3}% di Nasdaq {2}, mencatat kenaikan terbesar dalam hampir {4} minggu.",
 "ar": "أخبار عاجلة مع عودة التفاؤل بشأن الذكاء الاصطناعي، ارتفعت أسهم التكنولوجيا بأكثر من {1}% في مؤشر S&P {0} وبنسبة {3}% في بورصة ناسداك {2}، مسجلة أكبر زيادة منذ {4} أسابيع تقريبًا."
+},
+"중동·유가": {
+"_mt": 1,
+"en": "Middle East, oil prices",
+"ja": "中東・石油価格",
+"zh-hans": "中东，石油价格",
+"zh-hant": "中東，石油價格",
+"fr": "Moyen-Orient, prix du pétrole",
+"de": "Naher Osten, Ölpreise",
+"vi": "Trung Đông, giá dầu",
+"id": "Timur Tengah, harga minyak",
+"ar": "الشرق الأوسط، أسعار النفط"
+},
+"{0}. 데이터센터 개발사들이 장기간 소요되는 계통접속을 기다리기보다 자체 발전설비(BTM)를 통해 전력을 조기에 확보하려는 움직임이 확대되고 있음. 특히 신규 가스터빈 공급 부족으로 중고·재정비 가스터빈, 항공기 엔진…": {
+"_mt": 1,
+"en": "{0}. There is a growing movement among data center developers to secure power early through their own power generation facilities (BTM) rather than waiting for long-term grid connection. In particular, due to a shortage of new gas turbines, used and refurbished gas turbines and aircraft engines…",
+"ja": "{0}。データセンターの開発会社が長期間かかる系統接続を待つよりも、自社発電設備（BTM）を通じて電力を早期に確保しようとする動きが拡大している。特に新規ガスタービン供給不足で中古・再整備ガスタービン、航空機エンジン…",
+"zh-hans": "{0}。数据中心开发商越来越多地通过自己的发电设施（BTM）尽早获得电力，而不是等待长期的电网连接。特别是，由于新燃气轮机、二手和翻新燃气轮机以及飞机发动机的短缺......",
+"zh-hant": "{0}。資料中心開發商越來越多地透過自己的發電設施（BTM）儘早獲得電力，而不是等待長期的電網連線。特別是，由於新燃氣輪機、二手和翻新燃氣輪機以及飛機發動機的短缺......",
+"fr": "{0}. Il existe une tendance croissante parmi les développeurs de centres de données à obtenir l'électricité le plus tôt possible via leurs propres installations de production d'électricité (BTM) plutôt que d'attendre une connexion au réseau à long terme. Notamment en raison d’une pénurie de turbines à gaz neuves, de turbines à gaz usagées et remises à neuf et de moteurs d’avions…",
+"de": "{0}. Unter Entwicklern von Rechenzentren besteht eine wachsende Tendenz, die Stromversorgung frühzeitig über eigene Stromerzeugungsanlagen (BTM) sicherzustellen, anstatt auf eine langfristige Netzanbindung zu warten. Insbesondere aufgrund eines Mangels an neuen Gasturbinen, gebrauchten und überholten Gasturbinen und Flugzeugtriebwerken…",
+"vi": "{0}. Xu hướng ngày càng tăng giữa các nhà phát triển trung tâm dữ liệu nhằm đảm bảo nguồn điện sớm thông qua các cơ sở phát điện (BTM) của riêng họ thay vì chờ đợi kết nối lưới điện dài hạn. Đặc biệt, do thiếu hụt các tuabin khí mới, các tuabin khí và động cơ máy bay đã qua sử dụng, tân trang…",
+"id": "{0}. Ada gerakan yang berkembang di kalangan pengembang pusat data untuk mengamankan listrik sejak dini melalui fasilitas pembangkit listrik (BTM) mereka sendiri daripada menunggu sambungan jaringan listrik jangka panjang. Khususnya, karena kekurangan turbin gas baru, turbin gas bekas dan rekondisi, serta mesin pesawat…",
+"ar": "{0}. هناك حركة متزايدة بين مطوري مراكز البيانات لتأمين الطاقة مبكرًا من خلال مرافق توليد الطاقة الخاصة بهم (BTM) بدلاً من انتظار الاتصال بالشبكة على المدى الطويل. على وجه الخصوص، بسبب النقص في توربينات الغاز الجديدة، وتوربينات الغاز المستعملة والمجددة ومحركات الطائرات..."
+},
+"속보 [마켓뷰] 美반도체·AI 관련주 급반등…코스피 반등 이어가나": {
+"_mt": 1,
+"en": "Breaking News [Market View] U.S. semiconductor and AI-related stocks surge... Will the KOSPI rebound continue?",
+"ja": "速報 [マーケットビュー] 米半導体・AI関連株急盤等…コスピ反騰イヤガナ",
+"zh-hans": "突发新闻 【市场观点】美国半导体及AI相关股大涨...KOSPI反弹会持续吗？",
+"zh-hant": "突發新聞 【市場觀點】美國半導體及AI相關股大漲...KOSPI反彈會持續嗎？",
+"fr": "Dernières nouvelles [Market View] Les actions américaines liées aux semi-conducteurs et à l'IA bondissent... Le rebond du KOSPI se poursuivra-t-il ?",
+"de": "Aktuelle Nachrichten [Markteinschätzung] US-amerikanische Halbleiter- und KI-bezogene Aktien steigen ... Wird sich die KOSPI-Erholung fortsetzen?",
+"vi": "Tin nóng [Chế độ xem thị trường] Cổ phiếu bán dẫn và liên quan đến AI của Hoa Kỳ tăng đột biến... Liệu sự phục hồi của KOSPI có tiếp tục không?",
+"id": "Berita Terkini [Pandangan Pasar] Saham semikonduktor AS dan terkait AI melonjak... Akankah rebound KOSPI terus berlanjut?",
+"ar": "الأخبار العاجلة [رؤية السوق] ارتفاع أسهم أشباه الموصلات والأسهم المرتبطة بالذكاء الاصطناعي في الولايات المتحدة... هل سيستمر انتعاش مؤشر كوسبي؟"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
