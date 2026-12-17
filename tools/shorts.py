@@ -35,6 +35,7 @@ plt.rcParams["axes.unicode_minus"] = False
 OUT = Path.home() / "Desktop" / "trlab_shorts"
 VOICE = "ko-KR-SunHiNeural"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+FFMPEG_FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 BG, PANEL, INK, DIM = "#0f1b2d", "#14263b", "#ffffff", "#8fa3ba"
 UP, DN = "#ff4d5e", "#4d8dff"                   # 한국식: 상승 빨강·하락 파랑
 C_CH, C_LO, C_MA, C_SUP = "#f6c773", "#60738a", "#ffe14d", "#3ddc97"
@@ -171,7 +172,8 @@ def frame(it: dict, s: dict, path: Path) -> None:
 
 
 def run(cmd: list) -> None:
-    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                   creationflags=FFMPEG_FLAGS)
 
 
 async def speak(text: str, path: Path) -> None:
@@ -189,7 +191,9 @@ def build(it: dict, out: Path = OUT) -> Path:
         frame(it, s, img)
         asyncio.run(speak(s["say"], mp3))
         # 정지 화면 + 음성(끝에 0.35초 여유), 30fps·유튜브 권장 H.264/AAC
-        dur = float(subprocess.run([FFMPEG, "-i", str(mp3)], capture_output=True, text=True).stderr.split("Duration: ")[1].split(",")[0].split(":")[2]) + 0.35
+        probe = subprocess.run([FFMPEG, "-i", str(mp3)], capture_output=True, text=True,
+                               creationflags=FFMPEG_FLAGS)
+        dur = float(probe.stderr.split("Duration: ")[1].split(",")[0].split(":")[2]) + 0.35
         run([FFMPEG, "-y", "-loop", "1", "-i", str(img), "-i", str(mp3), "-af", "apad", "-t", f"{dur:.2f}",
              "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k", str(mp4)])
         parts.append(mp4); lines.append(s["say"])
