@@ -114,3 +114,17 @@ console.log("주봉 보기: PASS");
   assert.equal(JSON.stringify(W.rows.at(-1)), JSON.stringify(["2026-12-14", 101, 104, 99, 103]), "이번 주 봉을 일봉으로");
   console.log("주봉·일봉 고저 대조: PASS");
 }
+
+for (const code of ["MU", "^GSPC", "^IXIC", "SOXL"]) {
+  context.wk.data.items[code] = {rows: weeks};
+  const feed = {code, day:"12/11", live:true, px:174, rows:[["12/11",170,178,168,174]],
+    display:{rows:[["12/11",170,300,50,250]]}};
+  const get = (h, it = feed) => context.wkRows(it, RealDate.UTC(2026,11,11,h), "us");
+  assert.equal(JSON.stringify(get(20).rows.at(-1)), JSON.stringify(["2026-12-07",171,178,168,174]), code);
+  assert.equal(get(20).cur, true);
+  assert.equal(get(21).cur, false);
+  assert.equal(get(22, {...feed,session:"애프터마켓",px:260}).rows.at(-1)[4],173);
+  const monday = context.wkRows({...feed,day:"12/14",display:{rows:[["12/14",210,230,200,210]]}}, RealDate.UTC(2026,11,14,12),"us");
+  assert.equal(monday.rows.at(-1)[0],"2026-12-07");
+}
+console.log("US weekly candles: PASS");
