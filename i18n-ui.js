@@ -26240,6 +26240,30 @@ window.TRL_UI = {
 "vi": "Tính toán tự động của Trend Lab",
 "id": "Penghitungan otomatis Trend Lab",
 "ar": "تريند لاب العد التلقائي"
+},
+"속보 연준의 Hammack은 '몇 차례 더' 금리 인상이 필요하다고 말했습니다": {
+"_mt": 1,
+"en": "Breaking News Fed's Hammack says 'several more' rate hikes are needed",
+"ja": "速報連盟のハンマックは、「何度も」金利の引き上げが必要だと述べた",
+"zh-hans": "突发新闻 美联储哈马克表示需要“多次”加息",
+"zh-hant": "突發新聞 美聯儲哈馬克表示需要“多次”加息",
+"fr": "Hammack de la Fed estime que « plusieurs » hausses de taux sont nécessaires",
+"de": "Eilmeldungen Hammack von der Fed sagt, dass „mehrere“ Zinserhöhungen nötig seien",
+"vi": "Tin mới nhất Hammack của Fed nói rằng cần phải tăng lãi suất 'vài lần nữa'",
+"id": "Breaking News Hammack dari Fed mengatakan diperlukan kenaikan suku bunga 'beberapa kali lagi'",
+"ar": "الأخبار العاجلة يقول هاماك من بنك الاحتياطي الفيدرالي إن هناك حاجة إلى رفع أسعار الفائدة \"عدة مرات أخرى\"."
+},
+"{0}달러 위": {
+"_mt": 1,
+"en": "{0}On the dollar",
+"ja": "{0}ドルの上",
+"zh-hans": "{0}关于美元",
+"zh-hant": "{0}關於美元",
+"fr": "{0}Sur le dollar",
+"de": "{0}Auf den Dollar",
+"vi": "{0}Trên đồng đô la",
+"id": "{0}Pada dolar",
+"ar": "{0} على الدولار"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
