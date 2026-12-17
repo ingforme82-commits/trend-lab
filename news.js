@@ -2064,7 +2064,21 @@
       return {px:nx.px, label:nx.last_only ? "NXT 마지막 체결" : "넥장 애프터마켓"};
     return null;
   }
+  // KORU: 이탈한 12/10 기준선 대신 차트 봉의 12/15 저점을 연결한다. 판정용 원본은 유지.
+  function chKoruSupport(it) {
+    if (it.code !== "KORU" || !chVerifiedChannel(it)) return it;
+    const rows = it.rows, dates = rows.map(r => r[0]);
+    const a = dates.indexOf("11/25"), b = dates.indexOf("12/15");
+    if (a < 0 || b - a < 8 || b >= rows.length - 1 ||
+        dates[it.lower_start] !== "11/25" || !it.lo?.some(i => dates[i] === "12/10")) return it;
+    const start = rows[a][3], end = rows[b][3], sl = (end - start) / (b - a);
+    if (!(end > start && start > 0) || rows.slice(a + 1, b).some((r, i) =>
+        r[3] < start + sl * (i + 1) - 0.0001)) return it;
+    return {...it, lower_start:a, lo:[a,b], lower_path:[], sl,
+      lo_now:end + sl * (rows.length - 1 - b), koruGuide:true};
+  }
   function chChart(it, cc, horizontal, review = {}) {
+    it = chKoruSupport(it);
     const fullRows = it.rows || [], allCloses = chCl(it), okCh = chVerifiedChannel(it), krMark = chKrQuoteMarker(it, cc);
     const offset = chDisplayOffset(fullRows); // 마지막 일봉 포함 최근 40일
     if (offset) {
@@ -2204,7 +2218,8 @@
     for (let i = tags.length - 1; i >= 0; i--) { const lim = i === tags.length - 1 ? H - M.b + 6 : tags[i + 1].y - 15; if (tags[i].y > lim) tags[i].y = lim; }
     s = s.replace(/<text x="([^"]+)" y="([^"]+)" class="ch-ax">([^<]*)<\/text>/g, (m, x, y, label) => +x !== W - M.r + 5 ? m : tags.some((t) => Math.abs(t.y - (+y - 3)) < 12) || labels.has(label) ? "" : m);
     tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${t.label}</text></g>`);
-    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·하락 채널·5일선">${s}</svg>`;
+    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·하락 채널·5일선">${s}</svg>` +
+      (it.koruGuide && supLine != null ? `<p class="ch-leg">잠정 지지선 · 11/25 → 12/15 · ${chFmt(cc, supLine)} · 추세 판정은 기존 채널 기준</p>` : "");
   }
   function chMarketQuote(regular, cc) {
     // 11/28 운영자: 장 마감 뒤(넥장·애프터 거래 끝)엔 카드 현재가·등락 = 그날 정규장 종가·등락. 끝난 시간외 값(NXT 마지막 −0.06%)을
