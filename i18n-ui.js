@@ -26478,6 +26478,126 @@ window.TRL_UI = {
 "vi": "📈 Chỉ số tương lai, giá dầu, đồng đô la:",
 "id": "📈 Indeks berjangka, harga minyak, dolar:",
 "ar": "📈 العقود الآجلة للمؤشرات، أسعار النفط، الدولار:"
+},
+"{0} · 한국경제신문": {
+"_mt": 1,
+"en": "{0} · Korea Economic Daily",
+"ja": "{0}・韓国経済新聞",
+"zh-hans": "{0}·韩国经济日报",
+"zh-hant": "{0}·韓國經濟日報",
+"fr": "{0} · Quotidien économique coréen",
+"de": "{0} · Korea Economic Daily",
+"vi": "{0} · Nhật báo kinh tế Hàn Quốc",
+"id": "{0} · Harian Ekonomi Korea",
+"ar": "{0} · كوريا الاقتصادية اليومية"
+},
+"잠정 지지선 · {0}/{1} → {2}/{3} · ${4} · 추세 판정은 기존 채널 기준": {
+"_mt": 1,
+"en": "Temporary support line · {0}/{1} → {2}/{3} · ${4} · Trend judgment is based on existing channel",
+"ja": "暫定支持線・{0}/{1}→{2}/{3}・${4}・トレンド判定は既存チャンネル基準",
+"zh-hans": "临时支撑线 · {0}/{1} → {2}/{3} · ${4} · 趋势判断基于现有通道",
+"zh-hant": "臨時支撐線 · {0}/{1} → {2}/{3} · ${4} · 趨勢判斷基於現有通道",
+"fr": "Ligne d'assistance temporaire · {0}/{1} → {2}/{3} · {4} $ · Le jugement de tendance est basé sur le canal existant",
+"de": "Temporäre Unterstützungslinie · {0}/{1} → {2}/{3} · ${4} · Die Trendbeurteilung basiert auf dem vorhandenen Kanal",
+"vi": "Đường dây hỗ trợ tạm thời · {0}/{1} → {2}/{3} · ${4} · Đánh giá xu hướng dựa trên kênh hiện có",
+"id": "Jalur dukungan sementara · {0}/{1} → {2}/{3} · ${4} · Penilaian tren didasarkan pada saluran yang ada",
+"ar": "خط الدعم المؤقت · {0}/{1} → {2}/{3} · ${4} · يعتمد الحكم على الاتجاه على القناة الحالية"
+},
+"{0}% 넘게 상승 /…": {
+"_mt": 1,
+"en": "Increased by more than {0}% /…",
+"ja": "{0}%以上上昇/…",
+"zh-hans": "增加超过 {0}% /…",
+"zh-hant": "增加超過 {0}% /…",
+"fr": "Augmenté de plus de {0}% /…",
+"de": "Erhöht um mehr als {0} % /…",
+"vi": "Tăng hơn {0}%/…",
+"id": "Meningkat lebih dari {0}% /…",
+"ar": "زيادة بأكثر من {0}% /…"
+},
+"속보 러시아의 {0}월 원유 가공량이 명목 정제 능력의 절반 수준인 포스트 소비에트 시대 이후 최저치를 유지 중 — 업계 관계자 {1}명": {
+"_mt": 1,
+"en": "Breaking News Russia's {0} monthly crude oil processing volume remains at its lowest since the post-Soviet era, about half of nominal refining capacity — {1} industry insider",
+"ja": "速報 ロシアの{0}月原油加工量が名目精製能力の半分のレベルであるポストソビエト時代以降最低値を維持中 - 業界関係者{1}人",
+"zh-hans": "突发新闻 俄罗斯{0}月度原油加工量仍处于后苏联时代以来的最低水平，约为名义炼油能力的一半 — {1}业内人士",
+"zh-hant": "突發新聞 俄羅斯{0}月度原油加工量仍處於後蘇聯時代以來的最低水平，約為名義煉油能力的一半 — {1}業內人士",
+"fr": "Dernières nouvelles Le volume mensuel de traitement du pétrole brut en Russie {0} reste à son plus bas niveau depuis l'ère post-soviétique, soit environ la moitié de la capacité nominale de raffinage — {1} initié de l'industrie",
+"de": "Aktuelle Nachrichten Russlands {0} monatliche Rohölverarbeitungsmenge bleibt auf dem niedrigsten Stand seit der postsowjetischen Ära, etwa der Hälfte der nominellen Raffineriekapazität – {1} Brancheninsider",
+"vi": "Tin nóng {0} Khối lượng xử lý dầu thô hàng tháng của Nga vẫn ở mức thấp nhất kể từ thời hậu Xô Viết, khoảng một nửa công suất lọc dầu danh nghĩa — {1} người trong ngành",
+"id": "Breaking News Volume pemrosesan minyak mentah bulanan Rusia {0} masih berada pada titik terendah sejak era pasca-Soviet, sekitar setengah dari kapasitas penyulingan nominal — {1} orang dalam industri",
+"ar": "الأخبار العاجلة لا يزال حجم معالجة النفط الخام الشهري في روسيا {0} عند أدنى مستوياته منذ حقبة ما بعد الاتحاد السوفيتي، أي حوالي نصف طاقة التكرير الاسمية — {1} من داخل الصناعة"
+},
+"📐 장중 {0}일선 상향 관측 — DAX {1}pt가 {2}일선 {3}pt 위로 (어제 {4}pt는 {5}일선 아래) · 채널 상단선 {6}pt까지 +{7}%": {
+"_mt": 1,
+"en": "📐 Intraday {0} line upward observation — DAX {1} pt is above the {2} line {3} pt (yesterday’s {4} pt was below the {5} line) · +{7}% to the channel upper line {6} pt",
+"ja": "📐 長中{0}一線上向き観測 — DAX{1}ptが{2}一線{3}pt上に(昨日{4}ptは{5}一線下) ・チャンネル上段線{6}ptまで+{7}%",
+"zh-hans": "📐 日内 {0} 线向上观察 — DAX {1} 点位于 {2} 线 {3} 点上方（昨天的 {4} 点位于 {5} 线下方） · +{7}% 至通道上方线 {6} 点",
+"zh-hant": "📐 日內 {0} 線向上觀察 — DAX {1} 點位於 {2} 線 {3} 點上方（昨天的 {4} 點位於 {5} 線下方） · +{7}% 至通道上方線 {6} 點",
+"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — DAX {1} pt est au-dessus de la ligne {2} {3} pt (le {4} pt d'hier était en dessous de la ligne {5}) · +{7}% à la ligne supérieure du canal {6} pt",
+"de": "📐 Aufwärtsbeobachtung der Intraday-Linie {0} – DAX {1} Punkt liegt über der Linie {2} {3} Punkt (der gestrige {4} Punkt lag unter der Linie {5}) · +{7}% zur oberen Linie des Kanals {6} Punkt",
+"vi": "📐 Quan sát hướng lên trên của đường {0} trong ngày — DAX {1} pt nằm trên đường {2} {3} pt ({4} pt của ngày hôm qua nằm dưới đường {5}) · +{7}% đối với đường trên của kênh {6} pt",
+"id": "📐 Pengamatan garis ke atas intrahari {0} — DAX {1} pt berada di atas garis {2} {3} pt ({4} pt kemarin berada di bawah garis {5}) · +{7}% ke garis atas saluran {6} pt",
+"ar": "📐 المراقبة اليومية للخط {0} - DAX {1} نقطة فوق الخط {2} {3} نقطة (كان {4} نقطة أمس أقل من الخط {5}) · +{7}% إلى الخط العلوي للقناة {6} نقطة"
+},
+"상승 {0}/{1} · ASE 테크놀로지 홀딩 ADR, 테라다인, 램 리서치": {
+"_mt": 1,
+"en": "Rise {0}/{1} · ASE Technology Holding ADR, Teradyne, Lam Research",
+"ja": "上昇{0}/{1}・ASEテクノロジーホールディング ADR、テラダイン、ラムリサーチ",
+"zh-hans": "上升 {0}/{1} · 日月光科技控股 ADR、Teradyne、Lam Research",
+"zh-hant": "上升 {0}/{1} · 日月光科技控股 ADR、Teradyne、Lam Research",
+"fr": "Hausse {0}/{1} · ASE Technology Holding ADR, Teradyne, Lam Research",
+"de": "Rise {0}/{1} · ASE Technology Holding ADR, Teradyne, Lam Research",
+"vi": "Rise {0}/{1} · ASE Technology Holding ADR, Teradyne, Lam Research",
+"id": "Bangkit {0}/{1} · ASE Technology Memegang ADR, Teradyne, Lam Research",
+"ar": "الارتفاع {0}/{1} · ASE Technology Holding ADR، Teradyne، Lam Research"
+},
+"상승 {0}/{1} · 암 홀딩스 ADR, 크레도 테크놀로지 그룹 홀딩, 아스테라 랩스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Arm Holdings ADR, Credo Technology Group Holding, Astera Labs",
+"ja": "上昇{0}/{1}・アームホールディングスADR、クレドテクノロジーグループホールディング、アステララプス",
+"zh-hans": "崛起 {0}/{1} · Arm Holdings ADR、Credo Technology Group Holding、Astera Labs",
+"zh-hant": "崛起 {0}/{1} · Arm Holdings ADR、Credo Technology Group Holding、Astera Labs",
+"fr": "Hausse {0}/{1} · Arm Holdings ADR, Credo Technology Group Holding, Astera Labs",
+"de": "Rise {0}/{1} · Arm Holdings ADR, Credo Technology Group Holding, Astera Labs",
+"vi": "Rise {0}/{1} · Arm Holdings ADR, Tập đoàn công nghệ Credo, Astera Labs",
+"id": "Bangkit {0}/{1} · Arm Holdings ADR, Credo Technology Group Holding, Astera Labs",
+"ar": "الارتفاع {0}/{1} · Arm Holdings ADR، Credo Technology Group Holding، Astera Labs"
+},
+"상승 {0}/{1} · 코히런트, 코닝, 암페놀": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Coherent, Corning, Amphenol",
+"ja": "上昇{0}/{1}・コヒレント、コーニング、アンフェノール",
+"zh-hans": "崛起 {0}/{1} · 相干公司、康宁公司、安费诺公司",
+"zh-hant": "崛起 {0}/{1} · 相干公司、康寧公司、安費諾公司",
+"fr": "Montée {0}/{1} · Cohérent, Corning, Amphénol",
+"de": "Anstieg {0}/{1} · Kohärent, Corning, Amphenol",
+"vi": "Rise {0}/{1} · Coherent, Corning, Amphenol",
+"id": "Naik {0}/{1} · Koheren, Corning, Amfenol",
+"ar": "الارتفاع {0}/{1} · متماسك، كورنينج، أمفينول"
+},
+"양자컴퓨팅": {
+"_mt": 1,
+"en": "quantum computing",
+"ja": "量子コンピューティング",
+"zh-hans": "量子计算",
+"zh-hant": "量子計算",
+"fr": "informatique quantique",
+"de": "Quantencomputing",
+"vi": "tính toán lượng tử",
+"id": "komputasi kuantum",
+"ar": "الحوسبة الكمومية"
+},
+"크레도 테크놀로지 그룹 홀딩": {
+"_mt": 1,
+"en": "Credo Technology Group Holding",
+"ja": "クレドテクノロジーグループホールディング",
+"zh-hans": "信都科技集团控股",
+"zh-hant": "信都科技集團控股",
+"fr": "Groupe technologique Credo Holding",
+"de": "Credo Technology Group Holding",
+"vi": "Tập đoàn công nghệ Credo",
+"id": "Kepemilikan Grup Teknologi Credo",
+"ar": "مجموعة كريدو للتكنولوجيا القابضة"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

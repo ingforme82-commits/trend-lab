@@ -27,15 +27,5 @@
 "vi": "Cố gắng vượt qua biểu đồ hàng ngày (trong ngày) · Điểm cao hàng ngày ${0} · Mức kháng cự điểm cao hàng tuần ${1}",
 "zh-hans": "尝试突破日线图（盘中） · 日高点 ${0} · 周高点阻力 ${1}",
 "zh-hant": "嘗試突破日線圖（盤中） · 日高點 ${0} · 周高點阻力 ${1}"
-},
-"📐 장중 {0}일선 상향 관측 — KORU 한국 증시 {1}배 ${2}가 {3}일선 ${4} 위로 (어제 ${5}는 {6}일선 아래) · 채널 상단선 ${7}까지 +{8}%": {
-"ar": "📐 المراقبة اليومية للخط {0} الصاعد — سوق الأسهم الكورية KORU {1} مرات ${2} فوق الخط {3} ${4} (كان ${5} بالأمس تحت الخط {6}) · +{8}% إلى الخط العلوي للقناة ${7}",
-"de": "📐 Intraday-Beobachtung der {0}-Linie nach oben – KORU koreanischer Aktienmarkt {1} mal ${2} über der {3}-Linie ${4} (gestern lag ${5} unter der {6}-Linie) · +{8}% zur oberen Linie des Kanals ${7}",
-"en": "📐 Intraday observation of the {0} line upward — KORU Korean stock market {1} times ${2} above the {3} line ${4} (yesterday ${5} was below the {6} line) · +{8}% to the upper line of the channel ${7}",
-"fr": "📐 Observation intrajournalière de la ligne {0} à la hausse — Bourse coréenne KORU {1} fois ${2} au-dessus de la ligne {3} ${4} (hier, {5} $ était en dessous de la ligne {6}) · +{8}% à la ligne supérieure du canal ${7}",
-"id": "📐 Pengamatan harian pada garis {0} ke atas — KORU Pasar saham Korea {1} kali ${2} di atas garis {3} ${4} (kemarin ${5} berada di bawah garis {6}) · +{8}% ke garis atas saluran ${7}",
-"vi": "📐 Quan sát trong ngày về đường {0} đi lên — Thị trường chứng khoán KORU Hàn Quốc {1} lần ${2} phía trên đường {3} ${4} (ngày hôm qua ${5} nằm dưới đường {6}) · +{8}% so với đường trên của kênh ${7}",
-"zh-hans": "📐 日内观察 {0} 线向上 — KORU 韩国股市 {1} 乘以 ${2} 高于 {3} 线 ${4}（昨天 ${5} 低于 {6} 线） · +{8}% 至通道上方线 ${7}",
-"zh-hant": "📐 日內觀察 {0} 線向上 — KORU 韓國股市 {1} 乘以 ${2} 高於 {3} 線 ${4}（昨天 ${5} 低於 {6} 線） · +{8}% 至通道上方線 ${7}"
 }
 }
