@@ -66,7 +66,7 @@ class NxTest(unittest.TestCase):
         empty = type("R", (), {"read": lambda self: b'{"datas": []}'})()
         fallback = {"px": 155000, "at": int(now.timestamp() * 1000), "session": "애프터", "time_kind": "1분봉"}
         with patch.object(dq.urllib.request, "urlopen", return_value=empty), \
-             patch.object(dq, "nx_minute_fallback", return_value=fallback), \
+             patch.object(dq, "nx_verified_fallback", return_value=fallback), \
              patch.object(dq, "nx_krx_close", return_value=(152500, "2026-12-07")):
             out = dq.nx_fetch(["005935"], now)
         self.assertEqual(out["005935"]["ref"], 152500)
@@ -81,13 +81,40 @@ class NxTest(unittest.TestCase):
                  "session": "애프터", "time_kind": "1분봉"}
         with patch.object(chan, "_load", return_value={}), patch.object(chan, "_save"), \
              patch.object(chan.urllib.request, "urlopen", return_value=empty), \
-             patch.object(dq, "nx_minute_fallback", return_value=quote), \
+             patch.object(dq, "nx_verified_fallback", return_value=quote), \
              patch("krx.quotes") as krx:
             got = chan._nxt_quotes(["005935"], now)
         self.assertEqual(got["005935"]["px"], 155000)
         self.assertFalse(got["005935"]["last_only"])
         self.assertEqual(got["005935"]["venue"], "NXT")
         krx.assert_not_called()
+
+    def test_ws_pref_quote_requires_today_real_clock_and_nxt(self):
+        now = MON_PRE.replace(hour=19, minute=25)
+        q = {"px":154100,"t":"192459","mk":"NXT","at":int(now.timestamp()*1000)}
+        data = {"src":"KIS-WS","q":{"SMSNP":q}}
+        out = dq.nx_ws_fallback("005935",now,data)
+        self.assertEqual(out["px"],154100)
+        self.assertEqual(out["at"],int(now.timestamp()*1000)-1000)
+        q["mk"]="KRX+NXT"
+        self.assertIsNone(dq.nx_ws_fallback("005935",now,data))
+        q["mk"]="NXT"; q["at"]-=86400000
+        self.assertIsNone(dq.nx_ws_fallback("005935",now,data))
+        q["at"]=int(now.timestamp()*1000); q["t"]="192600"
+        self.assertIsNone(dq.nx_ws_fallback("005935",now,data))
+
+    def test_over_quote_ignores_regular_stale_and_future(self):
+        now = MON_PRE.replace(hour=19, minute=25)
+        over = {"tradingSessionType":"AFTER_MARKET","overPrice":"154,100",
+                "localTradedAt":"2026-12-07T19:24:50+09:00","overMarketStatus":"OPEN"}
+        data = {"datas":[{"itemCode":"005935","closePrice":"152500","overMarketPriceInfo":over}]}
+        self.assertEqual(dq.nx_over_fallback("005935",now,data)["px"],154100)
+        over["localTradedAt"]="2026-12-06T19:24:50+09:00"
+        self.assertIsNone(dq.nx_over_fallback("005935",now,data))
+        over["localTradedAt"]="2026-12-07T19:26:50+09:00"
+        self.assertIsNone(dq.nx_over_fallback("005935",now,data))
+        over["localTradedAt"]="2026-12-07T19:24:50+09:00"; over["market"]="KRX"
+        self.assertIsNone(dq.nx_over_fallback("005935",now,data))
 
     def test_nx_outside_session_empty(self):
         calls = []

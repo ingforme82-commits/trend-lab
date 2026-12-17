@@ -937,7 +937,7 @@ function archCard(s, isNext, label) {
 /* ───────── 시작 ───────── */
 /* ───────── 1-1. 실시간 체결(Oracle 서버 KIS 웹소켓 → Cloudflare 터널, 2초마다) — 11/16 운영자 ───────── */
 // news.json 'rt_url' 이 있을 때만. 받은 종목 칸은 '실시간 체결' 값으로 바꾸고 기준(전일 종가)을 숫자로 적는다.
-const RT_NAMES = { KOSPI: "코스피", KR200: "코스피200", KOSDAQ: "코스닥", SOXL: "SOXL (반도체 3배)", DRAM: "DRAM (메모리 ETF)", SKHY: "SKHY (SK하이닉스 ADR)", MU: "MU (마이크론)", NVDA: "NVDA", KORU: "KORU (한국 3배)", SMSN: "삼성전자", SKHX: "SK하이닉스", SKSQ: "SK스퀘어" };
+const RT_NAMES = { KOSPI: "코스피", KR200: "코스피200", KOSDAQ: "코스닥", SOXL: "SOXL (반도체 3배)", DRAM: "DRAM (메모리 ETF)", SKHY: "SKHY (SK하이닉스 ADR)", MU: "MU (마이크론)", NVDA: "NVDA", KORU: "KORU (한국 3배)", SMSN: "삼성전자", SKHX: "SK하이닉스", SKSQ: "SK스퀘어", SMSNP: "삼성전자우" };
 let rtBusy = false;
 function expireRtRaw() {
   for (const el of [...document.querySelectorAll('.tick[data-rt-at]'), ...pulseQuoteTiles.querySelectorAll('.tick[data-rt-at]')]) {
@@ -970,7 +970,7 @@ async function loadRt() {
       const el = document.querySelector(selector) || pulseQuoteTiles.querySelector(selector);
       if (!el) return;
       const c = r.chg > 0.005 ? "c-up" : r.chg < -0.005 ? "c-dn" : "c-fl";
-      const won = k === "SMSN" || k === "SKHX" || k === "SKSQ";
+      const won = k === "SMSN" || k === "SKHX" || k === "SKSQ" || k === "SMSNP";
       const nf = (v) => won ? Math.round(v).toLocaleString("ko-KR") + "원" : (["SOXL", "DRAM", "SKHY", "MU", "NVDA", "KORU"].includes(k) ? "$" : "") + (+v).toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const flash = el.dataset.rt && el.dataset.rt !== String(r.px) ? " flash" : "";
       el.dataset.rt = String(r.px);

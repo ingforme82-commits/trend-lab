@@ -61,14 +61,14 @@ class ContactTests(unittest.TestCase):
         self.assertTrue(line["verified"])
         self.assertAlmostEqual(line["max_overlap_pct"], .5)
 
-    def test_prior_crossing_is_reported_without_changing_the_recent_reference(self):
+    def test_prior_crossing_invalidates_line_without_moving_anchors(self):
         high, dates = values()
         high[8] = 192 * 1.08
         line = anchored_side(high, dates, 2, "10", 26, True)
         self.assertEqual(line["anchors"], [2, 14])
         self.assertAlmostEqual(line["max_overlap_pct"], 8.)
-        self.assertEqual(line["active_overlap_pct"], 0.)
-        self.assertTrue(line["verified"])
+        self.assertAlmostEqual(line["active_overlap_pct"], 8.)
+        self.assertFalse(line["verified"])
 
     def test_close_points_are_not_counted_as_independent_extra_touches(self):
         high, dates = values()

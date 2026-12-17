@@ -1453,13 +1453,14 @@
   //   12/14 운영자 "전고점은 딱 직전 고점 하나, 그걸 넘으면 그 위 고점": 고점 = 앞뒤 2봉보다 높은 봉(뒤 2봉이 있어야 확정),
   //   그 뒤로 한 번도 넘지 않은 것 가운데 현재가보다 위이면서 날짜가 가장 가까운 하나. 전저점은 반대(뒤에 깨지지 않은 저점).
   //   예) 코스피 12/11: 12/4 5,682.55(전고점) · 11/23 4,586.80(전저점). SKDD: 12/7 8.25는 12/10에 넘었으므로 11/25 13.16.
-  function chPivots(rows, px) {
-    const n = rows.length, k = 2, piv = (i, col, hi) => {
-      for (let j = i - k; j <= i + k; j++) if (j !== i && (hi ? rows[j][col] > rows[i][col] : rows[j][col] < rows[i][col])) return false;
+  function chPivots(rows, px, oddDays = []) {
+    const n = rows.length, k = 2, odd = new Set(oddDays), piv = (i, col, hi) => {
+      for (let j = i - k; j <= i + k; j++) if (j !== i && !odd.has(rows[j][0]) && (hi ? rows[j][col] > rows[i][col] : rows[j][col] < rows[i][col])) return false;
       return true;
     };
     let res = null, sup = null, maxAfter = -Infinity, minAfter = Infinity;
     for (let i = n - 1; i >= k && (!res || !sup); i--) {
+      if (odd.has(rows[i][0])) continue;
       if (i <= n - 1 - k) {
         if (!res && rows[i][2] > px && rows[i][2] > maxAfter && piv(i, 2, true)) res = {i, v: rows[i][2]};
         if (!sup && rows[i][3] < px && rows[i][3] < minAfter && piv(i, 3, false)) sup = {i, v: rows[i][3]};
@@ -2130,7 +2131,7 @@
       it.hi.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][2])}" r="3.5" class="ch-dot-r"/>`);
       it.lo.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][3])}" r="3.5" class="ch-dot-s"/>`);
     }
-    const L = chPivots(rows, it.px);
+    const L = chPivots(rows, it.px, it.odd_days || []);
     const inY = (v) => v != null && v <= ymax && v >= ymin;
     const drawnPrices = new Set();
     const levelLine = (value, index, attrs, title = "") => {
@@ -2288,7 +2289,7 @@
   }
   // ⚡ 실시간 체결(KIS 웹소켓 rt.json, 2초) 덮어쓰기 — 11/18 운영자 "실시간 숫자들 api 연동해서 추세추종 차트 수정"
   // 진행 중인 마지막 봉만 현재가로 바꾸고(고가·저가 갱신) 5일선·상태·거리를 다시 계산한다. 15초 넘은 값은 쓰지 않는다.
-  const CH_RT = {KOSPI: "KOSPI", KOSDAQ: "KOSDAQ", "005930": "SMSN", "000660": "SKHX", "402340": "SKSQ", SOXL: "SOXL", KORU: "KORU", SKHY: "SKHY", NVDA: "NVDA"};
+  const CH_RT = {KOSPI: "KOSPI", KOSDAQ: "KOSDAQ", "005930": "SMSN", "000660": "SKHX", "005935": "SMSNP", "402340": "SKSQ", SOXL: "SOXL", KORU: "KORU", SKHY: "SKHY", NVDA: "NVDA"};
   // 11/20 운영자: 5일선은 NH·KRX와 같은 정규장 종가로 — 시간외 차트(display)는 지난 날 종가를 정규장 종가(reg_closes)로 바꿔 계산, 오늘은 현재가
   function chCl(it) {
     const m = new Map((it.reg_closes || []).map((x) => [x[0], x[1]])), rows = it.rows || [];
@@ -2309,7 +2310,8 @@
   }
   function chLive(it) {
     const k = CH_RT[it.code], q = k && ((window.trlRt || {}).q || {})[k];
-    if (!q || !(q.px > 0) || !Number.isFinite(q.at) || Date.now() - q.at > 15000 || !it.live || !(it.rows || []).length) return it;
+    if (!q || !(q.px > 0) || !Number.isFinite(q.at) || Date.now() - q.at > 15000 || q.at > Date.now() + 1000 || !it.live || !(it.rows || []).length) return it;
+    if (it.code === "005935" && (q.mk !== "NXT" || !/^NXT (프리|애프터)$/.test(it.session || ""))) return it;
     const rows = it.rows.map((r) => r.slice()), n = rows.length, last = rows[n - 1];
     last[2] = Math.max(last[2], q.px); last[3] = Math.min(last[3], q.px); last[4] = q.px;
     const closes = chCl({...it, rows}), ma5 = closes.slice(-5).reduce((a, b) => a + b, 0) / Math.min(5, n);

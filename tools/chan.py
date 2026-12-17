@@ -71,16 +71,22 @@ def candle(o: float, h: float, l: float, c: float, prev: float) -> dict:
             "vs_open": round((c / o - 1) * 100, 2)}
 
 
-def levels(rows: list[list], px: float, k: int = 3) -> dict:
-    """수평 저항·지지(news.js chLevels 와 같은 규칙, 운영자 11/19): 최근 80봉에서 좌우 3봉보다 높은 고점(스윙 고점) 중
-    현재가 바로 위 = 수평 저항(전고점), 좌우 3봉보다 낮은 저점 중 현재가 바로 아래 = 수평 지지. 마지막 2봉은 스윙 후보에서 뺀다."""
-    n = len(rows); start = max(0, n - 80); res = sup = None
-    for i in range(start + k, n - 2):
-        win = [j for j in range(i - k, min(n - 1, i + k) + 1) if j != i]
-        if all(rows[j][2] <= rows[i][2] for j in win) and rows[i][2] > px and (res is None or rows[i][2] < res[1]):
-            res = (i, rows[i][2])
-        if all(rows[j][3] >= rows[i][3] for j in win) and rows[i][3] < px and (sup is None or rows[i][3] > sup[1]):
-            sup = (i, rows[i][3])
+def levels(rows: list[list], px: float, k: int = 2, exclude_days: list | None = None) -> dict:
+    """가장 최근 아직 돌파/이탈되지 않은 전고점·전저점(화면과 동일)."""
+    n = len(rows); odd = _odd_idx(rows, {"exclude_days": exclude_days})
+    res = sup = None
+    max_after, min_after = -float("inf"), float("inf")
+    for i in range(n-1, max(k-1,n-81), -1):
+        if i in odd:
+            continue
+        h,l = rows[i][2:4]
+        if i <= n-1-k and i >= k:
+            win = [j for j in range(i-k,i+k+1) if j!=i and j not in odd]
+            if not res and h > px and h > max_after and win and all(rows[j][2] <= h for j in win):
+                res = i,h
+            if not sup and l < px and l < min_after and win and all(rows[j][3] >= l for j in win):
+                sup = i,l
+        max_after, min_after = max(max_after,h), min(min_after,l)
     return {"res_h": res[1] if res else None, "res_day": rows[res[0]][0] if res else None,
             "sup_h": sup[1] if sup else None, "sup_day": rows[sup[0]][0] if sup else None}
 
@@ -159,6 +165,7 @@ def channel(rows: list[list], anchors: dict, contact_rules: dict | None = None,
     verified = upper["verified"] and lower["verified"] and width_valid and not reset_why
     closes = [r[4] for r in rows]
     return {"hi": upper["touches"], "lo": lower["touches"],
+            "hi_anchors": upper["anchors"], "lo_anchors": lower["anchors"],
             **channel_shape(up, lo, max(upper["start"], lower["start"]), n),
             "upper_start": upper["start"], "lower_start": lower["start"],
             "su": upper["slope"], "sl": lower["slope"],
@@ -175,7 +182,7 @@ def channel(rows: list[list], anchors: dict, contact_rules: dict | None = None,
             "touch_tolerance_pct": tolerance, "touch_min_spacing": spacing, "touch_required": required,
             "touch_lookback_bars": len(rows),
             "upper_overlap_pct": upper["max_overlap_pct"], "lower_overlap_pct": lower["max_overlap_pct"],
-            **levels(rows, px)}
+            **levels(rows, px, exclude_days=rules.get("exclude_days"))}
 
 
 def _odd_idx(rows: list[list], rules: dict | None) -> frozenset:
@@ -312,6 +319,61 @@ def best_anchors(rows: list[list], contact_rules: dict | None = None, window: in
             if best_score is None or sc < best_score - 0.05:
                 best, best_score = a, sc
     return best
+
+
+def reviewed_anchors(rows: list[list], rules: dict | None = None, *, after: int = 0,
+                     prefer: dict | None = None) -> dict | None:
+    """검증된 좌우 3개 마감봉 스윙만 사용. 두 점 사이 관통·역방향·폭 과대 금지.
+    이미 검증된 기준점은 가능한 유지하고, 확정 사건 뒤 새 기준선을 검토할 때는 after 사용."""
+    rules = rules or {}
+    odd = _odd_idx(rows, rules)
+    end = len(rows) - 2  # 진행 여부와 무관하게 최근 봉은 새 기준점 후보에서 제외
+    start = max(3, end - 39, after)
+    days = [r[0] for r in rows]
+    spacing = int(rules.get("min_spacing_bars", 3))
+    lo_gap = max(spacing, int(rules.get("anchor_min_gap_lo", spacing)))
+    tol = float(rules.get("tolerance_pct", .75))
+
+    def pairs(col, upper, gap):
+        piv = [i for i in range(start, end - 2)
+               if i not in odd and all(j not in odd for j in range(i-3, i+4))
+               and all((rows[i][col] >= rows[j][col] if upper else rows[i][col] <= rows[j][col])
+                       for j in range(i-3, i+4) if j != i)
+               and any(rows[i][col] != rows[j][col] for j in range(i-3, i+4) if j != i)]
+        out = []
+        for i in piv:
+            for j in piv:
+                if j-i < gap:
+                    continue
+                a, b = rows[i][col], rows[j][col]
+                slope = (b-a)/(j-i)
+                if all(k in odd or (a+slope*(k-i)>0 and
+                       ((rows[k][col]/(a+slope*(k-i))-1) if upper else (1-rows[k][col]/(a+slope*(k-i))))*100 <= tol+1e-8)
+                       for k in range(i,j+1)):
+                    out.append((i,j))
+        return out
+
+    px = rows[-1][4]
+    best = None
+    for h1,h2 in pairs(2,True,spacing):
+        for l1,l2 in pairs(3,False,lo_gap):
+            a = {key:[days[i],days[i]] for key,i in
+                 (("hi1",h1),("hi2",h2),("lo1",l1),("lo2",l2))}
+            ch = channel(rows,a,rules)
+            if not ch or not ch["channel_valid"]:
+                continue
+            width = (ch["up_now"]-ch["lo_now"])/px
+            # 검증된 기존 한쪽 기준을 살릴 수 있으면 우선. 그 다음 최근성·기울기·폭.
+            keep = 0
+            if prefer:
+                for key in ("hi1","hi2","lo1","lo2"):
+                    if prefer[key][0] <= a[key][0] <= prefer[key][1]:
+                        keep += 1
+            score = (-keep, abs(ch["su"]-ch["sl"])/px*100 + width*2 +
+                     (end-min(h2,l2))*.08 + max(0,12-min(h2-h1,l2-l1))*.02)
+            if best is None or score < best[0]:
+                best = score,a
+    return best[1] if best else None
 
 
 ANCHOR_STATE = keystore.state_dir() / "chan_anchors.json"
@@ -760,12 +822,12 @@ def _nxt_quotes(codes: list[str], now: datetime) -> dict:
         except Exception as error:  # noqa: BLE001
             ERRS.append(f"넥장 시세 {type(error).__name__}")
         # 12/17 삼성전자우: NXT 전용 원천 누락 시 날짜가 있는 NX 1분봉(조회 전용)으로 보완.
-        from daily_q import NX_REST_CODES, nx_minute_fallback
+        from daily_q import NX_REST_CODES, nx_verified_fallback
         for code in NX_REST_CODES.intersection(codes):
             old = quotes.get(code) or {}
             closing_check = 2000 <= now.hour * 100 + now.minute < 2020
             if old.get("venue") == "KRX" or now_ms - old.get("at", 0) > 120000 or closing_check:
-                fresh = nx_minute_fallback(code, now)
+                fresh = nx_verified_fallback(code, now)
                 if fresh and (old.get("venue") == "KRX" or fresh["at"] > old.get("at", 0)):
                     quotes[code] = fresh
         # NXT 선정 종목이 아닌 종목도 KRX 시간외에서 체결될 수 있다.
@@ -963,8 +1025,11 @@ def kr_basis(code: str, rows: list[list], now: datetime, nq: dict | None, finals
             continue
         if i == len(rows) - 1 and last_today:
             kx = r[4]                                          # 장중 현재가 / 15:31 뒤 KRX 종가
-            at = datetime.fromtimestamp(nq["at"] / 1000, KST).strftime("%H%M") if nq and nq.get("at") else ""
-            u.append(nq["px"] if nq and hm >= 1530 and at >= "1530" else kx); k.append(kx)
+            trade = datetime.fromtimestamp(nq["at"] / 1000, KST) if nq and nq.get("at") else None
+            current_nxt = (trade and trade.date().isoformat() == day and (nq.get("day") or day) == day
+                           and nq.get("venue") != "KRX" and nq.get("session") in (None, "애프터")
+                           and "1540" <= trade.strftime("%H%M") <= "2000" and trade <= now)
+            u.append(nq["px"] if current_nxt and hm >= 1530 else kx); k.append(kx)
             continue
         kv, uv = K.get(_iso(r[0], now)), U.get(r[0])
         if i >= len(rows) - 6:

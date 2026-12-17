@@ -22,16 +22,24 @@ def review(item: dict) -> dict | None:
     lo = lambda i: item["lo_now"] + item["sl"] * (i - n)
     closes = [r[4] for r in rows]
     ma5 = lambda i: sum(closes[max(0, i - 4):i + 1]) / min(5, i + 1)
+    last = n-1 if item.get("live") or item.get("stale") else n
+    anchors = (item.get("hi_anchors") or item.get("hi") or [])[:2] + (item.get("lo_anchors") or item.get("lo") or [])[:2]
+    first = max(anchors, default=max(item.get("upper_start",0),item.get("lower_start",0))) + 2
     event = None
-    for i in range(max(item.get("upper_start", 0), item.get("lower_start", 0)) + 1, n + 1):
-        if closes[i] > up(i) * 1.01 and closes[i] > ma5(i) and closes[i - 1] > up(i - 1) * 1.01:
-            event = ("상단 돌파 확정", i); break
-        if closes[i] < lo(i) * 0.99 and closes[i - 1] < lo(i - 1) * 0.99:
-            event = ("하단 이탈 확정", i); break
+    prev_kind = None
+    for i in range(first, last+1):
+        kind = None
+        if all(closes[j] > up(j)*1.01 and closes[j] > ma5(j) for j in (i-1,i)):
+            kind = "상단 돌파 확정"
+        elif all(closes[j] < lo(j)*.99 for j in (i-1,i)):
+            kind = "하단 이탈 확정"
+        if kind and kind != prev_kind:
+            event = (kind,i)
+        prev_kind = kind
     if not event:
         return None
     k = event[1]
-    piv = lambda col, upx: [j for j in range(k + 1, n - SIDE + 1)
+    piv = lambda col, upx: [j for j in range(max(k + 1,SIDE), last - SIDE + 1)
                             if all((rows[j][col] >= rows[m][col]) if upx else (rows[j][col] <= rows[m][col])
                                    for m in range(j - SIDE, j + SIDE + 1) if m != j)]
     hs, ls = piv(2, True), piv(3, False)

@@ -51,7 +51,7 @@ def anchored_side(values: list[float], dates: list[str], start: int, second_star
             break
         penetration = (values[i] / line - 1) * 100 if upper else (1 - values[i] / line) * 100
         overlap = max(overlap, penetration)
-        if second <= i <= fixed_end:
+        if start <= i <= fixed_end:  # 두 기준점 사이도 형성 구간이다. 이후 돌파는 별도 판정.
             active_overlap = max(active_overlap, penetration)
     return {"slope": slope, "intercept": intercept, "touches": hits, "anchors": [start, second],
             "start": start, "verified": active_overlap <= tolerance + 1e-9,

@@ -207,6 +207,101 @@ def nx_minute_fallback(code: str, now: datetime, get=None) -> dict | None:
         return None
 
 
+def nx_ws_fallback(code: str, now: datetime, state=None) -> dict | None:
+    """삼성전자우 통합 체결 WS의 실제 거래시각을 검증해 NXT 전용 값으로 사용."""
+    if code not in NX_REST_CODES:
+        return None
+    try:
+        now = now.astimezone(KST)
+        if now.weekday() >= 5:
+            return None
+        if state is None:
+            import keystore
+            state = json.loads((keystore.state_dir() / "rt.json").read_text(encoding="utf-8"))
+        q = (state.get("q") or {}).get("SMSNP") or {}
+        if state.get("src") != "KIS-WS" or q.get("mk") != "NXT":
+            return None
+        received = datetime.fromtimestamp(int(q["at"])/1000, KST)
+        clock = str(q["t"]).strip()
+        if received.date() != now.date() or not re.fullmatch(r"[0-9]{6}", clock):
+            return None
+        at = datetime.strptime(now.strftime("%Y%m%d")+clock, "%Y%m%d%H%M%S").replace(tzinfo=KST)
+        pre = "080000" <= clock <= "085000"
+        after = "154000" <= clock <= "200000"
+        hm = now.hour*100+now.minute
+        # 지연 수신/이전 세션/미래 체결을 오늘 값으로 재라벨링하지 않는다.
+        if not (pre and 800 <= hm < 850 or after and 1540 <= hm < 2020):
+            return None
+        if not (at <= received <= now and (received-at).total_seconds() <= 120):
+            return None
+        px = _num(q.get("px"))
+        if not 0 < px < float("inf"):
+            return None
+        live = hm < 2000 and (now-at).total_seconds() <= 120
+        return {"px":px, "at":int(at.timestamp()*1000), "day":now.date().isoformat(),
+                "session":"프리" if pre else "애프터", "venue":"NXT",
+                "status":"OPEN" if live else "CLOSE", "last_only":not live,
+                "time_kind":"체결 시각", "source":"KIS NXT WS"}
+    except (TypeError, ValueError, KeyError, OSError, OverflowError):
+        return None
+
+
+def nx_over_fallback(code: str, now: datetime, data=None) -> dict | None:
+    """일괄 NXT에서 누락됐어도 국내 현재가의 명시적 NXT 확장 세션 필드 조회."""
+    if code not in NX_REST_CODES:
+        return None
+    try:
+        now = now.astimezone(KST)
+        hm = now.hour*100+now.minute
+        pre = 800 <= hm < 850
+        after = 1540 <= hm < 2020
+        if now.weekday() >= 5 or not(pre or after):
+            return None
+        if data is None:
+            url = f"https://polling.finance.naver.com/api/realtime/domestic/stock/{code}"
+            data = json.loads(urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=5).read())
+        if not isinstance(data,dict):
+            return None
+        for row in data.get("datas") or []:
+            if row.get("itemCode") != code:
+                continue
+            over = row.get("overMarketPriceInfo") or {}
+            if over.get("tradingSessionType") != ("PRE_MARKET" if pre else "AFTER_MARKET"):
+                continue
+            # 공급자가 KRX로 명시했다면 NXT로 사용하지 않는다.
+            if any(str(over.get(k,"")).upper() == "KRX" for k in ("market","marketCode","exchange","venue")):
+                continue
+            at = datetime.fromisoformat(over.get("localTradedAt") or "")
+            if at.tzinfo is None:
+                continue
+            at = at.astimezone(KST)
+            clock = at.strftime("%H%M%S")
+            if at.date() != now.date() or at > now or not ("080000" <= clock <= "085000" if pre else "154000" <= clock <= "200000"):
+                continue
+            px = _num(over.get("overPriceRaw") or over.get("overPrice"))
+            if not 0 < px < float("inf"):
+                continue
+            live = hm < 2000 and over.get("overMarketStatus") == "OPEN" and (now-at).total_seconds() <= 120
+            return {"px":px,"at":int(at.timestamp()*1000),"day":now.date().isoformat(),
+                    "session":"프리" if pre else "애프터","venue":"NXT","status":"OPEN" if live else "CLOSE",
+                    "last_only":not live,"time_kind":"제공 시각","source":"NXT 확장 세션"}
+    except (TypeError, ValueError, KeyError, OSError, OverflowError):
+        return None
+    return None
+
+
+def nx_verified_fallback(code: str, now: datetime) -> dict | None:
+    # WS 최신 체결이 있으면 추가 REST 호출하지 않는다. 실패해도 기존 1분봉·보조 세션 확인.
+    ws = nx_ws_fallback(code, now)
+    if ws and not ws["last_only"]:
+        return ws
+    q = nx_over_fallback(code, now)
+    if q and not q["last_only"]:
+        return q
+    minute = nx_minute_fallback(code, now)
+    return max((x for x in (ws,q,minute) if x),key=lambda x:x["at"],default=None)
+
+
 def nx_krx_close(code: str, now: datetime) -> tuple[float, str] | None:
     """애프터 비교 기준: 통합 일봉이 아닌 정확한 15:30 KRX 종가 봉."""
     day = now.date().isoformat()
@@ -256,7 +351,7 @@ def nx_fetch(codes: list[str], now: datetime) -> dict:
     for code in NX_REST_CODES.intersection(codes):
         old = out.get(code) or {}
         if int(now.timestamp() * 1000) - old.get("at", 0) > 120000:
-            fresh = nx_minute_fallback(code, now)
+            fresh = nx_verified_fallback(code, now)
             if fresh and fresh["at"] > old.get("at", 0):
                 out[code] = fresh
     for code, q in out.items():
