@@ -2042,8 +2042,21 @@
       lo_now: Number.isFinite(src.lo_now) && Number.isFinite(src.sl) ? src.lo_now + src.sl : src.lo_now};
   }
 
+  // 통합 봉이 결측이어도 같은 거래일에 확인한 실제 NXT 체결/20시 통합 종가는 점으로 분리.
+  // 정규장 시가·고가·저가·종가는 수정하지 않는다.
+  function chKrQuoteMarker(it, cc, now = Date.now()) {
+    if (cc !== "kr" || !it.rows?.length) return null;
+    const last = it.rows.at(-1), nx = it.nxt || {};
+    const valid = (px, at, day) => px > 0 && Number.isFinite(at) && at > 0 && at <= now &&
+      kstDay(at).slice(5).replace("-", "/") === last[0] && day === last[0] && px !== last[4];
+    const nxDay = typeof nx.day === "string" ? nx.day.slice(5).replace("-", "/") : "";
+    if (valid(it.uni_close, it.uni_final_at, it.uni_close_day)) return {px:it.uni_close, label:"통합 종가 · 20시"};
+    if (nx.venue !== "KRX" && nx.session === "애프터" && valid(nx.px,nx.at,nxDay))
+      return {px:nx.px, label:nx.last_only ? "NXT 마지막 체결" : "넥장 애프터마켓"};
+    return null;
+  }
   function chChart(it, cc, horizontal, review = {}) {
-    const fullRows = it.rows || [], allCloses = chCl(it), okCh = chVerifiedChannel(it);
+    const fullRows = it.rows || [], allCloses = chCl(it), okCh = chVerifiedChannel(it), krMark = chKrQuoteMarker(it, cc);
     const offset = chDisplayOffset(fullRows); // 마지막 일봉 포함 최근 40일
     if (offset) {
       const shift = (values) => (values || []).filter((i) => i >= offset).map((i) => i - offset);
@@ -2083,7 +2096,7 @@
       }
       return it.lo_now + it.sl * (i - (n - 1));
     };
-    let ymax = Math.max(review.high || 0, ...rows.map((r) => r[2])), ymin = Math.min(...rows.map((r) => r[3]));
+    let ymax = Math.max(review.high || 0, krMark?.px || 0, ...rows.map((r) => r[2])), ymin = Math.min(krMark?.px || Infinity, ...rows.map((r) => r[3]));
     // 12/14 운영자(코스닥 "저점 지지라인 다시"): 현재가가 채널 상단 위로 올라선 종목은 옛 하단선(멀리 아래)을 그리지 않고,
     //   화면 아래쪽은 지지 역할이 된 황금 추세선까지만 넓힌다.
     const aboveCh = okCh && it.px > it.up_now * 1.01;
@@ -2108,6 +2121,10 @@
     const cw = Math.max(2, st * 0.6);
     rows.forEach((r, i) => { const [, o, h, l, c] = r, col = c >= o ? "var(--market-up)" : "var(--market-down)";
       s += `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}"/><rect x="${X(i) - cw / 2}" y="${Y(Math.max(o, c))}" width="${cw}" height="${Math.max(1, Math.abs(Y(o) - Y(c)))}" fill="${col}" rx="1"${i === n - 1 && (it.live || it.onBar) ? ' class="ch-live"' : ""}/>`; });
+    if (krMark) {
+      const y = Y(krMark.px), col = krMark.px >= rows[n-1][4] ? "var(--market-up)" : "var(--market-down)";
+      s += `<line x1="${X(n-1)}" x2="${W-M.r}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="1.3" stroke-dasharray="3 3"/><circle cx="${X(n-1)}" cy="${y}" r="2.8" fill="${col}" stroke="#fff" stroke-width=".7"><title>${esc(krMark.label)} ${chFmt(cc,krMark.px)}</title></circle>`;
+    }
     if (it.onBar && rows[n - 1]) {                   // 12/14: 오버나이트·프리 진행 봉 표시(세션 이름 · 마지막 체결 시각)
       if (it.afterMark > 0) s += `<circle cx="${X(n - 1)}" cy="${Y(it.afterMark)}" r="2.5" fill="#a78bfa" stroke="#fff" stroke-width=".6"/>`;
       const lb = `${it.onBar.session_label || "시간외"} ${hm(it.onBar.at)}`;
@@ -2131,7 +2148,9 @@
       it.hi.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][2])}" r="3.5" class="ch-dot-r"/>`);
       it.lo.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][3])}" r="3.5" class="ch-dot-s"/>`);
     }
-    const L = chPivots(rows, it.px, it.odd_days || []);
+    const fullL = chPivots(fullRows, it.px, it.odd_days || []);
+    const visible = p => p ? {...p, i: Math.max(0,p.i-offset)} : null;
+    const L = {res:visible(fullL.res),sup:visible(fullL.sup)};
     const inY = (v) => v != null && v <= ymax && v >= ymin;
     const drawnPrices = new Set();
     const levelLine = (value, index, attrs, title = "") => {
