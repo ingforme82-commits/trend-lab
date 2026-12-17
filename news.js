@@ -2125,9 +2125,48 @@ SOFTWARE.
     return {...it, lower_start:a, lo:[a,b], lower_path:[], sl,
       lo_now:end + sl * (rows.length - 1 - b), koruGuide:true};
   }
+  // 일봉 표시 전용. 완성된 봉으로만 두 저점을 확정하고 진행 중 저가도 이탈 검사에 포함한다.
+  function chRisingGuide(it, rows) {
+    const end = rows.length - 1, last = end - (it.live || it.onBar ? 1 : 0);
+    if (it.koruGuide || it.stale || last < 6 || !(it.px > 0)) return null;
+    const closes = chCl(it).slice(-rows.length);
+    const ma = i => closes.slice(i-4,i+1).reduce((sum,v) => sum + v,0)/5;
+    if (!((it.extPx || it.px) > ma(last) && closes[last] > ma(last) &&
+          closes[last-1] > ma(last-1) && ma(last) > ma(last-1))) return null;
+    const pivots = [], odd = new Set(it.odd_days || []);
+    for (let i = 2; i <= last-2; i++) {
+      const v = rows[i][3];
+      if (v > 0 && !odd.has(rows[i][0]) && v < rows[i-1][3] && v <= rows[i-2][3] &&
+          v <= rows[i+1][3] && v <= rows[i+2][3]) pivots.push(i);
+    }
+    const b = pivots.pop();
+    if (b == null || last-b > 12) return null;
+    for (const a of pivots.reverse()) {
+      if (b-a < 3 || b-a > 22) continue;
+      const start = rows[a][3], slope = (rows[b][3]-start)/(b-a);
+      const at = i => start + slope*(i-a);
+      if (!(slope > 0 && at(end) < it.px)) continue;
+      if (rows.slice(a).every((r,j) => r[3] >= at(a+j)-start*1e-9))
+        return {a,b,at};
+    }
+    // 연속 상승으로 두 번째 스윙이 없으면 이전 저점부터 모든 저가 아래를 지나는 접선만 잠정 표시.
+    for (const a of pivots.slice().reverse()) {
+      if (b-a < 3 || last-a > 22) continue;
+      const start = rows[a][3];
+      let slope = Infinity, touch = -1;
+      for (let i=a+1; i<=last; i++) {
+        const m = (rows[i][3]-start)/(i-a);
+        if (m < slope) { slope=m; touch=i; }
+      }
+      const at = i => start + slope*(i-a);
+      if (touch > b && touch < last && !odd.has(rows[touch][0]) && slope > 0 &&
+          at(end) < it.px && rows[end][3] >= at(end)) return {a,b:touch,at,provisional:true};
+    }
+    return null;
+  }
   function chChart(it, cc, horizontal, review = {}) {
     it = chKoruSupport(it);
-    const fullRows = it.rows || [], allCloses = chCl(it), okCh = chVerifiedChannel(it), krMark = chKrQuoteMarker(it, cc);
+    const fullRows = it.rows || [], allCloses = chCl(it), verified = chVerifiedChannel(it), krMark = chKrQuoteMarker(it, cc);
     const offset = chDisplayOffset(fullRows); // 마지막 일봉 포함 최근 40일
     if (offset) {
       const shift = (values) => (values || []).filter((i) => i >= offset).map((i) => i - offset);
@@ -2170,8 +2209,10 @@ SOFTWARE.
     let ymax = Math.max(review.high || 0, krMark?.px || 0, ...rows.map((r) => r[2])), ymin = Math.min(krMark?.px || Infinity, ...rows.map((r) => r[3]));
     // 12/14 운영자(코스닥 "저점 지지라인 다시"): 현재가가 채널 상단 위로 올라선 종목은 옛 하단선(멀리 아래)을 그리지 않고,
     //   화면 아래쪽은 지지 역할이 된 황금 추세선까지만 넓힌다.
+    const guide = chRisingGuide(it, rows);
+    const okCh = verified && !(guide && (it.up_now <= it.px || up(n) <= guide.at(n)));
     const aboveCh = okCh && it.px > it.up_now * 1.01;
-    if (okCh) ymin = Math.max(Math.min(ymin, aboveCh ? up(n) : lo(n)), ymin * 0.85);
+    if (okCh && !guide) ymin = Math.max(Math.min(ymin, aboveCh ? up(n) : lo(n)), ymin * 0.85);
     const pad = Math.max((ymax - ymin) * 0.05, Math.abs(ymax) * 0.001, 0.0001); ymax += pad; ymin -= pad;
     const pw = W - M.l - M.r, ph = H - M.t - M.b, st = pw / N, X = (i) => M.l + st * (i + 0.5), Y = (v) => M.t + (ymax - v) / (ymax - ymin) * ph;
     const cid = "cc" + it.code.replace(/\W/g, "");
@@ -2213,11 +2254,15 @@ SOFTWARE.
         + `<line x1="${X(bk)}" y1="${Y(up(bk))}" x2="${X(n)}" y2="${Y(up(n))}" class="ch-res ch-dash"><title>추세 저항선 ${chFmt(cc, up(n - 1))}</title></line>`;
     }
     const supportPoints = [lowerStart, ...(it.lower_path || []).map(p => p[0]).filter(i => i > lowerStart && i < n - 1), n - 1];
-    if (okCh && !aboveCh) s += `<polyline points="${supportPoints.map(i => `${X(i)},${Y(lo(i))}`).join(" ")}" fill="none" class="ch-sup"><title>지지 추세선 ${chFmt(cc, lo(n - 1))}</title></polyline><line x1="${X(n - 1)}" y1="${Y(lo(n - 1))}" x2="${X(n)}" y2="${Y(lo(n))}" class="ch-sup ch-dash"/>`;
+    if (guide) {
+      const {a,b,at,provisional} = guide;
+      s += `<line x1="${X(a)}" y1="${Y(at(a))}" x2="${X(n-1)}" y2="${Y(at(n-1))}" class="ch-sup${provisional ? " ch-dash" : ""}"><title>${provisional ? "잠정" : "상승"} 지지선 ${chFmt(cc,at(n-1))}</title></line><line x1="${X(n-1)}" y1="${Y(at(n-1))}" x2="${X(n)}" y2="${Y(at(n))}" class="ch-sup ch-dash"/>`;
+      for (const i of [a,b]) s += `<circle cx="${X(i)}" cy="${Y(at(i))}" r="3.5" class="ch-dot-s"/>`;
+    } else if (okCh && !aboveCh) s += `<polyline points="${supportPoints.map(i => `${X(i)},${Y(lo(i))}`).join(" ")}" fill="none" class="ch-sup"><title>지지 추세선 ${chFmt(cc, lo(n - 1))}</title></polyline><line x1="${X(n - 1)}" y1="${Y(lo(n - 1))}" x2="${X(n)}" y2="${Y(lo(n))}" class="ch-sup ch-dash"/>`;
     s += `</g>`;
     if (okCh) {
       it.hi.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][2])}" r="3.5" class="ch-dot-r"/>`);
-      it.lo.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][3])}" r="3.5" class="ch-dot-s"/>`);
+      if (!guide) it.lo.forEach((i) => s += `<circle cx="${X(i)}" cy="${Y(rows[i][3])}" r="3.5" class="ch-dot-s"/>`);
     }
     const fullL = chPivots(fullRows, it.px, it.odd_days || []);
     const visible = p => p ? {...p, i: Math.max(0,p.i-offset)} : null;
@@ -2258,7 +2303,7 @@ SOFTWARE.
     // 12/15 운영자 "스퀘어 등 저가 지지 라인 가격 맞는지": 차트의 청록 실선(저점을 이은 지지 추세선)에는 가격 칸이 없고 청록 칸은
     //   전저점(점선) 값이라, 선과 숫자가 어긋나 보였다(SK스퀘어 선 ≈59만 · 칸 628,000(11/25 저가)). 저항 쪽과 같게 지지 추세선의
     //   오늘 값을 청록 칸(t-lsup, 실선 = 꽉 찬 칸)으로 붙이고, 전저점은 테두리 칸(t-sup, 점선)으로 구분한다. 선을 그리는 종목만.
-    const supLine = okCh && !aboveCh ? lo(n - 1) : null;
+    const supLine = guide ? guide.at(n-1) : okCh && !aboveCh ? lo(n - 1) : null;
     for (const level of [ma5Now && [ma5Now, "t-w5"], okCh && [up(n - 1), "t-res"], supLine != null && [supLine, "t-lsup"], L.res && [L.res.v, "t-hr"], wres != null && [wres, "t-wres"], L.sup && [L.sup.v, "t-sup"]]) {
       if (!level || !inY(level[0])) continue;
       const [value, k] = level, label = chFmt(cc, value);
@@ -2271,8 +2316,9 @@ SOFTWARE.
     for (let i = tags.length - 1; i >= 0; i--) { const lim = i === tags.length - 1 ? H - M.b + 6 : tags[i + 1].y - 15; if (tags[i].y > lim) tags[i].y = lim; }
     s = s.replace(/<text x="([^"]+)" y="([^"]+)" class="ch-ax">([^<]*)<\/text>/g, (m, x, y, label) => +x !== W - M.r + 5 ? m : tags.some((t) => Math.abs(t.y - (+y - 3)) < 12) || labels.has(label) ? "" : m);
     tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${t.label}</text></g>`);
-    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·하락 채널·5일선">${s}</svg>` +
+    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·지지와 저항·5일선">${s}</svg>` +
       (WR ? `<p class="ch-leg"><span>주봉 저항</span> <b class="lwres">${chFmt(cc, WR.v)}</b> <span>(+${((WR.v / it.px - 1) * 100).toFixed(1)}%${inY(WR.v) ? "" : " · 화면 위"})</span></p>` : "") +
+      (guide ? `<p class="ch-leg"><span>${guide.provisional ? "잠정 상승 지지선" : "상승 지지선"}</span> ${rows[guide.a][0]} → ${rows[guide.b][0]} · <b>${chFmt(cc,supLine)}</b></p>` : "") +
       (it.koruGuide && supLine != null ? `<p class="ch-leg">잠정 지지선 · 11/25 → 12/15 · ${chFmt(cc, supLine)} · 추세 판정은 기존 채널 기준</p>` : "");
   }
   function chMarketQuote(regular, cc) {
