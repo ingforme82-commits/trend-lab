@@ -2254,17 +2254,18 @@
     if (cc === "tw" && it.code.endsWith(".TW")) {
       const quote = worldQuotes().find((row) => row.sym === it.code);
       const now = Date.now(), today = kstDay(now);
-      const sameDay = quote && kstDay(quote.at) === today &&
-        (quote.day === today || quote.day === today.slice(5).replace("-", "/"));
-      if (sameDay) {
-        const fresh = quote.intraday ? taiwanIntradayCurrent(quote.at, now) : quote.at <= now;
-        if (fresh && quote.trend?.source_at === quote.at) {
-          return {...quote.trend, stale: false};
-        }
-        if (fresh) {
-          return {...it, day: today.slice(5).replace("-", "/"), px: quote.px, chg: quote.chg, base: quote.prev,
-            source_at: quote.at, live: quote.intraday, stale: false, quoteOnly: true};
-        }
+      const stamp = quote && kstDay(quote.at);
+      const md = stamp && stamp.slice(5).replace("-", "/");
+      const valid = quote && quote.at <= now && (quote.day === md || quote.day === stamp);
+      // 자정 이후에도 같은 거래일의 TWSE 마감값을 유지한다. 새 거래일 봉은 덮지 않는다.
+      const closed = valid && quote.intraday === false && quote.prev > 0 &&
+        (it.day === md || it.day === stamp) && now - quote.at < 14 * 86400e3;
+      const current = valid && stamp === today && (!quote.intraday || taiwanIntradayCurrent(quote.at, now));
+      if (closed || current) {
+        const trend = quote.trend?.source_at === quote.at ? quote.trend : null;
+        const chg = quote.prev > 0 ? Math.round((quote.px / quote.prev - 1) * 10000) / 100 : quote.chg;
+        return {...(trend || it), day: md, px: quote.px, chg, base: quote.prev,
+          source_at: quote.at, live: !!quote.intraday, stale: false, quoteOnly: !trend};
       }
     }
     if (cc === "tw" && it.live && it.source_at > 0 && !taiwanIntradayCurrent(it.source_at)) {
