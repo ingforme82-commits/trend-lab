@@ -18,14 +18,14 @@
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
 },
-"일봉 돌파 시도(장중) · 일봉 전고점 ${0} · 주봉 고점 저항 ${1}": {
-"ar": "محاولة اختراق الرسم البياني اليومي (اللحظي) · أعلى نقطة يومية ${0} · أعلى نقطة مقاومة أسبوعية ${1}",
-"de": "Versuch, das Tages-Chart zu durchbrechen (Intraday) · Tageshöchstpunkt ${0} · Wöchentlicher Höchstpunktwiderstand ${1}",
-"en": "Attempt to break through daily chart (intraday) · Daily high point ${0} · Weekly high point resistance ${1}",
-"fr": "Tentative de franchissement du graphique journalier (intrajournalier) · Point haut quotidien ${0} · Résistance hebdomadaire au point haut ${1}",
-"id": "Mencoba menembus grafik harian (intraday) · Titik tertinggi harian ${0} · Resistensi titik tertinggi mingguan ${1}",
-"vi": "Cố gắng vượt qua biểu đồ hàng ngày (trong ngày) · Điểm cao hàng ngày ${0} · Mức kháng cự điểm cao hàng tuần ${1}",
-"zh-hans": "尝试突破日线图（盘中） · 日高点 ${0} · 周高点阻力 ${1}",
-"zh-hant": "嘗試突破日線圖（盤中） · 日高點 ${0} · 周高點阻力 ${1}"
+"코스피 {0} ({1}%) · 코스닥 {2} ({3}%) · 삼성전자 {4}% · SK하이닉스 {5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 애프터 ${10} (-{11}% · {12} 한국 시간 조회) · KORU 애프터 ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 광주서 포장·송도서 검사…앰코, AI 반도체 후공정 잇는다 · 뉴시스": {
+"ar": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL بعد ${10} (-{11}% · {12} عرض التوقيت الكوري) · KORU بعد ${13} (-{14}% · {15} استعلام عن الوقت الكوري) · خام غرب تكساس الوسيط ${16} (+{17}%) · برنت ${18} (+{19}%) · أخبار عاجلة تغليف غوانغجو، فحص سونغدو... أمكور يربط العملية الخلفية لأشباه الموصلات القائمة على الذكاء الاصطناعي Newsis",
+"de": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL nach ${10} (-{11}% · {12} koreanische Zeit anzeigen) · KORU nach ${13} (-{14}% · {15} koreanische Zeit Anfrage) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Aktuelle Nachrichten Gwangju-Verpackung, Songdo-Inspektion... Amkor verbindet KI-Halbleiter-Back-End-Prozess Newsis",
+"en": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL After ${10} (-{11}% · {12} View Korean time) · KORU After ${13} (-{14}% · {15} Korean time inquiry) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking news Gwangju packaging, Songdo inspection... Amkor connects AI semiconductor back-end process Newsis",
+"fr": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Après {10} $ (-{11}% · {12} Voir l'heure coréenne) · KORU Après {13} $ (-{14}% · {15} enquête sur l'heure coréenne) · WTI {16} $ (+{17}%) · Brent {18} $ (+{19}%) · Dernières nouvelles Emballage de Gwangju, inspection de Songdo... Amkor connecte le processus back-end des semi-conducteurs AI Newssis",
+"id": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Setelah ${10} (-{11}% · {12} Lihat waktu Korea) · KORU Setelah ${13} (-{14}% · {15} waktu Korea penyelidikan) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Berita terkini pengemasan Gwangju, inspeksi Songdo... Amkor menghubungkan proses back-end semikonduktor AI Newsis",
+"vi": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Sau ${10} (-{11}% · {12} Xem giờ Hàn Quốc) · KORU Sau ${13} (-{14}% · {15} Yêu cầu giờ Hàn Quốc) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng Bao bì Gwangju, kiểm tra Songdo... Amkor kết nối quy trình back-end bán dẫn AI Newsis",
+"zh-hans": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星电子 {4}% · SK Hynix {5}% · 美国常规交易收盘价 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL ${10} 之后 (-{11}% · {12} 查看韩国时间) · KORU ${13} (-{14}% 之后) {15} 韩国时间查询) · WTI ${16} (+{17}%) · 布伦特原油 ${18} (+{19}%) · 突发新闻 光州包装、松岛检验...Amkor 连接 AI 半导体后端工艺 Newsis",
+"zh-hant": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星電子 {4}% · SK Hynix {5}% · 美國常規交易收盤價 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL ${10} 之後 (-{11}% · {12} 檢視韓國時間) · KORU ${13} (-{14}% 之後) {15} 韓國時間查詢) · WTI ${16} (+{17}%) · 布倫特原油 ${18} (+{19}%) · 突發新聞 光州包裝、松島檢驗...Amkor 連線 AI 半導體後端工藝 Newsis"
 }
 }
