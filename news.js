@@ -1498,9 +1498,15 @@
     d = new Date(d - ((d.getUTCDay() + 6) % 7) * 86400e3);
     return chIso(d);
   }
-  function chWkRows(it, nowMs = Date.now()) {                   // → {rows, cur(이번 주 진행 중), wait(새 주 봉 준비 중)} | null
+  function chWkRows(it, nowMs = Date.now(), market = "") {                   // → {rows, cur(이번 주 진행 중), wait(새 주 봉 준비 중)} | null
     // 12/14 운영자: 주봉 자료가 없는 종목(아시아 지수 등)도 '준비 중·일봉' 대신 그 일봉으로 주봉을 만들어 보여 준다(synthetic)
-    const daily = it.display?.rows || it.rows || it.trend?.rows || [];
+    const us = (market === "us" || ["^GSPC", "^IXIC", "^SOX"].includes(it.code)) && !it.code.endsWith("=F");
+    // 미국 현물은 정규장 원본만 사용한다. display에는 시간외 체결이 섞인다.
+    const daily = us ? (it.rows || []) : (it.display?.rows || it.rows || it.trend?.rows || []);
+    const ny = us && new Intl.DateTimeFormat("en-CA", {timeZone:"America/New_York", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).formatToParts(nowMs);
+    const local = us && Object.fromEntries(ny.map(p => [p.type, p.value]));
+    const nyDate = us && new Date(Date.UTC(+local.year, +local.month - 1, +local.day));
+    const nyWeek = us && chIso(new Date(+nyDate - ((nyDate.getUTCDay() + 6) % 7) * 86400e3));
     let src = chWkState.data?.items?.[it.code]?.rows, synthetic = false;
     if (!Array.isArray(src) || !src.length) {
       if (!chWkState.data && !chWkState.failed) return null;        // 주봉 파일을 받는 중이면 기다린다
@@ -1516,7 +1522,7 @@
       if (src.length < 2) return null;
     }
     const rows = src.map((r) => r.slice());
-    // 12/14 운영자 '주봉 저가는 일봉 저가보다 같거나 낮아야': 일봉 차트에 그린 봉(미국은 시간외 포함·한국은 NXT 포함)이 있는 주는
+    // 12/14 운영자 '주봉 저가는 일봉 저가보다 같거나 낮아야': 일봉 차트에 그린 봉(미국은 정규장·한국은 NXT 포함)이 있는 주는
     //   주봉 고가·저가를 그 주 일봉 최고·최저까지 넓힌다(시가·종가는 주봉 그대로).
     //   주봉 자료에 아직 없는 이번 주(미국 월요일 개장 전 등)는 그 주 일봉으로 봉을 만든다(시가 = 첫 일봉 시가, 종가 = 마지막 일봉 종가).
     const byWk = new Map(rows.map((r) => [r[0], r]));
@@ -1524,6 +1530,8 @@
     for (const d of topixWeekly ? [] : daily) {
       const k = chMonday(d[0], nowMs);
       if (!k || !(d[2] > 0 && d[3] > 0)) continue;
+      // Preserve completed US bars, including their original adjustment basis.
+      if (us && k < nyWeek && k <= src[src.length - 1][0]) continue;
       let r = byWk.get(k);
       if (!r && k > rows[rows.length - 1][0]) { r = [k, d[1], d[2], d[3], d[4]]; rows.push(r); byWk.set(k, r); continue; }
       if (r) { r[2] = Math.max(r[2], d[2]); r[3] = Math.min(r[3], d[3]); if (k > src[src.length - 1][0]) r[4] = d[4]; }
@@ -1540,11 +1548,12 @@
     const wk = chMonday(it.day, nowMs), todayWk = chMonday(new Date(nowMs + 9 * 3600e3).toISOString().slice(5, 10).replace("-", "/"), nowMs);
     const kDow = new Date(nowMs + 9 * 3600e3).getUTCDay();
     const regularPx = it.px > 0 && (!it.session || it.session === "정규장") && !it.stale;
-    if (!topixWeekly && wk && wk === last[0] && regularPx) { last[2] = Math.max(last[2], it.px); last[3] = Math.min(last[3], it.px); last[4] = it.px; }
+    const fresh = !us || (wk === nyWeek && it.day === local.month + "/" + local.day && it.live);
+    if (fresh && !topixWeekly && wk && wk === last[0] && regularPx) { last[2] = Math.max(last[2], it.px); last[3] = Math.min(last[3], it.px); last[4] = it.px; }
     if (it.krView && it.live && !it.stale && it.px > 0 && wk === last[0] && daily.at(-1)?.[0] === it.day) {
       last[2] = Math.max(last[2], it.px); last[3] = Math.min(last[3], it.px); last[4] = it.px;
     }
-    const cur = last[0] === todayWk && kDow >= 1 && kDow <= 5;
+    const cur = us ? last[0] === nyWeek && nyDate.getUTCDay() >= 1 && (nyDate.getUTCDay() < 5 || (nyDate.getUTCDay() === 5 && +local.hour < 16)) : last[0] === todayWk && kDow >= 1 && kDow <= 5;
     return {rows, cur, wait: !!(wk && wk > rows[rows.length - 1][0]), synthetic};
   }
   function chWkChart(it, cc, w) {
@@ -1607,13 +1616,13 @@
       rows[rows.length-1] = [last[0],last[1],Math.max(last[2],quote.px),Math.min(last[3],quote.px),quote.px];
     return {...quote, rows, display: { ...reg.display, rows }, krView: true};
   }
-  function chTfBox(it, cc, daily) {
+  function chTfBox(it, cc, daily, market) {
     const wk = chIsWk(it.code);
     const tg = `<div class="ch-tf" role="group" aria-label="봉 단위"><button type="button" data-tf="d" data-code="${esc(it.code)}"${wk ? "" : ' class="on" aria-pressed="true"'}>일봉</button><button type="button" data-tf="w" data-code="${esc(it.code)}"${wk ? ' class="on" aria-pressed="true"' : ""}>주봉</button></div>`;
     const recent = it.krView ? it.rows.slice(-20).filter(r => r[3] > 0).sort((a,b)=>a[3]-b[3])[0] : null;
     const low = recent ? '<p class="ch-leg">최근 20거래일 저가 ' + chFmt(cc, recent[3]) + ' · ' + esc(recent[0]) + ' · NXT 포함</p>' : '';
     if (!wk) return tg + daily() + low;
-    const w = chWkRows(it);
+    const w = chWkRows(it, Date.now(), market);
     if (w && w.rows.length >= 2) return tg + chWkChart(it, cc, w) + low;
     if (!chWkState.data) chLoadWk();
     const busy = chWkState.loading || (!chWkState.data && !chWkState.failed);
@@ -2712,7 +2721,7 @@
         html += `<article class="ch-card${chCardFrame(it, sgNow, chgDir, cdlDir)}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${kPct}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span>${candleTag}<small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : it.delayed ? " · 지연" : "") : ""}</small></div>
-          ${review.html || ""}${cx.notes}${chMicronBreakout(regular, currentExt(it), units)}${chTfBox(krView || regular, units, () => chChart(krView || chExtChart(it.sharedPremarket ? regular : it, regular, g.cc), units, horizontal, review))}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
+          ${review.html || ""}${cx.notes}${chMicronBreakout(regular, currentExt(it), units)}${chTfBox(krView || regular, units, () => chChart(krView || chExtChart(it.sharedPremarket ? regular : it, regular, g.cc), units, horizontal, review), g.cc)}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
       });
       html += `</div></div>`;
       if (g === pairEnd) { html += `</div>`; pairEnd = null; }
