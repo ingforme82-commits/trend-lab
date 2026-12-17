@@ -9,9 +9,6 @@
 "zh-hans": "南方东英恒生科技每日 {0}X 杠杆 (港元) 每日/下跌通道·{1}前线",
 "zh-hant": "南方東英恒生科技每日 {0}X 槓桿 (港元) 每日/下跌通道·{1}前線"
 },
-"Fubon 가권 {0}X · 상한가 일봉·하락 채널·{1}일선": {
-"ja": "フーボン家券{0}X・上限街一峰・下落チャンネル・{1}一線"
-},
 "PLUS 삼성전자선물 인버스{0}X 일봉·하락 채널·{1}일선": {
 "ja": "PLUSサムスン電子ギフトインバース{0}X一峰・下落チャンネル・{1}一線"
 },
@@ -20,9 +17,6 @@
 },
 "SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
-},
-"애플, 미국산 메모리 확보를 위해 마이크론과 {0}억달러(약 {1}조{2}천억원) 규모 메모리 구매 계약 체결. 애플은 자체 개발한 {3}G 모뎀에 넣을 저전력 D램 LPDDR{4}X를 마이크론의 버지니아주 매너서스 공장에서 {5}…": {
-"ja": "アップル、米国産メモリ確保のためミクロンと{0}億ドル（約{1}兆{2}千億ウォン）規模のメモリ購入契約締結。 Appleは自社開発した{3}Gモデムに入れる低電力DRAM LPDDR{4}Xをミクロンのバージニア州マナサス工場で{5}…"
 },
 "일봉 돌파 시도(시간외) · 일봉 전고점 ${0} · 주봉 고점 저항 ${1}": {
 "ar": "محاولة الاختراق اليومي (بعد ساعات العمل) · أعلى مستوى يومي ${0} · أعلى مستوى مقاومة أسبوعي ${1}",
@@ -34,24 +28,14 @@
 "zh-hans": "每日突破尝试（盘后） · 日高点 ${0} · 周高点高阻力 ${1}",
 "zh-hant": "每日突破嘗試（盤後） · 日高點 ${0} · 周高點高阻力 ${1}"
 },
-"코스피 {0} (+{1}%) · 코스닥 {2} (+{3}%) · 삼성전자 +{4}% · SK하이닉스 +{5}% · 미국 정규장 마감 S&P{6} -{7}% · 나스닥{8} +{9}% · SOXL 주간거래(증권사) ${10} (+{11}% · {12} 한국 시간 조회) · KORU 주간거래(증권사) ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 반도체 제조업체의 주가 상승에 힘입어 아시아 증시 상승, 중앙은행의 정책 결정 임박 · Investing.com": {
-"ar": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} -{7}% · NASDAQ{8} +{9}% · تداول SOXL الأسبوعي (شركة الأوراق المالية) ${10} (+{11}% · {12} الاستعلام الزمني الكوري) · تداول KORU الأسبوعي (شركة الأوراق المالية) ${13} (-{14}% · {15} عرض بالتوقيت الكوري) · خام غرب تكساس الوسيط ${16} (+{17}%) · برنت ${18} (+{19}%) · أخبار عاجلة ترتفع أسواق الأسهم الآسيوية بفضل ارتفاع أسعار أسهم شركات تصنيع أشباه الموصلات، وقرار سياسة البنك المركزي وشيك · Investing.com",
-"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Regelmäßiger Handelsschluss in den USA S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL Wöchentlicher Handel (Wertpapierunternehmen) ${10} (+{11}% · {12} Koreanische Zeitabfrage) · KORU Wöchentlicher Handel (Wertpapierunternehmen) {13} $ (-{14} % · {15} Koreanische Zeit anzeigen) · WTI {16} $ (+{17} %) · Brent {18} $ (+{19} %) · Aktuelle Nachrichten Asiatische Aktienmärkte steigen dank steigender Aktienpreise von Halbleiterherstellern, politische Entscheidung der Zentralbank steht unmittelbar bevor · Investing.com",
-"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · US regular trading close S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL Weekly trading (Securities company) ${10} (+{11}% · {12} Korean time inquiry) · KORU Weekly trading (Securities company) ${13} (-{14}% · {15} View Korean time) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News Asian stock markets rise thanks to rising stock prices of semiconductor manufacturers, central bank policy decision imminent · Investing.com",
-"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Clôture régulière aux États-Unis S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL Négociation hebdomadaire (société de valeurs mobilières) {10} $ (+{11}% · {12} enquête horaire coréenne) · KORU Négociation hebdomadaire (société de valeurs mobilières) {13} $ (-{14}% · {15} Afficher l'heure coréenne) · WTI {16} $ (+{17}%) · Brent ${18} (+{19}%) · Dernières nouvelles Les marchés boursiers asiatiques augmentent grâce à la hausse des cours des actions des fabricants de semi-conducteurs et à une décision politique imminente de la banque centrale · Investing.com",
-"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Penutupan perdagangan reguler AS S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL Perdagangan mingguan (Perusahaan sekuritas) ${10} (+{11}% · {12} penyelidikan waktu Korea) · KORU Perdagangan mingguan (Perusahaan sekuritas) ${13} (-{14}% · {15} Lihat waktu Korea) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Berita Terkini Pasar saham Asia menguat berkat kenaikan harga saham produsen semikonduktor, keputusan kebijakan bank sentral sudah dekat · Investing.com",
-"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} -{7}% · NASDAQ{8} +{9}% · Giao dịch hàng tuần SOXL (Công ty chứng khoán) ${10} (+{11}% · {12} Truy vấn theo giờ Hàn Quốc) · KORU Giao dịch hàng tuần (Công ty chứng khoán) ${13} (-{14}% · {15} Xem giờ Hàn Quốc) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng Thị trường chứng khoán châu Á tăng nhờ giá cổ phiếu của các nhà sản xuất chất bán dẫn tăng, sắp có quyết định chính sách của ngân hàng trung ương · Investing.com",
-"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星电子 +{4}% · SK Hynix +{5}% · 美国常规交易收盘 S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL 每周交易 (证券公司) ${10} (+{11}% · {12} 韩国时间查询) · KORU 每周交易(证券公司) ${13} (-{14}% · {15}查看韩国时间) · WTI ${16} (+{17}%) · 布伦特原油 ${18} (+{19}%) · 突发新闻 半导体制造商股价上涨，亚洲股市上涨，央行政策决定迫在眉睫 · Investing.com",
-"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星電子 +{4}% · SK Hynix +{5}% · 美國常規交易收盤 S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL 每週交易 (證券公司) ${10} (+{11}% · {12} 韓國時間查詢) · KORU 每週交易(證券公司) ${13} (-{14}% · {15}檢視韓國時間) · WTI ${16} (+{17}%) · 布倫特原油 ${18} (+{19}%) · 突發新聞 半導體製造商股價上漲，亞洲股市上漲，央行政策決定迫在眉睫 · Investing.com"
-},
-"📐 장중 {0}일선 상향 관측 — 유니마이크론 NT${1}가 {2}일선 NT${3} 위로 (어제 NT${4}는 {5}일선 아래) · 채널 상단선 NT${6}까지 -{7}%": {
-"ar": "📐 مراقبة لحظية صعودية للخط {0} — Unimicron NT${1} أعلى الخط {2} NT${3} (NT${4} أمس أسفل الخط {5}) · -{7}% إلى الخط العلوي للقناة NT${6}",
-"de": "📐 Intraday-Aufwärtsbeobachtung der {0}-Linie – Unimicron NT${1} liegt über der {2}-Linie NT${3} (der gestrige NT${4} liegt unter der {5}-Linie) · -{7}% zur oberen Linie des Kanals NT${6}",
-"en": "📐 Intraday upward observation of the {0} line — Unimicron NT${1} is above the {2} line NT${3} (yesterday's NT${4} is below the {5} line) · -{7}% to the upper line of the channel NT${6}",
-"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — Unimicron NT${1} est au-dessus de la ligne {2} NT${3} (le NT${4} d'hier est en dessous de la ligne {5}) · -{7}% par rapport à la ligne supérieure du canal NT${6}",
-"id": "📐 Pengamatan ke atas harian pada garis {0} — Unimicron NT${1} berada di atas garis {2} NT${3} (NT${4} kemarin berada di bawah garis {5}) · -{7}% ke garis atas saluran NT${6}",
-"vi": "📐 Quan sát hướng lên trong ngày của đường {0} — Unimicron NT${1} nằm trên đường {2} NT${3} (NT${4} của ngày hôm qua nằm dưới đường {5}) · -{7}% so với đường trên của kênh NT${6}",
-"zh-hans": "📐 日内向上观察{0}线——欣兴NT${1}在{2}线NT${3}上方（昨天的NT${4}在{5}线下方）·-{7}%至通道上方线NT${6}",
-"zh-hant": "📐 日內向上觀察{0}線——欣興NT${1}在{2}線NT${3}上方（昨天的NT${4}在{5}線下方）·-{7}%至通道上方線NT${6}"
+"📐 장중(NXT 애프터) {0}일선 상향 관측 — SK하이닉스 {1}원이 {2}일선 {3}원 위로 (어제 {4}원은 {5}일선 아래) · 채널 상단선 {6}원까지 +{7}%": {
+"ar": "📐 التداول اليومي (NXT After) {0} ملاحظة تصاعدية للخط الأول — فوز SK Hynix {1} فوق الخط {2} وفوز {3} (فوز {4} بالأمس أسفل الخط {5}) · +{7}% إلى {6} فوز على الخط العلوي للقناة",
+"de": "📐 Intraday (NXT After) {0} Aufwärtsbeobachtung der ersten Linie – SK Hynix {1} Won liegt über der {2}-Linie und {3} Won (der gestrige {4} Won liegt unter der {5}-Linie) · +{7} % zu {6} Won auf der oberen Linie des Kanals",
+"en": "📐 Intraday (NXT After) {0} upward observation of the first line — SK Hynix {1} won is above the {2} line and {3} won (yesterday’s {4} won is below the {5} line) · +{7}% to {6} won on the upper line of the channel",
+"fr": "📐 Intraday (NXT After) {0} observation à la hausse de la première ligne — SK Hynix {1} gagné est au-dessus de la ligne {2} et {3} gagné (le {4} gagné d'hier est en dessous de la ligne {5}) · +{7}% à {6} gagné sur la ligne supérieure de la chaîne",
+"id": "📐 Intraday (NXT After) {0} pengamatan ke atas dari baris pertama — SK Hynix {1} won berada di atas garis {2} dan {3} won ({4} won kemarin berada di bawah garis {5}) · +{7}% hingga {6} won di garis atas saluran",
+"vi": "📐 Trong ngày (NXT After) {0} quan sát hướng lên trên của dòng đầu tiên — SK Hynix {1} thắng ở trên dòng {2} và {3} thắng ({4} won của ngày hôm qua nằm dưới dòng {5}) · +{7}% đến {6} thắng ở dòng trên của kênh",
+"zh-hans": "📐盘中（NXT之后）{0}第一线向上观察——SK海力士{1}韩元在{2}线上方，{3}韩元（昨天的{4}韩元在{5}线下方）·+{7}%到{6}韩元在通道上线",
+"zh-hant": "📐盤中（NXT之後）{0}第一線向上觀察——SK海力士{1}韓元在{2}線上方，{3}韓元（昨天的{4}韓元在{5}線下方）·+{7}%到{6}韓元在通道上線"
 }
 }

@@ -26024,6 +26024,126 @@ window.TRL_UI = {
 "vi": "T&E Hàn Quốc",
 "id": "T&E Korea",
 "ar": "تي اند اي كوريا"
+},
+"서울 양재시민의숲역 베델회관 {0}층": {
+"_mt": 1,
+"en": "Seoul Yangjae Citizen’s Forest Station Bethel Hall {0} Floor",
+"ja": "ソウルヤンジェ市民の森駅ベテル会館{0}階",
+"zh-hans": "首尔良才市民森林站伯特利大厅{0}层",
+"zh-hant": "首爾良才市民森林站伯特利大廳{0}層",
+"fr": "Station forestière citoyenne de Séoul Yangjae Bethel Hall {0} Étage",
+"de": "Seoul Yangjae Citizen’s Forest Station Bethel Hall {0} Etage",
+"vi": "Tầng Bethel của Trạm Lâm nghiệp Công dân Yangjae Seoul {0}",
+"id": "Aula Betel Stasiun Hutan Warga Yangjae Seoul Lantai {0}.",
+"ar": "محطة غابة سيول يانغجاي سيتيزن قاعة بيثيل {0} الطابق"
+},
+"제{0}회 그룹 스터디 · 눌림목 이해": {
+"_mt": 1,
+"en": "{0} 1st Group Study · Understanding Pressures",
+"ja": "第{0}回グループスタディ・ヌルネク理解",
+"zh-hans": "{0} 第一组研究·了解压力",
+"zh-hant": "{0} 第一組研究·瞭解壓力",
+"fr": "{0} 1ère étude de groupe · Comprendre les pressions",
+"de": "{0} 1. Gruppenstudie · Druck verstehen",
+"vi": "{0} Học nhóm 1 · Tìm hiểu áp lực",
+"id": "{0} Belajar Kelompok Pertama · Memahami Tekanan",
+"ar": "{0} دراسة المجموعة الأولى · فهم الضغوط"
+},
+"속보 “AI 서비스마다 최적의 HBM 달라”… SK하이닉스, 차세대 메모리 설계 기술 공개": {
+"_mt": 1,
+"en": "Breaking News “Optimal HBM is different for each AI service”… SK Hynix unveils next-generation memory design technology",
+"ja": "速報「AIサービスごとに最適なHBM違い」… SKハイニックスが次世代メモリ設計技術を公開",
+"zh-hans": "突发新闻“每种人工智能服务的最佳 HBM 都不同”……SK 海力士推出下一代内存设计技术",
+"zh-hant": "突發新聞“每種人工智慧服務的最佳 HBM 都不同”……SK 海力士推出下一代記憶體設計技術",
+"fr": "Dernières nouvelles « Le HBM optimal est différent pour chaque service d'IA »… SK Hynix dévoile une technologie de conception de mémoire de nouvelle génération",
+"de": "Aktuelle Nachrichten „Optimales HBM ist für jeden KI-Dienst unterschiedlich“… SK Hynix stellt Speicherdesigntechnologie der nächsten Generation vor",
+"vi": "Tin nóng “HBM tối ưu là khác nhau đối với từng dịch vụ AI”… SK Hynix tiết lộ công nghệ thiết kế bộ nhớ thế hệ tiếp theo",
+"id": "Berita Terkini “HBM optimal berbeda untuk setiap layanan AI”… SK Hynix memperkenalkan teknologi desain memori generasi berikutnya",
+"ar": "الأخبار العاجلة \"تختلف تقنية HBM المثلى من خدمة للذكاء الاصطناعي\"... SK Hynix تكشف عن الجيل التالي من تكنولوجيا تصميم الذاكرة"
+},
+"상승 {0}/{1} · HD현대중공업, HD현대마린솔루션, 한화오션": {
+"_mt": 1,
+"en": "Rise {0}/{1} · HD Hyundai Heavy Industries, HD Hyundai Marine Solution, Hanwha Ocean",
+"ja": "上昇{0}/{1}・HD現代重工業、HD現代マリンソリューション、ハンファオーシャン",
+"zh-hans": "崛起 {0}/{1} · HD 现代重工、HD 现代船舶解决方案、韩华海洋",
+"zh-hant": "崛起 {0}/{1} · HD 現代重工、HD 現代船舶解決方案、韓華海洋",
+"fr": "Montée {0}/{1} · HD Hyundai Heavy Industries, HD Hyundai Marine Solution, Hanwha Ocean",
+"de": "Aufstieg {0}/{1} · HD Hyundai Heavy Industries, HD Hyundai Marine Solution, Hanwha Ocean",
+"vi": "Rise {0}/{1} · HD Hyundai Heavy Industries, HD Hyundai Marine Solution, Hanwha Ocean",
+"id": "Bangkit {0}/{1} · HD Hyundai Heavy Industries, HD Hyundai Marine Solution, Hanwha Ocean",
+"ar": "الارتفاع {0}/{1} · HD هيونداي للصناعات الثقيلة، HD Hyundai Marine Solution، هانوا أوشن"
+},
+"상승 {0}/{1} · 안랩, 웹케시, 버넥트": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Ahnlab, Webcash, Benect",
+"ja": "上昇{0}/{1} ・アンラップ、ウェブケース、バーネクト",
+"zh-hans": "崛起 {0}/{1} · Ahnlab、Webcash、Benect",
+"zh-hant": "崛起 {0}/{1} · Ahnlab、Webcash、Benect",
+"fr": "Montée {0}/{1} · Ahnlab, Webcash, Benect",
+"de": "Rise {0}/{1} · Ahnlab, Webcash, Benect",
+"vi": "Rise {0}/{1} · Ahnlab, Webcash, Benect",
+"id": "Bangkit {0}/{1} · Ahnlab, Webcash, Benect",
+"ar": "الارتفاع {0}/{1} · اهنلاب، ويب كاش، بينيكت"
+},
+"상승 {0}/{1} · 제이앤티씨, 디케이티, KH바텍": {
+"_mt": 1,
+"en": "Rise {0}/{1} · J&TC, DKT, KH Vatech",
+"ja": "上昇{0}/{1} · ジェイアンティ氏、ディケイティ、KHバーテック",
+"zh-hans": "上升 {0}/{1} · J&TC、DKT、KH Vatech",
+"zh-hant": "上升 {0}/{1} · J&TC、DKT、KH Vatech",
+"fr": "Montée {0}/{1} · J&TC, DKT, KH Vatech",
+"de": "Aufstieg {0}/{1} · J&TC, DKT, KH Vatech",
+"vi": "Tăng {0}/{1} · J&TC, DKT, KH Vatech",
+"id": "Bangkit {0}/{1} · J&TC, DKT, KH Vatech",
+"ar": "الارتفاع {0}/{1} · J&TC، DKT، KH Vatech"
+},
+"상승 {0}/{1} · 키움증권, 미래에셋증권, 메리츠금융지주": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Kiwoom Securities, Mirae Asset Securities, Meritz Financial Group",
+"ja": "上昇{0}/{1}・キウム証券、未来資産証券、メリッツ金融持株",
+"zh-hans": "上升 {0}/{1} · Kiwoom 证券、Mirae Asset 证券、Meritz Financial Group",
+"zh-hant": "上升 {0}/{1} · Kiwoom 證券、Mirae Asset 證券、Meritz Financial Group",
+"fr": "Hausse {0}/{1} · Kiwoom Securities, Mirae Asset Securities, Meritz Financial Group",
+"de": "Aufstieg {0}/{1} · Kiwoom Securities, Mirae Asset Securities, Meritz Financial Group",
+"vi": "Rise {0}/{1} · Chứng khoán Kiwoom, Chứng khoán Mirae Asset, Tập đoàn tài chính Meritz",
+"id": "Naik {0}/{1} · Kiwoom Securities, Mirae Asset Securities, Meritz Financial Group",
+"ar": "الارتفاع {0}/{1} · كيوم سيكيوريتيز، ميراي أسيت سيكيوريتيز، مجموعة ميريتز المالية"
+},
+"키움증권": {
+"_mt": 1,
+"en": "Kiwoom Securities",
+"ja": "キウム証券",
+"zh-hans": "基旺证券",
+"zh-hant": "基旺證券",
+"fr": "Kiwoom Securities",
+"de": "Kiwoom Securities",
+"vi": "Chứng khoán Kiwoom",
+"id": "Sekuritas Kiwoom",
+"ar": "كيووم للأوراق المالية"
+},
+"한라캐스트": {
+"_mt": 1,
+"en": "Halla Cast",
+"ja": "ハンラキャスト",
+"zh-hans": "汉拿演员",
+"zh-hant": "漢拿演員",
+"fr": "Stars du Cinéma",
+"de": "Halla-Besetzung",
+"vi": "Diễn viên Halla",
+"id": "Pemeran Halla",
+"ar": "فريق هالا"
+},
+"한미사이언스": {
+"_mt": 1,
+"en": "Hanmi Science",
+"ja": "ハンミサイエンス",
+"zh-hans": "韩美科学",
+"zh-hant": "韓美科學",
+"fr": "Science Hanmi",
+"de": "Hanmi-Wissenschaft",
+"vi": "Khoa học Hanmi",
+"id": "Ilmu Hanmi",
+"ar": "علم هانمي"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
