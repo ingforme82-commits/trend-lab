@@ -1,15 +1,54 @@
 {
+"CSOP 항셍테크 일간 {0}배 레버리지 (HK$) 일봉·하락 채널·{1}일선": {
+"ar": "CSOP Hang Seng Tech Daily {0}الرافعة المالية X (دولار هونج كونج) يوميًا/قناة التراجع ·{1}Frontline",
+"de": "CSOP Hang Seng Tech Daily {0}X Leverage (HK$) Daily/Decline Channel·{1}Frontline",
+"fr": "CSOP Hang Seng Tech Quotidien {0}X Leverage (HK$) Quotidien/Decline Channel·{1}Frontline",
+"id": "CSOP Hang Seng Tech Daily {0}X Leverage (HK$) Harian/Saluran Penurunan·{1}Frontline",
+"ja": "CSOP ハンサンテック 日刊 {0}船レバレッジ (HK$) 一峰・下落チャンネル・{1}一線",
+"vi": "CSOP Hang Seng Tech Daily {0}X Đòn bẩy (HK$) Kênh hàng ngày/Từ chối·{1}Tiền tuyến",
+"zh-hans": "南方东英恒生科技每日 {0}X 杠杆 (港元) 每日/下跌通道·{1}前线",
+"zh-hant": "南方東英恒生科技每日 {0}X 槓桿 (港元) 每日/下跌通道·{1}前線"
+},
+"PLUS 삼성전자선물 인버스{0}X 일봉·하락 채널·{1}일선": {
+"ja": "PLUSサムスン電子ギフトインバース{0}X一峰・下落チャンネル・{1}一線"
+},
+"SOL SK하이닉스선물 인버스{0}X 일봉·하락 채널·{1}일선": {
+"ja": "SOL SKハイニックスプレゼントインバース{0}X一峰・下落チャンネル・{1}一線"
+},
+"SPCH 스페이스X {0}배 일봉·하락 채널·{1}일선": {
+"ja": "SPCHスペースX{0}船一峰・下落チャンネル・{1}一線"
+},
+"{0} KST · {1}분 지연": {
+"de": "{0} KST · {1} Minuten Verzögerung",
+"en": "{0} KST · {1} minute delay",
+"fr": "{0} KST · {1} minute de retard",
+"id": "{0} KST · penundaan {1} menit",
+"ja": "{0} KST・{1}分遅延",
+"vi": "{0} KST · {1} phút trễ",
+"zh-hans": "{0} KST · {1} 分钟延迟",
+"zh-hant": "{0} KST · {1} 分鐘延遲"
+},
 "애플, 미국산 메모리 확보를 위해 마이크론과 {0}억달러(약 {1}조{2}천억원) 규모 메모리 구매 계약 체결. 애플은 자체 개발한 {3}G 모뎀에 넣을 저전력 D램 LPDDR{4}X를 마이크론의 버지니아주 매너서스 공장에서 {5}…": {
 "ja": "アップル、米国産メモリ確保のためミクロンと{0}億ドル（約{1}兆{2}千億ウォン）規模のメモリ購入契約締結。 Appleは自社開発した{3}Gモデムに入れる低電力DRAM LPDDR{4}Xをミクロンのバージニア州マナサス工場で{5}…"
 },
-"코스피 {0} ({1}%) · 코스닥 {2} ({3}%) · 삼성전자 {4}% · SK하이닉스 {5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 애프터 ${10} (+{11}% · {12} 한국 시간 조회) · KORU 애프터 ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 [마켓뷰] 美반도체·AI 관련주 급반등…코스피 반등 이어가나 · 연합뉴스": {
-"ar": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL بعد ${10} (+{11}% · {12} استعلام عن الوقت الكوري) · KORU بعد ${13} (-{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (+{17}%) · برنت ${18} (+{19}%) · الأخبار العاجلة [رؤية السوق] ارتفاع أسهم أشباه الموصلات الأمريكية والأسهم المرتبطة بالذكاء الاصطناعي... هل سيستمر انتعاش مؤشر كوسبي؟ أخبار يونهاب",
-"de": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · regulärer US-Handelsschluss S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL nach ${10} (+{11}% · {12} koreanische Zeitabfrage) · KORU nach ${13} (-{14}% · {15} Koreanisch anzeigen Zeit) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Aktuelle Nachrichten [Marktansicht] US-amerikanische Halbleiter- und KI-bezogene Aktien steigen ... Wird sich die KOSPI-Erholung fortsetzen? Yonhap-Nachrichten",
-"en": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL After ${10} (+{11}% · {12} Korean time inquiry) · KORU After ${13} (-{14}% · {15} View Korean time) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News [Market View] U.S. semiconductor and AI-related stocks surge... Will the KOSPI rebound continue? Yonhap News",
-"fr": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Après {10} $ (+{11}% · {12} enquête sur l'heure coréenne) · KORU Après {13} $ (-{14}% · {15} Voir l'heure coréenne) · WTI {16} $ (+{17} %) · Brent {18} $ (+{19} %) · Dernières nouvelles [Vue du marché] Les actions américaines liées aux semi-conducteurs et à l'IA bondissent... Le rebond du KOSPI se poursuivra-t-il ? Actualités Yonhap",
-"id": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Setelah ${10} (+{11}% · {12} pertanyaan waktu Korea) · KORU Setelah ${13} (-{14}% · {15} Lihat Bahasa Korea waktu) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Berita Terkini [Pandangan Pasar] semikonduktor AS dan saham terkait AI melonjak... Akankah rebound KOSPI terus berlanjut? Berita Yonhap",
-"vi": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng cửa S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Sau ${10} (+{11}% · {12} Truy vấn theo giờ Hàn Quốc) · KORU Sau ${13} (-{14}% · {15} Xem giờ Hàn Quốc) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng [Quan điểm thị trường] Cổ phiếu bán dẫn và liên quan đến AI của Hoa Kỳ tăng vọt... Liệu KOSPI có tiếp tục phục hồi không? Tin tức Yonhap",
-"zh-hans": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星电子 {4}% · SK Hynix {5}% · 美国常规交易收盘价 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 美元{10}之后 (+{11}% · {12} 韩国时间查询) · KORU 美元{13}之后 (-{14}% · {15} 查看韩国时间) · WTI ${16} (+{17}%) · 布伦特原油 ${18} (+{19}%) · 突发新闻 [市场观点] 美国半导体和人工智能相关股票飙升... KOSPI 反弹会持续吗？韩联社新闻",
-"zh-hant": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星電子 {4}% · SK Hynix {5}% · 美國常規交易收盤價 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 美元{10}之後 (+{11}% · {12} 韓國時間查詢) · KORU 美元{13}之後 (-{14}% · {15} 檢視韓國時間) · WTI ${16} (+{17}%) · 布倫特原油 ${18} (+{19}%) · 突發新聞 [市場觀點] 美國半導體和人工智慧相關股票飆升... KOSPI 反彈會持續嗎？韓聯社新聞"
+"일봉 돌파 시도(시간외) · 일봉 전고점 ${0} · 주봉 고점 저항 ${1}": {
+"ar": "محاولة الاختراق اليومي (بعد ساعات العمل) · أعلى مستوى يومي ${0} · أعلى مستوى مقاومة أسبوعي ${1}",
+"de": "Täglicher Ausbruchsversuch (nach Geschäftsschluss) · Tageshoch ${0} · Wochenhoch hoher Widerstand ${1}",
+"en": "Daily breakout attempt (after hours) · Daily high ${0} · Weekly high high resistance ${1}",
+"fr": "Tentative de cassure quotidienne (après les heures d'ouverture) · Plus haut quotidien {0} $ · Résistance élevée hebdomadaire {1} $",
+"id": "Upaya breakout harian (setelah jam kerja) · Tertinggi harian ${0} · Resistensi tertinggi mingguan ${1}",
+"vi": "Nỗ lực đột phá hàng ngày (sau giờ) · Mức cao hàng ngày ${0} · Mức kháng cự cao hàng tuần ${1}",
+"zh-hans": "每日突破尝试（盘后） · 日高点 ${0} · 周高点高阻力 ${1}",
+"zh-hant": "每日突破嘗試（盤後） · 日高點 ${0} · 周高點高阻力 ${1}"
+},
+"코스피 {0} (+{1}%) · 코스닥 {2} (+{3}%) · 삼성전자 +{4}% · SK하이닉스 +{5}% · 미국 정규장 마감 S&P{6} -{7}% · 나스닥{8} +{9}% · SOXL 애프터 ${10} (+{11}% · {12} 한국 시간 조회) · KORU 애프터 ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 美 재무장관 “수출 금지한 AI 반도체, 언젠가 中에 판매” · 조선비즈": {
+"ar": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL بعد ${10} (+{11}% · {12} عرض بالتوقيت الكوري) · KORU بعد ${13} (-{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (+{17}%) · برنت ${18} (+{19}%) · الأخبار العاجلة وزير الخزانة الأمريكي: \"سوف يتم بيع أشباه الموصلات المحظورة للتصدير إلى الصين في يوم من الأيام\" · Chosun Biz",
+"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · regulärer US-Handelsschluss S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL nach ${10} (+{11}% · {12} Koreanische Zeit anzeigen) · KORU nach ${13} (-{14}% · {15} anzeigen (koreanische Zeit) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Aktuelle Nachrichten US-Finanzminister: „Für den Export verbotene KI-Halbleiter werden eines Tages nach China verkauft“ · Chosun Biz",
+"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · US regular trading close S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL After ${10} (+{11}% · {12} View Korean time) · KORU After ${13} (-{14}% · {15} View Korean time) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News U.S. Treasury Secretary: “AI semiconductors banned for export will someday be sold to China” · Chosun Biz",
+"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Clôture régulière aux États-Unis S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL Après {10} $ (+{11}% · {12} Voir l'heure coréenne) · KORU Après {13} $ (-{14}% · {15} Voir l'heure coréenne) temps) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Dernières nouvelles Le secrétaire au Trésor américain : « Les semi-conducteurs d'IA interdits à l'exportation seront un jour vendus à la Chine » · Chosun Biz",
+"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Penutupan perdagangan reguler AS S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL Setelah ${10} (+{11}% · {12} Lihat waktu Korea) · KORU Setelah ${13} (-{14}% · {15} Lihat Waktu Korea) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Berita Terkini Menteri Keuangan AS: “Semikonduktor AI yang dilarang untuk diekspor suatu hari nanti akan dijual ke Tiongkok” · Chosun Biz",
+"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL Sau ${10} (+{11}% · {12} Xem giờ Hàn Quốc) · KORU Sau ${13} (-{14}% · {15} Xem giờ Hàn Quốc time) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng Bộ trưởng Tài chính Hoa Kỳ: “Chất bán dẫn AI bị cấm xuất khẩu một ngày nào đó sẽ được bán cho Trung Quốc” · Chosun Biz",
+"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星电子 +{4}% · SK Hynix +{5}% · 美国常规交易收盘价 S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL ${10} 之后 (+{11}% · {12} 查看韩国时间) · KORU ${13} 之后(-{14}% · {15} 查看韩国时间) · WTI ${16} (+{17}%) · 布伦特原油 {18} (+{19}%) · 突发新闻 美国财政部长：“禁止出口的人工智能半导体有一天将出售给中国” · Chosun Biz",
+"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星電子 +{4}% · SK Hynix +{5}% · 美國常規交易收盤價 S&P{6} -{7}% · NASDAQ{8} +{9}% · SOXL ${10} 之後 (+{11}% · {12} 檢視韓國時間) · KORU ${13} 之後(-{14}% · {15} 檢視韓國時間) · WTI ${16} (+{17}%) · 布倫特原油 {18} (+{19}%) · 突發新聞 美國財政部長：“禁止出口的人工智慧半導體有一天將出售給中國” · Chosun Biz"
 }
 }
