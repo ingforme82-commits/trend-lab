@@ -28924,6 +28924,78 @@ window.TRL_UI = {
 "vi": "Số tiền chỉ được tính cho KRX có thể khác với con số tổng hợp bao gồm Nexttrade (NXT).",
 "id": "Jumlah yang dihitung hanya untuk KRX mungkin berbeda dari angka gabungan termasuk Nexttrade (NXT).",
 "ar": "قد يختلف المبلغ المحسوب لـ KRX فقط عن الرقم المجمع بما في ذلك Nexttrade (NXT)."
+},
+"{0}-{1}-{2} · {3}-{4}-{5} {6} KST 조회": {
+"_mt": 1,
+"en": "{0}-{1}-{2} · {3}-{4}-{5} {6} KST lookup",
+"ja": "{0}-{1}-{2} · {3}-{4}-{5} {6} KST照会",
+"zh-hans": "{0}-{1}-{2} · {3}-{4}-{5} {6} KST 查找",
+"zh-hant": "{0}-{1}-{2} · {3}-{4}-{5} {6} KST 查詢",
+"fr": "{0}-{1}-{2} · {3}-{4}-{5} {6} Recherche KST",
+"de": "{0}-{1}-{2} · {3}-{4}-{5} {6} KST-Suche",
+"vi": "{0}-{1}-{2} · {3}-{4}-{5} {6} Tra cứu KST",
+"id": "{0}-{1}-{2} · {3}-{4}-{5} {6} pencarian KST",
+"ar": "{0}-{1}-{2} · {3}-{4}-{5} {6} البحث بتوقيت كوريا"
+},
+"대만 (KST) · 미국 시간외 애프터마켓": {
+"_mt": 1,
+"en": "Taiwan (KST) · U.S. Aftermarket",
+"ja": "台湾（KST）・アメリカ時間外アフターマーケット",
+"zh-hans": "台湾（KST）·美国售后市场",
+"zh-hant": "臺灣（KST）·美國售後市場",
+"fr": "Taiwan (KST) · Marché secondaire américain",
+"de": "Taiwan (KST) · US-Ersatzteilmarkt",
+"vi": "Đài Loan (KST) · Hậu mãi tại Hoa Kỳ",
+"id": "Taiwan (KST) · Pasar Purnajual AS",
+"ar": "تايوان (KST) · سوق ما بعد البيع في الولايات المتحدة"
+},
+"이전 거래일": {
+"_mt": 1,
+"en": "Previous trading date",
+"ja": "前の取引日",
+"zh-hans": "前交易日",
+"zh-hant": "前交易日",
+"fr": "Date de négociation précédente",
+"de": "Vorheriges Handelsdatum",
+"vi": "Ngày giao dịch trước đó",
+"id": "Tanggal perdagangan sebelumnya",
+"ar": "تاريخ التداول السابق"
+},
+"일봉 전고점 아래 · 일봉 전고점 ${0} · 주봉 고점 저항 ${1}": {
+"_mt": 1,
+"en": "Below daily previous high point · Daily previous high point ${0} · Weekly high point resistance ${1}",
+"ja": "一峰全高点下・一峰全高点 ${0} · 主峰高点抵抗 ${1}",
+"zh-hans": "低于日线前期高点 · 日线前期高点 ${0} · 周线高点阻力 ${1}",
+"zh-hant": "低於日線前期高點 · 日線前期高點 ${0} · 周線高點阻力 ${1}",
+"fr": "En dessous du point haut précédent du jour · Point haut précédent du jour ${0} · Résistance du point haut hebdomadaire ${1}",
+"de": "Unterhalb des vorherigen Tageshöchstpunkts · Vorheriger Tageshöchstpunkt ${0} · Wöchentlicher Höchstpunktwiderstand ${1}",
+"vi": "Dưới điểm cao hàng ngày trước đó · Điểm cao hàng ngày trước đó ${0} · Mức kháng cự điểm cao hàng tuần ${1}",
+"id": "Di bawah titik tertinggi harian sebelumnya · Titik tertinggi harian sebelumnya ${0} · Resistensi titik tertinggi mingguan ${1}",
+"ar": "أقل من أعلى نقطة يومية سابقة · أعلى نقطة يومية سابقة ${0} · أعلى نقطة مقاومة أسبوعية ${1}"
+},
+"🏁 한국 주도 업종(직전 장 기준):": {
+"_mt": 1,
+"en": "🏁 Korea’s leading industries (based on the previous chapter):",
+"ja": "🏁韓国主導業種（直前の章基準）：",
+"zh-hans": "🏁 韩国主导产业（基于上一章）：",
+"zh-hant": "🏁 韓國主導產業（基於上一章）：",
+"fr": "🏁 Principales industries coréennes (d'après le chapitre précédent) :",
+"de": "🏁 Koreas führende Industrien (basierend auf dem vorherigen Kapitel):",
+"vi": "🏁 Các ngành công nghiệp hàng đầu của Hàn Quốc (dựa trên chương trước):",
+"id": "🏁 Industri unggulan Korea (berdasarkan bab sebelumnya):",
+"ar": "🏁 الصناعات الرائدة في كوريا (حسب الفصل السابق):"
+},
+"속보 [속보] 트럼프 “한국, 막대한 대미 무역흑자...시정 안 되면 주한미군 떠날 수밖에”": {
+"_mt": 1,
+"en": "Breaking News [Breaking News] Trump: “Korea has a huge trade surplus with the US... If it is not corrected, we will have no choice but to leave US troops stationed in Korea”",
+"ja": "速報[速報]トランプ「韓国、莫大な対米貿易黒字…是正できなければ在韓米軍を去るしか」",
+"zh-hans": "突发新闻【突发新闻】特朗普：“韩国对美国有巨额贸易顺差……如果不纠正，我们别无选择，只能让美军驻扎在韩国”",
+"zh-hant": "突發新聞【突發新聞】特朗普：“韓國對美國有鉅額貿易順差……如果不糾正，我們別無選擇，只能讓美軍駐紮在韓國”",
+"fr": "Breaking News [Breaking News] Trump : « La Corée a un énorme excédent commercial avec les États-Unis... Si cela n'est pas corrigé, nous n'aurons d'autre choix que de laisser les troupes américaines stationnées en Corée »",
+"de": "Aktuelle Nachrichten [Breaking News] Trump: „Korea hat einen riesigen Handelsüberschuss mit den USA ... Wenn dieser nicht korrigiert wird, haben wir keine andere Wahl, als die US-Truppen in Korea stationiert zu lassen.“",
+"vi": "Breaking News [Breaking News] Trump: “Hàn Quốc có thặng dư thương mại khổng lồ với Mỹ… Nếu không khắc phục, chúng ta sẽ không còn lựa chọn nào khác ngoài việc để quân Mỹ đóng quân ở Hàn Quốc”",
+"id": "Breaking News [Breaking News] Trump: “Korea memiliki surplus perdagangan yang besar dengan AS... Jika hal ini tidak diperbaiki, kami tidak punya pilihan selain meninggalkan pasukan AS yang ditempatkan di Korea”",
+"ar": "خبر عاجل [أخبار عاجلة] ترامب: \"كوريا لديها فائض تجاري ضخم مع الولايات المتحدة... إذا لم يتم تصحيحه، فلن يكون أمامنا خيار سوى ترك القوات الأمريكية المتمركزة في كوريا\""
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
