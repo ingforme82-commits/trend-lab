@@ -17,12 +17,6 @@
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"
 },
-"TG 테라퓨틱스": {
-"de": "TG Therapeutics",
-"en": "TG Therapeutics",
-"fr": "TG Thérapeutique",
-"vi": "Trị liệu TG"
-},
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
@@ -36,46 +30,8 @@
 "fr": "Taiwan (KST) · Marché secondaire américain",
 "vi": "Đài Loan (KST) · Hậu mãi tại Hoa Kỳ"
 },
-"버라이존": {
-"de": "Verizon",
-"fr": "Verizon",
-"vi": "verizon"
-},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
-},
-"상승 {0}/{1} · H 월드 그룹 ADR, 힐튼 월드와이드 홀딩스, 메리어트 인터내셔널": {
-"de": "Aufstieg {0}/{1} · H World Group ADR, Hilton Worldwide Holdings, Marriott International",
-"fr": "Hausse {0}/{1} · H World Group ADR, Hilton Worldwide Holdings, Marriott International",
-"vi": "Rise {0}/{1} · H World Group ADR, Hilton Worldwide Holdings, Marriott International"
-},
-"상승 {0}/{1} · 버크셔 해서웨이 Class A, 일리노이 툴 웍스, 쓰리엠 ({2}M)": {
-"de": "Rise {0}/{1} · Berkshire Hathaway Klasse A, Illinois Tool Works, 3M ({2}M)",
-"fr": "Montée {0}/{1} · Berkshire Hathaway Classe A, Illinois Tool Works, 3M ({2}M)",
-"vi": "Rise {0}/{1} · Berkshire Hathaway Hạng A, Illinois Tool Works, 3M ({2}M)"
-},
-"상승 {0}/{1} · 스카이댄스, 라이브 네이션 엔터테인먼트, TKO 그룹 홀딩스": {
-"de": "Rise {0}/{1} · Skydance, Live Nation Entertainment, TKO Group Holdings",
-"fr": "Rise {0}/{1} · Skydance, Live Nation Entertainment, TKO Group Holdings",
-"vi": "Rise {0}/{1} · Skydance, Live Nation Entertainment, TKO Group Holdings"
-},
-"상승 {0}/{1} · 폭스 Class B, 시리우스 XM 홀딩스, 월트 디즈니": {
-"de": "Rise {0}/{1} · Fox Class B, Sirius XM Holdings, Walt Disney",
-"fr": "Montée {0}/{1} · Fox Classe B, Sirius XM Holdings, Walt Disney",
-"vi": "Rise {0}/{1} · Fox Class B, Sirius XM Holdings, Walt Disney"
-},
-"속보 이란의 유조선 공격이 호르무즈 해협 너머로 확산되면서 이번 주 유가가 {0}% 이상 상승했습니다": {
-"de": "Aktuelle Nachrichten Die Ölpreise steigen diese Woche um mehr als {0} %, da sich die Angriffe iranischer Öltanker über die Straße von Hormus hinaus ausweiten",
-"fr": "Dernières nouvelles Les prix du pétrole augmentent de plus de {0}% cette semaine alors que les attaques contre les pétroliers iraniens se propagent au-delà du détroit d'Ormuz",
-"vi": "Tin nóng Giá dầu tăng hơn {0}% trong tuần này khi các cuộc tấn công của tàu chở dầu Iran lan rộng ra ngoài eo biển Hormuz"
-},
-"유비퀴티": {
-"de": "Allgegenwärtigkeit",
-"en": "Ubiquity",
-"fr": "Ubiquité",
-"vi": "có mặt khắp nơi",
-"zh-hans": "无处不在",
-"zh-hant": "無處不在"
 },
 "이전 거래일": {
 "de": "Vorheriges Handelsdatum",
