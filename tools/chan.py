@@ -20,6 +20,7 @@ import json
 import os
 import sys
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -1206,6 +1207,75 @@ def twse_daily_corrections(code, rows, now):
     return sorted(by_day.values(), key=lambda row: trading_day(row[0]))
 
 
+TWSE_DAILY = keystore.state_dir() / "twse_daily.json"
+
+
+def _twse_month(code: str, month: str) -> dict[str, list[float]]:
+    """TWSE 공식 일별 시세(STOCK_DAY) 한 달 → {YYYY-MM-DD: [시가, 고가, 저가, 종가]}. 조회 전용·키 없음."""
+    u = ("https://www.twse.com.tw/exchangeReport/STOCK_DAY?" +
+         urllib.parse.urlencode({"response": "json", "date": f"{month}01", "stockNo": code.split(".")[0]}))
+    j = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=10).read())
+    out = {}
+    if j.get("stat") != "OK":
+        return out
+    for r in j.get("data") or []:
+        try:
+            y, m, d = (int(x) for x in str(r[0]).split("/"))
+            o, h, l, c = (float(str(v).replace(",", "")) for v in r[3:7])
+            out[f"{y + 1911:04d}-{m:02d}-{d:02d}"] = [o, h, l, c]
+        except (ValueError, IndexError):
+            continue                                          # '--'(거래 없음) 등
+    return out
+
+
+def twse_fill_gaps(code: str, rows: list[list], now: datetime, fetch=None) -> list[list]:
+    """12/18 CTO(Codex 12/18 대만 인계 후속): 야후 '5d' 병합 뒤에도 00663L·00675L 은 12/17 봉이 빠져 12/18 등락률이 이틀치(+11.6%)로
+    나왔다. 최근 10봉 안에 빠진 평일이 있으면 TWSE 공식 일별 시세로 그 날만 채운다(휴장일은 TWSE 에도 없어 그대로). 상장(.TW)만,
+    같은 달 조회는 30분에 한 번(상태 폴더 캐시). 실패하면 그대로 둔다."""
+    if not rows or not code.endswith(".TW"):
+        return rows
+    tz = ZoneInfo("Asia/Taipei")
+    local = now.astimezone(tz).date()
+
+    def day_of(md: str):
+        year = local.year - (md > local.strftime("%m/%d"))
+        return datetime.strptime(f"{year}/{md}", "%Y/%m/%d").date()
+
+    tail = [day_of(r[0]) for r in rows[-10:]]
+    missing = []
+    for a, b in zip(tail, tail[1:]):
+        d = a + timedelta(days=1)
+        while d < b:
+            if d.weekday() < 5:
+                missing.append(d)
+            d += timedelta(days=1)
+    if not missing:
+        return rows
+    cache = _load(TWSE_DAILY)
+    got: dict[str, list[float]] = {}
+    for month in sorted({d.strftime("%Y%m") for d in missing}):
+        ent = (cache.get(code) or {}).get(month) or {}
+        if time.time() - float(ent.get("at") or 0) > 1800:
+            try:
+                ent = {"at": time.time(), "rows": (fetch or _twse_month)(code, month)}
+                cache.setdefault(code, {})[month] = ent
+                _save(TWSE_DAILY, cache)
+            except Exception as x:  # noqa: BLE001
+                ERRS.append(f"{code} TWSE 일별 {type(x).__name__}")
+        got.update(ent.get("rows") or {})
+    by = {r[0]: r for r in rows}
+    added = 0
+    for d in missing:
+        v = got.get(d.isoformat())
+        if v:
+            md = d.strftime("%m/%d")
+            by[md] = [md, *v]
+            added += 1
+    if not added:
+        return rows
+    return sorted(by.values(), key=lambda r: day_of(r[0]))
+
+
 def reg_close_fix(code: str, live: list[list]) -> list[list]:
     """12/16 CTO: 정규장 밖 야후 '5d 1d' 마지막 봉 종가에 애프터 체결이 들어간 때가 있다(12/16 10:13~13:29 KST SOXL 31.10 —
     실제 12/15 정규장 종가 30.14). 그 봉 날짜가 원천 정규장 시각(regularMarketTime)의 뉴욕 날짜와 같으면 종가를 정규장 가격으로."""
@@ -1412,6 +1482,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
             rows[-1] = [d, o, max(h, kc), min(l, kc), kc]
     if cc == "tw":
         rows = twse_daily_corrections(code, rows, now)
+        rows = twse_fill_gaps(code, rows, now)
     in_session = _is_current_session_bar(cc, live, rows, now, code)
     return rows[-NBARS:], in_session
 
