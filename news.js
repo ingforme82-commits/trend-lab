@@ -805,9 +805,10 @@
     const line = (key, label, fallback) => {
       const intraday = nh?.day === day && nh[key]?.hour ? {...nh[key], day: nh.day} : null;
       const daily = nh?.daily?.[key];
-      const data = key === "naver" ? fallback : daily?.day === day ? daily : intraday || daily || fallback;
+      const data = (key === "naver" || key === "kosdaq") ? fallback : daily?.day === day ? daily : intraday || daily || fallback;
       const late = key === "kospi_nxt" || key === "kospi_all";      // 넥스트레이드는 20:00 마감 → 20:07경 확정
-      const stamp = data && data === daily ? (daily.day === day ? (late ? "20:07경 KST" : "16:07경 KST") : `${daily.day} 마감`)
+      const stamp = key === "kosdaq" ? (data?.day ? data.day + (data.hour ? " · " + data.hour + " KST 조회" : "") : "집계 대기")
+        : data && data === daily ? (daily.day === day ? (late ? "20:07경 KST" : "16:07경 KST") : `${daily.day} 마감`)
         : data?.hour ? data.hour + " KST" : "—";
       const basis = dated(data?.day) ? data.day + (data === daily ? " 종가 기준 최종 집계" : data === intraday ? " 장중 잠정 집계" : key === "naver" ? " 네이버 장후 조회 · 거래소 범위 미확인" : "") : "집계 확인 중";
       const amount = (value) => dated(data?.day) && Number.isFinite(value)
@@ -819,8 +820,8 @@
           : "수량 응답 대기") + '</small>';
       // 12/5 운영자: 증권사 앱 숫자와 다르다 → 집계 범위(KRX만·넥장 제외)와 단계(최종·잠정)를 숫자 옆에 바로 보이게
       const scope = key === "fut" ? "KRX 파생시장" : key === "kospi_nxt" ? "넥장(NXT)만" : key === "kospi_all" ? "KRX+NXT 통합 · 증권사 앱 기준"
-        : key === "naver" || (data && data === fallback) ? "네이버 · 거래소 범위 미확인" : "KRX만 · 넥장(NXT) 제외";
-      const phase = data && data === daily ? "최종 집계" : data && data === intraday ? "장중 잠정" : "";
+        : key === "naver" || key === "kosdaq" || (data && data === fallback) ? "네이버 · 거래소 범위 미확인" : "KRX만 · 넥장(NXT) 제외";
+      const phase = key === "kosdaq" && data ? (data.day < day ? "이전 거래일" : s7?.open && kdAt && Date.now() - kdAt > 300000 ? "갱신 지연" : s7?.open && kdAt ? "장중 잠정" : "") : data && data === daily ? "최종 집계" : data && data === intraday ? "장중 잠정" : "";
       const scopeTag = dated(data?.day) ? '<br><small class="fl-basis"><span>' + esc(scope) + '</span>' + (phase ? ' · <span>' + esc(phase) + '</span>' : '') + '</small>' : '';
       return '<tr><th scope="row">' + label + '<br><small class="dim" title="' + esc(basis) + '">' + esc(stamp) + '</small>' + scopeTag + '</th><td>' + amount(data?.val) + contracts(data?.frgn_qty) + '</td><td>' + amount(data?.org) + contracts(data?.org_qty) + '</td><td>' + amount(data?.ind) + '</td></tr>';   // 12/5 운영자: 외국인·기관·개인 순
     };
@@ -832,16 +833,24 @@
           !Number.isFinite(row.frgn) || !Number.isFinite(row.org)) return null;
       return {day, hour: hm(observed), val: row.frgn, org: row.org, ind: row.ind};
     };
-    const cashAfter = afterNxt(cash), kosdaqAfter = afterNxt(s7?.kosdaq);
+    const cashAfter = afterNxt(cash);
+    const kd = s7?.kosdaq;
+    const kdDay = String(kd?.flow_day || "").replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
+    const kdAt = Number.isFinite(kd?.flow_at) && kd.flow_at > 0 && kd.flow_at <= Date.now() ? kd.flow_at : null;
+    const kdFlow = dated(kdDay) && kdDay <= day ? {
+      day: kdDay, hour: kdAt ? (kstDay(kdAt) === kdDay ? "" : kstDay(kdAt) + " ") + hm(kdAt) : "",
+      val: kd.frgn, org: kd.org, ind: kd.ind
+    } : null;
     // 12/5: KRX 확정과 같은 거래일의 넥장·통합이 있을 때만 두 줄을 더한다(날짜 섞임 방지)
     const nxtRows = nh?.daily?.kospi_all && nh.daily.kospi_all.day === nh?.daily?.kospi?.day && nh.daily.kospi_nxt?.day === nh.daily.kospi.day;
     box.innerHTML = '<div class="fl-scroll"><table class="fl-t"><thead><tr><th scope="col">국내 수급 · 순매수(억 원)</th><th scope="col">외국인</th><th scope="col">기관</th><th scope="col">개인</th></tr></thead><tbody>'
       + line("kospi", "코스피 현물", fallback)
+      + line("kosdaq", afterNxt(kd) ? "코스닥 현물 · 장후 재조회" : "코스닥 현물", kdFlow)
       + (nxtRows ? line("kospi_nxt", "코스피 현물 · 넥장", null) + line("kospi_all", "코스피 현물 · 통합", null) : "")
       + line("fut", "코스피200 선물", null)
       + (cashAfter ? line("naver", "코스피 현물 · 장후 재조회", cashAfter) : "")
-      + (kosdaqAfter ? line("naver", "코스닥 현물 · 장후 재조회", kosdaqAfter) : "") + '</tbody></table></div>'
-      + '<p class="fl-note">' + (nxtRows ? '통합 = KRX + 넥스트레이드(NXT). 증권사 앱의 코스피 투자자별 숫자와 같은 기준입니다.' : '현물 수급은 한국거래소(KRX) 체결분만 셉니다. 넥스트레이드(NXT)까지 합친 증권사 앱의 통합 수치와 다를 수 있습니다.') + '</p>'
+      + '</tbody></table></div>'
+      + '<p class="fl-note">' + (nxtRows ? '통합 = KRX + 넥스트레이드(NXT). 증권사 앱의 코스피 투자자별 숫자와 같은 기준입니다.' : 'KRX만 집계한 금액은 넥스트레이드(NXT)를 포함한 통합 수치와 다를 수 있습니다.') + '</p>'
      ;
   }
 
