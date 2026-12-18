@@ -2686,14 +2686,21 @@ SOFTWARE.
   }
   function drawChanRaw() {                                       // 11/17 운영자: 표 대신 채널 그래프를 항상 펼쳐서(1분마다 갱신)
     const box = q("#chan"), c = window.trlChan; if (!box) return;
-    const asiaGroups = worldQuotes().filter((row) => {
+    // A newer tick may precede its candles. Keep the latest complete Japanese snapshot.
+    const jpOrder = ["^N225", "998405.T"];
+    const merged = worldQuotes();
+    const candidates = [...merged, ...asiaQuotes.filter(r => jpOrder.includes(r.sym))];
+    const validIndices = candidates.filter((row) => {
       if (!asiaTrendIndices.has(row.sym) || !row.trend ||
           !Array.isArray(row.trend.rows) || row.trend.rows.length < 20 ||
           !Number.isFinite(row.trend.source_at) || row.trend.source_at !== row.at || row.trend.px !== row.px || row.trend.chg !== row.chg) return false;
       const zone = row.sym === "TAIEX" ? "Asia/Taipei" : "Asia/Tokyo";
       const quoteDay = new Intl.DateTimeFormat("en-US", {timeZone: zone, month: "2-digit", day: "2-digit"}).format(row.at);
       return row.trend.day === quoteDay;
-    }).map((row) => ({cc: row.sym === "TAIEX" ? "tw" : "jp", country: row.region, sector: "대표 지수",
+    });
+    const jpIndices = jpOrder.map(code => validIndices.filter(r => r.sym === code && r.trend.code === code)
+      .sort((a,b) => b.at - a.at)[0]).filter(Boolean);
+    const asiaGroups = [...validIndices.filter(r => r.sym === "TAIEX"), ...jpIndices].map((row) => ({cc: row.sym === "TAIEX" ? "tw" : "jp", country: row.region, sector: row.sym === "TAIEX" ? "대표 지수" : `대표 지수 · ${row.trend.day} ${hm(row.at)} KST`,
       index: true, items: [row.trend]}));
     const allGroups = [...asiaGroups, ...(c?.groups || [])].filter((g) => g.items.some((it) => !CH_HIDE.has(it.code)));
     if (!allGroups.length) { box.hidden = true; return; }
@@ -2774,7 +2781,7 @@ SOFTWARE.
     const remainingGroups = allGroups.map((g) => g.cc === "us"
       ? {...g, items: g.items.filter((it) => !nvidiaCodes.includes(it.code))} : g).filter((g) => g.items.length);
     const groups = [...nvidiaGroups, ...remainingGroups].sort((a, b) => cOrd(a.cc) - cOrd(b.cc));
-    const pairs = new Map([["^N225", "1357.T"], ["^VIX", "BTC-USD"], ["^HSI", "7500.HK"], ["7226.HK", "7552.HK"]]);
+    const pairs = new Map([["^N225", "998405.T"], ["^VIX", "BTC-USD"], ["^HSI", "7500.HK"], ["7226.HK", "7552.HK"]]);
     let pairEnd = null;
     groups.forEach((g, groupIndex) => {
       if (g.country !== lastC) { if (lastC) html += `</div>`; html += `<div class="ch-country"><p class="ch-ch">${chFlag(g)} ${esc(g.country)}${(window.trlMarketNoticesFor?.(g.cc === "kr_index" ? "kr" : g.cc) || []).map(({href,text}) => ` <a class="ch-holiday" href="${esc(href)}">${esc(text)}</a>`).join("")}</p>`; lastC = g.country; }
