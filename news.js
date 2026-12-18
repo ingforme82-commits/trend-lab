@@ -2649,6 +2649,32 @@ SOFTWARE.
   function drawChan() {
     return window.trlViewport ? window.trlViewport.update(drawChanRaw) : drawChanRaw();
   }
+  function trendSessionStrip(groups) {
+    const now = Date.now(), lines = [];
+    const tw = new Map(worldQuotes().map(r => [r.sym,r]));
+    const add = (label, r, unit, status) => {
+      const age = now - r?.at;
+      const ok = r?.px > 0 && Number.isFinite(r.chg) && age >= 0 && age < 900000;
+      const value = ok ? unit + Number(r.px).toLocaleString("en-US",{maximumFractionDigits:4}) + " " + sg2(r.chg) + " " + hm(r.at) + (age >= 180000 ? " 지연" : "") : status;
+      lines.push("<span>" + esc(label) + " " + (ok ? value : esc(value)) + "</span>");
+    };
+    for (const g of groups) for (const i of g.items) {
+      if (!i.code?.endsWith(".TW") || CH_HIDE.has(i.code)) continue;
+      const r = tw.get(i.code);
+      const best = i.live && (!r || i.source_at > r.at) ? {...i,at:i.source_at,intraday:true} : r;
+      if (best?.intraday && taiwanIntradayCurrent(best.at,now)) add(i.name,best,"NT$","확인 중");
+    }
+    const session = usExtendedBoard?.us?.market_session;
+    if (session && !["REGULAR","CLOSED"].includes(session)) {
+      for (const sym of ["MU","NVDA","SOXL","KORU"]) {
+        const r = usExtendedBoard.rows?.find(x => x.sym === sym);
+        const active = r && ({day:"OVERNIGHT",overnight:"OVERNIGHT",pre:"PRE",post:"AFTER"})[r.sess] === session &&
+          r.session_volume !== 0 && r.base > 0 && usExtendedLive(r,0,now);
+        add(sym,active ? {...r,chg:(r.px/r.base-1)*100} : null,"$",session === "MAINTENANCE" ? "점검 중" : "체결 확인 중");
+      }
+    }
+    return lines.length ? '<div class="fine" style="display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0"><b>대만 (KST) · 미국 시간외 '+esc(usExtendedBoard?.us?.session_label || "")+'</b>'+lines.join("")+'</div>' : "";
+  }
   function drawChanRaw() {                                       // 11/17 운영자: 표 대신 채널 그래프를 항상 펼쳐서(1분마다 갱신)
     const box = q("#chan"), c = window.trlChan; if (!box) return;
     const asiaGroups = worldQuotes().filter((row) => {
@@ -2845,6 +2871,7 @@ SOFTWARE.
     if (lastC) html += `</div>`;
     const board = q("#chanBoard");
     board.innerHTML = html;
+    try { board.insertAdjacentHTML("afterbegin", trendSessionStrip(allGroups)); } catch (error) { console.warn("Session quotes", error); }
     if (board.addEventListener && !board.dataset?.tfBound) {        // 일봉|주봉 전환(카드·전체) — 한 번만 연결
       if (board.dataset) board.dataset.tfBound = "1";
       board.addEventListener("click", (e) => {
