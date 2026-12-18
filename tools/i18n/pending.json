@@ -14,27 +14,103 @@
 "PLUS 삼성전자선물 인버스{0}X 일봉·지지와 저항·{1}일선": {
 "ja": "PLUSサムスン電子プレゼントインバース{0}X一峰・支持と抵抗・{1}一線"
 },
+"S&P{0} +{1}% · 나스닥{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 AI 붐이 인플레이션을 자극하며 {10}월 연준 금리 인상 확률 {11}% 기록 · 김치터미널": {
+"ar": "S&P{0} +{1}% · ناسداك{2} +{3}% · SOXL ${4} (-{5}%) · كورو ${6} (-{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة ازدهار الذكاء الاصطناعي يحفز التضخم، واحتمال رفع سعر الفائدة الفيدرالي في {10} شهر مسجل {11}% · محطة كيمتشي",
+"de": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Eilmeldung KI-Boom stimuliert Inflation, Wahrscheinlichkeit einer Fed-Zinserhöhung in {10} Monat liegt bei {11}% · Kimchi Terminal",
+"en": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News AI boom stimulates inflation, probability of Fed interest rate hike in {10} month recorded {11}% · Kimchi Terminal",
+"fr": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles Le boom de l'IA stimule l'inflation, la probabilité d'une hausse des taux d'intérêt de la Fed dans {10} mois enregistrée {11}% · Kimchi Terminal",
+"id": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Ledakan AI merangsang inflasi, kemungkinan kenaikan suku bunga Fed dalam {10} bulan tercatat {11}% · Terminal Kimchi",
+"vi": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng Sự bùng nổ AI kích thích lạm phát, xác suất Fed tăng lãi suất trong {10} tháng được ghi nhận {11}% · Kimchi Terminal",
+"zh-hans": "S&P{0} +{1}% · 纳斯达克{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特 ${9} · 突发新闻 AI 热潮刺激通胀，{10}月美联储加息概率录得 {11}% · Kimchi Terminal",
+"zh-hant": "S&P{0} +{1}% · 納斯達克{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特 ${9} · 突發新聞 AI 熱潮刺激通脹，{10}月美聯儲加息機率錄得 {11}% · Kimchi Terminal"
+},
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"
 },
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
-},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"속보 이네이트바이오, 나스닥서 주가 미달 통지 수령…{0}일 유예기간 부여": {
-"ar": "الأخبار العاجلة يتلقى Inate Bio إشعارًا بضعف أداء سعر السهم في بورصة ناسداك... {0} تم منح فترة سماح من الأيام",
-"id": "Breaking News Inate Bio menerima pemberitahuan kinerja buruk harga saham di Nasdaq... {0} hari masa tenggang diberikan",
-"ja": "速報イナートバイオ、ナスダクソ株価未達通知受領… {0}日猶予期間付与",
-"vi": "Tin nóng Inate Bio nhận được thông báo về giá cổ phiếu kém hiệu quả trên Nasdaq... {0} ngày gia hạn được cấp"
+"상승 {0}/{1} · 넷스코프, 지스케일러, 크라우드 스트라이크 홀딩스": {
+"ar": "الارتفاع {0}/{1} · Netscope، ZScaler، CrowdStrike Holdings",
+"de": "Rise {0}/{1} · Netscope, ZScaler, CrowdStrike Holdings",
+"en": "Rise {0}/{1} · Netscope, ZScaler, CrowdStrike Holdings",
+"fr": "Montée {0}/{1} · Netscope, ZScaler, CrowdStrike Holdings",
+"id": "Bangkit {0}/{1} · Netscope, ZScaler, CrowdStrike Holdings",
+"vi": "Rise {0}/{1} · Netscope, ZScaler, CrowdStrike Holdings",
+"zh-hans": "崛起 {0}/{1} · Netscope、ZScaler、CrowdStrike Holdings",
+"zh-hant": "崛起 {0}/{1} · Netscope、ZScaler、CrowdStrike Holdings"
 },
-"코스피 종가 {0} (-{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (-{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} +{13}% · 속보 이네이트바이오, 나스닥서 주가 미달 통지 수령…{14}일 유예기간 부여 · 이데일리": {
-"ar": "سعر إغلاق KOSPI {0} (-{1}%) · العناصر محل الاهتمام مبلغ تداول NXT {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (-{7}% · {8} الاستعلام الزمني الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} +{11}% · NASDAQ{12} +{13}% · الأخبار العاجلة Inate Bio، تلقى إخطارًا بضعف أداء سعر السهم من Nasdaq... {14} يومًا تم منح فترة سماح · Edaily",
-"id": "Harga penutupan KOSPI {0} (-{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (-{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} +{11}% · NASDAQ{12} +{13}% · Berita terkini Inate Bio, Menerima pemberitahuan kinerja buruk harga saham dari Nasdaq... {14} hari masa tenggang diberikan · Edaily",
-"vi": "Giá đóng cửa KOSPI {0} (-{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (-{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} +{11}% · NASDAQ{12} +{13}% · Tin nóng Inate Bio, Đã nhận thông báo về giá cổ phiếu kém hiệu quả từ Nasdaq... {14} thời gian gia hạn được cấp · Edaily"
+"상승 {0}/{1} · 로얄 캐리비안 크루즈, 카니발, 힐튼 월드와이드 홀딩스": {
+"ar": "الارتفاع {0}/{1} · الرحلات البحرية الملكية الكاريبية، كرنفال، هيلتون العالمية القابضة",
+"de": "Aufstieg {0}/{1} · Royal Caribbean Cruises, Carnival, Hilton Worldwide Holdings",
+"en": "Rise {0}/{1} · Royal Caribbean Cruises, Carnival, Hilton Worldwide Holdings",
+"fr": "Hausse {0}/{1} · Royal Caribbean Cruises, Carnival, Hilton Worldwide Holdings",
+"id": "Bangkit {0}/{1} · Royal Caribbean Cruises, Karnaval, Hilton Worldwide Holdings",
+"vi": "Rise {0}/{1} · Royal Caribbean Cruises, Carnival, Hilton Worldwide Holdings",
+"zh-hans": "上升 {0}/{1} · 皇家加勒比游轮、嘉年华、希尔顿全球控股",
+"zh-hant": "上升 {0}/{1} · 皇家加勒比遊輪、嘉年華、希爾頓全球控股"
+},
+"상승 {0}/{1} · 매러선 페트롤리엄, 발레로 에너지, 필립스 {2}": {
+"ar": "الارتفاع {0}/{1} · ماراثون بتروليوم، فاليرو إنيرجي، فيليبس {2}",
+"de": "Aufstieg {0}/{1} · Marathon Petroleum, Valero Energy, Phillips {2}",
+"en": "Rise {0}/{1} · Marathon Petroleum, Valero Energy, Phillips {2}",
+"fr": "Hausse {0}/{1} · Marathon Petroleum, Valero Energy, Phillips {2}",
+"id": "Naik {0}/{1} · Marathon Petroleum, Valero Energy, Phillips {2}",
+"vi": "Rise {0}/{1} · Marathon Petroleum, Valero Energy, Phillips {2}",
+"zh-hans": "上涨 {0}/{1} · 马拉松石油公司、瓦莱罗能源公司、菲利普斯公司 {2}",
+"zh-hant": "上漲 {0}/{1} · 馬拉松石油公司、瓦萊羅能源公司、菲利普斯公司 {2}"
+},
+"상승 {0}/{1} · 스카이댄스, TKO 그룹 홀딩스, 라이브 네이션 엔터테인먼트": {
+"ar": "الارتفاع {0}/{1} · Skydance، TKO Group Holdings، Live Nation Entertainment",
+"de": "Rise {0}/{1} · Skydance, TKO Group Holdings, Live Nation Entertainment",
+"en": "Rise {0}/{1} · Skydance, TKO Group Holdings, Live Nation Entertainment",
+"fr": "Rise {0}/{1} · Skydance, TKO Group Holdings, Live Nation Entertainment",
+"id": "Bangkit {0}/{1} · Skydance, TKO Group Holdings, Live Nation Entertainment",
+"vi": "Rise {0}/{1} · Skydance, TKO Group Holdings, Live Nation Entertainment",
+"zh-hans": "崛起 {0}/{1} · Skydance、TKO 集团控股、Live Nation Entertainment",
+"zh-hant": "崛起 {0}/{1} · Skydance、TKO 集團控股、Live Nation Entertainment"
+},
+"상승 {0}/{1} · 옥타, 퀀티넘, F{2}": {
+"ar": "الصعود {0}/{1} · الثماني، الكم، F{2}",
+"de": "Aufstieg {0}/{1} · Okta, Quantin, F{2}",
+"en": "Ascension {0}/{1} · Octa, Quantinum, F{2}",
+"fr": "Ascension {0}/{1} · Octa, Quantinum, F{2}",
+"id": "Kenaikan {0}/{1} · Okta, Kuantinum, F{2}",
+"vi": "Thăng thiên {0}/{1} · Octa, Lượng tử, F{2}",
+"zh-hans": "扬升 {0}/{1} · 八角、量子、F{2}",
+"zh-hant": "揚升 {0}/{1} · 八角、量子、F{2}"
+},
+"속보 AI 붐이 인플레이션을 자극하며 {0}월 연준 금리 인상 확률 {1}% 기록": {
+"ar": "الأخبار العاجلة طفرة الذكاء الاصطناعي تحفز التضخم، {0} شهر احتمال رفع سعر الفائدة الفيدرالي {1}٪ مسجلة",
+"de": "Aktuelle Nachrichten KI-Boom stimuliert die Inflation, Wahrscheinlichkeit einer Zinserhöhung durch die Federal Reserve in {0} Monaten {1} % verzeichnet",
+"en": "Breaking News AI boom stimulates inflation, {0} month Federal Reserve interest rate hike probability {1}% recorded",
+"fr": "Dernières nouvelles Le boom de l’IA stimule l’inflation, {0} mois probabilité de hausse des taux d’intérêt de la Réserve fédérale {1}% enregistrée",
+"id": "Berita Terkini Ledakan AI merangsang inflasi, {0} bulan kemungkinan kenaikan suku bunga Federal Reserve {1}% tercatat",
+"vi": "Tin nóng Sự bùng nổ AI kích thích lạm phát, {0} tháng Xác suất tăng lãi suất của Cục Dự trữ Liên bang {1}% được ghi nhận",
+"zh-hans": "突发新闻人工智能热潮刺激通胀，{0}月美联储加息概率{1}%录得",
+"zh-hant": "突發新聞人工智慧熱潮刺激通脹，{0}月美聯儲加息機率{1}%錄得"
+},
+"일봉 전고점 아래 · 일봉 전고점 ${0} · 주봉 고점 저항 ${1}": {
+"ar": "أقل من أعلى نقطة يومية سابقة · أعلى نقطة يومية سابقة ${0} · أعلى نقطة مقاومة أسبوعية ${1}",
+"de": "Unterhalb des vorherigen Tageshöchstpunkts · Vorheriger Tageshöchstpunkt ${0} · Wöchentlicher Höchstpunktwiderstand ${1}",
+"en": "Below daily previous high point · Daily previous high point ${0} · Weekly high point resistance ${1}",
+"fr": "En dessous du point haut précédent du jour · Point haut précédent du jour ${0} · Résistance du point haut hebdomadaire ${1}",
+"id": "Di bawah titik tertinggi harian sebelumnya · Titik tertinggi harian sebelumnya ${0} · Resistensi titik tertinggi mingguan ${1}",
+"vi": "Dưới điểm cao hàng ngày trước đó · Điểm cao hàng ngày trước đó ${0} · Mức kháng cự điểm cao hàng tuần ${1}",
+"zh-hans": "低于日线前期高点 · 日线前期高点 ${0} · 周线高点阻力 ${1}",
+"zh-hant": "低於日線前期高點 · 日線前期高點 ${0} · 周線高點阻力 ${1}"
+},
+"팔로 알토 네트웍스": {
+"ar": "شبكات بالو ألتو",
+"de": "Palo Alto Networks",
+"en": "Palo Alto Networks",
+"fr": "Réseaux de Palo Alto",
+"id": "Jaringan Palo Alto",
+"vi": "Mạng Palo Alto",
+"zh-hans": "帕洛阿尔托网络",
+"zh-hant": "帕洛阿爾託網路"
 }
 }
