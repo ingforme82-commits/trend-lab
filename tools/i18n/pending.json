@@ -20,15 +20,8 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"{0} KST · {1}분 지연": {
-"de": "{0} KST · {1} Minuten Verzögerung",
-"en": "{0} KST · {1} minute delay",
-"fr": "{0} KST · {1} minute de retard",
-"id": "{0} KST · penundaan {1} menit",
-"ja": "{0} KST・{1}分遅延",
-"vi": "{0} KST · {1} phút trễ",
-"zh-hans": "{0} KST · {1} 分钟延迟",
-"zh-hant": "{0} KST · {1} 分鐘延遲"
+"관심 종목 NXT 거래대금 {0}조": {
+"ja": "関心種目NXT取引代金{0}組"
 },
 "미국 {0}월 PCE 물가와 주요 실물경제지표를 통해 연준의 내년 {1}월 추가 금리 인상 가능성 점검": {
 "ja": "米国{0}月PCE物価と主要実物経済指標を通じ、連盟の来年{1}月追加金利引き上げ可能性チェック"
@@ -36,22 +29,14 @@
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"코스피 {0} (-{1}%) · 코스닥 {2} (+{3}%) · 삼성전자 -{4}% · SK하이닉스 -{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 오버나이트(나스닥) ${10} (-{11}% · {12} 한국 시간 조회 · 마지막 체결 {13}) · KORU 오버나이트(나스닥) ${14} (-{15}% · {16} 한국 시간 조회 · 마지막 체결 {17}) · WTI ${18} (+{19}%) · 브렌트 ${20} (+{21}%) · 속보 🌙 주간거래 반도체 {22}배(SOXL) -{23}% ${24} — 정규장 종가 ${25} 대비 {26}% 넘게 하락 · 증권사 주간거 · 트렌드랩 자동 집계": {
-"ar": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} عرض بالتوقيت الكوري · آخر معاملة {13}) · KORU ليلة واحدة (NASDAQ) ${14} (-{15}% · {16} عرض بالتوقيت الكوري · آخر معاملة {17}) · خام غرب تكساس الوسيط ${18} (+{19}%) · برنت ${20} (+{21}%) · أخبار عاجلة 🌙 تداول أسبوعي لأشباه الموصلات {22} مرة (SOXL) -{23}% ${24} — انخفض بأكثر من {26}% مقارنة بإغلاق السوق العادي سعر ${25} · التداول الأسبوعي لشركة الأوراق المالية · العد الآلي لمختبر تريند لاب",
-"de": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} Koreanische Zeitansicht · Letzte Transaktion {13}) · KORU Overnight (NASDAQ) ${14} (-{15}% · {16} Koreanische Zeitansicht · Letzte Transaktion {17}) · WTI ${18} (+{19}%) · Brent ${20} (+{21}%) · Aktuelle Nachrichten 🌙 Wöchentlicher Handel Halbleiter {22} mal (SOXL) -{23}% ${24} – Rückgang um mehr als {26}% im Vergleich zum regulären Marktschlusskurs von ${25} · Wöchentlicher Wertpapierhandel · Automatische Zählung im Trend Lab",
-"en": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} Korean time view · Last transaction {13}) · KORU Overnight (NASDAQ) ${14} (-{15}% · {16} Korean time view · Last transaction {17}) · WTI ${18} (+{19}%) · Brent ${20} (+{21}%) · Breaking news 🌙 Weekly trading Semiconductor {22} times (SOXL) -{23}% ${24} — Down by more than {26}% compared to the regular market closing price of ${25} · Securities company weekly trading · Trend Lab automatic counting",
-"fr": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} Vue horaire coréenne · Dernière transaction {13}) · KORU Overnight (NASDAQ) {14} $ (-{15}% · {16} Vue horaire coréenne · Dernière transaction {17}) · WTI {18} $ (+{19}%) · Brent ${20} (+{21}%) · Dernières nouvelles 🌙 Négociation hebdomadaire des semi-conducteurs {22} fois (SOXL) -{23}% ${24} — En baisse de plus de {26} % par rapport au cours de clôture habituel du marché de {25} $ · Négociation hebdomadaire des sociétés de valeurs mobilières · Comptage automatique Trend Lab",
-"id": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Overnight (NASDAQ) ${10} (-{11}% · {12} tampilan waktu Korea · Transaksi terakhir {13}) · KORU Semalam (NASDAQ) ${14} (-{15}% · {16} tampilan waktu Korea · Transaksi terakhir {17}) · WTI ${18} (+{19}%) · Brent ${20} (+{21}%) · Berita terkini 🌙 Perdagangan mingguan Semikonduktor {22} kali (SOXL) -{23}% ${24} — Turun lebih dari {26}% dibandingkan dengan harga penutupan pasar reguler ${25} · Perdagangan mingguan perusahaan sekuritas · Penghitungan otomatis Trend Lab",
-"vi": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng cửa S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Qua đêm (NASDAQ) ${10} (-{11}% · {12} Xem giờ Hàn Quốc · Giao dịch cuối cùng {13}) · KORU qua đêm (NASDAQ) ${14} (-{15}% · {16} Lượt xem theo giờ Hàn Quốc · Giao dịch cuối cùng {17}) · WTI ${18} (+{19}%) · Brent ${20} (+{21}%) · Tin nóng 🌙 Giao dịch hàng tuần Semiconductor {22} lần (SOXL) -{23}% ${24} — Giảm hơn {26}% so với giá đóng cửa thị trường thông thường của ${25} · Công ty chứng khoán giao dịch hàng tuần · Tính toán tự động của Trend Lab",
-"zh-hans": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · 三星电子 -{4}% · SK Hynix -{5}% · 美国常规交易收盘价 S&P{6} +{7}% · 纳斯达克{8} +{9}% · SOXL 隔夜 (纳斯达克) ${10} (-{11}% · {12} 韩国时间视图 · 最后交易 {13}) · KORU Overnight (NASDAQ) ${14} (-{15}% · {16} 韩国时间观点 · 最后一笔交易 {17}) · WTI ${18} (+{19}%) · 布伦特原油 ${20} (+{21}%) · 突发新闻 🌙 每周交易半导体 {22} 次 (SOXL) -{23}% ${24} — 与常规市场相比下跌超过 {26}%收盘价${25}·证券公司每周交易·趋势实验室自动计数",
-"zh-hant": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · 三星電子 -{4}% · SK Hynix -{5}% · 美國常規交易收盤價 S&P{6} +{7}% · 納斯達克{8} +{9}% · SOXL 隔夜 (納斯達克) ${10} (-{11}% · {12} 韓國時間檢視 · 最後交易 {13}) · KORU Overnight (NASDAQ) ${14} (-{15}% · {16} 韓國時間觀點 · 最後一筆交易 {17}) · WTI ${18} (+{19}%) · 布倫特原油 ${20} (+{21}%) · 突發新聞 🌙 每週交易半導體 {22} 次 (SOXL) -{23}% ${24} — 與常規市場相比下跌超過 {26}%收盤價${25}·證券公司每週交易·趨勢實驗室自動計數"
-},
-"📐 장중 {0}일선 상향 관측 — 화홍반도체 A (상하이·위안) {1}위안가 {2}일선 {3}위안 위로 (어제 {4}위안는 {5}일선 아래) · 채널 상단선 {6}위안까지 +{7}%": {
-"ar": "📐 خلال اليوم {0} مراقبة تصاعدية للخط الأول — Huahong Semiconductor A (شنغهاي، يوان) {1} سعر اليوان {2} السطر الأول {3} يوان أعلى (أمس {4} كان اليوان أقل من {5} السطر الأول) · +{7}% إلى {6} يوان عند الخط العلوي للقناة",
-"de": "📐 Intraday {0} erste Linie Aufwärtsbeobachtung – Huahong Semiconductor A (Shanghai, Yuan) {1} Yuan-Preis {2} erste Linie {3} Yuan oben (gestern lag {4} Yuan unter {5} erste Linie) · +{7} % auf {6} Yuan an der oberen Linie des Kanals",
-"en": "📐 Intraday {0} first line upward observation — Huahong Semiconductor A (Shanghai, Yuan) {1} yuan price {2} first line {3} yuan above (yesterday {4} yuan was below {5} first line) · +{7}% to {6} yuan at the upper line of the channel",
-"fr": "📐 Intraday {0} observation ascendante de première ligne — Huahong Semiconductor A (Shanghai, Yuan) {1} prix du yuan {2} première ligne {3} yuans au-dessus (hier {4} yuans était en dessous de {5} première ligne) · +{7}% à {6} yuans à la ligne supérieure du canal",
-"id": "📐 Pengamatan ke atas baris pertama intraday {0} — Huahong Semiconductor A (Shanghai, Yuan) {1} harga yuan {2} baris pertama {3} yuan di atas (kemarin {4} yuan di bawah {5} baris pertama) · +{7}% hingga {6} yuan di garis atas saluran",
-"vi": "📐 Quan sát hướng lên trên của dòng đầu tiên trong ngày {0} — Huahong Semiconductor A (Thượng Hải, Yuan) {1} giá nhân dân tệ {2} dòng đầu tiên {3} nhân dân tệ ở trên (ngày hôm qua {4} nhân dân tệ ở dưới {5} dòng đầu tiên) · +{7}% đến {6} nhân dân tệ ở đường trên của kênh"
+"코스피 종가 {0} (-{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (-{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} +{13}%": {
+"ar": "سعر إغلاق KOSPI {0} (-{1}%) · العناصر محل الاهتمام مبلغ تداول NXT {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (-{7}% · {8} الاستعلام الزمني الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} +{11}% · Nasdaq{12} +{13}%",
+"de": "KOSPI-Schlusskurs {0} (-{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (-{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} +{11}% · Nasdaq{12} +{13}%",
+"en": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time query) · KORU free market ${6} (-{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} +{11}% · Nasdaq{12} +{13}%",
+"fr": "Cours de clôture du KOSPI {0} (-{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (-{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} +{11}% · Nasdaq{12} +{13}%",
+"id": "Harga penutupan KOSPI {0} (-{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (-{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} +{11}% · Nasdaq{12} +{13}%",
+"vi": "Giá đóng cửa KOSPI {0} (-{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (-{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} +{11}% · Nasdaq{12} +{13}%",
+"zh-hans": "KOSPI 收盘价 {0} (-{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (-{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} +{11}% · Nasdaq{12} +{13}%",
+"zh-hant": "KOSPI 收盤價 {0} (-{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (-{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} +{11}% · Nasdaq{12} +{13}%"
 }
 }

@@ -28830,6 +28830,78 @@ window.TRL_UI = {
 "vi": "Satrec tôi",
 "id": "Satrec I",
 "ar": "ساتريك آي"
+},
+"미국 역시 AI 인프라에 자본·전력·반도체·건설 인력 등 한정된 자원이 집중되면서 비AI 산업의 비용 부담이 높아지고 있을 가능성.": {
+"_mt": 1,
+"en": "In the United States, as limited resources such as capital, power, semiconductors, and construction personnel are concentrated on AI infrastructure, the cost burden on non-AI industries is likely to be increasing.",
+"ja": "米国もAIインフラに資本・電力・半導体・建設人材など限られた資源が集中し、非AI産業のコスト負担が高まっている可能性。",
+"zh-hans": "在美国，由于资金、电力、半导体、施工人员等有限资源集中在人工智能基础设施上，非人工智能行业的成本负担很可能会增加。",
+"zh-hant": "在美國，由於資金、電力、半導體、施工人員等有限資源集中在人工智慧基礎設施上，非人工智慧行業的成本負擔很可能會增加。",
+"fr": "Aux États-Unis, alors que des ressources limitées telles que le capital, l’énergie, les semi-conducteurs et le personnel de construction sont concentrées sur l’infrastructure de l’IA, le fardeau des coûts sur les industries non liées à l’IA est susceptible d’augmenter.",
+"de": "Da in den Vereinigten Staaten begrenzte Ressourcen wie Kapital, Strom, Halbleiter und Baupersonal auf die KI-Infrastruktur konzentriert werden, dürfte die Kostenbelastung für Nicht-KI-Branchen zunehmen.",
+"vi": "Tại Hoa Kỳ, do các nguồn lực hạn chế như vốn, điện, chất bán dẫn và nhân lực xây dựng tập trung vào cơ sở hạ tầng AI, gánh nặng chi phí đối với các ngành không phải AI có thể sẽ ngày càng tăng.",
+"id": "Di Amerika Serikat, karena terbatasnya sumber daya seperti modal, listrik, semikonduktor, dan personel konstruksi yang terkonsentrasi pada infrastruktur AI, beban biaya pada industri non-AI kemungkinan akan meningkat.",
+"ar": "وفي الولايات المتحدة، مع تركز الموارد المحدودة مثل رأس المال والطاقة وأشباه الموصلات وموظفي البناء على البنية التحتية للذكاء الاصطناعي، فمن المرجح أن يتزايد عبء التكلفة على الصناعات غير المرتبطة بالذكاء الاصطناعي."
+},
+"오늘도 여러분을 찾아온 마감 LIVE입니다!": {
+"_mt": 1,
+"en": "Deadline LIVE is here for you again today!",
+"ja": "今日も皆さんを訪ねてきた締め切りLIVEです！",
+"zh-hans": "今天，Deadline LIVE 再次为您带来！",
+"zh-hant": "今天，Deadline LIVE 再次為您帶來！",
+"fr": "Deadline LIVE est à nouveau là pour vous aujourd'hui !",
+"de": "Deadline LIVE ist heute wieder für Sie da!",
+"vi": "Hạn chót TRỰC TIẾP lại dành cho bạn ngay hôm nay!",
+"id": "Deadline LIVE hadir lagi untuk Anda hari ini!",
+"ar": "الموعد النهائي LIVE هنا من أجلك مرة أخرى اليوم!"
+},
+"TOPIX 베어 {0}X ({1})": {
+"_mt": 1,
+"en": "TOPIX bear {0}X ({1})",
+"ja": "TOPIXベア{0}X({1})",
+"zh-hans": "TOPIX熊{0}X({1})",
+"zh-hant": "TOPIX熊{0}X({1})",
+"fr": "TOPIX ours {0}X ({1})",
+"de": "TOPIX-Bär {0}X ({1})",
+"vi": "Gấu TOPIX {0}X ({1})",
+"id": "Beruang TOPIX {0}X ({1})",
+"ar": "توبيكس الدب {0}X ({1})"
+},
+"대만 (KST) · 미국 시간외 프리마켓": {
+"_mt": 1,
+"en": "Taiwan (KST) · USA after-hours flea market",
+"ja": "台湾（KST）・アメリカ時間外フリーマーケット",
+"zh-hans": "台湾（KST）·美国下班后跳蚤市场",
+"zh-hant": "臺灣（KST）·美國下班後跳蚤市場",
+"fr": "Taiwan (KST) · Marché aux puces américain en dehors des heures d'ouverture",
+"de": "Taiwan (KST) · Flohmarkt außerhalb der Geschäftszeiten in den USA",
+"vi": "Đài Loan (KST) · Chợ trời ngoài giờ ở Hoa Kỳ",
+"id": "Taiwan (KST) · Pasar loak di luar jam kerja AS",
+"ar": "تايوان (KST) · سوق السلع المستعملة في الولايات المتحدة الأمريكية بعد ساعات العمل"
+},
+"상승 지지선 {0}": {
+"_mt": 1,
+"en": "Rising support line {0}",
+"ja": "上昇支持線{0}",
+"zh-hans": "上升支撑线 {0}",
+"zh-hant": "上升支撐線 {0}",
+"fr": "Ligne de support montante {0}",
+"de": "Steigende Unterstützungslinie {0}",
+"vi": "Đường hỗ trợ tăng {0}",
+"id": "Garis support yang meningkat {0}",
+"ar": "خط الدعم الصاعد {0}"
+},
+"KRX만 집계한 금액은 넥스트레이드(NXT)를 포함한 통합 수치와 다를 수 있습니다.": {
+"_mt": 1,
+"en": "The amount calculated only for KRX may differ from the combined figure including Nexttrade (NXT).",
+"ja": "KRXのみを集計した金額は、ネクストレイド（NXT）を含む統合数値と異なる場合があります。",
+"zh-hans": "仅针对 KRX 计算的金额可能与包括 Nexttrade (NXT) 在内的合并金额有所不同。",
+"zh-hant": "僅針對 KRX 計算的金額可能與包括 Nexttrade (NXT) 在內的合併金額有所不同。",
+"fr": "Le montant calculé uniquement pour KRX peut différer du chiffre combiné incluant Nexttrade (NXT).",
+"de": "Der nur für KRX berechnete Betrag kann von der Gesamtzahl inklusive Nexttrade (NXT) abweichen.",
+"vi": "Số tiền chỉ được tính cho KRX có thể khác với con số tổng hợp bao gồm Nexttrade (NXT).",
+"id": "Jumlah yang dihitung hanya untuk KRX mungkin berbeda dari angka gabungan termasuk Nexttrade (NXT).",
+"ar": "قد يختلف المبلغ المحسوب لـ KRX فقط عن الرقم المجمع بما في ذلك Nexttrade (NXT)."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
