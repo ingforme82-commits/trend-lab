@@ -757,8 +757,11 @@ def _krx_close(code: str, now: datetime) -> float | None:
     day = now.strftime("%Y-%m-%d")
     lc = _load(LIVE)
     k = f"krx_close:{code}"
-    if (lc.get(k) or {}).get("day") == day:
-        return lc[k]["px"]
+    # 12/19 CTO: 12/18 삼성전자 177,800(실제 KRX 종가 178,100)·SK하이닉스 1,224,000(1,225,000) — 15:30 직후 받은 봉이
+    # 종가 단일가 체결 전 값이었는데 '하루 한 번' 캐시로 그날 내내 고정됐다. 15:40 이후 받은 값만 캐시한다.
+    hit = lc.get(k) or {}
+    if hit.get("day") == day and hit.get("hm", "0000") >= KRX_CLOSE_SETTLED:
+        return hit["px"]
     try:
         u = (f"https://api.stock.naver.com/chart/domestic/item/{code}/minute?startDateTime={now:%Y%m%d}1530"
              f"&endDateTime={now:%Y%m%d}1530")
@@ -769,9 +772,34 @@ def _krx_close(code: str, now: datetime) -> float | None:
         return None
     if not px:
         return None
-    lc[k] = {"day": day, "px": px}
-    _save(LIVE, lc)
+    hm = now.strftime("%H%M")
+    if hm >= KRX_CLOSE_SETTLED:
+        lc[k] = {"day": day, "px": px, "hm": hm}
+        _save(LIVE, lc)
     return px
+
+
+KRX_CLOSE_SETTLED = "1540"
+KR_CORRECTIONS = ROOT / "data" / "kr-daily-corrections.json"
+
+
+def kr_daily_corrections(code: str, rows: list[list], now: datetime) -> list[list]:
+    """확인된 KRX 정규장 종가로 그날 봉의 종가를 바로잡는다({YYYY-MM-DD: 종가} 또는 [시가, 고가, 저가, 종가]).
+    고가·저가는 종가를 품도록 넓힌다. 차트 창 안 날짜만, 없는 날은 붙이지 않는다."""
+    fix = (_load(KR_CORRECTIONS) or {}).get(code) or {}
+    if not rows or not fix:
+        return rows
+    out = []
+    for r in rows:
+        v = fix.get(_iso(r[0], now))
+        if v is None:
+            out.append(r)
+        elif isinstance(v, list) and len(v) == 4:
+            out.append([r[0], *map(float, v)])
+        else:
+            c = float(v)
+            out.append([r[0], r[1], max(r[2], c), min(r[3], c), c])
+    return out
 
 
 def nxt_window(now: datetime) -> bool:
@@ -1480,6 +1508,8 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
         if kc:
             d, o, h, l, _ = rows[-1][:5]
             rows[-1] = [d, o, max(h, kc), min(l, kc), kc]
+    if cc == "kr":
+        rows = kr_daily_corrections(code, rows, now)
     if cc == "tw":
         rows = twse_daily_corrections(code, rows, now)
         rows = twse_fill_gaps(code, rows, now)
