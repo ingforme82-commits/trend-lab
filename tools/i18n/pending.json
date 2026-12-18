@@ -20,37 +20,30 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
+"{0} KST · {1}분 지연": {
+"de": "{0} KST · {1} Minuten Verzögerung",
+"en": "{0} KST · {1} minute delay",
+"fr": "{0} KST · {1} minute de retard",
+"id": "{0} KST · penundaan {1} menit",
+"ja": "{0} KST・{1}分遅延",
+"vi": "{0} KST · {1} phút trễ",
+"zh-hans": "{0} KST · {1} 分钟延迟",
+"zh-hant": "{0} KST · {1} 分鐘延遲"
+},
+"미국 {0}월 PCE 물가와 주요 실물경제지표를 통해 연준의 내년 {1}월 추가 금리 인상 가능성 점검": {
+"ja": "米国{0}月PCE物価と主要実物経済指標を通じ、連盟の来年{1}月追加金利引き上げ可能性チェック"
+},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"삼성전자우 일봉·지지와 저항·{0}일선": {
-"ar": "شركة سامسونج للإلكترونيات، الدعم والمقاومة، {0} خط المواجهة",
-"de": "Samsung Electronics Co., Unterstützung und Widerstand, {0} Frontlinie",
-"en": "Samsung Electronics Co., support and resistance, {0} front line",
-"fr": "Samsung Electronics Co., support et résistance, {0} première ligne",
-"id": "Samsung Electronics Co., support dan resistance, {0} garis depan",
-"vi": "Công ty Điện tử Samsung, hỗ trợ và kháng cự, {0} tiền tuyến",
-"zh-hans": "三星电子有限公司，支撑和阻力，{0}前线",
-"zh-hant": "三星電子有限公司，支撐和阻力，{0}前線"
-},
-"코스피 {0} (+{1}%) · 코스닥 {2} (+{3}%) · 삼성전자 -{4}% · SK하이닉스 -{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 주간거래(증권사) ${10} (-{11}% · {12} 한국 시간 조회) · KORU 주간거래(증권사) ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 한은 파업 땐 어떤 일이…계좌이체·기준금리 결정 괜찮을까 · 이데일리": {
-"ar": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · تداول SOXL الأسبوعي (شركة وساطة مالية) ${10} (-{11}% · {12} الاستعلام بالتوقيت الكوري) · تداول KORU الأسبوعي (الأوراق المالية) الشركة) ${13} (-{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (+{17}%) · برنت ${18} (+{19}%) · الأخبار العاجلة ماذا يحدث عندما يضرب بنك كوريا... هل من المقبول اتخاذ قرار بشأن تحويل الحساب وسعر الفائدة الأساسي؟ · يوميا",
-"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} +{9}% · wöchentlicher SOXL-Handel (Maklerunternehmen) ${10} (-{11}% · {12} koreanische Zeitabfrage) · wöchentlicher KORU-Handel (Wertpapierunternehmen) ${13} (-{14}% · {15} Koreanische Zeitansicht) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Aktuelle Nachrichten Was passiert, wenn die Bank of Korea zuschlägt ... Ist es in Ordnung, über die Kontoübertragung und den Basiszinssatz zu entscheiden? · Täglich",
-"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL weekly trading (brokerage company) ${10} (-{11}% · {12} Korean time inquiry) · KORU weekly trading (securities company) ${13} (-{14}% · {15} Korean Time View) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News What happens when the Bank of Korea strikes… Is it okay to decide on account transfer and base interest rate? · Edaily",
-"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · Négociation hebdomadaire SOXL (société de courtage) {10} $ (-{11}% · {12} enquête horaire coréenne) · Négociation hebdomadaire KORU (société de valeurs mobilières) {13} $ (-{14}% · {15} Korean Time View) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Dernières nouvelles Que se passe-t-il lorsque la Banque de Corée frappe… Est-il acceptable de décider du transfert de compte et du taux d'intérêt de base ? · Tous les jours",
-"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · Perdagangan mingguan SOXL (perusahaan pialang) ${10} (-{11}% · {12} penyelidikan waktu Korea) · Perdagangan mingguan KORU (perusahaan sekuritas) ${13} (-{14}% · {15} Tampilan Waktu Korea) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Berita Terkini Apa yang terjadi ketika Bank of Korea mogok… Bolehkah memutuskan transfer rekening dan suku bunga dasar? · Setiap hari",
-"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} +{7}% · NASDAQ{8} +{9}% · Giao dịch hàng tuần SOXL (công ty môi giới) ${10} (-{11}% · {12} yêu cầu theo giờ Hàn Quốc) · Giao dịch hàng tuần KORU (công ty chứng khoán) ${13} (-{14}% · {15} Chế độ xem theo giờ Hàn Quốc) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng Điều gì xảy ra khi Ngân hàng Hàn Quốc đình công… Quyết định chuyển tài khoản và lãi suất cơ bản có được không? · Hàng ngày",
-"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星电子 -{4}% · SK Hynix -{5}% · 美国常规交易收盘 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 每周交易 (经纪公司) ${10} (-{11}% · {12} 韩国时间查询) · KORU 每周交易（证券公司） ${13} (-{14}% · {15} 韩国时间观点) · WTI ${16} (+{17}%) · 布伦特原油 ${18} (+{19}%) · 突发新闻 韩国央行罢工时会发生什么……可以决定账户转账和基本利率吗？ · 电子日报",
-"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星電子 -{4}% · SK Hynix -{5}% · 美國常規交易收盤 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 每週交易 (經紀公司) ${10} (-{11}% · {12} 韓國時間查詢) · KORU 每週交易（證券公司） ${13} (-{14}% · {15} 韓國時間觀點) · WTI ${16} (+{17}%) · 布倫特原油 ${18} (+{19}%) · 突發新聞 韓國央行罷工時會發生什麼……可以決定賬戶轉賬和基本利率嗎？ · 電子日報"
-},
-"📐 장중 {0}일선 상향 관측 — 화홍반도체 H (홍콩·HK$) HK${1}가 {2}일선 HK${3} 위로 (어제 HK${4}는 {5}일선 아래) · 채널 상단선 HK${6}까지 +{7}%": {
-"ar": "📐 المراقبة الصعودية خلال اليوم للخط {0} — Hwahong Semiconductor H (هونج كونج، HK$) HK${1} أعلى الخط {2}، HK${3} (أمس، HK${4} كان أسفل الخط {5}) · +{7}% إلى الخط العلوي للقناة، HK${6}",
-"de": "📐 Intraday-Aufwärtsbeobachtung der {0}-Linie – Hwahong Semiconductor H (Hongkong, HK$) HK${1} liegt über der {2}-Linie, HK${3} (gestern lag HK${4} unter der {5}-Linie) · +{7}% zur oberen Linie des Kanals, HK${6}",
-"en": "📐 Intraday upward observation of the {0} line — Hwahong Semiconductor H (Hong Kong, HK$) HK${1} is above the {2} line, HK${3} (yesterday, HK${4} was below the {5} line) · +{7}% to the upper line of the channel, HK${6}",
-"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — Hwahong Semiconductor H (Hong Kong, HK$) HK${1} est au-dessus de la ligne {2}, HK${3} (hier, HK${4} était en dessous de la ligne {5}) · +{7}% à la ligne supérieure du canal, HK${6}",
-"id": "📐 Pengamatan ke atas harian pada garis {0} — Hwahong Semiconductor H (Hong Kong, HK$) HK${1} berada di atas garis {2}, HK${3} (kemarin, HK${4} berada di bawah garis {5}) · +{7}% ke garis atas saluran, HK${6}",
-"vi": "📐 Quan sát hướng lên trong ngày của đường {0} — Hwahong Semiconductor H (Hong Kong, HK$) HK${1} nằm trên đường {2}, HK${3} (ngày hôm qua, HK${4} nằm dưới đường {5}) · +{7}% so với đường trên của kênh, HK${6}",
-"zh-hans": "📐日内向上观察{0}线——华虹半导体H（香港，港元）港元{1}在{2}线上方，港元{3}（昨天港元{4}在{5}线下方）·+{7}%至通道上方线，港元{6}",
-"zh-hant": "📐日內向上觀察{0}線——華虹半導體H（香港，港元）港元{1}在{2}線上方，港元{3}（昨天港元{4}在{5}線下方）·+{7}%至通道上方線，港元{6}"
+"코스피 {0} (+{1}%) · 코스닥 {2} (+{3}%) · 삼성전자 -{4}% · SK하이닉스 +{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 주간거래(증권사) 마지막 체결 ${10} (-{11}% · {12}) · KORU 주간거래(증권사) 마지막 체결 ${13} (-{14}% · {15}) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 🇰🇷 한국 반도체 섹터: 코미코 +{20}% {21}% 넘게 상승 (섹터 평균 -{22}%) · 섹터 시세 감시": {
+"ar": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix +{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · التداول الأسبوعي SOXL (شركة الأوراق المالية) الاستنتاج الأخير ${10} (-{11}% · {12}) · التداول الأسبوعي KORU (شركة الأوراق المالية) الاستنتاج الأخير ${13} (-{14}% · {15}) · خام غرب تكساس الوسيط ${16} (+{17}%) · برنت ${18} (+{19}%) · خبر عاجل 🇰🇷 قطاع أشباه الموصلات الكوري: كوميكو +{20}% يرتفع بأكثر من {21}% (متوسط القطاع -{22}%) · مراقبة أسعار القطاع",
+"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix +{5}% · Regelmäßiger Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Wochenhandel (Wertpapierunternehmen) letzter Abschluss ${10} (-{11}% · {12}) · KORU Wochenhandel (Wertpapierunternehmen) letzter Abschluss ${13} (-{14}% · {15}) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Aktuelle Nachrichten 🇰🇷 Koreanischer Halbleitersektor: Comico +{20}% steigt über {21}% (Branchendurchschnitt -{22}%) · Sektorpreisüberwachung",
+"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix +{5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL weekly trading (securities company) last conclusion ${10} (-{11}% · {12}) · KORU weekly trading (securities company) last conclusion ${13} (-{14}% · {15}) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News 🇰🇷 Korean semiconductor sector: Comico +{20}% rises over {21}% (sector average -{22}%) · Sector price monitoring",
+"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix +{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · Dernière conclusion de la négociation hebdomadaire SOXL (société de valeurs mobilières) {10} $ (-{11}% · {12}) · Dernière conclusion de la négociation hebdomadaire KORU (société de valeurs mobilières) {13} $ (-{14}% · {15}) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News 🇰🇷 Secteur coréen des semi-conducteurs : Comico +{20}% en hausse de plus de {21}% (moyenne du secteur -{22}%) · Surveillance des prix du secteur",
+"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix +{5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · Perdagangan mingguan SOXL (perusahaan sekuritas) kesimpulan terakhir ${10} (-{11}% · {12}) · Perdagangan mingguan KORU (perusahaan sekuritas) kesimpulan terakhir ${13} (-{14}% · {15}) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Berita Terkini Sektor semikonduktor Korea Selatan: Comico +{20}% naik melebihi {21}% (rata-rata sektor -{22}%) · Pemantauan harga sektor",
+"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix +{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng cửa S&P{6} +{7}% · NASDAQ{8} +{9}% · Kết luận cuối cùng về giao dịch hàng tuần của SOXL (công ty chứng khoán) ${10} (-{11}% · {12}) · Kết luận cuối cùng về giao dịch hàng tuần của KORU (công ty chứng khoán) ${13} (-{14}% · {15}) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng 🇰🇷 Ngành bán dẫn Hàn Quốc: Comico +{20}% tăng hơn {21}% (trung bình ngành -{22}%) · Giám sát giá ngành",
+"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星电子 -{4}% · SK Hynix +{5}% · 美国常规交易收盘 S&P{6} +{7}% · 纳斯达克{8} +{9}% · SOXL 每周交易 (证券公司) 最后结论 ${10} (-{11}% · {12}) · KORU 每周交易 (证券)公司）最后结论 ${13} (-{14}% · {15}) · WTI ${16} (+{17}%) · 布伦特原油 ${18} (+{19}%) · 突发新闻 🇰🇷 韩国半导体行业：Comico +{20}% 上涨超过 {21}%（行业平均 -{22}%） · 行业价格监控",
+"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星電子 -{4}% · SK Hynix +{5}% · 美國常規交易收盤 S&P{6} +{7}% · 納斯達克{8} +{9}% · SOXL 每週交易 (證券公司) 最後結論 ${10} (-{11}% · {12}) · KORU 每週交易 (證券)公司）最後結論 ${13} (-{14}% · {15}) · WTI ${16} (+{17}%) · 布倫特原油 ${18} (+{19}%) · 突發新聞 🇰🇷 韓國半導體行業：Comico +{20}% 上漲超過 {21}%（行業平均 -{22}%） · 行業價格監控"
 }
 }
