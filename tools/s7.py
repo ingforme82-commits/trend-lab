@@ -285,6 +285,8 @@ def build() -> dict:
                     continue
                 record = {"t": t, "day": dt["bizdate"], "ind": _n(dt.get("personalValue")),
                           "frgn": _n(dt.get("foreignValue")), "org": _n(dt.get("institutionalValue"))}
+                if index_code == "KOSDAQ" and dt.get("personalValue") in (None, ""):
+                    record["ind"] = None
                 if index_code == "KOSPI":
                     record.update({"arb": _n(pt.get("indexDifferenceReal")), "nonarb": _n(pt.get("indexBiDifferenceReal")),
                                    "prog": _n(pt.get("indexTotalReal")),
