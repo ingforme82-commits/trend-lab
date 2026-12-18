@@ -2781,7 +2781,7 @@ SOFTWARE.
     const remainingGroups = allGroups.map((g) => g.cc === "us"
       ? {...g, items: g.items.filter((it) => !nvidiaCodes.includes(it.code))} : g).filter((g) => g.items.length);
     const groups = [...nvidiaGroups, ...remainingGroups].sort((a, b) => cOrd(a.cc) - cOrd(b.cc));
-    const pairs = new Map([["^N225", "998405.T"], ["^VIX", "BTC-USD"], ["^HSI", "7500.HK"], ["7226.HK", "7552.HK"]]);
+    const pairs = new Map([["^N225", "998405.T"], ["1357.T", "1356.T"], ["^VIX", "BTC-USD"], ["^HSI", "7500.HK"], ["7226.HK", "7552.HK"]]);
     let pairEnd = null;
     groups.forEach((g, groupIndex) => {
       if (g.country !== lastC) { if (lastC) html += `</div>`; html += `<div class="ch-country"><p class="ch-ch">${chFlag(g)} ${esc(g.country)}${(window.trlMarketNoticesFor?.(g.cc === "kr_index" ? "kr" : g.cc) || []).map(({href,text}) => ` <a class="ch-holiday" href="${esc(href)}">${esc(text)}</a>`).join("")}</p>`; lastC = g.country; }
