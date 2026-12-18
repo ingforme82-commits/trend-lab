@@ -22173,6 +22173,28 @@ window.TRL_UI = {
 "id": "Lilin mingguan sesi reguler",
 "ar": "شموع أسبوعية للجلسة العادية"
 },
+"주봉 · 시간외 포함": {
+"en": "Weekly · incl. extended hours",
+"ja": "週足 · 時間外取引を含む",
+"zh-hans": "周线 · 含盘前盘后",
+"zh-hant": "週線 · 含盤前盤後",
+"fr": "Hebdo · avec hors séance",
+"de": "Woche · inkl. vor-/nachbörslich",
+"vi": "Nến tuần · gồm ngoài giờ",
+"id": "Mingguan · termasuk di luar jam",
+"ar": "أسبوعي · يشمل خارج الجلسة"
+},
+"주봉 · NXT 포함": {
+"en": "Weekly · incl. NXT",
+"ja": "週足 · NXT含む",
+"zh-hans": "周线 · 含NXT",
+"zh-hant": "週線 · 含NXT",
+"fr": "Hebdo · avec NXT",
+"de": "Woche · inkl. NXT",
+"vi": "Nến tuần · gồm NXT",
+"id": "Mingguan · termasuk NXT",
+"ar": "أسبوعي · يشمل NXT"
+},
 "이번 주 봉 진행 중": {
 "en": "this week's candle in progress",
 "ja": "今週の足は進行中",

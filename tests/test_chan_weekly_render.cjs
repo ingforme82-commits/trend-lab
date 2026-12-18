@@ -1,4 +1,4 @@
-// 📐 주봉 보기(12/13): 일봉|주봉 전환 · 정규장 주봉 · 5주선·20주선 · 이번 주 봉 덧그리기 · 연초 날짜
+// 📐 주봉 보기(12/13): 일봉|주봉 전환 · 주봉(12/18부터 일봉과 같은 봉 — 시간외·NXT 포함) · 5주선·20주선 · 이번 주 봉 덧그리기 · 연초 날짜
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
@@ -21,7 +21,7 @@ const NOW = Date.UTC(2026, 11, 9, 3);                       // 2026-12-09(수) 1
 const RealDate = Date;
 class FakeDate extends RealDate { constructor(...a) { super(...(a.length ? a : [NOW])); } static now() { return NOW; } }
 const context = {URLSearchParams, setInterval: () => 0, setTimeout: () => 0, location: {search: ""}, document: {cookie: ""}, q, CH_ST: {},
-  marketLocale: "ko-KR", Intl, Date: FakeDate, worldQuotes: () => [], usPremarketLive: () => true,
+  marketLocale: "ko-KR", Intl, Date: FakeDate, worldQuotes: () => [], usPremarketLive: () => true, asiaQuotes: [], jpOrder: [],
   kstDay: (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10),
   esc: (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;"), hm: () => "12:00",
   localStorage: {getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v)},
@@ -33,7 +33,7 @@ vm.runInContext(source.slice(start, end) + "\nglobalThis.render = drawChanRaw; g
 context.render();
 let html = elements.get("#chanBoard").innerHTML;
 assert.ok(html.includes('data-tf="w" data-code="005930"'), "카드 전환 버튼(전체 버튼은 12/14 7862834에서 삭제)");
-assert.ok(/aria-label="삼성전자 일봉·/.test(html) && !html.includes("정규장 주봉"), "기본은 일봉");   // 12/17 Codex 채널 형성 검증 뒤 합성 자료는 지지·저항 표시
+assert.ok(/aria-label="삼성전자 일봉·/.test(html) && !html.includes("주봉·5주선"), "기본은 일봉");   // 12/17 Codex 채널 형성 검증 뒤 합성 자료는 지지·저항 표시
 assert.equal(fetched, 0, "주봉을 고르기 전엔 받지 않음");
 
 context.tf.all = true;
@@ -49,7 +49,7 @@ context.wk.failed = false;
 context.wk.data = {basis: "정규장", items: {"005930": {rows: weeks, at: NOW}}}; context.wk.loading = false;
 context.render();
 html = elements.get("#chanBoard").innerHTML;
-assert.ok(html.includes("정규장 주봉·5주선·20주선"), "주봉 그래프");
+assert.ok(html.includes("주봉·5주선·20주선"), "주봉 그래프");
 assert.ok(html.includes("5주선") && html.includes("20주선") && html.includes("추세 판정은 일봉 기준"));
 assert.ok(!/NaN|Infinity|undefined/.test(html), "숫자 오류 없음");
 assert.equal((html.match(/class="ch-ma20"/g) || []).length, 1);
@@ -62,8 +62,8 @@ const w = context.wkRows({...item, px: 200});
 assert.deepEqual(w.rows.at(-1), ["2026-12-07", 171, 200, 169, 200]);
 assert.ok(w.cur && !w.wait);
 assert.ok(html.includes('fill="none"') && html.includes("이번 주 봉 진행 중"));
-// 시간외 값은 덧그리지 않음
-assert.equal(context.wkRows({...item, px: 300, session: "애프터마켓"}).rows.at(-1)[4], 173);
+// 12/18 운영자 "일봉 주봉 똑같이 시간외 포함": 시간외 현재가도 이번 주 봉에 덧그림
+assert.equal(context.wkRows({...item, px: 300, session: "애프터마켓"}).rows.at(-1)[4], 300);
 
 // 연초: 'MM/DD'가 12월이면 작년 주
 assert.equal(context.monday("12/31", RealDate.UTC(2027, 0, 3, 3)), "2026-12-28");
@@ -72,7 +72,7 @@ assert.equal(context.monday("01/04", RealDate.UTC(2027, 0, 4, 3)), "2027-01-04")
 // 카드 하나만 일봉으로
 context.tf.off.add("005930");
 context.render();
-assert.ok(!elements.get("#chanBoard").innerHTML.includes("정규장 주봉"));
+assert.ok(!elements.get("#chanBoard").innerHTML.includes("주봉·5주선"));
 console.log("주봉 보기: PASS");
 // 12/13 운영자: 현재가·5주선·20주선 가격 칸 = 선 색(클래스로 짝), 전고점·전저점은 칸 없이 회색 선
 {
@@ -115,16 +115,38 @@ console.log("주봉 보기: PASS");
   console.log("주봉·일봉 고저 대조: PASS");
 }
 
+// 12/18 운영자 "일봉 주봉 똑같이 시간외 포함하자": 미국 주봉 = 일봉 차트 봉(시간외 포함) + 카드 현재가, 금요일 애프터(뉴욕 20시)까지 진행 중
 for (const code of ["MU", "^GSPC", "^IXIC", "SOXL"]) {
   context.wk.data.items[code] = {rows: weeks};
   const feed = {code, day:"12/11", live:true, px:174, rows:[["12/11",170,178,168,174]],
     display:{rows:[["12/11",170,300,50,250]]}};
-  const get = (h, it = feed) => context.wkRows(it, RealDate.UTC(2026,11,11,h), "us");
-  assert.equal(JSON.stringify(get(20).rows.at(-1)), JSON.stringify(["2026-12-07",171,178,168,174]), code);
+  const get = (h, it = feed, d = 11) => context.wkRows(it, RealDate.UTC(2026,11,d,h), "us");
+  assert.equal(JSON.stringify(get(20).rows.at(-1)), JSON.stringify(["2026-12-07",171,300,50,174]), code + " 시간외 고저 포함");
   assert.equal(get(20).cur, true);
-  assert.equal(get(21).cur, false);
-  assert.equal(get(22, {...feed,session:"애프터마켓",px:260}).rows.at(-1)[4],173);
-  const monday = context.wkRows({...feed,day:"12/14",display:{rows:[["12/14",210,230,200,210]]}}, RealDate.UTC(2026,11,14,12),"us");
-  assert.equal(monday.rows.at(-1)[0],"2026-12-07");
+  assert.equal(get(21).cur, true, "금요일 16시 뒤 애프터마켓도 진행 중");
+  assert.equal(get(1, feed, 12).cur, false, "금요일 20시 뒤 마감");
+  assert.equal(get(22, {...feed,session:"애프터마켓",px:260}).rows.at(-1)[4], 260, "애프터 현재가 = 주봉 종가");
+  const monday = context.wkRows({...feed,day:"12/14",px:205,display:{rows:[["12/14",210,230,200,210]]}}, RealDate.UTC(2026,11,14,12),"us");
+  assert.equal(JSON.stringify(monday.rows.at(-1)), JSON.stringify(["2026-12-14",210,230,200,205]), "월요일 프리마켓부터 새 주 봉");
+}
+// 일봉 차트 봉(view)이 있는 주는 시·고·저·종을 일봉으로 다시 만든다 — KORU 12/18 프리마켓 모양
+{
+  context.wk.data.items.KORU = {rows: [["2026-11-30",8,9,6.9,7.6], ["2026-12-07",6.98,8.01,6.4,6.64], ["2026-12-14",6.9,7.07,5.56,7.03]]};
+  const view = {rows: [["12/03",8.1,8.4,7.9,8.2], ["12/04",7.5,7.6,6.64,6.93], ["12/07",7.36,8.37,7.1,8.0], ["12/11",6.5,6.9,6.22,6.74],
+    ["12/14",6.8,7.1,6.6,6.7], ["12/17",6.9,7.05,5.25,6.9], ["12/18",6.5,6.6,6.1,6.17]], px: 6.16, day: "12/18", live: true, ext: "us"};
+  const W = context.wkRows({code: "KORU", day: "12/17", px: 7.03, rows: []}, RealDate.UTC(2026,11,18,13,56), "us", view);
+  assert.equal(JSON.stringify(W.rows.find((r) => r[0] === "2026-11-30")), JSON.stringify(["2026-11-30",8,9,6.64,7.6]), "첫 주(일부 일봉)는 고저만 넓힘");
+  assert.equal(JSON.stringify(W.rows.find((r) => r[0] === "2026-12-07")), JSON.stringify(["2026-12-07",7.36,8.37,6.22,6.74]), "지난주 = 일봉으로");
+  assert.equal(JSON.stringify(W.rows.at(-1)), JSON.stringify(["2026-12-14",6.8,7.1,5.25,6.16]), "이번 주 종가 = 카드 현재가");
+  assert.equal(W.ext, "us");
+  // 주봉 자료가 1줄뿐이면 일봉으로 만든 주봉(530107)
+  context.wk.data.items["530107"] = {rows: [["2026-12-14",1780,1837,1718,1787]]};
+  const E = context.wkRows({code: "530107", day: "12/18", px: 1787, live: true, rows: [["12/07",1865,2060,1865,2015], ["12/11",2040,2095,1967,2060], ["12/14",1955,1968,1842,1882], ["12/18",1780,1837,1718,1787]]}, RealDate.UTC(2026,11,18,6), "kr");
+  assert.ok(E.synthetic && E.rows.length === 2 && E.rows.at(-1)[1] === 1955, "1줄 주봉 → 일봉으로");
+  // 월요일 휴장 주에 받은 주봉 시가·고가(휴장 전 종가)는 일봉으로 바로잡힘(1356.T 11/23 주)
+  context.wk.data.items["1356.T"] = {rows: [["2026-11-16",108.1,125,108.1,124.7], ["2026-11-23",124.7,124.7,114.9,115.2], ["2026-11-30",112.1,113.1,105.5,109.7]]};
+  const J = context.wkRows({code: "1356.T", day: "11/30", px: 0, rows: [["11/20",120.7,125,119.7,124.7], ["11/24",120.6,121.6,117.2,118.5], ["11/27",118.1,118.2,114.9,115.2], ["11/30",112.1,113.1,105.5,109.7]]}, RealDate.UTC(2026,11,1,6), "jp");
+  assert.equal(JSON.stringify(J.rows.find((r) => r[0] === "2026-11-23")), JSON.stringify(["2026-11-23",120.6,121.6,114.9,115.2]), "휴장 월요일 가짜 꼬리 제거");
+  console.log("주봉 = 일봉 봉(시간외·NXT 포함): PASS");
 }
 console.log("US weekly candles: PASS");

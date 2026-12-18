@@ -1553,63 +1553,50 @@ SOFTWARE.
     d = new Date(d - ((d.getUTCDay() + 6) % 7) * 86400e3);
     return chIso(d);
   }
-  function chWkRows(it, nowMs = Date.now(), market = "") {                   // → {rows, cur(이번 주 진행 중), wait(새 주 봉 준비 중)} | null
-    // 12/14 운영자: 주봉 자료가 없는 종목(아시아 지수 등)도 '준비 중·일봉' 대신 그 일봉으로 주봉을 만들어 보여 준다(synthetic)
+  // 12/18 운영자 "일봉 주봉 똑같이 시간외 포함하자": 주봉은 일봉 차트에 그린 봉과 같은 봉으로 만든다.
+  //   view = 일봉 차트가 실제로 그린 자료 {rows, px, day, live} — 미국은 프리·애프터·오버나이트 포함, 한국은 NXT 포함.
+  //   일봉이 있는 주는 그 주 일봉으로 시가·고가·저가·종가를 다시 만든다(첫 주는 일부만 있을 수 있어 고가·저가만 넓힘).
+  //   일봉이 없는 옛 주는 받은 주봉 그대로. 이번 주 봉의 종가는 카드 현재가(시간외 포함).
+  function chWkRows(it, nowMs = Date.now(), market = "", view = null) {   // → {rows, cur(이번 주 진행 중), wait(새 주 봉 준비 중), ext} | null
     const us = (market === "us" || ["^GSPC", "^IXIC", "^SOX"].includes(it.code)) && !it.code.endsWith("=F");
-    // 미국 현물은 정규장 원본만 사용한다. display에는 시간외 체결이 섞인다.
-    const daily = us ? (it.rows || []) : (it.display?.rows || it.rows || it.trend?.rows || []);
+    const daily = (view?.rows?.length ? view.rows : (it.display?.rows || it.rows || it.trend?.rows || [])).filter((d) => d[2] > 0 && d[3] > 0);
     const ny = us && new Intl.DateTimeFormat("en-CA", {timeZone:"America/New_York", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).formatToParts(nowMs);
     const local = us && Object.fromEntries(ny.map(p => [p.type, p.value]));
     const nyDate = us && new Date(Date.UTC(+local.year, +local.month - 1, +local.day));
     const nyWeek = us && chIso(new Date(+nyDate - ((nyDate.getUTCDay() + 6) % 7) * 86400e3));
+    const topixWeekly = it.code === "998405.T" && (chWkState.data?.items?.[it.code]?.rows?.length || 0) >= 2;
     let src = chWkState.data?.items?.[it.code]?.rows, synthetic = false;
-    if (!Array.isArray(src) || !src.length) {
-      if (!chWkState.data && !chWkState.failed) return null;        // 주봉 파일을 받는 중이면 기다린다
-      const wk = new Map();
-      for (const d of daily) {
-        const k = chMonday(d[0], nowMs);
-        if (!k || !(d[2] > 0 && d[3] > 0)) continue;
-        const r = wk.get(k);
-        wk.set(k, r ? [k, r[1], Math.max(r[2], d[2]), Math.min(r[3], d[3]), d[4]] : [k, d[1], d[2], d[3], d[4]]);
-      }
-      src = [...wk.values()].sort((a, b) => a[0].localeCompare(b[0]));
-      synthetic = true;
-      if (src.length < 2) return null;
+    if (!Array.isArray(src) || src.length < 2) {                 // 주봉 자료가 없거나 1줄뿐(530107 등)이면 일봉으로 만든다
+      if (!chWkState.data && !chWkState.failed) return null;      // 주봉 파일을 받는 중이면 기다린다
+      src = []; synthetic = true;
     }
-    const rows = src.map((r) => r.slice());
-    // 12/14 운영자 '주봉 저가는 일봉 저가보다 같거나 낮아야': 일봉 차트에 그린 봉(미국은 정규장·한국은 NXT 포함)이 있는 주는
-    //   주봉 고가·저가를 그 주 일봉 최고·최저까지 넓힌다(시가·종가는 주봉 그대로).
-    //   주봉 자료에 아직 없는 이번 주(미국 월요일 개장 전 등)는 그 주 일봉으로 봉을 만든다(시가 = 첫 일봉 시가, 종가 = 마지막 일봉 종가).
-    const byWk = new Map(rows.map((r) => [r[0], r]));
-    const topixWeekly = it.code === "998405.T" && !synthetic;
-    for (const d of topixWeekly ? [] : daily) {
-      const k = chMonday(d[0], nowMs);
-      if (!k || !(d[2] > 0 && d[3] > 0)) continue;
-      // Preserve completed US bars, including their original adjustment basis.
-      if (us && k < nyWeek && k <= src[src.length - 1][0]) continue;
-      let r = byWk.get(k);
-      if (!r && k > rows[rows.length - 1][0]) { r = [k, d[1], d[2], d[3], d[4]]; rows.push(r); byWk.set(k, r); continue; }
-      if (r) { r[2] = Math.max(r[2], d[2]); r[3] = Math.min(r[3], d[3]); if (k > src[src.length - 1][0]) r[4] = d[4]; }
+    const rows = src.map((r) => r.slice()), byWk = new Map(rows.map((r) => [r[0], r]));
+    const dwk = new Map();                                        // 일봉 → 주별 [시, 고, 저, 종]
+    for (const d of daily) {
+      const k = chMonday(d[0], nowMs); if (!k) continue;
+      const r = dwk.get(k);
+      dwk.set(k, r ? [k, r[1], Math.max(r[2], d[2]), Math.min(r[3], d[3]), d[4]] : [k, d[1], d[2], d[3], d[4]]);
     }
+    const first = [...dwk.keys()].sort()[0];
+    if (!topixWeekly) for (const [k, b] of dwk) {
+      const r = byWk.get(k);
+      if (!r) { rows.push(b.slice()); byWk.set(k, rows.at(-1)); continue; }
+      if (k === first && !synthetic) { r[2] = Math.max(r[2], b[2]); r[3] = Math.min(r[3], b[3]); continue; }
+      r.splice(1, 4, b[1], b[2], b[3], b[4]);
+    }
+    rows.sort((a, b) => a[0].localeCompare(b[0]));
+    if (rows.length < 2) return null;
     const last = rows[rows.length - 1];
-    if (it.code.endsWith(".TW")) {
-      const week = daily.filter((d) => chMonday(d[0], nowMs) === last[0]);
-      // When Monday is available, build the current Taiwan week from the daily chart.
-      if (week.length && week[0][0] === last[0].slice(5).replace("-", "/")) {
-        last.splice(1, 4, week[0][1], Math.max(...week.map((d) => d[2])),
-          Math.min(...week.map((d) => d[3])), week.at(-1)[4]);
-      }
-    }
-    const wk = chMonday(it.day, nowMs), todayWk = chMonday(new Date(nowMs + 9 * 3600e3).toISOString().slice(5, 10).replace("-", "/"), nowMs);
+    const px = view ? view.px : it.px, day = view ? view.day : it.day, live = view ? view.live : (it.live && !it.stale);
+    const wk = chMonday(day, nowMs), todayWk = chMonday(new Date(nowMs + 9 * 3600e3).toISOString().slice(5, 10).replace("-", "/"), nowMs);
     const kDow = new Date(nowMs + 9 * 3600e3).getUTCDay();
-    const regularPx = it.px > 0 && (!it.session || it.session === "정규장") && !it.stale;
-    const fresh = !us || (wk === nyWeek && it.day === local.month + "/" + local.day && it.live);
-    if (fresh && !topixWeekly && wk && wk === last[0] && regularPx) { last[2] = Math.max(last[2], it.px); last[3] = Math.min(last[3], it.px); last[4] = it.px; }
-    if (it.krView && it.live && !it.stale && it.px > 0 && wk === last[0] && daily.at(-1)?.[0] === it.day) {
-      last[2] = Math.max(last[2], it.px); last[3] = Math.min(last[3], it.px); last[4] = it.px;
+    // 이번 주 봉 종가 = 카드 현재가(정규장·시간외 구분 없이 지금 값). 카드 거래일이 이번 주 봉일 때만.
+    if (!topixWeekly && live && px > 0 && wk && wk === last[0]) {
+      last[2] = Math.max(last[2], px); last[3] = Math.min(last[3], px); last[4] = px;
     }
-    const cur = us ? last[0] === nyWeek && nyDate.getUTCDay() >= 1 && (nyDate.getUTCDay() < 5 || (nyDate.getUTCDay() === 5 && +local.hour < 16)) : last[0] === todayWk && kDow >= 1 && kDow <= 5;
-    return {rows, cur, wait: !!(wk && wk > rows[rows.length - 1][0]), synthetic};
+    // 미국은 금요일 애프터마켓(뉴욕 20시)까지 이번 주 봉 진행 중
+    const cur = us ? last[0] === nyWeek && nyDate.getUTCDay() >= 1 && (nyDate.getUTCDay() < 5 || (nyDate.getUTCDay() === 5 && +local.hour < 20)) : last[0] === todayWk && kDow >= 1 && kDow <= 5;
+    return {rows, cur, wait: !!(wk && wk > last[0]), synthetic, ext: view?.ext || ""};
   }
   function chWkChart(it, cc, w) {
     const all = w.rows, closes = all.map((r) => r[4]);
@@ -1653,9 +1640,9 @@ SOFTWARE.
     tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${t.label}</text></g>`);
     const at = chWkState.data?.items?.[it.code]?.at;
     const ma = (v, k, c) => v == null ? `<i class="${c}"></i><span>${k}</span> <span>자료 부족</span>` : `<i class="${c}"></i><span>${k}</span> <b class="${c}">${chFmt(cc, v)}</b> <span>${px >= v ? "위" : "아래"}</span>`;
-    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 정규장 주봉·5주선·20주선">${s}</svg>`
+    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 주봉·5주선·20주선">${s}</svg>`
       + `<p class="ch-leg ch-wk-leg"><i class="lwpx ${pxDir}"></i><span>현재가</span> <b class="lwpx ${pxDir}">${chFmt(cc, px)}</b>${ma(v5, "5주선", "lm5")}${ma(v20, "20주선", "lm20")}${WR ? ` <span>주봉 저항</span> <b class="lwres">${chFmt(cc, WR.v)}</b> <span>(+${((WR.v / px - 1) * 100).toFixed(1)}%)</span>` : ""}</p>`
-      + `<p class="ch-leg"><span>${w.synthetic ? "일봉으로 만든 주봉(최근 " + w.rows.length + "주)" : it.krView ? "주봉 · NXT 포함" : "정규장 주봉"}</span>${w.cur ? " · <span>이번 주 봉 진행 중</span>" : ""}${w.wait ? " · <span>이번 주 봉 준비 중</span>" : ""}${at ? ` · <span>${hm(at)} KST 받음</span>` : ""} · <span>추세 판정은 일봉 기준</span></p>`;
+      + `<p class="ch-leg"><span>${w.synthetic ? "일봉으로 만든 주봉(최근 " + w.rows.length + "주)" : w.ext === "us" ? "주봉 · 시간외 포함" : w.ext === "kr" ? "주봉 · NXT 포함" : "주봉"}</span>${w.cur ? " · <span>이번 주 봉 진행 중</span>" : ""}${w.wait ? " · <span>이번 주 봉 준비 중</span>" : ""}${at ? ` · <span>${hm(at)} KST 받음</span>` : ""} · <span>추세 판정은 일봉 기준</span></p>`;
   }
   // 카드의 그래프 칸: 주봉을 골랐으면 주봉(자료가 없으면 안내 + 일봉), 아니면 일봉 그대로
   // 2026-11-25 NXT 19:56 저가 및 통합 종가 (시세24, 일별 통합시세).
@@ -1673,13 +1660,19 @@ SOFTWARE.
       rows[rows.length-1] = [last[0],last[1],Math.max(last[2],quote.px),Math.min(last[3],quote.px),quote.px];
     return {...quote, rows, display: { ...reg.display, rows }, krView: true};
   }
-  function chTfBox(it, cc, daily, market) {
+  // 12/18: 주봉이 쓸 일봉 = 일봉 차트가 그린 봉 그대로 + 카드 현재가. ext = 시간외(us)·NXT(kr)가 들어갔는지(범례 문구용)
+  function chWkView(dsrc, it, regular, cc) {
+    const rows = dsrc?.rows || [];
+    const diff = rows !== regular.rows && rows.some((r) => { const g = (regular.rows || []).find((x) => x[0] === r[0]); return !g || g[1] !== r[1] || g[2] !== r[2] || g[3] !== r[3] || g[4] !== r[4]; });
+    return {rows, px: it.px, day: it.day, live: !!(it.live && !it.stale), ext: diff ? (cc === "us" ? "us" : cc === "kr" ? "kr" : "") : ""};
+  }
+  function chTfBox(it, cc, daily, market, view = null) {
     const wk = chIsWk(it.code);
     const tg = `<div class="ch-tf" role="group" aria-label="봉 단위"><button type="button" data-tf="d" data-code="${esc(it.code)}"${wk ? "" : ' class="on" aria-pressed="true"'}>일봉</button><button type="button" data-tf="w" data-code="${esc(it.code)}"${wk ? ' class="on" aria-pressed="true"' : ""}>주봉</button></div>`;
     const recent = it.krView ? it.rows.slice(-20).filter(r => r[3] > 0).sort((a,b)=>a[3]-b[3])[0] : null;
     const low = recent ? '<p class="ch-leg">최근 20거래일 저가 ' + chFmt(cc, recent[3]) + ' · ' + esc(recent[0]) + ' · NXT 포함</p>' : '';
     if (!wk) return tg + daily() + low;
-    const w = chWkRows(it, Date.now(), market);
+    const w = chWkRows(it, Date.now(), market, view);
     if (w && w.rows.length >= 2) return tg + chWkChart(it, cc, w) + low;
     if (!chWkState.data) chLoadWk();
     const busy = chWkState.loading || (!chWkState.data && !chWkState.failed);
@@ -2875,11 +2868,12 @@ SOFTWARE.
         // 12/7: 지수 pt 표기(units=kr_index)와 별개로 미국 카드는 미국 경로(정규장 종가 | 시간외·선물 실시간)를 타야 한다
         const krView = chKrView(regular, it);
         const cx = chCloseExt(regular, it, g.cc === "us" ? "us" : units) || {cells: "", notes: ""};
+        const dsrc = krView || chExtChart(it.sharedPremarket ? regular : it, regular, g.cc);   // 일봉 차트가 그리는 봉 — 주봉도 같은 봉으로(12/18)
         // 11/28 운영자 "전에 했던 방식": ① 종목명 + 상태 색 네모 ② 종가 두 칸 나란히 ③ 현재가·등락 따로 한 줄 크게
         html += `<article class="ch-card${chCardFrame(it, sgNow, chgDir, cdlDir)}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${kPct}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span>${candleTag}<small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : it.delayed ? " · 지연" : "") : ""}</small></div>
-          ${review.html || ""}${cx.notes}${chMicronBreakout(regular, currentExt(it), units)}${chTfBox(krView || regular, units, () => chChart(krView || chExtChart(it.sharedPremarket ? regular : it, regular, g.cc), units, horizontal, review), g.cc)}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
+          ${review.html || ""}${cx.notes}${chMicronBreakout(regular, currentExt(it), units)}${chTfBox(krView || regular, units, () => chChart(dsrc, units, horizontal, review), g.cc, chWkView(dsrc, it, regular, g.cc))}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
       });
       html += `</div></div>`;
       if (g === pairEnd) { html += `</div>`; pairEnd = null; }
