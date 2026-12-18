@@ -4,7 +4,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const source = fs.readFileSync(path.join(__dirname, "..", "news.js"), "utf8");
-const start = source.indexOf("const CH_FLAG"), end = source.indexOf("function drawS7()", start);
+const start = source.indexOf("const marketFlag"), end = source.indexOf("function drawS7()", start);
 const elements = new Map();
 const q = (id) => { if (!elements.has(id)) elements.set(id, {dataset: {}}); return elements.get(id); };
 const rows = Array.from({length: 25}, (_, i) => ["11/" + String(i + 1).padStart(2, "0"), 100, 102, 99, 101]);
@@ -33,7 +33,7 @@ vm.runInContext(source.slice(start, end) + "\nglobalThis.render = drawChanRaw; g
 context.render();
 let html = elements.get("#chanBoard").innerHTML;
 assert.ok(html.includes('data-tf="w" data-code="005930"'), "카드 전환 버튼(전체 버튼은 12/14 7862834에서 삭제)");
-assert.ok(html.includes("일봉·하락 채널") && !html.includes("정규장 주봉"), "기본은 일봉");
+assert.ok(/aria-label="삼성전자 일봉·/.test(html) && !html.includes("정규장 주봉"), "기본은 일봉");   // 12/17 Codex 채널 형성 검증 뒤 합성 자료는 지지·저항 표시
 assert.equal(fetched, 0, "주봉을 고르기 전엔 받지 않음");
 
 context.tf.all = true;
@@ -87,7 +87,7 @@ console.log("주봉 보기: PASS");
 {
   item.px = 100.2; item.up_now = 101.8; item.lo_now = 99.2; context.tf.all = false; context.tf.on.clear(); context.tf.off.clear(); context.render();
   const h = elements.get("#chanBoard").innerHTML;
-  assert.ok(h.includes("일봉·하락 채널"), "일봉 그래프");
+  assert.ok(/aria-label="삼성전자 일봉·/.test(h), "일봉 그래프");
   assert.ok(h.includes("ch-tag t-w5") && h.includes("ch-tag t-res"), "5일선·추세 저항선 칸");
   for (const k of ["t-wpx", "t-hs", "t-ext", "t-old", "t-px\""]) assert.ok(!h.includes(`ch-tag ${k}`), k);
   assert.ok(!h.includes('class="ch-wpx'), "일봉 현재가 선 없음");
