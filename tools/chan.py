@@ -1567,15 +1567,55 @@ def wk_res(rows: list, px: float, k: int = 2) -> dict | None:
     return best
 
 
-def attach_wk_res(groups: list, path: Path | None = None) -> None:
-    """일봉 카드에 주봉 저항(wk_res)을 붙인다 — 사이트는 주봉 자료를 따로 받지 않고도 일봉 화면에 그린다."""
+def ext_weeks(w: list, daily: list, now: datetime | None = None) -> list:
+    """12/18 운영자 "일봉 주봉 똑같이 시간외 포함": 받은 주봉(정규장)을 일봉 차트 봉(미국 시간외·한국 NXT 포함)으로 다시 만든다.
+    사이트 news.js chWkRows 와 같은 규칙 — 일봉이 있는 주는 시·고·저·종을 그 주 일봉으로, 첫 주(일부만 있음)는 고저만 넓힘,
+    일봉이 없는 옛 주는 받은 주봉 그대로, 주봉에 없는 새 주는 일봉으로 만든다."""
+    from chan_weekly import md_date, monday
+    now = now or datetime.now(KST)
+    rows = [list(r) for r in w]
+    by = {r[0]: r for r in rows}
+    dw: dict = {}
+    for d in daily or []:
+        try:
+            if not (float(d[2]) > 0 and float(d[3]) > 0):
+                continue
+            dt = md_date(d[0], now)
+        except (TypeError, ValueError, IndexError):
+            continue
+        if not dt:
+            continue
+        k = monday(dt).isoformat()
+        r = dw.get(k)
+        dw[k] = [k, r[1], max(r[2], d[2]), min(r[3], d[3]), d[4]] if r else [k, d[1], d[2], d[3], d[4]]
+    first = min(dw) if dw else None
+    for k, b in dw.items():
+        r = by.get(k)
+        if r is None:
+            rows.append(list(b))
+        elif k == first and rows:
+            r[2], r[3] = max(r[2], b[2]), min(r[3], b[3])
+        else:
+            r[1:5] = b[1:5]
+    rows.sort(key=lambda r: r[0])
+    return rows
+
+
+def attach_wk_res(groups: list, path: Path | None = None, now: datetime | None = None) -> None:
+    """일봉 카드에 주봉 저항(wk_res)을 붙인다 — 사이트는 주봉 자료를 따로 받지 않고도 일봉 화면에 그린다.
+    12/18: 주봉은 일봉 차트 봉(시간외·NXT 포함)으로 다시 만든 것, 기준 가격은 카드 현재가(시간외 포함)."""
     p = path or Path(__file__).resolve().parents[1] / "data" / "weekly.json"
     items = (_load(p).get("items") or {})
     for g in groups:
         for it in g["items"]:
+            view = it.get("ext_chart") or it.get("display") or {}
+            daily = view.get("rows") or it.get("rows") or []
+            px = view.get("px") or it.get("px")
             w = (items.get(it["code"]) or {}).get("rows") or []
-            if len(w) > 3 and it.get("px"):
-                r = wk_res(w, float(it["px"]))
+            if it["code"] != "998405.T":
+                w = ext_weeks(w, daily, now)
+            if len(w) > 3 and px:
+                r = wk_res(w, float(px))
                 if r:
                     it["wk_res"] = r
 
