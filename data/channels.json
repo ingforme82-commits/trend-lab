@@ -1707,6 +1707,18 @@
     {
       "cc": "jp",
       "country": "일본",
+      "sector": "TOPIX 지수 인버스 2X",
+      "inverse": true,
+      "items": [
+        [
+          "1356.T",
+          "TOPIX 베어 2X (1356)"
+        ]
+      ]
+    },
+    {
+      "cc": "jp",
+      "country": "일본",
       "sector": "메모리",
       "items": [
         [
