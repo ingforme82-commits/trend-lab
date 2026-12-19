@@ -29292,6 +29292,54 @@ window.TRL_UI = {
 "vi": "Hassett, Chủ tịch NEC Nhà Trắng, cho biết tỷ lệ lạm phát giá tiêu dùng trong {0} tháng qua là {1}% và ông sẽ sớm đệ trình báo cáo lên Trump liên quan đến Giám đốc Fed Cook.",
 "id": "Hassett, ketua NEC Gedung Putih, mengatakan bahwa tingkat inflasi harga konsumen dalam {0} bulan terakhir adalah {1}% dan dia akan segera menyampaikan laporan kepada Trump mengenai Direktur Fed Cook.",
 "ar": "قال هاسيت، رئيس لجنة الانتخابات الوطنية بالبيت الأبيض، إن معدل تضخم أسعار المستهلك في الأشهر {0} الماضية كان {1}% وأنه سيقدم قريبًا تقريرًا إلى ترامب بخصوص مدير بنك الاحتياطي الفيدرالي كوك."
+},
+"나쁜양파는 {0} Astra 출시 첫 {1}일 성적이 Gemini {2} Neon에 근접한 {3}위 속도이고 Opus {4}가 {5}위라는 비교를 소개함": {
+"_mt": 1,
+"en": "Bad Onion introduced a comparison in which {0} Astra's performance on the first {1} day of release was {3}, close to Gemini {2} Neon, and Opus {4} was {5}.",
+"ja": "悪玉ねぎは{0} Astra発売初の{1}日成績がGemini{2} Neonに近い{3}位の速度で、Opus{4}が{5}位という比較を紹介する",
+"zh-hans": "Bad Onion 介绍了一个比较，其中 {0} Astra 在发布的第 {1} 天的表现是 {3}，接近 Gemini {2} Neon，而 Opus {4} 是 {5}。",
+"zh-hant": "Bad Onion 介紹了一個比較，其中 {0} Astra 在釋出的第 {1} 天的表現是 {3}，接近 Gemini {2} Neon，而 Opus {4} 是 {5}。",
+"fr": "Bad Onion a introduit une comparaison dans laquelle {0} la performance d'Astra le premier {1} jour de sortie était de {3}, proche de Gemini {2} Neon, et Opus {4} était de {5}.",
+"de": "Bad Onion führte einen Vergleich ein, bei dem {0} Astras Leistung am ersten {1} Tag der Veröffentlichung bei {3} lag, nahe an Gemini {2} Neon und Opus {4} bei {5}.",
+"vi": "Bad Onion đưa ra một so sánh trong đó hiệu suất của {0} Astra trong ngày đầu tiên {1} phát hành là {3}, gần với Gemini {2} Neon và Opus {4} là {5}.",
+"id": "Bad Onion memperkenalkan perbandingan dimana performa {0} Astra pada {1} hari pertama rilis adalah {3}, mendekati Gemini {2} Neon, dan Opus {4} adalah {5}.",
+"ar": "قدم Bad Onion مقارنة حيث كان أداء {0} Astra في اليوم الأول {1} من الإصدار هو {3}، بالقرب من Gemini {2} Neon، و Opus {4} كان {5}."
+},
+"카이에 드 마켓": {
+"_mt": 1,
+"en": "caye de market",
+"ja": "カイエドマーケット",
+"zh-hans": "马基特岛",
+"zh-hant": "馬基特島",
+"fr": "caye de marché",
+"de": "Caye de Market",
+"vi": "chợ caye de",
+"id": "pasar caye de",
+"ar": "كاي دي السوق"
+},
+"카이에 드 마켓은 세 곳 가운데 앤트로픽만 분기마다 점유율을 늘리고 있다고 봄": {
+"_mt": 1,
+"en": "Caied de Market believes that among the three, only Antropic is increasing its market share every quarter.",
+"ja": "カイエドマーケットは3つの場所のうち、アントロピック湾の四半期ごとにシェアを増やしていると春",
+"zh-hans": "Caied de Market认为，在这三者中，只有Antropic的市场份额每个季度都在增加。",
+"zh-hant": "Caied de Market認為，在這三者中，只有Antropic的市場份額每個季度都在增加。",
+"fr": "Caied de Market estime que parmi les trois, seul Antropic augmente sa part de marché chaque trimestre.",
+"de": "Caied de Market geht davon aus, dass von den dreien nur Antropic seinen Marktanteil vierteljährlich steigert.",
+"vi": "Caied de Market tin rằng trong số ba công ty, chỉ có Antropic là đang tăng thị phần mỗi quý.",
+"id": "Caied de Market yakin di antara ketiganya, hanya Antropic yang meningkatkan pangsa pasarnya setiap kuartal.",
+"ar": "يعتقد Caied de Market أنه من بين الشركات الثلاثة، فإن شركة Antropic هي الوحيدة التي تزيد حصتها في السوق كل ثلاثة أشهر."
+},
+"카이에 드 마켓은 이 매입이 실적 발표 전 거래 제한(침묵) 기간 중에 이뤄졌다는 점에 주목함": {
+"_mt": 1,
+"en": "Caied de Marquette notes that this purchase was made during a trading silence period prior to the earnings release.",
+"ja": "カイエドマーケットは、この買い付けが実績発表前の取引制限（沈黙）期間中に行われたことに注目",
+"zh-hans": "Caied de Marquette 指出，此次收购是在财报发布前的交易静默期内进行的。",
+"zh-hant": "Caied de Marquette 指出，此次收購是在財報釋出前的交易靜默期內進行的。",
+"fr": "Caied de Marquette précise que cet achat a été réalisé pendant une période de silence commercial précédant la publication des résultats.",
+"de": "Caied de Marquette weist darauf hin, dass dieser Kauf während einer Handelsstilleperiode vor der Veröffentlichung der Ergebnisse getätigt wurde.",
+"vi": "Caied de Marquette lưu ý rằng giao dịch mua này được thực hiện trong khoảng thời gian im lặng giao dịch trước khi công bố thu nhập.",
+"id": "Caied de Marquette mencatat bahwa pembelian ini dilakukan selama periode tenang perdagangan sebelum rilis pendapatan.",
+"ar": "يشير Caied de Marquette إلى أن عملية الشراء هذه تمت خلال فترة صمت التداول قبل إصدار الأرباح."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
