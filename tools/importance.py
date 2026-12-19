@@ -20,6 +20,7 @@ MOVE = re.compile(r"(니케이|닛케이|코스피|코스닥|나스닥|S&P|다�
                   r".{0,25}\d+(?:\.\d+)?\s?%")
 DEAL = re.compile(r"합의|타결|협정|종전|휴전|중재|동결\s?자금|80억|deal|agreement|ceasefire|truce|accord|unfreez", re.I)
 IRAN = re.compile(r"이란|호르무즈|테헤란|Iran|Hormuz|Tehran", re.I)
+CHAT = re.compile(r"\.{2,}|ㅋㅋ|ㅠㅠ|ㅜㅜ|다행이다|망했|망해서|나만\s?그런|미쳤다|대박|헐\b")   # 12/19: 감상·잡담 말투
 KIND_BONUS = {"시황 분석": 25, "증권사 시황": 12, "섹터 시세": 8, "관전 포인트": 10}   # 시황 분석 = 운영자가 골라 둔 분석 채널(카이에 드 마켓·나쁜양파·가치투자클럽)
 
 
@@ -33,12 +34,15 @@ def score(it: dict) -> int:
     s += 30 if DEAL.search(t) and IRAN.search(t) else 0       # 이란 합의·종전 속보는 메인 뉴스로(운영자 11/9 지시)
     s += {"official": 15, "multi": 12}.get(it.get("verify", ""), 0)
     s += 8 if (it.get("xc") or {}).get("st") == "ok" else 0
-    s += min(10, 3 * max(0, (it.get("nsrc") or 1) - 1))
+    s += min(25, 12 * max(0, (it.get("nsrc") or 1) - 1))     # 12/19 운영자 "여러 곳에서 나온 뉴스들 위주로" — 2곳 +12·3곳↑ +24
     s += 15 if EXPLAIN.search(t) else 0
     s += 10 if MOVE.search(t) else 0
     s += KIND_BONUS.get(it.get("kind", ""), 0)
     s -= 10 if (it.get("tags") or []) == ["기타"] else 0
     s -= 5 if len(it.get("text", "")) < 20 else 0
+    if it.get("kind") == "텔레그램" and (it.get("nsrc") or 1) < 2 and not (KEY.search(t) or MOVE.search(t) or EXPLAIN.search(t) or it.get("pivot") or it.get("hot")):
+        s -= 15                            # 12/19 운영자: 한 채널 잡담·감상("다 같이 망해서") — 시장 수치·발언·이유 없는 글은 하로
+    s -= 10 if CHAT.search(t) else 0
     if it.get("verify") in ("single", "unconfirmed"):
         s = min(s, 54)                     # 메인 뉴스(55↑)는 공식·복수 출처만(운영자 11/14) — 한 곳·미확인은 속보 목록에만
     return max(0, min(100, s))

@@ -8,9 +8,9 @@ def test_merge_states():
     fh = {"date": "2026-11-26"}
     assert e.merge(fh, {"dates": ["2026-11-26"], "est": False}, "2026-11-18")["check"] == "확정"
     m = e.merge(fh, {"dates": ["2026-12-01"], "est": False}, "2026-11-18")
-    assert m["date"] == "2026-12-01" and m["check"].startswith("출처 다름")
+    assert m["date"] == "2026-12-01" and m["check"].startswith("날짜 엇갈림") and "회사 확정 2026-12-01" in m["check"]   # 12/19: 문구 변경 반영
     assert e.merge(fh, {"dates": ["2026-12-03"], "est": True}, "2026-11-18")["check"].startswith("추정")
-    assert e.merge(fh, None, "2026-11-18")["check"] == "1곳(Finnhub)"
+    assert e.merge(fh, None, "2026-11-18")["check"] == "확인 1곳"   # 12/19: 화면에 공급사 이름을 쓰지 않는 규칙(AGENTS 9번) 반영
 
 
 def test_merge_stale_yahoo():

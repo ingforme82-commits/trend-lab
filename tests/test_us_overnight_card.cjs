@@ -6,7 +6,7 @@ const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const news = fs.readFileSync(path.join(__dirname, "..", "news.js"), "utf8");
 const cut = (a, b) => { const i = news.indexOf(a), j = news.indexOf(b, i); assert.ok(i >= 0 && j > i, a); return news.slice(i, j); };
-const ctx = { Date, Math, Number, String, JSON };
+const ctx = { window: {},  Date, Math, Number, String, JSON };
 vm.createContext(ctx);
 vm.runInContext(`
   const esc = (s) => String(s ?? "");
@@ -15,6 +15,7 @@ vm.runInContext(`
   const kstDay = (ms) => { const d = kst(ms); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const chFmt = (cc, v) => "$" + (+v).toFixed(2);
   ${cut("  const US_SESS", "  const ago = ")}
+  ${cut("  const CH_POINTS", "\n")}
   ${cut("  function chCloseExt(regular, it, cc) {", "\n  }\n") + "\n  }"}
   globalThis.chCloseExt = chCloseExt;`, ctx);
 
@@ -26,7 +27,8 @@ const out = ctx.chCloseExt(regular, { base: 98, base_day: "12/04" }, "us");
 assert.match(out.cells, /오버나이트\(나스닥\)/);
 assert.match(out.cells, /\$103\.00/);
 assert.match(out.cells, /\+3\.00%/);
-assert.match(out.cells, /정규장 종가 대비 · 세션 거래량 1,200주 · 표시만/);
+assert.match(out.cells, /종가 \$100\.00 대비 · \d\d:\d\d KST/);   // 12/19: 화면 문구 바뀜(시각 표시·거래량 줄 뺌, AGENTS 9번)
+assert.match(out.cells, /마지막 체결/);
 assert.doesNotMatch(out.cells, /애프터마켓 마지막 체결/);
 // 오버나이트가 없으면 예전처럼 애프터마켓 칸
 const out2 = ctx.chCloseExt({ ...regular, overnight: undefined }, { base: 98 }, "us");

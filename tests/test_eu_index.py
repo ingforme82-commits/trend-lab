@@ -30,7 +30,7 @@ class EuIndex(unittest.TestCase):
 
     def test_screen_points(self):
         js = (ROOT / "news.js").read_text(encoding="utf-8")
-        self.assertIn('eu: "🇪🇺"', js)
+        self.assertIn('eu: marketFlag("유럽연합"', js)   # 12/19: 국기 이모지 → SVG 국기로 바뀐 것 반영
         self.assertIn('CH_POINTS.has(regular.code)', js)
         self.assertIn('"cn", "eu", "vix"', js)
 

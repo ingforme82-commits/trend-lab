@@ -213,8 +213,10 @@
       s += `<text x="${Math.min(sx + 4, W - pad.r - 70)}" y="${pad.t + 12}" class="cm-lbl">속보 ${hm(st.sel)}</text>`;
       const n = st.news.find((x) => x.ts === st.sel);
       const a1 = chgOf(base, last), a2 = chgOf(base, mx), a3 = chgOf(base, mn);
-      info = `<b>${piv.has(st.sel) ? "🔴 " : ""}${hm(st.sel)}</b> ${n ? esc(n.text) : ""}${n ? ` <small>${esc(n.src || "")}</small>` : ""}<br>이후 <b class="${cls(a1)}">${chgTxt(a1)}</b> · 최고 <b class="${cls(a2)}">${chgTxt(a2)}</b> · 최저 <b class="${cls(a3)}">${chgTxt(a3)}</b>`;
       const mv = myMoves.find((m) => (m.news || []).includes(st.sel)) || myMoves.find((m) => st.sel >= m.start - 15 * 60000 && st.sel <= m.end);
+      // 12/19 운영자: 변곡점과 상관없는 뉴스엔 '이후·최고·최저' 숫자를 붙이지 않는다(+0.02% 같은 값은 뜻이 없음)
+      info = `<b>${piv.has(st.sel) ? "🔴 " : ""}${hm(st.sel)}</b> ${n ? esc(n.text) : ""}${n ? ` <small>${esc(n.src || "")}</small>` : ""}`
+        + (mv || piv.has(st.sel) ? `<br>이후 <b class="${cls(a1)}">${chgTxt(a1)}</b> · 최고 <b class="${cls(a2)}">${chgTxt(a2)}</b> · 최저 <b class="${cls(a3)}">${chgTxt(a3)}</b>` : "");
       if (mv) {
         info += `<br><span class="cm-mv">변곡점 ${hm(mv.start)}–${hm(mv.end)} ${mv.kind === "cumulative" ? "누적 " : ""}${esc(mv.name)} ${mv.move > 0 ? "+" : ""}${mv.move}${mv.unit === "bp" ? "bp" : "%"}</span>`;
         const nt = (window.trlNotes || []).find((x) => x.assets.includes(mv.asset) && Date.parse(x.from) <= mv.end + 300000 && Date.parse(x.to) >= mv.start - 300000);

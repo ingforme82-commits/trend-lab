@@ -3929,6 +3929,17 @@ window.TRL_UI = {
 "id": "{0}:{1} KST transaksi terakhir · Pasar libur",
 "ar": "{0}:{1} KST آخر صفقة · السوق مغلق"
 },
+"중요": {
+"en": "Important",
+"ja": "重要",
+"zh-hans": "重要",
+"zh-hant": "重要",
+"fr": "Important",
+"de": "Wichtig",
+"vi": "Quan trọng",
+"id": "Penting",
+"ar": "مهم"
+},
 "{0} 기준": {
 "en": "As of {0}",
 "ja": "{0} 時点",

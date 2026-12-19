@@ -4,7 +4,7 @@ const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const root = path.resolve(__dirname, "..");
 const source = fs.readFileSync(path.join(root, "news.js"), "utf8");
-const start = source.indexOf("const CH_FLAG");
+const start = source.indexOf("const marketFlag") >= 0 ? source.indexOf("const marketFlag") : source.indexOf("const CH_FLAG");   // 12/19: SVG 국기 함수가 CH_FLAG 앞에 생김
 const end = source.indexOf("function drawS7()", start);
 assert.ok(start >= 0 && end > start);
 const elements = new Map();
@@ -17,12 +17,13 @@ const item = (code, name) => ({code, name, px: 101.75, chg: 1.5, rows, day: "11/
   upper_verified: true, lower_verified: true, channel_valid: true, touch_tolerance_pct: .75, touch_min_spacing: 3, touch_lookback_bars: 25,
   instrument_type: "index", source: "합성 지수 출처", daily_source: "합성 일봉", source_at: 1000,
   quality_note: "장 종료·마지막 제공 지수"});
-const context = {URLSearchParams, setInterval:()=>0, setTimeout:()=>0, location:{search:""}, document:{cookie:""}, q, CH_ST: {}, marketLocale: "ko-KR", Intl, worldQuotes: () => [], usPremarketLive: () => true, kstDay: (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10), esc: (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;"),
+const context = {URLSearchParams, setInterval:()=>0, setTimeout:()=>0, location:{search:""}, document:{cookie:""}, q, CH_ST: {}, marketLocale: "ko-KR", Intl, worldQuotes: () => [], asiaQuotes: [], asiaRt: [], fetch: () => Promise.resolve({ok: false}), opticalPremarketSymbols: new Set(), usExtendedBoard: {us: {market_session: "AFTER"}, rows: []}, usExtendedLive: () => true, usVol: () => "", opticalPremarketQuote: () => null, usPremarketLive: () => true, kstDay: (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10), esc: (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;"),
   hm: () => "15:30", window: {trlChan: {at: 1000, rule: "합성 검사", groups: [
     {cc: "kr_index", country: "한국", sector: "코스피·코스닥 지수", items: [item("KOSPI", "코스피"), {...item("KOSDAQ", "코스닥"), hi: [2, 8, 16], lo: [0, 6, 14], upper_touch_count: 3, lower_touch_count: 3, lower_verified: true, channel_valid: true, state: "채널 안"}]}
   ]}}};
 vm.createContext(context);
-vm.runInContext(source.slice(start, end) + "\nglobalThis.fmt = chFmt; globalThis.render = drawChan;", context);
+const usHelpers = source.slice(source.indexOf("  const US_SESS"), source.indexOf("  const usClock"));   // 12/19: 카드가 미국 세션 이름 도우미(usSess)를 씀 — 시각 판정 함수는 아래 context 의 시험값 그대로
+vm.runInContext(usHelpers + source.slice(start, end) + "\nglobalThis.fmt = chFmt; globalThis.render = drawChan;", context);
 assert.equal(context.fmt("kr_index", 4968.48), "4,968.48 pt");
 assert.equal(context.fmt("kr", 195000), "₩195,000");
 assert.equal(context.fmt("us", 159.16), "US$159.16");
@@ -55,7 +56,7 @@ const regular = {...item("NVDA", "엔비디아"), instrument_type: "stock", px: 
 regular.rows = rows.map(r => r.slice());
 regular.rows[regular.rows.length - 1] = ["11/17",150,151,149,150];
 regular.display = {...item("NVDA", "엔비디아"), instrument_type: "stock", px: 175, ma5: 155,
-  reference_only: true, signal_eligible: false, source_at: 1000, checked_at: 2000,
+  reference_only: true, signal_eligible: false, source_at: Date.now() - 60000, checked_at: Date.now(), regular_close: 150,   // 12/19: 지금 세션(애프터) 체결·종가 일치일 때만 실시간 표시
   source: "확장세션 공급자", scope: "미국 확장세션", session: "애프터마켓",
   quality_note: "진행 중", time_kind: "5분봉 시작", history_note: "과거 정규장 · 오늘 확장세션",
   state: "돌파 시도(세션 참고)", live: true};
@@ -66,7 +67,7 @@ assert.ok(extended.includes("$175.00"));
 // 12/1 dev-20261201-1300: 시간외 값은 오른쪽 칸(cx-ext) — 세션 이름·가격·정규장 종가 대비 등락
 const extCell = extended.slice(extended.indexOf('class="cx cx-ext"'), extended.indexOf("</div>", extended.indexOf('class="cx cx-ext"')));
 assert.ok(extCell.includes('<span class="cx-l">애프터마켓</span>'));
-assert.ok(extCell.includes('<span class="cx-pct up">+16.67%</span>') && extCell.includes("정규장 종가 대비"));
+assert.ok(extCell.includes('<span class="cx-pct up">+16.67%</span>') && extCell.includes("종가 US$150.00 대비"));
 assert.ok(!extended.includes("과거 정규장") && !extended.includes("참고값") && !extended.includes("시간외 값으로"));
 assert.ok(!extended.includes("NaN") && !extended.includes("Infinity"));
 assert.equal(regular.px, 150);
@@ -76,14 +77,15 @@ console.log("확장세션 표시 가격·원천시각·정규장 판정 분리: 
 regular.code = "MU"; regular.name = "마이크론"; regular.px = 712.42; regular.day = "11/17";
 regular.rows[regular.rows.length - 1] = ["11/17",726.22,726.75,666.88,712.42];
 regular.display = {...regular.display, code:"MU",name:"마이크론", day:"11/18", px:726.48,
-  session:"프리마켓", chg:-2.59, base:745.8, rows:regular.rows.concat([["11/18",734.04,741.64,720.65,726.48]])};
+  session:"프리마켓", chg:-2.59, base:745.8, regular_close:712.42, rows:regular.rows.concat([["11/18",734.04,741.64,720.65,726.48]])};
+context.usExtendedBoard = {us: {market_session: "PRE"}, rows: []};   // 12/19: 지금 세션(프리)과 같은 세션 체결만 실시간
 function renderMU() {
   context.render();
   return elements.get("#chanBoard").innerHTML;
 }
 let text = renderMU();
 assert.ok(text.includes('<span class="cx-pct up">+1.97%</span>'));
-assert.ok(text.includes('<span class="cx-l">프리마켓') && text.includes("정규장 종가 대비"));
+assert.ok(text.includes('<span class="cx-l">프리마켓') && text.includes("종가 US$712.42 대비"));
 assert.ok(!text.includes("-2.59%"));
 assert.ok(!elements.has("#chanNow"));
 regular.display.px = 705.2958;

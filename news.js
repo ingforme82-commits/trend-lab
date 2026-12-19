@@ -211,7 +211,7 @@
     ? item.orig : item.text;
   let news = [], moves = [], series = {}, notes = [], candles = {}, candles1 = {}, sel = null, tag = "전체", shown = 10;
   // 속보 필터: 중요도·시간·검증·정렬(분류는 tag 칩)
-  const flt = { imp: "all", hrs: 0, ver: "all", sort: "new" };
+  const flt = { imp: "key", hrs: 0, ver: "all", sort: "new" };   // 12/19 운영자: 기본은 중요한 뉴스(중 이상·여러 곳 보도)만
   // 시황 구분·검색(2026-11-21 UX): 분류는 태그·출처 종류·문장 속 단어로만 나눈다(새 중요도 계산 없음)
   let view = "all", query = "";
   let tgsum = null, world = [], spot = [], trend = [], sectors = [], brief = null, kwFilter = null, momentum = null, watch = null, lev = null, flows = null, flowOpen = null;   // kwFilter: {label, rx}
@@ -3142,11 +3142,13 @@ SOFTWARE.
   const baseImpScore = (n) => n.imp != null ? n.imp : (n.pivot ? 8 : 0) + (n.hot ? 4 : 0) + (n.verify === "multi" ? 2 : 0) + (n.verify === "official" ? 3 : 0) + (n.nsrc || 1);
   const impScore = (n) => baseImpScore(n) + (featuredAnalysis(n) ? 24 : 0);
   const isMajor = (n) => featuredAnalysis(n) || (n.imp != null ? n.imp >= 60 : (n.pivot || n.hot || n.verify === "multi" || n.verify === "official" || n.kind === "섹터 시세"));
+  // 12/19 운영자 "중요하지 않는 뉴스들은 거르고 … 여러 곳에서 나온 뉴스들 위주로": 중(35↑)·여러 곳 보도·공식·변곡점 관련만
+  const isKey = (n) => isMajor(n) || n.pivot || (n.nsrc || 1) >= 2 || ["multi", "official"].includes(n.verify) || (n.imp != null ? n.imp >= 35 : true);
   const mktScore = (n) => { const w = windows(reactKey(n).k, n.ts); if (!w) return -1; const d = w.slice().reverse().find((x) => x.v != null); return d ? Math.abs(d.v) : -1; };
   function drawFilters() {
     const box = q("#newsFilt"); if (!box || box.dataset.ready) return;
     const sel = (k, label, opts) => `<label>${label}<select data-f="${k}">${opts.map(([v, t]) => `<option value="${v}"${String(flt[k]) === String(v) ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
-    box.innerHTML = sel("imp", "중요도", [["all", "전체"], ["major", "주요만"]])
+    box.innerHTML = sel("imp", "중요도", [["key", "중요"], ["major", "주요만"], ["all", "전체"]])
       + sel("hrs", "시간", [[0, "전체"], [1, "1시간"], [3, "3시간"], [12, "12시간"]])
       + sel("ver", "검증", [["all", "전체"], ["ok", "공식·복수 출처만"], ["noun", "미확인 제외"], ["un", "미확인만"]])
       + sel("sort", "정렬", [["new", "최신순"], ["imp", "중요도순"], ["mkt", "시장 반응순"]]);
@@ -3195,7 +3197,7 @@ SOFTWARE.
     const byTag = (n) => tag === "전체" || (tag === PIV ? n.pivot : tag === STRAT ? isStrat(n) : n.tags.includes(tag));
     const byKw = (n) => !kwFilter || kwFilter.rx.test(n.text + " " + (n.orig || "") + " " + (n.sub || ""));
     const now = Date.now();
-    const byF = (n) => (flt.imp === "all" || isMajor(n)) && (!flt.hrs || isRecent(n.ts, now, flt.hrs))
+    const byF = (n) => (flt.imp === "all" || (flt.imp === "key" ? isKey(n) : isMajor(n))) && (!flt.hrs || isRecent(n.ts, now, flt.hrs))
       && (flt.ver === "all" || (flt.ver === "ok" ? ["multi", "official"].includes(n.verify) : flt.ver === "noun" ? n.verify !== "unconfirmed" : n.verify === "unconfirmed"));
     const base = news.filter((n) => byKw(n) && byF(n) && bySearch(n));
     drawViews(base.filter(byTag));
@@ -3227,7 +3229,7 @@ SOFTWARE.
     }
   }
 
-  const open = (coin, ts) => window.trlChart && window.trlChart.open({ coin, sel: ts, news });
+  const open = (coin, ts) => window.trlChart && window.trlChart.open({ coin, sel: ts, news: news.filter((n) => isKey(n) || n.ts === ts) });   // 차트 점도 중요한 뉴스만
   const full = !!q("#newsList");
   if (full) {
     q("#newsChips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; tag = b.dataset.t; shown = 10; drawList(); });
@@ -3279,7 +3281,7 @@ SOFTWARE.
     shown = Math.max(shown, 40, at + 5);
     drawCharts(); drawList();
     if (!find()) {
-      kwFilter = null; query = ""; view = "all"; Object.assign(flt, { imp: "all", hrs: 0, ver: "all", sort: "new" });
+      kwFilter = null; query = ""; view = "all"; Object.assign(flt, { imp: "key", hrs: 0, ver: "all", sort: "new" });
       const si = q("#newsSearch"); if (si) si.value = "";
       q("#newsFilt")?.querySelectorAll("select[data-f]").forEach((x) => { x.value = String(flt[x.dataset.f]); });
       drawTrend(); drawList();
@@ -3327,7 +3329,7 @@ SOFTWARE.
     if (tg) { const n = tg.dataset.secToggle; openSector = openSector === n ? null : n; drawSectors(); return; }
     const st = e.target.closest("[data-sec-tag]"); if (st && q("#news")) { kwFilter = null; tag = st.dataset.secTag; shown = 30; drawTrend(); drawList(); goNews(); return; }
     const sk = e.target.closest("[data-spot-kw]"); if (sk && q("#news")) { setKw(sk.dataset.spotName, sk.dataset.spotKw); return; }
-    const sc = e.target.closest("[data-spot-chart]"); if (sc && window.trlChart) window.trlChart.open({ coin: sc.dataset.spotChart, name: sc.dataset.spotName, sel: null, news });
+    const sc = e.target.closest("[data-spot-chart]"); if (sc && window.trlChart) window.trlChart.open({ coin: sc.dataset.spotChart, name: sc.dataset.spotName, sel: null, news: news.filter(isKey) });
   });
   (async () => { await Promise.all([loadNews(), loadNotes(), loadSessionQuotes(), loadHeadline()]); redraw(); })();
   if (full) {
