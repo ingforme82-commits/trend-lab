@@ -3051,6 +3051,23 @@ SOFTWARE.
 
   /* ── 최근 24시간 뉴스에 많이 나온 종목 ── */
   /* ── 📡 텔레그램 통합 정리 — 리서치·시황 방 글을 주제별로 묶음(1분마다, tools/tg_digest.py) ── */
+  /* ── 🧠 분석 채널 요약(AI 요약) — data/ai_digest.json(tools/ai_digest.py · 12/19 운영자) ── */
+  let aiDigest = null;
+  async function loadAiDigest() {
+    try { const r = await fetch(`data/ai_digest.json?t=${Math.floor(Date.now() / 300000)}`); if (r.ok) { aiDigest = await r.json(); drawAiDigest(); } } catch { /* 없음 */ }
+  }
+  function drawAiDigest() {
+    const box = q("#aiDigest"); if (!box) return;
+    const d = aiDigest, at = d && Date.parse(d.at);
+    if (!d || !(d.topics || []).length || !Number.isFinite(at) || Date.now() - at > 36 * 3600e3) { box.hidden = true; return; }
+    const open = box.querySelector("details") ? (box.querySelector("details").open ? " open" : "") : " open";
+    box.innerHTML = `<details${open}><summary class="tg-head">🧠 분석 채널 요약 <small>${esc(md2(at))} ${esc(hm(at))} KST · 최근 ${esc(String(d.hours))}시간 · 채널 ${esc(String(d.n_ch))}곳 · AI 요약</small></summary>`
+      + `<div class="tg-grid">` + d.topics.map((tp) => `<div class="tg-card"><p class="tg-name">${esc(tp.name)}<span>${esc((tp.srcs || []).join(" · "))}</span></p><ul>`
+        + (tp.bullets || []).map((b) => `<li><span class="tg-t">${esc(b)}</span></li>`).join("") + `</ul></div>`).join("")
+      + `</div><p class="fine">채널 글을 요약한 것으로 채널의 해석은 출처를 붙였습니다. 투자 권유가 아닙니다.</p></details>`;
+    box.hidden = false;
+  }
+  loadAiDigest(); setInterval(loadAiDigest, 300000);
   function drawTgSum() {
     const box = q("#tgSum"); if (!box) return;
     const t = tgsum; if (!t || !(t.topics || []).length) { box.hidden = true; return; }

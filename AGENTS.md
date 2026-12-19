@@ -84,6 +84,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $o push -Message "무엇을 
 - 속보·텔레그램·브리핑 기사 문장은 매분 바뀌므로 번역표에 넣지 않고 화면 자동번역에 맡긴다.
 - `tools/i18n/gen_ui.py` 로 다시 생성하지 않는다(de·vi·id·ar·자동 보강분이 지워진다).
 
+## 🧠 분석 채널 요약 (2026-12-19 운영자 "텔레그램 분석 채널 글 요약해서 올리자")
+- 자동 화면은 사실·수치만이라는 원칙의 **운영자 승인 예외**: `data/ai_digest.json` → 사이트 `#aiDigest`「🧠 분석 채널 요약 · AI 요약」.
+- 만드는 법 두 가지: ① Claude 예약 작업(하루 3번)이 `tools/ai_digest.py collect`로 재료를 보고 요약 작성 ② 오라클 `scripts/oracle_ai_digest_install.sh install`(키 `ANTHROPIC_API_KEY`, 모델 claude-haiku-5-5, 08:05·15:45·22:05 KST, 슬랙에도).
+- 어느 쪽이든 `tools/ai_digest.py check` 통과해야 올린다: 채널 해석은 「○○는 ~로 봄」으로 출처를 붙이고, 매수·매도 권유·목표가·링크 금지, 원문 길게 옮기지 않기. 36시간 지난 요약은 화면에서 숨김.
+
 ## 반드시 지킬 것
 0. **블로그 분석 글·시황 리포트는 사이트에서 뺐습니다(2026-10-28 운영자 결정).** `publish.py`는 꺼져 있고, posts/·report.js·블로그 CTA 도구(make_cta·make_intro·txt2html)는 지웠습니다. 다시 넣지 않습니다.
 1. **답변·문구는 한국어.** 사이트 문구는 쉬운 말로 씁니다.

@@ -3940,6 +3940,39 @@ window.TRL_UI = {
 "id": "Penting",
 "ar": "مهم"
 },
+"🧠 분석 채널 요약": {
+"en": "🧠 Analyst channel digest",
+"ja": "🧠 分析チャンネル要約",
+"zh-hans": "🧠 分析频道摘要",
+"zh-hant": "🧠 分析頻道摘要",
+"fr": "🧠 Synthèse des canaux d'analyse",
+"de": "🧠 Zusammenfassung der Analysekanäle",
+"vi": "🧠 Tóm tắt kênh phân tích",
+"id": "🧠 Ringkasan kanal analisis",
+"ar": "🧠 ملخص قنوات التحليل"
+},
+"{0}/{1} {2}:{3} KST · 최근 {4}시간 · 채널 {5}곳 · AI 요약": {
+"en": "{0}/{1} {2}:{3} KST · last {4}h · {5} channels · AI summary",
+"ja": "{0}/{1} {2}:{3} KST · 直近{4}時間 · {5}チャンネル · AI要約",
+"zh-hans": "{0}/{1} {2}:{3} KST · 最近{4}小时 · {5}个频道 · AI摘要",
+"zh-hant": "{0}/{1} {2}:{3} KST · 最近{4}小時 · {5}個頻道 · AI摘要",
+"fr": "{0}/{1} {2}:{3} KST · {4} dernières h · {5} canaux · résumé IA",
+"de": "{0}/{1} {2}:{3} KST · letzte {4} Std. · {5} Kanäle · KI-Zusammenfassung",
+"vi": "{0}/{1} {2}:{3} KST · {4} giờ qua · {5} kênh · tóm tắt AI",
+"id": "{0}/{1} {2}:{3} KST · {4} jam terakhir · {5} kanal · ringkasan AI",
+"ar": "{0}/{1} {2}:{3} KST · آخر {4} ساعة · {5} قنوات · ملخص بالذكاء الاصطناعي"
+},
+"채널 글을 요약한 것으로 채널의 해석은 출처를 붙였습니다. 투자 권유가 아닙니다.": {
+"en": "A summary of channel posts; channel views are attributed. Not investment advice.",
+"ja": "チャンネル投稿の要約で、チャンネルの解釈には出典を付けています。投資勧誘ではありません。",
+"zh-hans": "频道帖子摘要，频道观点均注明出处。不构成投资建议。",
+"zh-hant": "頻道貼文摘要，頻道觀點均註明出處。不構成投資建議。",
+"fr": "Résumé des publications ; les avis des canaux sont attribués. Ce n'est pas un conseil d'investissement.",
+"de": "Zusammenfassung von Kanalbeiträgen; Einschätzungen sind den Kanälen zugeordnet. Keine Anlageberatung.",
+"vi": "Tóm tắt bài đăng của kênh; quan điểm được ghi nguồn. Không phải khuyến nghị đầu tư.",
+"id": "Ringkasan unggahan kanal; pandangan kanal diberi sumber. Bukan saran investasi.",
+"ar": "ملخص لمنشورات القنوات مع نسب الآراء إلى مصادرها. ليس نصيحة استثمارية."
+},
 "{0} 기준": {
 "en": "As of {0}",
 "ja": "{0} 時点",
