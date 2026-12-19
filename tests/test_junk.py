@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from live_news import JUNK  # noqa: E402
+from live_news import JUNK, NONMKT  # noqa: E402
 
 
 class JunkTest(unittest.TestCase):
@@ -22,6 +22,18 @@ class JunkTest(unittest.TestCase):
                   "SK하이닉스 CEO \"저희는 HBM4 공급을 늘릴 계획\"",
                   "카카오, AI 서비스 정식 오픈"]:
             self.assertFalse(JUNK.search(t), t)
+
+
+class NonMarketTest(unittest.TestCase):
+    def test_celebrity_gossip_blocked(self):
+        for t in ["허니제이 맞아? 확바뀐 얼굴에 'AI 의혹'까지..\"진짜 누구세요\" 충격",
+                  "방송인 A씨 근황 공개", "배우 B, 성형 의혹 해명"]:
+            self.assertTrue(NONMKT.search(t), t)
+
+    def test_market_news_kept(self):
+        for t in ["얼굴인식 결제 확대…카드사 AI 투자", "관세 충격에 코스피 2% 하락",
+                  "엔비디아 AI 칩 수출 규제 완화 기대"]:
+            self.assertFalse(NONMKT.search(t), t)
 
 
 if __name__ == "__main__":
