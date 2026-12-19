@@ -29549,6 +29549,30 @@ window.TRL_UI = {
 "vi": "So với giá đóng cửa ${0} · {1}/{2} {3} KST",
 "id": "Dibandingkan dengan harga penutupan ${0} · {1}/{2} {3} KST",
 "ar": "مقارنة بسعر الإغلاق ${0} · {1}/{2} {3} بتوقيت كوريا الجنوبية"
+},
+"속보 美국방수권법, {0}년만에 첫 무산 위기…'이란 전쟁' 놓고 의회 교착": {
+"_mt": 1,
+"en": "Breaking News: The US National Defense Authorization Act is on the verge of collapse for the first time in {0} years... Congress deadlock over 'Iran war'",
+"ja": "速報 米国防水権法、{0}年ぶりに初の無産危機… 「イラン戦争」をめぐって議会のデッドロック",
+"zh-hans": "突发新闻：美国国防授权法案{0}年来首次濒临崩溃……国会因“伊朗战争”陷入僵局",
+"zh-hant": "突發新聞：美國國防授權法案{0}年來首次瀕臨崩潰……國會因“伊朗戰爭”陷入僵局",
+"fr": "Dernières nouvelles : La loi américaine sur l'autorisation de la défense nationale est sur le point de s'effondrer pour la première fois depuis {0} ans... Impasse du Congrès sur la « guerre en Iran »",
+"de": "Eilmeldung: Das US-amerikanische National Defense Authorization Act steht zum ersten Mal seit {0} Jahren kurz vor dem Zusammenbruch ... Stillstand im Kongress wegen „Iran-Krieg“",
+"vi": "Tin nóng: Đạo luật ủy quyền quốc phòng của Mỹ lần đầu tiên trên bờ vực sụp đổ sau {0} năm... Quốc hội bế tắc vì 'chiến tranh Iran'",
+"id": "Berita Terkini: Undang-Undang Otorisasi Pertahanan Nasional AS berada di ambang kehancuran untuk pertama kalinya dalam {0} tahun... Kongres mengalami kebuntuan atas 'perang Iran'",
+"ar": "عاجل: قانون تفويض الدفاع الوطني الأمريكي على وشك الانهيار لأول مرة منذ {0} سنوات.. جمود في الكونجرس بشأن \"حرب إيران\""
+},
+"🇰🇷 내일 한국장 연결: 코스피{0} 야간·": {
+"_mt": 1,
+"en": "🇰🇷 Tomorrow’s Korean Market Connection: KOSPI{0} Night·",
+"ja": "🇰🇷明日韓国長接続：コスピ{0}夜間・",
+"zh-hans": "🇰🇷明天韩国市场连线：KOSPI{0}之夜·",
+"zh-hant": "🇰🇷明天韓國市場連線：KOSPI{0}之夜·",
+"fr": "🇰🇷 La connexion au marché coréen de demain : KOSPI{0} Night·",
+"de": "🇰🇷 Die koreanische Marktverbindung von morgen: KOSPI{0} Night·",
+"vi": "🇰🇷 Kết nối thị trường Hàn Quốc ngày mai: Đêm KOSPI{0}·",
+"id": "Korea Selatan Koneksi Pasar Korea Besok: KOSPI{0} Malam·",
+"ar": "🇰🇷 اتصال السوق الكورية غدًا: KOSPI{0} ليلًا·"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
