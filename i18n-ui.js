@@ -29395,6 +29395,28 @@ window.TRL_UI = {
 "vi": "Caied de Marquette lưu ý rằng giao dịch mua này được thực hiện trong khoảng thời gian im lặng giao dịch trước khi công bố thu nhập.",
 "id": "Caied de Marquette mencatat bahwa pembelian ini dilakukan selama periode tenang perdagangan sebelum rilis pendapatan.",
 "ar": "يشير Caied de Marquette إلى أن عملية الشراء هذه تمت خلال فترة صمت التداول قبل إصدار الأرباح."
+},
+"⚠ 확인 1곳 · 다른 쪽은 다음 분기 날짜": {
+"en": "⚠ Confirmed by 1 source · the other shows next quarter's date",
+"ja": "⚠ 確認1か所 · もう一方は次の四半期の日付",
+"zh-hans": "⚠ 1处确认 · 另一处为下季度日期",
+"zh-hant": "⚠ 1處確認 · 另一處為下季度日期",
+"fr": "⚠ Confirmé par 1 source · l'autre indique la date du trimestre suivant",
+"de": "⚠ 1 Quelle bestätigt · die andere zeigt das Datum des nächsten Quartals",
+"vi": "⚠ Xác nhận 1 nguồn · nguồn kia là ngày quý sau",
+"id": "⚠ Dikonfirmasi 1 sumber · sumber lain menunjukkan tanggal kuartal berikutnya",
+"ar": "⚠ مؤكد من مصدر واحد · المصدر الآخر يعرض تاريخ الربع التالي"
+},
+"{0}-{1}-{2} {3}:{4} 기준 · ⚠ 갱신 지연": {
+"en": "As of {0}-{1}-{2} {3}:{4} · ⚠ Update delayed",
+"ja": "{0}-{1}-{2} {3}:{4} 時点 · ⚠ 更新遅延",
+"zh-hans": "截至 {0}-{1}-{2} {3}:{4} · ⚠ 更新延迟",
+"zh-hant": "截至 {0}-{1}-{2} {3}:{4} · ⚠ 更新延遲",
+"fr": "Au {0}-{1}-{2} {3}:{4} · ⚠ Mise à jour retardée",
+"de": "Stand {0}-{1}-{2} {3}:{4} · ⚠ Aktualisierung verzögert",
+"vi": "Tính đến {0}-{1}-{2} {3}:{4} · ⚠ Cập nhật chậm",
+"id": "Per {0}-{1}-{2} {3}:{4} · ⚠ Pembaruan tertunda",
+"ar": "حتى {0}-{1}-{2} {3}:{4} · ⚠ تأخر التحديث"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

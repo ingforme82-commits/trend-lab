@@ -1,0 +1,29 @@
+name: earnings prune (📅 지난 실적·IPO 일정 지우기)
+# 12/19 운영자(CTO) "지난건 지우고 최신으로 항상 업데이트". 원본 data/earnings.json 하나.
+# 새 일정 받기는 키가 있는 오라클 cron(scripts/oracle_earnings_install.sh, 3시간마다)이 하고,
+# 여기서는 키 없이 '한국 날짜가 지난 항목'만 매시간 지운다 — 오라클이 멈춰도 지난 일정이 남지 않게.
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: earnings-prune
+  cancel-in-progress: false
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: 지난 일정 지우기
+        run: python3 tools/earnings_cal.py --prune
+      - name: 올리기(바뀐 경우만)
+        run: |
+          git diff --quiet -- data/earnings.json && { echo "변경 없음"; exit 0; }
+          git config user.name "trl-earnings-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/earnings.json
+          git commit -m "📅 지난 실적·IPO 일정 정리 ($(TZ=Asia/Seoul date '+%m-%d %H:%M'))"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

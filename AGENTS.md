@@ -90,6 +90,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $o push -Message "무엇을 
 - 어느 쪽이든 `tools/ai_digest.py check` 통과해야 올린다: 채널 해석은 「○○는 ~로 봄」으로 출처를 붙이고, 매수·매도 권유·목표가·링크 금지, 원문 길게 옮기지 않기. 36시간 지난 요약은 화면에서 숨김.
 - 🧭 채널별 시장 시각(12/19 22:40 운영자 "출처 밝히고 다른 전문가 의견으로"): `views` = 채널·증권사가 밝힌 시장 방향(상승·하락·중립) 최대 6개, 「~로 봄」+출처. 상승·하락·중립을 고르게 담고 한쪽만 고르지 않는다. 개별 종목 매수·매도·목표가 제외. 화면에 "각 채널·증권사의 의견이며 이 사이트의 판단이 아닙니다." 표시.
 
+## 📅 미국 실적·IPO 일정 — 원본 하나 (2026-12-19 운영자 "지난건 지우고 최신으로 · 하나의 원본으로")
+- **원본은 `data/earnings.json` 하나.** `items` = 실적(자동), `ipos` = IPO(사람이 넣음 — date·market_date·sym·title·timing·note·source·priority). `data/checkpoints.json` 에 kind "ipo" 를 넣지 않는다(사이트가 읽지 않음).
+- 새 일정 받기: 오라클 cron 3시간마다 `tools/earnings_cal.py --push`(Finnhub·야후 교차, 앞 45일) — 설치 `bash scripts/oracle_earnings_install.sh install`, 확인 `… status`, 즉시 `… now`. IPO 는 보존된다.
+- 지난 일정 지우기: 한국 날짜가 오늘 이전이면 파일에서 뺀다 — 오라클 갱신 때 + GitHub Actions `earnings-prune`(매시간, 키 없이). 화면도 한국 날짜 < 오늘은 그리지 않는다. 발표 당일만 실제치 표시.
+- 화면 「… 기준」이 12시간 넘게 안 바뀌면 「⚠ 갱신 지연」 — 오라클 cron 을 먼저 확인.
+
 ## 반드시 지킬 것
 0. **블로그 분석 글·시황 리포트는 사이트에서 뺐습니다(2026-10-28 운영자 결정).** `publish.py`는 꺼져 있고, posts/·report.js·블로그 CTA 도구(make_cta·make_intro·txt2html)는 지웠습니다. 다시 넣지 않습니다.
 1. **답변·문구는 한국어.** 사이트 문구는 쉬운 말로 씁니다.

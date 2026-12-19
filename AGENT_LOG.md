@@ -1,5 +1,6 @@
 # 작업 인계
 
+- 2026-12-19 23시 Claude(CTO): 운영자 "실적·IPO 일정 지난건 지우고 최신으로, 흩어진 것 하나의 원본으로" — 원인: ① earnings_cal.py 를 돌리는 예약 작업이 어디에도 없어(수동 실행) 갱신이 빠짐 ② 실적 = earnings.json, IPO = checkpoints.json(kind ipo)·news.js 띠로 흩어짐 ③ 화면이 지난 2일을 보여 줘 12/17 MU 가 남음 ④ 발표 뒤 야후가 다음 분기 날짜로 넘어가면 merge 가 날짜를 바꿔 ACN 12/17 실적이 「2027-03-18」로 찍힘. 고침: 원본 earnings.json 하나(items+ipos), prune(한국 날짜 < 오늘 삭제), merge 발표 완료·다음 분기 처리, 0건이면 덮어쓰지 않음, 오라클 cron 설치 스크립트(3시간), Actions earnings-prune(매시간), 화면 지난 일정 숨김·12시간 넘으면 「⚠ 갱신 지연」. MU·ACN 지난 항목 삭제. **남은 일**: 오라클에서 `bash scripts/oracle_earnings_install.sh install` 실행(운영자).
 - 2026-12-18 24시 Claude(CTO): TSMX 원천 대조 도구 `tools/daily_xcheck.py`(조회 전용) — 한투 해외 일봉(정규)·한투 5분봉(시간외)·NH 현재가·공개 1d/5m·사이트 live rows/ext_chart 를 날짜별로 나란히, 1% 넘게 다르면 표시. 이 작업 환경은 증권사·시세 접속이 막혀 실행 못 함 → 오라클에서 `python3 tools/daily_xcheck.py TSMX TSM` 결과를 받아 판정 예정. 사이트 TSMX: 정규 rows 12/2~12/9 가 시간외 포함 봉보다 최대 25% 낮음.
 
 - 2026-12-18 24시 Claude(CTO): 운영자 "1번 시간외" — 일봉 화면 주봉 저항(서버 `chan.attach_wk_res`)도 시간외·NXT 포함 주봉으로. `chan.ext_weeks`(news.js chWkRows 와 같은 규칙: 일봉 차트 봉 ext_chart·display·rows 로 주를 다시 만듦) + 기준 가격 = 카드 현재가(시간외 포함). 12/18 22:56 피드 대조: 사이트 주봉 화면의 주봉 저항과 15종목 모두 일치(KORU 8.96→9.28, SKHY 142.18→145.19, AVGO 411.55→383.63, SNDK 97.20→90.63, 530107 새로 2,925, 나머지는 반올림). tests/test_wk_res_ext_1218.py. 오라클 자동 pull 뒤 live_news 다음 실행부터 반영.

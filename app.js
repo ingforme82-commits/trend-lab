@@ -236,28 +236,23 @@ async function loadChecks() {
   } catch { /* 체크포인트 없으면 섹션만 비움 */ }
 }
 
-/* ───────── 2-0. 📅 미국 주요 실적 일정(data/earnings.json — tools/earnings_cal.py, Finnhub·야후 교차 확인, 11/18) ───────── */
+/* ───────── 2-0. 📅 미국 주요 실적·IPO 일정 — 원본은 data/earnings.json 하나(12/19 운영자 "하나의 원본으로").
+   items = 실적(tools/earnings_cal.py, 오라클 3시간마다) · ipos = IPO(사람이 넣음). 지난 일정(한국 날짜가 오늘 이전)은 보이지 않는다. ───────── */
 async function loadEarnings() {
   const putHTML = globalThis.trlViewport?.html || ((el, html) => { el.innerHTML = html; });
   try {
-    const read = (url, fallback) => fetch(url).then((r) => { if (!r.ok) throw new Error("calendar unavailable"); return r.json(); }).catch(() => fallback);
-    const [j, checkpoints] = await Promise.all([
-      read(`data/earnings.json?t=${Math.floor(Date.now() / 600000)}`, {}),
-      read(`data/checkpoints.json?t=${Math.floor(Date.now() / 600000)}`, [])
-    ]);
+    const j = await fetch(`data/earnings.json?t=${Math.floor(Date.now() / 600000)}`).then((r) => { if (!r.ok) throw new Error("calendar unavailable"); return r.json(); }).catch(() => ({}));
     const today = ymd(KST());
-    const until = ymd(new Date(KST().getTime() + 21 * 864e5)), from = ymd(new Date(KST().getTime() - 2 * 864e5));
-    const ipos = (Array.isArray(checkpoints) ? checkpoints : []).filter((x) => x.kind === "ipo" && x.date >= today && x.date <= until)
+    const until = ymd(new Date(KST().getTime() + 21 * 864e5));
+    const ipos = (Array.isArray(j.ipos) ? j.ipos : []).filter((x) => x.date >= today && x.date <= until)
       .map((x) => ({...x, event_type: "ipo", priority: x.priority || 0}));
-    // 11/22 UX: 발표 시각(kst_date + kst 의 마지막 'n시', 시각 미정이면 그날 끝)이 지났는데 실제치가 없으면
-    //  '예상'만 남은 대기 항목이므로 내린다. 실제치가 있는 항목은 지난 2일 창 그대로 결과를 보여 준다.
     const relAt = (x) => {
       const d = x.kst_date || x.date; if (!d) return Infinity;
       const hs = String(x.kst || "").match(/(\d{1,2})시/g);
       return hs ? Date.parse(`${d}T${hs[hs.length - 1].replace("시", "").padStart(2, "0")}:00:00+09:00`) : Date.parse(`${d}T00:00:00+09:00`) + 864e5;
     };
     const waiting = (x) => x.eps_act == null && x.rev_act == null && Date.now() >= relAt(x);
-    const items = [...ipos, ...(j.items || []).filter((x) => x.date >= from && x.date <= until && !waiting(x))]
+    const items = [...ipos, ...(j.items || []).filter((x) => (x.kst_date || x.date) >= today && x.date <= until && !waiting(x))]
       .sort((a, b) => (b.priority || 0) - (a.priority || 0) || a.date.localeCompare(b.date)).slice(0, 24);
     if (!items.length) { $("#earnings").hidden = true; return; }
     const bn = (v) => v == null ? "" : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${(v / 1e6).toFixed(0)}M`;
@@ -267,12 +262,13 @@ async function loadEarnings() {
       const d = new Date(x.date + "T00:00:00"), done = x.eps_act != null || x.rev_act != null;
       const est = x.eps_est != null ? `예상 EPS $${(+x.eps_est).toFixed(2)}${x.rev_est ? ` · 매출 ${bn(x.rev_est)}` : ""}` : "";
       const act = done ? `<br>실제 EPS ${x.eps_act != null ? "$" + (+x.eps_act).toFixed(2) + pct(x.eps_sur) : "-"}${x.rev_act != null ? ` · 매출 ${bn(x.rev_act)}${pct(x.rev_sur)}` : ""}` : "";
-      const warn = x.check === "확정" ? "" : `<p class="c-note">⚠ ${esc(x.check)}</p>`;
+      const warn = x.check === "확정" || x.check === "발표 완료" ? "" : `<p class="c-note">⚠ ${esc(x.check)}</p>`;
       return `<li class="${(x.kst_date || x.date) === today ? "today" : ""}"><span class="c-date">${d.getMonth() + 1}/${d.getDate()}(${DOW[d.getDay()]}) ${x.kst === "시각 미정" ? "미국 · 발표 시각 미정" : `미국 ${esc(x.hour)} · 한국 ${esc(x.kst)}`}</span>`
         + `<p class="c-title">${esc(x.name)} <small>${esc(x.sym)} · ${esc(x.sector)}</small></p><p class="c-note">${est}${act}</p>${warn}</li>`;
     }).join("");
     putHTML($("#earnList"), html);
-    $("#earnStamp").textContent = j.updated ? `${j.updated} 기준` : "";
+    const age = j.updated ? Date.now() - Date.parse(`${j.updated.replace(" ", "T")}:00+09:00`) : Infinity;
+    $("#earnStamp").textContent = j.updated ? `${j.updated} 기준${age > 12 * 3600e3 ? " · ⚠ 갱신 지연" : ""}` : "";
     $("#earnings").hidden = false;
   } catch { /* 개별 출처 실패는 다른 일정까지 숨기지 않는다 */ }
 }

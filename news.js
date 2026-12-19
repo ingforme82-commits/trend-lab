@@ -3088,7 +3088,9 @@ SOFTWARE.
   /* ── 첫 화면 '📰 메인 뉴스' — 운영자 주요 이슈(data/headline.json) + 최근 중요 속보(1분마다 갱신) ── */
   let headline = [], checks = [];
   async function loadHeadline() {
-    try { checks = await (await fetch(`data/checkpoints.json?t=${Math.floor(Date.now() / 600000)}`)).json(); } catch { /* 없음 */ }
+    try { checks = (await (await fetch(`data/checkpoints.json?t=${Math.floor(Date.now() / 600000)}`)).json()).filter((c) => c.kind !== "ipo"); } catch { /* 없음 */ }
+    // 12/19: IPO 원본은 data/earnings.json 의 ipos 하나 — 체크포인트의 IPO 는 읽지 않는다
+    try { const e = await (await fetch(`data/earnings.json?t=${Math.floor(Date.now() / 600000)}`)).json(); checks = [...checks, ...(e.ipos || []).map((x) => ({...x, kind: "ipo"}))]; } catch { /* 없음 */ }
     try {
       const h = await (await fetch(`data/headline.json?t=${Math.floor(Date.now() / 60000)}`)).json();
       const today = kstDay(Date.now());
