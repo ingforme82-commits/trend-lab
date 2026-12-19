@@ -29417,6 +29417,138 @@ window.TRL_UI = {
 "vi": "Tính đến {0}-{1}-{2} {3}:{4} · ⚠ Cập nhật chậm",
 "id": "Per {0}-{1}-{2} {3}:{4} · ⚠ Pembaruan tertunda",
 "ar": "حتى {0}-{1}-{2} {3}:{4} · ⚠ تأخر التحديث"
+},
+"나스닥": {
+"_mt": 1,
+"en": "Nasdaq",
+"ja": "ナスダック",
+"zh-hans": "纳斯达克",
+"zh-hant": "納斯達克",
+"fr": "Nasdaq",
+"de": "Nasdaq",
+"vi": "Nasdaq",
+"id": "Nasdaq",
+"ar": "ناسداك"
+},
+"AI 불안이 누그러지며 뉴욕증시가 사흘째 올랐다는 기사를 공유(": {
+"_mt": 1,
+"en": "Shared an article that the New York stock market rose for the third day as AI anxiety subsided (",
+"ja": "AIの不安が和らげ、ニューヨーク証券市場が3日間上がったという記事を共有（",
+"zh-hans": "分享了一篇文章，随着人工智能焦虑的消退，纽约股市连续第三天上涨（",
+"zh-hant": "分享了一篇文章，隨著人工智慧焦慮的消退，紐約股市連續第三天上漲（",
+"fr": "A partagé un article selon lequel la bourse de New York a augmenté pour le troisième jour alors que l'anxiété liée à l'IA s'est atténuée (",
+"de": "Habe einen Artikel geteilt, in dem es heißt, dass der New Yorker Aktienmarkt den dritten Tag gestiegen ist, als die KI-Angst nachließ (",
+"vi": "Chia sẻ một bài báo rằng thị trường chứng khoán New York tăng trong ngày thứ ba khi nỗi lo lắng về AI giảm bớt (",
+"id": "Membagikan artikel bahwa pasar saham New York naik untuk hari ketiga seiring meredanya kecemasan AI (",
+"ar": "شارك مقالًا يفيد بأن سوق الأوراق المالية في نيويورك ارتفع لليوم الثالث مع تراجع القلق بشأن الذكاء الاصطناعي ("
+},
+"AI 인프라에 자원이 몰리며 AI 밖 산업의 비용 부담이 커질 수 있다고 봄": {
+"_mt": 1,
+"en": "It is believed that as resources are concentrated on AI infrastructure, the cost burden on industries outside of AI may increase.",
+"ja": "AIインフラに資源が集中し、AI外産業のコスト負担が大きくなると春",
+"zh-hans": "人们认为，随着资源集中在人工智能基础设施上，人工智能以外的行业的成本负担可能会增加。",
+"zh-hant": "人們認為，隨著資源集中在人工智慧基礎設施上，人工智慧以外的行業的成本負擔可能會增加。",
+"fr": "On estime qu’à mesure que les ressources sont concentrées sur l’infrastructure de l’IA, le fardeau des coûts pour les industries autres que l’IA pourrait augmenter.",
+"de": "Man geht davon aus, dass die Kostenbelastung für Branchen außerhalb der KI zunehmen könnte, da die Ressourcen auf die KI-Infrastruktur konzentriert werden.",
+"vi": "Người ta tin rằng khi nguồn lực tập trung vào cơ sở hạ tầng AI, gánh nặng chi phí đối với các ngành ngoài AI có thể tăng lên.",
+"id": "Dipercayai bahwa karena sumber daya terkonsentrasi pada infrastruktur AI, maka beban biaya pada industri di luar AI dapat meningkat.",
+"ar": "من المعتقد أنه مع تركيز الموارد على البنية التحتية للذكاء الاصطناعي، قد يزداد عبء التكلفة على الصناعات خارج الذكاء الاصطناعي."
+},
+"Gavekal CEO가 AI 붐 종료와 {0}년 기술주 위기 가능성을 경고했다고 전함": {
+"_mt": 1,
+"en": "CEO Gavekal reportedly warned of the end of the AI boom and the possibility of a tech stock crisis in {0}",
+"ja": "GavekalのCEOがAIブーム終了と{0}年の技術主危機の可能性を警告したと伝えた",
+"zh-hans": "据报道，首席执行官 Gavekal 警告人工智能繁荣的结束以及 {0} 可能出现科技股危机",
+"zh-hant": "據報道，執行長 Gavekal 警告人工智慧繁榮的結束以及 {0} 可能出現科技股危機",
+"fr": "Le PDG Gavekal aurait mis en garde contre la fin du boom de l'IA et la possibilité d'une crise des valeurs technologiques en {0}",
+"de": "Berichten zufolge warnte CEO Gavekal vor dem Ende des KI-Booms und der Möglichkeit einer Tech-Aktienkrise in {0}",
+"vi": "Giám đốc điều hành Gavekal được cho là đã cảnh báo về sự kết thúc của thời kỳ bùng nổ AI và khả năng xảy ra cuộc khủng hoảng chứng khoán công nghệ trong {0}",
+"id": "CEO Gavekal dilaporkan memperingatkan akan berakhirnya ledakan AI dan kemungkinan krisis saham teknologi di {0}",
+"ar": "وبحسب ما ورد حذر الرئيس التنفيذي جافيكال من نهاية طفرة الذكاء الاصطناعي واحتمال حدوث أزمة في أسهم التكنولوجيا في {0}"
+},
+"{0}/{1} 코스피를 수급 공백 속 {2}선 횡보로 정리": {
+"_mt": 1,
+"en": "{0}/{1} KOSPI is in a sideways trend at the {2} line amid the supply and demand gap.",
+"ja": "{0}/{1}コスピを受給空白の中{2}線横歩でまとめる",
+"zh-hans": "{0}/{1} KOSPI在{2}线处处于供需缺口的横盘趋势。",
+"zh-hant": "{0}/{1} KOSPI在{2}線處處於供需缺口的橫盤趨勢。",
+"fr": "{0}/{1} KOSPI est dans une tendance latérale sur la ligne {2} au milieu de l'écart entre l'offre et la demande.",
+"de": "{0}/{1} KOSPI befindet sich inmitten der Angebots- und Nachfragelücke in einem Seitwärtstrend an der {2}-Linie.",
+"vi": "{0}/{1} KOSPI đang có xu hướng đi ngang tại đường {2} trong bối cảnh chênh lệch cung cầu.",
+"id": "{0}/{1} KOSPI berada dalam tren sideways pada garis {2} di tengah kesenjangan pasokan dan permintaan.",
+"ar": "{0}/{1} يسير مؤشر كوسبي في اتجاه جانبي عند الخط {2} وسط فجوة العرض والطلب."
+},
+"가치투자클럽": {
+"_mt": 1,
+"en": "Value Investment Club",
+"ja": "価値投資クラブ",
+"zh-hans": "价值投资俱乐部",
+"zh-hant": "價值投資俱樂部",
+"fr": "Club d'investissement de valeur",
+"de": "Value Investment Club",
+"vi": "Câu lạc bộ đầu tư giá trị",
+"id": "Klub Investasi Nilai",
+"ar": "نادي استثمار القيمة"
+},
+"나쁜양파": {
+"_mt": 1,
+"en": "bad onion",
+"ja": "悪玉玉ねぎ",
+"zh-hans": "坏洋葱",
+"zh-hant": "壞洋蔥",
+"fr": "mauvais oignon",
+"de": "schlechte Zwiebel",
+"vi": "củ hành xấu",
+"id": "bawang buruk",
+"ar": "البصل السيئ"
+},
+"신한 주식전략": {
+"_mt": 1,
+"en": "Shinhan Stock Strategy",
+"ja": "新韓株式戦略",
+"zh-hans": "新韩股票策略",
+"zh-hant": "新韓股票策略",
+"fr": "Stratégie boursière Shinhan",
+"de": "Shinhan-Aktienstrategie",
+"vi": "Chiến lược cổ phiếu Shinhan",
+"id": "Strategi Saham Shinhan",
+"ar": "استراتيجية شينهان للأسهم"
+},
+"와 메모리주 낙폭 축소를 짚으며 AI 쪽 흐름 회복으로 봄": {
+"_mt": 1,
+"en": "Considering the narrowing decline in memory stocks, it is seen as a recovery in the AI trend.",
+"ja": "とメモリーの落幅縮小をわかってAI側の流れ回復で春",
+"zh-hans": "考虑到内存股跌幅收窄，这被视为AI趋势的复苏。",
+"zh-hant": "考慮到記憶體股跌幅收窄，這被視為AI趨勢的復甦。",
+"fr": "Compte tenu de la diminution des stocks de mémoire, cela est considéré comme une reprise de la tendance de l’IA.",
+"de": "Angesichts des sich verlangsamenden Rückgangs der Speicherbestände wird dies als eine Erholung des KI-Trends angesehen.",
+"vi": "Xem xét sự sụt giảm thu hẹp của kho bộ nhớ, đây được coi là sự phục hồi trong xu hướng AI.",
+"id": "Mengingat penurunan stok memori yang semakin menyempit, hal ini dipandang sebagai pemulihan tren AI.",
+"ar": "وبالنظر إلى الانخفاض الضيق في مخزونات الذاكرة، يُنظر إليه على أنه انتعاش في اتجاه الذكاء الاصطناعي."
+},
+"윌리엄스 총재 발언 — AI 투자 불확실성이 시장 변동성을 키운다고 전함": {
+"_mt": 1,
+"en": "Governor Williams’ Remarks — AI Investment Uncertainty Increases Market Volatility",
+"ja": "ウィリアムズガバナーの発言 - AI投資の不確実性が市場のボラティリティを高めると伝える",
+"zh-hans": "威廉姆斯州长讲话——人工智能投资的不确定性增加了市场波动",
+"zh-hant": "威廉姆斯州長講話——人工智慧投資的不確定性增加了市場波動",
+"fr": "Remarques du gouverneur Williams – L’incertitude des investissements dans l’IA augmente la volatilité du marché",
+"de": "Bemerkungen von Gouverneur Williams – Die Unsicherheit bei KI-Investitionen erhöht die Marktvolatilität",
+"vi": "Nhận xét của Thống đốc Williams - Sự không chắc chắn trong đầu tư AI làm tăng tính biến động của thị trường",
+"id": "Pernyataan Gubernur Williams — Ketidakpastian Investasi AI Meningkatkan Volatilitas Pasar",
+"ar": "تصريحات المحافظ ويليامز – عدم اليقين في استثمار الذكاء الاصطناعي يزيد من تقلبات السوق"
+},
+"종가 ${0} 대비 · {1}/{2} {3} KST": {
+"_mt": 1,
+"en": "Compared to closing price ${0} · {1}/{2} {3} KST",
+"ja": "終値 ${0} コントラスト · {1}/{2} {3} KST",
+"zh-hans": "与收盘价相比 ${0} · {1}/{2} {3} KST",
+"zh-hant": "與收盤價相比 ${0} · {1}/{2} {3} KST",
+"fr": "Par rapport au cours de clôture {0} $ · {1}/{2} {3} KST",
+"de": "Im Vergleich zum Schlusskurs ${0} · {1}/{2} {3} KST",
+"vi": "So với giá đóng cửa ${0} · {1}/{2} {3} KST",
+"id": "Dibandingkan dengan harga penutupan ${0} · {1}/{2} {3} KST",
+"ar": "مقارنة بسعر الإغلاق ${0} · {1}/{2} {3} بتوقيت كوريا الجنوبية"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
