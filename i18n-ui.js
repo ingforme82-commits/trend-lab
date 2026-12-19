@@ -29573,6 +29573,18 @@ window.TRL_UI = {
 "vi": "🇰🇷 Kết nối thị trường Hàn Quốc ngày mai: Đêm KOSPI{0}·",
 "id": "Korea Selatan Koneksi Pasar Korea Besok: KOSPI{0} Malam·",
 "ar": "🇰🇷 اتصال السوق الكورية غدًا: KOSPI{0} ليلًا·"
+},
+"속보 ‘中 밀수출 허점’이 반도체지수를 {0}% 띄웠다 [트럼프 스톡커]": {
+"_mt": 1,
+"en": "Breaking news ‘Chinese smuggling export loophole’ raised the semiconductor index by {0}% [Trump Stocker]",
+"ja": "速報「中密輸出抜け穴」が半導体指数を{0}％浮上させた[トランプストックカー]",
+"zh-hans": "突发新闻“中国走私出口漏洞”使半导体指数上涨{0}% [Trump Stocker]",
+"zh-hant": "突發新聞“中國走私出口漏洞”使半導體指數上漲{0}% [Trump Stocker]",
+"fr": "La dernière nouvelle « échappatoire à l’exportation de contrebande chinoise » a fait augmenter l’indice des semi-conducteurs de {0}% [Trump Stocker]",
+"de": "Eilmeldung „Chinesisches Schmuggel-Export-Lücke“ ließ den Halbleiterindex um {0} % steigen [Trump Stocker]",
+"vi": "Tin nóng 'Kẽ hở xuất khẩu buôn lậu của Trung Quốc' đã nâng chỉ số bán dẫn lên {0}% [Trump Stocker]",
+"id": "Berita terkini 'celah ekspor penyelundupan Tiongkok' menaikkan indeks semikonduktor sebesar {0}% [Trump Stocker]",
+"ar": "الأخبار العاجلة \"ثغرة تصدير التهريب الصينية\" رفعت مؤشر أشباه الموصلات بنسبة {0}% [Trump Stocker]"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
