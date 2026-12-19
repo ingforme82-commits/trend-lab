@@ -1,9 +1,24 @@
 {
+"AI 불안이 누그러지며 뉴욕증시가 사흘째 올랐다는 기사를 공유(": {
+"en": "Shared an article that the New York stock market rose for the third day as AI anxiety subsided (",
+"zh-hans": "分享了一篇文章，随着人工智能焦虑的消退，纽约股市连续第三天上涨（",
+"zh-hant": "分享了一篇文章，隨著人工智慧焦慮的消退，紐約股市連續第三天上漲（"
+},
+"AI 인프라에 자원이 몰리며 AI 밖 산업의 비용 부담이 커질 수 있다고 봄": {
+"en": "It is believed that as resources are concentrated on AI infrastructure, the cost burden on industries outside of AI may increase.",
+"zh-hans": "人们认为，随着资源集中在人工智能基础设施上，人工智能以外的行业的成本负担可能会增加。",
+"zh-hant": "人們認為，隨著資源集中在人工智慧基礎設施上，人工智慧以外的行業的成本負擔可能會增加。"
+},
 "Cathay 가권 {0}X 일봉·지지와 저항·{1}일선": {
 "ja": "Cathay 家巻{0}X 一峰・支持と抵抗・{1}一線"
 },
 "Fubon 가권 {0}X 일봉·지지와 저항·{1}일선": {
 "ja": "Fubon 家巻{0}X 一峰・支持と抵抗・{1}一線"
+},
+"Gavekal CEO가 AI 붐 종료와 {0}년 기술주 위기 가능성을 경고했다고 전함": {
+"en": "CEO Gavekal reportedly warned of the end of the AI boom and the possibility of a tech stock crisis in {0}",
+"zh-hans": "据报道，首席执行官 Gavekal 警告人工智能繁荣的结束以及 {0} 可能出现科技股危机",
+"zh-hant": "據報道，執行長 Gavekal 警告人工智慧繁榮的結束以及 {0} 可能出現科技股危機"
 },
 "KODEX {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "KODEX{0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
@@ -20,11 +35,49 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
+"{0}/{1} 코스피를 수급 공백 속 {2}선 횡보로 정리": {
+"en": "{0}/{1} KOSPI is in a sideways trend at the {2} line amid the supply and demand gap.",
+"zh-hans": "{0}/{1} KOSPI在{2}线处处于供需缺口的横盘趋势。",
+"zh-hant": "{0}/{1} KOSPI在{2}線處處於供需缺口的橫盤趨勢。"
+},
+"가치투자클럽": {
+"en": "Value Investment Club",
+"zh-hans": "价值投资俱乐部",
+"zh-hant": "價值投資俱樂部"
+},
+"나쁜양파": {
+"de": "schlechte Zwiebel",
+"en": "bad onion",
+"fr": "mauvais oignon",
+"zh-hans": "坏洋葱",
+"zh-hant": "壞洋蔥"
+},
+"나스닥": {
+"en": "Nasdaq",
+"ja": "ナスダック",
+"zh-hans": "纳斯达克",
+"zh-hant": "納斯達克"
+},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
 "속보 젤렌스키 대통령, 일본이 우크라이나에 {0}억 달러의 예산 지원을 제공할 것이라고 밝힘": {
 "ja": "速報ジェレンスキー大統領、日本がウクライナに{0}億ドルの予算支援を提供すると明らかに"
+},
+"신한 주식전략": {
+"en": "Shinhan Stock Strategy",
+"zh-hans": "新韩股票策略",
+"zh-hant": "新韓股票策略"
+},
+"와 메모리주 낙폭 축소를 짚으며 AI 쪽 흐름 회복으로 봄": {
+"en": "Considering the narrowing decline in memory stocks, it is seen as a recovery in the AI trend.",
+"zh-hans": "考虑到内存股跌幅收窄，这被视为AI趋势的复苏。",
+"zh-hant": "考慮到記憶體股跌幅收窄，這被視為AI趨勢的復甦。"
+},
+"윌리엄스 총재 발언 — AI 투자 불확실성이 시장 변동성을 키운다고 전함": {
+"en": "Governor Williams’ Remarks — AI Investment Uncertainty Increases Market Volatility",
+"zh-hans": "威廉姆斯州长讲话——人工智能投资的不确定性增加了市场波动",
+"zh-hant": "威廉姆斯州長講話——人工智慧投資的不確定性增加了市場波動"
 },
 "카이에 드 마켓은 {0}분기 매출 기준 LLM 시장의 {1}%를 앤트로픽·오픈AI·구글 제미나이가 차지한다는 집계를 공유함": {
 "ja": "カイエドマーケットは{0}四半期売上基準LLM市場の{1}%をアントロピック・オープンAI・グーグルジェミナイが占めるという集計を共有する"
