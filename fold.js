@@ -14,7 +14,6 @@
   // [컨테이너 id, 모바일 개수, PC 개수, 대상 자식 선택자(없으면 모든 자식)]
   const ITEMS = [
     ["hlList", 3, 3],                 // 📌 오늘 핵심: 대표 3개(11/21 UX) — 나머지는 더 보기
-    ["moveList", 3, 4],               // 크게 움직인 순간
     ["earnList", 5, 8],               // 미국 실적 일정: 가까운 것부터
     ["archList", 3, 6, ".arc, .arc-record"], // 스터디 아카이브: 최근 회차부터
     ["checkList", 4, 6],              // 이번 주 체크포인트
@@ -24,7 +23,6 @@
   // [CSS 선택자, 모바일 높이(px), PC 높이(px)]
   const CLAMP = [
     ["#chanBoard > .ch-country", 760, 900],  // 📐 추세 판단 나라별 카드
-    ["#tgSum > .tg-grid", 700, 800],          // 텔레그램·뉴스 통합 정리
     ["#briefNow", 1100, 1300],                // 지금 브리핑
     ["#heroLive .mn-list", 520, 640],         // 첫 화면 메인 뉴스
     ["#watchBox > .lvbox", 600, 800],         // SOXL·KORU 한눈에

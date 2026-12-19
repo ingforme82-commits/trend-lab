@@ -651,7 +651,8 @@
       </table></div>`;
   }
 
-  /* ── 시장을 움직인 순간(변곡점 카드) ── */
+  /* ── 시장을 움직인 순간(변곡점 카드) — 12/20 운영자 "잘 맞지 않으니 통으로 빼자": 화면 칸(#moveList·#moveReact)을 index.html 에서 뺌.
+     칸이 없으면 아래 그리기는 바로 끝난다. 변곡점 자료(차트 빨간 점·⚡ 지수 급변 자동 이슈)는 그대로 쓴다. ── */
   function drawMoves() {
     const box = q("#moveList"); if (!box) return;
     const now = Date.now();
@@ -3074,9 +3075,9 @@ SOFTWARE.
     const t = tgsum; if (!t || !(t.topics || []).length) { box.hidden = true; return; }
     const lines = (ln) => `<li${ln.hot ? ' class="hot"' : ""}><span class="tg-t">${esc(gist(ln.text, 110))}</span>`
       + `<span class="tg-m">${hm(ln.last)} · ${ln.srcs.map(esc).join(" · ")}</span></li>`;
-    const open = box.querySelector("details")?.open ? " open" : "";
-    box.innerHTML = `<details${open}><summary class="tg-head">📰 주제별 뉴스</summary>`
-      + `<div class="tg-grid">` + t.topics.map((tp) => `<div class="tg-card"><p class="tg-name">${esc(tp.name)}</p><ul>${tp.lines.map(lines).join("")}</ul></div>`).join("") + `</div></details>`;
+    // 12/20 운영자 "주제별 뉴스는 항상 볼 수 있게 열어두고" — 접기(details) 없이 늘 펼침
+    box.innerHTML = `<div class="tg-head"><h3>📰 주제별 뉴스</h3></div>`
+      + `<div class="tg-grid">` + t.topics.map((tp) => `<div class="tg-card"><p class="tg-name">${esc(tp.name)}</p><ul>${tp.lines.map(lines).join("")}</ul></div>`).join("") + `</div>`;
     box.hidden = false;
   }
   function drawTrend() {
