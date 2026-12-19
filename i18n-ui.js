@@ -28996,6 +28996,18 @@ window.TRL_UI = {
 "vi": "Breaking News [Breaking News] Trump: “Hàn Quốc có thặng dư thương mại khổng lồ với Mỹ… Nếu không khắc phục, chúng ta sẽ không còn lựa chọn nào khác ngoài việc để quân Mỹ đóng quân ở Hàn Quốc”",
 "id": "Breaking News [Breaking News] Trump: “Korea memiliki surplus perdagangan yang besar dengan AS... Jika hal ini tidak diperbaiki, kami tidak punya pilihan selain meninggalkan pasukan AS yang ditempatkan di Korea”",
 "ar": "خبر عاجل [أخبار عاجلة] ترامب: \"كوريا لديها فائض تجاري ضخم مع الولايات المتحدة... إذا لم يتم تصحيحه، فلن يكون أمامنا خيار سوى ترك القوات الأمريكية المتمركزة في كوريا\""
+},
+"속보 금리 내려 {0}조弗 아끼겠다는 트럼프…연준 압박 뒤에 숨은 국가채무": {
+"_mt": 1,
+"en": "Breaking News: Trump wants to save trillions by lowering interest rates {0} National debt hidden behind Fed pressure",
+"ja": "速報金利下げ{0}チョ弗惜しいというトランプ…連邦圧力の背後に隠れた国家債務",
+"zh-hans": "突发新闻：特朗普希望通过降低利率来节省数万亿美元 {0} 美联储压力背后隐藏的国家债务",
+"zh-hant": "突發新聞：特朗普希望透過降低利率來節省數萬億美元 {0} 美聯儲壓力背後隱藏的國家債務",
+"fr": "Dernières nouvelles : Trump veut économiser des milliers de milliards en abaissant les taux d’intérêt {0} La dette nationale cachée derrière la pression de la Fed",
+"de": "Eilmeldung: Trump will Billionen sparen, indem er die Zinsen senkt. {0} Staatsverschuldung versteckt sich hinter dem Druck der Fed",
+"vi": "Tin nóng: Trump muốn tiết kiệm nghìn tỷ bằng giảm lãi suất {0} Nợ quốc gia ẩn sau áp lực Fed",
+"id": "Berita Terkini: Trump ingin menghemat triliunan dolar dengan menurunkan suku bunga {0} Utang nasional tersembunyi di balik tekanan The Fed",
+"ar": "خبر عاجل: يريد ترامب توفير تريليونات عن طريق خفض أسعار الفائدة {0} الدين الوطني مختبئًا وراء ضغوط بنك الاحتياطي الفيدرالي"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
