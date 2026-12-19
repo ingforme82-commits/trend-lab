@@ -30,3 +30,12 @@ def test_collect_filters_kinds_and_dupes():
         {"ts": 9 * 3600e3, "kind": "텔레그램", "src": "여의도스토리", "text": "C", "lv": "하"}]}
     out = A.collect(8, d)
     assert [x["src"] for x in out] == ["나쁜양파"]
+
+
+def test_views_check():
+    base = {"topics": [{"name": "지수", "bullets": ["a"], "srcs": ["나쁜양파"]}]}
+    ok = dict(base, views=[{"src": "나쁜양파", "side": "상승", "view": "실적이 받쳐 준다고 봄"}])
+    assert A.check(ok, {"나쁜양파"}) == []
+    for v in ({"src": "나쁜양파", "side": "롱", "view": "x"}, {"src": "나쁜양파", "side": "상승", "view": "SOXL 지금 매수하세요"},
+              {"src": "없는 채널", "side": "하락", "view": "x로 봄"}):
+        assert A.check(dict(base, views=[v]), {"나쁜양파"}), v

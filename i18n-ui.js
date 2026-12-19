@@ -3973,6 +3973,61 @@ window.TRL_UI = {
 "id": "Ringkasan unggahan kanal; pandangan kanal diberi sumber. Bukan saran investasi.",
 "ar": "ملخص لمنشورات القنوات مع نسب الآراء إلى مصادرها. ليس نصيحة استثمارية."
 },
+"🧭 채널별 시장 시각": {
+"en": "🧭 Market views by channel",
+"ja": "🧭 チャンネル別の市場見通し",
+"zh-hans": "🧭 各频道市场观点",
+"zh-hant": "🧭 各頻道市場觀點",
+"fr": "🧭 Avis de marché par canal",
+"de": "🧭 Marktsicht je Kanal",
+"vi": "🧭 Quan điểm thị trường theo kênh",
+"id": "🧭 Pandangan pasar per kanal",
+"ar": "🧭 آراء السوق حسب القناة"
+},
+"중립": {
+"en": "Neutral",
+"ja": "中立",
+"zh-hans": "中性",
+"zh-hant": "中性",
+"fr": "Neutre",
+"de": "Neutral",
+"vi": "Trung lập",
+"id": "Netral",
+"ar": "محايد"
+},
+"각 채널·증권사의 의견이며 이 사이트의 판단이 아닙니다.": {
+"en": "These are the views of each channel or brokerage, not this site's judgment.",
+"ja": "各チャンネル・証券会社の意見であり、当サイトの判断ではありません。",
+"zh-hans": "以上为各频道及券商的观点，并非本站判断。",
+"zh-hant": "以上為各頻道及券商的觀點，並非本站判斷。",
+"fr": "Ce sont les avis de chaque canal ou courtier, pas le jugement de ce site.",
+"de": "Dies sind Einschätzungen der Kanäle bzw. Broker, nicht die dieser Website.",
+"vi": "Đây là ý kiến của từng kênh/công ty chứng khoán, không phải nhận định của trang này.",
+"id": "Ini adalah pendapat masing-masing kanal/sekuritas, bukan penilaian situs ini.",
+"ar": "هذه آراء كل قناة أو شركة وساطة وليست حكم هذا الموقع."
+},
+"상승": {
+"en": "Up",
+"ja": "上昇",
+"zh-hans": "上涨",
+"zh-hant": "上漲",
+"fr": "Hausse",
+"de": "Steigend",
+"vi": "Tăng",
+"id": "Naik",
+"ar": "صعود"
+},
+"하락": {
+"en": "Down",
+"ja": "下落",
+"zh-hans": "下跌",
+"zh-hant": "下跌",
+"fr": "Baisse",
+"de": "Fallend",
+"vi": "Giảm",
+"id": "Turun",
+"ar": "هبوط"
+},
 "{0} 기준": {
 "en": "As of {0}",
 "ja": "{0} 時点",

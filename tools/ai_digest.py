@@ -42,7 +42,10 @@ PROMPT = """너는 한국 투자 정보 사이트의 편집자다. 아래는 최
 - 수치·발언·일정 같은 사실은 그대로 쓴다. 채널의 해석·전망은 "○○(채널 이름)는 ~로 봄"처럼 출처를 붙인다.
 - 매수·매도 권유, 목표가, 수익 보장, 종목 추천 표현은 절대 쓰지 않는다. 링크·URL 없음.
 - 각 주제의 srcs 에는 그 요약에 쓴 채널 이름만(입력에 있는 이름 그대로).
-JSON 만 출력: {{"topics":[{{"name":"","bullets":[""],"srcs":[""]}}]}}
+- views: 채널·증권사가 시장 방향(지수·반도체 등 큰 흐름)에 대해 밝힌 시각을 채널별로 최대 6개. side 는 "상승"·"하락"·"중립" 중 하나,
+  view 는 "~로 봄" 형태 60자 안팎(근거 한 가지 포함). 개별 종목 매수·매도 의견·목표가는 넣지 않는다.
+  한쪽 시각만 고르지 말고 입력에 있는 상승·하락·중립 시각을 고르게 담는다. 방향을 밝힌 글이 없으면 빈 목록.
+JSON 만 출력: {{"topics":[{{"name":"","bullets":[""],"srcs":[""]}}],"views":[{{"src":"","side":"","view":""}}]}}
 
 입력:
 {posts}"""
@@ -90,6 +93,18 @@ def check(doc: dict, srcs_in: set[str] | None = None) -> list[str]:
             errs.append(f"출처 없음: {tp['name']}")
         elif srcs_in is not None and not set(tp["srcs"]) <= srcs_in:
             errs.append(f"입력에 없는 출처: {tp['name']} — {set(tp['srcs']) - srcs_in}")
+    for v in doc.get("views") or []:
+        if v.get("side") not in ("상승", "하락", "중립") or not v.get("view") or not v.get("src"):
+            errs.append(f"시각 형식 오류: {v}")
+            continue
+        if BAN.search(v["view"]):
+            errs.append(f"금지 표현(시각): {v['src']} — {v['view'][:40]}")
+        if len(v["view"]) > 120:
+            errs.append(f"시각 문장 너무 김: {v['src']}")
+        if srcs_in is not None and v["src"] not in srcs_in:
+            errs.append(f"입력에 없는 출처(시각): {v['src']}")
+    if len(doc.get("views") or []) > 8:
+        errs.append("시각 8개 초과")
     return errs
 
 
@@ -99,7 +114,8 @@ def finalize(doc: dict, posts: list[dict], by: str, hours: float) -> dict:
         tp["n"] = len(set(tp.get("srcs") or []))
     doc["topics"].sort(key=lambda tp: -tp["n"])
     return {"at": now.isoformat(timespec="minutes"), "by": by, "hours": hours, "n_posts": len(posts),
-            "n_ch": len({p["src"] for p in posts}), "topics": doc["topics"]}
+            "n_ch": len({p["src"] for p in posts}), "topics": doc["topics"],
+            "views": sorted(doc.get("views") or [], key=lambda v: ("상승", "중립", "하락").index(v["side"]))}
 
 
 def api_key() -> str:
@@ -139,6 +155,8 @@ def slack(doc: dict) -> None:
     if not w.startswith("https://hooks.slack.com/services/"):
         return
     lines = [f"🧠 *분석 채널 요약* · {doc['at'][5:16].replace('T', ' ')} KST · 최근 {int(doc['hours'])}시간 · 채널 {doc['n_ch']}곳 · AI 요약"]
+    if doc.get("views"):
+        lines += ["", "*🧭 채널별 시장 시각*"] + [f"• [{v['side']}] {v['src']}: {v['view']}" for v in doc["views"]]
     for tp in doc["topics"]:
         lines += ["", f"*{tp['name']}* ({', '.join(tp['srcs'])})"] + [f"• {b}" for b in tp["bullets"]]
     req = urllib.request.Request(w, data=json.dumps({"text": "\n".join(lines)}).encode(), headers={"Content-Type": "application/json"})

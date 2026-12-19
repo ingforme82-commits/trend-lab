@@ -1479,3 +1479,5 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 .ch-chart .ch-wres{stroke:#7e22ce;stroke-width:1.7;stroke-dasharray:10 3 2 3}
 .ch-chart .t-wres rect{fill:#7e22ce}.ch-chart .t-wres text{fill:#fff}
 .lwres{color:#7e22ce}
+
+.ai-views{margin:4px 0 6px;padding-left:16px}.ai-views li{margin:0 0 6px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.ai-views b.up{color:var(--market-up)}.ai-views b.down{color:var(--market-down)}

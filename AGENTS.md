@@ -88,6 +88,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $o push -Message "무엇을 
 - 자동 화면은 사실·수치만이라는 원칙의 **운영자 승인 예외**: `data/ai_digest.json` → 사이트 `#aiDigest`「🧠 분석 채널 요약 · AI 요약」.
 - 만드는 법 두 가지: ① Claude 예약 작업(하루 3번)이 `tools/ai_digest.py collect`로 재료를 보고 요약 작성 ② 오라클 `scripts/oracle_ai_digest_install.sh install`(키 `ANTHROPIC_API_KEY`, 모델 claude-haiku-5-5, 08:05·15:45·22:05 KST, 슬랙에도).
 - 어느 쪽이든 `tools/ai_digest.py check` 통과해야 올린다: 채널 해석은 「○○는 ~로 봄」으로 출처를 붙이고, 매수·매도 권유·목표가·링크 금지, 원문 길게 옮기지 않기. 36시간 지난 요약은 화면에서 숨김.
+- 🧭 채널별 시장 시각(12/19 22:40 운영자 "출처 밝히고 다른 전문가 의견으로"): `views` = 채널·증권사가 밝힌 시장 방향(상승·하락·중립) 최대 6개, 「~로 봄」+출처. 상승·하락·중립을 고르게 담고 한쪽만 고르지 않는다. 개별 종목 매수·매도·목표가 제외. 화면에 "각 채널·증권사의 의견이며 이 사이트의 판단이 아닙니다." 표시.
 
 ## 반드시 지킬 것
 0. **블로그 분석 글·시황 리포트는 사이트에서 뺐습니다(2026-10-28 운영자 결정).** `publish.py`는 꺼져 있고, posts/·report.js·블로그 CTA 도구(make_cta·make_intro·txt2html)는 지웠습니다. 다시 넣지 않습니다.

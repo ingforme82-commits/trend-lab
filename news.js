@@ -3064,7 +3064,8 @@ SOFTWARE.
     box.innerHTML = `<details${open}><summary class="tg-head">🧠 분석 채널 요약 <small>${esc(md2(at))} ${esc(hm(at))} KST · 최근 ${esc(String(d.hours))}시간 · 채널 ${esc(String(d.n_ch))}곳 · AI 요약</small></summary>`
       + `<div class="tg-grid">` + d.topics.map((tp) => `<div class="tg-card"><p class="tg-name">${esc(tp.name)}<span>${esc((tp.srcs || []).join(" · "))}</span></p><ul>`
         + (tp.bullets || []).map((b) => `<li><span class="tg-t">${esc(b)}</span></li>`).join("") + `</ul></div>`).join("")
-      + `</div><p class="fine">채널 글을 요약한 것으로 채널의 해석은 출처를 붙였습니다. 투자 권유가 아닙니다.</p></details>`;
+      + `</div>` + ((d.views || []).length ? `<p class="tg-name">🧭 채널별 시장 시각</p><ul class="ai-views">` + d.views.map((v) => `<li><b class="${v.side === "상승" ? "up" : v.side === "하락" ? "down" : ""}">${esc(v.side)}</b> <span class="tg-m">${esc(v.src)}</span> ${esc(v.view)}</li>`).join("") + `</ul><p class="fine">각 채널·증권사의 의견이며 이 사이트의 판단이 아닙니다.</p>` : "")
+      + `<p class="fine">채널 글을 요약한 것으로 채널의 해석은 출처를 붙였습니다. 투자 권유가 아닙니다.</p></details>`;
     box.hidden = false;
   }
   loadAiDigest(); setInterval(loadAiDigest, 300000);
