@@ -67,7 +67,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File $o push -Message "무엇을 
 - 매매·계좌·자동매매(NH·KB) 관련 인계는 **공개 저장소에 두지 않습니다** → 비공개 market-site `docs/` (2026-10-28 코덱스 인계도 그쪽으로 옮김).
 - 사이트 개선 남은 일(2026-10-28 점검):
   1. ✅ 시간외 시세(10/28 완료): `tools/extended.py` → SOXL·KORU 점검 칸 🌙 줄(EWY는 KORU 행). 정규장 값은 그대로, 시간외는 따로
-  2. 방문 통계: `visit_report.get()`이 통신 실패를 0으로 바꿈(0과 확인 불가 구분 필요) · `count.js`가 전송 성공 전에 오늘 방문 표시를 저장해 실패 시 재시도 안 됨
+  2. ✅ 방문 통계(12/20 완료): `visit_report.get()` 실패 = None(확인 불가) · `count.js`는 전송 성공 뒤에만 오늘 방문 표시 저장(실패 시 다음에 다시 셈, tests/test_count_retry_1220.cjs) · 매일 08:13 KST 슬랙 보고 `tools/slack_visits.py`(오라클 `bash scripts/oracle_slack_visits_install.sh install`)
   3. ✅ 속보 홍보 글 필터(10/28 완료): live_news.JUNK 자기 홍보 말투, tests/test_junk.py
 
 ## 🛡 속보 갱신 멈춤 방지 (2026-11-29 사고 후)
