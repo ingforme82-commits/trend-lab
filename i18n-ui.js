@@ -30158,6 +30158,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Samsung có mặt ở Việt Nam, SK có mặt ở Malaya... Quy trình back-end bán dẫn chuyển sang 'Đông Nam Á'",
 "id": "Berita Terkini Samsung ada di Vietnam, SK ada di Malaya... Proses back-end semikonduktor berpindah ke 'Asia Tenggara'",
 "ar": "الأخبار العاجلة سامسونج في فيتنام، وSK في ماليزيا... العملية الخلفية لأشباه الموصلات تنتقل إلى \"جنوب شرق آسيا\""
+},
+"속보 집 팔려는 사람 늘고 금리는 상승…전문가 \"{0} 서울 집값 안정될 것\"": {
+"_mt": 1,
+"en": "Breaking News: More people are trying to sell their homes and interest rates are rising... Expert \"{0} Seoul housing prices will stabilize\"",
+"ja": "速報家売れようとする人増えて金利は上昇…専門家「{0}ソウルの住宅価格が安定する」",
+"zh-hans": "突发新闻：越来越多的人试图出售房屋，利率正在上升......专家“{0}首尔房价将稳定”",
+"zh-hant": "突發新聞：越來越多的人試圖出售房屋，利率正在上升......專家“{0}首爾房價將穩定”",
+"fr": "Dernières nouvelles : De plus en plus de personnes tentent de vendre leur maison et les taux d'intérêt augmentent... Expert \"{0} Les prix de l'immobilier à Séoul vont se stabiliser\"",
+"de": "Eilmeldung: Immer mehr Menschen versuchen, ihre Häuser zu verkaufen und die Zinssätze steigen ... Experte „{0} Die Immobilienpreise in Seoul werden sich stabilisieren“",
+"vi": "Tin nóng: Ngày càng có nhiều người muốn bán nhà và lãi suất ngày càng tăng... Chuyên gia \"{0} Giá nhà ở Seoul sẽ ổn định\"",
+"id": "Berita Terkini: Semakin banyak orang yang mencoba menjual rumah mereka dan suku bunga meningkat... Pakar \"{0} Harga rumah di Seoul akan stabil\"",
+"ar": "خبر عاجل: المزيد من الناس يحاولون بيع منازلهم وأسعار الفائدة آخذة في الارتفاع... خبير \"{0} أسعار المساكن في سيول سوف تستقر\""
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
