@@ -261,15 +261,21 @@ def render(d: dict, now: dt.datetime, phase: str | None = None) -> tuple[str, st
     o.append(f"{P}※ 본문에 언급된 종목·수치는 특정 시점의 시장 데이터이며 투자 판단의 근거로 사용될 수 없습니다. "
              f"투자 권유가 아닌 시장 정보 제공 목적의 글입니다. 실시간 뉴스: <a href=\"https://trlab.net/#news\" style=\"color:{NAVY};\">trlab.net</a> (자동 집계 {upd})</p>{SP}{SP}")
 
-    o.append(cta())
+    c = cta()
+    o.append(c)
     o.append(SP + SP)
 
     # 메모
+    import study_cta  # 12/20 운영자: CTA 에 지난 날짜가 남으면 게시 전에 알 수 있게
+    old = study_cta.stale_dates(c, now.date().isoformat())
     memo = [f"자동 원고 · 시황 데이터 {upd} · 생성 {now:%m/%d %H:%M}",
             "제목·요약 수치는 자동으로 뽑은 것입니다. 게시 전 HTS 수치와 등락 방향(▲▼·색상)을 한 번 더 대조하세요.",
             "운영자 판단(국면·대응 원칙)은 자동 원고에 들어 있지 않습니다. 필요하면 요약 아래에 직접 덧붙이세요."]
     if not ss:
         memo.append("S7·섹터 수급 데이터가 비어 있어 2번 섹션이 짧습니다.")
+    if old:
+        memo.append(f"⚠ 아래 스터디 CTA에 지난 날짜가 있습니다({', '.join(old)}) — cta.html 을 이번 달 일정으로 바꾸세요. "
+                    "짧은 안내 문구는 study-cta.txt(자동 갱신)를 쓰면 됩니다.")
     o.append(f'<div style="border:2px dashed #999999; padding:16px; line-height:210%;">{P}<b>메모 — 내부 참고용 · 블로그 게시 전 이 블록은 삭제</b></p>'
              + P + "<br>".join("• " + E(m) for m in memo) + "</p></div>")
 
@@ -302,6 +308,11 @@ def main() -> None:
     out.write_text(html_, encoding="utf-8")
     msg = push(html_, "cmo-post.html", now.strftime("%Y-%m-%d %H:%M")) if "--push" in sys.argv else "로컬만"
     print(f"{now:%Y-%m-%d %H:%M} cmo-post: {out} · {msg}")
+    try:  # 12/20 운영자: 📅 다가오는 그룹 스터디 짧은 CTA 도 함께 갱신(지난 회차 자동 제외)
+        import study_cta
+        print("study-cta:", study_cta.save_push(study_cta.build(), "--push" in sys.argv))
+    except Exception as e:  # noqa: BLE001 — 원고 생성은 계속
+        print("⚠ study-cta 실패:", e)
 
 
 if __name__ == "__main__":
