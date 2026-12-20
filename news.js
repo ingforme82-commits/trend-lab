@@ -211,7 +211,7 @@
     ? item.orig : item.text;
   let news = [], moves = [], series = {}, notes = [], candles = {}, candles1 = {}, sel = null, tag = "전체", shown = 10;
   // 속보 필터: 중요도·시간·검증·정렬(분류는 tag 칩)
-  const flt = { imp: "key", hrs: 0, ver: "all", sort: "new" };   // 12/19 운영자: 기본은 중요한 뉴스(중 이상·여러 곳 보도)만
+  const flt = { imp: "piv", hrs: 0, ver: "all", sort: "new" };   // 12/20 운영자: 전체 속보 기본은 변곡점 뉴스(다른 태그에선 '중요'), 12/19: 중요 = 중 이상·여러 곳 보도
   // 시황 구분·검색(2026-11-21 UX): 분류는 태그·출처 종류·문장 속 단어로만 나눈다(새 중요도 계산 없음)
   let view = "all", query = "";
   let tgsum = null, world = [], spot = [], trend = [], sectors = [], brief = null, kwFilter = null, momentum = null, watch = null, lev = null, flows = null, flowOpen = null;   // kwFilter: {label, rx}
@@ -3169,7 +3169,7 @@ SOFTWARE.
   function drawFilters() {
     const box = q("#newsFilt"); if (!box || box.dataset.ready) return;
     const sel = (k, label, opts) => `<label>${label}<select data-f="${k}">${opts.map(([v, t]) => `<option value="${v}"${String(flt[k]) === String(v) ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
-    box.innerHTML = sel("imp", "중요도", [["key", "중요"], ["major", "주요만"], ["all", "전체"]])
+    box.innerHTML = sel("imp", "중요도", [["piv", "변곡점"], ["key", "중요"], ["major", "주요만"], ["all", "전체"]])
       + sel("hrs", "시간", [[0, "전체"], [1, "1시간"], [3, "3시간"], [12, "12시간"]])
       + sel("ver", "검증", [["all", "전체"], ["ok", "공식·복수 출처만"], ["noun", "미확인 제외"], ["un", "미확인만"]])
       + sel("sort", "정렬", [["new", "최신순"], ["imp", "중요도순"], ["mkt", "시장 반응순"]]);
@@ -3218,7 +3218,10 @@ SOFTWARE.
     const byTag = (n) => tag === "전체" || (tag === PIV ? n.pivot : tag === STRAT ? isStrat(n) : n.tags.includes(tag));
     const byKw = (n) => !kwFilter || kwFilter.rx.test(n.text + " " + (n.orig || "") + " " + (n.sub || ""));
     const now = Date.now();
-    const byF = (n) => (flt.imp === "all" || (flt.imp === "key" ? isKey(n) : isMajor(n))) && (!flt.hrs || isRecent(n.ts, now, flt.hrs))
+    // 변곡점(기본): '전체' 칩에서만 변곡점 뉴스 — 다른 칩·고른 뉴스·변곡점이 없을 땐 '중요'로
+    const pivOnly = flt.imp === "piv" && tag === "전체" && !kwFilter && !query && news.some((n) => n.pivot);
+    const impOk = (n) => flt.imp === "all" || (pivOnly ? (n.pivot || n.ts === sel) : flt.imp === "major" ? isMajor(n) : isKey(n));
+    const byF = (n) => impOk(n) && (!flt.hrs || isRecent(n.ts, now, flt.hrs))
       && (flt.ver === "all" || (flt.ver === "ok" ? ["multi", "official"].includes(n.verify) : flt.ver === "noun" ? n.verify !== "unconfirmed" : n.verify === "unconfirmed"));
     const base = news.filter((n) => byKw(n) && byF(n) && bySearch(n));
     drawViews(base.filter(byTag));
@@ -3302,7 +3305,7 @@ SOFTWARE.
     shown = Math.max(shown, 40, at + 5);
     drawCharts(); drawList();
     if (!find()) {
-      kwFilter = null; query = ""; view = "all"; Object.assign(flt, { imp: "key", hrs: 0, ver: "all", sort: "new" });
+      kwFilter = null; query = ""; view = "all"; Object.assign(flt, { imp: "piv", hrs: 0, ver: "all", sort: "new" });
       const si = q("#newsSearch"); if (si) si.value = "";
       q("#newsFilt")?.querySelectorAll("select[data-f]").forEach((x) => { x.value = String(flt[x.dataset.f]); });
       drawTrend(); drawList();

@@ -4028,6 +4028,17 @@ window.TRL_UI = {
 "id": "Turun",
 "ar": "هبوط"
 },
+"변곡점": {
+"en": "Inflection",
+"ja": "変曲点",
+"zh-hans": "拐点",
+"zh-hant": "拐點",
+"fr": "Point d'inflexion",
+"de": "Wendepunkt",
+"vi": "Điểm đảo chiều",
+"id": "Titik balik",
+"ar": "نقطة تحول"
+},
 "{0} 기준": {
 "en": "As of {0}",
 "ja": "{0} 時点",
