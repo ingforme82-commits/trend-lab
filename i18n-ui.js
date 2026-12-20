@@ -30080,6 +30080,18 @@ window.TRL_UI = {
 "vi": "Một chiến lược chứng khoán là ưu tiên rủi ro đã quay trở lại do các chỉ số tín dụng được cải thiện, nhưng chất bán dẫn và KOSPI {0} vẫn trì trệ.",
 "id": "Salah satu strategi saham adalah preferensi risiko telah kembali karena perbaikan indikator kredit, namun semikonduktor dan KOSPI {0} masih stagnan.",
 "ar": "وتتمثل إحدى استراتيجيات الأسهم في عودة تفضيل المخاطر بسبب التحسينات في مؤشرات الائتمان، ولكن أشباه الموصلات ومؤشر كوسبي {0} ظلا راكدين."
+},
+"속보 삼성은 베트남, SK는 말레이… 반도체 후공정 '동남아'로 이동": {
+"_mt": 1,
+"en": "Breaking News Samsung is in Vietnam, SK is in Malaya... Semiconductor back-end process moves to ‘Southeast Asia’",
+"ja": "速報サムスンはベトナム、SKはマレー…半導体後工程「東南アジア」に移動",
+"zh-hans": "突发新闻 三星在越南、SK在马来亚……半导体后端工艺转移至“东南亚”",
+"zh-hant": "突發新聞 三星在越南、SK在馬來亞……半導體後端工藝轉移至“東南亞”",
+"fr": "Dernières nouvelles Samsung est au Vietnam, SK est en Malaisie... Le processus back-end des semi-conducteurs se déplace vers « l'Asie du Sud-Est »",
+"de": "Aktuelle Nachrichten: Samsung ist in Vietnam, SK in Malaysia ... Halbleiter-Back-End-Prozess wird nach „Südostasien“ verlagert",
+"vi": "Tin nóng Samsung có mặt ở Việt Nam, SK có mặt ở Malaya... Quy trình back-end bán dẫn chuyển sang 'Đông Nam Á'",
+"id": "Berita Terkini Samsung ada di Vietnam, SK ada di Malaya... Proses back-end semikonduktor berpindah ke 'Asia Tenggara'",
+"ar": "الأخبار العاجلة سامسونج في فيتنام، وSK في ماليزيا... العملية الخلفية لأشباه الموصلات تنتقل إلى \"جنوب شرق آسيا\""
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
