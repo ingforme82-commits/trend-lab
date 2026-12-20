@@ -29698,6 +29698,102 @@ window.TRL_UI = {
 "vi": "Tin nóng Phòng Thương mại và Công nghiệp Hàn Quốc \"Thị trường trái phiếu doanh nghiệp bị thu hẹp do lãi suất cao... làm sâu sắc thêm sự phân cực trong tài chính doanh nghiệp\"",
 "id": "Berita Terkini Kamar Dagang dan Industri Korea \"Pasar obligasi korporasi menyusut karena tingginya suku bunga... memperdalam polarisasi dalam pembiayaan korporasi\"",
 "ar": "خبر عاجل غرفة التجارة والصناعة الكورية \"انكماش سوق سندات الشركات بسبب ارتفاع أسعار الفائدة... وتعمق الاستقطاب في تمويل الشركات\""
+},
+"※ {0}/{1}({w}) 또는 {2}/{3}({w}) · 단톡방 투표 중({4}/{5} 토요일까지) · 시간 미정": {
+"_mt": 1,
+"en": "※ {0}/{1}({w}) or {2}/{3}({w}) · Group chat room voting ({4}/{5} until Saturday) · Time to be determined",
+"ja": "※{0}/{1}({w})または{2}/{3}({w})・ダントークバン投票中({4}/{5}土曜日まで)・時間未定",
+"zh-hans": "※ {0}/{1}({w})或{2}/{3}({w})·群聊投票({4}/{5}至周六)·时间待定",
+"zh-hant": "※ {0}/{1}({w})或{2}/{3}({w})·群聊投票({4}/{5}至週六)·時間待定",
+"fr": "※ {0}/{1}({w}) ou {2}/{3}({w}) · Vote de groupe dans le salon de discussion ({4}/{5} jusqu'à samedi) · Heure à déterminer",
+"de": "※ {0}/{1}({w}) oder {2}/{3}({w}) · Gruppenchatroom-Abstimmung ({4}/{5} bis Samstag) · Zeitpunkt wird noch festgelegt",
+"vi": "※ {0}/{1}({w}) hoặc {2}/{3}({w}) · Bỏ phiếu trong phòng trò chuyện nhóm ({4}/{5} cho đến thứ Bảy) · Thời gian được xác định",
+"id": "※ {0}/{1}({w}) atau {2}/{3}({w}) · Voting ruang obrolan grup ({4}/{5} hingga Sabtu) · Waktu akan ditentukan",
+"ar": "※ {0}/{1}({w}) أو {2}/{3}({w}) · التصويت في غرفة الدردشة الجماعية ({4}/{5} حتى السبت) · سيتم تحديد الوقت لاحقًا"
+},
+"WTI ${0} ({1}%, 기준 {2}시간 전 ${3})": {
+"_mt": 1,
+"en": "WTI ${0} ({1}%, as of {2} hours ago ${3})",
+"ja": "WTI ${0} ({1}%, 基準 {2}時間前 ${3})",
+"zh-hans": "WTI ${0}（{1}%，截至 {2} 小时前 ${3}）",
+"zh-hant": "WTI ${0}（{1}%，截至 {2} 小時前 ${3}）",
+"fr": "WTI {0} $ ({1} %, il y a {2} heures ${3})",
+"de": "WTI ${0} ({1}%, Stand {2} Stunden vor ${3})",
+"vi": "WTI ${0} ({1}%, tính đến {2} giờ trước ${3})",
+"id": "WTI ${0} ({1}%, per {2} jam yang lalu ${3})",
+"ar": "خام غرب تكساس الوسيط ${0} ({1}%، اعتبارًا من {2} ساعات مضت ${3})"
+},
+"속보 하반기 여전채 {0}兆 순매수…반도체 잉여현금도 가세 [fn마켓워치]": {
+"_mt": 1,
+"en": "Breaking news, second half of the year, {0} 兆 net purchase… Semiconductor surplus cash also added [fn Market Watch]",
+"ja": "速報下半期女戦債 {0}兆純買収…半導体余剰現金も加勢 [fnマーケットウォッチ]",
+"zh-hans": "爆料，下半年，{0}兆净买入…半导体盈余现金又添[fn Market Watch]",
+"zh-hant": "爆料，下半年，{0}兆淨買入…半導體盈餘現金又添[fn Market Watch]",
+"fr": "Dernières nouvelles, second semestre, {0} 兆 achat net… L'excédent de trésorerie des semi-conducteurs a également été ajouté [fn Market Watch]",
+"de": "Eilmeldungen, zweite Jahreshälfte, {0} 兆 Nettokauf… Auch überschüssige Barmittel für Halbleiter kamen hinzu [fn Market Watch]",
+"vi": "Tin nóng, nửa cuối năm, {0} 兆 mua ròng… Tiền mặt dư thừa bán dẫn cũng được thêm vào [fn Market Watch]",
+"id": "Berita terkini, paruh kedua tahun ini, {0} 兆 pembelian bersih… Surplus uang tunai semikonduktor juga ditambahkan [fn Market Watch]",
+"ar": "الأخبار العاجلة، النصف الثاني من العام، {0} 兆 صافي الشراء... تمت إضافة فائض النقد لأشباه الموصلات أيضًا [fn Market Watch]"
+},
+"{0}/{1} 마지막 체결": {
+"_mt": 1,
+"en": "{0}/{1} Last conclusion",
+"ja": "{0}/{1}最終締結",
+"zh-hans": "{0}/{1} 最后结论",
+"zh-hant": "{0}/{1} 最後結論",
+"fr": "{0}/{1} Dernière conclusion",
+"de": "{0}/{1} Letzte Schlussfolgerung",
+"vi": "{0}/{1} Kết luận cuối cùng",
+"id": "{0}/{1} Kesimpulan terakhir",
+"ar": "{0}/{1} الاستنتاج الأخير"
+},
+"{0}개": {
+"_mt": 1,
+"en": "{0}",
+"ja": "{0}個",
+"zh-hans": "{0}",
+"zh-hant": "{0}",
+"fr": "{0}",
+"de": "{0}",
+"vi": "{0}",
+"id": "{0}",
+"ar": "{0}"
+},
+"{0}일선 위 · 국내 {1}개 중": {
+"_mt": 1,
+"en": "{0}On the front line · Among {1} domestic",
+"ja": "{0}一線上・国内{1}個中",
+"zh-hans": "{0}在前线·{1}国内",
+"zh-hant": "{0}在前線·{1}國內",
+"fr": "{0}En première ligne · Parmi {1} nationaux",
+"de": "{0}An vorderster Front · Unter {1} Inland",
+"vi": "{0}Trên tiền tuyến · Trong số {1} trong nước",
+"id": "{0}Di garis depan · Di antara {1} domestik",
+"ar": "{0}على الخط الأمامي · بين {1} محليًا"
+},
+"미국 {0}개 중": {
+"_mt": 1,
+"en": "Of {0} United States",
+"ja": "アメリカ{0}",
+"zh-hans": "{0} 美国",
+"zh-hant": "{0} 美國",
+"fr": "De {0} États-Unis",
+"de": "Von {0} Vereinigte Staaten",
+"vi": "Của {0} Hoa Kỳ",
+"id": "Dari {0} Amerika Serikat",
+"ar": "من {0} الولايات المتحدة"
+},
+"위 +{0}%": {
+"_mt": 1,
+"en": "Above +{0}%",
+"ja": "上+{0}%",
+"zh-hans": "高于 +{0}%",
+"zh-hant": "高於 +{0}%",
+"fr": "Au-dessus de +{0} %",
+"de": "Über +{0}%",
+"vi": "Trên +{0}%",
+"id": "Di atas +{0}%",
+"ar": "أعلى من +{0}%"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
