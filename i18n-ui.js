@@ -29794,6 +29794,30 @@ window.TRL_UI = {
 "vi": "Trên +{0}%",
 "id": "Di atas +{0}%",
 "ar": "أعلى من +{0}%"
+},
+"이투데이": {
+"_mt": 1,
+"en": "Etoday",
+"ja": "イトデー",
+"zh-hans": "今天",
+"zh-hant": "今天",
+"fr": "Etaujourd'hui",
+"de": "Heute",
+"vi": "Etoday",
+"id": "Hari ini",
+"ar": "اليوم"
+},
+"속보 한미 '핵잠수함·마스가' 속도 내나..반도체·車 대미 투자는 부담": {
+"_mt": 1,
+"en": "Breaking News: Is ROK-U.S. nuclear submarine Masuga speeding up? Investment in semiconductors and vehicles is burdensome",
+"ja": "速報韓米「核潜水艦・マスガ」スピードが出る…半導体・車対米投資は負担",
+"zh-hans": "突发新闻：韩美是否增须号核潜艇加速？半导体和汽车投资繁重",
+"zh-hant": "突發新聞：韓美是否增須號核潛艇加速？半導體和汽車投資繁重",
+"fr": "Dernières nouvelles : la République de Corée et les États-Unis sont-ils liés ? Le sous-marin nucléaire Masuga accélère-t-il ? L’investissement dans les semi-conducteurs et les véhicules est onéreux",
+"de": "Eilmeldung: Ist ROK-U.S. Beschleunigt das Atom-U-Boot Masuga? Investitionen in Halbleiter und Fahrzeuge sind belastend",
+"vi": "Tin nóng: ROK-U.S. tàu ngầm hạt nhân Masuga tăng tốc? Đầu tư vào chất bán dẫn và phương tiện là gánh nặng",
+"id": "Berita Terkini: Apakah ROK-AS. kapal selam nuklir Masuga melaju kencang? Investasi pada semikonduktor dan kendaraan sangat memberatkan",
+"ar": "الأخبار العاجلة: هل جمهورية كوريا والولايات المتحدة؟ تسريع الغواصة النووية ماسوغا؟ الاستثمار في أشباه الموصلات والمركبات مرهق"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
