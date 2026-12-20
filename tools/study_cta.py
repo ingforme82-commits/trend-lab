@@ -84,7 +84,7 @@ def build(today: str | None = None, md: bool = False) -> str:
         when = f"{d.month}/{d.day}({WD[d.weekday()]})"
         tm = (_hour(t) + _end(s.get("end", ""))) if t else ""
         if s.get("date_note") and not s.get("time"):
-            when = f"{when} 예정"
+            when = "날짜 확정 전"     # 12/20 운영자: 투표 중인 날짜를 하나로 적지 않는다 — 후보는 아래 ※ 줄
         no = f" {s['no']}회" if s.get("no") else ""
         out.append(f"{sr.get('short', '그룹 스터디')}{no} · {when}{' ' + tm if tm else ''}")
         if s.get("series") == "book" and s.get("book"):
