@@ -9,7 +9,8 @@ import chan  # noqa: E402
 KST = ZoneInfo("Asia/Seoul")
 
 
-def test_correction_replaces_close_and_keeps_range():
+def test_correction_replaces_close_and_keeps_range(monkeypatch):
+    monkeypatch.setattr(chan, "_load", lambda p: {"005930": {"2026-12-18": 178100}, "000660": {"2026-12-18": 1225000}} if p == chan.KR_CORRECTIONS else {})
     now = datetime(2026, 12, 19, 7, 0, tzinfo=KST)
     rows = [["12/17", 180700.0, 181000.0, 176200.0, 179000.0], ["12/18", 179000.0, 180900.0, 175900.0, 177800.0]]
     out = chan.kr_daily_corrections("005930", rows, now)
