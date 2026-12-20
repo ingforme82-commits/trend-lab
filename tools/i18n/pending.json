@@ -1,4 +1,11 @@
 {
+", 필라델피아": {
+"de": ", Philadelphia",
+"en": ", Philadelphia",
+"fr": ", Philadelphie",
+"zh-hans": ", 费城",
+"zh-hant": ", 費城"
+},
 "Cathay 가권 {0}X 일봉·지지와 저항·{1}일선": {
 "ja": "Cathay 家巻{0}X 一峰・支持と抵抗・{1}一線"
 },
@@ -20,11 +27,127 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
+"가치투자클럽은 우선주 활용 시 {0}조~{1}조원 규모 자사주 추가 매입·소각이 가능하다는 증권가 분석을 소개": {
+"de": "Der Value Investment Club führte eine Wertpapieranalyse ein, die ergab, dass zusätzliche Käufe und Stornierungen eigener Aktien im Wert zwischen {0} Billionen und {1} Billionen Won möglich sind, wenn Vorzugsaktien verwendet werden.",
+"en": "Value Investment Club introduced a securities analysis that found that additional purchases and cancellations of treasury stocks worth between {0} and {1} trillion won are possible when using preferred stocks.",
+"fr": "Value Investment Club a présenté une analyse de titres qui a révélé que des achats et des annulations supplémentaires d'actions propres d'une valeur comprise entre {0} billion et {1} billion de won sont possibles lors de l'utilisation d'actions privilégiées.",
+"zh-hans": "价值投资俱乐部推出的证券分析发现，使用优先股时，可能会额外购买和取消价值在{0}至{1}万亿韩元之间的库存股。",
+"zh-hant": "價值投資俱樂部推出的證券分析發現，使用優先股時，可能會額外購買和取消價值在{0}至{1}萬億韓元之間的庫存股。"
+},
+"기타": {
+"de": "Gitarre",
+"en": "guitar",
+"fr": "guitare",
+"zh-hans": "吉他",
+"zh-hant": "吉他"
+},
+"나쁜양파는 오픈AI 매출(ARR) 둔화가 AI 밸류체인에 영향을 줄 수 있어 ARR 추이를 살펴야 한다고 봄": {
+"de": "Bad Onion glaubt, dass die Verlangsamung der offenen KI-Verkäufe (ARR) Auswirkungen auf die KI-Wertschöpfungskette haben könnte, daher ist es notwendig, den ARR-Trend zu betrachten.",
+"en": "Bad Onion believes that the slowdown in open AI sales (ARR) may affect the AI value chain, so it is necessary to look at the ARR trend.",
+"fr": "Bad Onion estime que le ralentissement des ventes ouvertes d'IA (ARR) peut affecter la chaîne de valeur de l'IA, il est donc nécessaire d'examiner la tendance ARR.",
+"zh-hans": "Bad Onion believes that the slowdown in open AI sales (ARR) may affect the AI value chain, so it is necessary to look at the ARR trend.",
+"zh-hant": "Bad Onion believes that the slowdown in open AI sales (ARR) may affect the AI value chain, so it is necessary to look at the ARR trend."
+},
+"미 국무장관은 호르무즈 해협 항로 대부분이 재개됐으나 이란산 원유 반출은 여전히 막혀 있다고 밝힘": {
+"de": "Der US-Außenminister sagte, die meisten Routen über die Straße von Hormus seien wieder geöffnet, der Export von iranischem Rohöl sei jedoch weiterhin blockiert.",
+"en": "The U.S. Secretary of State said most of the Strait of Hormuz routes have reopened, but the export of Iranian crude oil is still blocked.",
+"fr": "Le secrétaire d'État américain a déclaré que la plupart des routes du détroit d'Ormuz avaient été rouvertes, mais que l'exportation de pétrole brut iranien restait bloquée.",
+"zh-hans": "The U.S. Secretary of State said most of the Strait of Hormuz routes have reopened, but the export of Iranian crude oil is still blocked.",
+"zh-hant": "The U.S. Secretary of State said most of the Strait of Hormuz routes have reopened, but the export of Iranian crude oil is still blocked."
+},
+"미래에셋 전략": {
+"de": "Mirae Asset-Strategie",
+"en": "Mirae Asset Strategy",
+"fr": "Stratégie d'actifs Mirae",
+"zh-hans": "未来资产策略",
+"zh-hant": "未來資產策略"
+},
+"미래에셋 전략은 {0}월 {1}주차 이익 전망이 미국·대만 등 선진국 중심 상향, 브라질·중국은 하향이라고 정리": {
+"de": "Die Strategie von Mirae Asset fasst zusammen, dass die Parkgewinnprognosen für März {0} und {1} für fortgeschrittene Länder wie die Vereinigten Staaten und Taiwan nach oben und für Brasilien und China nach unten gerichtet sind.",
+"en": "Mirae Asset's strategy summarizes that parking profit forecasts for March {0} and {1} are upward for advanced countries such as the United States and Taiwan, and downward for Brazil and China.",
+"fr": "La stratégie de Mirae Asset résume que les prévisions de bénéfices du stationnement pour mars {0} et {1} sont à la hausse pour les pays avancés comme les États-Unis et Taiwan, et à la baisse pour le Brésil et la Chine.",
+"zh-hans": "Mirae Asset的策略总结称，美国和台湾等先进国家的3月停车盈利预测{0}和{1}上调，巴西和中国下调。",
+"zh-hant": "Mirae Asset的策略總結稱，美國和臺灣等先進國家的3月停車盈利預測{0}和{1}上調，巴西和中國下調。"
+},
+"사우디 주도 연합군은 예멘 후티 반군 드론이 제다의 가스 시설을 공격했다고 발표": {
+"de": "Nach Angaben der von Saudi-Arabien geführten Koalition haben Drohnen der Huthi-Rebellen im Jemen Gasanlagen in Jeddah angegriffen",
+"en": "Saudi-led coalition says Yemen's Houthi rebel drones attacked gas facilities in Jeddah",
+"fr": "La coalition dirigée par l'Arabie saoudite affirme que les drones des rebelles houthis du Yémen ont attaqué des installations gazières à Djeddah",
+"zh-hans": "Saudi-led coalition says Yemen's Houthi rebel drones attacked gas facilities in Jeddah",
+"zh-hant": "Saudi-led coalition says Yemen's Houthi rebel drones attacked gas facilities in Jeddah"
+},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"삼성전자가 {0}월에 남은 주주환원 재원 규모와 집행 방안을 정할 예정이라는 보도를 가치투자클럽이 전함": {
-"ja": "サムスン電子が{0}月に残った株主還元財源規模と執行案を定める予定だという報道を価値投資クラブが伝える"
+"선진국 이익은 상향, 신흥국은 하향으로 지역별 흐름이 갈린다고 봄": {
+"de": "Man geht davon aus, dass die regionalen Trends divergieren, wobei die Gewinne in den entwickelten Ländern steigen und die in den Schwellenländern sinken.",
+"en": "It is believed that regional trends are diverging, with profits in developed countries moving upward and those in emerging countries moving downward.",
+"fr": "On estime que les tendances régionales divergent, les bénéfices des pays développés étant à la hausse et ceux des pays émergents à la baisse.",
+"zh-hans": "人们认为，地区趋势呈现分化，发达国家利润上升，新兴国家利润下降。",
+"zh-hant": "人們認為，地區趨勢呈現分化，發達國家利潤上升，新興國家利潤下降。"
+},
+"속보 트럼프의 이란 딜레마: '전쟁 없음, 평화 없음'이 효과가 있는가?": {
+"de": "AKTUELLE NACHRICHTEN Trumps Iran-Dilemma: Funktioniert „Kein Krieg, kein Frieden“?",
+"en": "BREAKING NEWS Trump's Iran Dilemma: Does 'No War, No Peace' Work?",
+"fr": "DERNIÈRES NOUVELLES Le dilemme iranien de Trump : « Pas de guerre, pas de paix » fonctionne-t-il ?",
+"zh-hans": "突发新闻 特朗普的伊朗困境：“没有战争就没有和平”有效吗？",
+"zh-hant": "突發新聞 特朗普的伊朗困境：“沒有戰爭就沒有和平”有效嗎？"
+},
+"시타델 보고서를 근거로 AI 투자 전망이 다시 긍정으로 돌아선 것으로 봄": {
+"de": "Basierend auf dem Citadel-Bericht scheinen sich die Aussichten für KI-Investitionen wieder positiv entwickelt zu haben.",
+"en": "Based on the Citadel report, the outlook for AI investment appears to have turned positive again.",
+"fr": "D’après le rapport Citadel, les perspectives d’investissement dans l’IA semblent être redevenues positives.",
+"zh-hans": "Based on the Citadel report, the outlook for AI investment appears to have turned positive again.",
+"zh-hant": "Based on the Citadel report, the outlook for AI investment appears to have turned positive again."
+},
+"신용지표 개선으로 위험선호가 회복된 것으로 봄(단 반도체·코스피{0}은 정체)": {
+"de": "Es scheint, dass sich die Risikopräferenz aufgrund der Verbesserung der Kreditindikatoren erholt hat (Halbleiter und KOSPI {0} stagnierten jedoch).",
+"en": "It is believed that risk preference has recovered due to the improvement in credit indicators (however, semiconductor and KOSPI {0} have stagnated).",
+"fr": "Il semble que la préférence pour le risque se soit redressée grâce à l'amélioration des indicateurs de crédit (en revanche, les semi-conducteurs et le KOSPI {0} ont stagné).",
+"zh-hans": "相信由于信用指标的改善，风险偏好已经恢复（然而，半导体和KOSPI{0}却停滞不前）。",
+"zh-hant": "相信由於信用指標的改善，風險偏好已經恢復（然而，半導體和KOSPI{0}卻停滯不前）。"
+},
+"오픈AI 대출 기관들이 AI 칩 담보 금융 기간을 {0}년에서 최단 {1}년으로 줄이는 등 조건을 강화했다는 보도": {
+"de": "Berichten zufolge haben Open-AI-Kreditgeber ihre Bedingungen verschärft, einschließlich der Verkürzung der Finanzierungsdauer für KI-Chip-Sicherheiten von {0} Jahren auf das kürzeste {1} Jahr.",
+"en": "Reports say that Open AI lenders have strengthened their conditions, including reducing the AI chip collateral financing period from {0} years to the shortest {1} year.",
+"fr": "Les rapports indiquent que les prêteurs Open AI ont renforcé leurs conditions, notamment en réduisant la période de financement de la garantie des puces AI de {0} ans à la plus courte {1} année.",
+"zh-hans": "报道称，Open AI 贷款机构强化了条件，包括将 AI 芯片抵押融资期限从 {0} 年缩短至最短 {1} 年。",
+"zh-hant": "報道稱，Open AI 貸款機構強化了條件，包括將 AI 晶片抵押融資期限從 {0} 年縮短至最短 {1} 年。"
+},
+"오픈AI 자금조달 조건 악화로 AI 밸류체인에 부담이 생길 수 있다고 봄": {
+"de": "Es wird davon ausgegangen, dass sich verschlechternde Finanzierungsbedingungen für Open AI eine Belastung für die KI-Wertschöpfungskette darstellen könnten.",
+"en": "It is believed that worsening Open AI financing conditions may place a burden on the AI value chain.",
+"fr": "On estime que la détérioration des conditions de financement de l’IA ouverte pourrait constituer un fardeau pour la chaîne de valeur de l’IA.",
+"zh-hans": "It is believed that worsening Open AI financing conditions may place a burden on the AI value chain.",
+"zh-hant": "It is believed that worsening Open AI financing conditions may place a burden on the AI value chain."
+},
+"이란 의회가 새 석유부 장관을 승인했고, 콤 시 원유 창고에서 화재가 났다는 현지 보도": {
+"de": "Das iranische Parlament bestätigt den neuen Ölminister. Lokalen Berichten zufolge bricht in einem Rohöllager in der Stadt Qom ein Feuer aus",
+"en": "Iranian parliament approves new oil minister, local reports say fire breaks out at crude oil warehouse in Qom city",
+"fr": "Le parlement iranien approuve le nouveau ministre du Pétrole, des rapports locaux indiquent qu'un incendie se déclare dans un entrepôt de pétrole brut dans la ville de Qom",
+"zh-hans": "Iranian parliament approves new oil minister, local reports say fire breaks out at crude oil warehouse in Qom city",
+"zh-hant": "Iranian parliament approves new oil minister, local reports say fire breaks out at crude oil warehouse in Qom city"
+},
+"이번 주 일정: 일본 의회 폐회, 우에다 일본은행 총재 연설, 태국 금리 결정": {
+"de": "Der Zeitplan dieser Woche: Vertagung des japanischen Parlaments, Rede des Gouverneurs der Bank of Japan, Ueda, Zinsentscheidung für Thailand",
+"en": "This week's schedule: Adjournment of the Japanese Parliament, Bank of Japan Governor Ueda's speech, Thailand interest rate decision",
+"fr": "Au programme de cette semaine : suspension du Parlement japonais, discours du gouverneur de la Banque du Japon, Ueda, décision sur les taux d'intérêt en Thaïlande",
+"zh-hans": "This week's schedule: Adjournment of the Japanese Parliament, Bank of Japan Governor Ueda's speech, Thailand interest rate decision",
+"zh-hant": "This week's schedule: Adjournment of the Japanese Parliament, Bank of Japan Governor Ueda's speech, Thailand interest rate decision"
+},
+"카이에 드 마켓는 시타델 증권 전략 보고서를 인용해 AI 투자 전망이 여름 이후 처음 긍정으로 바뀐 것으로 봄": {
+"de": "Unter Berufung auf einen Strategiebericht von Citadel Securities glaubt Caied de Marquette, dass sich die Aussichten für KI-Investitionen zum ersten Mal seit dem Sommer positiv entwickelt haben.",
+"en": "Caied de Market, citing a Citadel Securities strategy report, believes that the outlook for AI investment has turned positive for the first time since the summer.",
+"fr": "Citant un rapport stratégique de Citadel Securities, Caied de Marquette estime que les perspectives d'investissement dans l'IA sont devenues positives pour la première fois depuis l'été.",
+"zh-hans": "Caied de Market 援引 Citadel 证券策略报告认为，人工智能投资前景自夏季以来首次转为乐观。",
+"zh-hant": "Caied de Market 援引 Citadel 證券策略報告認為，人工智慧投資前景自夏季以來首次轉為樂觀。"
+},
+"코스피{0} {1} (-{2}%, 기준 {3}시간 전 {4}) · 나스닥{5} {6} (-{7}%, 기준 {8}시간 전 {9}) · S&P{10} {11} (-{12}%, 기준 {13}시간 전 {14}) · WTI ${15} (-{16}%, 기준 {17}시간 전 ${18}) · 브렌트 ${19} (-{20}%, 기준 {21}시간 전 ${22}) · 금 ${23} (-{24}%, 기준 {25}시간 전 ${26}) · 원/달러 {27} (+{28}%, 기준 전일 종가 {29}) · 속보 트럼프의 이란 딜레마: '전쟁 없음, 평화 없음'이 효과가 있는가? · 알자지라": {
+"de": "KOSPI{0} {1} (-{2} %, vor {3} Stunden {4}) · NASDAQ{5} {6} (-{7} %, vor {8} Stunden {9}) · S&P{10} {11} (-{12} %, vor {13} Stunden {14}) · WTI ${15} (-{16} %, vor {17} Stunden {18}) · Brent ${19} (-{20}%, basierend auf {21} Stunden vor ${22}) · Gold ${23} (-{24}%, basierend auf {25} Stunden vor ${26}) · Won/USD {27} (+{28}%, basierend auf dem Schlusskurs des Vortages {29}) · Aktuelle Nachrichten Trumps Iran-Dilemma: Funktioniert „Kein Krieg, kein Frieden“? · Al Jazeera",
+"en": "KOSPI{0} {1} (-{2}%, {3} hours ago {4}) · NASDAQ{5} {6} (-{7}%, {8} hours ago {9}) · S&P{10} {11} (-{12}%, {13} hours ago {14}) · WTI ${15} (-{16}%, {17} hours ago ${18}) · Brent ${19} (-{20}%, based on {21} hours ago ${22}) · Gold ${23} (-{24}%, based on {25} hours ago ${26}) · Won/USD {27} (+{28}%, based on previous day's closing price {29}) · Breaking News Trump's Iran Dilemma: Does 'No War, No Peace' Work? · Al Jazeera",
+"fr": "KOSPI{0} {1} (-{2}%, il y a {3} heures {4}) · NASDAQ{5} {6} (-{7}%, il y a {8} heures {9}) · S&P{10} {11} (-{12}%, il y a {13} heures {14}) · WTI ${15} (-{16}%, {17} heures il y a {18} $) · Brent ${19} (-{20}%, basé sur il y a {21} heures ${22}) · Or ${23} (-{24}%, basé sur il y a {25} heures ${26}) · Won/USD {27} (+{28}%, basé sur le cours de clôture de la veille {29}) · Dernières nouvelles Le dilemme iranien de Trump : est-ce que « pas de guerre, pas de paix » fonctionne ? · Al Jazeera",
+"zh-hans": "KOSPI{0} {1} (-{2}%, {3} 小时前 {4}) · 纳斯达克指数{5} {6} (-{7}%, {8} 小时前 {9}) · 标准普尔{10} {11} (-{12}%, {13} 小时前 {14}) · WTI ${15} (-{16}%, {17} 小时前 ${18}) · 布伦特原油${19}（-{20}%，基于{21}小时前${22}）·黄金${23}（-{24}%，基于{25}小时前${26}）·韩元/美元{27}（+{28}%，基于前一天收盘价{29}）·突发新闻特朗普的伊朗困境：“没有战争，没有和平”有效吗？ · 半岛电视台",
+"zh-hant": "KOSPI{0} {1} (-{2}%, {3} 小時前 {4}) · 納斯達克指數{5} {6} (-{7}%, {8} 小時前 {9}) · 標準普爾{10} {11} (-{12}%, {13} 小時前 {14}) · WTI ${15} (-{16}%, {17} 小時前 ${18}) · 布倫特原油${19}（-{20}%，基於{21}小時前${22}）·黃金${23}（-{24}%，基於{25}小時前${26}）·韓元/美元{27}（+{28}%，基於前一天收盤價{29}）·突發新聞特朗普的伊朗困境：“沒有戰爭，沒有和平”有效嗎？ · 半島電視臺"
 },
 "하나 주식전략": {
 "ar": "استراتيجية الأسهم هانا",
@@ -35,5 +158,19 @@
 "vi": "Chiến lược cổ phiếu Hana",
 "zh-hans": "韩亚股票策略",
 "zh-hant": "韓亞股票策略"
+},
+"하나 주식전략 · 미래에셋 전략": {
+"de": "Hana-Aktienstrategie · Mirae-Asset-Strategie",
+"en": "Hana Stock Strategy · Mirae Asset Strategy",
+"fr": "Stratégie boursière Hana · Stratégie d'actifs Mirae",
+"zh-hans": "韩亚股票策略·未来资产策略",
+"zh-hant": "韓亞股票策略·未來資產策略"
+},
+"하나 주식전략은 신용지표 개선 등으로 위험선호가 회복됐지만 반도체·한국은 상대적으로 약했다고 봄": {
+"de": "Bei der Aktienstrategie hat sich die Risikopräferenz jedoch aufgrund verbesserter Kreditindikatoren erholt, Halbleiter und Korea waren jedoch relativ schwach.",
+"en": "However, in the stock strategy, risk preference has recovered due to improvements in credit indicators, but semiconductors and Korea have been relatively weak.",
+"fr": "Cependant, dans la stratégie sur les actions, la préférence pour le risque s'est rétablie grâce à l'amélioration des indicateurs de crédit, mais les semi-conducteurs et la Corée ont été relativement faibles.",
+"zh-hans": "不过个股策略上，由于信用指标改善，风险偏好有所恢复，但半导体和韩国表现相对疲软。",
+"zh-hant": "不過個股策略上，由於信用指標改善，風險偏好有所恢復，但半導體和韓國表現相對疲軟。"
 }
 }
