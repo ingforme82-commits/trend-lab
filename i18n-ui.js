@@ -29621,6 +29621,18 @@ window.TRL_UI = {
 "vi": "Tin nóng: Ngoại trưởng Mỹ cho biết hầu hết các tuyến đường qua eo biển Hormuz đã mở cửa trở lại, chỉ còn dầu thô Iran là vẫn bị cấm xuất khẩu",
 "id": "Berita Terkini: Menteri Luar Negeri AS mengatakan sebagian besar rute Selat Hormuz telah dibuka kembali, namun hanya minyak mentah Iran yang masih dilarang untuk diekspor.",
 "ar": "عاجل: وزير الخارجية الأمريكي يقول إن معظم طرق مضيق هرمز أعيد فتحها، لكن النفط الخام الإيراني فقط هو الذي لا يزال محظورًا التصدير"
+},
+"속보 대한상의 \"고금리에 회사채 시장 위축…기업 자금조달 양극화 심화\"": {
+"_mt": 1,
+"en": "Breaking News Korea Chamber of Commerce and Industry \"Corporate bond market shrinking due to high interest rates... deepening polarization in corporate financing\"",
+"ja": "速報大韓賞「高金利に社債市場萎縮…企業資金調達双極化深化」",
+"zh-hans": "韩国商工会议所突发新闻“高利率导致企业债券市场萎缩……企业融资两极分化加剧”",
+"zh-hant": "韓國商工會議所突發新聞“高利率導致企業債券市場萎縮……企業融資兩極分化加劇”",
+"fr": "Dernières nouvelles Chambre de Commerce et d'Industrie de Corée « Le marché des obligations d'entreprises se contracte en raison des taux d'intérêt élevés... la polarisation s'accentue dans le financement des entreprises »",
+"de": "Aktuelle Nachrichten Koreanische Industrie- und Handelskammer „Markt für Unternehmensanleihen schrumpft aufgrund hoher Zinssätze ... zunehmende Polarisierung bei der Unternehmensfinanzierung“",
+"vi": "Tin nóng Phòng Thương mại và Công nghiệp Hàn Quốc \"Thị trường trái phiếu doanh nghiệp bị thu hẹp do lãi suất cao... làm sâu sắc thêm sự phân cực trong tài chính doanh nghiệp\"",
+"id": "Berita Terkini Kamar Dagang dan Industri Korea \"Pasar obligasi korporasi menyusut karena tingginya suku bunga... memperdalam polarisasi dalam pembiayaan korporasi\"",
+"ar": "خبر عاجل غرفة التجارة والصناعة الكورية \"انكماش سوق سندات الشركات بسبب ارتفاع أسعار الفائدة... وتعمق الاستقطاب في تمويل الشركات\""
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
