@@ -2,6 +2,50 @@
  * 키 = 한국어 문구(숫자는 {0},{1}… 자리표, 요일 (월)…(일)은 ({w})). zh-hant 는 zh-hans 를 OpenCC(s2twp)로 변환.
  * 새 고정 문구를 넣으면 여기에 10개 언어(en·ja·zh-hans·zh-hant·fr·de·vi·id·ar)를 함께 추가한다(12/5 de·vi·id·ar 전체 추가) — tests/test_i18n_ui.py 가 빠진 문구를 잡는다. */
 window.TRL_UI = {
+"추세추종 정기 스터디는 매월 둘째 주 토요일 오전 {0}시 열립니다.": {
+"en": "The trend-following study meets on the second Saturday of each month at {0} a.m.",
+"ja": "トレンドフォロー定例勉強会は毎月第2土曜日の午前{0}時に開きます。",
+"zh-hans": "趋势跟踪定期学习会于每月第二个星期六上午{0}点举行。",
+"zh-hant": "趨勢跟蹤定期學習會於每月第二個星期六上午{0}點舉行。",
+"fr": "La séance de suivi de tendance a lieu le deuxième samedi de chaque mois à {0} h.",
+"de": "Das Trendfolge-Studium findet am zweiten Samstag jedes Monats um {0} Uhr statt.",
+"vi": "Buổi học theo xu hướng diễn ra vào thứ Bảy tuần thứ hai mỗi tháng lúc {0} giờ sáng.",
+"id": "Studi rutin mengikuti tren diadakan setiap Sabtu kedua tiap bulan pukul {0} pagi.",
+"ar": "تُعقد دراسة تتبّع الاتجاه يوم السبت الثاني من كل شهر الساعة {0} صباحًا."
+},
+"성장주 발굴 독서 토론은 매월 마지막 주 월요일 오전 {0}시 열립니다.": {
+"en": "The growth-stock book discussion meets on the last Monday of each month at {0} a.m.",
+"ja": "成長株発掘読書会は毎月最終月曜日の午前{0}時に開きます。",
+"zh-hans": "成长股发掘读书会于每月最后一个星期一上午{0}点举行。",
+"zh-hant": "成長股發掘讀書會於每月最後一個星期一上午{0}點舉行。",
+"fr": "La discussion de lecture sur les valeurs de croissance a lieu le dernier lundi de chaque mois à {0} h.",
+"de": "Die Lesediskussion zu Wachstumsaktien findet am letzten Montag jedes Monats um {0} Uhr statt.",
+"vi": "Buổi thảo luận sách cổ phiếu tăng trưởng diễn ra vào thứ Hai cuối cùng mỗi tháng lúc {0} giờ sáng.",
+"id": "Diskusi buku saham pertumbuhan diadakan setiap Senin terakhir tiap bulan pukul {0} pagi.",
+"ar": "تُعقد مناقشة كتب أسهم النمو يوم الاثنين الأخير من كل شهر الساعة {0} صباحًا."
+},
+"일정 안내와 참여 신청은 카카오톡 오픈채팅에서 받습니다.": {
+"en": "Schedules and sign-ups are handled in the KakaoTalk open chat.",
+"ja": "日程案内と参加申込はカカオトークのオープンチャットで受け付けます。",
+"zh-hans": "日程通知和报名请通过 KakaoTalk 开放聊天室。",
+"zh-hant": "日程通知和報名請透過 KakaoTalk 開放聊天室。",
+"fr": "Calendrier et inscriptions via le chat ouvert KakaoTalk.",
+"de": "Termine und Anmeldung im KakaoTalk-Chat.",
+"vi": "Lịch và đăng ký qua nhóm chat mở KakaoTalk.",
+"id": "Jadwal dan pendaftaran lewat obrolan terbuka KakaoTalk.",
+"ar": "المواعيد والتسجيل عبر دردشة KakaoTalk المفتوحة."
+},
+"🤖 trlab AI는 이 사이트가 직접 묶은 섹터이며 ETF가 아닙니다.": {
+"en": "🤖 trlab AI is a sector grouped by this site, not an ETF.",
+"ja": "🤖 trlab AIは当サイトが独自にまとめたセクターで、ETFではありません。",
+"zh-hans": "🤖 trlab AI 是本站自行组合的板块，不是 ETF。",
+"zh-hant": "🤖 trlab AI 是本站自行組合的板塊，不是 ETF。",
+"fr": "🤖 trlab AI est un secteur constitué par ce site, ce n’est pas un ETF.",
+"de": "🤖 trlab AI ist ein von dieser Seite zusammengestellter Sektor, kein ETF.",
+"vi": "🤖 trlab AI là nhóm ngành do trang này tự lập, không phải ETF.",
+"id": "🤖 trlab AI adalah sektor yang disusun sendiri oleh situs ini, bukan ETF.",
+"ar": "🤖 trlab AI قطاع جمعه هذا الموقع بنفسه وليس صندوقًا متداولًا."
+},
 "주봉 고점": {
 "en": "Weekly high",
 "ja": "週足高値",

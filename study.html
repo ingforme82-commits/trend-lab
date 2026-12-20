@@ -69,6 +69,8 @@
 <script src="count.js"></script>
 <script src="news.js?v=20261122-nxt-archive" defer></script>
 <script>
+  // 12/20 운영자: 받침에 맞춰 은/는(「정기 스터디은」 오류 수정)
+  function josaEun(w) { const c = String(w).trim().slice(-1).charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? "은" : "는"; }
 "use strict";
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -137,7 +139,7 @@ let shots = [], cur = 0;
       ${prev ? `<a href="study.html?id=${encodeURIComponent(prev.id)}"><small>← 이전 ${esc(se.short || "모임")}</small>${esc(prev.title)}</a>` : "<span></span>"}
       ${next ? `<a class="r" href="study.html?id=${encodeURIComponent(next.id)}"><small>다음 ${esc(se.short || "모임")} →</small>${esc(next.title)}</a>` : "<span></span>"}
     </div>
-    <div class="sv-cta"><p>${esc(se.name || "모임")}은 ${esc(se.rule || "매달")} 열립니다. 일정 안내와 참여 신청은 카카오톡 오픈채팅에서 받습니다.</p><a class="btn btn-kakao" href="${esc(kakao)}" target="_blank" rel="noopener">💬 오픈채팅 참여하기</a></div>`;
+    <div class="sv-cta"><p><span>${esc(se.name || "그룹 스터디")}${josaEun(se.name || "그룹 스터디")} ${esc(se.rule || "매달")} 열립니다.</span><br><span>일정 안내와 참여 신청은 카카오톡 오픈채팅에서 받습니다.</span></p><a class="btn btn-kakao" href="${esc(kakao)}" target="_blank" rel="noopener">💬 오픈채팅 참여하기</a></div>`;
 })();
 
 // 📒 가치 투자 성장 스토리: 운영자 개인 공부 기록(운영자 외 얼굴 모자이크) — 최신 촬영일부터

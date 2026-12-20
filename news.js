@@ -1069,7 +1069,7 @@
     const st = m.at ? `${hm(m.at)} 기준${m.open ? "" : " · 장 마감·개장 전(전일 값 포함)"}${m.late ? ` · <b class="h-warn">지연 ${m.late}/${m.n}종목</b>` : ""}` : "";
     const usd = m.us_day ? ` · 🇺🇸 미국 ${+m.us_day.slice(5, 7)}/${+m.us_day.slice(8, 10)} 정규장` : "";
     return `<div class="mm"><p class="mm-h">📈 섹터 모멘텀 <small>${st}${usd}</small></p><ol class="mm-l">${rows}</ol>
-      ${list.some((s) => s.name === "trlab AI") && !compact ? `<p class="fine">🤖 trlab AI는 앤트로픽·스페이스X·엔비디아 등 12종목을 이 사이트가 직접 묶은 섹터이며 ETF가 아닙니다.</p>` : ""}
+      ${list.some((s) => s.name === "trlab AI") && !compact ? `<p class="fine">🤖 trlab AI는 이 사이트가 직접 묶은 섹터이며 ETF가 아닙니다.</p>` : ""}
       ${compact ? "" : `${methodNote("momentum", "점수 기준 보기", "거래대금 가속도·상대강도·5일선·신고가 근접을 비교합니다. 수급은 점수에 포함되지 않습니다.")}`}</div>`;
   }
   // 🔬 SOXL · KORU 한눈에: 가격 한 줄 + 상태 배지(5일선·20일선·연속 양봉·운영자 가격대) + 20일 범위 막대 + 기초지수 한 줄
