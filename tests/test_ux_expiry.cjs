@@ -93,9 +93,9 @@ async function earn(nowIso, items) {
   assert.ok(!h.includes("대기A") && h.includes("대기B") && h.includes("결과C") && h.includes("미정D"));
   e = await earn("2026-11-20T22:00:00+09:00", items); h = e.get("#earnList").innerHTML;
   assert.ok(!h.includes("대기B") && h.includes("결과C") && h.includes("미정D"));   // 21~22시 → 22시 지나면
-  e = await earn("2026-11-21T00:00:00+09:00", items); h = e.get("#earnList").innerHTML;
-  assert.ok(!h.includes("미정D") && h.includes("결과C"));                          // 시각 미정 → 그날이 끝나면
-  e = await earn("2026-11-21T00:00:00+09:00", items.filter((x) => x.eps_act == null));
-  assert.equal(e.get("#earnings").hidden, true);                                    // 남은 게 없으면 칸 숨김
+  e = await earn("2026-11-20T23:59:00+09:00", items); h = e.get("#earnList").innerHTML;
+  assert.ok(h.includes("미정D") && h.includes("결과C"));                           // 시각 미정 → 그날 안에는 남김
+  e = await earn("2026-11-21T00:00:00+09:00", items);
+  assert.equal(e.get("#earnings").hidden, true);                                    // 463042e: 날짜 지난 일정은 결과가 있어도 자동 삭제 → 칸 숨김
   console.log("test_ux_expiry ok");
 })().catch((err) => { console.error(err); process.exit(1); });
