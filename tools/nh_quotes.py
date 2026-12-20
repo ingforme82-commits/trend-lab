@@ -66,6 +66,24 @@ def credentials(path):
 
 
 def access_token(path, force=False):
+    # [단일 발급처 2026-12-20] NH는 앱키당 최신 토큰 1개만 유효 → 서버의 nhplug 공유 캐시(~/.nhplug) 하나만 쓴다.
+    #   자체 캐시로 따로 받으면 다른 코드의 토큰을 무효로 만들어 재발급 핑퐁(보안 알림 폭주)이 난다.
+    try:
+        site = "/home/ubuntu/projects/.venvs/trl/lib/python3.12/site-packages"
+        if os.path.isdir(site) and site not in sys.path:
+            sys.path.append(site)
+        from nhplug import auth as _nh_auth
+        keys = credentials(path)
+        os.environ.setdefault("NHPLUG_APP_KEY", keys["key"])
+        os.environ.setdefault("NHPLUG_APP_SECRET", keys["secret"])
+        if force:
+            _nh_auth.clear_token()
+        return _nh_auth.get_token(force=force)
+    except ImportError:
+        return _access_token_direct(path, force)
+
+
+def _access_token_direct(path, force=False):
     # 사용자 전용 로컬 캐시: 공개 저장소 밖에 둔다.
     # force: 서버가 '유효하지 않은 token'(IGW40043)이라 하면 캐시를 버리고 새로 받는다 — 같은 키로 모의매매(nhplug)가
     #        새 토큰을 받으면 이 캐시 토큰이 만료 전에 무효가 된다(11/13 healthcheck 'NH API HTTP 400' 원인).
