@@ -51,3 +51,5 @@ tools/media_text.sqlite3
 logs/
 *.lock
 tools/weekly_upload_state.json
+tools/leadership_us_*.json
+tools/leadership_rank.json

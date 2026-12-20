@@ -1030,11 +1030,15 @@
     const list = (m && m.sectors) || [];
     if (!list.length) return "";
     const bar = (v) => `<span class="mm-bar"><i style="width:${Math.max(2, Math.min(100, v))}%"></i></span>`;
-    const rows = list.map((s, i) => `<li><b class="mm-rk" title="점수 순위">${s.rank ? s.rank + "위" : i + 1}</b><span class="mm-n">${s.us ? "🇺🇸 " : ""}${esc(s.name)}</span>${bar(s.momentum)}<b class="mm-v">${s.momentum.toFixed(0)}</b>
+    // 12/20 운영자: 1위가 맨 위(점수 순) · 순위가 바뀌면 직전 순위 대비 ▲▼(다음 변동까지 유지)
+    const mv = (s) => !("prev_rank" in s) ? "" : s.prev_rank == null ? ` <small class="mm-mv">NEW</small>`
+      : s.prev_rank > s.rank ? ` <small class="mm-mv up">▲${s.prev_rank - s.rank}</small>` : s.prev_rank < s.rank ? ` <small class="mm-mv down">▼${s.rank - s.prev_rank}</small>` : "";
+    const rows = list.slice().sort((a, b) => (a.rank || 99) - (b.rank || 99)).map((s, i) => `<li><b class="mm-rk" title="점수 순위">${s.rank ? s.rank + "위" : i + 1}${mv(s)}</b><span class="mm-n">${s.name === "trlab AI" ? "🤖 " : s.us ? "🇺🇸 " : ""}${esc(s.name)}${s.name === "trlab AI" ? ` <small class="dim">자체 구성</small>` : ""}</span>${bar(s.momentum)}<b class="mm-v">${s.momentum.toFixed(0)}</b>
       ${compact ? "" : `<small class="dim">종목 중앙값 ${s.median.toFixed(0)} · 확산도 ${s.breadth.toFixed(0)} · 상승 ${s.up.toFixed(0)}%${s.share_shift != null ? ` · ${s.us ? "거래대금 가속도(QQQ 대비)" : "거래대금 점유율"} ×${s.share_shift.toFixed(2)}` : ""}${s.us ? " · 나스닥100 대비 상대강도 · 마지막 정규장 기준" : ""}</small>`}</li>`).join("");
     const st = m.at ? `${hm(m.at)} 기준${m.open ? "" : " · 장 마감·개장 전(전일 값 포함)"}${m.late ? ` · <b class="h-warn">지연 ${m.late}/${m.n}종목</b>` : ""}` : "";
     const usd = m.us_day ? ` · 🇺🇸 미국 ${+m.us_day.slice(5, 7)}/${+m.us_day.slice(8, 10)} 정규장` : "";
     return `<div class="mm"><p class="mm-h">📈 섹터 모멘텀 <small>${st}${usd}</small></p><ol class="mm-l">${rows}</ol>
+      ${list.some((s) => s.name === "trlab AI") && !compact ? `<p class="fine">🤖 trlab AI는 앤트로픽·스페이스X·엔비디아 등 12종목을 이 사이트가 직접 묶은 섹터이며 ETF가 아닙니다.</p>` : ""}
       ${compact ? "" : `${methodNote("momentum", "점수 기준 보기", "거래대금 가속도·상대강도·5일선·신고가 근접을 비교합니다. 수급은 점수에 포함되지 않습니다.")}`}</div>`;
   }
   // 🔬 SOXL · KORU 한눈에: 가격 한 줄 + 상태 배지(5일선·20일선·연속 양봉·운영자 가격대) + 20일 범위 막대 + 기초지수 한 줄

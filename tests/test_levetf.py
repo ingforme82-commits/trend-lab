@@ -36,13 +36,24 @@ class MomentumRefTest(unittest.TestCase):
 
 
 class OrderTest(unittest.TestCase):
-    def test_fixed_order_keeps_score_rank(self):
+    def test_score_order_first(self):
         from leadership import order_sectors
         secs = [{"name": n, "momentum": m} for n, m in (("조선", 65), ("한국 반도체", 61), ("미국 반도체", 56), ("방산", 54), ("2차전지", 52), ("원전", 30), ("기타", 70))]
-        out = order_sectors(secs)
-        self.assertEqual([s["name"] for s in out], ["미국 반도체", "한국 반도체", "2차전지", "방산", "원전", "조선", "기타"])
-        self.assertEqual({s["name"]: s["rank"] for s in out}["조선"], 2)
-        self.assertEqual(out[0]["rank"], 4)
+        out = order_sectors(secs)                                        # 12/20 운영자: 1위가 맨 위
+        self.assertEqual([s["name"] for s in out], ["기타", "조선", "한국 반도체", "미국 반도체", "방산", "2차전지", "원전"])
+        self.assertEqual([s["rank"] for s in out], list(range(1, 8)))
+
+    def test_rank_moves_keeps_previous_until_next_change(self):
+        import tempfile
+        from leadership import rank_moves
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "r.json"
+            a = rank_moves([{"name": "조선", "rank": 1}, {"name": "원전", "rank": 2}], p)
+            self.assertNotIn("prev_rank", a[0])                          # 첫 기록: 비교 대상 없음
+            b = rank_moves([{"name": "원전", "rank": 1}, {"name": "조선", "rank": 2}, {"name": "trlab AI", "rank": 3}], p)
+            self.assertEqual({s["name"]: s["prev_rank"] for s in b}, {"원전": 2, "조선": 1, "trlab AI": None})
+            c = rank_moves([{"name": "원전", "rank": 1}, {"name": "조선", "rank": 2}, {"name": "trlab AI", "rank": 3}], p)
+            self.assertEqual(c[0]["prev_rank"], 2)                       # 같은 순위면 직전 변동을 그대로 보여 줌
 
 
 if __name__ == "__main__":

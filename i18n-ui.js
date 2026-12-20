@@ -4039,6 +4039,28 @@ window.TRL_UI = {
 "id": "Titik balik",
 "ar": "نقطة تحول"
 },
+"자체 구성": {
+"en": "Custom basket",
+"ja": "独自構成",
+"zh-hans": "自建组合",
+"zh-hant": "自建組合",
+"fr": "Panier maison",
+"de": "Eigener Korb",
+"vi": "Tự xây dựng",
+"id": "Racikan sendiri",
+"ar": "سلة خاصة"
+},
+"🤖 trlab AI는 앤트로픽·스페이스X·엔비디아 등 12종목을 이 사이트가 직접 묶은 섹터이며 ETF가 아닙니다.": {
+"en": "🤖 trlab AI is a 12-stock basket built by this site (Anthropic, SpaceX, NVIDIA and others). It is not an ETF.",
+"ja": "🤖 trlab AIは、アンソロピック・スペースX・エヌビディアなど12銘柄を当サイトが独自にまとめたセクターで、ETFではありません。",
+"zh-hans": "🤖 trlab AI 是本站自行组合的 12 只股票（Anthropic、SpaceX、英伟达等），并非 ETF。",
+"zh-hant": "🤖 trlab AI 是本站自行組合的 12 檔股票（Anthropic、SpaceX、輝達等），並非 ETF。",
+"fr": "🤖 trlab AI est un panier de 12 actions constitué par ce site (Anthropic, SpaceX, NVIDIA, etc.). Ce n'est pas un ETF.",
+"de": "🤖 trlab AI ist ein von dieser Website zusammengestellter Korb aus 12 Aktien (Anthropic, SpaceX, NVIDIA u. a.). Kein ETF.",
+"vi": "🤖 trlab AI là rổ 12 cổ phiếu do trang này tự lập (Anthropic, SpaceX, NVIDIA…), không phải ETF.",
+"id": "🤖 trlab AI adalah keranjang 12 saham racikan situs ini (Anthropic, SpaceX, NVIDIA, dll.), bukan ETF.",
+"ar": "🤖 trlab AI سلة من 12 سهمًا أعدّها هذا الموقع (أنثروبيك وسبيس إكس وإنفيديا وغيرها) وليست صندوقًا متداولًا."
+},
 "{0} 기준": {
 "en": "As of {0}",
 "ja": "{0} 時点",
@@ -10854,16 +10876,15 @@ window.TRL_UI = {
 "ar": "حتى بالنسبة لنفس المقعد، ستختلف النتائج اعتمادًا على المبلغ الذي تدفعه. {0} يتم تجميع سنوات المواضيع في نظام حكم واحد."
 },
 "거래대금 가속도·상대강도·{0}일선·신고가 근접을 비교합니다. 수급은 점수에 포함되지 않습니다.": {
-"_mt": 1,
-"en": "Compare transaction volume acceleration, relative strength, {0} front line, and proximity to reported price. Supply and demand are not included in the score.",
-"ja": "取引代金加速度・相対強度・{0}一線・届出が近接を比較します。需給はスコアに含まれません。",
-"zh-hans": "比较交易量加速、相对强度、{0} 前线以及与报告价格的接近程度。供给和需求不包含在分数中。",
-"zh-hant": "比較交易量加速、相對強度、{0} 前線以及與報告價格的接近程度。供給和需求不包含在分數中。",
-"fr": "Comparez l'accélération du volume des transactions, la force relative, la ligne de front {0} et la proximité du prix annoncé. Supply and demand are not included in the score.",
-"de": "Vergleichen Sie die Beschleunigung des Transaktionsvolumens, die relative Stärke, die {0}-Frontlinie und die Nähe zum gemeldeten Preis. Angebot und Nachfrage fließen nicht in die Bewertung ein.",
-"vi": "So sánh khả năng tăng tốc khối lượng giao dịch, cường độ tương đối, {0} tiền tuyến và mức độ gần với giá được báo cáo. Cung và cầu không được tính vào điểm số.",
-"id": "Bandingkan percepatan volume transaksi, kekuatan relatif, garis depan {0}, dan kedekatan dengan harga yang dilaporkan. Penawaran dan permintaan tidak termasuk dalam skor.",
-"ar": "قارن تسارع حجم المعاملة، والقوة النسبية، {0} والخط الأمامي، والقرب من السعر المبلغ عنه. لا يتم تضمين العرض والطلب في النتيجة."
+"en": "Compares trading-value acceleration, relative strength, the {0}-day line and closeness to a new high. Investor flows are not in the score.",
+"ja": "売買代金の加速度・相対強度・{0}日線・高値更新への近さを比較します。需給はスコアに含みません。",
+"zh-hans": "比较成交额加速度、相对强度、{0}日线与接近新高程度。资金流向不计入分数。",
+"zh-hant": "比較成交值加速度、相對強度、{0}日線與接近新高程度。資金流向不計入分數。",
+"fr": "Compare l'accélération des montants échangés, la force relative, la ligne à {0} jours et la proximité d'un plus haut. Les flux ne sont pas dans le score.",
+"de": "Vergleicht Umsatzbeschleunigung, relative Stärke, {0}-Tage-Linie und Nähe zum Hoch. Anlegerströme fließen nicht in die Wertung ein.",
+"vi": "So sánh gia tốc giá trị giao dịch, sức mạnh tương đối, đường {0} ngày và mức gần đỉnh mới. Dòng tiền nhà đầu tư không tính vào điểm.",
+"id": "Membandingkan percepatan nilai transaksi, kekuatan relatif, garis {0} hari, dan kedekatan ke harga tertinggi baru. Arus investor tidak dihitung.",
+"ar": "يقارن تسارع قيمة التداول والقوة النسبية وخط {0} أيام والقرب من قمة جديدة. تدفقات المستثمرين غير مشمولة في النتيجة."
 },
 "공모가": {
 "_mt": 1,

@@ -19,6 +19,25 @@
    "FITE": "SPDR 켄쇼 미래보안 ETF"
   }
  },
+ "trlab AI": {
+  "icon": "🤖",
+  "tag": "AI·빅테크",
+  "note": "trlab 자체 구성(ETF 아님) · 2026-12-20",
+  "tickers": {
+   "ANT": "앤트로픽",
+   "SPCX": "스페이스X",
+   "NVDA": "엔비디아",
+   "MSFT": "마이크로소프트",
+   "GOOGL": "알파벳",
+   "META": "메타",
+   "AMZN": "아마존",
+   "AVGO": "브로드컴",
+   "ORCL": "오라클",
+   "PLTR": "팔란티어",
+   "TSM": "TSMC",
+   "AMD": "AMD"
+  }
+ },
  "미국 반도체": {
   "icon": "💾",
   "tag": "반도체",

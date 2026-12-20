@@ -12,6 +12,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import statistics
 import sys
@@ -191,15 +192,40 @@ def build(cards: list[dict], idx: dict[str, dict], hist: dict[str, dict], now_ms
 
 
 US_SECTOR, US_IDX, US_MKT = "미국 반도체", "^NDX", "QQQ"
-ORDER = ["미국 반도체", "한국 반도체", "2차전지", "방산", "원전", "조선", "바이오"]      # 화면 표시 순서(운영자 지정, 2026-10-27 · 바이오 11-12 추가)
+# 12/20 운영자: 🤖 trlab AI — 앤트로픽·스페이스X·엔비디아 등 자체 구성(ETF 아님, sectors.json "trlab AI"). 미국 반도체와 겹치는 종목은 섹터마다 따로 센다.
+US_SECTORS = (US_SECTOR, "trlab AI")
+ORDER = ["미국 반도체", "한국 반도체", "2차전지", "방산", "원전", "조선", "바이오"]      # (예전 고정 순서 — 12/20부터 화면은 점수 순위 순)
+RANK_STATE = ROOT / "tools" / "leadership_rank.json"
 
 
-def order_sectors(secs: list[dict], order: list[str] = ORDER) -> list[dict]:
-    """점수 순위(rank)를 붙인 뒤 정해진 순서로 다시 줄 세운다(목록에 없는 섹터는 뒤에 점수 순)."""
+def order_sectors(secs: list[dict], order: list[str] | None = None) -> list[dict]:
+    """점수 순위(rank)를 붙여 1위부터 줄 세운다(12/20 운영자 "1위가 제일 위"). order 를 주면 예전처럼 고정 순서."""
     for i, s in enumerate(sorted(secs, key=lambda x: -x["momentum"]), 1):
         s["rank"] = i
+    if order is None:
+        return sorted(secs, key=lambda s: s["rank"])
     pos = {n: i for i, n in enumerate(order)}
     return sorted(secs, key=lambda s: (pos.get(s["name"], len(order)), s["rank"]))
+
+
+def rank_moves(secs: list[dict], state_path: Path = RANK_STATE, now_ms: int | None = None) -> list[dict]:
+    """순위가 바뀌면 직전 순위를 기억해 prev_rank·moved_at 을 붙인다(다음에 또 바뀔 때까지 유지)."""
+    cur = {s["name"]: s["rank"] for s in secs}
+    try:
+        st = json.loads(state_path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        st = {}
+    if st.get("ranks") != cur:
+        st = {"prev": st.get("ranks") or {}, "ranks": cur, "moved_at": now_ms or int(datetime.now(timezone.utc).timestamp() * 1000)}
+        try:
+            state_path.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
+        except OSError:
+            pass
+    prev = st.get("prev") or {}
+    for s in secs:
+        if prev:
+            s["prev_rank"] = prev.get(s["name"])          # None = 새로 들어온 섹터
+    return secs
 US_CACHE = ROOT / "tools" / "leadership_us.json"
 
 
@@ -215,7 +241,7 @@ def _us(sym: str) -> tuple[dict, dict] | None:
     sday = day(m.get("regularMarketTime") or 0)
     rows = [(day(t), c, v, h) for t, c, v, h in zip(r["timestamp"], q["close"], q["volume"], q["high"]) if c and v is not None and day(t) < sday]
     px, vol = m.get("regularMarketPrice"), m.get("regularMarketVolume")
-    if len(rows) < 10 or not px:
+    if len(rows) < 4 or not px:                     # 12/20: 새로 상장한 종목(앤트로픽·스페이스X)도 4거래일부터
         return None
     cut = (datetime.fromisoformat(sday) - timedelta(days=92)).strftime("%Y-%m-%d")
     hist = {"last": rows[-1][0], "closes": [x[1] for x in rows[-20:]], "vals": [x[1] * x[2] for x in rows[-20:]],
@@ -224,31 +250,33 @@ def _us(sym: str) -> tuple[dict, dict] | None:
     return row, hist
 
 
-def us_sector() -> tuple[list[dict], dict[str, dict], float | None, str]:
-    """미국 반도체 행·일봉·QQQ 거래대금 가속도·기준일(2분 캐시)."""
+def us_sector(name: str = US_SECTOR) -> tuple[list[dict], dict[str, dict], float | None, str]:
+    """미국 섹터 행·일봉·QQQ 거래대금 가속도·기준일(2분 캐시). 반도체 외 섹터는 종목 키에 '@섹터'를 붙여 겹쳐도 따로 센다."""
     now = datetime.now(timezone.utc).timestamp()
+    cache = US_CACHE if name == US_SECTOR else US_CACHE.with_name(f"leadership_us_{hashlib.md5(name.encode()).hexdigest()[:8]}.json")
     try:
-        c = json.loads(US_CACHE.read_text(encoding="utf-8"))
-        if now - c["t"] < 110:
+        c = json.loads(cache.read_text(encoding="utf-8"))
+        if now - c["t"] < 110 and c.get("name", US_SECTOR) == name:
             return c["rows"], c["hist"], c["ref"], c["day"]
     except Exception:  # noqa: BLE001
         pass
-    tick = json.loads((ROOT / "data" / "sectors.json").read_text(encoding="utf-8")).get(US_SECTOR, {}).get("tickers", {})
+    tick = json.loads((ROOT / "data" / "sectors.json").read_text(encoding="utf-8")).get(name, {}).get("tickers", {})
     syms = list(tick) + [US_IDX, US_MKT]
     with ThreadPoolExecutor(max_workers=8) as ex:
         got = dict(zip(syms, ex.map(_us, syms)))
     ix, mk = got.get(US_IDX), got.get(US_MKT)
     rows, hist = [], {}
-    for s, name in tick.items():
+    tag = "" if name == US_SECTOR else f"@{name}"
+    for s, nm in tick.items():
         if got.get(s):
             r, h = got[s]
-            rows.append(dict(r, name=name, idx_chg=ix[0]["chg"] if ix else None))
-            hist[s] = h
+            rows.append(dict(r, sym=s + tag, name=nm, idx_chg=ix[0]["chg"] if ix else None))
+            hist[s + tag] = h
     ref = None
     if mk and mk[0].get("val") and mk[1]["vals"]:
         ref = mk[0]["val"] / (sum(mk[1]["vals"]) / len(mk[1]["vals"]))
     day = max((r["day"] for r in rows), default="")
-    US_CACHE.write_text(json.dumps({"t": now, "rows": rows, "hist": hist, "ref": ref, "day": day}, ensure_ascii=False), encoding="utf-8")
+    cache.write_text(json.dumps({"t": now, "name": name, "rows": rows, "hist": hist, "ref": ref, "day": day}, ensure_ascii=False), encoding="utf-8")
     return rows, hist, ref, day
 
 
@@ -262,20 +290,22 @@ def public(cards: list[dict]) -> dict:
     idx = quotes(["^KS11", "^KQ11"])
     hist = dict(history(syms))
     extra, ref, us_day = {}, {}, ""
-    try:
-        urows, uhist, uref, us_day = us_sector()
-        if urows:
-            extra[US_SECTOR] = urows
-            hist.update(uhist)
-            if uref:
-                ref[US_SECTOR] = uref
-    except Exception:  # noqa: BLE001
-        pass
+    for nm in US_SECTORS:
+        try:
+            urows, uhist, uref, uday = us_sector(nm)
+            if urows:
+                extra[nm] = urows
+                hist.update(uhist)
+                us_day = max(us_day, uday)
+                if uref:
+                    ref[nm] = uref
+        except Exception:  # noqa: BLE001
+            pass
     res = build(cards, idx, hist, int(datetime.now(timezone.utc).timestamp() * 1000), extra, ref)
     for s in res["sectors"]:
         if s["name"] in extra:
             s["us"] = True
-    res["sectors"] = order_sectors(res["sectors"])
+    res["sectors"] = rank_moves(order_sectors(res["sectors"]))
     late = sum(1 for x in res["stocks"] if x["note"] == "지연")
     return {"at": res["at"], "sectors": res["sectors"], "open": (idx.get("^KS11") or {}).get("status") == "OPEN",
             "late": late, "n": len(res["stocks"]), "hist_day": res["hist_day"], "us_day": us_day}
