@@ -43,14 +43,15 @@ assert.ok(html.includes("주봉 불러오는 중"), "받는 중 안내 + 일봉"
 assert.equal(fetched, 2, "두 곳(사이트 data/·live 브랜치)");
 // 받기 실패면 '불러오는 중'에 멈추지 않음
 context.wk.loading = false; context.wk.failed = true; context.wk.failAt = NOW; context.render();
-assert.ok(elements.get("#chanBoard").innerHTML.includes("일봉으로 만든 주봉"), "주봉 파일이 없으면 일봉으로 만든 주봉(12/14)");
+assert.ok(elements.get("#chanBoard").innerHTML.includes("주봉·5주선·20주선"), "주봉 파일이 없으면 일봉으로 만든 주봉(12/14)");
 context.wk.failed = false;
 
 context.wk.data = {basis: "정규장", items: {"005930": {rows: weeks, at: NOW}}}; context.wk.loading = false;
 context.render();
 html = elements.get("#chanBoard").innerHTML;
 assert.ok(html.includes("주봉·5주선·20주선"), "주봉 그래프");
-assert.ok(html.includes("5주선") && html.includes("20주선") && html.includes("추세 판정은 일봉 기준"));
+// 12/20 운영자 "멘트 불필요 · 차트만 보고": 차트 아래 설명 줄 없음, 가격은 오른쪽 칸(5주선·20주선)
+assert.ok(html.includes("t-w5") && html.includes("t-w20") && !html.includes("ch-leg") && !html.includes("추세 판정은 일봉 기준"));
 assert.ok(!/NaN|Infinity|undefined/.test(html), "숫자 오류 없음");
 assert.equal((html.match(/class="ch-ma20"/g) || []).length, 1);
 assert.ok(html.includes(">26.1<") && html.includes(">26.12<"), "가로축 'YY.M'");
@@ -61,7 +62,7 @@ assert.equal(lastWk, "2026-12-07");
 const w = context.wkRows({...item, px: 200});
 assert.deepEqual(w.rows.at(-1), ["2026-12-07", 171, 200, 169, 200]);
 assert.ok(w.cur && !w.wait);
-assert.ok(html.includes('fill="none"') && html.includes("이번 주 봉 진행 중"));
+assert.ok(html.includes('fill="none"') && !html.includes("이번 주 봉 진행 중"));
 // 12/18 운영자 "일봉 주봉 똑같이 시간외 포함": 시간외 현재가도 이번 주 봉에 덧그림
 assert.equal(context.wkRows({...item, px: 300, session: "애프터마켓"}).rows.at(-1)[4], 300);
 
@@ -83,7 +84,7 @@ console.log("주봉 보기: PASS");
   assert.ok(!h.includes("ch-tag t-wpx"), "주봉 현재가 칸 없음");
   const wkSvg = h.split("주봉·5주선·20주선")[1].split("</svg>")[0];
   assert.ok((wkSvg.match(/class="ch-tag /g) || []).length <= 4, "주봉 칸 네 개 이하");
-  assert.ok(h.includes('<b class="lm5">') && h.includes('<b class="lm20">') && h.includes('<b class="lwpx dn">') && h.includes('class="ch-wpx dn"'));
+  assert.ok(h.includes('class="ch-wpx dn"') && !h.includes('<b class="lm5">'), "현재가 선은 차트에, 설명 줄(범례)은 없음(12/20)");
   console.log("주봉 색 짝: PASS");
 }
 // 12/14 운영자: 일봉 가격 칸 = 5일선(검정)·추세 저항선(황금)·전고점(빨강)·전저점 지지(청록). 현재가 칸·선 없음

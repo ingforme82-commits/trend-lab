@@ -1665,11 +1665,7 @@ SOFTWARE.
     for (let i = tags.length - 1; i >= 0; i--) { const lim = i === tags.length - 1 ? H - M.b + 6 : tags[i + 1].y - 15; if (tags[i].y > lim) tags[i].y = lim; }
     grid.forEach((v) => { if (!tags.some((t) => Math.abs(t.y - Y(v)) < 12)) s += `<text x="${W - M.r + 5}" y="${Y(v) + 3}" class="ch-ax">${chFmt(cc, v)}</text>`; });
     tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${t.label}</text></g>`);
-    const at = chWkState.data?.items?.[it.code]?.at;
-    const ma = (v, k, c) => v == null ? `<i class="${c}"></i><span>${k}</span> <span>자료 부족</span>` : `<i class="${c}"></i><span>${k}</span> <b class="${c}">${chFmt(cc, v)}</b> <span>${px >= v ? "위" : "아래"}</span>`;
-    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 주봉·5주선·20주선">${s}</svg>`
-      + `<p class="ch-leg ch-wk-leg"><i class="lwpx ${pxDir}"></i><span>현재가</span> <b class="lwpx ${pxDir}">${chFmt(cc, px)}</b>${ma(v5, "5주선", "lm5")}${ma(v20, "20주선", "lm20")}${WR ? ` <span>주봉 고점</span> <b class="lwhr">${chFmt(cc, WR.v)}</b> <span>(+${((WR.v / px - 1) * 100).toFixed(1)}%)</span>` : ""}${WS ? ` <span>주봉 저점</span> <b class="lwhs">${chFmt(cc, WS.v)}</b> <span>(${((WS.v / px - 1) * 100).toFixed(1)}%)</span>` : ""}</p>`
-      + `<p class="ch-leg"><span>${w.synthetic ? "일봉으로 만든 주봉(최근 " + w.rows.length + "주)" : w.ext === "us" ? "주봉 · 시간외 포함" : w.ext === "kr" ? "주봉 · NXT 포함" : "주봉"}</span>${w.cur ? " · <span>이번 주 봉 진행 중</span>" : ""}${w.wait ? " · <span>이번 주 봉 준비 중</span>" : ""}${at ? ` · <span>${hm(at)} KST 받음</span>` : ""} · <span>추세 판정은 일봉 기준</span></p>`;
+    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 주봉·5주선·20주선">${s}</svg>`;   // 12/20 운영자 "멘트 불필요 · 차트만 보고 알 수 있게": 차트 아래 설명 줄 없음
   }
   // 카드의 그래프 칸: 주봉을 골랐으면 주봉(자료가 없으면 안내 + 일봉), 아니면 일봉 그대로
   // 2026-11-25 NXT 19:56 저가 및 통합 종가 (시세24, 일별 통합시세).
@@ -1696,8 +1692,7 @@ SOFTWARE.
   function chTfBox(it, cc, daily, market, view = null) {
     const wk = chIsWk(it.code);
     const tg = `<div class="ch-tf" role="group" aria-label="봉 단위"><button type="button" data-tf="d" data-code="${esc(it.code)}"${wk ? "" : ' class="on" aria-pressed="true"'}>일봉</button><button type="button" data-tf="w" data-code="${esc(it.code)}"${wk ? ' class="on" aria-pressed="true"' : ""}>주봉</button></div>`;
-    const recent = it.krView ? it.rows.slice(-20).filter(r => r[3] > 0).sort((a,b)=>a[3]-b[3])[0] : null;
-    const low = recent ? '<p class="ch-leg">최근 20거래일 저가 ' + chFmt(cc, recent[3]) + ' · ' + esc(recent[0]) + ' · NXT 포함</p>' : '';
+    const low = '';   // 12/20 운영자: 차트 아래 설명 줄 없음
     if (!wk) return tg + daily() + low;
     const w = chWkRows(it, Date.now(), market, view);
     if (w && w.rows.length >= 2) return tg + chWkChart(it, cc, w) + low;
@@ -2345,10 +2340,7 @@ SOFTWARE.
     for (let i = tags.length - 1; i >= 0; i--) { const lim = i === tags.length - 1 ? H - M.b + 6 : tags[i + 1].y - 15; if (tags[i].y > lim) tags[i].y = lim; }
     s = s.replace(/<text x="([^"]+)" y="([^"]+)" class="ch-ax">([^<]*)<\/text>/g, (m, x, y, label) => +x !== W - M.r + 5 ? m : tags.some((t) => Math.abs(t.y - (+y - 3)) < 12) || labels.has(label) ? "" : m);
     tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${t.label}</text></g>`);
-    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·지지와 저항·5일선">${s}</svg>` +
-      (WR ? `<p class="ch-leg"><span>주봉 저항</span> <b class="lwres">${chFmt(cc, WR.v)}</b> <span>(+${((WR.v / it.px - 1) * 100).toFixed(1)}%${inY(WR.v) ? "" : " · 화면 위"})</span></p>` : "") +
-      (guide ? `<p class="ch-leg"><span>${guide.provisional ? "잠정 상승 지지선" : "상승 지지선"}</span> ${rows[guide.a][0]} → ${rows[guide.b][0]} · <b>${chFmt(cc,supLine)}</b></p>` : "") +
-      (it.koruGuide && supLine != null ? `<p class="ch-leg">잠정 지지선 · 11/25 → 12/15 · ${chFmt(cc, supLine)} · 추세 판정은 기존 채널 기준</p>` : "");
+    return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·지지와 저항·5일선">${s}</svg>`;   // 12/20 운영자: 차트 아래 설명 줄 없음(가격은 오른쪽 칸)
   }
   function chMarketQuote(regular, cc) {
     // 11/28 운영자: 장 마감 뒤(넥장·애프터 거래 끝)엔 카드 현재가·등락 = 그날 정규장 종가·등락. 끝난 시간외 값(NXT 마지막 −0.06%)을
@@ -2915,7 +2907,7 @@ SOFTWARE.
         html += `<article class="ch-card${chCardFrame(it, sgNow, chgDir, cdlDir)}" data-viewport-key="channel:${esc(it.code)}">
           <div class="ch-top">${mdl}<b class="ch-nm">${esc(it.name)}</b>${sgNow?.resistanceLowered ? `<span class="ch-sg ${sgNow.tone}">${esc(sgNow.base)}</span>` : ""}</div>
           ${cx.cells}<div class="ch-now"><span class="ch-ptag p-${ses[1]}">${esc(ses[0])}</span><span class="ch-quote"><b class="mn ${k}">${chFmt(units, it.px)}</b><b class="${kPct}" title="${esc(it.change_basis || "전일 정규장 종가")}${it.base > 0 ? ` ${chFmt(units, it.base)}` : ""} 대비">${it.chg == null ? "확인 중" : `${it.chg > 0 ? "+" : ""}${(+it.chg).toFixed(2)}%`}</b></span>${candleTag}<small class="ch-session">${g.cc === "kr_index" && it.stale ? `${esc(it.day)} 기준 · ${it.source_at ? "지연 " + hm(it.source_at) : "일봉"}` : it.rt_at || it.source_at ? hm(it.rt_at || it.source_at) + " KST" + (String(it.source || "").includes("15분 지연") ? " · 15분 지연" : it.delayed ? " · 지연" : "") : ""}</small></div>
-          ${review.html || ""}${cx.notes}${chMicronBreakout(regular, currentExt(it), units)}${chTfBox(krView || regular, units, () => chChart(dsrc, units, horizontal, review), g.cc, chWkView(dsrc, it, regular, g.cc))}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
+          ${review.html || ""}${cx.notes}${chTfBox(krView || regular, units, () => chChart(dsrc, units, horizontal, review), g.cc, chWkView(dsrc, it, regular, g.cc))}${chBaseRange(it.sharedPremarket ? regular : it, g.cc)}</article>`;
       });
       html += `</div></div>`;
       if (g === pairEnd) { html += `</div>`; pairEnd = null; }
