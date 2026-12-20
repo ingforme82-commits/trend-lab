@@ -525,6 +525,28 @@
     if (!b) m2Load();
     return [a, b].filter((x) => x?.v > 0).sort((x, y) => String(y.date).localeCompare(String(x.date)))[0] || null;
   }
+  // 12/20: 분 단위 시계열이 없을 때(주말·휴장) 카드에 쓸 마지막 값 — 다른 칸에 이미 받아 둔 값만 쓰고 추정하지 않는다
+  function cardLast(s) {
+    const at = (ms) => `${md2(ms)} ${hm(ms)} KST · <span>마지막 시세</span>`, ok = (x) => Number.isFinite(x?.px) && x.px > 0;
+    if (s.code === "KOSPI" || s.code === "KOSDAQ") {
+      const x = (window.trlKr || {})[s.code] || brief?.kr?.[s.code];
+      return ok(x) && x.at ? {px: x.px, chg: Number.isFinite(x.chg) ? x.chg : null, when: at(x.at)} : null;
+    }
+    if (s.code === "US10Y") {
+      const x = (window.trlUst || {})["10Y"] || window.trlTnx;
+      return ok(x) && x.at ? {px: x.px, bp: Number.isFinite(x.bp) ? x.bp : null, when: at(x.at)} : null;
+    }
+    if (s.code === "HSI" || s.code === "CSI300") {
+      const x = (world || []).find((w) => s.code === "HSI" ? w.name === "항셍" : w.name === "CSI300");
+      return ok(x) && x.at ? {px: x.px, chg: Number.isFinite(x.chg) ? x.chg : null, when: at(x.at)} : null;
+    }
+    if (s.code === "USDKRW") {
+      const b = brief?.official?.bok?.usdkrw, d = String(b?.date || "");
+      return b?.v > 0 && d.length === 8 ? {px: b.v, diff: Number.isFinite(b.chg) ? b.chg : null,
+        when: `${+d.slice(4, 6)}/${+d.slice(6)} <span>공식 종가</span>`} : null;
+    }
+    return null;
+  }
   function drawCharts() {
     const card = (s) => {
       if (s.link) return `<div class="nc"><p class="nc-n">${s.n}</p><p class="nc-f"><a href="${s.link}">${s.source}</a></p></div>`;
@@ -582,10 +604,19 @@
       const rateChange = validRate && Number.isFinite(rate.bp)
         ? `<b class="${cls(rate.bp)}">${rate.bp > 0 ? "+" : ""}${rate.bp.toFixed(1)}bp</b>` : "";
       const rateTime = rate?.at ? `${md2(rate.at)} ${hm(rate.at)} KST` : "시각 미확인";
-      const rateSource = validRate ? `${esc(rate.src || "출처 미확인")} · ${rateTime}${rate.stale || !rate.at || Date.now() - rate.at > 30 * 60000 ? " · 마지막 시세" : ""} · ` : "";
+      const rateSource = validRate ? `${rateTime}${rate.stale || !rate.at || Date.now() - rate.at > 30 * 60000 ? " · 마지막 시세" : ""} · ` : "";
       const cardStart = `<div class="nc" data-coin="${s.k}" role="button" tabindex="0">`;
       if (c.length < 2) {
-        if (s.rate) return `${cardStart}<div class="nc-h"><span class="nc-n">${title}</span>${rateValue}${rateChange}</div><p class="nc-f">${rateSource}분 단위 자료 대기</p></div>`;
+        // 12/20 운영자: 주말·휴장에 「시세 대기」로 비우지 말고 마지막 값과 그 시각을 보여 준다(시점 표시 원칙)
+        if (s.rate) return `${cardStart}<div class="nc-h"><span class="nc-n">${title}</span>${rateValue}${rateChange}</div><p class="nc-f">${validRate ? rateSource.replace(/ · $/, "") : "분 단위 자료 대기"}</p></div>`;
+        const L = cardLast(s);
+        if (L) {
+          const v = L.px.toLocaleString("ko-KR", {minimumFractionDigits: s.d ?? 2, maximumFractionDigits: s.d ?? 2}) + (s.suf || "");
+          const ch = L.bp != null ? `<b class="${cls(L.bp)}">${L.bp > 0 ? "+" : ""}${L.bp.toFixed(1)}bp</b>`
+            : L.chg != null ? `<b class="${cls(L.chg)}">${L.chg > 0 ? "+" : ""}${L.chg.toFixed(2)}%</b>`
+            : L.diff != null ? `<b class="${cls(L.diff)}">${L.diff > 0 ? "+" : ""}${L.diff.toFixed(1)}</b>` : "";
+          return `${cardStart}<div class="nc-h"><span class="nc-n">${title}</span><span class="nc-v">${v}</span>${ch}</div><p class="nc-f">${L.when}</p></div>`;
+        }
         return `${cardStart}<p class="nc-n">${title}</p><p class="fine">${["srv:HSI", "srv:CSI300"].includes(s.k) ? "중국·홍콩 장 시세 대기" : s.code === "KOSDAQ" ? "코스닥 시세 대기" : s.k.startsWith("srv:") ? "미국장 시세 대기" : "시세 연결 대기 · 눌러서 차트 열기"}</p></div>`;
       }
       const W = 300, Hh = 76, t0 = c[0][0], t1 = c[c.length - 1][0];
