@@ -29585,6 +29585,30 @@ window.TRL_UI = {
 "vi": "Tin nóng 'Kẽ hở xuất khẩu buôn lậu của Trung Quốc' đã nâng chỉ số bán dẫn lên {0}% [Trump Stocker]",
 "id": "Berita terkini 'celah ekspor penyelundupan Tiongkok' menaikkan indeks semikonduktor sebesar {0}% [Trump Stocker]",
 "ar": "الأخبار العاجلة \"ثغرة تصدير التهريب الصينية\" رفعت مؤشر أشباه الموصلات بنسبة {0}% [Trump Stocker]"
+},
+"속보 반도체 클러스터 유치전 본격화…전남광주, 삼성·SK 투자계획 앞세워 승부수": {
+"_mt": 1,
+"en": "Breaking News The battle to attract semiconductor clusters begins in earnest... Jeonnam Gwangju, competing with Samsung and SK investment plans",
+"ja": "速報半導体クラスタ誘致戦本格化…全羅南道光州、サムスン・SK投資計画を立てて勝負数",
+"zh-hans": "突发新闻 吸引半导体集群的战斗正式打响……全南光州与三星和SK投资计划展开竞争",
+"zh-hant": "突發新聞 吸引半導體叢集的戰鬥正式打響……全南光州與三星和SK投資計劃展開競爭",
+"fr": "Dernières nouvelles La bataille pour attirer les clusters de semi-conducteurs commence pour de bon... Jeonnam Gwangju, en concurrence avec les plans d'investissement de Samsung et SK",
+"de": "Aktuelle Nachrichten Der Kampf um die Anwerbung von Halbleiterclustern beginnt ernsthaft ... Jeonnam Gwangju konkurriert mit den Investitionsplänen von Samsung und SK",
+"vi": "Tin Nóng Cuộc chiến thu hút cụm bán dẫn bắt đầu một cách nghiêm túc... Jeonnam Gwangju, cạnh tranh với kế hoạch đầu tư của Samsung và SK",
+"id": "Berita Terkini Pertarungan untuk menarik kluster semikonduktor dimulai dengan sungguh-sungguh... Jeonnam Gwangju, bersaing dengan rencana investasi Samsung dan SK",
+"ar": "أخبار عاجلة معركة جذب مجموعات أشباه الموصلات تبدأ بشكل جدي.. جيونام غوانغجو يتنافس مع خطط الاستثمار الخاصة بسامسونج وSK"
+},
+"전자신문": {
+"_mt": 1,
+"en": "electronic newspaper",
+"ja": "電子新聞",
+"zh-hans": "电子报纸",
+"zh-hant": "電子報紙",
+"fr": "journal électronique",
+"de": "elektronische Zeitung",
+"vi": "báo điện tử",
+"id": "surat kabar elektronik",
+"ar": "صحيفة إلكترونية"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
