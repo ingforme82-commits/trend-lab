@@ -4061,6 +4061,39 @@ window.TRL_UI = {
 "id": "🤖 trlab AI adalah keranjang 12 saham racikan situs ini (Anthropic, SpaceX, NVIDIA, dll.), bukan ETF.",
 "ar": "🤖 trlab AI سلة من 12 سهمًا أعدّها هذا الموقع (أنثروبيك وسبيس إكس وإنفيديا وغيرها) وليست صندوقًا متداولًا."
 },
+"📐 추세 상태": {
+"en": "📐 Trend status",
+"ja": "📐 トレンド状況",
+"zh-hans": "📐 趋势状态",
+"zh-hant": "📐 趨勢狀態",
+"fr": "📐 État de la tendance",
+"de": "📐 Trendstatus",
+"vi": "📐 Trạng thái xu hướng",
+"id": "📐 Status tren",
+"ar": "📐 حالة الاتجاه"
+},
+"지수와 5일 이동평균선의 위치를 보여 주는 것이며 매매 권유가 아닙니다.": {
+"en": "Shows where each index sits against its 5-day moving average. Not a trading recommendation.",
+"ja": "指数と5日移動平均線の位置関係を示すもので、売買の勧誘ではありません。",
+"zh-hans": "仅显示指数相对5日均线的位置，并非买卖建议。",
+"zh-hant": "僅顯示指數相對5日均線的位置，並非買賣建議。",
+"fr": "Indique la position de chaque indice par rapport à sa moyenne mobile à 5 jours. Ce n'est pas une recommandation.",
+"de": "Zeigt die Lage jedes Index zur 5-Tage-Linie. Keine Handelsempfehlung.",
+"vi": "Chỉ cho thấy vị trí chỉ số so với đường trung bình 5 ngày, không phải khuyến nghị giao dịch.",
+"id": "Menunjukkan posisi indeks terhadap rata-rata bergerak 5 hari. Bukan rekomendasi transaksi.",
+"ar": "يبيّن موقع كل مؤشر من متوسطه المتحرك لخمسة أيام، وليس توصية تداول."
+},
+"5일선 위": {
+"en": "above 5-day line",
+"ja": "5日線の上",
+"zh-hans": "5日线上方",
+"zh-hant": "5日線上方",
+"fr": "au-dessus de la ligne à 5 j",
+"de": "über der 5-Tage-Linie",
+"vi": "trên đường 5 ngày",
+"id": "di atas garis 5 hari",
+"ar": "فوق خط 5 أيام"
+},
 "{0} 기준": {
 "en": "As of {0}",
 "ja": "{0} 時点",

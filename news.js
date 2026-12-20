@@ -1336,8 +1336,8 @@
 
   function drawWatch() {
     const box = q("#watchBox"); if (!box) return;
-    const wh = watchHtml(watch);
-    const h = sessionQuotesHtml() + oilWatchHtml() + sessionHtml() + wh;
+    // 12/20 운영자: 「👀 운영자 메모·가격대」(관전 포인트) 칸은 없앤다 — watchHtml 은 남겨 두되 화면에 그리지 않음
+    const h = sessionQuotesHtml() + oilWatchHtml() + sessionHtml();
     box.hidden = !h; box.innerHTML = h;
   }
 
@@ -2653,7 +2653,22 @@ SOFTWARE.
     const sig = Object.values(CH_RT).map((k) => q[k] ? `${k}:${q[k].px}` : "").join("|");
     if (sig !== chanRtSig) { chanRtSig = sig; drawChan(); }
   });
+  /* ── 📐 추세 상태(12/20 운영자 승인): 주요 지수가 5일선 위·아래인지 숫자로만 — 매매 권유·방향 판단 문구 없음 ── */
+  const TS_ROWS = [["us", "NQ=F", "나스닥100 선물"], ["us", "^IXIC", "나스닥 종합"], ["us", "^GSPC", "S&P500"], ["kr", "KOSPI", "코스피"], ["kr", "KOSDAQ", "코스닥"]];
+  function drawTrendState() {
+    const box = q("#trendState"), c = window.trlChan; if (!box) return;
+    const by = new Map(); for (const g of (c && c.groups) || []) for (const i of g.items || []) if (i.code && !by.has(i.code)) by.set(i.code, i);
+    const fmt = (v) => Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    const rows = TS_ROWS.map(([mk, code, name]) => { const i = by.get(code); return i && i.px > 0 && i.ma5 > 0 ? { mk, name, i, up: i.px >= i.ma5, gap: (i.px / i.ma5 - 1) * 100 } : null; }).filter(Boolean);
+    if (!rows.length) { box.hidden = true; return; }
+    const sum = (mk, label) => { const r = rows.filter((x) => x.mk === mk); return r.length ? `${label} ${r.length}개 중 <b>${r.filter((x) => x.up).length}개</b> 5일선 위` : ""; };
+    const li = rows.map((x) => `<li><span class="ts-n">${esc(x.name)}</span> <b>${fmt(x.i.px)}</b> <span class="dim">5일선 ${fmt(x.i.ma5)}</span> <b class="${x.up ? "up" : "down"}">${x.up ? "위" : "아래"} ${x.gap > 0 ? "+" : ""}${x.gap.toFixed(2)}%</b> <small class="dim">${esc(x.i.day || "")} ${x.i.live ? "장중" : "마지막 체결"}</small></li>`).join("");
+    box.innerHTML = `<p class="spot-h">📐 추세 상태 <small>${[sum("us", "미국"), sum("kr", "국내")].filter(Boolean).join(" · ")}</small></p><ul class="ts-l">${li}</ul>`
+      + `<p class="fine">지수와 5일 이동평균선의 위치를 보여 주는 것이며 매매 권유가 아닙니다.</p>`;
+    box.hidden = false;
+  }
   function drawChan() {
+    try { drawTrendState(); } catch { /* 표시 실패는 채널 그래프에 영향 없음 */ }
     return window.trlViewport ? window.trlViewport.update(drawChanRaw) : drawChanRaw();
   }
   function trendSessionStrip(groups) {
