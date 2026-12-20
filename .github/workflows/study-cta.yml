@@ -1,0 +1,32 @@
+name: study cta (📅 다가오는 그룹 스터디 문구 자동 갱신)
+# 12/20 운영자 "날짜 지난 거 ... 자동 갱신해두고". 원본 = data/studies.json · site.json → data/study-cta.txt/.md
+# 매일 00:05 KST(지난 회차 빠짐) + studies.json·site.json 이 바뀔 때. CMO·Codex·Aside 는 https://trlab.net/data/study-cta.txt 를 그대로 쓴다.
+on:
+  schedule:
+    - cron: '5 15 * * *'
+  push:
+    branches: [main]
+    paths: ['data/studies.json', 'data/site.json', 'tools/study_cta.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: study-cta
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: 문구 만들기
+        run: |
+          python3 -c "import sys; sys.path.insert(0,'tools'); import study_cta as s; open('data/study-cta.txt','w',encoding='utf-8').write(s.build()); open('data/study-cta.md','w',encoding='utf-8').write(s.build(md=True))"
+      - name: 올리기(바뀐 경우만)
+        run: |
+          git diff --quiet -- data/study-cta.txt data/study-cta.md && { echo "변경 없음"; exit 0; }
+          git config user.name "trl-study-cta-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/study-cta.txt data/study-cta.md
+          git commit -m "📅 다가오는 그룹 스터디 문구 갱신 ($(TZ=Asia/Seoul date '+%m-%d %H:%M'))"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
