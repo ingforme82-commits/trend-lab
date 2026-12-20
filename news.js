@@ -1065,7 +1065,7 @@
     const mv = (s) => !("prev_rank" in s) ? "" : s.prev_rank == null ? ` <small class="mm-mv">NEW</small>`
       : s.prev_rank > s.rank ? ` <small class="mm-mv up">▲${s.prev_rank - s.rank}</small>` : s.prev_rank < s.rank ? ` <small class="mm-mv down">▼${s.rank - s.prev_rank}</small>` : "";
     const rows = list.slice().sort((a, b) => (a.rank || 99) - (b.rank || 99)).map((s, i) => `<li><b class="mm-rk" title="점수 순위">${s.rank ? s.rank + "위" : i + 1}${mv(s)}</b><span class="mm-n">${s.name === "trlab AI" ? "🤖 " : s.us ? "🇺🇸 " : ""}${esc(s.name)}${s.name === "trlab AI" ? ` <small class="dim">자체 구성</small>` : ""}</span>${bar(s.momentum)}<b class="mm-v">${s.momentum.toFixed(0)}</b>
-      ${compact ? "" : `<small class="dim">종목 중앙값 ${s.median.toFixed(0)} · 확산도 ${s.breadth.toFixed(0)} · 상승 ${s.up.toFixed(0)}%${s.share_shift != null ? ` · ${s.us ? "거래대금 가속도(QQQ 대비)" : "거래대금 점유율"} ×${s.share_shift.toFixed(2)}` : ""}${s.us ? " · 나스닥100 대비 상대강도 · 마지막 정규장 기준" : ""}</small>`}</li>`).join("");
+      </li>`).join("");   // 12/20 운영자: 섹터 줄 아래 세부 수치(중앙값·확산도·상승%·거래대금 가속도·상대강도) 설명은 그리지 않는다 — 점수 막대만
     const st = m.at ? `${hm(m.at)} 기준${m.open ? "" : " · 장 마감·개장 전(전일 값 포함)"}${m.late ? ` · <b class="h-warn">지연 ${m.late}/${m.n}종목</b>` : ""}` : "";
     const usd = m.us_day ? ` · 🇺🇸 미국 ${+m.us_day.slice(5, 7)}/${+m.us_day.slice(8, 10)} 정규장` : "";
     return `<div class="mm"><p class="mm-h">📈 섹터 모멘텀 <small>${st}${usd}</small></p><ol class="mm-l">${rows}</ol>
