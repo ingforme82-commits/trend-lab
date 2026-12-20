@@ -2,6 +2,17 @@
  * 키 = 한국어 문구(숫자는 {0},{1}… 자리표, 요일 (월)…(일)은 ({w})). zh-hant 는 zh-hans 를 OpenCC(s2twp)로 변환.
  * 새 고정 문구를 넣으면 여기에 10개 언어(en·ja·zh-hans·zh-hant·fr·de·vi·id·ar)를 함께 추가한다(12/5 de·vi·id·ar 전체 추가) — tests/test_i18n_ui.py 가 빠진 문구를 잡는다. */
 window.TRL_UI = {
+"직전 거래일 종가": {
+"en": "Previous session close",
+"ja": "前営業日終値",
+"zh-hans": "上一交易日收盘",
+"zh-hant": "上一交易日收盤",
+"fr": "Clôture de la séance précédente",
+"de": "Schluss des Vortags",
+"vi": "Giá đóng cửa phiên trước",
+"id": "Penutupan sesi sebelumnya",
+"ar": "إغلاق الجلسة السابقة"
+},
 "추세추종 정기 스터디는 매월 둘째 주 토요일 오전 {0}시 열립니다.": {
 "en": "The trend-following study meets on the second Saturday of each month at {0} a.m.",
 "ja": "トレンドフォロー定例勉強会は毎月第2土曜日の午前{0}時に開きます。",

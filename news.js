@@ -530,7 +530,7 @@
     const at = (ms) => `${md2(ms)} ${hm(ms)} KST · <span>마지막 시세</span>`, ok = (x) => Number.isFinite(x?.px) && x.px > 0;
     if (s.code === "KOSPI" || s.code === "KOSDAQ") {
       const x = (window.trlKr || {})[s.code] || brief?.kr?.[s.code];
-      return ok(x) && x.at ? {px: x.px, chg: Number.isFinite(x.chg) ? x.chg : null, when: at(x.at)} : null;
+      return ok(x) ? {px: x.px, chg: Number.isFinite(x.chg) ? x.chg : null, when: x.at ? at(x.at) : "<span>직전 거래일 종가</span>"} : null;
     }
     if (s.code === "US10Y") {
       const x = (window.trlUst || {})["10Y"] || window.trlTnx;

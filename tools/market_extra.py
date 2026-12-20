@@ -514,7 +514,12 @@ def kr_now() -> dict:
         import kiwoom
         x = check().get("KRX") or {}
         live = kiwoom.in_session()
-        last = kiwoom.index_minutes("001", hours=24 * 5)
+        # 12/20: 키움 분봉이 실패해도(오라클 주말 등) 교차 확인 결과 전체를 버리고 네이버 단독으로 떨어지지 않게 —
+        #   시각만 비우고(=확인된 체결 시각 없음) 교차 확인 값은 그대로 쓴다.
+        try:
+            last = kiwoom.index_minutes("001", hours=24 * 5)
+        except Exception:  # noqa: BLE001
+            last = []
         at = int(time.time() * 1000) if live else (last[-1][0] + 60_000 if last else None)
         for k, v in x.items():
             if v.get("px") and v.get("chg") is not None:
