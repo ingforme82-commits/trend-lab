@@ -1524,6 +1524,16 @@ SOFTWARE.
     }
     return null;
   }
+  // 12/20 운영자 "브로드컴·마벨처럼 저점이 안 맞아 보이는 차트 — 확실한 저점 위치": 주봉 저점은 일봉 전저점(chPivots, 일봉 차트의
+  //   청록 칸과 같은 값·같은 날)을 그 날이 든 주에 그대로 찍는다. 일봉 전저점이 없거나(신저가 구간) 주봉 화면 밖이면 chWkLow 로.
+  function chWkSup(it, w, rows, px) {
+    const d = w.daily?.length ? chPivots(w.daily, w.px || px, it.odd_days || []).sup : null;
+    if (d && d.v < px) {
+      const wk = chMonday(w.daily[d.i][0], w.nowMs), i = rows.findIndex((r) => r[0] === wk);
+      if (i >= 0) return {i, v: d.v, from: "daily"};
+    }
+    return chWkLow(rows, px, w.cur);
+  }
   function chPivots(rows, px, oddDays = []) {
     const n = rows.length, k = 2, odd = new Set(oddDays), piv = (i, col, hi) => {
       for (let j = i - k; j <= i + k; j++) if (j !== i && !odd.has(rows[j][0]) && (hi ? rows[j][col] > rows[i][col] : rows[j][col] < rows[i][col])) return false;
@@ -1612,7 +1622,7 @@ SOFTWARE.
     }
     // 미국은 금요일 애프터마켓(뉴욕 20시)까지 이번 주 봉 진행 중
     const cur = us ? last[0] === nyWeek && nyDate.getUTCDay() >= 1 && (nyDate.getUTCDay() < 5 || (nyDate.getUTCDay() === 5 && +local.hour < 20)) : last[0] === todayWk && kDow >= 1 && kDow <= 5;
-    return {rows, cur, wait: !!(wk && wk > last[0]), synthetic, ext: view?.ext || ""};
+    return {rows, cur, wait: !!(wk && wk > last[0]), synthetic, ext: view?.ext || "", daily, px, nowMs};
   }
   function chWkChart(it, cc, w) {
     const all = w.rows, closes = all.map((r) => r[4]);
@@ -1642,8 +1652,8 @@ SOFTWARE.
     //   색이 겹치지 않게 주봉 전고점·전저점은 회색 점선만(칸 없이, 누르면 값).
     const L = chLevels(rows, px), inY = (v) => v != null && v <= ymax && v >= ymin;
     // 12/20 운영자 "주봉상 저점도 표시 · 오른쪽 칸은 5주선·20주선·저점·고점 4개만(현재가는 카드 위에 크게 있으니 칸 없음)":
-    //   고점 = 주봉 저항(없으면 주봉 전고점) 진한 빨강 · 저점 = chWkLow 청록(일봉 전저점 지지와 같은 색) — 점선 + 칸.
-    const WR = chWkRes(rows, px) || (L.res ? {i: L.res.i, v: L.res.v} : null), WS = chWkLow(rows, px, w.cur);
+    //   고점 = 주봉 저항(없으면 주봉 전고점) 진한 빨강 · 저점 = chWkSup(일봉 전저점과 같은 값, 없으면 chWkLow) 청록 — 점선 + 칸.
+    const WR = chWkRes(rows, px) || (L.res ? {i: L.res.i, v: L.res.v} : null), WS = chWkSup(it, w, rows, px);
     if (WR && inY(WR.v)) s += `<line x1="${X(WR.i)}" x2="${W - M.r}" y1="${Y(WR.v)}" y2="${Y(WR.v)}" class="ch-hr"><title>주봉 고점 ${chFmt(cc, WR.v)}</title></line>`;
     if (WS && inY(WS.v)) s += `<line x1="${X(WS.i)}" x2="${W - M.r}" y1="${Y(WS.v)}" y2="${Y(WS.v)}" class="ch-hs"><title>주봉 저점 ${chFmt(cc, WS.v)}</title></line>`;
     const pxDir = rows[n - 1][4] >= rows[n - 1][1] ? "up" : "dn";
