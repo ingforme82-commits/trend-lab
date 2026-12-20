@@ -3,3 +3,4 @@
 - 2026-12-20 Claude: 섹터 모멘텀 점수 순(1위 맨 위)·순위 변동 ▲▼/NEW(tools/leadership_rank.json, 다음 변동까지 유지) · 🤖 trlab AI 섹터 추가(sectors.json, 미국 섹터 일반화 US_SECTORS, 겹치는 종목은 sym@섹터로 따로) · 새 상장 종목 4거래일부터 · 모멘텀 설명 번역 사람 번역으로 교체.
 - 2026-12-20 Claude: 📐 추세 상태 칸(#trendState, 5일선 위·아래 숫자만) · 👀 운영자 메모·가격대 칸 제거 · 📌 주요 이슈 예약 작업 2개(평일 15:47·23:47 KST). tests/test_trend_state_1220.cjs.
 - 2026-12-20 Claude: count.js 전송 성공 뒤에만 trl-day·trl-first 저장 · tools/slack_visits.py + scripts/oracle_slack_visits_install.sh(매일 08:13 KST 슬랙 방문 통계, 실패=확인 불가) · 12/12·11/30 후기.
+- 2026-12-21 Claude: tools/slack_perp.py + scripts/oracle_slack_perp_install.sh — 평일 08:30 KST 한국 주식 24시간 무기한 선물(코스피200·삼성전자·SK하이닉스·현대차) 슬랙 보고: KRX 정규장 종가 대비·5일선/최근 고점 위치·코스피 환산·펀딩 갈림. tests/test_slack_perp.py.
