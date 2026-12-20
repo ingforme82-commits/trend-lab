@@ -78,8 +78,11 @@ console.log("주봉 보기: PASS");
 {
   context.tf.off.clear(); context.render();
   const h = elements.get("#chanBoard").innerHTML;
-  for (const k of ["t-wpx dn", "t-w5", "t-w20"]) assert.ok(h.includes(`ch-tag ${k}`), k);   // 이번 주 봉 시가 171 > 현재가 130 → 음봉 색
-  assert.ok(!h.includes("ch-tag t-hs"))   // 12/18 운영자 "주봉 저항 확실히": 주봉 저항(t-hr)만 칸으로, 전저점은 여전히 칸 없음;
+  for (const k of ["t-w5", "t-w20"]) assert.ok(h.includes(`ch-tag ${k}`), k);
+  // 12/20 운영자: 오른쪽 칸은 5주선·20주선·고점(t-hr)·저점(t-sup) 4개만 — 현재가 칸은 카드 위에 있으니 없음
+  assert.ok(!h.includes("ch-tag t-wpx"), "주봉 현재가 칸 없음");
+  const wkSvg = h.split("주봉·5주선·20주선")[1].split("</svg>")[0];
+  assert.ok((wkSvg.match(/class="ch-tag /g) || []).length <= 4, "주봉 칸 네 개 이하");
   assert.ok(h.includes('<b class="lm5">') && h.includes('<b class="lm20">') && h.includes('<b class="lwpx dn">') && h.includes('class="ch-wpx dn"'));
   console.log("주봉 색 짝: PASS");
 }

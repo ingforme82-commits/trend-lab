@@ -1483,3 +1483,6 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 .ai-views{margin:4px 0 6px;padding-left:16px}.ai-views li{margin:0 0 6px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.ai-views b.up{color:var(--market-up)}.ai-views b.down{color:var(--market-down)}
 .mm-mv{font-size:11px;font-weight:700;margin-left:2px;color:var(--sub)}.mm-mv.up{color:var(--market-up)}.mm-mv.down{color:var(--market-down)}
 .tstate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}.tstate[hidden]{display:none}.ts-l{list-style:none;margin:4px 0;padding:0}.ts-l li{font-size:14px;line-height:1.6;overflow-wrap:anywhere}.ts-n{display:inline-block;min-width:7.5em;font-weight:700}
+
+/* 12/20 주봉 고점·저점 범례 글자색(칸 색과 같게) */
+.lwhr{color:#b91c1c}.lwhs{color:#0f8a7e}

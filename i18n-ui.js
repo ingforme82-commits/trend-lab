@@ -2,6 +2,28 @@
  * 키 = 한국어 문구(숫자는 {0},{1}… 자리표, 요일 (월)…(일)은 ({w})). zh-hant 는 zh-hans 를 OpenCC(s2twp)로 변환.
  * 새 고정 문구를 넣으면 여기에 10개 언어(en·ja·zh-hans·zh-hant·fr·de·vi·id·ar)를 함께 추가한다(12/5 de·vi·id·ar 전체 추가) — tests/test_i18n_ui.py 가 빠진 문구를 잡는다. */
 window.TRL_UI = {
+"주봉 고점": {
+"en": "Weekly high",
+"ja": "週足高値",
+"zh-hans": "周线高点",
+"zh-hant": "週線高點",
+"fr": "Plus haut hebdomadaire",
+"de": "Wochenhoch",
+"vi": "Đỉnh tuần",
+"id": "Puncak mingguan",
+"ar": "القمة الأسبوعية"
+},
+"주봉 저점": {
+"en": "Weekly low",
+"ja": "週足安値",
+"zh-hans": "周线低点",
+"zh-hant": "週線低點",
+"fr": "Plus bas hebdomadaire",
+"de": "Wochentief",
+"vi": "Đáy tuần",
+"id": "Dasar mingguan",
+"ar": "القاع الأسبوعي"
+},
 "주봉 저항": {
 "en": "Weekly resistance",
 "ja": "週足レジスタンス",

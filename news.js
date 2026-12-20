@@ -1513,6 +1513,17 @@ SOFTWARE.
     }
     return best;
   }
+  // 12/20 운영자 "주봉상 저점도 표시 — 일봉상 저점과 비슷할 것": 주봉 저점 = 앞뒤 한 주보다 낮은 주봉(마지막 완성 주는 앞만 비교),
+  //   그 뒤로 깨지지 않았고 지금 가격 아래이면서 날짜가 가장 가까운 것. 진행 중인 이번 주 봉은 후보에서 뺀다.
+  function chWkLow(rows, px, cur) {
+    const r = cur ? rows.slice(0, -1) : rows, n = r.length; let minAfter = cur ? rows[rows.length - 1][3] : Infinity;
+    for (let i = n - 1; i >= 1; i--) {
+      const l = r[i][3];
+      if (l < px && l < minAfter && l < r[i - 1][3] && (i === n - 1 || l < r[i + 1][3])) return {i, v: l};
+      minAfter = Math.min(minAfter, l);
+    }
+    return null;
+  }
   function chPivots(rows, px, oddDays = []) {
     const n = rows.length, k = 2, odd = new Set(oddDays), piv = (i, col, hi) => {
       for (let j = i - k; j <= i + k; j++) if (j !== i && !odd.has(rows[j][0]) && (hi ? rows[j][col] > rows[i][col] : rows[j][col] < rows[i][col])) return false;
@@ -1630,14 +1641,15 @@ SOFTWARE.
     //   현재가는 이번 주 봉 색(양봉 빨강·음봉 파랑) 점선.
     //   색이 겹치지 않게 주봉 전고점·전저점은 회색 점선만(칸 없이, 누르면 값).
     const L = chLevels(rows, px), inY = (v) => v != null && v <= ymax && v >= ymin;
-    const WR = chWkRes(rows, px);                               // 12/18: 주봉 저항은 진한 빨강 점선 + 가격 칸(일봉 전고점과 같은 색)
-    if (WR && inY(WR.v)) s += `<line x1="${X(WR.i)}" x2="${W - M.r}" y1="${Y(WR.v)}" y2="${Y(WR.v)}" class="ch-hr"><title>주봉 저항 ${chFmt(cc, WR.v)}</title></line>`;
-    else if (L.res && inY(L.res.v)) s += `<line x1="${X(L.res.i)}" x2="${W - M.r}" y1="${Y(L.res.v)}" y2="${Y(L.res.v)}" class="ch-wlv"><title>주봉 전고점 ${chFmt(cc, L.res.v)}</title></line>`;
-    if (L.sup && inY(L.sup.v)) s += `<line x1="${X(L.sup.i)}" x2="${W - M.r}" y1="${Y(L.sup.v)}" y2="${Y(L.sup.v)}" class="ch-wlv"><title>주봉 전저점 ${chFmt(cc, L.sup.v)}</title></line>`;
+    // 12/20 운영자 "주봉상 저점도 표시 · 오른쪽 칸은 5주선·20주선·저점·고점 4개만(현재가는 카드 위에 크게 있으니 칸 없음)":
+    //   고점 = 주봉 저항(없으면 주봉 전고점) 진한 빨강 · 저점 = chWkLow 청록(일봉 전저점 지지와 같은 색) — 점선 + 칸.
+    const WR = chWkRes(rows, px) || (L.res ? {i: L.res.i, v: L.res.v} : null), WS = chWkLow(rows, px, w.cur);
+    if (WR && inY(WR.v)) s += `<line x1="${X(WR.i)}" x2="${W - M.r}" y1="${Y(WR.v)}" y2="${Y(WR.v)}" class="ch-hr"><title>주봉 고점 ${chFmt(cc, WR.v)}</title></line>`;
+    if (WS && inY(WS.v)) s += `<line x1="${X(WS.i)}" x2="${W - M.r}" y1="${Y(WS.v)}" y2="${Y(WS.v)}" class="ch-hs"><title>주봉 저점 ${chFmt(cc, WS.v)}</title></line>`;
     const pxDir = rows[n - 1][4] >= rows[n - 1][1] ? "up" : "dn";
     s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(px)}" y2="${Y(px)}" class="ch-wpx ${pxDir}"/></g>`;
     const v5 = ma5[n - 1], v20 = ma20[n - 1], tags = [];
-    for (const [v, k] of [[px, `t-wpx ${pxDir}`], [v5, "t-w5"], [v20, "t-w20"], [WR?.v, "t-hr"]]) if (inY(v)) tags.push({label: chFmt(cc, v), k, y: Y(v)});
+    for (const [v, k] of [[v5, "t-w5"], [v20, "t-w20"], [WR?.v, "t-hr"], [WS?.v, "t-sup"]]) if (inY(v)) tags.push({label: chFmt(cc, v), k, y: Y(v)});
     tags.sort((a, b) => a.y - b.y);
     for (let i = 1; i < tags.length; i++) if (tags[i].y - tags[i - 1].y < 15) tags[i].y = tags[i - 1].y + 15;
     for (let i = tags.length - 1; i >= 0; i--) { const lim = i === tags.length - 1 ? H - M.b + 6 : tags[i + 1].y - 15; if (tags[i].y > lim) tags[i].y = lim; }
@@ -1646,7 +1658,7 @@ SOFTWARE.
     const at = chWkState.data?.items?.[it.code]?.at;
     const ma = (v, k, c) => v == null ? `<i class="${c}"></i><span>${k}</span> <span>자료 부족</span>` : `<i class="${c}"></i><span>${k}</span> <b class="${c}">${chFmt(cc, v)}</b> <span>${px >= v ? "위" : "아래"}</span>`;
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 주봉·5주선·20주선">${s}</svg>`
-      + `<p class="ch-leg ch-wk-leg"><i class="lwpx ${pxDir}"></i><span>현재가</span> <b class="lwpx ${pxDir}">${chFmt(cc, px)}</b>${ma(v5, "5주선", "lm5")}${ma(v20, "20주선", "lm20")}${WR ? ` <span>주봉 저항</span> <b class="lwres">${chFmt(cc, WR.v)}</b> <span>(+${((WR.v / px - 1) * 100).toFixed(1)}%)</span>` : ""}</p>`
+      + `<p class="ch-leg ch-wk-leg"><i class="lwpx ${pxDir}"></i><span>현재가</span> <b class="lwpx ${pxDir}">${chFmt(cc, px)}</b>${ma(v5, "5주선", "lm5")}${ma(v20, "20주선", "lm20")}${WR ? ` <span>주봉 고점</span> <b class="lwhr">${chFmt(cc, WR.v)}</b> <span>(+${((WR.v / px - 1) * 100).toFixed(1)}%)</span>` : ""}${WS ? ` <span>주봉 저점</span> <b class="lwhs">${chFmt(cc, WS.v)}</b> <span>(${((WS.v / px - 1) * 100).toFixed(1)}%)</span>` : ""}</p>`
       + `<p class="ch-leg"><span>${w.synthetic ? "일봉으로 만든 주봉(최근 " + w.rows.length + "주)" : w.ext === "us" ? "주봉 · 시간외 포함" : w.ext === "kr" ? "주봉 · NXT 포함" : "주봉"}</span>${w.cur ? " · <span>이번 주 봉 진행 중</span>" : ""}${w.wait ? " · <span>이번 주 봉 준비 중</span>" : ""}${at ? ` · <span>${hm(at)} KST 받음</span>` : ""} · <span>추세 판정은 일봉 기준</span></p>`;
   }
   // 카드의 그래프 칸: 주봉을 골랐으면 주봉(자료가 없으면 안내 + 일봉), 아니면 일봉 그대로
