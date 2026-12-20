@@ -29609,6 +29609,18 @@ window.TRL_UI = {
 "vi": "báo điện tử",
 "id": "surat kabar elektronik",
 "ar": "صحيفة إلكترونية"
+},
+"속보 미 국무장관, 호르무즈 해협 항로 대부분 재개되었으나 이란산 원유만 여전히 반출 불가 상태라고 밝힘": {
+"_mt": 1,
+"en": "Breaking News: U.S. Secretary of State says most of the Strait of Hormuz routes have reopened, but only Iranian crude oil is still prohibited from being exported",
+"ja": "速報米国務長官、ホルムズ海峡航路のほとんどが再開されたが、イラン産原油だけは依然として搬出不可の状態だと明らかに",
+"zh-hans": "突发新闻：美国国务卿称霍尔木兹海峡大部分航线已重新开放，但仍禁止出口伊朗原油",
+"zh-hant": "突發新聞：美國國務卿稱霍爾木茲海峽大部分航線已重新開放，但仍禁止出口伊朗原油",
+"fr": "Dernières nouvelles : le secrétaire d'État américain déclare que la plupart des routes du détroit d'Ormuz ont été rouvertes, mais que seul le pétrole brut iranien est toujours interdit d'exportation",
+"de": "Eilmeldung: Der US-Außenminister sagt, die meisten Routen über die Straße von Hormus seien wieder geöffnet, aber nur der Export von iranischem Rohöl sei weiterhin verboten",
+"vi": "Tin nóng: Ngoại trưởng Mỹ cho biết hầu hết các tuyến đường qua eo biển Hormuz đã mở cửa trở lại, chỉ còn dầu thô Iran là vẫn bị cấm xuất khẩu",
+"id": "Berita Terkini: Menteri Luar Negeri AS mengatakan sebagian besar rute Selat Hormuz telah dibuka kembali, namun hanya minyak mentah Iran yang masih dilarang untuk diekspor.",
+"ar": "عاجل: وزير الخارجية الأمريكي يقول إن معظم طرق مضيق هرمز أعيد فتحها، لكن النفط الخام الإيراني فقط هو الذي لا يزال محظورًا التصدير"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
