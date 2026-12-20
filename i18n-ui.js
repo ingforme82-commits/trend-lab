@@ -2,6 +2,17 @@
  * 키 = 한국어 문구(숫자는 {0},{1}… 자리표, 요일 (월)…(일)은 ({w})). zh-hant 는 zh-hans 를 OpenCC(s2twp)로 변환.
  * 새 고정 문구를 넣으면 여기에 10개 언어(en·ja·zh-hans·zh-hant·fr·de·vi·id·ar)를 함께 추가한다(12/5 de·vi·id·ar 전체 추가) — tests/test_i18n_ui.py 가 빠진 문구를 잡는다. */
 window.TRL_UI = {
+"오늘의 주도 섹터": {
+"en": "Today's leading sectors",
+"ja": "今日の主導セクター",
+"zh-hans": "今日主导板块",
+"zh-hant": "今日主導板塊",
+"fr": "Secteurs moteurs du jour",
+"de": "Führende Sektoren heute",
+"vi": "Nhóm ngành dẫn dắt hôm nay",
+"id": "Sektor penggerak hari ini",
+"ar": "القطاعات القائدة اليوم"
+},
 "직전 거래일 종가": {
 "en": "Previous session close",
 "ja": "前営業日終値",
