@@ -30410,6 +30410,18 @@ window.TRL_UI = {
 "vi": "Tin nóng: Ngành công nghiệp AI của Trung Quốc, Tâm trạng u ám",
 "id": "Berita Terkini: Industri AI Tiongkok, Suasana Suram",
 "ar": "الأخبار العاجلة: صناعة الذكاء الاصطناعي في الصين، مزاج قاتم"
+},
+"속보 삼성전자 올해 영업익 {0}% 범용 D램서 번다…HBM은 한자릿수": {
+"_mt": 1,
+"en": "Breaking News Samsung Electronics earns {0}% operating profit this year from general-purpose DRAM… HBM is single digit",
+"ja": "速報サムスン電子今年の営業利益{0}％汎用DRAMで稼ぐ… HBMは1桁",
+"zh-hans": "突发新闻 三星电子今年从通用 DRAM 中获得 {0}% 营业利润……HBM 为个位数",
+"zh-hant": "突發新聞 三星電子今年從通用 DRAM 中獲得 {0}% 營業利潤……HBM 為個位數",
+"fr": "Dernières nouvelles Samsung Electronics réalise cette année un bénéfice d'exploitation de {0}% grâce à la DRAM à usage général… HBM est à un chiffre",
+"de": "Aktuelle Nachrichten: Samsung Electronics erwirtschaftet dieses Jahr {0} % Betriebsgewinn mit Allzweck-DRAM … HBM liegt im einstelligen Bereich",
+"vi": "Tin nóng Samsung Electronics kiếm được {0}% lợi nhuận hoạt động trong năm nay từ DRAM đa năng… HBM chỉ có một chữ số",
+"id": "Berita Terkini Samsung Electronics memperoleh {0}% laba operasional tahun ini dari DRAM tujuan umum… HBM adalah satu digit",
+"ar": "الأخبار العاجلة حققت شركة Samsung Electronics أرباحًا تشغيلية بنسبة {0}% هذا العام من ذاكرة الوصول العشوائي الديناميكية (DRAM) للأغراض العامة... HBM عبارة عن رقم واحد"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
