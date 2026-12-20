@@ -30422,6 +30422,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Samsung Electronics kiếm được {0}% lợi nhuận hoạt động trong năm nay từ DRAM đa năng… HBM chỉ có một chữ số",
 "id": "Berita Terkini Samsung Electronics memperoleh {0}% laba operasional tahun ini dari DRAM tujuan umum… HBM adalah satu digit",
 "ar": "الأخبار العاجلة حققت شركة Samsung Electronics أرباحًا تشغيلية بنسبة {0}% هذا العام من ذاكرة الوصول العشوائي الديناميكية (DRAM) للأغراض العامة... HBM عبارة عن رقم واحد"
+},
+"속보 미국 칩 수출 억제로 인해 아시아 주식이 하락할 수 있음: 시장 마무리": {
+"_mt": 1,
+"en": "BREAKING NEWS Asian Stocks Could Fall on US Chip Export Curb: Markets Close",
+"ja": "速報 米国チップ輸出抑制によりアジア株式が下落する可能性がある: 市場仕上げ",
+"zh-hans": "突发新闻 亚洲股市可能因美国芯片出口限制而下跌：市场收盘",
+"zh-hant": "突發新聞 亞洲股市可能因美國晶片出口限制而下跌：市場收盤",
+"fr": "DERNIÈRES NOUVELLES Les actions asiatiques pourraient chuter en raison de la restriction des exportations américaines de puces : les marchés ferment",
+"de": "AKTUELLE NACHRICHTEN Asiatische Aktien könnten aufgrund der Einschränkung des US-Chipexports fallen: Märkte schließen",
+"vi": "TIN MỚI NHẤT Chứng khoán châu Á có thể giảm do hạn chế xuất khẩu chip của Mỹ: Thị trường đóng cửa",
+"id": "BREAKING NEWS Saham Asia Bisa Jatuh karena Pembatasan Ekspor Chip AS: Pasar Tutup",
+"ar": "أخبار عاجلة قد تنخفض الأسهم الآسيوية بسبب كبح صادرات الرقائق الأمريكية: إغلاق الأسواق"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
