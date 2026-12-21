@@ -32018,6 +32018,102 @@ window.TRL_UI = {
 "vi": "roblox",
 "id": "roblox",
 "ar": "roblox"
+},
+"S&P{0} +{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 브렌트 ${9} · 속보 닷컴 버블은 잊어버리세요. AI 붐은 섬뜩하게도 {10}년과 비슷해 보이며, 그 다음에는 S&P {11} 지수가 {12}% 하락할 수 있습 · MarketWatch": {
+"_mt": 1,
+"en": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News Forget the dot-com bubble. The AI boom looks eerily similar to {10}, and then the S&P {11} could fall {12}% · MarketWatch",
+"ja": "S&P{0} +{1}% · ナスダック{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · ブレント ${9} · 速報ドットコムバブルは忘れてください。 AIブームは繊細にも{10}年と似ており、その後はS&P{11}指数が{12}%下落することがある・MarketWatch",
+"zh-hans": "标准普尔{0} +{1}% · 纳斯达克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 忘记互联网泡沫吧。人工智能繁荣看起来与 {10} 出奇地相似，然后标准普尔指数 {11} 可能会下跌 {12}% · MarketWatch",
+"zh-hant": "標準普爾{0} +{1}% · 納斯達克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 忘記網際網路泡沫吧。人工智慧繁榮看起來與 {10} 出奇地相似，然後標準普爾指數 {11} 可能會下跌 {12}% · MarketWatch",
+"fr": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles Oubliez la bulle Internet. Le boom de l'IA ressemble étrangement à celui de {10}, puis le S&P {11} pourrait chuter de {12} % · MarketWatch",
+"de": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten Vergessen Sie die Dotcom-Blase. Der KI-Boom sieht {10} unheimlich ähnlich, und dann könnte der S&P {11} um {12} % fallen · MarketWatch",
+"vi": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Tin nóng Hãy quên bong bóng dot-com đi. Sự bùng nổ AI có vẻ giống {10} một cách kỳ lạ và sau đó S&P {11} có thể giảm {12}% · MarketWatch",
+"id": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Lupakan gelembung dot-com. Booming AI terlihat sangat mirip dengan {10}, dan kemudian S&P {11} bisa turun {12}% · MarketWatch",
+"ar": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة انسَ فقاعة الدوت كوم. تبدو طفرة الذكاء الاصطناعي مشابهة بشكل مخيف لـ {10}، ومن ثم قد ينخفض مؤشر S&P {11} بنسبة {12}% · مراقبة السوق"
+},
+"속보 닷컴 버블은 잊어버리세요. AI 붐은 섬뜩하게도 {0}년과 비슷해 보이며, 그 다음에는 S&P {1} 지수가 {2}% 하락할 수 있습": {
+"_mt": 1,
+"en": "Breaking News Forget the dot-com bubble. The AI boom looks eerily similar to {0}, and then the S&P {1} could fall {2}%.",
+"ja": "速報ドットコムバブルは忘れてください。 AIブームは繊細にも{0}年と似ており、その後S&P{1}指数が{2}%下落する可能性があります。",
+"zh-hans": "突发新闻 忘掉互联网泡沫吧。人工智能的繁荣看起来与 {0} 出奇地相似，然后标准普尔 {1} 可能会下跌 {2}%。",
+"zh-hant": "突發新聞 忘掉網際網路泡沫吧。人工智慧的繁榮看起來與 {0} 出奇地相似，然後標準普爾 {1} 可能會下跌 {2}%。",
+"fr": "Dernières nouvelles Oubliez la bulle Internet. Le boom de l’IA ressemble étrangement à {0}, puis le S&P {1} pourrait chuter de {2} %.",
+"de": "Aktuelle Nachrichten Vergessen Sie die Dotcom-Blase. Der KI-Boom sieht {0} unheimlich ähnlich, und dann könnte der S&P {1} um {2} % fallen.",
+"vi": "Tin nóng Hãy quên bong bóng dot-com đi. Sự bùng nổ AI trông cực kỳ giống với {0}, và sau đó S&P {1} có thể giảm {2}%.",
+"id": "Breaking News Lupakan gelembung dot-com. Booming AI terlihat sangat mirip dengan {0}, dan kemudian S&P {1} bisa turun {2}%.",
+"ar": "الأخبار العاجلة: انسَ فقاعة الدوت كوم. تبدو طفرة الذكاء الاصطناعي مشابهة بشكل مخيف لـ {0}، ومن ثم قد ينخفض ​​مؤشر S&P {1} بنسبة {2}%."
+},
+"상승 {0}/{1} · AST 스페이스모바일, T-모바일 US, 밀리콤 인터내셔널 셀룰러": {
+"_mt": 1,
+"en": "Up {0}/{1} · AST SpaceMobile, T-Mobile US, Millicom International Cellular",
+"ja": "上昇{0}/{1}・ASTスペースモバイル、T-モバイルUS、ミリコムインターナショナルセルラー",
+"zh-hans": "上 {0}/{1} · AST SpaceMobile、T-Mobile US、Millicom International Cellular",
+"zh-hant": "上 {0}/{1} · AST SpaceMobile、T-Mobile US、Millicom International Cellular",
+"fr": "En hausse {0}/{1} · AST SpaceMobile, T-Mobile US, Millicom International Cellular",
+"de": "Nach oben {0}/{1} · AST SpaceMobile, T-Mobile US, Millicom International Cellular",
+"vi": "Lên {0}/{1} · AST SpaceMobile, T-Mobile US, Millicom International Cellular",
+"id": "Naik {0}/{1} · AST SpaceMobile, T-Mobile US, Millicom International Cellular",
+"ar": "إلى الأعلى {0}/{1} · AST SpaceMobile، وT-Mobile US، وMillicom International Cellular"
+},
+"상승 {0}/{1} · 로켓 랩, ARXIS, GE 에어로스페이스": {
+"_mt": 1,
+"en": "Ascent {0}/{1} · Rocket Lab, ARXIS, GE Aerospace",
+"ja": "上昇{0}/{1}・ロケットラップ、ARXIS、GEエアロスペース",
+"zh-hans": "上升 {0}/{1} · 火箭实验室、ARXIS、GE 航空航天",
+"zh-hant": "上升 {0}/{1} · 火箭實驗室、ARXIS、GE 航空航天",
+"fr": "Ascension {0}/{1} · Rocket Lab, ARXIS, GE Aerospace",
+"de": "Aufstieg {0}/{1} · Rocket Lab, ARXIS, GE Aerospace",
+"vi": "Đi lên {0}/{1} · Phòng thí nghiệm tên lửa, ARXIS, GE Aerospace",
+"id": "Pendakian {0}/{1} · Lab Roket, ARXIS, GE Aerospace",
+"ar": "الصعود {0}/{1} · Rocket Lab، ARXIS، GE Aerospace"
+},
+"상승 {0}/{1} · 리비안 오토모티브, 토요타자동차 ADR, 제너럴 모터스 컴퍼니": {
+"_mt": 1,
+"en": "Rising {0}/{1} · Rivian Automotive, Toyota Motor Company ADR, General Motors Company",
+"ja": "上昇{0}/{1}・リビアンオートモーティブ、トヨタ自動車ADR、ゼネラルモーターズカンパニー",
+"zh-hans": "崛起 {0}/{1} · Rivian Automotive、丰田汽车公司 ADR、通用汽车公司",
+"zh-hant": "崛起 {0}/{1} · Rivian Automotive、豐田汽車公司 ADR、通用汽車公司",
+"fr": "En hausse {0}/{1} · Rivian Automotive, Toyota Motor Company ADR, General Motors Company",
+"de": "Steigend {0}/{1} · Rivian Automotive, Toyota Motor Company ADR, General Motors Company",
+"vi": "Rising {0}/{1} · Rivian Automotive, Toyota Motor Company ADR, General Motors Company",
+"id": "Meningkat {0}/{1} · Rivian Automotive, Toyota Motor Company ADR, General Motors Company",
+"ar": "الارتفاع {0}/{1} · شركة ريفيان للسيارات، شركة تويوتا للسيارات ADR، شركة جنرال موتورز"
+},
+"상승 {0}/{1} · 알파벳 Class C, 알파벳 Class A, 매치 그룹": {
+"_mt": 1,
+"en": "Rising {0}/{1} · Alphabet Class C, Alphabet Class A, Match Group",
+"ja": "上昇{0}/{1}・アルファベットクラスC、アルファベットクラスA、マッチグループ",
+"zh-hans": "崛起 {0}/{1} · 字母 C 类、字母 A 类、匹配组",
+"zh-hant": "崛起 {0}/{1} · 字母 C 類、字母 A 類、匹配組",
+"fr": "Croissant {0}/{1} · Classe alphabétique C, Classe alphabétique A, Groupe de correspondance",
+"de": "Steigend {0}/{1} · Alphabet-Klasse C, Alphabet-Klasse A, Match-Gruppe",
+"vi": "Tăng {0}/{1} · Bảng chữ cái loại C, Bảng chữ cái loại A, Nhóm ghép nối",
+"id": "Naik {0}/{1} · Kelas Alfabet C, Kelas Alfabet A, Grup Pertandingan",
+"ar": "الارتفاع {0}/{1} · فئة الأبجدية C، فئة الأبجدية A، مجموعة المباراة"
+},
+"알파벳 Class A": {
+"_mt": 1,
+"en": "Alphabet Class A",
+"ja": "アルファベットクラスA",
+"zh-hans": "字母表 A 类",
+"zh-hant": "字母表 A 類",
+"fr": "Classe alphabétique A",
+"de": "Alphabet-Klasse A",
+"vi": "Bảng chữ cái loại A",
+"id": "Kelas Alfabet A",
+"ar": "فئة الأبجدية أ"
+},
+"알파벳 Class C": {
+"_mt": 1,
+"en": "Alphabet Class C",
+"ja": "アルファベットクラスC",
+"zh-hans": "字母 C 类",
+"zh-hant": "字母 C 類",
+"fr": "Classe alphabétique C",
+"de": "Alphabet-Klasse C",
+"vi": "Bảng chữ cái lớp C",
+"id": "Kelas Alfabet C",
+"ar": "فئة الأبجدية ج"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

@@ -17,16 +17,6 @@
 "PLUS 삼성전자선물 인버스{0}X 일봉·지지와 저항·{1}일선": {
 "ja": "PLUSサムスン電子プレゼントインバース{0}X一峰・支持と抵抗・{1}一線"
 },
-"S&P{0} +{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 브렌트 ${9} · 속보 📐 돌파 관찰 — SK하이닉스 ADR {10}일선 위 · 채널 상단까지 -{11}% · 종가·지지 확인 필요 · 트렌드랩 추세 판단": {
-"ar": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · أخبار عاجلة 📐 ملاحظة الاختراق — SK Hynix ADR {10} فوق الخط · إلى أعلى القناة -{11}% · سعر الإغلاق والدعم المطلوب · تريند لاب تريند الحكم",
-"de": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten 📐 Beobachtung des Ausbruchs – SK Hynix ADR {10} über der Linie · An die Spitze des Kanals -{11}% · Schlusskurs und Unterstützung erforderlich · Trend Lab Trend Urteil",
-"en": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking news 📐 Observation of breakout — SK Hynix ADR {10} above the line · To the top of the channel -{11}% · Closing price and support required · Trend Lab Trend judgment",
-"fr": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles 📐 Observation de cassure — SK Hynix ADR {10} au-dessus de la ligne · Vers le haut du canal -{11}% · Cours de clôture et support requis · Jugement de tendance du Trend Lab",
-"id": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Berita terkini 📐 Pengamatan breakout — SK Hynix ADR {10} di atas garis · Ke puncak saluran -{11}% · Harga penutupan dan dukungan diperlukan · Trend Lab Penilaian tren",
-"vi": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Tin nóng 📐 Quan sát đột phá — SK Hynix ADR {10} phía trên đường · Lên đầu kênh -{11}% · Yêu cầu giá đóng cửa và hỗ trợ · Đánh giá xu hướng của Trend Lab",
-"zh-hans": "S&P{0} +{1}% · 纳斯达克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 📐 突破观察 — SK Hynix ADR {10} 线上方 · 至通道顶部 -{11}% · 收盘价和支撑必填 · Trend Lab 趋势判断",
-"zh-hant": "S&P{0} +{1}% · 納斯達克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 📐 突破觀察 — SK Hynix ADR {10} 線上方 · 至通道頂部 -{11}% · 收盤價和支撐必填 · Trend Lab 趨勢判斷"
-},
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"
 },
