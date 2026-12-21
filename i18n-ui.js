@@ -32354,6 +32354,30 @@ window.TRL_UI = {
 "vi": "tháp bán dẫn",
 "id": "semikonduktor menara",
 "ar": "برج أشباه الموصلات"
+},
+"{0} · TH · 김치터미널 경유": {
+"_mt": 1,
+"en": "{0} · TH · Via Kimchi Terminal",
+"ja": "{0}・TH・キムチターミナル経由",
+"zh-hans": "{0} · TH · 通过泡菜码头",
+"zh-hant": "{0} · TH · 透過泡菜碼頭",
+"fr": "{0} · TH · Via le terminal Kimchi",
+"de": "{0} · TH · Über Kimchi Terminal",
+"vi": "{0} · TH · Qua Bến Kimchi",
+"id": "{0} · TH · Melalui Terminal Kimchi",
+"ar": "{0} · TH · عبر محطة كيمتشي"
+},
+"속보 [속보] 미 하원서 반도체 수출 통제 법안 가결…트럼프에 송부": {
+"_mt": 1,
+"en": "Breaking News [Breaking News] The U.S. House of Representatives passes the semiconductor export control bill… sent to trump",
+"ja": "速報[速報]米下院書半導体輸出統制法案可決…トランプに送付",
+"zh-hans": "突发新闻【突发新闻】美国众议院通过半导体出口管制法案……送交特朗普",
+"zh-hant": "突發新聞【突發新聞】美國眾議院透過半導體出口管制法案……送交特朗普",
+"fr": "Breaking News [Breaking News] La Chambre des représentants américaine adopte le projet de loi sur le contrôle des exportations de semi-conducteurs… envoyé à Trump",
+"de": "Aktuelle Nachrichten [Aktuelle Nachrichten] Das US-Repräsentantenhaus verabschiedet das Gesetz zur Exportkontrolle von Halbleitern … das an Trump geschickt wurde",
+"vi": "Tin nóng [Tin nóng] Hạ viện Hoa Kỳ thông qua dự luật kiểm soát xuất khẩu chất bán dẫn… gửi tới Trump",
+"id": "Breaking News [Breaking News] Dewan Perwakilan Rakyat AS mengesahkan rancangan undang-undang pengendalian ekspor semikonduktor… yang dikirim ke Trump",
+"ar": "أخبار عاجلة [أخبار عاجلة] مجلس النواب الأمريكي يوافق على مشروع قانون مراقبة تصدير أشباه الموصلات... المُرسل إلى ترامب"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
