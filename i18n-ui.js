@@ -32234,6 +32234,126 @@ window.TRL_UI = {
 "vi": "Năng lượng mặt trời đầu tiên",
 "id": "Surya Pertama",
 "ar": "الشمسية الأولى"
+},
+"채널 상단 저항·음봉 · {0}→{1}단계": {
+"_mt": 1,
+"en": "Channel upper resistance·negative candle·{0}→{1} stage",
+"ja": "チャンネル上段抵抗・音峰・{0}→{1}段階",
+"zh-hans": "通道上方阻力·阴烛·{0}→{1}阶段",
+"zh-hant": "通道上方阻力·陰燭·{0}→{1}階段",
+"fr": "Résistance supérieure du canal·bougie négative·{0}→{1} étage",
+"de": "Oberer Widerstand des Kanals·negative Kerze·{0}→{1}-Stufe",
+"vi": "Mức kháng cự trên của kênh·nến tiêu cực·{0}→{1} giai đoạn",
+"id": "Resistensi saluran atas·candle negatif·{0}→{1} tahap",
+"ar": "المقاومة العلوية للقناة · الشمعة السلبية·{0}→{1} المرحلة"
+},
+"속보 [속보]美증시, {0}일째 상승…빅테크 오르고 반도체 '주춤'": {
+"_mt": 1,
+"en": "Breaking News [Breaking News] US stock market rises for {0} days... Big tech rises, semiconductors ‘falter’",
+"ja": "速報[速報]美証時、{0}日目上昇…ビッグテックアップ半導体「ジュダンス」",
+"zh-hans": "突发新闻 [突发新闻] 美国股市连续 {0} 天上涨...大型科技股上涨，半导体“步履蹒跚”",
+"zh-hant": "突發新聞 [突發新聞] 美國股市連續 {0} 天上漲...大型科技股上漲，半導體“步履蹣跚”",
+"fr": "Breaking News [Breaking News] Le marché boursier américain augmente pendant {0} jours... Les grandes technologies progressent, les semi-conducteurs « vacillent »",
+"de": "Aktuelle Nachrichten [Breaking News] Der US-Aktienmarkt steigt seit {0} Tagen … Große Technologieunternehmen steigen, Halbleiter „schwächeln“",
+"vi": "Tin nóng [Tin mới nhất] Thị trường chứng khoán Mỹ tăng {0} ngày... Công nghệ lớn trỗi dậy, chất bán dẫn 'chập chờn'",
+"id": "Breaking News [Breaking News] Pasar saham AS naik selama {0} hari... Teknologi besar naik, semikonduktor 'goyah'",
+"ar": "الأخبار العاجلة [أخبار عاجلة] سوق الأسهم الأمريكية ترتفع لمدة {0} أيام... ارتفاع شركات التكنولوجيا الكبرى، و\"تعثر\" أشباه الموصلات"
+},
+"M/A-컴 테크놀로지 솔루션스 홀딩스": {
+"_mt": 1,
+"en": "M/A-Com Technology Solutions Holdings",
+"ja": "M/A-Com Technology Solutions Holdings",
+"zh-hans": "并购-Com Technology Solutions Holdings",
+"zh-hant": "併購-Com Technology Solutions Holdings",
+"fr": "M/A-Com Technology Solutions Holdings",
+"de": "M/A-Com Technology Solutions Holdings",
+"vi": "Tập đoàn Giải pháp Công nghệ M/A-Com",
+"id": "Kepemilikan Solusi Teknologi M/A-Com",
+"ar": "M/A-Com Technology Solutions Holdings"
+},
+"TG 테라퓨틱스": {
+"_mt": 1,
+"en": "TG Therapeutics",
+"ja": "TGテラピュティクス",
+"zh-hans": "TG疗法",
+"zh-hant": "TG療法",
+"fr": "TG Thérapeutique",
+"de": "TG Therapeutics",
+"vi": "Trị liệu TG",
+"id": "PTG Terapi",
+"ar": "علاجات تي جي"
+},
+"상승 {0}/{1} · 워너 뮤직 그룹, 스카이댄스, TKO 그룹 홀딩스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Warner Music Group, Skydance, TKO Group Holdings",
+"ja": "上昇{0}/{1}・ワーナーミュージックグループ、スカイダンス、TKOグループホールディングス",
+"zh-hans": "崛起 {0}/{1} · 华纳音乐集团、Skydance、TKO 集团控股",
+"zh-hant": "崛起 {0}/{1} · 華納音樂集團、Skydance、TKO 集團控股",
+"fr": "Montée {0}/{1} · Warner Music Group, Skydance, TKO Group Holdings",
+"de": "Rise {0}/{1} · Warner Music Group, Skydance, TKO Group Holdings",
+"vi": "Rise {0}/{1} · Nhóm nhạc Warner, Skydance, TKO Group Holdings",
+"id": "Bangkit {0}/{1} · Grup Musik Warner, Skydance, TKO Group Holdings",
+"ar": "الارتفاع {0}/{1} · مجموعة وارنر ميوزيك، سكاي دانس، مجموعة TKO القابضة"
+},
+"상승 {0}/{1} · 인테그리스, 어플라이드 머티어리얼즈, 램 리서치": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Entegris, Applied Materials, Lam Research",
+"ja": "上昇{0}/{1}・インテグリス、アプライドマテリアルズ、ラムリサーチ",
+"zh-hans": "崛起 {0}/{1} · Entegris、应用材料公司、泛林研究",
+"zh-hant": "崛起 {0}/{1} · Entegris、應用材料公司、泛林研究",
+"fr": "Montée {0}/{1} · Entegris, Matériaux appliqués, Lam Research",
+"de": "Aufstieg {0}/{1} · Entegris, Angewandte Materialien, Lam Research",
+"vi": "Rise {0}/{1} · Entegris, Vật liệu ứng dụng, Lam Research",
+"id": "Bangkit {0}/{1} · Entegris, Material Terapan, Penelitian Lam",
+"ar": "الارتفاع {0}/{1} · انتيجريس، المواد التطبيقية، أبحاث لام"
+},
+"상승 {0}/{1} · 코스타 그룹, 쇼피파이, 코파트": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Costa Group, Shopify, Copart",
+"ja": "上昇{0}/{1}・コスタグループ、ショピパイ、コパート",
+"zh-hans": "崛起 {0}/{1} · Costa 集团、Shopify、Copart",
+"zh-hant": "崛起 {0}/{1} · Costa 集團、Shopify、Copart",
+"fr": "Hausse {0}/{1} · Groupe Costa, Shopify, Copart",
+"de": "Aufstieg {0}/{1} · Costa Group, Shopify, Copart",
+"vi": "Rise {0}/{1} · Tập đoàn Costa, Shopify, Copart",
+"id": "Bangkit {0}/{1} · Costa Group, Shopify, Copart",
+"ar": "الارتفاع {0}/{1} · كوستا جروب، شوبيفاي، كوبارت"
+},
+"상승 {0}/{1} · 크레도 테크놀로지 그룹 홀딩, M/A-컴 테크놀로지 솔루션스 홀딩스, 아스테라 랩스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Credo Technology Group Holding, M/A-Com Technology Solutions Holdings, Astera Labs",
+"ja": "上昇{0}/{1}・クレドテクノロジーグループホールディング、M/A-コムテクノロジーソリューションズホールディングス、アステララプス",
+"zh-hans": "崛起 {0}/{1} · Credo Technology Group Holding、M/A-Com Technology Solutions Holdings、Astera Labs",
+"zh-hant": "崛起 {0}/{1} · Credo Technology Group Holding、M/A-Com Technology Solutions Holdings、Astera Labs",
+"fr": "Montée {0}/{1} · Credo Technology Group Holding, M/A-Com Technology Solutions Holdings, Astera Labs",
+"de": "Aufstieg {0}/{1} · Credo Technology Group Holding, M/A-Com Technology Solutions Holdings, Astera Labs",
+"vi": "Rise {0}/{1} · Tập đoàn công nghệ Credo, Tập đoàn giải pháp công nghệ M/A-Com, Astera Labs",
+"id": "Bangkit {0}/{1} · Holding Grup Teknologi Credo, Holdings Solusi Teknologi M/A-Com, Astera Labs",
+"ar": "الارتفاع {0}/{1} · مجموعة كريدو تكنولوجي القابضة، M/A-Com Technology Solutions Holdings، Astera Labs"
+},
+"코스타 그룹": {
+"_mt": 1,
+"en": "Costa Group",
+"ja": "コスタグループ",
+"zh-hans": "歌诗达集团",
+"zh-hant": "歌詩達集團",
+"fr": "Groupe Costa",
+"de": "Costa-Gruppe",
+"vi": "Tập đoàn Costa",
+"id": "Grup Kosta",
+"ar": "مجموعة كوستا"
+},
+"타워 세미컨덕터": {
+"_mt": 1,
+"en": "tower semiconductor",
+"ja": "タワーセミコンダクタ",
+"zh-hans": "塔式半导体",
+"zh-hant": "塔式半導體",
+"fr": "tour semi-conducteur",
+"de": "Turmhalbleiter",
+"vi": "tháp bán dẫn",
+"id": "semikonduktor menara",
+"ar": "برج أشباه الموصلات"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

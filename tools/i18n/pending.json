@@ -17,16 +17,6 @@
 "PLUS 삼성전자선물 인버스{0}X 일봉·지지와 저항·{1}일선": {
 "ja": "PLUSサムスン電子プレゼントインバース{0}X一峰・支持と抵抗・{1}一線"
 },
-"S&P{0} +{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 브렌트 ${9} · 속보 나스닥{10} 들어가며 잘나가던 앤트로픽, 장중 {11}%대 급락 이유는 · 연합뉴스": {
-"ar": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة أنتروبيك، الذي كان أداؤه جيدًا عند دخوله ناسداك{10}، انخفض في نطاق {11}% خلال اليوم · أخبار يونهاب",
-"de": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten Antropic, dem der Einstieg in die Nasdaq{10} gut gelang, stürzte im Tagesverlauf in den Bereich von {11}% ab · Yonhap News",
-"en": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News Antropic, which was doing well entering Nasdaq{10}, plummeted in the {11}% range during the day · Yonhap News",
-"fr": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News Antropic, qui se portait bien en entrant au Nasdaq{10}, a chuté dans la fourchette de {11}% au cours de la journée · Yonhap News",
-"id": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News Antropic, yang berkinerja baik memasuki Nasdaq{10}, anjlok dalam kisaran {11}% pada siang hari · Yonhap News",
-"vi": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Tin nóng Antropic, vốn đang hoạt động tốt khi gia nhập Nasdaq{10}, đã giảm mạnh trong phạm vi {11}% trong ngày · Yonhap News",
-"zh-hans": "S&P{0} +{1}% · 纳斯达克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 Antropic 进入纳斯达克{10} 表现良好，但白天在 {11}% 范围内暴跌 · 韩联社",
-"zh-hant": "S&P{0} +{1}% · 納斯達克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 Antropic 進入納斯達克{10} 表現良好，但白天在 {11}% 範圍內暴跌 · 韓聯社"
-},
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"
 },
@@ -44,5 +34,15 @@
 },
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
+},
+"코스피 {0} (+{1}%) · 코스닥 {2} (+{3}%) · 삼성전자 {4}% · SK하이닉스 +{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 애프터 ${10} (-{11}% · {12} 한국 시간 조회) · KORU 애프터 ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 [속보]美증시, {20}일째 상승…빅테크 오르고 반도체 '주춤' · 이데일리": {
+"ar": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics {4}% · SK Hynix +{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL بعد ${10} (-{11}% · {12} عرض بالتوقيت الكوري) · KORU بعد ${13} (-{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (+{17}%) · برنت ${18} (+{19}%) · الأخبار العاجلة [أخبار عاجلة] ارتفاع سوق الأسهم الأمريكية لمدة {20} يومًا... صعود التكنولوجيا الكبيرة، \"تعثر\" أشباه الموصلات · Edaily",
+"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics {4}% · SK Hynix +{5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL nach ${10} (-{11}% · {12} Koreanische Zeit anzeigen) · KORU nach ${13} (-{14}% · {15} Koreanisch Zeitansicht) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Aktuelle Nachrichten [Breaking News] US-Aktienmarkt steigt seit {20} Tagen … Große Technologie steigt, Halbleiter „schwächeln“ · Edaily",
+"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics {4}% · SK Hynix +{5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL After ${10} (-{11}% · {12} View Korean time) · KORU After ${13} (-{14}% · {15} Korean time view) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News [Breaking News] US stock market rises for {20} days… Big tech rises, semiconductors ‘falter’ · Edaily",
+"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics {4}% · SK Hynix +{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Après {10} $ (-{11}% · {12} Heure coréenne) · KORU Après {13} $ (-{14}% · {15} Heure coréenne) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News [Breaking News] Le marché boursier américain augmente depuis {20} jours… Les grandes technologies augmentent, les semi-conducteurs « vacillent » · Edaily",
+"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics {4}% · SK Hynix +{5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Setelah ${10} (-{11}% · {12} Lihat waktu Korea) · KORU Setelah ${13} (-{14}% · {15} Korea tampilan waktu) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News [Breaking News] Pasar saham AS naik selama {20} hari… Teknologi besar naik, semikonduktor ‘goyah’ · Edaily",
+"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics {4}% · SK Hynix +{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Sau ${10} (-{11}% · {12} Xem giờ Hàn Quốc) · KORU Sau ${13} (-{14}% · {15} giờ Hàn Quốc lượt xem) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng [Tin mới nhất] Thị trường chứng khoán Hoa Kỳ tăng trong {20} ngày… Công nghệ lớn tăng trưởng, chất bán dẫn 'chập chờn' · Edaily",
+"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星电子 {4}% · SK Hynix +{5}% · 美国常规交易收盘价 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 后 ${10} (-{11}% · {12} 查看韩国时间) · KORU 后 ${13} (-{14}% · {15} 韩国时间观点) · WTI ${16} (+{17}%) · 布伦特原油 ${18} (+{19}%) · 突发新闻 [突发新闻] 美国股市连续 {20} 天上涨……科技巨头上涨，半导体“步履蹒跚” · Edaily",
+"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星電子 {4}% · SK Hynix +{5}% · 美國常規交易收盤價 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 後 ${10} (-{11}% · {12} 檢視韓國時間) · KORU 後 ${13} (-{14}% · {15} 韓國時間觀點) · WTI ${16} (+{17}%) · 布倫特原油 ${18} (+{19}%) · 突發新聞 [突發新聞] 美國股市連續 {20} 天上漲……科技巨頭上漲，半導體“步履蹣跚” · Edaily"
 }
 }
