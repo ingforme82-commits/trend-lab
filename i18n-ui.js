@@ -31910,6 +31910,114 @@ window.TRL_UI = {
 "vi": "{0}) Thượng viện Hoa Kỳ nhất trí thông qua gói kiểm soát xuất khẩu chất bán dẫn (Đạo luật AI Overwatch, Đạo luật bảo mật chip, Đạo luật MATCH)",
 "id": "{0}) Senat AS dengan suara bulat meloloskan paket kontrol ekspor semikonduktor (AI Overwatch Act, Chip Security Act, MATCH Act)",
 "ar": "{0}) مجلس الشيوخ الأمريكي يوافق بالإجماع على حزمة مراقبة تصدير أشباه الموصلات (قانون مراقبة الذكاء الاصطناعي، قانون أمن الرقائق، قانون MATCH)"
+},
+"신규 GPU·CPU향 서버 수요 확대와 예상을 웃도는 {0}cnm 수율 개선에 따른 공급 Bit 증가를 바탕으로, DRAM과 NAND 출하량이 전분기 대비 각각 {1}%, {2}% 증가하고 가격도 각각 {3}%, {4}% 상승…": {
+"_mt": 1,
+"en": "Based on the increase in server demand for new GPUs and CPUs and the increase in supply bits due to the better-than-expected {0}cnm yield improvement, DRAM and NAND shipments increased by {1}% and {2}%, respectively, compared to the previous quarter, and prices also increased by {3}% and {4}%, respectively...",
+"ja": "新規GPU・CPU向けサーバー需要拡大と予想を上回る{0}cnm歩留まり改善による供給Bit増加をもとに、DRAMとNAND出荷量が前四半期比それぞれ{1}%、{2}%増加し、価格もそれぞれ{3}%、{4}%上昇…",
+"zh-hans": "基于服务器对新型 GPU 和 CPU 的需求增加，以及由于 {0}cnm 良率改善好于预期而导致供应位增加，DRAM 和 NAND 出货量较上一季度分别增长 {1}% 和 {2}%，价格也分别增长 {3}% 和 {4}%...",
+"zh-hant": "基於伺服器對新型 GPU 和 CPU 的需求增加，以及由於 {0}cnm 良率改善好於預期而導致供應位增加，DRAM 和 NAND 出貨量較上一季度分別增長 {1}% 和 {2}%，價格也分別增長 {3}% 和 {4}%...",
+"fr": "Sur la base de l'augmentation de la demande de serveurs pour de nouveaux GPU et CPU et de l'augmentation de l'offre de bits en raison de l'amélioration du rendement de {0}cnm meilleure que prévu, les livraisons de DRAM et de NAND ont augmenté de {1} % et {2} %, respectivement, par rapport au trimestre précédent, et les prix ont également augmenté de {3} % et {4} %, respectivement...",
+"de": "Basierend auf der steigenden Servernachfrage nach neuen GPUs und CPUs und dem Anstieg der Angebotsbits aufgrund der besser als erwarteten Verbesserung der {0}cnm-Ausbeute stiegen die DRAM- und NAND-Lieferungen im Vergleich zum Vorquartal um {1} % bzw. {2} %, und auch die Preise stiegen um {3} % bzw. {4} % ...",
+"vi": "Dựa trên sự gia tăng nhu cầu máy chủ đối với GPU và CPU mới cũng như sự gia tăng số lượng cung do cải thiện năng suất {0}cnm tốt hơn mong đợi, các lô hàng DRAM và NAND đã tăng lần lượt là {1}% và {2}% so với quý trước, đồng thời giá cũng tăng lần lượt là {3}% và {4}%...",
+"id": "Berdasarkan peningkatan permintaan server untuk GPU dan CPU baru serta peningkatan pasokan bit karena peningkatan hasil {0}cnm yang lebih baik dari perkiraan, pengiriman DRAM dan NAND masing-masing meningkat sebesar {1}% dan {2}%, dibandingkan kuartal sebelumnya, dan harga juga meningkat masing-masing sebesar {3}% dan {4}%...",
+"ar": "استنادًا إلى الزيادة في طلب الخوادم على وحدات معالجة الرسومات ووحدات المعالجة المركزية الجديدة والزيادة في وحدات بت العرض بسبب تحسين إنتاجية أفضل من المتوقع {0} نانومتر، زادت شحنات DRAM وNAND بنسبة {1}% و{2}%، على التوالي، مقارنة بالربع السابق، كما ارتفعت الأسعار أيضًا بنسبة {3}% و{4}%، على التوالي..."
+},
+"속보 📐 돌파 관찰 — SK하이닉스 ADR {0}일선 위": {
+"_mt": 1,
+"en": "Breaking news 📐 Breakthrough observation — SK Hynix ADR {0} on the front line",
+"ja": "速報 📐 突破観察 — SKハイニックスADR {0}一線上",
+"zh-hans": "突发新闻📐突破性观察——SK海力士ADR{0}在前线",
+"zh-hant": "突發新聞📐突破性觀察——SK海力士ADR{0}在前線",
+"fr": "Dernières nouvelles 📐 Observation révolutionnaire — SK Hynix ADR {0} en première ligne",
+"de": "Aktuelle Nachrichten 📐 Durchbruchbeobachtung – SK Hynix ADR {0} an vorderster Front",
+"vi": "Tin nóng 📐 Quan sát đột phá — SK Hynix ADR {0} trên tuyến đầu",
+"id": "Berita terkini 📐 Observasi terobosan — SK Hynix ADR {0} di garis depan",
+"ar": "خبر عاجل 📐 ملاحظة اختراق — SK Hynix ADR {0} على الخط الأمامي"
+},
+"{0}X 제노믹스": {
+"_mt": 1,
+"en": "{0}X Genomics",
+"ja": "{0}Xジェノミックス",
+"zh-hans": "{0}X基因组学",
+"zh-hant": "{0}X基因組學",
+"fr": "{0}X Génomique",
+"de": "{0}X-Genomik",
+"vi": "{0}X gen",
+"id": "{0}X Genomik",
+"ar": "{0}X علم الجينوم"
+},
+"나테라": {
+"_mt": 1,
+"en": "Natera",
+"ja": "ナテラ",
+"zh-hans": "纳泰拉",
+"zh-hant": "納泰拉",
+"fr": "Natera",
+"de": "Natera",
+"vi": "Natera",
+"id": "Natera",
+"ar": "ناتيرا"
+},
+"상승 {0}/{1} · AST 스페이스모바일, T-모바일 US, 보다폰 그룹 ADR": {
+"_mt": 1,
+"en": "Up {0}/{1} · AST Spacemobile, T-Mobile US, Vodafone Group ADR",
+"ja": "上昇{0}/{1}・ASTスペースモバイル、T-モバイルUS、ボーダフォングループADR",
+"zh-hans": "上 {0}/{1} · AST Spacemobile、T-Mobile US、沃达丰集团 ADR",
+"zh-hant": "上 {0}/{1} · AST Spacemobile、T-Mobile US、沃達豐集團 ADR",
+"fr": "En hausse {0}/{1} · AST Spacemobile, T-Mobile US, Vodafone Group ADR",
+"de": "Nach oben {0}/{1} · AST Spacemobile, T-Mobile US, Vodafone Group ADR",
+"vi": "Lên {0}/{1} · AST Spacemobile, T-Mobile US, Tập đoàn Vodafone ADR",
+"id": "Naik {0}/{1} · AST Spacemobile, T-Mobile AS, Vodafone Group ADR",
+"ar": "لأعلى {0}/{1} · AST Spacemobile، T-Mobile US، Vodafone Group ADR"
+},
+"상승 {0}/{1} · 로켓 랩, 레오나르도 DRS, ARXIS": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Rocket Lab, Leonardo DRS, ARXIS",
+"ja": "上昇{0}/{1}・ロケットラップ、レオナルドDRS、ARXIS",
+"zh-hans": "崛起 {0}/{1} · 火箭实验室、莱昂纳多 DRS、ARXIS",
+"zh-hant": "崛起 {0}/{1} · 火箭實驗室、萊昂納多 DRS、ARXIS",
+"fr": "Montée {0}/{1} · Rocket Lab, Leonardo DRS, ARXIS",
+"de": "Rise {0}/{1} · Rocket Lab, Leonardo DRS, ARXIS",
+"vi": "Rise {0}/{1} · Phòng thí nghiệm tên lửa, Leonardo DRS, ARXIS",
+"id": "Bangkit {0}/{1} · Lab Roket, Leonardo DRS, ARXIS",
+"ar": "الارتفاع {0}/{1} · Rocket Lab، ليوناردو DRS، ARXIS"
+},
+"상승 {0}/{1} · 리비안 오토모티브, 토요타자동차 ADR, 혼다자동차 ADR": {
+"_mt": 1,
+"en": "Rise {0}/{1} Rivian Automotive, Toyota Motor ADR, Honda Motor ADR",
+"ja": "上昇{0}/{1}・リビアンオートモーティブ、トヨタ自動車ADR、ホンダ自動車ADR",
+"zh-hans": "上升 {0}/{1} Rivian Automotive、丰田汽车 ADR、本田汽车 ADR",
+"zh-hant": "上升 {0}/{1} Rivian Automotive、豐田汽車 ADR、本田汽車 ADR",
+"fr": "Hausse {0}/{1} Rivian Automotive, Toyota Motor ADR, Honda Motor ADR",
+"de": "Anstieg {0}/{1} Rivian Automotive, Toyota Motor ADR, Honda Motor ADR",
+"vi": "Rise {0}/{1} Rivian Automotive, Toyota Motor ADR, Honda Motor ADR",
+"id": "Naik {0}/{1} Rivian Otomotif, Toyota Motor ADR, Honda Motor ADR",
+"ar": "صعود {0}/{1} ريفيان للسيارات، تويوتا موتور ADR، هوندا موتور ADR"
+},
+"상승 {0}/{1} · 알파벳 Class A, 알파벳 Class C, 바이두 ADR": {
+"_mt": 1,
+"en": "Rising {0}/{1} · Alphabet Class A, Alphabet Class C, Baidu ADR",
+"ja": "上昇{0}/{1}・アルファベットクラスA、アルファベットクラスC、バイドゥADR",
+"zh-hans": "瑞星{0}/{1}·字母A类、字母C类、百度ADR",
+"zh-hant": "瑞星{0}/{1}·字母A類、字母C類、百度ADR",
+"fr": "En hausse {0}/{1} · Classe alphabétique A, Classe alphabétique C, Baidu ADR",
+"de": "Steigend {0}/{1} · Alphabet-Klasse A, Alphabet-Klasse C, Baidu ADR",
+"vi": "Tăng {0}/{1} · Bảng chữ cái loại A, Bảng chữ cái loại C, Baidu ADR",
+"id": "Naik {0}/{1} · Kelas Alfabet A, Kelas Alfabet C, Baidu ADR",
+"ar": "ارتفاع {0}/{1} · فئة الأبجدية A، فئة الأبجدية C، بايدو ADR"
+},
+"로블록스": {
+"_mt": 1,
+"en": "roblox",
+"ja": "ロブロックス",
+"zh-hans": "罗布乐克斯",
+"zh-hant": "羅布樂克斯",
+"fr": "roblox",
+"de": "roblox",
+"vi": "roblox",
+"id": "roblox",
+"ar": "roblox"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

@@ -17,14 +17,21 @@
 "PLUS 삼성전자선물 인버스{0}X 일봉·지지와 저항·{1}일선": {
 "ja": "PLUSサムスン電子プレゼントインバース{0}X一峰・支持と抵抗・{1}一線"
 },
+"S&P{0} +{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 브렌트 ${9} · 속보 📐 돌파 관찰 — SK하이닉스 ADR {10}일선 위 · 채널 상단까지 -{11}% · 종가·지지 확인 필요 · 트렌드랩 추세 판단": {
+"ar": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · أخبار عاجلة 📐 ملاحظة الاختراق — SK Hynix ADR {10} فوق الخط · إلى أعلى القناة -{11}% · سعر الإغلاق والدعم المطلوب · تريند لاب تريند الحكم",
+"de": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten 📐 Beobachtung des Ausbruchs – SK Hynix ADR {10} über der Linie · An die Spitze des Kanals -{11}% · Schlusskurs und Unterstützung erforderlich · Trend Lab Trend Urteil",
+"en": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking news 📐 Observation of breakout — SK Hynix ADR {10} above the line · To the top of the channel -{11}% · Closing price and support required · Trend Lab Trend judgment",
+"fr": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles 📐 Observation de cassure — SK Hynix ADR {10} au-dessus de la ligne · Vers le haut du canal -{11}% · Cours de clôture et support requis · Jugement de tendance du Trend Lab",
+"id": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Berita terkini 📐 Pengamatan breakout — SK Hynix ADR {10} di atas garis · Ke puncak saluran -{11}% · Harga penutupan dan dukungan diperlukan · Trend Lab Penilaian tren",
+"vi": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Tin nóng 📐 Quan sát đột phá — SK Hynix ADR {10} phía trên đường · Lên đầu kênh -{11}% · Yêu cầu giá đóng cửa và hỗ trợ · Đánh giá xu hướng của Trend Lab",
+"zh-hans": "S&P{0} +{1}% · 纳斯达克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 📐 突破观察 — SK Hynix ADR {10} 线上方 · 至通道顶部 -{11}% · 收盘价和支撑必填 · Trend Lab 趋势判断",
+"zh-hant": "S&P{0} +{1}% · 納斯達克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 📐 突破觀察 — SK Hynix ADR {10} 線上方 · 至通道頂部 -{11}% · 收盤價和支撐必填 · Trend Lab 趨勢判斷"
+},
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"
 },
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
-},
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
 },
 "대신 전략·시황은 수출 호조에 반도체가 강했고 매수세가 자동차·방산으로 넓어지며 코스피가 {0}일선 돌파를 시도한 것으로 봄.": {
 "ar": "وبدلاً من ذلك، كانت الإستراتيجية وظروف السوق قوية في أشباه الموصلات بسبب الصادرات القوية، وتوسع اتجاه الشراء ليشمل السيارات والصناعات الدفاعية، ويبدو أن KOSPI حاول اختراق خط المواجهة {0}.",
@@ -37,15 +44,5 @@
 },
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
-},
-"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} +{13}% · 속보 [美특징주]'나스닥{14} 입성' 앤스로픽, 지난주 {15}% 급등 후 개장 전 숨 고르기 · 이데일리": {
-"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (+{7}% · {8} الاستعلام الزمني الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} +{11}% · ناسداك{12} +{13}% · الأخبار العاجلة [الأسهم الأمريكية المميزة] يدخل Anthropic بورصة ناسداك {14}، ويلتقط أنفاسه قبل الافتتاح بعد ارتفاعه بنسبة {15}% الأسبوع الماضي · Edaily",
-"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} +{11}% · Nasdaq{12} +{13}% · Aktuelle Nachrichten [US Feature Stock] Anthropic steigt in die NASDAQ ein {14}, holt Luft, bevor es eröffnet, nachdem es letzte Woche um {15} % gestiegen ist · Edaily",
-"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time query) · KORU free market ${6} (+{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} +{11}% · Nasdaq{12} +{13}% · Breaking news [US Feature Stock] Anthropic enters NASDAQ {14}, takes a breath before opening after surging {15}% last week · Edaily",
-"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (+{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} +{11}% · Nasdaq{12} +{13}% · Dernières nouvelles [US Feature Stock] Anthropic entre au NASDAQ {14}, reprend son souffle avant d'ouvrir après une hausse de {15}% la semaine dernière · Edaily",
-"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} +{11}% · Nasdaq{12} +{13}% · Berita terkini [Saham Fitur AS] Anthropic memasuki NASDAQ {14}, mengambil nafas sebelum dibuka setelah melonjak {15}% minggu lalu · Edaily",
-"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} +{11}% · Nasdaq{12} +{13}% · Tin nóng [US Feature Stock] Anthropic bước vào NASDAQ {14}, hít thở trước khi mở cửa sau khi tăng vọt {15}% vào tuần trước · Edaily",
-"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} +{11}% · 纳斯达克{12} +{13}% · 突发新闻 [美国专题个股]Anthropic登陆纳斯达克{14}，上周飙升{15}%后开盘前喘口气·Edaily",
-"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} +{11}% · 納斯達克{12} +{13}% · 突發新聞 [美國專題個股]Anthropic登陸納斯達克{14}，上週飆升{15}%後開盤前喘口氣·Edaily"
 }
 }
