@@ -1,4 +1,7 @@
 {
+"BofA는 글로벌 사이버보안 시장이 {0}년 {1}억 달러에서 {2}년 {3}억 달러로 커지고 AI 보안이 성장을 이끌 것으로 봄.": {
+"ja": "BofAは、グローバルサイバーセキュリティ市場が{0}年{1}億ドルから{2}年{3}億ドルに大きくなり、AIセキュリティが成長をリードするものとみられる。"
+},
 "Cathay 가권 {0}X 일봉·지지와 저항·{1}일선": {
 "ja": "Cathay 家巻{0}X 一峰・支持と抵抗・{1}一線"
 },
@@ -23,24 +26,26 @@
 "관심 종목 NXT 거래대금 {0}조": {
 "ja": "関心種目NXT取引代金{0}組"
 },
-"미 중부사령부는 {0}월 {1}일 기준 이란 봉쇄로 상선 {2}척의 경로를 바꾸게 했다고 밝혔다.": {
-"ja": "米中部司令部は{0}月{1}日基準イラン封鎖で商船{2}隻の経路を変えたと明らかにした。"
+"대신 전략·시황은 수출 호조에 반도체가 강했고 매수세가 자동차·방산으로 넓어지며 코스피가 {0}일선 돌파를 시도한 것으로 봄.": {
+"ar": "وبدلاً من ذلك، كانت الإستراتيجية وظروف السوق قوية في أشباه الموصلات بسبب الصادرات القوية، وتوسع اتجاه الشراء ليشمل السيارات والصناعات الدفاعية، ويبدو أن KOSPI حاول اختراق خط المواجهة {0}.",
+"de": "Stattdessen waren die Strategie und die Marktbedingungen bei Halbleitern aufgrund starker Exporte stark, und der Kauftrend weitete sich auf die Automobil- und Verteidigungsindustrie aus, und es scheint, dass KOSPI versucht hat, an die {0} Frontlinie vorzudringen.",
+"en": "Instead, the strategy and market conditions were strong in semiconductors due to strong exports, and the buying trend expanded to automobiles and defense industries, and it appears that KOSPI attempted to break through to the {0} front line.",
+"id": "Sebaliknya, strategi dan kondisi pasar semikonduktor kuat karena ekspor yang kuat, dan tren pembelian meluas ke industri otomotif dan pertahanan, dan tampaknya KOSPI berusaha menerobos ke garis depan {0}.",
+"vi": "Thay vào đó, chiến lược và điều kiện thị trường rất mạnh về chất bán dẫn do xuất khẩu mạnh mẽ, đồng thời xu hướng mua mở rộng sang ô tô và các ngành công nghiệp quốc phòng, và có vẻ như KOSPI đã cố gắng vượt lên tiền tuyến {0}.",
+"zh-hans": "相反，由于出口强劲，半导体的策略和市场状况强劲，购买趋势扩大到汽车和国防工业，KOSPI 似乎试图突破 {0} 一线。",
+"zh-hant": "相反，由於出口強勁，半導體的策略和市場狀況強勁，購買趨勢擴大到汽車和國防工業，KOSPI 似乎試圖突破 {0} 一線。"
 },
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"속보 젠슨황·트럼프 믿었다간 中에 털릴라…반도체 수출통제법 일사천리 통과": {
-"ar": "خبر عاجل: إذا كنت تثق في جنسن هوانغ وترامب، فسوف تسرقك الصين... تم إقرار قانون مراقبة تصدير أشباه الموصلات دون فشل",
-"id": "Berita Terkini: Jika Anda memercayai Jensen Huang dan Trump, Anda akan dirampok oleh Tiongkok... Undang-Undang Kontrol Ekspor Semikonduktor disahkan tanpa gagal",
-"ja": "速報ジェンセンファン・トランプ信じた間に打ち明け…半導体輸出統制法一社天理通過",
-"vi": "Tin nóng: Nếu bạn tin tưởng Jensen Huang và Trump, bạn sẽ bị Trung Quốc cướp mất... Đạo luật kiểm soát xuất khẩu chất bán dẫn được thông qua chắc chắn"
-},
-"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} +{13}% · 속보 젠슨황·트럼프 믿었다간 中에 털릴라…반도체 수출통제법 일사천리 통과 · 매일경제": {
-"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · سوق SOXL الحر ${3} (-{4}% · {5} استعلام التوقيت الكوري) · سوق KORU الحر ${6} (+{7}% · {8} استعلام الوقت الكوري) · {9} ارجع إلى مؤشر الوقت S&P{10} +{11}% · Nasdaq{12} +{13}% · الأخبار العاجلة إذا أنت تثق في جنسن هوانغ وترامب، ستسرقك الصين.. تمرير قانون مراقبة تصدير أشباه الموصلات بسهولة صحيفة مايل للأعمال",
-"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} +{11}% · Nasdaq{12} +{13}% · Berita terkini Jika Anda mempercayai Jensen Huang dan Trump, Anda akan dirampok oleh Tiongkok... Undang-Undang Kontrol Ekspor Semikonduktor disahkan dengan mudah Koran Bisnis Maeil",
-"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} +{11}% · Nasdaq{12} +{13}% · Tin nóng Nếu bạn tin tưởng Jensen Huang và Trump, bạn sẽ bị Trung Quốc cướp mất... Đạo luật kiểm soát xuất khẩu chất bán dẫn được thông qua một cách dễ dàng Báo kinh doanh Maeil"
-},
-"호르무즈 해협 상선 기뢰 피해와 후티 반군의 사우디 자잔항 공격 보도 속에 브렌트유가 배럴당 {0}달러를 넘었다.": {
-"ja": "ホルムズ海峡商船機雷被害とフーティ反軍のサウジジャザン港攻撃報道の中でブレント油がバレル当たり{0}ドルを超えた。"
+"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} +{13}% · 속보 [美특징주]'나스닥{14} 입성' 앤스로픽, 지난주 {15}% 급등 후 개장 전 숨 고르기 · 이데일리": {
+"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (+{7}% · {8} الاستعلام الزمني الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} +{11}% · ناسداك{12} +{13}% · الأخبار العاجلة [الأسهم الأمريكية المميزة] يدخل Anthropic بورصة ناسداك {14}، ويلتقط أنفاسه قبل الافتتاح بعد ارتفاعه بنسبة {15}% الأسبوع الماضي · Edaily",
+"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} +{11}% · Nasdaq{12} +{13}% · Aktuelle Nachrichten [US Feature Stock] Anthropic steigt in die NASDAQ ein {14}, holt Luft, bevor es eröffnet, nachdem es letzte Woche um {15} % gestiegen ist · Edaily",
+"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time query) · KORU free market ${6} (+{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} +{11}% · Nasdaq{12} +{13}% · Breaking news [US Feature Stock] Anthropic enters NASDAQ {14}, takes a breath before opening after surging {15}% last week · Edaily",
+"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (+{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} +{11}% · Nasdaq{12} +{13}% · Dernières nouvelles [US Feature Stock] Anthropic entre au NASDAQ {14}, reprend son souffle avant d'ouvrir après une hausse de {15}% la semaine dernière · Edaily",
+"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} +{11}% · Nasdaq{12} +{13}% · Berita terkini [Saham Fitur AS] Anthropic memasuki NASDAQ {14}, mengambil nafas sebelum dibuka setelah melonjak {15}% minggu lalu · Edaily",
+"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} +{11}% · Nasdaq{12} +{13}% · Tin nóng [US Feature Stock] Anthropic bước vào NASDAQ {14}, hít thở trước khi mở cửa sau khi tăng vọt {15}% vào tuần trước · Edaily",
+"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} +{11}% · 纳斯达克{12} +{13}% · 突发新闻 [美国专题个股]Anthropic登陆纳斯达克{14}，上周飙升{15}%后开盘前喘口气·Edaily",
+"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} +{11}% · 納斯達克{12} +{13}% · 突發新聞 [美國專題個股]Anthropic登陸納斯達克{14}，上週飆升{15}%後開盤前喘口氣·Edaily"
 }
 }
