@@ -31634,6 +31634,42 @@ window.TRL_UI = {
 "vi": "Bất chấp những lo ngại về giá giao ngay giảm và tin đồn về việc hủy hợp đồng dài hạn, đơn giá và số lượng xuất khẩu vẫn ở mức cao nhất mọi thời đại.",
 "id": "Meskipun ada kekhawatiran atas jatuhnya harga spot dan rumor pembatalan kontrak jangka panjang, harga dan jumlah unit ekspor berada pada titik tertinggi sepanjang masa.",
 "ar": "وعلى الرغم من المخاوف بشأن انخفاض الأسعار الفورية والشائعات حول إلغاء العقود طويلة الأجل، فإن أسعار وحدات التصدير وكمياتها بلغت أعلى مستوياتها على الإطلاق."
+},
+"코스닥 공시": {
+"_mt": 1,
+"en": "KOSDAQ disclosure",
+"ja": "コスダック開示",
+"zh-hans": "科斯达克披露",
+"zh-hant": "科斯達克披露",
+"fr": "Divulgation du KOSDAQ",
+"de": "KOSDAQ-Offenlegung",
+"vi": "Tiết lộ KOSDAQ",
+"id": "Pengungkapan KOSDAQ",
+"ar": "الكشف عن كوسداك"
+},
+"속보 [美특징주]'나스닥{0} 입성' 앤스로픽, 지난주 {1}% 급등 후 개장 전 숨 고르기": {
+"_mt": 1,
+"en": "Breaking News [US Feature Stock] Anthropic enters NASDAQ {0}, taking a breath before opening after surging {1}% last week",
+"ja": "速報[美特徴主]'ナスダック{0}入城'アンスロピック、先週{1}%急上昇後開場前息を選ぶ",
+"zh-hans": "突发新闻【美股】Anthropic登陆纳斯达克{0}，继上周飙升{1}%后开盘前喘口气",
+"zh-hant": "突發新聞【美股】Anthropic登陸納斯達克{0}，繼上週飆升{1}%後開盤前喘口氣",
+"fr": "Dernières nouvelles [US Feature Stock] Anthropic entre au NASDAQ {0}, respirant avant l'ouverture après avoir bondi de {1}% la semaine dernière",
+"de": "Eilmeldung [US Feature Stock] Anthropic steigt in die NASDAQ ein {0} und atmet durch, bevor die Aktie eröffnet, nachdem sie letzte Woche um {1} % gestiegen ist",
+"vi": "Tin nóng [Chứng khoán đặc sắc Hoa Kỳ] Anthropic gia nhập NASDAQ {0}, hít một hơi trước khi mở cửa sau khi tăng vọt {1}% vào tuần trước",
+"id": "Breaking News [US Feature Stock] Anthropic memasuki NASDAQ {0}, menarik napas sebelum dibuka setelah melonjak {1}% minggu lalu",
+"ar": "الأخبار العاجلة [الأسهم الأمريكية المميزة] تدخل شركة Anthropic بورصة ناسداك {0}، وتلتقط أنفاسها قبل الافتتاح بعد ارتفاعها بنسبة {1}% الأسبوع الماضي"
+},
+"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (+{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} +{13}% · 속보 [美특징주]'나스닥{14} 입성' 앤스로픽, 지난주 {15}% 급등 후 개장 전 숨 고르기 · 이데일리": {
+"_mt": 1,
+"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (+{4}% · {5} Korean time query) · KORU free market ${6} (+{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} +{11}% · Nasdaq{12} +{13}% · Breaking news [US Feature Stock] Anthropic enters NASDAQ {14}, takes a breath before opening after surging {15}% last week · Edaily",
+"ja": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (+{4}% · {5} Korean time query) · KORU free market ${6} (+{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} +{11}% · Nasdaq{12} +{13}% · Breaking news [US Feature株式】アンスロピックがナスダックに参入{14}、先週{15}％急騰した後、取引開始前に一息つける · Edaily",
+"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (+{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} +{11}% · 纳斯达克{12} +{13}% · 突发新闻 [美国专题个股]Anthropic登陆纳斯达克{14}，上周飙升{15}%后开盘前喘口气·Edaily",
+"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (+{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} +{11}% · 納斯達克{12} +{13}% · 突發新聞 [美國專題個股]Anthropic登陸納斯達克{14}，上週飆升{15}%後開盤前喘口氣·Edaily",
+"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (+{4}% · {5} requête temporelle coréenne) · Marché libre KORU ${6} (+{7}% · {8} requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} +{11}% · Nasdaq{12} +{13}% · Dernières nouvelles [US Feature Stock] Anthropic entre au NASDAQ {14}, reprend son souffle avant d'ouvrir après une hausse de {15}% la semaine dernière · Edaily",
+"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (+{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} +{11}% · Nasdaq{12} +{13}% · Aktuelle Nachrichten [US Feature Stock] Anthropic steigt in die NASDAQ ein {14}, holt Luft, bevor es eröffnet, nachdem es letzte Woche um {15} % gestiegen ist · Edaily",
+"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (+{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} +{11}% · Nasdaq{12} +{13}% · Tin nóng [US Feature Stock] Anthropic bước vào NASDAQ {14}, hít thở trước khi mở cửa sau khi tăng vọt {15}% vào tuần trước · Edaily",
+"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (+{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} +{11}% · Nasdaq{12} +{13}% · Berita terkini [Saham Fitur AS] Antropik memasuki NASDAQ {14}, menarik napas sebelum dibuka setelah melonjak {15}% minggu lalu · Edaily",
+"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · السوق الحرة SOXL ${3} (+{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (+{7}% · {8} الاستعلام الزمني الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} +{11}% · ناسداك{12} +{13}% · الأخبار العاجلة [الأسهم الأمريكية المميزة] يدخل Anthropic بورصة ناسداك {14}، ويلتقط أنفاسه قبل الافتتاح بعد ارتفاعه بنسبة {15}% الأسبوع الماضي · Edaily"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
