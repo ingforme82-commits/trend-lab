@@ -31118,6 +31118,78 @@ window.TRL_UI = {
 "vi": "liên lạc",
 "id": "interx",
 "ar": "com.interx"
+},
+"상승 {0}/{1} · 블루엠텍, 차바이오텍, 레몬헬스케어": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Blue M Tech, CHA Biotech, Lemon Healthcare",
+"ja": "上昇{0}/{1}・ブルーエムテック、チャバイオテック、レモンヘルスケア",
+"zh-hans": "崛起 {0}/{1} · Blue M Tech、CHA Biotech、Lemon Healthcare",
+"zh-hant": "崛起 {0}/{1} · Blue M Tech、CHA Biotech、Lemon Healthcare",
+"fr": "Hausse {0}/{1} · Blue M Tech, CHA Biotech, Lemon Healthcare",
+"de": "Aufstieg {0}/{1} · Blue M Tech, CHA Biotech, Lemon Healthcare",
+"vi": "Rise {0}/{1} · Blue M Tech, CHA Biotech, Lemon Healthcare",
+"id": "Bangkit {0}/{1} · Blue M Tech, CHA Biotech, Lemon Healthcare",
+"ar": "الارتفاع {0}/{1} · Blue M Tech، CHA Biotech، Lemon Healthcare"
+},
+"상승 {0}/{1} · 쓰리빌리언, 씨어스, 스카이랩스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Three Billion, Sears, Skylabs",
+"ja": "上昇{0}/{1}・スリービリオン、シアーズ、スカイラプス",
+"zh-hans": "崛起 {0}/{1} · 三十亿、西尔斯、Skylabs",
+"zh-hant": "崛起 {0}/{1} · 三十億、西爾斯、Skylabs",
+"fr": "Augmenter {0}/{1} · Trois milliards, Sears, Skylabs",
+"de": "Rise {0}/{1} · Three Billion, Sears, Skylabs",
+"vi": "Rise {0}/{1} · Ba tỷ, Sears, Skylabs",
+"id": "Bangkit {0}/{1} · Tiga Miliar, Sears, Skylabs",
+"ar": "صعود {0}/{1} · ثلاثة مليارات، سيرز، سكاي لابس"
+},
+"상승 {0}/{1} · 토모큐브, 큐리오시스, 온코크로스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Tomocube, Curiosis, Oncocross",
+"ja": "上昇{0}/{1}・トモキューブ、キュリオシス、オンコクロス",
+"zh-hans": "崛起 {0}/{1} · Tomocube、Curiosis、Oncocross",
+"zh-hant": "崛起 {0}/{1} · Tomocube、Curiosis、Oncocross",
+"fr": "Montée {0}/{1} · Tomocube, Curiosis, Oncocross",
+"de": "Aufstieg {0}/{1} · Tomocube, Curiose, Oncocross",
+"vi": "Rise {0}/{1} · Tomocube, Curiosis, Oncocross",
+"id": "Bangkit {0}/{1} · Tomocube, Curiosis, Oncocross",
+"ar": "الارتفاع {0}/{1} · توموكيوب، كيوريوسيس، أونكوكروس"
+},
+"상승 {0}/{1} · 한스바이오메드, 메디아나, 로킷헬스케어": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Hans Biomed, Mediana, Rokit Healthcare",
+"ja": "上昇{0}/{1}・ハンスバイオメド、メディアナ、ロケットヘルスケア",
+"zh-hans": "崛起 {0}/{1} · Hans Biomed、Mediana、Rokit Healthcare",
+"zh-hant": "崛起 {0}/{1} · Hans Biomed、Mediana、Rokit Healthcare",
+"fr": "Augmentation {0}/{1} · Hans Biomed, Mediana, Rokit Healthcare",
+"de": "Aufstieg {0}/{1} · Hans Biomed, Mediana, Rokit Healthcare",
+"vi": "Rise {0}/{1} · Hans Biomed, Mediana, Rokit Healthcare",
+"id": "Bangkit {0}/{1} · Hans Biomed, Mediana, Rokit Healthcare",
+"ar": "الارتفاع {0}/{1} · هانز بيوميد، ميديانا، روكيت للرعاية الصحية"
+},
+"온코크로스": {
+"_mt": 1,
+"en": "Onco Cross",
+"ja": "オンコクロス",
+"zh-hans": "昂科克罗斯",
+"zh-hant": "昂科克羅斯",
+"fr": "Croix d'Onco",
+"de": "Onco-Kreuz",
+"vi": "Chữ thập Onco",
+"id": "Salib Onco",
+"ar": "أونكو كروس"
+},
+"토모큐브": {
+"_mt": 1,
+"en": "Tomocube",
+"ja": "トモキューブ",
+"zh-hans": "托莫立方体",
+"zh-hant": "託莫立方體",
+"fr": "Tomocube",
+"de": "Tomocube",
+"vi": "cà chua",
+"id": "Tomocube",
+"ar": "توموكيوب"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
