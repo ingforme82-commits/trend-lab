@@ -17,6 +17,16 @@
 "PLUS 삼성전자선물 인버스{0}X 일봉·지지와 저항·{1}일선": {
 "ja": "PLUSサムスン電子プレゼントインバース{0}X一峰・支持と抵抗・{1}一線"
 },
+"S&P{0} +{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 브렌트 ${9} · 속보 나스닥{10} 들어가며 잘나가던 앤트로픽, 장중 {11}%대 급락 이유는 · 연합뉴스": {
+"ar": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة أنتروبيك، الذي كان أداؤه جيدًا عند دخوله ناسداك{10}، انخفض في نطاق {11}% خلال اليوم · أخبار يونهاب",
+"de": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten Antropic, dem der Einstieg in die Nasdaq{10} gut gelang, stürzte im Tagesverlauf in den Bereich von {11}% ab · Yonhap News",
+"en": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News Antropic, which was doing well entering Nasdaq{10}, plummeted in the {11}% range during the day · Yonhap News",
+"fr": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News Antropic, qui se portait bien en entrant au Nasdaq{10}, a chuté dans la fourchette de {11}% au cours de la journée · Yonhap News",
+"id": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News Antropic, yang berkinerja baik memasuki Nasdaq{10}, anjlok dalam kisaran {11}% pada siang hari · Yonhap News",
+"vi": "S&P{0} +{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Tin nóng Antropic, vốn đang hoạt động tốt khi gia nhập Nasdaq{10}, đã giảm mạnh trong phạm vi {11}% trong ngày · Yonhap News",
+"zh-hans": "S&P{0} +{1}% · 纳斯达克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 Antropic 进入纳斯达克{10} 表现良好，但白天在 {11}% 范围内暴跌 · 韩联社",
+"zh-hant": "S&P{0} +{1}% · 納斯達克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 Antropic 進入納斯達克{10} 表現良好，但白天在 {11}% 範圍內暴跌 · 韓聯社"
+},
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"
 },

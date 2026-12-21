@@ -32114,6 +32114,126 @@ window.TRL_UI = {
 "vi": "Bảng chữ cái lớp C",
 "id": "Kelas Alfabet C",
 "ar": "فئة الأبجدية ج"
+},
+"앤트로픽 {0} USD": {
+"_mt": 1,
+"en": "Antropic {0} USD",
+"ja": "アントロピック {0} USD",
+"zh-hans": "安托罗 {0} 美元",
+"zh-hant": "安託羅 {0} 美元",
+"fr": "Antropique {0} USD",
+"de": "Antropisch {0} USD",
+"vi": "Antropic {0} USD",
+"id": "Antropik {0} USD",
+"ar": "أنتروبيا {0} دولار أمريكي"
+},
+"속보 나스닥{0} 들어가며 잘나가던 앤트로픽, 장중 {1}%대 급락 이유는": {
+"_mt": 1,
+"en": "Breaking News Antropic, which was doing well entering Nasdaq{0}, plummeted in the {1}% range during the day.",
+"ja": "速報ナスダック{0}入ってよく出かけたアントロピック、チャン・ジュン{1}%台急落理由は",
+"zh-hans": "突发新闻 Antropic 在进入纳斯达克市场时表现良好{0}，但当天暴跌 {1}%。",
+"zh-hant": "突發新聞 Antropic 在進入納斯達克市場時表現良好{0}，但當天暴跌 {1}%。",
+"fr": "Breaking News Antropic, qui se portait bien en entrant au Nasdaq{0}, a chuté dans la fourchette de {1}% au cours de la journée.",
+"de": "Aktuelle Nachrichten: Antropic, dem der Einstieg in die Nasdaq{0} gut gelang, stürzte im Laufe des Tages in den Bereich von {1} % ab.",
+"vi": "Breaking News Antropic, vốn đang hoạt động tốt khi gia nhập Nasdaq{0}, đã giảm mạnh ở phạm vi {1}% trong ngày.",
+"id": "Breaking News Antropic, yang berhasil memasuki Nasdaq{0}, anjlok di kisaran {1}% pada siang hari.",
+"ar": "الأخبار العاجلة: انخفض سهم Antropic، الذي كان أداؤه جيدًا عند دخوله إلى بورصة ناسداك{0}، في نطاق {1}% خلال اليوم."
+},
+"산미나": {
+"_mt": 1,
+"en": "Sanmina",
+"ja": "サンミナ",
+"zh-hans": "桑米纳",
+"zh-hant": "桑米納",
+"fr": "Sanmina",
+"de": "Sanmina",
+"vi": "Sanmina",
+"id": "Sanmina",
+"ar": "سانمينا"
+},
+"상승 {0}/{1} · AST 스페이스모바일, 스페이스X, 컴캐스트": {
+"_mt": 1,
+"en": "Rise {0}/{1} · AST SpaceMobile, SpaceX, Comcast",
+"ja": "上昇{0}/{1}・ASTスペースモバイル、スペースX、Comcast",
+"zh-hans": "崛起 {0}/{1} · AST SpaceMobile、SpaceX、康卡斯特",
+"zh-hant": "崛起 {0}/{1} · AST SpaceMobile、SpaceX、康卡斯特",
+"fr": "Montée {0}/{1} · AST SpaceMobile, SpaceX, Comcast",
+"de": "Aufstieg {0}/{1} · AST SpaceMobile, SpaceX, Comcast",
+"vi": "Tăng {0}/{1} · AST SpaceMobile, SpaceX, Comcast",
+"id": "Bangkit {0}/{1} · AST SpaceMobile, SpaceX, Comcast",
+"ar": "الارتفاع {0}/{1} · AST SpaceMobile، SpaceX، Comcast"
+},
+"상승 {0}/{1} · 샌디스크, 에버퓨어, 웨스턴 디지털": {
+"_mt": 1,
+"en": "Rise {0}/{1} · SanDisk, Everpure, Western Digital",
+"ja": "上昇{0}/{1}・サンディスク、エバーピュア、ウェスタンデジタル",
+"zh-hans": "崛起{0}/{1}·闪迪、爱惠纯、西部数据",
+"zh-hant": "崛起{0}/{1}·閃迪、愛惠純、西部資料",
+"fr": "Augmenter {0}/{1} · SanDisk, Everpure, Western Digital",
+"de": "Aufstieg {0}/{1} · SanDisk, Everpure, Western Digital",
+"vi": "Rise {0}/{1} · SanDisk, Everpure, Western Digital",
+"id": "Bangkit {0}/{1} · SanDisk, Everpure, Western Digital",
+"ar": "الارتفاع {0}/{1} · سانديسك، إيفربيور، ويسترن ديجيتال"
+},
+"상승 {0}/{1} · 테라다인, 어플라이드 머티어리얼즈, 인테그리스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Teradyne, Applied Materials, Integris",
+"ja": "上昇{0}/{1}・テラダイン、アプライドマテリアルズ、インテグリス",
+"zh-hans": "崛起 {0}/{1} · 泰瑞达、应用材料公司、Integris",
+"zh-hant": "崛起 {0}/{1} · 泰瑞達、應用材料公司、Integris",
+"fr": "Montée {0}/{1} · Teradyne, Matériaux appliqués, Integris",
+"de": "Aufstieg {0}/{1} · Teradyne, Angewandte Materialien, Integris",
+"vi": "Rise {0}/{1} · Teradyne, Vật liệu ứng dụng, Integris",
+"id": "Bangkit {0}/{1} · Teradyne, Material Terapan, Integris",
+"ar": "الارتفاع {0}/{1} · تيرادين، المواد التطبيقية، إنتغريس"
+},
+"상승 {0}/{1} · 프리덤 홀딩, 인터랙티브 브로커스 그룹, 씨티그룹": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Freedom Holding, Interactive Brokers Group, Citigroup",
+"ja": "上昇{0}/{1}・フリーダムホールディング、インタラクティブブローカスグループ、シティグループ",
+"zh-hans": "崛起 {0}/{1} · Freedom Holding、盈透证券集团、花旗集团",
+"zh-hant": "崛起 {0}/{1} · Freedom Holding、盈透證券集團、花旗集團",
+"fr": "Montée {0}/{1} · Freedom Holding, Interactive Brokers Group, Citigroup",
+"de": "Rise {0}/{1} · Freedom Holding, Interactive Brokers Group, Citigroup",
+"vi": "Rise {0}/{1} · Freedom Holding, Nhóm môi giới tương tác, Citigroup",
+"id": "Bangkit {0}/{1} · Freedom Holding, Interactive Brokers Group, Citigroup",
+"ar": "الارتفاع {0}/{1} · الحرية القابضة، مجموعة الوسطاء التفاعليين، سيتي جروب"
+},
+"상승 {0}/{1} · 플렉스, 산미나, 지브라 테크놀로지스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Flex, Sanmina, Zebra Technologies",
+"ja": "上昇{0}/{1}・フレックス、サンミナ、ゼブラテクノロジーズ",
+"zh-hans": "崛起 {0}/{1} · Flex、Sanmina、Zebra Technologies",
+"zh-hant": "崛起 {0}/{1} · Flex、Sanmina、Zebra Technologies",
+"fr": "Montée {0}/{1} · Flex, Sanmina, Zebra Technologies",
+"de": "Rise {0}/{1} · Flex, Sanmina, Zebra Technologies",
+"vi": "Rise {0}/{1} · Flex, Sanmina, Zebra Technologies",
+"id": "Bangkit {0}/{1} · Flex, Sanmina, Zebra Technologies",
+"ar": "الارتفاع {0}/{1} · فليكس، سانمينا، زيبرا تكنولوجيز"
+},
+"어드밴스드 에너지 인더스트리스": {
+"_mt": 1,
+"en": "Advanced Energy Industries",
+"ja": "アドバンスドエネルギーインダストレス",
+"zh-hans": "先进能源产业",
+"zh-hant": "先進能源產業",
+"fr": "Industries énergétiques avancées",
+"de": "Fortgeschrittene Energieindustrien",
+"vi": "Công nghiệp năng lượng tiên tiến",
+"id": "Industri Energi Maju",
+"ar": "صناعات الطاقة المتقدمة"
+},
+"퍼스트 솔라": {
+"_mt": 1,
+"en": "First Solar",
+"ja": "ファーストソーラー",
+"zh-hans": "第一太阳能公司",
+"zh-hant": "第一太陽能公司",
+"fr": "Premier solaire",
+"de": "Erste Solar",
+"vi": "Năng lượng mặt trời đầu tiên",
+"id": "Surya Pertama",
+"ar": "الشمسية الأولى"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
