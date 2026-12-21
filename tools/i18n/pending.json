@@ -20,19 +20,13 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
+"미 중부사령부는 {0}월 {1}일 기준 이란 봉쇄로 상선 {2}척의 경로를 바꾸게 했다고 밝혔다.": {
+"ja": "米中部司令部は{0}月{1}日基準イラン封鎖で商船{2}隻の経路を変えたと明らかにした。"
+},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"중국 철강 가격은 열연 {0}달러, 철근 {1}달러로 보합권, 뉴코어는 {2}% 상승": {
-"ja": "中国鉄鋼価格は熱延{0}ドル、鉄筋{1}ドルで保有権、ニューコアは{2}%上昇"
-},
-"📐 장중 {0}일선 상향 관측 — 상해종합지수 (pt) {1}pt가 {2}일선 {3}pt 위로 (어제 {4}pt는 {5}일선 아래) · 채널 상단선 {6}pt까지 +{7}%": {
-"ar": "📐 مراقبة صعودية خلال اليوم للخط {0} — مؤشر شانغهاي المركب (نقطة) {1} نقطة أعلى الخط {2} {3} نقطة (كان {4} نقطة أمس تحت الخط {5}) · +{7}% إلى الخط العلوي للقناة {6} نقطة",
-"de": "📐 Intraday-Aufwärtsbeobachtung der {0}-Linie – Shanghai Composite Index (Punkt) {1} Punkt liegt über der {2}-Linie {3} Punkt (der gestrige {4} Punkt lag unter der {5}-Linie) · +{7}% zur oberen Linie des Kanals {6} Punkt",
-"en": "📐 Intraday upward observation of the {0} line — Shanghai Composite Index (pt) {1} pt is above the {2} line {3} pt (yesterday’s {4} pt was below the {5} line) · +{7}% to the upper line of the channel {6} pt",
-"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — L'indice composite de Shanghai (pt) {1} pt est au-dessus de la ligne {2} {3} pt (le {4} pt d'hier était en dessous de la ligne {5}) · +{7}% par rapport à la ligne supérieure du canal {6} pt",
-"id": "📐 Pengamatan ke atas harian pada garis {0} — Shanghai Composite Index (pt) {1} pt berada di atas garis {2} {3} pt ({4} pt kemarin berada di bawah garis {5}) · +{7}% ke garis atas saluran {6} pt",
-"ja": "📐 長中{0}一線上向き観測 — 上海総合指数(pt){1}ptが{2}一線{3}pt上へ(昨日{4}ptは{5}一線下) ・チャネル上段線{6}ptまで+{7}%",
-"vi": "📐 Quan sát hướng lên trong ngày của đường {0} — Chỉ số tổng hợp Thượng Hải (pt) {1} pt nằm trên đường {2} {3} pt ({4} pt của ngày hôm qua nằm dưới đường {5}) · +{7}% so với đường trên của kênh {6} pt"
+"호르무즈 해협 상선 기뢰 피해와 후티 반군의 사우디 자잔항 공격 보도 속에 브렌트유가 배럴당 {0}달러를 넘었다.": {
+"ja": "ホルムズ海峡商船機雷被害とフーティ反軍のサウジジャザン港攻撃報道の中でブレント油がバレル当たり{0}ドルを超えた。"
 }
 }
