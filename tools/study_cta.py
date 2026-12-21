@@ -70,6 +70,24 @@ def upcoming(studies: list, today: str) -> list:
     return sorted(nxt.values(), key=lambda s: s["date"])
 
 
+def curriculum_line(s: dict, cur: dict | None = None) -> str:
+    """정기 스터디 회차가 커리큘럼(data/curriculum.json) 어느 PART 인지 + 그 PART 주제 흐름(12/21 운영자 "CTA도 최신 커리큘럼 보고").
+    회차 번호(또는 날짜)가 커리큘럼과 맞을 때만. 뒤 회차 날짜는 확정 전이라 주제만 적는다."""
+    if s.get("series") != "regular":
+        return ""
+    try:
+        cur = cur if cur is not None else _load("curriculum.json")
+    except (OSError, ValueError):
+        return ""
+    for part in cur.get("parts") or []:
+        items = part.get("items") or []
+        hit = [i for i, it in enumerate(items) if (s.get("no") and it.get("no") == s.get("no")) or it.get("date") == s.get("date")]
+        if hit:
+            rest = [it.get("topic", "") for it in items[hit[0]:] if it.get("topic")]
+            return f"📚 커리큘럼 {part.get('name', '')} — " + " → ".join(rest)
+    return ""
+
+
 def build(today: str | None = None, md: bool = False) -> str:
     today = today or dt.datetime.now(KST).date().isoformat()
     site, studies = _load("site.json"), _load("studies.json")
@@ -91,6 +109,9 @@ def build(today: str | None = None, md: bool = False) -> str:
             out.append(f"도서: {s['book']}")
         elif s.get("title"):
             out.append(f"주제: {s['title']}")
+            cl = curriculum_line(s)
+            if cl:
+                out.append(cl)
         if s.get("date_note"):
             out.append(f"※ {s['date_note']}")
     if not ups:

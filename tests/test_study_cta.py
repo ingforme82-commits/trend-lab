@@ -27,3 +27,13 @@ def test_stale_dates():
 
 def test_hour():
     assert s._hour("10:00") == "오전 10시" and s._hour("13:30") == "오후 1시 30분" and s._end("12:00") == "~12시"
+
+
+def test_curriculum_line():
+    cur = {"parts": [{"name": "PART 2. 자리와 수급을 읽는다", "items": [
+        {"no": 9, "date": "2027-01-09", "topic": "눌림목 이해"}, {"no": 10, "date": "2027-02-13", "topic": "거래량과 거래대금"}]}]}
+    line = s.curriculum_line({"series": "regular", "no": 9, "date": "2027-01-09"}, cur)
+    assert line == "📚 커리큘럼 PART 2. 자리와 수급을 읽는다 — 눌림목 이해 → 거래량과 거래대금"
+    assert "2/13" not in line   # 확정 전 뒤 회차 날짜는 넣지 않는다
+    assert s.curriculum_line({"series": "book", "no": 3}, cur) == ""
+    assert s.curriculum_line({"series": "regular", "no": 99, "date": "2030-01-01"}, cur) == ""
