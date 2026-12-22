@@ -33356,6 +33356,30 @@ window.TRL_UI = {
 "vi": "Tin nóng Điểm ngọt ngào của ông già Noel: S&P {0} tăng trung bình {1}% vào cuối năm",
 "id": "Berita Terkini Santa's Sweet Spot: S&P {0} naik rata-rata {1}% pada akhir tahun",
 "ar": "الأخبار العاجلة أفضل ما في سانتا: ارتفاع مؤشر ستاندرد آند بورز {0} بمتوسط {1}% بحلول نهاية العام"
+},
+"속보 {0}거래일 만에 {1}년 중반까지 S&P {2}의 가치가 {3}이 될 수 있는 이유": {
+"_mt": 1,
+"en": "Breaking News {0}Why the value of S&P {2} could be {3} by mid-year {1} in just one trading day",
+"ja": "速報{0}取引日で{1}年半ばまでS&P{2}の価値が{3}になる理由",
+"zh-hans": "突发新闻 {0}为什么标准普尔 {2} 的价值可能会在一个交易日内达到 {3} 年中 {1}",
+"zh-hant": "突發新聞 {0}為什麼標準普爾 {2} 的價值可能會在一個交易日內達到 {3} 年中 {1}",
+"fr": "Dernières nouvelles {0}Pourquoi la valeur du S&P {2} pourrait être {3} d'ici le milieu de l'année {1} en un seul jour de bourse",
+"de": "Aktuelle Nachrichten {0}Warum der Wert von S&P {2} bis zur Jahresmitte {1} an nur einem Handelstag {3} betragen könnte",
+"vi": "Tin nóng {0}Tại sao giá trị của S&P {2} có thể là {3} vào giữa năm {1} chỉ trong một ngày giao dịch",
+"id": "Berita Terkini {0}Mengapa nilai S&P {2} bisa menjadi {3} pada pertengahan tahun {1} hanya dalam satu hari perdagangan",
+"ar": "الأخبار العاجلة {0}لماذا يمكن أن تصل قيمة S&P {2} إلى {3} بحلول منتصف العام {1} في يوم تداول واحد فقط"
+},
+"· 달러인덱스 {0}": {
+"_mt": 1,
+"en": "· Dollar index {0}",
+"ja": "・ドルインデックス{0}",
+"zh-hans": "· 美元指数 {0}",
+"zh-hant": "· 美元指數 {0}",
+"fr": "· Indice du dollar {0}",
+"de": "· Dollar-Index {0}",
+"vi": "· Chỉ số đô la {0}",
+"id": "· Indeks dolar {0}",
+"ar": "· مؤشر الدولار {0}"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
