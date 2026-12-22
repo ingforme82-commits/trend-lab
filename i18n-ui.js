@@ -332,6 +332,28 @@ window.TRL_UI = {
 "id": "Tidak ada perdagangan NXT (= penutupan KRX)",
 "ar": "لا تداول في NXT (= إغلاق KRX)"
 },
+"KRX 종가": {
+"en": "KRX close",
+"ja": "KRX終値",
+"zh-hans": "KRX收盘价",
+"zh-hant": "KRX收盤價",
+"fr": "Clôture KRX",
+"de": "KRX-Schlusskurs",
+"vi": "Giá đóng cửa KRX",
+"id": "Penutupan KRX",
+"ar": "إغلاق KRX"
+},
+"전일 KRX 종가 대비": {
+"en": "vs previous KRX close",
+"ja": "前日KRX終値比",
+"zh-hans": "较前一日KRX收盘价",
+"zh-hant": "較前一日KRX收盤價",
+"fr": "vs clôture KRX de la veille",
+"de": "ggü. KRX-Schluss des Vortags",
+"vi": "so với giá đóng cửa KRX phiên trước",
+"id": "vs penutupan KRX sebelumnya",
+"ar": "مقارنة بإغلاق KRX السابق"
+},
 "KRX 종가 대비": {
 "en": "vs KRX close",
 "ja": "KRX終値比",

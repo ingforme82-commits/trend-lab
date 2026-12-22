@@ -346,6 +346,8 @@
   "마감 · 마지막 · {0}": "Closed · last · {0}",
   "마감 · 마지막": "Closed · last",
   "KRX 종가 · 기준가": "KRX close · reference",
+  "KRX 종가": "KRX close",
+  "전일 KRX 종가 대비": "vs. previous KRX close",
   "통합 종가 · 넥장 {0}시": "Combined close · NXT {0}:00",
   "KRX 정규장 진행 중": "KRX regular session live",
   "넥장 애프터마켓 · 지금": "NXT after-hours · now",
