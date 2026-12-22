@@ -1942,22 +1942,50 @@ SOFTWARE.
       if (!kx) return "";
       const nx = regular.nxt || {}, hmK = (() => { const d = kst(Date.now()); return d.getHours() * 100 + d.getMinutes(); })();
       const krxOpen = regular.live && hmK >= 900 && hmK < 1530;
-      const day = regular.krx_close_day;
-      const sameDay = day && regular.uni_close_day === day;
-      const today = kstDay(Date.now()).slice(5).replace("-", "/");
-      const pending = day === today && hmK < 2000 && !regular.uni_final_at;
-      const uniPx = sameDay && !pending && regular.uni_close > 0 ? regular.uni_close : null;
-      const delta = uniPx ? (uniPx / kx - 1) * 100 : 0;
-      const cells = [
-        cell("cx-cls", "KRX 종가 · 기준가", chFmt(cc, kx), esc(day || "")),
-        uniPx ? cell("cx-cls cx-uni", regular.uni_final_at ? "통합 종가 · 20시" : "통합 종가",
-          `<span class="cx-quote"><span class="${kc(delta)}">${chFmt(cc, uniPx)}</span><span class="cx-pct ${kc(delta)}">${sgn(delta)}</span></span>`,
-          esc(day) + " · KRX 종가 대비")
-          : none("통합 종가", pending ? "20시 마감 전" : "자료 없음")
-      ];
+      let cells, hideLast;
+      if (regular.code === "005930") {
+        const uni = regular.uni_close > 0
+          ? cell("cx-cls cx-uni", "통합 종가 · 20시", chFmt(cc, regular.uni_close), esc(regular.uni_close_day || "") + (regular.uni_final_at ? " · 20시 마감 시세" : ""))
+          : none("통합 종가 · 20시", "확인 중");
+        cells = [cell("cx-cls", "KRX 종가 · 기준가", chFmt(cc, kx), esc(regular.krx_close_day || "")), uni];
+        const closedView = !krxOpen && regular.krx_close_day && it.base > 0;
+        if (closedView) {
+          const todayMd = kstDay(Date.now()).slice(5).replace("-", "/");
+          const pvIx = n > 0 && rows[n - 1][0] !== todayMd ? n - 1 : n - 2;
+          const pvDay = pvIx >= 0 ? rows[pvIx][0] : "";
+          const uniPx = regular.uni_close > 0 ? regular.uni_close : 0;
+          const pvUni = pvIx === n - 2 && !regular.nxt_none ? rows[pvIx][4] : 0;   // 장 전엔 통합 종가가 오른쪽 칸에 있으므로 왼쪽은 KRX만
+          const pvBase = pvIx === n - 1 && kx > 0 ? kx : regular.base > 0 ? regular.base : it.base;
+          const uniWait = pvIx === n - 2 && pvBase > 0 && regular.uni_close_day !== regular.krx_close_day;
+          const pvVal = pvUni > 0 && pvUni !== pvBase
+            ? `<span class="cx-pv"><span><small>KRX</small> ${chFmt(cc, pvBase)}</span><span><small>통합</small> ${chFmt(cc, pvUni)}</span></span>`
+            : chFmt(cc, pvBase);
+          cells = [cell("cx-cls", pvUni > 0 && pvUni !== pvBase ? "전일 종가 · KRX 기준가" : "전일 KRX 종가 · 기준가", pvVal, esc(pvDay) + (pvUni > 0 && pvUni !== pvBase ? " · 등락은 KRX 기준" : "")),
+            uniWait ? cell("cx-cls", "KRX 종가", `<span class="cx-quote"><span class="${kc(kx / pvBase - 1)}">${chFmt(cc, kx)}</span><span class="cx-pct ${kc(kx / pvBase - 1)}">${sgn((kx / pvBase - 1) * 100)}</span></span>`, `${esc(regular.krx_close_day)} · 전일 KRX 종가 대비`)
+              : regular.nxt_none && !regular.uni_final_at ? none("통합 종가 · 20시", "시간외 시세 확인 중")
+              : uniPx ? cell("cx-cls cx-uni", "통합 종가 · 20시", `<span class="cx-quote"><span class="${kc(uniPx / kx - 1)}">${chFmt(cc, uniPx)}</span><span class="cx-pct ${kc(uniPx / kx - 1)}">${sgn((uniPx / kx - 1) * 100)}</span></span>`, `${esc(regular.uni_close_day || "")} · KRX 종가 대비`)
+              : none("통합 종가 · 20시", "확인 중")];
+        }
+        hideLast = closedView && ((regular.nxt_none && !regular.uni_final_at) || (nx.last_only && nx.px === regular.uni_close));
+      } else {
+        const day = regular.krx_close_day;
+        const sameDay = day && regular.uni_close_day === day;
+        const today = kstDay(Date.now()).slice(5).replace("-", "/");
+        const pending = day === today && hmK < 2000 && !regular.uni_final_at;
+        const uniPx = sameDay && !pending && regular.uni_close > 0 ? regular.uni_close : null;
+        const delta = uniPx ? (uniPx / kx - 1) * 100 : 0;
+        cells = [
+          cell("cx-cls", "KRX 종가 · 기준가", chFmt(cc, kx), esc(day || "")),
+          uniPx ? cell("cx-cls cx-uni", regular.uni_final_at ? "통합 종가 · 20시" : "통합 종가",
+            `<span class="cx-quote"><span class="${kc(delta)}">${chFmt(cc, uniPx)}</span><span class="cx-pct ${kc(delta)}">${sgn(delta)}</span></span>`,
+            esc(day) + " · KRX 종가 대비")
+            : none("통합 종가", pending ? "20시 마감 전" : "자료 없음")
+        ];
+        hideLast = nx.last_only && nx.px === uniPx;
+      }
       const nxtInHeader = regular.display && it.live && !it.stale && /^NXT (프리|애프터)$/.test(it.session);
       let nxLine = "";
-      if (nx.last_only && nx.px === uniPx) nxLine = "";
+      if (hideLast) nxLine = "";
       else if (!krxOpen && !nxtInHeader && nx.px > 0) {
         const lbl = nx.venue === "KRX" ? (nx.last_only ? "KRX 시간외 마지막 체결" : "KRX 시간외") : nx.last_only ? "NXT 마지막 체결" : `넥장 ${nx.session === "프리" ? "프리마켓" : "애프터마켓"}`;
         nxLine = `<p class="cx-ma">${lbl} <b class="${kc(nx.px / kx - 1)}">${chFmt(cc, nx.px)} ${sgn((nx.px / kx - 1) * 100)}</b> <small>KRX 종가 대비 · ${when(nx.at)} KST${nx.time_kind === "1분봉" ? " · 1분봉" : ""}</small></p>`;
