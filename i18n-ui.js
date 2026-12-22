@@ -34052,6 +34052,78 @@ window.TRL_UI = {
 "vi": "có mặt khắp nơi",
 "id": "di mana-mana",
 "ar": "الوجود في كل مكان"
+},
+"({0}), 다우 소폭 하락({1}). 미 하원이 고급 AI 칩 수출통제 법안을 {2}-{3}으로 통과시켜 대통령에게 넘긴 영향. 상무부에…": {
+"_mt": 1,
+"en": "({0}), Dow fell slightly ({1}). The impact of the US House of Representatives passing the Advanced AI Chip Export Control Act {2}-{3} and sending it to the President. Department of Commerce…",
+"ja": "({0})、ダウ小幅低下({1})。米下院が高級AIチップ輸出統制法案を{2}-{3}に通過させ、大統領に渡した影響。商務省に…",
+"zh-hans": "({0})，道指小幅下跌({1})。美国众议院通过《先进人工智能芯片出口管制法案》{2}-{3}并发送给总统的影响。商务部…",
+"zh-hant": "({0})，道指小幅下跌({1})。美國眾議院透過《先進人工智慧晶片出口管制法案》{2}-{3}併傳送給總統的影響。商務部…",
+"fr": "({0}), le Dow Jones a légèrement baissé ({1}). L'impact de l'adoption par la Chambre des représentants des États-Unis de l'Advanced AI Chip Export Control Act {2}-{3} et de son envoi au président. Département du Commerce…",
+"de": "({0}), Dow fiel leicht ({1}). Die Auswirkungen der Verabschiedung des Advanced AI Chip Export Control Act {2}-{3} durch das US-Repräsentantenhaus und seiner Übermittlung an den Präsidenten. Handelsministerium…",
+"vi": "({0}), Dow giảm nhẹ ({1}). Tác động của việc Hạ viện Mỹ thông qua Đạo luật kiểm soát xuất khẩu chip AI nâng cao {2}-{3} và gửi lên Tổng thống. Bộ Thương mại…",
+"id": "({0}), Dow turun tipis ({1}). Dampak dari Dewan Perwakilan Rakyat AS yang mengesahkan Undang-Undang Pengendalian Ekspor Chip AI Tingkat Lanjut {2}-{3} dan mengirimkannya ke Presiden. Departemen Perdagangan…",
+"ar": "({0})، انخفض مؤشر داو جونز قليلاً ({1}). تأثير إقرار مجلس النواب الأمريكي لقانون مراقبة تصدير شرائح الذكاء الاصطناعي المتقدمة {2}-{3} وإرساله إلى الرئيس. وزارة التجارة…"
+},
+"D{0}은 {1}GB의 LPDDR{2}X 메모리를 탑재한 공랭식 PCIe 추론 카드로, 최대 {3}GB까지 지원한다. 엔비디아 RTX Pro {4}과 같은 서버 시장을 겨냥하며, RTX Pro 출하가 보류된 이후 수요…": {
+"_mt": 1,
+"en": "D{0} is an air-cooled PCIe inference card equipped with {1}GB of LPDDR{2}X memory, supporting up to {3}GB. It is aimed at the server market like NVIDIA RTX Pro {4}, and after RTX Pro shipments were put on hold, demand...",
+"ja": "D{0}は{1}GBのLPDDR{2}Xメモリを搭載した空冷式PCIe推論カードで、最大{3}GBまでサポートする。 NVIDIA RTX Pro {4}のようなサーバー市場を目指し、RTX Pro出荷が保留されて以来需要…",
+"zh-hans": "D{0} 是一款风冷 PCIe 推理卡，配备 {1}GB LPDDR{2}X 内存，最高支持 {3}GB。它针对的是像 NVIDIA RTX Pro {4} 这样的服务器市场，在 RTX Pro 出货量被搁置后，需求...",
+"zh-hant": "D{0} 是一款風冷 PCIe 推理卡，配備 {1}GB LPDDR{2}X 記憶體，最高支援 {3}GB。它針對的是像 NVIDIA RTX Pro {4} 這樣的伺服器市場，在 RTX Pro 出貨量被擱置後，需求...",
+"fr": "D{0} est une carte d'inférence PCIe refroidie par air équipée de {1} Go de mémoire LPDDR{2}X, prenant en charge jusqu'à {3} Go. Il est destiné au marché des serveurs comme NVIDIA RTX Pro {4}, et après la suspension des expéditions de RTX Pro, la demande...",
+"de": "D{0} ist eine luftgekühlte PCIe-Inferenzkarte, die mit {1}GB LPDDR{2}X-Speicher ausgestattet ist und bis zu {3}GB unterstützt. Es richtet sich an den Servermarkt wie NVIDIA RTX Pro {4}, und nachdem die Lieferungen von RTX Pro auf Eis gelegt wurden, stieg die Nachfrage...",
+"vi": "D{0} là thẻ suy luận PCIe làm mát bằng không khí được trang bị bộ nhớ LPDDR{2}X {1}GB, hỗ trợ lên tới {3}GB. Nó nhắm đến thị trường máy chủ như NVIDIA RTX Pro {4}, và sau khi lô hàng RTX Pro bị tạm dừng, nhu cầu...",
+"id": "D{0} adalah kartu inferensi PCIe berpendingin udara yang dilengkapi dengan memori LPDDR{2}X {1}GB, mendukung hingga {3}GB. Ini ditujukan untuk pasar server seperti NVIDIA RTX Pro {4}, dan setelah pengiriman RTX Pro ditunda, permintaan...",
+"ar": "D{0} عبارة عن بطاقة استدلال PCIe مبردة بالهواء ومزودة بذاكرة {1} جيجابايت من ذاكرة LPDDR{2}X، تدعم ما يصل إلى {3} جيجابايت. وهو موجه لسوق الخوادم مثل NVIDIA RTX Pro{4}، وبعد تعليق شحنات RTX Pro، زاد الطلب..."
+},
+"시스코": {
+"_mt": 1,
+"en": "cisco",
+"ja": "シスコ",
+"zh-hans": "思科",
+"zh-hant": "思科",
+"fr": "cisco",
+"de": "Cisco",
+"vi": "cisco",
+"id": "cisco",
+"ar": "سيسكو"
+},
+"시스코 {0} USD": {
+"_mt": 1,
+"en": "Cisco {0} USD",
+"ja": "シスコ {0} USD",
+"zh-hans": "思科 {0} 美元",
+"zh-hant": "思科 {0} 美元",
+"fr": "Cisco {0} EUR",
+"de": "Cisco {0} USD",
+"vi": "Cisco {0} USD",
+"id": "Cisco {0} Rp",
+"ar": "سيسكو {0} دولار أمريكي"
+},
+"유안타 반도체": {
+"_mt": 1,
+"en": "Yuanta Semiconductor",
+"ja": "ユアンタ半導体",
+"zh-hans": "元大半导体",
+"zh-hant": "元大半導體",
+"fr": "Semi-conducteur Yuanta",
+"de": "Yuanta Semiconductor",
+"vi": "Chất bán dẫn Yuanta",
+"id": "Semikonduktor Yuanta",
+"ar": "يوانتا لأشباه الموصلات"
+},
+"속보 용인시, 에너지위원회 출범…반도체 도시 에너지 전략 짠다": {
+"_mt": 1,
+"en": "Breaking News Yongin City launches Energy Committee... Creating a semiconductor city energy strategy",
+"ja": "速報龍仁市、エネルギー委員会発足…半導体都市エネルギー戦略を編む",
+"zh-hans": "突发新闻 龙仁市成立能源委员会...制定半导体城市能源战略",
+"zh-hant": "突發新聞 龍仁市成立能源委員會...制定半導體城市能源戰略",
+"fr": "Dernières nouvelles La ville de Yongin lance un comité de l'énergie... Créer une stratégie énergétique pour la ville des semi-conducteurs",
+"de": "Aktuelle Nachrichten Die Stadt Yongin gründet einen Energieausschuss... Entwicklung einer Energiestrategie für Halbleiterstädte",
+"vi": "Tin nóng Thành phố Yongin ra mắt Ủy ban Năng lượng... Xây dựng chiến lược năng lượng thành phố bán dẫn",
+"id": "Berita Terkini Kota Yongin meluncurkan Komite Energi... Menciptakan strategi energi kota semikonduktor",
+"ar": "الأخبار العاجلة مدينة يونجين تطلق لجنة الطاقة... إنشاء إستراتيجية طاقة لمدينة أشباه الموصلات"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
