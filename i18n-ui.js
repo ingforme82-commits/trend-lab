@@ -33644,6 +33644,54 @@ window.TRL_UI = {
 "vi": "Breaking News {0} Người Iran thiệt mạng trong cuộc tấn công bằng máy bay không người lái ở Iraq",
 "id": "Breaking News {0} Warga Iran tewas dalam serangan pesawat tak berawak di Irak",
 "ar": "خبر عاجل {0} مقتل إيرانيين في هجوم بطائرة بدون طيار في العراق"
+},
+"{0} TrendForce]( {1}년 DRAM 수급을 [{2}월 {3}일]( 공급 부족 전망에서 소폭 공급과잉 쪽으로 수정.": {
+"_mt": 1,
+"en": "{0} TrendForce]( DRAM supply and demand in {1} [{2} month {3}]( revised from undersupply forecast to slight oversupply.",
+"ja": "{0} TrendForce]( {1}年 DRAM 需給を[{2}月{3}日](供給不足見通しから小幅供給過剰に修正)。",
+"zh-hans": "{0} TrendForce]({1}[{2}月{3}](DRAM供需预测由供不应求调整为轻微供过于求。",
+"zh-hant": "{0} TrendForce]({1}[{2}月{3}](DRAM供需預測由供不應求調整為輕微供過於求。",
+"fr": "{0} TrendForce]( Offre et demande de DRAM en {1} [{2} mois {3}]( révisées des prévisions d'approvisionnement insuffisant à une légère offre excédentaire.",
+"de": "{0} TrendForce]( DRAM-Angebot und -Nachfrage im {1} [{2} Monat {3}]( von einer Unterangebotsprognose auf ein leichtes Überangebot geändert.",
+"vi": "{0} TrendForce]( Cung và cầu DRAM trong {1} [{2} tháng {3}]( đã điều chỉnh từ dự báo thiếu cung thành dư cung nhẹ.",
+"id": "{0} TrendForce]( Pasokan dan permintaan DRAM di {1} [{2} bulan {3}]( direvisi dari perkiraan kekurangan pasokan menjadi sedikit kelebihan pasokan.",
+"ar": "{0} TrendForce]( العرض والطلب على ذاكرة الوصول العشوائي الديناميكية (DRAM) في {1} [{2} شهر {3}]( تمت مراجعته من توقعات نقص العرض إلى زيادة طفيفة في العرض."
+},
+"EOG 리소시스": {
+"_mt": 1,
+"en": "EOG Resources",
+"ja": "EOGリソシス",
+"zh-hans": "眼电图资源",
+"zh-hant": "眼電圖資源",
+"fr": "Ressources EOG",
+"de": "EOG-Ressourcen",
+"vi": "Tài nguyên EOG",
+"id": "Sumber Daya EOG",
+"ar": "موارد EOG"
+},
+"전문 정보 서비스": {
+"_mt": 1,
+"en": "professional information services",
+"ja": "専門情報サービス",
+"zh-hans": "专业信息服务",
+"zh-hant": "專業資訊服務",
+"fr": "services d'informations professionnelles",
+"de": "professionelle Informationsdienste",
+"vi": "dịch vụ thông tin chuyên nghiệp",
+"id": "layanan informasi profesional",
+"ar": "خدمات المعلومات المهنية"
+},
+"오일, 가스 탐사 및 생산": {
+"_mt": 1,
+"en": "Oil and gas exploration and production",
+"ja": "オイル、ガス探査、生産",
+"zh-hans": "石油和天然气勘探与生产",
+"zh-hant": "石油和天然氣勘探與生產",
+"fr": "Exploration et production pétrolière et gazière",
+"de": "Exploration und Produktion von Öl und Gas",
+"vi": "Thăm dò và khai thác dầu khí",
+"id": "Eksplorasi dan produksi minyak dan gas",
+"ar": "التنقيب عن النفط والغاز وإنتاجهما"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

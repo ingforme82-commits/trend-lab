@@ -14,14 +14,47 @@
 "PLUS 삼성전자선물 인버스{0}X 일봉·지지와 저항·{1}일선": {
 "ja": "PLUSサムスン電子プレゼントインバース{0}X一峰・支持と抵抗・{1}一線"
 },
+"S&P{0} -{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 아이젠콧, 이스라엘 총리로서 첫 해외 순방에서 트럼프 만날 예정 · FT": {
+"de": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten Eisenkot trifft Trump auf seiner ersten Auslandsreise als israelischer Premierminister · FT",
+"en": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News Eisenkot to meet Trump on first overseas trip as Israeli Prime Minister · FT",
+"fr": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles Eisenkot rencontrera Trump lors de son premier voyage à l'étranger en tant que Premier ministre israélien · FT",
+"id": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Eisenkot akan bertemu Trump dalam perjalanan luar negeri pertamanya sebagai Perdana Menteri Israel · FT",
+"vi": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng Eisenkot sẽ gặp Trump trong chuyến công du nước ngoài đầu tiên với tư cách là Thủ tướng Israel · FT",
+"zh-hans": "标准普尔{0} -{1}% · 纳斯达克指数{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 艾森科特将在以色列总理首次海外访问中与特朗普会面 · FT",
+"zh-hant": "標準普爾{0} -{1}% · 納斯達克指數{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 艾森科特將在以色列總理首次海外訪問中與特朗普會面 · FT"
+},
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"
 },
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
+"길리어드 사이언시스": {
+"de": "Gilead-Wissenschaften",
+"en": "Gilead Sciences",
+"fr": "Sciences de Galaad",
+"id": "Ilmu Gilead",
+"vi": "Khoa học Gilead",
+"zh-hans": "吉利德科学公司",
+"zh-hant": "吉利德科學公司"
+},
+"다이아몬드백 에너지": {
+"de": "Diamondback-Energie",
+"en": "diamondback energy",
+"fr": "énergie de diamant",
+"id": "energi punggung berlian",
+"vi": "năng lượng kim cương",
+"zh-hans": "菱背能源",
+"zh-hant": "菱背能源"
+},
+"데번 에너지": {
+"de": "Devon-Energie",
+"en": "devon energy",
+"fr": "énergie du Devon",
+"id": "energi devon",
+"vi": "năng lượng quỷ dữ",
+"zh-hans": "德文能源公司",
+"zh-hant": "德文能源公司"
 },
 "미 하원이 AI칩·반도체 장비 대중 수출통제 법안 패키지를 {0}대 {1}으로 통과시켜 대통령 서명만 남았다.": {
 "ar": "أقر مجلس النواب الأمريكي حزمة مشروع قانون مراقبة تصدير رقائق الذكاء الاصطناعي ومعدات أشباه الموصلات إلى الصين بأغلبية {0} مقابل {1}، ولم يتبق سوى توقيع الرئيس.",
@@ -36,14 +69,113 @@
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"코스피 종가 {0} (-{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (-{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} -{13}% · 속보 이라크에서 드론 공격으로 이란인 {14}명 사망 · FT": {
-"ar": "سعر إغلاق KOSPI {0} (-{1}%) · العناصر محل الاهتمام مبلغ تداول NXT {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (-{7}% · {8} الاستعلام الزمني الكوري) · {9} ارجع إلى مؤشر الوقت S&P{10} -{11}% · Nasdaq{12} -{13}% · الأخبار العاجلة المستحقة لهجوم بطائرة بدون طيار في العراق {14} مقتل إيرانيين · FT",
-"de": "KOSPI-Schlusskurs {0} (-{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (-{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} -{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten aufgrund von Drohnen Angriff im Irak {14} Iraner getötet · FT",
-"en": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time query) · KORU free market ${6} (-{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking news Due to drone attack in Iraq {14} Iranians killed · FT",
-"fr": "Cours de clôture du KOSPI {0} (-{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (-{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} -{11}% · Nasdaq{12} -{13}% · Dernières nouvelles En raison d'une attaque de drone en Irak {14} Iraniens tués · FT",
-"id": "Harga penutupan KOSPI {0} (-{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (-{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} -{11}% · Nasdaq{12} -{13}% · Berita terkini Akibat serangan drone di Irak {14} Orang Iran terbunuh · FT",
-"vi": "Giá đóng cửa KOSPI {0} (-{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (-{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} -{11}% · Nasdaq{12} -{13}% · Tin nóng Do cuộc tấn công bằng máy bay không người lái ở Iraq {14} Người Iran bị giết · FT",
-"zh-hans": "KOSPI 收盘价 {0} (-{1}%) · 感兴趣的项目 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (-{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} -{11}% · 纳斯达克{12} -{13}% · 突发新闻 由于伊拉克无人机袭击 {14} 伊朗人丧生 · FT",
-"zh-hant": "KOSPI 收盤價 {0} (-{1}%) · 感興趣的專案 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (-{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} -{11}% · 納斯達克{12} -{13}% · 突發新聞 由於伊拉克無人機襲擊 {14} 伊朗人喪生 · FT"
+"상승 {0}/{1} · 선코어 에너지, 엑슨모빌 홀딩스, BP ADR": {
+"de": "Anstieg {0}/{1} · Suncor Energy, ExxonMobil Holdings, BP ADR",
+"en": "Rise {0}/{1} · Suncor Energy, ExxonMobil Holdings, BP ADR",
+"fr": "Hausse {0}/{1} · Suncor Énergie, ExxonMobil Holdings, BP ADR",
+"id": "Naik {0}/{1} · Suncor Energy, ExxonMobil Holdings, BP ADR",
+"vi": "Rise {0}/{1} · Suncor Energy, ExxonMobil Holdings, BP ADR",
+"zh-hans": "上涨 {0}/{1} · 森科能源 (Suncor Energy)、埃克森美孚控股 (ExxonMobil Holdings)、BP ADR",
+"zh-hant": "上漲 {0}/{1} · 森科能源 (Suncor Energy)、埃克森美孚控股 (ExxonMobil Holdings)、BP ADR"
+},
+"상승 {0}/{1} · 쉘 ADR, 에퀴노르 ADR, 셰브론": {
+"de": "Steigend {0}/{1} · Shell ADR, Equinor ADR, Chevron",
+"en": "Rising {0}/{1} · Shell ADR, Equinor ADR, Chevron",
+"fr": "En hausse {0}/{1} · Shell ADR, Equinor ADR, Chevron",
+"id": "Naik {0}/{1} · Shell ADR, Equinor ADR, Chevron",
+"vi": "Tăng {0}/{1} · Shell ADR, Equinor ADR, Chevron",
+"zh-hans": "瑞星 {0}/{1} · 壳牌 ADR、Equinor ADR、雪佛龙",
+"zh-hant": "瑞星 {0}/{1} · 殼牌 ADR、Equinor ADR、雪佛龍"
+},
+"상승 {0}/{1} · 옥시덴털 페트롤리움, 코노코필립스, 다이아몬드백 에너지": {
+"de": "Aufstieg {0}/{1} · Occidental Petroleum, ConocoPhillips, Diamondback Energy",
+"en": "Rise {0}/{1} · Occidental Petroleum, ConocoPhillips, Diamondback Energy",
+"fr": "Hausse {0}/{1} · Occidental Petroleum, ConocoPhillips, Diamondback Energy",
+"id": "Bangkit {0}/{1} · Minyak Bumi Barat, ConocoPhillips, Diamondback Energy",
+"vi": "Rise {0}/{1} · Occidental Petroleum, ConocoPhillips, Diamondback Energy",
+"zh-hans": "上涨 {0}/{1} · 西方石油公司、康菲石油公司、响尾蛇能源公司",
+"zh-hant": "上漲 {0}/{1} · 西方石油公司、康菲石油公司、響尾蛇能源公司"
+},
+"상승 {0}/{1} · 웨이스트 커넥션스, 웨이스트 매니지먼트, 리퍼블릭 서비스": {
+"de": "Rise {0}/{1} · Abfallanschlüsse, Abfallmanagement, Republic Service",
+"en": "Rise {0}/{1} · Waste Connections, Waste Management, Republic Service",
+"fr": "Augmentation {0}/{1} · Connexions de déchets, gestion des déchets, service de la République",
+"id": "Bangkit {0}/{1} · Sambungan Limbah, Pengelolaan Limbah, Pelayanan Republik",
+"vi": "Rise {0}/{1} · Kết nối chất thải, Quản lý chất thải, Dịch vụ cộng hòa",
+"zh-hans": "上升 {0}/{1} · 废物连接、废物管理、共和服务",
+"zh-hant": "上升 {0}/{1} · 廢物連線、廢物管理、共和服務"
+},
+"상승 {0}/{1} · 폭스 Class A, 폭스 Class B, 월트 디즈니": {
+"ar": "صعود {0}/{1} · فوكس كلاس أ، فوكس كلاس ب، والت ديزني",
+"de": "Rise {0}/{1} · Fox-Klasse A, Fox-Klasse B, Walt Disney",
+"en": "Rise {0}/{1} · Fox Class A, Fox Class B, Walt Disney",
+"fr": "Montée {0}/{1} · Fox Classe A, Fox Classe B, Walt Disney",
+"id": "Bangkit {0}/{1} · Rubah Kelas A, Rubah Kelas B, Walt Disney",
+"vi": "Rise {0}/{1} · Fox loại A, Fox loại B, Walt Disney",
+"zh-hans": "崛起 {0}/{1} · 福克斯 A 级、福克斯 B 级、华特迪士尼",
+"zh-hant": "崛起 {0}/{1} · 福克斯 A 級、福克斯 B 級、華特迪士尼"
+},
+"속보 아이젠콧, 이스라엘 총리로서 첫 해외 순방에서 트럼프 만날 예정": {
+"de": "Aktuelle Nachrichten Eisenkot trifft Trump auf seiner ersten Auslandsreise als israelischer Premierminister",
+"en": "Breaking News Eisenkot to meet Trump on first overseas trip as Israeli Prime Minister",
+"fr": "Eisenkot rencontrera Trump lors de son premier voyage à l'étranger en tant que Premier ministre israélien",
+"id": "Breaking News Eisenkot akan bertemu Trump dalam perjalanan luar negeri pertamanya sebagai Perdana Menteri Israel",
+"vi": "Tin nóng Eisenkot sẽ gặp Trump trong chuyến công du nước ngoài đầu tiên trên cương vị Thủ tướng Israel",
+"zh-hans": "突发新闻 艾森科特将在作为以色列总理的首次海外访问中会见特朗普",
+"zh-hant": "突發新聞 艾森科特將在作為以色列總理的首次海外訪問中會見特朗普"
+},
+"옥시덴털 페트롤리움": {
+"de": "Occidental Petroleum",
+"en": "Occidental Petroleum",
+"fr": "Pétrole occidental",
+"id": "Minyak Bumi Barat",
+"vi": "Dầu khí phương Tây",
+"zh-hans": "西方石油公司",
+"zh-hant": "西方石油公司"
+},
+"익스팬드 에너지": {
+"de": "Energie erweitern",
+"en": "expand energy",
+"fr": "développer l'énergie",
+"id": "memperluas energi",
+"vi": "mở rộng năng lượng",
+"zh-hans": "扩大能量",
+"zh-hant": "擴大能量"
+},
+"코노코필립스": {
+"de": "ConocoPhillips",
+"en": "ConocoPhillips",
+"fr": "ConocoPhillips",
+"id": "ConocoPhillips",
+"vi": "ConocoPhillips",
+"zh-hans": "康菲石油公司",
+"zh-hant": "康菲石油公司"
+},
+"톰슨 로이터": {
+"de": "Thomson Reuters",
+"en": "thomson Reuters",
+"fr": "Thomson Reuters",
+"id": "tomson Reuters",
+"vi": "thomson Reuters",
+"zh-hans": "汤森路透",
+"zh-hant": "湯森路透"
+},
+"환경 서비스 및 장비": {
+"de": "Umweltdienstleistungen und -ausrüstung",
+"en": "Environmental services and equipment",
+"fr": "Services et équipements environnementaux",
+"id": "Jasa dan peralatan lingkungan",
+"vi": "Dịch vụ và thiết bị môi trường",
+"zh-hans": "环境服务及设备",
+"zh-hant": "環境服務及裝置"
+},
+"📐 장중 {0}일선 상향 관측 — SOXS 반도체 인버스 {1}배 ${2}가 {3}일선 ${4} 위로 (어제 ${5}는 {6}일선 아래) · 채널 상단선 ${7}까지 -{8}%": {
+"de": "📐 Intraday-Aufwärtsbeobachtung der Linie {0} – SOXS-Halbleiter invers {1} mal ${2} über der Linie {3} ${4} (gestern lag ${5} unter der Linie {6}) · -{8}% zur oberen Linie des Kanals ${7}",
+"en": "📐 Intraday {0} line upward observation — SOXS semiconductor inverse {1} times ${2} above the {3} line ${4} (yesterday ${5} was below the {6} line) · -{8}% to the channel upper line ${7}",
+"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — Semi-conducteur SOXS inverse {1} fois ${2} au-dessus de la ligne {3} ${4} (hier, ${5} était en dessous de la ligne {6}) · -{8}% par rapport à la ligne supérieure du canal ${7}",
+"id": "📐 Pengamatan garis ke atas intraday {0} — invers semikonduktor SOXS {1} kali ${2} di atas garis {3} ${4} (kemarin ${5} berada di bawah garis {6}) · -{8}% ke garis atas saluran ${7}",
+"vi": "📐 Quan sát hướng lên trên của đường {0} trong ngày — nghịch đảo chất bán dẫn SOXS {1} nhân ${2} phía trên đường {3} ${4} (ngày hôm qua ${5} nằm dưới đường {6}) · -{8}% đối với đường trên của kênh ${7}",
+"zh-hans": "📐 日内 {0} 线向上观察 — SOXS 半导体反转 {1} 乘以 ${2} 高于 {3} 线 ${4}（昨天 ${5} 低于 {6} 线） · -{8}% 至通道上部线 ${7}",
+"zh-hant": "📐 日內 {0} 線向上觀察 — SOXS 半導體反轉 {1} 乘以 ${2} 高於 {3} 線 ${4}（昨天 ${5} 低於 {6} 線） · -{8}% 至通道上部線 ${7}"
 }
 }
