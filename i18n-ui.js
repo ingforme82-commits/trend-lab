@@ -33932,6 +33932,126 @@ window.TRL_UI = {
 "vi": "⏱ Mạnh lần này ({0} giờ~): Phần mềm",
 "id": "⏱ Kuat kali ini (jam {0}~): Perangkat lunak",
 "ar": "⏱ قوي هذه المرة ({0} الساعة~): البرمجيات"
+},
+"NYT · ✔ 복수 출처": {
+"_mt": 1,
+"en": "NYT · ✔ Multiple sources",
+"ja": "NYT・✔復讐ソース",
+"zh-hans": "纽约时报 · ✔ 多个来源",
+"zh-hant": "紐約時報 · ✔ 多個來源",
+"fr": "NYT · ✔ Sources multiples",
+"de": "NYT · ✔ Mehrere Quellen",
+"vi": "NYT · ✔ Nhiều nguồn",
+"id": "NYT · ✔ Berbagai sumber",
+"ar": "نيويورك · ✔ مصادر متعددة"
+},
+"속보 국제유가, 중동 무력충돌 격화에 {0}%대↑…브렌트유 {1}일연속 상승": {
+"_mt": 1,
+"en": "Breaking News International oil prices rise by {0}% due to the intensification of armed conflict in the Middle East... Brent crude oil {1} rises for consecutive days",
+"ja": "速報国際原油価格、中東武力衝突激化に{0}%対↑…ブレント油{1}一連続上昇",
+"zh-hans": "突发新闻 中东武装冲突加剧，国际油价上涨{0}%...布伦特原油{1}连日上涨",
+"zh-hant": "突發新聞 中東武裝衝突加劇，國際油價上漲{0}%...布倫特原油{1}連日上漲",
+"fr": "Dernières nouvelles Les prix internationaux du pétrole augmentent de {0}% en raison de l'intensification du conflit armé au Moyen-Orient... Le pétrole brut Brent {1} augmente pendant des jours consécutifs",
+"de": "Aktuelle Nachrichten Die internationalen Ölpreise steigen aufgrund der Verschärfung des bewaffneten Konflikts im Nahen Osten um {0} % ... Brent-Rohöl {1} steigt an aufeinanderfolgenden Tagen",
+"vi": "Tin nóng Giá dầu quốc tế tăng {0}% do xung đột vũ trang gia tăng ở Trung Đông... Dầu thô Brent {1} tăng ngày liên tiếp",
+"id": "Breaking News Harga minyak internasional naik {0}% karena meningkatnya konflik bersenjata di Timur Tengah... Minyak mentah Brent {1} naik selama beberapa hari berturut-turut",
+"ar": "عاجل أسعار النفط العالمية ترتفع بنسبة {0}% بسبب احتدام النزاع المسلح في الشرق الأوسط.. خام برنت{1} يرتفع لأيام متتالية"
+},
+"뉴타닉스": {
+"_mt": 1,
+"en": "Nutanix",
+"ja": "ニュータニクス",
+"zh-hans": "努塔尼克斯",
+"zh-hant": "努塔尼克斯",
+"fr": "Nutanix",
+"de": "Nutanix",
+"vi": "Nutanix",
+"id": "Nutanix.dll",
+"ar": "نوتانيكس"
+},
+"블록": {
+"_mt": 1,
+"en": "block",
+"ja": "ブロック",
+"zh-hans": "块",
+"zh-hant": "塊",
+"fr": "bloquer",
+"de": "blockieren",
+"vi": "khối",
+"id": "blok",
+"ar": "كتلة"
+},
+"상승 {0}/{1} · MSCI, 톰슨 로이터, S&P 글로벌": {
+"_mt": 1,
+"en": "Rise {0}/{1} · MSCI, Thomson Reuters, S&P Global",
+"ja": "上昇{0}/{1}・MSCI、トンプソン・ロイター、S&Pグローバル",
+"zh-hans": "上升 {0}/{1} · MSCI、汤森路透、S&P Global",
+"zh-hant": "上升 {0}/{1} · MSCI、湯森路透、S&P Global",
+"fr": "Hausse {0}/{1} · MSCI, Thomson Reuters, S&P Global",
+"de": "Anstieg {0}/{1} · MSCI, Thomson Reuters, S&P Global",
+"vi": "Tăng {0}/{1} · MSCI, Thomson Reuters, S&P Global",
+"id": "Naik {0}/{1} · MSCI, Thomson Reuters, S&P Global",
+"ar": "الارتفاع {0}/{1} · إم إس سي آي، طومسون رويترز، إس آند بي جلوبال"
+},
+"상승 {0}/{1} · 블록, 페이팔 홀딩스, 파이서브": {
+"_mt": 1,
+"en": "Rising {0}/{1} · Block, PayPal Holdings, Fiserv",
+"ja": "上昇{0}/{1}・ブロック、Paypalホールディングス、ファイサブ",
+"zh-hans": "崛起 {0}/{1} · Block、PayPal Holdings、Fiserv",
+"zh-hant": "崛起 {0}/{1} · Block、PayPal Holdings、Fiserv",
+"fr": "En hausse {0}/{1} · Bloc, PayPal Holdings, Fiserv",
+"de": "Steigend {0}/{1} · Block, PayPal Holdings, Fiserv",
+"vi": "Tăng {0}/{1} · Khối, PayPal Holdings, Fiserv",
+"id": "Meningkat {0}/{1} · Blokir, PayPal Holdings, Fiserv",
+"ar": "ارتفاع {0}/{1} · بلوك، PayPal Holdings، Fiserv"
+},
+"상승 {0}/{1} · 에버퓨어, 웨스턴 디지털, 델테크놀로지": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Everpure, Western Digital, Dell Technology",
+"ja": "上昇{0}/{1}・エバーピュア、ウェスタンデジタル、デルテクノロジー",
+"zh-hans": "崛起 {0}/{1} · 爱惠纯、西部数据、戴尔科技",
+"zh-hant": "崛起 {0}/{1} · 愛惠純、西部資料、戴爾科技",
+"fr": "Montée {0}/{1} · Everpure, Western Digital, Dell Technology",
+"de": "Rise {0}/{1} · Everpure, Western Digital, Dell Technology",
+"vi": "Rise {0}/{1} · Everpure, Western Digital, Dell Technology",
+"id": "Bangkit {0}/{1} · Everpure, Western Digital, Teknologi Dell",
+"ar": "الارتفاع {0}/{1} · Everpure، Western Digital، Dell Technology"
+},
+"상승 {0}/{1} · 유비퀴티, 가민, 루멘텀 홀딩스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Ubiquiti, Garmin, Lumentum Holdings",
+"ja": "上昇{0}/{1}・ユビキティ、ガーミン、ルーメンタムホールディングス",
+"zh-hans": "崛起 {0}/{1} · Ubiquiti、Garmin、Lumentum Holdings",
+"zh-hant": "崛起 {0}/{1} · Ubiquiti、Garmin、Lumentum Holdings",
+"fr": "Montée {0}/{1} · Ubiquiti, Garmin, Lumentum Holdings",
+"de": "Aufstieg {0}/{1} · Ubiquiti, Garmin, Lumentum Holdings",
+"vi": "Rise {0}/{1} · Ubiquiti, Garmin, Lumentum Holdings",
+"id": "Bangkit {0}/{1} · Ubiquiti, Garmin, Lumentum Holdings",
+"ar": "الارتفاع {0}/{1} · Ubiquiti، Garmin، Lumentum Holdings"
+},
+"상승 {0}/{1} · 차터 커뮤니케이션, 버라이존, 중화 텔레콤 ADR": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Charter Communications, Verizon, Chunghwa Telecom ADR",
+"ja": "上昇{0}/{1}・チャーターコミュニケーション、ベライゾン、中華テレコムADR",
+"zh-hans": "上升 {0}/{1} · Charter Communications、Verizon、中华电信 ADR",
+"zh-hant": "上升 {0}/{1} · Charter Communications、Verizon、中華電信 ADR",
+"fr": "Augmentation {0}/{1} · Charter Communications, Verizon, Chunghwa Telecom ADR",
+"de": "Rise {0}/{1} · Charter Communications, Verizon, Chunghwa Telecom ADR",
+"vi": "Rise {0}/{1} · Charter Communications, Verizon, Chunghwa Telecom ADR",
+"id": "Bangkit {0}/{1} · Piagam Komunikasi, Verizon, Chunghwa Telecom ADR",
+"ar": "الارتفاع {0}/{1} · ميثاق الاتصالات، Verizon، Chunghwa Telecom ADR"
+},
+"유비퀴티": {
+"_mt": 1,
+"en": "Ubiquity",
+"ja": "ユビキティ",
+"zh-hans": "无处不在",
+"zh-hant": "無處不在",
+"fr": "Ubiquité",
+"de": "Allgegenwärtigkeit",
+"vi": "có mặt khắp nơi",
+"id": "di mana-mana",
+"ar": "الوجود في كل مكان"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
