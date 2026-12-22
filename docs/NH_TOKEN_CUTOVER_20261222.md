@@ -14,11 +14,11 @@
 3. 두 저장소 버전을 맞춰 배포하되 아직 서비스/cron 실행 금지. Oracle 실제 Python/venv 및 SDK 0.4.x 인터페이스 확인. 백업 auth.py.bak/client.py.bak의 버전과 본문 확인 후 원본 파일 복원 또는 검증된 동일 SDK 재설치. 패치된 모듈을 메모리에 보유한 프로세스가 남으면 안 됨. NHPLUG_AUTH_URL/BASE_URL/keys.env/.env의 정규화된 앱키/브랜드가 동일한지 비밀 출력 없이 확인. 토큰 캐시 디렉터리 기본값 사용.
 4. 전용 서비스 사용자로: umask 077; mkdir -p ~/.nhplug; hostname > ~/.nhplug/issuer-host; chmod 600 ~/.nhplug/issuer-host
 5. Oracle 실제 venv python으로 tools/nh_token.py migrate (동일 키임을 확인한 과거 자체 캐시 포함 시에만 --include-own). migrate는 발급하지 않는다. 채택 실패 시 정지. 최근 발급 30분 경과 확인 후 승인된 복구만 실행.
-6. 기존 ~/trendlab/nh_token_issue.py cron을 *교체*하고 중복 추가하지 않는다. 06:25 scheduled와 10분 recover는 **둘 다 필수**. Oracle 운영 사용자/venv로 `bash scripts/oracle_nh_token_install.sh --dry-run` 확인 후 승인된 전환 창에서만 `bash scripts/oracle_nh_token_install.sh --apply`. 스크립트는 사용자 crontab의 알려진 구 발급 명령을 교체하고 시스템 cron 충돌 시 중단한다. 운영자는 별도로 sudo crontab -l, 다른 서비스 계정 crontab, systemctl list-timers --all, 구 발급 wrapper 및 별도 venv를 확인하고 중복 제거해야 한다. 구 스크립트/cron 실행 금지. 설치가 토큰 발급을 호출하지 않는다.
+6. 기존 ~/trendlab/nh_token_issue.py cron을 *교체*하고 중복 추가하지 않는다. 06:25 scheduled와 10분 recover는 **둘 다 필수**. Oracle 운영 사용자/venv로 `bash scripts/oracle_nh_token_install.sh --dry-run` 확인 후 승인된 전환 창에서만 `bash scripts/oracle_nh_token_install.sh --apply`. 스크립트는 사용자 crontab의 알려진 구 발급 명령 및 줄 끝에 정확히 `# trl-nh-token`으로 태그된 기존 예약 줄을 제거하고, 새 정시/복구 두 줄만 설치한다. 반복 적용해도 동일하다. 유사 이름의 미확인 wrapper, 시스템 cron 충돌(활성 /etc/cron.d/trl-nh-token 포함)은 임의 삭제하지 않고 중단한다. 그런 경우 기존 시스템 작업을 승인된 전환 창에서 운영자가 먼저 제거한 뒤 재실행한다. 운영자는 별도로 sudo crontab -l, 다른 서비스 계정 crontab, systemctl list-timers --all, 구 발급 wrapper 및 별도 venv를 확인하고 중복 제거해야 한다. 구 스크립트/cron 실행 금지. 설치가 토큰 발급을 호출하지 않는다.
 7. 서비스 재개 전에 아래 승인 테스트. 정상이면 시세/인증 watch/자동 경로 순으로 재시작. OPERATOR 매매 규칙 및 주문 경로는 그대로 둔다.
 
 ## 검증 (실계정 주문 금지)
-- python -m unittest discover -s tests -p 'test_nh*.py' -v (오프라인 21건 통과)
+- python -m unittest discover -s tests -p 'test_nh*.py' -v (12/23 SDK 0.4.2 원본 소스 포함 오프라인 31건 통과; SDK가 없는 환경에서는 원본 소스 통합 1건 skip).
 - market-site/trader 테스트와 backend 게이트는 운영 venv에서 실행. SDK auth/client 원본 콜백 구현과 다른 버전 호환 확인.
 - 같은 사용자/venv로 다음 read-only 점검; issuer cron/정시 발급과 겹치지 않게 한다.
 ```bash
@@ -45,3 +45,18 @@ test "$before" = "$after" && echo 'PASS: token mtime unchanged' || echo 'FAIL: t
 - extended/chan은 거부 시 발급/재호출하지 않고 기존 대체 시세 흐름을 유지하며 rt_serve는 인증 오류 회차를 건너뛴다.
 - market-site PR #5 base는 feature/trader-nh-mock. 실제 Oracle에서 `git -C ~/projects/market-site branch --show-current` 확인 후만 전환. 다르면 PR 재검토.
 - 주말 전환 전까지 merge·설치·발급·주문 금지.
+
+## Claude 2차 재검증 — 12/23
+- 리뷰 기준 b0f8938/d49d41d보다 최신 PR에서 필수 recover, 선발급 제거 및 루프 보호를 반영했다. 기존 `# trl-nh-token` 예약 줄 교체 및 미확인 wrapper 차단을 fake crontab으로 반복 검증했다.
+- 시장 PR #5: GitHub base는 `feature/trader-nh-mock` (`f113417c76f844e5591b71edc7c0a8fbec8472f2`), head `0aa16aa75727d4d1f9ec351f2d55930765da05ee`의 직접 부모 계보는 `d49d41d` → `8ad6f86` → base다. 따라서 이 base에 이미 3개 커밋을 쌓은 상태(17 changed files), 별도 rebase 미실행. 실제 Oracle 브랜치가 일치하는 경우에만 전환한다.
+
+### NH SDK 0.4.2 소스 호환성 증거
+공식 PLUG-OpenAPI/nhplug-sdk 고정 소스 커밋 `fb33bae865809ff16b8599c9977cd50d7a75cc76`:
+- [버전 0.4.2 선언](https://github.com/PLUG-OpenAPI/nhplug-sdk/blob/fb33bae865809ff16b8599c9977cd50d7a75cc76/nhplug/__init__.py#L26-L40)
+- [call 시그니처 및 반환 규약](https://github.com/PLUG-OpenAPI/nhplug-sdk/blob/fb33bae865809ff16b8599c9977cd50d7a75cc76/nhplug/client.py#L238-L261): cts, cts_flag, timeout, want_meta 인자를 받고 want_meta=True인 경우 (data, Meta)를 반환한다.
+- [Meta 및 has_next](https://github.com/PLUG-OpenAPI/nhplug-sdk/blob/fb33bae865809ff16b8599c9977cd50d7a75cc76/nhplug/client.py#L176-L235): cts/cts_flag와 has_next, 응답 헤더/본문 fallback을 확인.
+- [원본 paginate의 반복 방식](https://github.com/PLUG-OpenAPI/nhplug-sdk/blob/fb33bae865809ff16b8599c9977cd50d7a75cc76/nhplug/client.py#L351-L367): cts 및 cts_flag를 다음 call에 전달, has_next=False 또는 반복 cts에서 종료. 공용 sdk_paginate도 이 계약대로 구현하며 조회 경로만 허용한다. fee_pnl은 max_pages=30으로 호출. 공용 래퍼는 SDK paginate 전체 API를 재현하는 것이 아니라 현재 호출자의 조회 요구에 맞춘다.
+- [SDK 원본 인증 재시도](https://github.com/PLUG-OpenAPI/nhplug-sdk/blob/fb33bae865809ff16b8599c9977cd50d7a75cc76/nhplug/client.py#L268-L292): bind_sdk가 get_token/clear_token을 대체하여 강제 재발급과 재전송을 차단한다.
+- 위 커밋의 Python 패키지 소스를 임시 로컬 경로에 읽어 와 실제 client.call 및 Meta를 사용한 오프라인 통합 테스트 통과: HTTP POST 전체 mock, 2페이지 전달 헤더 확인, 마지막/중복 cts 종료, 토큰 거부 시 POST 1회, 파일 mtime 유지. Oracle SDK 원본 설치 및 실제 계정 호출은 미검증. 원본 SDK 코드를 저장소에 포함하지 않았다.
+- rt_serve 회귀 테스트: 첫 종목 TokenError 시 다음 종목 처리, 실패 캐시 미저장, 다음 요청 정상 회복. HTTP 서버 기동/실거래 없음.
+- 총 35개 오프라인 테스트 통과(trend-lab 31 + market-site 4). 실제 발급/주문/cron 실행 없음.

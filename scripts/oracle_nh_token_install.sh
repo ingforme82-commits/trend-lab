@@ -16,7 +16,8 @@ pattern='nh_token_issue\.py|nh_token\.py|trl-nh-token'
 for file in /etc/crontab /etc/cron.d/* /etc/cron.hourly/* /etc/cron.daily/*; do
   [[ -f "$file" ]] || continue
   [[ -r "$file" ]] || { echo "Cannot inspect $file" >&2; exit 1; }
-  if grep -E '^[[:space:]]*[^#[:space:]]' "$file" | grep -Eq "$pattern"; then
+  if grep -E '^[[:space:]]*[^#[:space:]]' "$file" | grep -Eq "$pattern" ||
+     { [[ "${file##*/}" == trl-nh-token ]] && grep -Eq '^[[:space:]]*[^#[:space:]]' "$file"; }; then
     echo "Disable legacy/system issuer first: $file" >&2; exit 1
   fi
 done
@@ -40,7 +41,12 @@ for line in Path(old).read_text().splitlines():
         if re.search(r"nh_token_issue\.py|nh_token\.py\s+(scheduled|recover)(\s|$)", line):
             continue
         raise SystemExit("Unknown NH cron command; inspect manually")
+    # The legacy Oracle user-cron job is explicitly tagged # trl-nh-token.
+    # Replace a scheduled line carrying that exact tag, never arbitrary comments
+    # or similarly named jobs; ambiguous wrappers still stop the installation.
     if not line.lstrip().startswith("#") and "trl-nh-token" in line:
+        if re.match(r"^\s*(?:@(?:reboot|yearly|annually|monthly|weekly|daily|midnight|hourly)\s+|(?:[0-9A-Za-z*/?,\-]+\s+){5})\S", line) and re.search(r"\s+#\s*trl-nh-token\s*$", line):
+            continue
         raise SystemExit("Unknown legacy NH cron wrapper; inspect manually")
     if re.match(r"\s*(CRON_TZ|TZ)\s*=", line) and line.split("=", 1)[1].strip().strip('"\x27') not in ("Asia/Seoul", "ROK"):
         raise SystemExit("Conflicting cron timezone; inspect manually")

@@ -136,6 +136,28 @@ class TestSingleToken(unittest.TestCase):
             self.assertEqual(chan._nh_jp_bar("6981.T", now, [])[-1], 100)
         self.issue.assert_not_called()
 
+    def test_rt_serve_request_loop_continues_after_token_error(self):
+        import importlib.util
+        import re
+        import extended
+        stubs = {name: SimpleNamespace() for name in
+                 ("visitor_stats", "fast_feed", "ui_translate", "pick_stats", "asia_rt")}
+        stubs["daily_q"] = SimpleNamespace(valid=lambda raw: raw.strip(),
+                                           US=re.compile(r"^[A-Z]+$"))
+        path = Path(__file__).resolve().parents[1] / "tools" / "rt_serve.py"
+        spec = importlib.util.spec_from_file_location("rt_serve_regression", path)
+        server = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, stubs), patch.object(T.keystore, "state_dir", return_value=T.ROOT):
+            spec.loader.exec_module(server)
+            with patch.object(extended, "market_quote",
+                              side_effect=[T.TokenError("rejected"), {"px": 1}, {"px": 2}]) as quote:
+                first = server.us_quotes("SOXL,KORU")["q"]
+                self.assertEqual(first, {"KORU": {"px": 1}})
+                self.assertNotIn("SOXL", server._usq_cache)
+                self.assertEqual(server.us_quotes("SOXL")["q"], {"SOXL": {"px": 2}})
+                self.assertEqual(quote.call_count, 3)
+        self.issue.assert_not_called()
+
     def test_force_never_issues(self):
         self.seed()
         with self.assertRaises(T.TokenError):
@@ -239,6 +261,52 @@ class TestSingleToken(unittest.TestCase):
             with self.assertRaises(T.TokenError):
                 list(T.sdk_paginate("/krstock/order/v1/cashSell", {}))
         self.assertEqual(seen,[None,"next"])
+        self.issue.assert_not_called()
+
+    def test_real_sdk_042_pagination_if_available(self):
+        """Exercise the upstream SDK transport and Meta, with all POST mocked."""
+        try:
+            import nhplug
+            from nhplug import client
+        except ImportError:
+            self.skipTest("nhplug 0.4.2 not installed in offline test environment")
+        if getattr(nhplug, "__version__", None) != "0.4.2":
+            self.skipTest("this source-compatibility test targets nhplug 0.4.2")
+        self.seed()
+        from contextlib import ExitStack
+        def response(headers, status=200):
+            data = {"rsp_cd":"00000", "Output_0":[]}
+            if status != 200:
+                data = {"rsp_cd":"IGW40043"}
+            return SimpleNamespace(ok=status==200, status_code=status,
+                                   headers=headers, text=json.dumps(data), json=lambda: data)
+        path = "/krstock/inquiry/v1/dailyOrderExecution"
+        with ExitStack() as stack:
+            for module in (nhplug, nhplug.auth, client):
+                for name in ("get_token", "clear_token"):
+                    stack.enter_context(patch.object(module, name, getattr(module, name)))
+            stack.enter_context(patch.object(client, "get_base_url", return_value="https://example.invalid"))
+            stack.enter_context(patch.object(client, "_throttle"))
+            post = stack.enter_context(patch.object(client.requests, "post"))
+            before = T.cache_path().stat().st_mtime_ns
+            post.side_effect = [response({"cts":"next","cts_flag":"Y"}),
+                                response({"cts":"next","cts_flag":"N"})]
+            self.assertEqual(len(list(T.sdk_paginate(path, {}))), 2)
+            self.assertEqual(post.call_count, 2)
+            self.assertNotIn("cts", post.call_args_list[0].kwargs["headers"])
+            self.assertEqual(post.call_args_list[1].kwargs["headers"]["cts"], "next")
+            self.assertEqual(post.call_args_list[1].kwargs["headers"]["cts_flag"], "Y")
+            post.reset_mock()
+            post.side_effect = [response({"cts":"repeat","cts_flag":"Y"}),
+                                response({"cts":"repeat","cts_flag":"Y"})]
+            self.assertEqual(len(list(T.sdk_paginate(path, {}))), 2)
+            self.assertEqual(post.call_count, 2)
+            post.reset_mock()
+            post.side_effect = [response({}, status=400)]
+            with self.assertRaises(nhplug.NhplugError):
+                list(T.sdk_paginate(path, {}))
+            post.assert_called_once()
+            self.assertEqual(before, T.cache_path().stat().st_mtime_ns)
         self.issue.assert_not_called()
 
     def test_sdk_reject_never_replays(self):
