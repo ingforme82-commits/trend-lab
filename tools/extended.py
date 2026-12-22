@@ -102,7 +102,7 @@ def nh_gap(now: float) -> float | None:
 
 
 def _nh_token(force: bool = False):
-    """NH 시세용 토큰(키 파일 ~/.nhplug/.env, 토큰은 ~/.cache 에만 저장 — nh_quotes.py 와 같은 캐시)."""
+    """NH 시세용 토큰(키 파일 ~/.nhplug/.env, 토큰은 모의 자동매매와 같은 공유 파일을 읽기만 — nh_quotes.access_token)."""
     import nh_quotes
     with _nh_lock:
         return nh_quotes.access_token(Path(os.environ.get("NH_APP_KEY_FILE") or Path.home() / ".nhplug" / ".env"), force)
