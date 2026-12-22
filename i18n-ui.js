@@ -4402,6 +4402,50 @@ window.TRL_UI = {
 "id": "Intrahari (pra-pasar NXT)",
 "ar": "خلال الجلسة (ما قبل افتتاح NXT)"
 },
+"{0}/{1} KRX 애프터": {
+"en": "{0}/{1} KRX after-hours",
+"ja": "{0}/{1} KRXアフター",
+"zh-hans": "{0}/{1} KRX盘后",
+"zh-hant": "{0}/{1} KRX盤後",
+"fr": "{0}/{1} après-Bourse KRX",
+"de": "{0}/{1} KRX-Nachbörse",
+"vi": "{0}/{1} KRX sau giờ",
+"id": "{0}/{1} pasca-pasar KRX",
+"ar": "{0}/{1} ما بعد إغلاق KRX"
+},
+"{0}/{1} KRX 애프터 마지막": {
+"en": "{0}/{1} KRX after-hours · last",
+"ja": "{0}/{1} KRXアフター・最終",
+"zh-hans": "{0}/{1} KRX盘后·最后",
+"zh-hant": "{0}/{1} KRX盤後·最後",
+"fr": "{0}/{1} après-Bourse KRX · dernier",
+"de": "{0}/{1} KRX-Nachbörse · zuletzt",
+"vi": "{0}/{1} KRX sau giờ · cuối",
+"id": "{0}/{1} pasca-pasar KRX · terakhir",
+"ar": "{0}/{1} ما بعد إغلاق KRX · الأخير"
+},
+"장중(KRX 애프터)": {
+"en": "Intraday (KRX after-hours)",
+"ja": "ザラ場(KRXアフター)",
+"zh-hans": "盘中(KRX盘后)",
+"zh-hant": "盤中(KRX盤後)",
+"fr": "En séance (après-Bourse KRX)",
+"de": "Intraday (KRX-Nachbörse)",
+"vi": "Trong phiên (KRX sau giờ)",
+"id": "Intrahari (pasca-pasar KRX)",
+"ar": "خلال الجلسة (ما بعد إغلاق KRX)"
+},
+"KRX 애프터 마지막 체결": {
+"en": "KRX after-hours last trade",
+"ja": "KRXアフター最終約定",
+"zh-hans": "KRX盘后最后成交",
+"zh-hant": "KRX盤後最後成交",
+"fr": "Dernière transaction après-Bourse KRX",
+"de": "Letzter KRX-Nachbörsen-Handel",
+"vi": "Lệnh khớp cuối KRX sau giờ",
+"id": "Transaksi terakhir pasca-pasar KRX",
+"ar": "آخر صفقة بعد إغلاق KRX"
+},
 "장중(NXT 애프터)": {
 "en": "Intraday (NXT after-hours)",
 "ja": "ザラ場(NXTアフター)",

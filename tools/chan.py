@@ -944,6 +944,20 @@ def _nxt_quotes(codes: list[str], now: datetime) -> dict:
             and -60000 <= now_ms - (quote.get("at") or 0) < 7 * 86400_000}
 
 
+def _krx_after_quotes(codes: list[str], nxq: dict, now: datetime) -> dict:
+    """삼성전자우처럼 NXT 원천이 비어 있는 종목의 KRX 애프터 현재가(표시만, 판정·NXT 칸에는 쓰지 않음)."""
+    from daily_q import NX_REST_CODES
+    need = sorted(c for c in NX_REST_CODES.intersection(codes) if (nxq.get(c) or {}).get("last_only", True))
+    if not need or now.weekday() >= 5 or not 1540 <= now.hour * 100 + now.minute < 2000:
+        return {}
+    try:
+        from krx import quotes as krx_quotes
+        return {sym.split(".")[0]: q for sym, q in krx_quotes([f"{c}.KS" for c in need]).items()}
+    except Exception as error:  # noqa: BLE001
+        ERRS.append(f"KRX 애프터 {type(error).__name__}")
+        return {}
+
+
 def nxt_view(rows: list[list], ch: dict, px: float, today: str) -> dict:
     """넥장 가격을 오늘 종가 자리에 넣었을 때의 위치. 프리마켓(오늘 봉 없음)은 다음 칸 선, 애프터는 오늘 칸 선."""
     closes = [r[4] for r in rows]
@@ -1656,7 +1670,7 @@ def build(now: datetime | None = None) -> dict:
     ERRS.clear()
     INDEX_META.clear()
     c = json.loads(CONF.read_text(encoding="utf-8"))
-    from session_chan import collect as collect_sessions, display as display_session, closed_nxt_quote, ohlc as session_ohlc
+    from session_chan import collect as collect_sessions, display as display_session, closed_nxt_quote, krx_after_quote, ohlc as session_ohlc
     session_cache_path = keystore.state_dir() / "chan_sessions.json"
     session_quotes, session_errors = collect_sessions(c["groups"], now, session_cache_path)
     session_cache = _load(session_cache_path)
@@ -1676,6 +1690,7 @@ def build(now: datetime | None = None) -> dict:
     resists = [s for s in log.get("resists", []) if now.timestamp() * 1000 - s["ts"] < 20 * 3600_000 and s.get("contact_policy") == contact_policy]   # 5일선 저항(11/18), 주문용 signals 와 따로
     kr_codes = [code for g in c["groups"] if g["cc"] == "kr" for code, _ in g["items"]]
     nxq = _nxt_quotes(kr_codes, now)
+    krx_after = _krx_after_quotes(kr_codes, nxq, now)
     try:                                                        # 11/20: 매일 기준가(전일 KRX 종가)를 모아 KRX 종가 줄을 잇는다
         archive_krx(_krx_prev(kr_codes, now), now)
     except Exception as x:  # noqa: BLE001
@@ -1837,6 +1852,8 @@ def build(now: datetime | None = None) -> dict:
                     closed = closed_nxt_quote(archived, nq, now)
                     if closed and not (kb and kb["uni_final_at"]) and (not sq or not sq.get("provider_open") or sq.get("day") != nq["day"]):
                         sq = closed
+                if g["cc"] == "kr" and not sq and not nq and code in krx_after and rows[-1][0] == now.strftime("%m/%d"):
+                    sq = krx_after_quote(rows[-1][1:5], krx_after[code], now)
                 if sq:
                     try:
                         view = display_session(rows, sq, anc, c.get("contact_rules"), now=now,

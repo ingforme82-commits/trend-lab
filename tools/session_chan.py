@@ -361,6 +361,33 @@ def closed_nxt_quote(day_ohlc, nxt, now):
     }
 
 
+def krx_after_quote(day_ohlc, quote, now):
+    """12/22 운영자 "삼전우도 실시간": NXT 값이 없는 종목은 KRX 애프터 체결로 오늘 봉을 잇는다.
+
+    시가·고가·저가는 그날 KRX 일봉 그대로, 종가만 실제 체결가(고가·저가는 체결가가 넘을 때만 넓힘).
+    오늘 15:40~20:00 체결 시각이 확인될 때만 쓰고, NXT 로 표시하지 않는다."""
+    if not isinstance(quote, dict):
+        return None
+    try:
+        at = int(quote.get("at") or 0)
+        traded = datetime.fromtimestamp(at / 1000, KST)
+    except (TypeError, ValueError, OSError, OverflowError):
+        return None
+    local, px, bar = now.astimezone(KST), number(quote.get("px")), list(day_ohlc or [])
+    minute = traded.hour * 60 + traded.minute
+    if not px or traded.date() != local.date() or at / 1000 > now.timestamp() + 60 or not 15 * 60 + 40 <= minute <= 20 * 60:
+        return None
+    values = ohlc(bar)
+    if not values:
+        return None
+    values = [values[0], max(values[1], px), min(values[2], px), px]
+    return {"day": traded.date().isoformat(), "ohlc": values, "source_at": at, "checked_at": int(now.timestamp() * 1000),
+            "source": "네이버 KRX 애프터 체결", "session": "KRX 애프터",
+            "provider_open": local.hour < 20 and quote.get("status") != "CLOSE",
+            "time_kind": "제공 시각", "max_age_seconds": MAX_AGE["kr"],
+            "history_note": "과거는 정규장 일봉 · 오늘은 KRX 일봉 + 애프터 체결가", "scope": "KRX", "country": "kr"}
+
+
 def display(rows, quote, anchors, rules, *, now, channel, candle, state):
     """정규장 데이터는 보존하고 화면용 projection만 반환. signals 대상 아님."""
     from copy import deepcopy
