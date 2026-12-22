@@ -32570,6 +32570,30 @@ window.TRL_UI = {
 "vi": "thợ dệt mũi",
 "id": "penenun hidung",
 "ar": "ويفر الأنف"
+},
+"하나마이크론": {
+"_mt": 1,
+"en": "Hana Micron",
+"ja": "ハナミクロン",
+"zh-hans": "哈纳微米",
+"zh-hant": "哈納微米",
+"fr": "Hana Micron",
+"de": "Hana Micron",
+"vi": "Hana Micron",
+"id": "Hana Mikron",
+"ar": "هناء ميكرون"
+},
+"백화점과일반상점": {
+"_mt": 1,
+"en": "Department stores and general stores",
+"ja": "デパートと一般店",
+"zh-hans": "百货商店和杂货店",
+"zh-hant": "百貨商店和雜貨店",
+"fr": "Grands magasins et magasins généraux",
+"de": "Kaufhäuser und Gemischtwarenläden",
+"vi": "Cửa hàng bách hóa và cửa hàng tổng hợp",
+"id": "Department store dan toko umum",
+"ar": "المتاجر الكبرى والمخازن العامة"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
