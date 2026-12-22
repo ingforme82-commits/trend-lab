@@ -33,3 +33,9 @@ test "$before" = "$after" && echo 'PASS: token mtime unchanged' || echo 'FAIL: t
 ```
 추가: NH 선물 조회 성공 및 KORU/SOXL, 계좌 조회, 인증 관문 정상 확인; 발급 로그 증가 0, 오류 0. 실제 주문 테스트 금지.
 실패 시 자동 주문 및 신규 issuer 중단 유지, 원인 파악 후 하나의 발급 경로만 복구. 단순 롤백으로 구 패치와 새 cron을 동시에 켜지 않는다.
+
+## 2차 보완 (12/22)
+- 연속조회 fee_pnl은 SDK 직접 paginate 대신 공용 sdk_paginate 사용. 구 백엔드 진단 도구는 등록된 동일 scope의 기존 토큰만 읽고 OAuth 경로 차단.
+- 1시간 관찰: 실제 운영 venv로 `python tools/nh_token_audit.py --observe-seconds 3600`. 정상 잔여시간이 충분하고 정시 갱신과 겹치지 않을 때 실행한다. brokers_check 두 번의 NH 결과, 키움 상태, 토큰 mtime 전후, 발급 로그 변경 여부를 보고한다. 발급 로그 변경 자체를 실패로 보며 로그 원문/토큰 값은 출력하지 않는다.
+- 시장 데이터와 매매 계정은 실제 Oracle에서 확인해야 한다. 시장/종목별 재주문 규칙 변경 없음.
+- trade_journal은 `logs/trade_journal_system_failures.csv`를 별도 생성하고 체결·FIFO·신호 손익에는 섞지 않는다. 계좌·체결 조회의 명시적 네트워크 오류만 최대 3회(총 시도) 재시도; 인증 오류·주문은 대상 아님.

@@ -16,6 +16,7 @@ import sys
 import tempfile
 import threading
 import time
+from types import ModuleType
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -140,6 +141,18 @@ def read_token() -> tuple[str, float]:
     return cached
 
 
+def read_for_credentials(key: str, secret: str, url: str) -> tuple[str, float]:
+    """Legacy diagnostic adapters may read only the authorized configured scope."""
+    import hmac
+    _linux()
+    actual_key, actual_secret, actual_url = _identity()
+    if (not hmac.compare_digest(key.strip().encode(), actual_key.encode())
+            or not hmac.compare_digest(secret.strip().encode(), actual_secret.encode())
+            or url.strip().rstrip("/") != actual_url):
+        raise TokenError("NH credential scope mismatch")
+    return read_token()
+
+
 def get_token(force: bool = False) -> str:
     if force:
         raise TokenError("NH automatic reissue/replay blocked")
@@ -183,6 +196,13 @@ def sdk_call(path: str, input_0: dict | None = None, *, base_url: str | None = N
             raise NhplugError(str(exc), category="auth", code="NH_SHARED_TOKEN") from None
 
     with SDK_LOCK:
+        # Fail closed on an incompatible installed SDK rather than silently
+        # letting an upgrade re-enable its independent auth implementation.
+        if isinstance(client, ModuleType):
+            code = getattr(client.call, "__code__", None)
+            if (code is None or not {"get_token", "clear_token"}.issubset(code.co_names)
+                    or getattr(client.call, "__globals__", None) is not client.__dict__):
+                raise NhplugError("NH SDK auth bridge incompatible; review upgrade", category="config")
         # SDK imports these functions by value; set both bindings before call.
         auth.get_token = client.get_token = sdk_token
         auth.clear_token = client.clear_token = clear_token
@@ -205,6 +225,23 @@ def sdk_call(path: str, input_0: dict | None = None, *, base_url: str | None = N
                     os.environ.pop("NHPLUG_BASE_URL", None)
                 else:
                     os.environ["NHPLUG_BASE_URL"] = saved
+
+
+def sdk_paginate(path: str, input_0: dict | None = None, *, max_pages: int = 30,
+                 timeout: int = 10):
+    """Read-only pagination via the same token guard, never SDK's raw paginate."""
+    if "/inquiry/" not in path:
+        raise TokenError("NH pagination is inquiry-only")
+    cts = cts_flag = None
+    seen = set()
+    for _ in range(max_pages):
+        data, meta = sdk_call(path, input_0, cts=cts, cts_flag=cts_flag,
+                              timeout=timeout, want_meta=True)
+        yield data
+        if not meta.has_next or meta.cts in seen:
+            break
+        seen.add(meta.cts)
+        cts, cts_flag = meta.cts, meta.cts_flag
 
 
 def _issuer_allowed() -> None:

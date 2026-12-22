@@ -126,6 +126,27 @@ class TestSingleToken(unittest.TestCase):
         self.assertEqual(T.cache_path().stat().st_mtime_ns, before)
         self.issue.assert_not_called()
 
+    def test_legacy_probe_scope_must_match(self):
+        self.seed()
+        token, _ = T.read_for_credentials("synthetic\r", " secret ", "https://api.nhplug.com:8443")
+        self.assertEqual(token, "synthetic-1")
+        with self.assertRaises(T.TokenError):
+            T.read_for_credentials("other", "secret", "https://api.nhplug.com:8443")
+        self.issue.assert_not_called()
+
+    def test_paginate_uses_guard_and_rejects_orders(self):
+        self.seed()
+        seen = []
+        def call(path, inp, **kwargs):
+            seen.append(kwargs["cts"])
+            return {"Output_0":[]}, SimpleNamespace(has_next=len(seen)==1, cts="next", cts_flag="Y")
+        with patch.object(T, "sdk_call", side_effect=call):
+            self.assertEqual(len(list(T.sdk_paginate("/krstock/inquiry/v1/dailyOrderExecution", {}))),2)
+            with self.assertRaises(T.TokenError):
+                list(T.sdk_paginate("/krstock/order/v1/cashSell", {}))
+        self.assertEqual(seen,[None,"next"])
+        self.issue.assert_not_called()
+
     def test_sdk_reject_never_replays(self):
         self.seed()
         class Error(Exception):
