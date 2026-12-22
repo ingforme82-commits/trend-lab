@@ -33,15 +33,6 @@
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"속보 [뉴욕증시]반도체 수출통제 법안 통과…{0}대 지수 하락": {
-"ar": "الأخبار العاجلة [بورصة نيويورك] تمرير مشروع قانون مراقبة تصدير أشباه الموصلات... {0}انخفاض كبير في المؤشر",
-"de": "Aktuelle Nachrichten [New York Stock Exchange] Gesetzentwurf zur Exportkontrolle von Halbleitern verabschiedet... {0}Starker Indexrückgang",
-"en": "Breaking News [New York Stock Exchange] Semiconductor export control bill passed... {0}Large index decline",
-"fr": "Dernières nouvelles [Bourse de New York] Le projet de loi sur le contrôle des exportations de semi-conducteurs est adopté... {0} Baisse importante de l'indice",
-"id": "Berita Terkini [Bursa Efek New York] RUU pengendalian ekspor semikonduktor disahkan... {0}Penurunan indeks yang besar",
-"ja": "速報[ニューヨーク証券市場]半導体輸出統制法案通過… {0}大指数低下",
-"vi": "Tin nóng [Sở giao dịch chứng khoán New York] Dự luật kiểm soát xuất khẩu chất bán dẫn được thông qua... {0}Chỉ số giảm lớn"
-},
 "📐 장중 {0}일선 상향 관측 — SOXS 반도체 인버스 {1}배 ${2}가 {3}일선 ${4} 위로 (어제 ${5}는 {6}일선 아래) · 채널 상단선 ${7}까지 -{8}%": {
 "ar": "📐 المراقبة اللحظية للخط {0} لأعلى — معكوس أشباه الموصلات SOXS {1} مرات ${2} فوق الخط {3} ${4} (كان ${5} بالأمس أقل من الخط {6}) · -{8}% إلى الخط العلوي للقناة ${7}",
 "de": "📐 Intraday-Aufwärtsbeobachtung der Linie {0} – SOXS-Halbleiter invers {1} mal ${2} über der Linie {3} ${4} (gestern lag ${5} unter der Linie {6}) · -{8}% zur oberen Linie des Kanals ${7}",
