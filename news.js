@@ -1942,39 +1942,22 @@ SOFTWARE.
       if (!kx) return "";
       const nx = regular.nxt || {}, hmK = (() => { const d = kst(Date.now()); return d.getHours() * 100 + d.getMinutes(); })();
       const krxOpen = regular.live && hmK >= 900 && hmK < 1530;
-      // 11/28: 넥장(NXT) 거래가 없는 종목(ETF 등)은 통합 종가 = KRX 종가임을 밝힌다
-      const uni = regular.uni_close > 0
-        ? cell("cx-cls cx-uni", "통합 종가 · 20시", chFmt(cc, regular.uni_close), esc(regular.uni_close_day || "") + (regular.uni_final_at ? " · 20시 마감 시세" : ""))
-        : none("통합 종가 · 20시", "확인 중");
-      let cells = [cell("cx-cls", "KRX 종가 · 기준가", chFmt(cc, kx), esc(regular.krx_close_day || "")), uni];
-      // 11/28 운영자 "국내도 같은 문제": KRX 마감 뒤에는 오늘 KRX 종가·등락이 아래 큰 줄에 있으므로 칸은 겹치지 않게
-      //   왼쪽 = 등락 기준인 전일 KRX 종가, 오른쪽 = 통합 종가(넥장 20시, KRX 종가 대비) 또는 '넥장 거래 없음'
-      const closedView = !krxOpen && regular.krx_close_day && it.base > 0;
-      if (closedView) {
-        // 12/14 운영자 "프리장 수치 오류": 다음 날 장 전(오늘 봉이 아직 없는 때)엔 마지막 봉이 전일이다 — 그 전날(12/10) 값을 붙이던 것 수정
-        const todayMd = kstDay(Date.now()).slice(5).replace("-", "/");
-        const pvIx = n > 0 && rows[n - 1][0] !== todayMd ? n - 1 : n - 2;
-        const pvDay = pvIx >= 0 ? rows[pvIx][0] : "";
-        const uniPx = regular.uni_close > 0 ? regular.uni_close : 0;
-        // 11/28 운영자 "전일 종가 넣고 구분": 전일 KRX 종가(등락 기준)와 전일 통합 종가(넥장 20시, 차트 일봉)를 나눠 표시
-        const pvUni = pvIx === n - 2 && !regular.nxt_none ? rows[pvIx][4] : 0;   // 장 전엔 통합 종가가 오른쪽 칸에 있으므로 왼쪽은 KRX만
-        // 12/15 운영자 "전일 종가 칸 오류": 다음 날 장 전엔 전일(12/14) KRX 종가 = 오늘 기준가(112)다. it.base 는 그 전날(12/11, 115)이라 날짜와 값이 어긋났다
-        // 12/22 운영자: 넥장 애프터 때 it.base 는 '오늘' KRX 종가(넥장 등락 기준)라 어제 날짜에 오늘 값이 붙었다 → 일봉 자료의 전일 KRX 종가(regular.base)를 쓴다
-        const pvBase = pvIx === n - 1 && kx > 0 ? kx : regular.base > 0 ? regular.base : it.base;
-        // 12/22 운영자 "지금 시각은 20시 통합 종가 아니고 KRX 종가": 통합 종가 날짜가 KRX 종가 날짜보다 전이면(15:30~20시) 오늘 KRX 종가를 보인다
-        const uniWait = pvIx === n - 2 && pvBase > 0 && regular.uni_close_day !== regular.krx_close_day;
-        const pvVal = pvUni > 0 && pvUni !== pvBase
-          ? `<span class="cx-pv"><span><small>KRX</small> ${chFmt(cc, pvBase)}</span><span><small>통합</small> ${chFmt(cc, pvUni)}</span></span>`
-          : chFmt(cc, pvBase);
-        cells = [cell("cx-cls", pvUni > 0 && pvUni !== pvBase ? "전일 종가 · KRX 기준가" : "전일 KRX 종가 · 기준가", pvVal, esc(pvDay) + (pvUni > 0 && pvUni !== pvBase ? " · 등락은 KRX 기준" : "")),
-          uniWait ? cell("cx-cls", "KRX 종가", `<span class="cx-quote"><span class="${kc(kx / pvBase - 1)}">${chFmt(cc, kx)}</span><span class="cx-pct ${kc(kx / pvBase - 1)}">${sgn((kx / pvBase - 1) * 100)}</span></span>`, `${esc(regular.krx_close_day)} · 전일 KRX 종가 대비`)
-            : regular.nxt_none && !regular.uni_final_at ? none("통합 종가 · 20시", "시간외 시세 확인 중")
-            : uniPx ? cell("cx-cls cx-uni", "통합 종가 · 20시", `<span class="cx-quote"><span class="${kc(uniPx / kx - 1)}">${chFmt(cc, uniPx)}</span><span class="cx-pct ${kc(uniPx / kx - 1)}">${sgn((uniPx / kx - 1) * 100)}</span></span>`, `${esc(regular.uni_close_day || "")} · KRX 종가 대비`)
-            : none("통합 종가 · 20시", "확인 중")];
-      }
+      const day = regular.krx_close_day;
+      const sameDay = day && regular.uni_close_day === day;
+      const today = kstDay(Date.now()).slice(5).replace("-", "/");
+      const pending = day === today && hmK < 2000 && !regular.uni_final_at;
+      const uniPx = sameDay && !pending && regular.uni_close > 0 ? regular.uni_close : null;
+      const delta = uniPx ? (uniPx / kx - 1) * 100 : 0;
+      const cells = [
+        cell("cx-cls", "KRX 종가 · 기준가", chFmt(cc, kx), esc(day || "")),
+        uniPx ? cell("cx-cls cx-uni", regular.uni_final_at ? "통합 종가 · 20시" : "통합 종가",
+          `<span class="cx-quote"><span class="${kc(delta)}">${chFmt(cc, uniPx)}</span><span class="cx-pct ${kc(delta)}">${sgn(delta)}</span></span>`,
+          esc(day) + " · KRX 종가 대비")
+          : none("통합 종가", pending ? "20시 마감 전" : "자료 없음")
+      ];
       const nxtInHeader = regular.display && it.live && !it.stale && /^NXT (프리|애프터)$/.test(it.session);
       let nxLine = "";
-      if (closedView && ((regular.nxt_none && !regular.uni_final_at) || (nx.last_only && nx.px === regular.uni_close))) nxLine = "";   // 오른쪽 칸과 같은 값 — 다시 쓰지 않음
+      if (nx.last_only && nx.px === uniPx) nxLine = "";
       else if (!krxOpen && !nxtInHeader && nx.px > 0) {
         const lbl = nx.venue === "KRX" ? (nx.last_only ? "KRX 시간외 마지막 체결" : "KRX 시간외") : nx.last_only ? "NXT 마지막 체결" : `넥장 ${nx.session === "프리" ? "프리마켓" : "애프터마켓"}`;
         nxLine = `<p class="cx-ma">${lbl} <b class="${kc(nx.px / kx - 1)}">${chFmt(cc, nx.px)} ${sgn((nx.px / kx - 1) * 100)}</b> <small>KRX 종가 대비 · ${when(nx.at)} KST${nx.time_kind === "1분봉" ? " · 1분봉" : ""}</small></p>`;
@@ -2720,32 +2703,6 @@ SOFTWARE.
     try { drawTrendState(); } catch { /* 표시 실패는 채널 그래프에 영향 없음 */ }
     return window.trlViewport ? window.trlViewport.update(drawChanRaw) : drawChanRaw();
   }
-  function trendSessionStrip(groups) {
-    const now = Date.now(), lines = [];
-    const tw = new Map(worldQuotes().map(r => [r.sym,r]));
-    const add = (label, r, unit, status) => {
-      const age = now - r?.at;
-      const ok = r?.px > 0 && Number.isFinite(r.chg) && age >= 0 && age < 900000;
-      const value = ok ? unit + Number(r.px).toLocaleString("en-US",{maximumFractionDigits:4}) + " " + sg2(r.chg) + " " + hm(r.at) + (age >= 180000 ? " 지연" : "") : status;
-      lines.push("<span>" + esc(label) + " " + (ok ? value : esc(value)) + "</span>");
-    };
-    for (const g of groups) for (const i of g.items) {
-      if (!i.code?.endsWith(".TW") || CH_HIDE.has(i.code)) continue;
-      const r = tw.get(i.code);
-      const best = i.live && (!r || i.source_at > r.at) ? {...i,at:i.source_at,intraday:true} : r;
-      if (best?.intraday && taiwanIntradayCurrent(best.at,now)) add(i.name,best,"NT$","확인 중");
-    }
-    const session = usExtendedBoard?.us?.market_session;
-    if (session && !["REGULAR","CLOSED"].includes(session)) {
-      for (const sym of ["MU","NVDA","SOXL","KORU"]) {
-        const r = usExtendedBoard.rows?.find(x => x.sym === sym);
-        const active = r && ({day:"OVERNIGHT",overnight:"OVERNIGHT",pre:"PRE",post:"AFTER"})[r.sess] === session &&
-          r.session_volume !== 0 && r.base > 0 && usExtendedLive(r,0,now);
-        add(sym,active ? {...r,chg:(r.px/r.base-1)*100} : null,"$",session === "MAINTENANCE" ? "점검 중" : "체결 확인 중");
-      }
-    }
-    return lines.length ? '<div class="fine" style="display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0"><b>대만 (KST) · 미국 시간외 '+esc(usExtendedBoard?.us?.session_label || "")+'</b>'+lines.join("")+'</div>' : "";
-  }
   function drawChanRaw() {                                       // 11/17 운영자: 표 대신 채널 그래프를 항상 펼쳐서(1분마다 갱신)
     const box = q("#chan"), c = window.trlChan; if (!box) return;
     // A newer tick may precede its candles. Keep the latest complete Japanese snapshot.
@@ -2950,7 +2907,6 @@ SOFTWARE.
     if (lastC) html += `</div>`;
     const board = q("#chanBoard");
     board.innerHTML = html;
-    try { board.insertAdjacentHTML("afterbegin", trendSessionStrip(allGroups)); } catch (error) { console.warn("Session quotes", error); }
     if (board.addEventListener && !board.dataset?.tfBound) {        // 일봉|주봉 전환(카드·전체) — 한 번만 연결
       if (board.dataset) board.dataset.tfBound = "1";
       board.addEventListener("click", (e) => {
