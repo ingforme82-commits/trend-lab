@@ -79,21 +79,14 @@ def _call(path: str, inp: dict) -> dict:
         if not os.environ.get(n) and keystore.get(n):
             os.environ[n] = keystore.get(n)
     try:
-        from nhplug import call
+        import nhplug
     except ImportError:
         for p in _nhplug_paths():
             if str(p) not in sys.path:
                 sys.path.append(str(p))
-        from nhplug import call
-    saved = os.environ.get("NHPLUG_BASE_URL")
-    os.environ["NHPLUG_BASE_URL"] = LIVE                  # 시세는 운영 서버(설정은 모의투자 주소여도)
-    try:
-        return call(path, inp)
-    finally:
-        if saved is None:
-            os.environ.pop("NHPLUG_BASE_URL", None)
-        else:
-            os.environ["NHPLUG_BASE_URL"] = saved
+        import nhplug
+    import nh_token
+    return nh_token.sdk_call(path, inp, base_url=nh_token.quote_base())
 
 
 def _first(d: dict, key: str) -> dict:
@@ -213,3 +206,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

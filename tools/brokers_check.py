@@ -52,6 +52,8 @@ def kis_check():
 
 
 def nh_check():
+    if sys.platform != "linux":
+        return False, "NH Oracle 전용 — PC에서는 조회·발급하지 않음"
     import nhfut
     nhfut.CACHE.unlink(missing_ok=True)
     q = nhfut.quotes()
@@ -142,3 +144,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
