@@ -33344,6 +33344,18 @@ window.TRL_UI = {
 "vi": "Kuwait lên án cuộc tấn công của Iran sau khi Quân đoàn Vệ binh Cách mạng Iran (IRGC) cho biết họ đã tấn công căn cứ tên lửa Patriot của Mỹ",
 "id": "Breaking News Kuwait mengutuk serangan Iran setelah Korps Garda Revolusi Iran (IRGC) mengatakan pihaknya menyerang pangkalan rudal Patriot AS",
 "ar": "الكويت تدين الهجوم الإيراني بعد أن أعلن الحرس الثوري الإيراني أنه هاجم قاعدة صواريخ باتريوت الأمريكية"
+},
+"속보 산타의 최적점: S&P {0}은 연말까지 평균 {1}% 상승합니다": {
+"_mt": 1,
+"en": "Breaking News Santa's Sweet Spot: S&P {0} rises on average {1}% by year-end",
+"ja": "速報サンタの最適点: S&P{0}は年末までに平均{1}%上昇します",
+"zh-hans": "突发新闻圣诞老人的甜蜜点：标准普尔 {0} 到年底平均上涨 {1}%",
+"zh-hant": "突發新聞聖誕老人的甜蜜點：標準普爾 {0} 到年底平均上漲 {1}%",
+"fr": "Dernières nouvelles Le Sweet Spot du Père Noël : le S&P {0} augmente en moyenne de {1} % d'ici la fin de l'année",
+"de": "Aktuelle Nachrichten Santa's Sweet Spot: S&P {0} steigt bis zum Jahresende im Durchschnitt um {1} %",
+"vi": "Tin nóng Điểm ngọt ngào của ông già Noel: S&P {0} tăng trung bình {1}% vào cuối năm",
+"id": "Berita Terkini Santa's Sweet Spot: S&P {0} naik rata-rata {1}% pada akhir tahun",
+"ar": "الأخبار العاجلة أفضل ما في سانتا: ارتفاع مؤشر ستاندرد آند بورز {0} بمتوسط {1}% بحلول نهاية العام"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
