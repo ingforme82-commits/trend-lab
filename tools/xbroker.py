@@ -71,6 +71,9 @@ def _kis() -> dict:
 
 
 def _nh() -> dict:
+    # NH auth is handled only by nhfut → nh_token, never by this caller.
+    if sys.platform != "linux":
+        return {}
     import nhfut
     out = {}
     for k, (_, kind, kc, _, _) in ITEMS.items():
@@ -254,3 +257,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
