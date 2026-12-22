@@ -1,6 +1,13 @@
 {
-"BofA는 글로벌 사이버보안 시장이 {0}년 {1}억 달러에서 {2}년 {3}억 달러로 커지고 AI 보안이 성장을 이끌 것으로 봄.": {
-"ja": "BofAは、グローバルサイバーセキュリティ市場が{0}年{1}億ドルから{2}年{3}億ドルに大きくなり、AIセキュリティが成長をリードするものとみられる。"
+"AP위성": {
+"ar": "AP القمر الصناعي",
+"de": "AP-Satellit",
+"en": "AP Satellite",
+"fr": "Satellite AP",
+"id": "Satelit AP",
+"vi": "AP Vệ tinh",
+"zh-hans": "美联社卫星",
+"zh-hant": "美聯社衛星"
 },
 "Cathay 가권 {0}X 일봉·지지와 저항·{1}일선": {
 "ja": "Cathay 家巻{0}X 一峰・支持と抵抗・{1}一線"
@@ -23,26 +30,117 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"대신 전략·시황은 수출 호조에 반도체가 강했고 매수세가 자동차·방산으로 넓어지며 코스피가 {0}일선 돌파를 시도한 것으로 봄.": {
-"ar": "وبدلاً من ذلك، كانت الإستراتيجية وظروف السوق قوية في أشباه الموصلات بسبب الصادرات القوية، وتوسع اتجاه الشراء ليشمل السيارات والصناعات الدفاعية، ويبدو أن KOSPI حاول اختراق خط المواجهة {0}.",
-"de": "Stattdessen waren die Strategie und die Marktbedingungen bei Halbleitern aufgrund starker Exporte stark, und der Kauftrend weitete sich auf die Automobil- und Verteidigungsindustrie aus, und es scheint, dass KOSPI versucht hat, an die {0} Frontlinie vorzudringen.",
-"en": "Instead, the strategy and market conditions were strong in semiconductors due to strong exports, and the buying trend expanded to automobiles and defense industries, and it appears that KOSPI attempted to break through to the {0} front line.",
-"id": "Sebaliknya, strategi dan kondisi pasar semikonduktor kuat karena ekspor yang kuat, dan tren pembelian meluas ke industri otomotif dan pertahanan, dan tampaknya KOSPI berusaha menerobos ke garis depan {0}.",
-"vi": "Thay vào đó, chiến lược và điều kiện thị trường rất mạnh về chất bán dẫn do xuất khẩu mạnh mẽ, đồng thời xu hướng mua mở rộng sang ô tô và các ngành công nghiệp quốc phòng, và có vẻ như KOSPI đã cố gắng vượt lên tiền tuyến {0}.",
-"zh-hans": "相反，由于出口强劲，半导体的策略和市场状况强劲，购买趋势扩大到汽车和国防工业，KOSPI 似乎试图突破 {0} 一线。",
-"zh-hant": "相反，由於出口強勁，半導體的策略和市場狀況強勁，購買趨勢擴大到汽車和國防工業，KOSPI 似乎試圖突破 {0} 一線。"
+"{0} KST · {1}분 지연": {
+"de": "{0} KST · {1} Minuten Verzögerung",
+"en": "{0} KST · {1} minute delay",
+"fr": "{0} KST · {1} minute de retard",
+"id": "{0} KST · penundaan {1} menit",
+"ja": "{0} KST・{1}分遅延",
+"vi": "{0} KST · {1} phút trễ",
+"zh-hans": "{0} KST · {1} 分钟延迟",
+"zh-hant": "{0} KST · {1} 分鐘延遲"
+},
+"데스틴파워": {
+"ar": "ديستين باور",
+"de": "Destin Power",
+"en": "Destin Power",
+"fr": "Pouvoir du destin",
+"id": "Kekuatan Takdir",
+"vi": "Sức mạnh định mệnh",
+"zh-hans": "德斯廷动力",
+"zh-hant": "德斯廷動力"
 },
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"코스피 {0} (+{1}%) · 코스닥 {2} (+{3}%) · 삼성전자 +{4}% · SK하이닉스 +{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 애프터 ${10} (-{11}% · {12} 한국 시간 조회) · KORU 애프터 ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 [속보] 미 하원서 반도체 수출 통제 법안 가결…트럼프에 송부 · 머니투데이": {
-"ar": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL بعد ${10} (-{11}% · {12} عرض بالتوقيت الكوري) · KORU بعد ${13} (-{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (+{17}%) · برنت ${18} (+{19}%) · الأخبار العاجلة [أخبار عاجلة] مجلس النواب الأمريكي يوافق على مشروع قانون مراقبة تصدير أشباه الموصلات... أُرسل إلى ترامب · المال اليوم",
-"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · regulärer US-Handelsschluss S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL nach ${10} (-{11}% · {12} Koreanische Zeit anzeigen) · KORU nach ${13} (-{14}% · {15} (Koreanische Zeit anzeigen) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Aktuelle Nachrichten [Breaking News] US-Repräsentantenhaus verabschiedet Gesetzentwurf zur Exportkontrolle von Halbleitern … An Trump gesendet · Money Today",
-"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL After ${10} (-{11}% · {12} View Korean time) · KORU After ${13} (-{14}% · {15} View Korean time) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News [Breaking News] US House of Representatives passes semiconductor export control bill… Sent to Trump · Money Today",
-"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Après {10} $ (-{11}% · {12} Voir l'heure coréenne) · KORU Après {13} $ (-{14}% · {15} Voir l'heure coréenne) temps) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Dernières nouvelles [Breaking News] La Chambre des représentants américaine adopte un projet de loi sur le contrôle des exportations de semi-conducteurs… envoyé à Trump · Money Today",
-"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Setelah ${10} (-{11}% · {12} Lihat waktu Korea) · KORU Setelah ${13} (-{14}% · {15} Lihat waktu Korea) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News [Breaking News] Dewan Perwakilan Rakyat AS meloloskan RUU pengendalian ekspor semikonduktor… Dikirim ke Trump · Uang Hari Ini",
-"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Sau ${10} (-{11}% · {12} Xem giờ Hàn Quốc) · KORU Sau ${13} (-{14}% · {15} Xem giờ Hàn Quốc time) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng [Tin nóng] Hạ viện Hoa Kỳ thông qua dự luật kiểm soát xuất khẩu chất bán dẫn… Gửi cho Trump · Money Today",
-"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星电子 +{4}% · SK Hynix +{5}% · 美国常规交易收盘价 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL ${10} 之后 (-{11}% · {12} 查看韩国时间) · KORU ${13} 之后(-{14}% · {15} 查看韩国时间) · WTI ${16} (+{17}%) · 布伦特原油 ${18} (+{19}%) · 突发新闻 [突发新闻] 美国众议院通过半导体出口管制法案...发送给特朗普 · 今日财经",
-"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星電子 +{4}% · SK Hynix +{5}% · 美國常規交易收盤價 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL ${10} 之後 (-{11}% · {12} 檢視韓國時間) · KORU ${13} 之後(-{14}% · {15} 檢視韓國時間) · WTI ${16} (+{17}%) · 布倫特原油 ${18} (+{19}%) · 突發新聞 [突發新聞] 美國眾議院透過半導體出口管制法案...傳送給特朗普 · 今日財經"
+"상승 {0}/{1} · AP위성, 코위버, 인텔리안테크": {
+"ar": "الارتفاع {0}/{1} · AP Satellite، CoWeaver، Intellian Tech",
+"de": "Rise {0}/{1} · AP Satellite, CoWeaver, Intellian Tech",
+"en": "Rise {0}/{1} · AP Satellite, CoWeaver, Intellian Tech",
+"fr": "Montée {0}/{1} · AP Satellite, CoWeaver, Intellian Tech",
+"id": "Bangkit {0}/{1} · Satelit AP, CoWeaver, Intellian Tech",
+"vi": "Rise {0}/{1} · Vệ tinh AP, CoWeaver, Intellian Tech",
+"zh-hans": "崛起 {0}/{1} · AP Satellite、CoWeaver、Intellian Tech",
+"zh-hant": "崛起 {0}/{1} · AP Satellite、CoWeaver、Intellian Tech"
+},
+"상승 {0}/{1} · 데스틴파워, 효성중공업, HD현대일렉트릭": {
+"ar": "الارتفاع {0}/{1} · ديستين باور، هيوسونج للصناعات الثقيلة، إتش دي هيونداي إلكتريك",
+"de": "Aufstieg {0}/{1} · Destin Power, Hyosung Heavy Industries, HD Hyundai Electric",
+"en": "Rise {0}/{1} · Destin Power, Hyosung Heavy Industries, HD Hyundai Electric",
+"fr": "Montée {0}/{1} · Destin Power, Hyosung Heavy Industries, HD Hyundai Electric",
+"id": "Bangkit {0}/{1} · Destin Power, Hyosung Heavy Industries, HD Hyundai Electric",
+"vi": "Rise {0}/{1} · Destin Power, Công nghiệp nặng Hyosung, HD Hyundai Electric",
+"zh-hans": "崛起 {0}/{1} · Destin Power、晓星重工业、HD 现代电气",
+"zh-hant": "崛起 {0}/{1} · Destin Power、曉星重工業、HD 現代電氣"
+},
+"상승 {0}/{1} · 아이엠비디엑스, 온코크로스, 소마젠": {
+"ar": "الارتفاع {0}/{1} · IMBDX، أونكوكروس، بسوماجين",
+"de": "Anstieg {0}/{1} · IMBDX, Oncocross, Psomagen",
+"en": "Rise {0}/{1} · IMBDX, Oncocross, Psomagen",
+"fr": "Montée {0}/{1} · IMBDX, Oncocross, Psomagen",
+"id": "Bangkit {0}/{1} · IMBDX, Oncocross, Psomagen",
+"vi": "Tăng {0}/{1} · IMBDX, Oncocross, Psomagen",
+"zh-hans": "崛起 {0}/{1} · IMBDX、Oncocross、Psomagen",
+"zh-hant": "崛起 {0}/{1} · IMBDX、Oncocross、Psomagen"
+},
+"상승 {0}/{1} · 하나에어로, LIG디펜스앤에어로스페이스, 한국항공우주": {
+"ar": "الارتفاع {0}/{1} · هانا إيرو، شركة LIG للدفاع والفضاء، شركة كوريا للطيران والفضاء",
+"de": "Aufstieg {0}/{1} · Hana Aero, LIG Defence & Aerospace, Korea Aerospace",
+"en": "Rise {0}/{1} · Hana Aero, LIG Defense & Aerospace, Korea Aerospace",
+"fr": "Hausse {0}/{1} · Hana Aero, LIG Defence & Aerospace, Korea Aerospace",
+"id": "Bangkit {0}/{1} · Hana Aero, LIG Defense & Aerospace, Korea Aerospace",
+"vi": "Rise {0}/{1} · Hana Aero, LIG Defense & Aerospace, Korea Aerospace",
+"zh-hans": "崛起 {0}/{1} · Hana Aero、LIG Defence & Aerospace、Korea Aerospace",
+"zh-hant": "崛起 {0}/{1} · Hana Aero、LIG Defence & Aerospace、Korea Aerospace"
+},
+"상승 {0}/{1} · 한텍, 비에이치아이, 한화솔루션": {
+"ar": "الارتفاع {0}/{1} · هانتك، بي إتش آي، هانوا سوليوشن",
+"de": "Rise {0}/{1} · Hantech, BHI, Hanwha Solution",
+"en": "Rise {0}/{1} · Hantech, BHI, Hanwha Solution",
+"fr": "Augmentation {0}/{1} · Hantech, BHI, Hanwha Solution",
+"id": "Bangkit {0}/{1} · Hantech, BHI, Solusi Hanwha",
+"vi": "Rise {0}/{1} · Hantech, BHI, Hanwha Solution",
+"zh-hans": "崛起 {0}/{1} · Hantech、BHI、韩华解决方案",
+"zh-hant": "崛起 {0}/{1} · Hantech、BHI、韓華解決方案"
+},
+"속보 '코스닥 데뷔' 데스틴파워, 첫날 {0}% 급등[특징주]": {
+"ar": "الأخبار العاجلة \"KOSDAQ Debut\" Destin Power ترتفع بنسبة {0}% في اليوم الأول [الأسهم المميزة]",
+"de": "Eilmeldung „KOSDAQ-Debüt“ Destin Power steigt am ersten Tag um {0} % [Ausgewählte Aktie]",
+"en": "Breaking News 'KOSDAQ Debut' Destin Power surges {0}% on the first day [Featured stock]",
+"fr": "Dernières nouvelles 'KOSDAQ Debut' Destin Power augmente de {0}% le premier jour [Action en vedette]",
+"id": "Berita Terkini 'Debut KOSDAQ' Destin Power melonjak {0}% di hari pertama [Stok unggulan]",
+"vi": "Tin nóng 'KOSDAQ Debut' Sức mạnh Destin tăng {0}% trong ngày đầu tiên [Cổ phiếu nổi bật]",
+"zh-hans": "突发新闻“科斯达克首次亮相”Destin Power 首日飙升 {0}% [特色股票]",
+"zh-hant": "突發新聞“科斯達克首次亮相”Destin Power 首日飆升 {0}% [特色股票]"
+},
+"연준은 대형 은행 추가 자본 요건을 {0}년까지 {1}년 수준으로 유지하기로 함.": {
+"ar": "قرر بنك الاحتياطي الفيدرالي الإبقاء على متطلبات رأس المال الإضافية للبنوك الكبيرة عند مستوى {1} حتى العام {0}.",
+"de": "Die Federal Reserve hat beschlossen, die zusätzlichen Kapitalanforderungen für Großbanken bis zum Jahr {0} auf dem Niveau von {1} zu belassen.",
+"en": "The Federal Reserve decided to maintain the additional capital requirements for large banks at the level of {1} until year {0}.",
+"fr": "La Réserve fédérale a décidé de maintenir les exigences de fonds propres supplémentaires pour les grandes banques au niveau de {1} jusqu'à l'année {0}.",
+"id": "Federal Reserve memutuskan untuk mempertahankan persyaratan tambahan modal untuk bank-bank besar pada tingkat {1} hingga tahun {0}.",
+"vi": "Cục Dự trữ Liên bang quyết định duy trì yêu cầu về vốn bổ sung đối với các ngân hàng lớn ở mức {1} cho đến năm {0}.",
+"zh-hans": "美联储决定将大型银行的额外资本要求维持在 {1} 水平直至 {0} 年。",
+"zh-hant": "美聯儲決定將大型銀行的額外資本要求維持在 {1} 水平直至 {0} 年。"
+},
+"코스피 {0} (-{1}%) · 코스닥 {2} (-{3}%) · 삼성전자 -{4}% · SK하이닉스 -{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 애프터 ${10} (-{11}% · {12} 한국 시간 조회) · KORU 애프터 ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 '코스닥 데뷔' 데스틴파워, 첫날 {20}% 급등[특징주] · 이데일리": {
+"ar": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL بعد ${10} (-{11}% · {12} عرض بالتوقيت الكوري) · KORU بعد ${13} (-{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (+{17}%) · برنت ${18} (+{19}%) · الأخبار العاجلة \"الظهور الأول في KOSDAQ\" ارتفاع Destin Power بنسبة {20}% في اليوم الأول [الأسهم المميزة] · Edaily",
+"de": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL nach ${10} (-{11}% · {12} Koreanische Zeit anzeigen) · KORU nach ${13} (-{14}% · {15} Koreanische Zeitansicht) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Eilmeldung „KOSDAQ-Debüt“ Destin Power steigt am ersten Tag um {20}% [Empfohlene Aktie] · Edaily",
+"en": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL After ${10} (-{11}% · {12} View Korean time) · KORU After ${13} (-{14}% · {15} Korean time view) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking news ‘KOSDAQ debut’ Destin Power surges {20}% on the first day [Featured stock] · Edaily",
+"fr": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Après {10} $ (-{11}% · {12} Afficher l'heure coréenne) · KORU Après {13} $ (-{14}% · {15} Heure coréenne vue) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Dernières nouvelles « débuts du KOSDAQ » Destin Power augmente de {20}% le premier jour [Action en vedette] · Edaily",
+"id": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Setelah ${10} (-{11}% · {12} Lihat waktu Korea) · KORU Setelah ${13} (-{14}% · {15} Tampilan waktu Korea) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Berita terkini 'debut KOSDAQ' Destin Power melonjak {20}% pada hari pertama [Stok unggulan] · Edaily",
+"vi": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL Sau ${10} (-{11}% · {12} Xem giờ Hàn Quốc) · KORU Sau ${13} (-{14}% · {15} Xem theo giờ Hàn Quốc) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng 'KOSDAQ ra mắt' Destin Power tăng vọt {20}% trong ngày đầu tiên [Cổ phiếu nổi bật] · Edaily",
+"zh-hans": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · 三星电子 -{4}% · SK Hynix -{5}% · 美国常规交易收盘价 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL ${10} 之后 (-{11}% · {12} 查看韩国时间) · KORU ${13} 之后(-{14}% · {15}韩国时间观点) · WTI ${16} (+{17}%) · 布伦特原油 ${18} (+{19}%) · 突发新闻‘科斯达克上市’ Destin Power首日飙升 {20}% [特色股票] · Edaily",
+"zh-hant": "KOSPI {0} (-{1}%) · KOSDAQ {2} (-{3}%) · 三星電子 -{4}% · SK Hynix -{5}% · 美國常規交易收盤價 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL ${10} 之後 (-{11}% · {12} 檢視韓國時間) · KORU ${13} 之後(-{14}% · {15}韓國時間觀點) · WTI ${16} (+{17}%) · 布倫特原油 ${18} (+{19}%) · 突發新聞‘科斯達克上市’ Destin Power首日飆升 {20}% [特色股票] · Edaily"
+},
+"한텍": {
+"ar": "هانتك",
+"de": "Hantech",
+"en": "Hantech",
+"fr": "Hantech",
+"id": "Hantech",
+"vi": "Hantech",
+"zh-hans": "汉泰",
+"zh-hant": "漢泰"
 }
 }
