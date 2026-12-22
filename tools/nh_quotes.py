@@ -42,8 +42,23 @@ def request(path, payload, token=None):
         raise RuntimeError("NH quote request requires shared token")
     import nh_token
     headers = {"Content-Type": "application/json; charset=UTF-8", "Authorization": "Bearer " + token}
-    with urllib.request.urlopen(urllib.request.Request(nh_token.quote_base() + path, data=json.dumps(payload).encode(), headers=headers), timeout=20) as response:
-        return json.load(response)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(nh_token.quote_base() + path, data=json.dumps(payload).encode(), headers=headers), timeout=20) as response:
+            data = json.load(response)
+    except urllib.error.HTTPError as error:
+        if error.code == 401:
+            nh_token.reject(token)
+            raise nh_token.TokenError("NH shared token rejected") from None
+        if error.code != 400:
+            raise
+        try:
+            data = json.load(error)
+        except (ValueError, UnicodeError):
+            raise error
+    if nh_token.invalid(200, str(data.get("rsp_cd", "")) + str(data.get("error_code", ""))):
+        nh_token.reject(token)
+        raise nh_token.TokenError("NH shared token rejected")
+    return data
 
 
 def access_token(path, force=False):
@@ -102,19 +117,7 @@ def publish(data):
 
 
 def current_quote(sym, token):
-    try:
-        return request("/gbstock/quote/v1/current", {"Input_0": {"iem_cd": sym}}, token)
-    except urllib.error.HTTPError as error:
-        if error.code == 401:
-            import nh_token
-            nh_token.reject(token)
-            raise nh_token.TokenError("NH shared token rejected") from None
-        if error.code == 400:
-            try:
-                return json.load(error)
-            except (ValueError, UnicodeError):
-                pass
-        raise
+    return request("/gbstock/quote/v1/current", {"Input_0": {"iem_cd": sym}}, token)
 
 
 def main():
@@ -132,10 +135,6 @@ def main():
         for sym in ("KORU", "SOXL"):
             stage = "quote"
             response = current_quote(sym, token)
-            if response.get("rsp_cd") == "IGW40043" or response.get("error_code") == "IGW40043":
-                import nh_token
-                nh_token.reject(token)
-                raise nh_token.TokenError("NH shared token rejected")
             if response.get("rsp_cd") != "00000":
                 raise ValueError("NH quote rejected")
             rows.append({"sym": sym, **normalize(response["Output_0"], int(time.time() * 1000))})

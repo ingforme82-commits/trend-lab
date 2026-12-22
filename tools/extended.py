@@ -22,6 +22,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import us_session
+import nh_token
 
 STALE_S = 15 * 60
 
@@ -116,12 +117,7 @@ def nh_quote(sym: str, now: float, gap: float = 0.35) -> dict | None:
     with _nh_gap:                                  # 초당 호출 건수 제한(IGW42902) — 호출 사이 NH_GAP 초
         time.sleep(max(0.0, _nh_last + gap - time.time()))
         _nh_last = time.time()
-    try:
-        r = nh_quotes.request("/gbstock/quote/v1/current", {"Input_0": {"iem_cd": sym}}, tok)
-    except urllib.error.HTTPError as e:
-        if e.code != 400 or "IGW40043" not in e.read().decode("utf-8", "replace"):
-            raise
-        r = nh_quotes.request("/gbstock/quote/v1/current", {"Input_0": {"iem_cd": sym}}, _nh_token(force=True))   # 무효 토큰 → 새로 받고 한 번 더
+    r = nh_quotes.current_quote(sym, tok)
     o = r.get("Output_0") or {}
     if r.get("rsp_cd") != "00000":
         raise ValueError("NH quote rejected")
@@ -149,6 +145,9 @@ def quote(sym: str) -> dict | None:
     if now >= _nh_down_until and gap is not None:
         try:
             q = nh_quote(sym, now, gap)
+        except nh_token.TokenError:
+            # This round only; the next round may read a recovered token.
+            pass
         except urllib.error.HTTPError as e:
             if e.code != 429:
                 _nh_down_until = now + 600

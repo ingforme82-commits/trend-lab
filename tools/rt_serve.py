@@ -35,6 +35,7 @@ import fast_feed  # noqa: E402
 import ui_translate  # noqa: E402
 import daily_q  # noqa: E402
 import extended  # noqa: E402
+import nh_token  # noqa: E402
 import us_session  # noqa: E402
 import pick_stats  # noqa: E402
 import asia_rt  # noqa: E402
@@ -69,6 +70,9 @@ def us_quotes(codes_raw: str) -> dict:
         else:
             try:
                 q = extended.market_quote(code)
+            except nh_token.TokenError:
+                # Skip the current request; do not cache an auth failure.
+                continue
             except Exception:
                 q = None
             with _usq_lock:

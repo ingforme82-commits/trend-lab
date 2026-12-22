@@ -42,6 +42,100 @@ class TestSingleToken(unittest.TestCase):
         self.assertEqual(before, p.stat().st_mtime_ns)
         self.issue.assert_not_called()
 
+    def test_scheduled_and_recover_do_not_preissue(self):
+        for ttl in (7199, 30):
+            self.seed(ttl=ttl)
+            before = T.cache_path().stat().st_mtime_ns
+            self.assertEqual(T.issue(scheduled=True), "valid: skipped")
+            self.assertEqual(T.issue(), "valid: skipped")
+            self.assertEqual(before, T.cache_path().stat().st_mtime_ns)
+        self.issue.assert_not_called()
+
+    def test_bind_sdk_root_auth_client_and_raw_paginate(self):
+        from types import ModuleType
+        self.seed()
+        class Error(Exception):
+            def __init__(self, msg, **_): super().__init__(msg)
+        client, auth, sdk = ModuleType("client"), ModuleType("auth"), ModuleType("nhplug")
+        def forbidden(*a, **k):
+            self.fail("original SDK auth called")
+        client.get_token = auth.get_token = sdk.get_token = forbidden
+        client.clear_token = auth.clear_token = sdk.clear_token = forbidden
+        exec("def call(path, inp=None):\n"
+             "    token = get_token()\n"
+             "    if path == 'reject':\n"
+             "        clear_token()\n"
+             "        get_token(force=True)\n"
+             "    return token\n"
+             "def paginate(path, inp=None):\n"
+             "    yield call(path, inp)\n", client.__dict__)
+        sdk.auth, sdk.client, sdk.NhplugError = auth, client, Error
+        sdk.call, sdk.paginate = client.call, client.paginate
+        preimported_page = sdk.paginate
+        before = T.cache_path().stat().st_mtime_ns
+        with patch.dict(sys.modules, {"nhplug": sdk}):
+            T.bind_sdk()
+            T.bind_sdk()
+            for getter in (auth.get_token, client.get_token, sdk.get_token):
+                self.assertEqual(getter(), "synthetic-1")
+                with self.assertRaises(Error):
+                    getter(force=True)
+            self.assertEqual(list(preimported_page("inquiry")), ["synthetic-1"])
+            with self.assertRaises(Error):
+                list(sdk.paginate("reject"))
+            with self.assertRaises(Error):
+                sdk.call("inquiry")
+            self.assertEqual(before, T.cache_path().stat().st_mtime_ns)
+        self.issue.assert_not_called()
+
+    def test_quote_invalid_http_200_or_400_or_401(self):
+        import io
+        import urllib.error
+        import nh_quotes
+        for status in (200, 400, 401):
+            self.seed(token=f"synthetic-{status}")
+            token = T.get_token()
+            body = b'{"rsp_cd":"IGW40043"}'
+            before = T.cache_path().stat().st_mtime_ns
+            with patch("nh_quotes.urllib.request.urlopen") as urlopen:
+                if status == 200:
+                    urlopen.return_value.__enter__.return_value = io.BytesIO(body)
+                else:
+                    urlopen.side_effect = urllib.error.HTTPError("https://example.invalid", status, "", {}, io.BytesIO(body))
+                with self.assertRaises(T.TokenError):
+                    nh_quotes.current_quote("SOXL", token)
+                urlopen.assert_called_once()
+            with self.assertRaises(T.TokenError):
+                T.get_token()
+            self.assertEqual(before, T.cache_path().stat().st_mtime_ns)
+        self.issue.assert_not_called()
+
+    def test_extended_next_round_survives_token_error(self):
+        import extended
+        now = time.time()
+        good = {"src": "NH", "live": True, "stale": False, "at": now*1000}
+        with patch.object(extended, "nh_gap", return_value=0), \
+             patch.object(extended, "_nh_down_until", 0), \
+             patch.object(extended, "nh_quote", side_effect=[T.TokenError("unavailable"), good]) as quote, \
+             patch.object(extended, "yahoo_quote", return_value=None), \
+             patch.object(extended.us_session, "market_session", return_value="POST"):
+            self.assertIsNone(extended.quote("SOXL"))
+            self.assertEqual(extended.quote("SOXL"), good)
+            self.assertEqual(quote.call_count, 2)
+        self.issue.assert_not_called()
+
+    def test_chan_current_skips_only_failed_round(self):
+        import chan
+        from datetime import datetime
+        now = datetime(2026, 12, 23, 10, 0, tzinfo=chan.KST)
+        response = {"rsp_cd": "00000", "Output_0": {
+            "trdprc": 100, "normal_trdprc": 99, "trade_date": "20261223"}}
+        quotes = SimpleNamespace(current_quote=lambda *a: response)
+        with patch.object(chan, "_nh_jp_client", side_effect=[T.TokenError("unavailable"), (quotes, None, "synthetic")]):
+            self.assertIsNone(chan._nh_jp_bar("6981.T", now, []))
+            self.assertEqual(chan._nh_jp_bar("6981.T", now, [])[-1], 100)
+        self.issue.assert_not_called()
+
     def test_force_never_issues(self):
         self.seed()
         with self.assertRaises(T.TokenError):
@@ -73,7 +167,7 @@ class TestSingleToken(unittest.TestCase):
         self.issue.assert_called_once()
 
     def test_expiration_and_single_rotation(self):
-        self.seed(ttl=1)
+        self.seed(ttl=-1)
         self.issue.side_effect = None
         self.issue.return_value = ("new", time.time()+86400)
         self.assertEqual(T.issue(), "issued")

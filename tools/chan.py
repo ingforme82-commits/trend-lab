@@ -28,6 +28,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nh_token  # noqa: E402
 import keystore  # noqa: E402
 import us_session  # noqa: E402  12/1 dev-20261201-1300 미국 세션·거래일 공통
 
@@ -596,9 +597,6 @@ def _nh_jp_daily(code: str, now: datetime) -> list[list]:
         "market_cls": "1",
     }}
     response = nh_quotes.request("/gbstock/quote/v1/period", payload, token)
-    if response.get("rsp_cd") == "IGW40043":
-        token = nh_quotes.access_token(keyfile, force=True)
-        response = nh_quotes.request("/gbstock/quote/v1/period", payload, token)
     if response.get("rsp_cd") != "00000":
         raise ValueError("NH Japan daily rejected")
     raw = response.get("Output_1")
@@ -631,9 +629,6 @@ def _nh_jp_bar(code: str, now: datetime, fallback: list[list]) -> list | None:
         # 12/1 CTO: 'JPN6981' 은 IGW40019(종목코드 확인)로 거절 → 현재가도 일봉처럼 숫자 티커(6981). 마스터 GIC 'JPN6981' 은 웹소켓용
         symbol = code.removesuffix(".T")
         response = nh_quotes.current_quote(symbol, token)
-        if response.get("rsp_cd") == "IGW40043":
-            token = nh_quotes.access_token(keyfile, force=True)
-            response = nh_quotes.current_quote(symbol, token)
         if response.get("rsp_cd") != "00000":
             ERRS.append(f"{code} NH 현재가 응답 {response.get('rsp_cd', '없음')}")
             return None
@@ -672,6 +667,9 @@ def _nh_jp_bar(code: str, now: datetime, fallback: list[list]) -> list | None:
         hi = field("high", "high_prc", "high_price", "hgpr") or (old[2] if old else max(op, px))
         lo = field("low", "low_prc", "low_price", "lwpr") or (old[3] if old else min(op, px))
         return [now.astimezone(ZoneInfo("Asia/Tokyo")).strftime("%m/%d"), op, max(hi, px), min(lo, px), px]
+    except nh_token.TokenError:
+        ERRS.append(f"{code} NH 토큰 복구 대기")
+        return None
     except Exception as error:  # noqa: BLE001
         ERRS.append(f"{code} NH 일본 현재가 {type(error).__name__}")
         return None
@@ -1391,6 +1389,8 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
                 rows = _nh_jp_daily(code, now)
             else:
                 rows = _yahoo(code, "6mo", "1d", odd, shift_h=FUT_SHIFT_H) if fut else _yahoo(code, "6mo", "1d", odd)
+        except nh_token.TokenError:
+            ERRS.append(f"{code} NH 토큰 복구 대기")
         except Exception as x:  # noqa: BLE001
             ERRS.append(f"{code} 일봉 {type(x).__name__}")
         fetched = bool(rows)

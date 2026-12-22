@@ -84,11 +84,11 @@ def _read(path: Path) -> dict:
         raise TokenError("NH token state unreadable") from None
 
 
-def _cached(path: Path) -> tuple[str, float] | None:
+def _cached(path: Path, min_ttl: float = MIN_TTL) -> tuple[str, float] | None:
     data = _read(path)
     try:
         token, exp = data["token"], float(data["exp"])
-        if isinstance(token, str) and token and math.isfinite(exp) and exp > time.time() + MIN_TTL:
+        if isinstance(token, str) and token and math.isfinite(exp) and exp > time.time() + min_ttl:
             return token, exp
     except (KeyError, TypeError, ValueError):
         pass
@@ -185,8 +185,9 @@ def invalid(status: int, body: str) -> bool:
     return status == 401 or "IGW40043" in body or ("token" in body.lower() and "유효하지" in body)
 
 
-def sdk_call(path: str, input_0: dict | None = None, *, base_url: str | None = None, **kwargs):
-    """Keep SDK HTTP behavior, throttling and metadata. Never replay on auth failure."""
+def bind_sdk():
+    """Bind all SDK auth aliases without reading a token or issuing one."""
+    import nhplug
     from nhplug import NhplugError, auth, client
 
     def sdk_token(force=False):
@@ -196,23 +197,36 @@ def sdk_call(path: str, input_0: dict | None = None, *, base_url: str | None = N
             raise NhplugError(str(exc), category="auth", code="NH_SHARED_TOKEN") from None
 
     with SDK_LOCK:
-        # Fail closed on an incompatible installed SDK rather than silently
-        # letting an upgrade re-enable its independent auth implementation.
+        # SDK imports by value. Verify transport uses the module globals.
         if isinstance(client, ModuleType):
             code = getattr(client.call, "__code__", None)
             if (code is None or not {"get_token", "clear_token"}.issubset(code.co_names)
                     or getattr(client.call, "__globals__", None) is not client.__dict__):
                 raise NhplugError("NH SDK auth bridge incompatible; review upgrade", category="config")
-        # SDK imports these functions by value; set both bindings before call.
-        auth.get_token = client.get_token = sdk_token
-        auth.clear_token = client.clear_token = clear_token
+            pager = getattr(client, "paginate", None)
+            if (pager is None or "call" not in getattr(getattr(pager, "__code__", None), "co_names", ())
+                    or getattr(pager, "__globals__", None) is not client.__dict__):
+                raise NhplugError("NH SDK paginate bridge incompatible; review upgrade", category="config")
+        auth.get_token = client.get_token = nhplug.get_token = sdk_token
+        auth.clear_token = client.clear_token = nhplug.clear_token = clear_token
+        nhplug.call = client.call
+        if hasattr(client, "paginate"):
+            nhplug.paginate = client.paginate
+        return client
+
+
+def sdk_call(path: str, input_0: dict | None = None, *, base_url: str | None = None, **kwargs):
+    """Keep SDK HTTP behavior, throttling and metadata. Never replay on auth failure."""
+    from nhplug import NhplugError
+    with SDK_LOCK:
+        client = bind_sdk()
         saved = os.environ.get("NHPLUG_BASE_URL")
         if base_url is not None:
             if base_url != quote_base():
                 raise NhplugError("NH quote/auth brand mismatch", category="config")
             os.environ["NHPLUG_BASE_URL"] = base_url
         try:
-            sdk_token()  # fail closed before SDK transport, including on Windows
+            client.get_token()  # fail closed before SDK transport, including on Windows
             result = client.call(path, input_0, **kwargs)
             data = result[0] if isinstance(result, tuple) else result
             if isinstance(data, dict) and invalid(200, str(data.get("rsp_cd", "")) + str(data.get("error_code", ""))):
@@ -278,11 +292,11 @@ def issue(*, scheduled: bool = False) -> str:
     with _locked():
         path, state_path = cache_path(), _state_path()
         state = _read(state_path)
-        cached = _cached(path)
+        # Both cron modes share the same policy: never replace a live generation.
+        cached = _cached(path, min_ttl=0)
         now = time.time()
         if cached and state.get("invalid") != _digest(cached[0]):
-            if not scheduled or cached[1] - now > 7200:
-                return "valid: skipped"
+            return "valid: skipped"
         # Persist before contacting NH; crash/timeouts must not permit repeated issuance.
         last = float(state.get("last_attempt", 0))
         # Honor the previous operator's issuance log during migration/cutover.
@@ -330,7 +344,7 @@ def migrate(*, include_own: bool = False) -> str:
         if include_own:
             own = Path.home() / ".cache" / "trl-nh-quotes-token.json"
             data = _read(own)
-            if data and isinstance(data.get("token"), str) and float(data.get("expires", 0)) > time.time() + MIN_TTL:
+            if data and isinstance(data.get("token"), str) and float(data.get("expires", 0)) > time.time() + min_ttl:
                 found.append((own.stat().st_mtime, (data["token"], float(data["expires"]))))
         seen = set()
         for _, (token, exp) in sorted(found, reverse=True):
