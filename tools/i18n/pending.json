@@ -20,13 +20,8 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"WSJ · ✔ 복수 출처": {
-"de": "WSJ · ✔ Mehrere Quellen",
-"en": "WSJ · ✔ Multiple sources",
-"fr": "WSJ · ✔ Sources multiples",
-"vi": "WSJ · ✔ Nhiều nguồn",
-"zh-hans": "《华尔街日报》·✔ 多个来源",
-"zh-hant": "《華爾街日報》·✔ 多個來源"
+"관심 종목 NXT 거래대금 {0}조": {
+"ja": "関心種目NXT取引代金{0}組"
 },
 "나쁜양파는 코스피{0} 선물이 {1}월 이후 하락 추세선 돌파를 시도 중이나 연말 얇은 장의 불트랩 가능성도 있다고 봄.": {
 "ja": "悪玉玉ねぎはコスピ{0}プレゼントが{1}月以降下落トレンド線突破を試みている中や年末薄い章のブルトラップの可能性もあると春。"
@@ -46,5 +41,18 @@
 },
 "앤트로픽의 양자 내성 암호 연구 발표 뒤 비트코인이 장중 {0}달러까지 올랐다는 보도.": {
 "ja": "アントロピックの量子耐性暗号研究発表後、ビットコインが長中{0}ドルまで上がったという報道。"
+},
+"전력 단가도 주요 경쟁력으로 꼽힌다. 내몽골의 평균 전력요금은 각종 비용을 포함해 {0}kWh당 약 {1}달러로, 주요 도시의 절반 수준이다.": {
+"ja": "電力単価も主要競争力に挙げられる。内モンゴルの平均電力料金は各種費用を含めて{0}kWhあたり約{1}ドルで、主要都市の半分の水準である。"
+},
+"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} -{13}% · 속보 이란 국영 매체에 따르면, 압돌나세르 헤마티 이란 중앙은행 총재가 러시아와의 통화 및 금융 협력을 강화하고 확대하기 위한 대표단을 이 · 김치터미널": {
+"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (+{7}% · {8} الاستعلام الزمني الكوري) · {9} ارجع إلى مؤشر الوقت S&P{10} +{11}% · Nasdaq{12} -{13}% · الأخبار العاجلة عن وسائل الإعلام الحكومية الإيرانية وفقًا للتقرير، ترأس عبد الناصر همتي، محافظ البنك المركزي الإيراني، وفدًا إلى محطة كيمتشي لتعزيز وتوسيع التعاون النقدي والمالي مع روسيا.",
+"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} +{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten in iranischen Staatsmedien Dem Bericht zufolge führte Abdolnasser Hemati, Gouverneur der iranischen Zentralbank, eine Delegation zum Kimchi-Terminal, um die monetäre und finanzielle Zusammenarbeit mit Russland zu stärken und auszubauen.",
+"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time view) · KORU free market ${6} (+{7}% · {8} Korean time view) · {9} Refer to time index S&P{10} +{11}% · Nasdaq{12} -{13}% · Breaking news on Iranian state media According to the report, Abdolnasser Hemati, Governor of the Central Bank of Iran, led a delegation to the Kimchi Terminal to strengthen and expand monetary and financial cooperation with Russia.",
+"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (+{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} +{11}% · Nasdaq{12} -{13}% · Dernières nouvelles sur les médias d'État iraniens Selon le rapport, Abdolnasser Hemati, gouverneur de la Banque centrale d'Iran, a dirigé une délégation au terminal de Kimchi pour renforcer et élargir la coopération monétaire et financière avec la Russie.",
+"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} +{11}% · Nasdaq{12} -{13}% · Berita terkini di media pemerintah Iran Menurut Laporan, Abdolnasser Hemati, Gubernur Bank Sentral Iran, memimpin delegasi ke Terminal Kimchi untuk memperkuat dan memperluas kerja sama moneter dan keuangan dengan Rusia.",
+"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} +{11}% · Nasdaq{12} -{13}% · Tin tức nóng hổi trên truyền thông nhà nước Iran Theo báo cáo, Abdolnasser Hemati, Thống đốc Ngân hàng Trung ương Iran, dẫn đầu phái đoàn đến Nhà ga Kimchi để tăng cường và mở rộng hợp tác tài chính tiền tệ với Nga.",
+"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间视图) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间视图) · {9} 参考时间指数 S&P{10} +{11}% · 纳斯达克{12} -{13}% · 伊朗突发新闻官方媒体报道称，伊朗中央银行行长阿卜杜勒纳赛尔·赫马蒂率代表团前往泡菜码头，以加强和扩大与俄罗斯的货币金融合作。",
+"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間檢視) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間檢視) · {9} 參考時間指數 S&P{10} +{11}% · 納斯達克{12} -{13}% · 伊朗突發新聞官方媒體報道稱，伊朗中央銀行行長阿卜杜勒納賽爾·赫馬蒂率代表團前往泡菜碼頭，以加強和擴大與俄羅斯的貨幣金融合作。"
 }
 }

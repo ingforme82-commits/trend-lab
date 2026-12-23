@@ -35048,6 +35048,30 @@ window.TRL_UI = {
 "vi": "Chiến lược đầu tư Hanwha · Hana Macro · Cảng Kimchi",
 "id": "Strategi Investasi Hanwha · Hana Makro · Terminal Kimchi",
 "ar": "استراتيجية هانوا للاستثمار · هانا ماكرو · محطة كيمتشي"
+},
+"{0} · 생생비즈플러스 · 여의도스토리 경유": {
+"_mt": 1,
+"en": "{0} · Via Saengsaeng Biz Plus · Yeouido Story",
+"ja": "{0} · ビビビスプラス · 汝矣島ストーリー経由",
+"zh-hans": "{0} · 通过 Saengsaeng Biz Plus · 汝矣岛故事",
+"zh-hant": "{0} · 透過 Saengsaeng Biz Plus · 汝矣島故事",
+"fr": "{0} · Via Saengsaeng Biz Plus · Histoire de Yeouido",
+"de": "{0} · Via Saengsaeng Biz Plus · Yeouido Story",
+"vi": "{0} · Via Saengsaeng Biz Plus · Câu chuyện Yeouido",
+"id": "{0} · Via Saengsaeng Biz Plus · Kisah Yeouido",
+"ar": "{0} · عبر Saengsaeng Biz Plus · قصة Yeouido"
+},
+"속보 이란 국영 매체에 따르면, 압돌나세르 헤마티 이란 중앙은행 총재가 러시아와의 통화 및 금융 협력을 강화하고 확대하기 위한 대표단을 이": {
+"_mt": 1,
+"en": "Breaking News According to Iranian state media, Iran's Central Bank Governor Abdolnasser Hemati is leading a delegation to strengthen and expand monetary and financial cooperation with Russia.",
+"ja": "速報イラン国営メディアによると、アブドルナセル・ヘマティイラン中央銀行ガバナーがロシアとの通貨と金融協力を強化し拡大するための代表団",
+"zh-hans": "突发新闻 据伊朗官方媒体报道，伊朗央行行长阿卜杜勒纳赛尔·赫马蒂（Abdolnasser Hemati）率领代表团加强和扩大与俄罗斯的货币和金融合作。",
+"zh-hant": "突發新聞 據伊朗官方媒體報道，伊朗央行行長阿卜杜勒納賽爾·赫馬蒂（Abdolnasser Hemati）率領代表團加強和擴大與俄羅斯的貨幣和金融合作。",
+"fr": "Dernières nouvelles Selon les médias officiels iraniens, le gouverneur de la Banque centrale iranienne, Abdolnasser Hemati, dirige une délégation chargée de renforcer et d'élargir la coopération monétaire et financière avec la Russie.",
+"de": "Aktuelle Nachrichten Laut iranischen Staatsmedien leitet der Gouverneur der iranischen Zentralbank, Abdolnasser Hemati, eine Delegation zur Stärkung und Ausweitung der monetären und finanziellen Zusammenarbeit mit Russland.",
+"vi": "Tin nóng Theo truyền thông nhà nước Iran, Thống đốc Ngân hàng Trung ương Iran Abdolnasser Hemati đang dẫn đầu một phái đoàn nhằm tăng cường và mở rộng hợp tác tiền tệ và tài chính với Nga.",
+"id": "Breaking News Menurut media pemerintah Iran, Gubernur Bank Sentral Iran Abdolnasser Hemati memimpin delegasi untuk memperkuat dan memperluas kerja sama moneter dan keuangan dengan Rusia.",
+"ar": "أخبار عاجلة وفقاً لوسائل الإعلام الرسمية الإيرانية، يترأس محافظ البنك المركزي الإيراني عبد الناصر همتي وفداً لتعزيز وتوسيع التعاون النقدي والمالي مع روسيا."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
