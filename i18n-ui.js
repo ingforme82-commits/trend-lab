@@ -35324,6 +35324,114 @@ window.TRL_UI = {
 "vi": "Bộ Thương mại Hoa Kỳ BEA · 🏛 Chính thức",
 "id": "BEA Departemen Perdagangan AS · 🏛 Resmi",
 "ar": "وزارة التجارة الأمريكية BEA · 🏛 رسمي"
+},
+"뉴시스 · ✔ 복수 출처": {
+"_mt": 1,
+"en": "Newsis · ✔ Multiple sources",
+"ja": "ニューシス・✔復讐ソース",
+"zh-hans": "Newsis · ✔ 多个来源",
+"zh-hant": "Newsis · ✔ 多個來源",
+"fr": "Newssis · ✔ Sources multiples",
+"de": "Newsis · ✔ Mehrere Quellen",
+"vi": "Newsis · ✔ Nhiều nguồn",
+"id": "Newsis · ✔ Berbagai sumber",
+"ar": "الأخبار · ✔ مصادر متعددة"
+},
+"속보 미국의 경직된 인플레이션으로 인해 연준은 {0}년 금리 인상을 궤도에 올려 놓았습니다": {
+"_mt": 1,
+"en": "Breaking News Stiff inflation in the United States has led the Federal Reserve to set an interest rate hike in {0} years",
+"ja": "速報米国の硬直なインフレのために、ヨンジュンは{0}年の金利引き上げを軌道に乗せました",
+"zh-hans": "突发新闻 美国通胀严重导致美联储设定在{0}年内加息",
+"zh-hant": "突發新聞 美國通脹嚴重導致美聯儲設定在{0}年內加息",
+"fr": "Dernières nouvelles La forte inflation aux États-Unis a conduit la Réserve fédérale à fixer une hausse des taux d’intérêt dans {0} ans",
+"de": "Aktuelle Nachrichten Die starke Inflation in den Vereinigten Staaten hat die Federal Reserve dazu veranlasst, eine Zinserhöhung in {0} Jahren festzulegen",
+"vi": "Tin nóng Lạm phát gia tăng ở Hoa Kỳ đã khiến Cục Dự trữ Liên bang ấn định tăng lãi suất trong {0} năm",
+"id": "Berita Terkini Inflasi yang kaku di Amerika Serikat telah menyebabkan Federal Reserve menetapkan kenaikan suku bunga dalam {0} tahun",
+"ar": "الأخبار العاجلة أدى التضخم الشديد في الولايات المتحدة إلى قيام بنك الاحتياطي الفيدرالي برفع سعر الفائدة خلال {0} سنة"
+},
+"넷이즈 ADR": {
+"_mt": 1,
+"en": "NetEase ADR",
+"ja": "ネットサイズADR",
+"zh-hans": "网易ADR",
+"zh-hant": "網易ADR",
+"fr": "NetEase ADR",
+"de": "NetEase ADR",
+"vi": "NetEase ADR",
+"id": "NetEase ADR",
+"ar": "نيتياس ADR"
+},
+"미국 방산": {
+"_mt": 1,
+"en": "american defense industry",
+"ja": "アメリカの放散",
+"zh-hans": "美国国防工业",
+"zh-hant": "美國國防工業",
+"fr": "industrie de défense américaine",
+"de": "amerikanische Verteidigungsindustrie",
+"vi": "công nghiệp quốc phòng mỹ",
+"id": "industri pertahanan Amerika",
+"ar": "صناعة الدفاع الأمريكية"
+},
+"상승 {0}/{1} · 뉴코, 아르셀로미탈 ADR, 스틸 다이내믹스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Newco, ArcelorMittal ADR, Steel Dynamics",
+"ja": "上昇{0}/{1}・ニューコ、アルセロミタールADR、スチールダイナミクス",
+"zh-hans": "崛起 {0}/{1} · Newco、安赛乐米塔尔 ADR、Steel Dynamics",
+"zh-hant": "崛起 {0}/{1} · Newco、安賽樂米塔爾 ADR、Steel Dynamics",
+"fr": "Hausse {0}/{1} · Newco, ArcelorMittal ADR, Steel Dynamics",
+"de": "Aufstieg {0}/{1} · Newco, ArcelorMittal ADR, Steel Dynamics",
+"vi": "Rise {0}/{1} · Newco, ArcelorMittal ADR, Steel Dynamics",
+"id": "Bangkit {0}/{1} · Newco, ArcelorMittal ADR, Dinamika Baja",
+"ar": "الارتفاع {0}/{1} · نيوكو، أرسيلورميتال ADR، ستيل دايناميكس"
+},
+"상승 {0}/{1} · 델타 에어라인스, 유나이티드 에어라인스 홀딩스, 라이언에어 홀딩스 ADR": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Delta Airlines, United Airlines Holdings, Ryanair Holdings ADR",
+"ja": "上昇{0}/{1}・デルタエアラインズ、ユナイテッドエアラインズホールディングス、ライアンエアホールディングス ADR",
+"zh-hans": "上涨 {0}/{1} · 达美航空、联合航空控股、瑞安航空控股 ADR",
+"zh-hant": "上漲 {0}/{1} · 達美航空、聯合航空控股、瑞安航空控股 ADR",
+"fr": "Hausse {0}/{1} · Delta Airlines, United Airlines Holdings, Ryanair Holdings ADR",
+"de": "Anstieg {0}/{1} · Delta Airlines, United Airlines Holdings, Ryanair Holdings ADR",
+"vi": "Tăng {0}/{1} · Delta Airlines, United Airlines Holdings, Ryanair Holdings ADR",
+"id": "Naik {0}/{1} · Delta Airlines, United Airlines Holdings, Ryanair Holdings ADR",
+"ar": "الارتفاع {0}/{1} · دلتا إيرلاينز، يونايتد إيرلاينز هولدنجز، رايان إير هولدنجز ADR"
+},
+"상승 {0}/{1} · 슈퍼 마이크로 컴퓨터, 휴렛패커드 엔터프라이즈, 씨게이트": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Super Micro Computer, Hewlett-Packard Enterprise, Seagate",
+"ja": "上昇{0}/{1}・スーパーマイコン、ヒューレットパッカードエンタープライズ、シーゲート",
+"zh-hans": "崛起{0}/{1}·超微电脑、惠普企业、希捷",
+"zh-hant": "崛起{0}/{1}·超微電腦、惠普企業、希捷",
+"fr": "Montée {0}/{1} · Super micro-ordinateur, Hewlett-Packard Enterprise, Seagate",
+"de": "Rise {0}/{1} · Super Micro Computer, Hewlett-Packard Enterprise, Seagate",
+"vi": "Rise {0}/{1} · Máy tính siêu nhỏ, Hewlett-Packard Enterprise, Seagate",
+"id": "Bangkit {0}/{1} · Komputer Super Mikro, Hewlett-Packard Enterprise, Seagate",
+"ar": "الارتفاع {0}/{1} · سوبر مايكرو كمبيوتر، هيوليت باكارد إنتربرايز، سيجيت"
+},
+"상승 {0}/{1} · 스페이스X, AST 스페이스모바일, 에코스타": {
+"_mt": 1,
+"en": "Rise {0}/{1} · SpaceX, AST SpaceMobile, Ecostar",
+"ja": "上昇{0}/{1}・スペースX、ASTスペースモバイル、エコスター",
+"zh-hans": "崛起 {0}/{1} · SpaceX、AST SpaceMobile、Ecostar",
+"zh-hant": "崛起 {0}/{1} · SpaceX、AST SpaceMobile、Ecostar",
+"fr": "Montée {0}/{1} · SpaceX, AST SpaceMobile, Ecostar",
+"de": "Rise {0}/{1} · SpaceX, AST SpaceMobile, Ecostar",
+"vi": "Tăng {0}/{1} · SpaceX, AST SpaceMobile, Ecostar",
+"id": "Bangkit {0}/{1} · SpaceX, AST SpaceMobile, Ecostar",
+"ar": "الارتفاع {0}/{1} · SpaceX، AST SpaceMobile، Ecostar"
+},
+"휴렛패커드 엔터프라이즈": {
+"_mt": 1,
+"en": "Hewlett Packard Enterprise",
+"ja": "ヒューレットパッカードエンタープライズ",
+"zh-hans": "惠普企业",
+"zh-hant": "惠普企業",
+"fr": "Hewlett Packard Entreprise",
+"de": "Hewlett Packard Enterprise",
+"vi": "Doanh nghiệp Hewlett Packard",
+"id": "Perusahaan Hewlett Packard",
+"ar": "شركة هيوليت باكارد"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

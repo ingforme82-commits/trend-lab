@@ -14,14 +14,21 @@
 "PLUS 삼성전자선물 인버스{0}X 일봉·지지와 저항·{1}일선": {
 "ja": "PLUSサムスン電子プレゼントインバース{0}X一峰・支持と抵抗・{1}一線"
 },
+"S&P{0} +{1}% · 나스닥{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 미국의 경직된 인플레이션으로 인해 연준은 {10}년 금리 인상을 궤도에 올려 놓았습니다 · 로이터": {
+"ar": "S&P{0} +{1}% · ناسداك{2} +{3}% · SOXL ${4} (-{5}%) · كورو ${6} (-{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة التضخم الشديد في الولايات المتحدة يضع الاحتياطي الفيدرالي على المسار الصحيح لرفع أسعار الفائدة في {10} · رويترز",
+"de": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten Die starke Inflation in den Vereinigten Staaten bringt die Federal Reserve auf den Weg, die Zinssätze in {10} · Reuters",
+"en": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News Stiff inflation in the United States puts the Federal Reserve on track to raise interest rates in {10} · Reuters",
+"fr": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles La forte inflation aux États-Unis met la Réserve fédérale sur la bonne voie pour augmenter les taux d'intérêt en {10} · Reuters",
+"id": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Inflasi yang kaku di Amerika Serikat membuat Federal Reserve berada di jalur yang tepat untuk menaikkan suku bunga di {10} · Reuters",
+"vi": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng Lạm phát gay gắt ở Hoa Kỳ khiến Cục Dự trữ Liên bang đi đúng hướng để tăng lãi suất trong {10} · Reuters",
+"zh-hans": "S&P{0} +{1}% · 纳斯达克指数{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 美国通胀加剧，美联储有望加息 {10} · 路透社",
+"zh-hant": "S&P{0} +{1}% · 納斯達克指數{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 美國通脹加劇，美聯儲有望加息 {10} · 路透社"
+},
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"
 },
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
-},
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
 },
 "러시아 노바크 부총리는 {0}년 원유 생산 전망 {1}억 {2}만 톤을 유지한다고 밝힘": {
 "ja": "ロシアのノバク副首相は{0}年の原油生産見通し{1}億{2}万トンを維持すると明らかにした"
@@ -32,20 +39,20 @@
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"속보 연준이 선호하는 인플레이션 지수는 {0}월에 예상보다 높은 {1}%로 연준에 대한 압박을 가중시켰습니다": {
-"ja": "速報連盟が好むインフレ指数は、{0}月に予想より高い{1}%で連邦への圧力を加重しました"
-},
 "스페이스X가 내년 엔비디아 칩을 약 {0}억 달러어치 살 예정이라는 내용이 공유됨": {
 "ja": "スペースXが来年NVIDIAチップを約{0}億ドル買う予定だという内容が共有される"
 },
-"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} -{13}% · 속보 연준이 선호하는 인플레이션 지수는 {14}월에 예상보다 높은 {15}%로 연준에 대한 압박을 가중시켰습니다 · CNBC": {
-"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (+{7}% · {8} الاستعلام الزمني الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} +{11}% · Nasdaq{12} -{13}% · الأخبار العاجلة ارتفع مؤشر التضخم المفضل لدى بنك الاحتياطي الفيدرالي بنسبة {14}% أعلى من المتوقع في الشهر {15}، مما زاد الضغط على بنك الاحتياطي الفيدرالي · سي إن بي سي",
-"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} +{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten werden von der Fed bevorzugt Der Inflationsindex stieg im Monat {15} um {14} % stärker als erwartet, was den Druck auf die Fed · CNBC erhöhte",
-"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time query) · KORU free market ${6} (+{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} +{11}% · Nasdaq{12} -{13}% · Breaking news Fed's preferred Inflation index rose {14}% higher than expected in month {15}, increasing pressure on Fed · CNBC",
-"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (+{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} +{11}% · Nasdaq{12} -{13}% · Dernières nouvelles L'indice d'inflation préféré de la Fed a augmenté de {14}% plus élevé que prévu au cours du mois {15}, augmentant la pression sur la Fed · CNBC",
-"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} +{11}% · Nasdaq{12} -{13}% · Berita terkini Inflasi pilihan Fed indeks naik {14}% lebih tinggi dari perkiraan di bulan {15}, meningkatkan tekanan pada Fed · CNBC",
-"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} +{11}% · Nasdaq{12} -{13}% · Tin nóng Chỉ số lạm phát ưa thích của Fed tăng {14}% cao hơn dự kiến trong tháng {15}, gia tăng áp lực lên Fed · CNBC",
-"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} +{11}% · 纳斯达克{12} -{13}% · 突发新闻美联储首选通胀指数{15}月上涨{14}%，高于预期，美联储压力加大 · CNBC",
-"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} +{11}% · 納斯達克{12} -{13}% · 突發新聞美聯儲首選通脹指數{15}月上漲{14}%，高於預期，美聯儲壓力加大 · CNBC"
+"전력 단가도 주요 경쟁력으로 꼽힌다. 내몽골의 평균 전력요금은 각종 비용을 포함해 {0}kWh당 약 {1}달러로, 주요 도시의 절반 수준이다.": {
+"ja": "電力単価も主要競争力に挙げられる。内モンゴルの平均電力料金は各種費用を含めて{0}kWhあたり約{1}ドルで、主要都市の半分の水準である。"
+},
+"📐 장중 {0}일선 상향 관측 — SOXS 반도체 인버스 {1}배 ${2}가 {3}일선 ${4} 위로 (어제 ${5}는 {6}일선 아래) · 채널 상단선 ${7}까지 -{8}%": {
+"ar": "📐 المراقبة اللحظية للخط {0} لأعلى — معكوس أشباه الموصلات SOXS {1} مرات ${2} فوق الخط {3} ${4} (كان ${5} بالأمس أقل من الخط {6}) · -{8}% إلى الخط العلوي للقناة ${7}",
+"de": "📐 Intraday-Aufwärtsbeobachtung der Linie {0} – SOXS-Halbleiter invers {1} mal ${2} über der Linie {3} ${4} (gestern lag ${5} unter der Linie {6}) · -{8}% zur oberen Linie des Kanals ${7}",
+"en": "📐 Intraday {0} line upward observation — SOXS semiconductor inverse {1} times ${2} above the {3} line ${4} (yesterday ${5} was below the {6} line) · -{8}% to the channel upper line ${7}",
+"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — Semi-conducteur SOXS inverse {1} fois ${2} au-dessus de la ligne {3} ${4} (hier, ${5} était en dessous de la ligne {6}) · -{8}% par rapport à la ligne supérieure du canal ${7}",
+"id": "📐 Pengamatan garis ke atas intraday {0} — invers semikonduktor SOXS {1} kali ${2} di atas garis {3} ${4} (kemarin ${5} berada di bawah garis {6}) · -{8}% ke garis atas saluran ${7}",
+"vi": "📐 Quan sát hướng lên trên của đường {0} trong ngày — nghịch đảo chất bán dẫn SOXS {1} nhân ${2} phía trên đường {3} ${4} (ngày hôm qua ${5} nằm dưới đường {6}) · -{8}% đối với đường trên của kênh ${7}",
+"zh-hans": "📐 日内 {0} 线向上观察 — SOXS 半导体反转 {1} 乘以 ${2} 高于 {3} 线 ${4}（昨天 ${5} 低于 {6} 线） · -{8}% 至通道上部线 ${7}",
+"zh-hant": "📐 日內 {0} 線向上觀察 — SOXS 半導體反轉 {1} 乘以 ${2} 高於 {3} 線 ${4}（昨天 ${5} 低於 {6} 線） · -{8}% 至通道上部線 ${7}"
 }
 }
