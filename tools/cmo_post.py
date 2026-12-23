@@ -5,7 +5,7 @@ PC를 켜면 scripts/cmo_board_open.ps1 이 받아서 브라우저로 연다 →
 
 네이버 붙여넣기 규칙: 바탕색·font-size 지정 없음, 크기는 h2/h3 로만, 본문 검정, 상승 빨강·하락 파랑, 줄간격 210%.
 내용 규칙: 사실·수치·기준 시각만. 매수·매도 권유·목표가·'저는' 없음. 판단이 필요한 말은 맨 끝 「메모」(게시 전 삭제)로.
-CTA 는 비공개 market-site ops-stats/cta.html(운영자가 매달 바꾸는 문구)을 그대로 붙인다. 공개 사이트에는 올리지 않는다.
+CTA 는 tools/study_cta.py로 매번 생성한다. 원고는 공개 사이트에 올리지 않는다.
 
   python3 tools/cmo_post.py                # ~/.local/state/trendlab/cmo-post.html
   python3 tools/cmo_post.py --push         # + market-site ops-stats/cmo-post.html
@@ -75,15 +75,41 @@ def gh(path: str) -> str | None:
         return None
 
 
-def cta() -> str:
-    local = Path.home() / ".local" / "state" / "trendlab" / "cta.html"
-    s = gh("cta.html") or (local.read_text(encoding="utf-8") if local.is_file() else None)
-    if s:
-        return s
-    return (f'<div style="text-align:center; line-height:210%;">{H2}조영근 추세추종 리서치 랩 | Trend Research Lab</h2>'
-            f'{P}카카오톡 오픈채팅 <a href="https://invite.kakao.com/tc/p7OX5rMjd0" style="color:{NAVY};"><b>참여하기</b></a> · '
-            f'<a href="https://trlab.net/?from=blog#study" style="color:{NAVY};"><b>trlab.net</b></a></p>'
-            f'{P}※ 교육 목적의 스터디이며 종목 추천을 하지 않고 수익을 보장하지 않습니다.</p></div>')
+def cta(today: str | None = None) -> str:
+    """매 원고마다 공통 일정 원본을 읽는다. 이전 cta.html은 재사용하지 않는다."""
+    import study_cta
+
+    intro = (f'<div style="border-top:2px solid {NAVY}; border-bottom:2px solid {NAVY}; '
+             'padding:24px 8px; text-align:center; line-height:210%; color:#000000;">'
+             f'{H2}조영근 추세추종 리서치 랩 | Trend Research Lab</h2>'
+             f'{H3}시황 분석 · 시장 대응 스터디 멤버 모집</h3>'
+             f'{P}시장은 예측하는 곳이 아니라 대응하는 곳입니다. '
+             'When·What보다 How, 하락장 리스크 관리와 상승장 추세추종을 공부합니다.</p>'
+             f'{P}온라인 선물·금리·유가·환율·해외 프록시 시황 분석, '
+             '월 1회 정기 스터디와 성장주 발굴 독서 토론을 함께합니다.</p>')
+    try:
+        lines = study_cta.build(today).splitlines()[1:]  # 제목은 이미 출력
+        if study_cta.stale_dates("\n".join(lines), today):
+            raise ValueError("지난 스터디 일정")
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        print(f"⚠ CMO CTA 최신 일정 확인 실패: {exc}", file=sys.stderr)
+        lines = ["📅 다가오는 그룹 스터디",
+                 "다음 일정은 TRL 사이트와 카카오톡 단톡방에서 확인해 주세요.",
+                 "https://invite.kakao.com/tc/p7OX5rMjd0",
+                 "🌐 TRL 사이트: https://trlab.net/?from=blog"]
+    out = [intro]
+    for line in lines:
+        if line.startswith("https://"):
+            out.append(f'{P}<a href="{E(line)}" style="color:{NAVY};">{E(line)}</a></p>')
+        elif line.startswith("🌐 TRL 사이트: https://"):
+            url = line.split(": ", 1)[1]
+            out.append(f'{P}🌐 TRL 사이트: <a href="{E(url)}" style="color:{NAVY};">{E(url)}</a></p>')
+        elif line == "📅 다가오는 그룹 스터디":
+            out.append(f"{H3}{E(line)}</h3>")
+        else:
+            out.append(f"{P}{E(line)}</p>")
+    out.append(f"{P}본 스터디는 교육 목적이며, 특정 종목을 추천하지 않고 수익을 보장하지 않습니다.</p></div>")
+    return "".join(out)
 
 
 def render(d: dict, now: dt.datetime, phase: str | None = None) -> tuple[str, str, str]:
@@ -261,7 +287,7 @@ def render(d: dict, now: dt.datetime, phase: str | None = None) -> tuple[str, st
     o.append(f"{P}※ 본문에 언급된 종목·수치는 특정 시점의 시장 데이터이며 투자 판단의 근거로 사용될 수 없습니다. "
              f"투자 권유가 아닌 시장 정보 제공 목적의 글입니다. 실시간 뉴스: <a href=\"https://trlab.net/#news\" style=\"color:{NAVY};\">trlab.net</a> (자동 집계 {upd})</p>{SP}{SP}")
 
-    c = cta()
+    c = cta(now.astimezone(KST).date().isoformat())
     o.append(c)
     o.append(SP + SP)
 
@@ -274,7 +300,7 @@ def render(d: dict, now: dt.datetime, phase: str | None = None) -> tuple[str, st
     if not ss:
         memo.append("S7·섹터 수급 데이터가 비어 있어 2번 섹션이 짧습니다.")
     if old:
-        memo.append(f"⚠ 아래 스터디 CTA에 지난 날짜가 있습니다({', '.join(old)}) — cta.html 을 이번 달 일정으로 바꾸세요. "
+        memo.append(f"⚠ 스터디 CTA에 지난 날짜가 있습니다({', '.join(old)}) — 게시하지 말고 원본 일정을 확인하세요. "
                     "짧은 안내 문구는 study-cta.txt(자동 갱신)를 쓰면 됩니다.")
     o.append(f'<div style="border:2px dashed #999999; padding:16px; line-height:210%;">{P}<b>메모 — 내부 참고용 · 블로그 게시 전 이 블록은 삭제</b></p>'
              + P + "<br>".join("• " + E(m) for m in memo) + "</p></div>")
