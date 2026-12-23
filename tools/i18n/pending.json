@@ -20,15 +20,21 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"{0} KST · {1}분 지연": {
-"de": "{0} KST · {1} Minuten Verzögerung",
-"en": "{0} KST · {1} minute delay",
-"fr": "{0} KST · {1} minute de retard",
-"id": "{0} KST · penundaan {1} menit",
-"ja": "{0} KST・{1}分遅延",
-"vi": "{0} KST · {1} phút trễ",
-"zh-hans": "{0} KST · {1} 分钟延迟",
-"zh-hant": "{0} KST · {1} 分鐘延遲"
+"{0}-{1}-{2} {3} KST · 네이버·토스·NH·한투": {
+"ar": "{0}-{1}-{2} {3} بتوقيت كوريا · Naver · Toss · NH · Hantoo",
+"de": "{0}-{1}-{2} {3} KST · Naver · Toss · NH · Hantoo",
+"fr": "{0}-{1}-{2} {3} KST · Naver · Lancer · NH · Hantoo",
+"id": "{0}-{1}-{2} {3} KST · Naver · Toss · NH · Hantoo",
+"ja": "{0}-{1}-{2} {3} KST・ネイバー・トス・NH・ハントゥ",
+"vi": "{0}-{1}-{2} {3} KST · Naver · Tung · NH · Hantoo"
+},
+"뉴시스 · ✔ 복수 출처": {
+"ar": "الأخبار · ✔ مصادر متعددة",
+"de": "Newsis · ✔ Mehrere Quellen",
+"fr": "Newssis · ✔ Sources multiples",
+"id": "Newsis · ✔ Berbagai sumber",
+"ja": "ニューシス・✔復讐ソース",
+"vi": "Newsis · ✔ Nhiều nguồn"
 },
 "미 의회의 대중국 반도체 수출통제 법안(S.{0}) 통과 뒤 화요일 미국장에서 반도체 섹터가 약세를 보였다.": {
 "ar": "أظهر قطاع أشباه الموصلات ضعفا في السوق الأمريكية يوم الثلاثاء بعد أن أقر الكونجرس الأمريكي مشروع قانون مراقبة تصدير أشباه الموصلات إلى الصين (س.{0}).",
@@ -55,15 +61,60 @@
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"코스피 {0} (+{1}%) · 코스닥 {2} (+{3}%) · 삼성전자 +{4}% · SK하이닉스 +{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} -{9}% · SOXL 애프터 ${10} (+{11}% · {12} 한국 시간 조회) · KORU 애프터 ${13} (+{14}% · {15} 한국 시간 조회) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 美반도체주 급락에도 코스피 상승 출발…삼성전자·하이닉스 강세 · 한국경제": {
-"ar": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} -{9}% · SOXL بعد ${10} (+{11}% · {12} عرض بالتوقيت الكوري) · KORU بعد ${13} (+{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (+{17}%) · برنت ${18} (+{19}%) · أخبار عاجلة يبدأ مؤشر كوسبي في الارتفاع على الرغم من انخفاض أسهم أشباه الموصلات الأمريكية... سامسونج للإلكترونيات وهاينيكس قوي · الاقتصاد الكوري",
-"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} -{9}% · SOXL nach ${10} (+{11}% · {12} Koreanische Zeit anzeigen) · KORU nach ${13} (+{14}% · {15} Koreanisch anzeigen Zeit) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Aktuelle Nachrichten KOSPI beginnt trotz eines Einbruchs der US-Halbleiteraktien zu steigen... Samsung Electronics und Hynix stark · Korea Wirtschaft",
-"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} -{9}% · SOXL After ${10} (+{11}% · {12} View Korean time) · KORU After ${13} (+{14}% · {15} View Korean time) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking news KOSPI starts to rise despite a plunge in US semiconductor stocks… Samsung Electronics and Hynix strong · Korea economy",
-"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} -{9}% · SOXL Après {10} $ (+{11}% · {12} Voir l'heure coréenne) · KORU Après {13} $ (+{14}% · {15} Voir l'heure coréenne) temps) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Dernières nouvelles Le KOSPI commence à augmenter malgré la chute des stocks américains de semi-conducteurs… Samsung Electronics et Hynix sont forts · L'économie coréenne",
-"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} -{9}% · SOXL Setelah ${10} (+{11}% · {12} Lihat waktu Korea) · KORU Setelah ${13} (+{14}% · {15} Lihat bahasa Korea waktu) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Berita terkini KOSPI mulai naik meskipun saham semikonduktor AS anjlok… Samsung Electronics dan Hynix kuat · Ekonomi Korea",
-"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} +{7}% · NASDAQ{8} -{9}% · SOXL Sau ${10} (+{11}% · {12} Xem giờ Hàn Quốc) · KORU Sau ${13} (+{14}% · {15} Xem giờ Hàn Quốc) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng KOSPI bắt đầu tăng bất chấp tồn kho bán dẫn của Mỹ sụt giảm… Samsung Electronics và Hynix mạnh mẽ · Nền kinh tế Hàn Quốc",
-"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星电子 +{4}% · SK Hynix +{5}% · 美国常规交易收盘价 S&P{6} +{7}% · 纳斯达克{8} -{9}% · SOXL ${10} 之后 (+{11}% · {12} 查看韩国时间) · KORU ${13} 之后(+{14}% · {15} 查看韩国时间) · WTI ${16} (+{17}%) · 布伦特原油 {18} (+{19}%) · 突发新闻 尽管美国半导体股暴跌，韩国综合股价指数 (KOSPI) 仍开始上涨…三星电子和海力士强劲 · 韩国经济",
-"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (+{3}%) · 三星電子 +{4}% · SK Hynix +{5}% · 美國常規交易收盤價 S&P{6} +{7}% · 納斯達克{8} -{9}% · SOXL ${10} 之後 (+{11}% · {12} 檢視韓國時間) · KORU ${13} 之後(+{14}% · {15} 檢視韓國時間) · WTI ${16} (+{17}%) · 布倫特原油 {18} (+{19}%) · 突發新聞 儘管美國半導體股暴跌，韓國綜合股價指數 (KOSPI) 仍開始上漲…三星電子和海力士強勁 · 韓國經濟"
+"삼표시멘트": {
+"ar": "اسمنت سامبيو",
+"de": "Sampyo-Zement",
+"fr": "Ciment Samyo",
+"id": "Semen Samyo",
+"ja": "三票セメント",
+"vi": "Xi Măng Sampyo"
+},
+"상승 {0}/{1} · DB, 한국정보인증, NHN": {
+"ar": "الارتفاع {0}/{1} · DB، شهادة المعلومات الكورية، NHN",
+"de": "Rise {0}/{1} · DB, Korea Information Certificate, NHN",
+"fr": "Augmentation {0}/{1} · DB, Certificat d'information Corée, RHN",
+"id": "Naik {0}/{1} · DB, Sertifikat Informasi Korea, NHN",
+"ja": "上昇{0}/{1}・DB、韓国情報認証、NHN",
+"vi": "Rise {0}/{1} · DB, Chứng chỉ thông tin Hàn Quốc, NHN"
+},
+"상승 {0}/{1} · 신세계, 롯데쇼핑, 현대백화점": {
+"ar": "الارتفاع {0}/{1} · شينسيغاي، لوتي للتسوق، متجر هيونداي متعدد الأقسام",
+"de": "Rise {0}/{1} · Shinsegae, Lotte Shopping, Hyundai-Kaufhaus",
+"fr": "Montée {0}/{1} · Shinsegae, Lotte Shopping, Grand magasin Hyundai",
+"id": "Bangkit {0}/{1} · Shinsegae, Lotte Shopping, Toserba Hyundai",
+"ja": "上昇{0}/{1}・新世界、ロッテショッピング、現代デパート",
+"vi": "Rise {0}/{1} · Shinsegae, Lotte Mua sắm, Cửa hàng bách hóa Hyundai"
+},
+"상승 {0}/{1} · 엔키화이트햇, 인터엑스, 지니언스": {
+"ar": "صعود {0}/{1} · إنكي وايت هات، إنتركس، جينيانس",
+"de": "Rise {0}/{1} · Enki White Hat, InterX, Genians",
+"fr": "Montée {0}/{1} · Enki White Hat, InterX, Genians",
+"id": "Bangkit {0}/{1} · Enki White Hat, InterX, Genians",
+"ja": "上昇{0}/{1}・エンキーホワイトハット、インターエックス、ジニアンス",
+"vi": "Rise {0}/{1} · Enki White Hat, InterX, Genians"
+},
+"속보 [한은 금안보고서] \"금리 {0}bp 오르면 수도권 집값 {1}%↓\"": {
+"ar": "الأخبار العاجلة [التقرير المالي لبنك كوريا] \"إذا ارتفع سعر الفائدة بمقدار {0} نقطة أساس، فإن أسعار المساكن في منطقة العاصمة تنخفض بنسبة {1}%\"",
+"de": "Aktuelle Nachrichten [Finanzbericht von Bonk of Korea] „Wenn der Zinssatz um {0} Basispunkte steigt, sinken die Immobilienpreise in der Metropolregion um {1} %“",
+"fr": "Dernières nouvelles [Bonk of Korea Financial Report] « Si les taux d’intérêt augmentent de {0} points de base, les prix de l’immobilier dans la zone métropolitaine baissent de {1} % »",
+"id": "Berita Terkini [Laporan Keuangan Bonk of Korea] “Jika suku bunga naik sebesar {0}bp, harga rumah di wilayah metropolitan turun sebesar {1}%”",
+"ja": "速報[韓銀金安報告書]「金利{0}bp上がれば首都圏住宅価格{1}%↓」",
+"vi": "Tin nóng [Báo cáo tài chính của Bonk of Korea] “Nếu lãi suất tăng {0} bp, giá nhà đất ở khu vực đô thị sẽ giảm {1}%”"
+},
+"코스피 {0} (+{1}%) · 코스닥 {2} (-{3}%) · 삼성전자 +{4}% · SK하이닉스 +{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} -{9}% · SOXL 주간거래(증권사) ${10} (-{11}% · {12} 한국 시간 조회) · KORU 주간거래(증권사) ${13} (+{14}% · {15} 한국 시간 조회) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 [한은 금안보고서] \"금리 {20}bp 오르면 수도권 집값 {21}%↓\" · 연합인포맥스": {
+"ar": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} -{9}% · تداول SOXL الأسبوعي (شركة وساطة مالية) ${10} (-{11}% · {12} استعلام بالتوقيت الكوري) · تداول KORU الأسبوعي (الأوراق المالية) الشركة) ${13} (+{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (+{17}%) · خام برنت ${18} (+{19}%) · الأخبار العاجلة [تقرير بنك كوريا للأمن المالي] \"إذا ارتفع سعر الفائدة بمقدار {20} نقطة أساس، فإن أسعار المساكن في المناطق الحضرية تنخفض بنسبة {21}%\" · Yonhap Infomax",
+"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} -{9}% · wöchentlicher SOXL-Handel (Maklerunternehmen) ${10} (-{11}% · {12} koreanische Zeitabfrage) · wöchentlicher KORU-Handel (Wertpapierunternehmen) {13} $ (+{14} % · {15} Koreanische Zeit anzeigen) · WTI $ {16} (+{17} %) · Brent $ {18} (+{19} %) · Aktuelle Nachrichten [Bonk of Korea Financial Security Report] „Wenn der Zinssatz um {20} Basispunkte steigt, sinken die Immobilienpreise in der Metropolregion um {21} %“ · Yonhap Infomax",
+"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} -{9}% · Négociation hebdomadaire SOXL (société de courtage) {10} $ (-{11}% · {12} enquête horaire coréenne) · Négociation hebdomadaire KORU (société de valeurs mobilières) {13} $ (+{14}% · {15} Voir l'heure coréenne) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Dernières nouvelles [Bonk of Korea Financial Security Report] « Si les taux d'intérêt augmentent de {20} points de base, les prix de l'immobilier dans la zone métropolitaine baissent de {21} % » · Yonhap Infomax",
+"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} -{9}% · Perdagangan mingguan SOXL (perusahaan pialang) ${10} (-{11}% · {12} penyelidikan waktu Korea) · Perdagangan mingguan KORU (perusahaan sekuritas) ${13} (+{14}% · {15} Lihat waktu Korea) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News [Bonk of Korea Financial Security Report] “Jika suku bunga naik {20}bp, harga rumah di wilayah metropolitan turun {21}%” · Yonhap Infomax",
+"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} +{7}% · NASDAQ{8} -{9}% · Giao dịch hàng tuần SOXL (công ty môi giới) ${10} (-{11}% · {12} truy vấn theo giờ Hàn Quốc) · Giao dịch hàng tuần KORU (công ty chứng khoán) ${13} (+{14}% · {15} Xem giờ Hàn Quốc) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng [Báo cáo An ninh Tài chính của Bonk of Korea] “Nếu lãi suất tăng {20}bp, giá nhà đất ở khu vực đô thị sẽ giảm {21}%” · Yonhap Infomax"
+},
+"프라임경제": {
+"ar": "الاقتصاد الرئيسي",
+"de": "Prime Economy",
+"fr": "Première économie",
+"id": "Ekonomi Perdana",
+"ja": "プライム経済",
+"vi": "Nền kinh tế cao cấp"
 },
 "하나 주식전략": {
 "ar": "استراتيجية الأسهم هانا",
@@ -74,15 +125,5 @@
 "vi": "Chiến lược cổ phiếu Hana",
 "zh-hans": "韩亚股票策略",
 "zh-hant": "韓亞股票策略"
-},
-"📐 장중(정규장) {0}일선 상향 관측 — 삼성전자 {1}원이 {2}일선 {3}원 위로 (어제 {4}원은 {5}일선 아래) · 채널 상단선 {6}원까지 -{7}%": {
-"ar": "📐 التداول اليومي (السوق العادي) {0} ملاحظة تصاعدية للخط — Samsung Electronics {1} فاز فوق الخط {2} و{3} فاز (فوز {4} بالأمس أسفل الخط {5}) · الخط العلوي للقناة يصل إلى {6} فاز -{7}%",
-"de": "📐 Intraday (regulärer Markt) {0} Linie nach oben Beobachtung – Samsung Electronics {1} Won liegt über der {2} Linie und {3} Won (der gestrige {4} Won liegt unter der {5} Linie) · Kanalobere Linie bis zu {6} Won -{7} %",
-"en": "📐 Intraday (regular market) {0} line upward observation — Samsung Electronics {1} won is above the {2} line and {3} won (yesterday’s {4} won is below the {5} line) · Channel upper line up to {6} won -{7}%",
-"fr": "📐 Observation ascendante de la ligne {0} intrajournalière (marché régulier) — Samsung Electronics {1} won est au-dessus de la ligne {2} et {3} won (le {4} won d'hier est en dessous de la ligne {5}) · Ligne supérieure de la chaîne jusqu'à {6} won -{7}%",
-"id": "📐 Pengamatan garis ke atas dalam hari (pasar reguler) {0} — Samsung Electronics {1} won berada di atas garis {2} dan {3} won ({4} won kemarin berada di bawah garis {5}) · Garis atas saluran hingga {6} won -{7}%",
-"vi": "📐 Trong ngày (thị trường thông thường) {0} quan sát hướng lên trên — Samsung Electronics {1} won nằm trên đường {2} và {3} won ({4} won của ngày hôm qua nằm dưới đường {5}) · Dòng trên của kênh lên tới {6} won -{7}%",
-"zh-hans": "📐盘中（常规市场）{0}线向上观察 - 三星电子{1}韩元位于{2}线上方，{3}韩元（昨天的{4}韩元位于{5}线下方） · 通道上方线高达{6}韩元 -{7}%",
-"zh-hant": "📐盤中（常規市場）{0}線向上觀察 - 三星電子{1}韓元位於{2}線上方，{3}韓元（昨天的{4}韓元位於{5}線下方） · 通道上方線高達{6}韓元 -{7}%"
 }
 }

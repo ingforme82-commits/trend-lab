@@ -34556,6 +34556,18 @@ window.TRL_UI = {
 "vi": "dây điện",
 "id": "kawat",
 "ar": "سلك"
+},
+"상승 {0}/{1} · 씨어스, 루닛, 쓰리빌리언": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Sears, Lunit, 3billion",
+"ja": "上昇{0}/{1}・シアーズ、ルーネット、スリービリオン",
+"zh-hans": "崛起 {0}/{1} · 西尔斯、卢尼特、30 亿",
+"zh-hant": "崛起 {0}/{1} · 西爾斯、盧尼特、30 億",
+"fr": "Augmentation {0}/{1} · Sears, Lunit, 3 milliards",
+"de": "Aufstieg {0}/{1} · Sears, Lunit, 3 Milliarden",
+"vi": "Rise {0}/{1} · Sears, Lunit, 3 tỷ",
+"id": "Bangkit {0}/{1} · Sears, Lunit, 3 miliar",
+"ar": "الارتفاع {0}/{1} · سيرز، لونيت، 3 مليارات"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
