@@ -20,16 +20,6 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"{0} KST · {1}분 지연": {
-"de": "{0} KST · {1} Minuten Verzögerung",
-"en": "{0} KST · {1} minute delay",
-"fr": "{0} KST · {1} minute de retard",
-"id": "{0} KST · penundaan {1} menit",
-"ja": "{0} KST・{1}分遅延",
-"vi": "{0} KST · {1} phút trễ",
-"zh-hans": "{0} KST · {1} 分钟延迟",
-"zh-hant": "{0} KST · {1} 分鐘延遲"
-},
 "미 의회의 대중국 반도체 수출통제 법안(S.{0}) 통과 뒤 화요일 미국장에서 반도체 섹터가 약세를 보였다.": {
 "ar": "أظهر قطاع أشباه الموصلات ضعفا في السوق الأمريكية يوم الثلاثاء بعد أن أقر الكونجرس الأمريكي مشروع قانون مراقبة تصدير أشباه الموصلات إلى الصين (س.{0}).",
 "de": "Der Halbleitersektor zeigte am Dienstag eine Schwäche auf dem US-Markt, nachdem der US-Kongress das Gesetz zur Exportkontrolle von Halbleitern nach China verabschiedet hatte (S.{0}).",
@@ -55,17 +45,8 @@
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"상승 {0}/{1} · 엑시온그룹, 계룡건설, 현대건설": {
-"en": "Rise {0}/{1} · Exion Group, Gyeryong Construction, Hyundai Construction"
-},
-"상승 {0}/{1} · 오르비텍, 비에이치아이, SNT에너지": {
-"en": "Rise {0}/{1} · Orbitec, BHI, SNT Energy"
-},
-"상승 {0}/{1} · 한전기술, 한국전력, 한전KPS": {
-"en": "Rise {0}/{1} · KEPCO Technology, Korea Electric Power Corporation, KEPCO KPS"
-},
-"엑시온그룹": {
-"en": "Exion Group"
+"코스피 {0} (+{1}%) · 코스닥 {2} (-{3}%) · S{4} 기여 {5}p ({6}%) · 상승/하락 {7}/{8} · 외국인 -{9}억 · 기관 {10}억 · 속보 월스트리트가 AI 칩 수출 규제로 인해 하락한 후 미국 주식 선물이 하락했습니다. PCE 데이터 직기 · Investing.com": {
+"ja": "コスピ {0} (+{1}%) ・コスダック {2} (-{3}%) · S{4} 貢献 {5}p ({6}%) · 上昇/下落 {7}/{8} · 外国人 -{9}億 · 機関 {10}億PCEデータ織機 · Investing.com"
 },
 "하나 주식전략": {
 "ar": "استراتيجية الأسهم هانا",
@@ -76,8 +57,5 @@
 "vi": "Chiến lược cổ phiếu Hana",
 "zh-hans": "韩亚股票策略",
 "zh-hant": "韓亞股票策略"
-},
-"📐 장중 {0}일선 상향 관측 — NEXT FUNDS 닛케이 더블인버스 {1}X {2}엔이 {3}일선 {4}엔 위로 (어제 {5}엔은 {6}일선 아래) · 채널 상단선 {7}엔까지 +{8}%": {
-"ja": "📐 張中{0}一線上向き観測 — NEXT FUNDS 日経ダブルインバース{1}X{2}円が{3}一線{4}円上へ(昨日{5}円は{6}一線下)・チャンネル上段線{7}円まで+{8}%"
 }
 }
