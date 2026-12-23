@@ -20,6 +20,100 @@
  "free": "커피 · 와이파이 · 사무실 이용 모두 무료",
  "spotlight": [
   {
+   "id": "ANT",
+   "name": "앤트로픽",
+   "market": "미국",
+   "yf": "ANT",
+   "kw": "앤트로픽|Anthropic|\\bANT\\b",
+   "kind": "⚡ 급등 대형주",
+   "reason": "12/23(수) 정규장 개장 후 30분 +7.56% · 시가총액 약 19,819억 달러 · 업종 IT 서비스 및 컨설팅",
+   "hl": "xyz:ANT",
+   "on": true,
+   "auto": true,
+   "since": "2026-12-24"
+  },
+  {
+   "id": "NUCLEAR",
+   "name": "원전·SMR·우라늄",
+   "market": "미국",
+   "kw": "원전|원자력|SMR|우라늄|uranium|nuclear|오클로|Oklo|뉴스케일|NuScale|컨스텔레이션|Constellation|카메코|Cameco|비스트라|Vistra",
+   "members": {
+    "CEG": "컨스텔레이션",
+    "VST": "비스트라",
+    "CCJ": "카메코",
+    "OKLO": "오클로",
+    "SMR": "뉴스케일",
+    "NNE": "나노뉴클리어",
+    "LEU": "센트러스",
+    "BWXT": "BWX테크"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +1.95%(전일 종가 대비) · 개장 후 +2.15% · 8종목 중 8종목 상승 · 최고 나노뉴클리어 +4.37% · 관련 속보 7건(12시간)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:URNM",
+   "since": "2026-11-19"
+  },
+  {
+   "id": "SPACE",
+   "name": "우주",
+   "market": "미국",
+   "kw": "로켓랩|Rocket Lab|AST스페이스모바일|AST SpaceMobile|인튜이티브 머신스|Intuitive Machines|스페이스X|SpaceX|우주|space",
+   "members": {
+    "RKLB": "로켓랩",
+    "ASTS": "AST스페이스모바일",
+    "LUNR": "인튜이티브머신스",
+    "PL": "플래닛랩스",
+    "FLY": "파이어플라이"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +1.48%(전일 종가 대비) · 개장 후 +2.05% · 5종목 중 5종목 상승 · 최고 로켓랩 +2.04% · 관련 속보 5건(12시간)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:RKLB",
+   "since": "2026-11-10"
+  },
+  {
+   "id": "USSEMI",
+   "name": "미국 반도체",
+   "market": "미국",
+   "kw": "엔비디아|Nvidia|NVIDIA|AMD|브로드컴|Broadcom|TSMC|Arm\\b|퀄컴|Qualcomm|마벨|Marvell|인텔|Intel|반도체|semiconductor|chip",
+   "members": {
+    "NVDA": "엔비디아",
+    "AMD": "AMD",
+    "AVGO": "브로드컴",
+    "TSM": "TSMC",
+    "ARM": "ARM",
+    "QCOM": "퀄컴",
+    "MRVL": "마벨",
+    "INTC": "인텔"
+   },
+   "reason": "미국 개장(23:30) 후 30분 · 평균 +0.09%(전일 종가 대비) · 개장 후 +1.51% · 8종목 중 4종목 상승 · 최고 브로드컴 +1.92% · 관련 속보 35건(12시간)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:SMH",
+   "since": "2026-10-31"
+  },
+  {
+   "id": "CYBER",
+   "name": "사이버보안",
+   "market": "미국",
+   "kw": "크라우드스트라이크|CrowdStrike|팔로알토|Palo Alto|지스케일러|Zscaler|포티넷|Fortinet|클라우드플레어|Cloudflare|옥타|Okta|사이버|해킹|cyber",
+   "members": {
+    "CRWD": "크라우드스트라이크",
+    "PANW": "팔로알토",
+    "ZS": "지스케일러",
+    "FTNT": "포티넷",
+    "NET": "클라우드플레어",
+    "OKTA": "옥타",
+    "S": "센티넬원"
+   },
+   "reason": "평균 6일 연속 상승 · 최근 5거래일 합계 +10.86%(일봉 종가 기준)",
+   "on": true,
+   "auto": true,
+   "hl": "xyz:CRWD",
+   "since": "2026-11-03",
+   "kind": "📈 연일 상승"
+  },
+  {
    "id": "ENERGY",
    "name": "정유·에너지",
    "market": "미국",
@@ -32,10 +126,11 @@
     "SLB": "SLB"
    },
    "reason": "미국 개장(23:30) 후 30분 · 평균 +1.93%(전일 종가 대비) · 개장 후 +0.61% · 5종목 중 5종목 상승 · 최고 옥시덴탈 +2.61% · 관련 속보 2건(12시간) · 평균 5일 연속 상승",
-   "on": true,
+   "on": false,
    "auto": true,
    "hl": "xyz:XLE",
-   "since": "2026-10-31"
+   "since": "2026-10-31",
+   "until": "2026-12-24"
   },
   {
    "id": "BIO",
@@ -50,10 +145,11 @@
     "VKTX": "바이킹"
    },
    "reason": "미국 개장(23:30) 후 30분 · 평균 +0.68%(전일 종가 대비) · 개장 후 +0.56% · 5종목 중 4종목 상승 · 최고 노보노디스크 +1.63% · 관련 속보 1건(12시간)",
-   "on": true,
+   "on": false,
    "auto": true,
    "hl": "xyz:LLY",
-   "since": "2026-11-05"
+   "since": "2026-11-05",
+   "until": "2026-12-24"
   },
   {
    "id": "DEFENSE",
@@ -68,9 +164,10 @@
     "LHX": "L3해리스"
    },
    "reason": "미국 개장(23:30) 후 30분 · 평균 +0.59%(전일 종가 대비) · 개장 후 -0.33% · 5종목 중 4종목 상승 · 최고 노스롭그루먼 +1.34% · 관련 속보 3건(12시간) · 평균 4일 연속 상승",
-   "on": true,
+   "on": false,
    "auto": true,
-   "since": "2026-11-28"
+   "since": "2026-11-28",
+   "until": "2026-12-24"
   },
   {
    "id": "PANW",
@@ -157,27 +254,6 @@
    "on": false,
    "auto": true,
    "since": "2026-11-11",
-   "until": "2026-12-23"
-  },
-  {
-   "id": "CYBER",
-   "name": "사이버보안",
-   "market": "미국",
-   "kw": "크라우드스트라이크|CrowdStrike|팔로알토|Palo Alto|지스케일러|Zscaler|포티넷|Fortinet|클라우드플레어|Cloudflare|옥타|Okta|사이버|해킹|cyber",
-   "members": {
-    "CRWD": "크라우드스트라이크",
-    "PANW": "팔로알토",
-    "ZS": "지스케일러",
-    "FTNT": "포티넷",
-    "NET": "클라우드플레어",
-    "OKTA": "옥타",
-    "S": "센티넬원"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +5.38%(전일 종가 대비) · 개장 후 +3.01% · 7종목 중 7종목 상승 · 최고 센티넬원 +6.58% · 관련 속보 11건(12시간) · 평균 4일 연속 상승",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:CRWD",
-   "since": "2026-11-03",
    "until": "2026-12-23"
   },
   {
@@ -290,28 +366,6 @@
    "until": "2026-12-18"
   },
   {
-   "id": "USSEMI",
-   "name": "미국 반도체",
-   "market": "미국",
-   "kw": "엔비디아|Nvidia|NVIDIA|AMD|브로드컴|Broadcom|TSMC|Arm\\b|퀄컴|Qualcomm|마벨|Marvell|인텔|Intel|반도체|semiconductor|chip",
-   "members": {
-    "NVDA": "엔비디아",
-    "AMD": "AMD",
-    "AVGO": "브로드컴",
-    "TSM": "TSMC",
-    "ARM": "ARM",
-    "QCOM": "퀄컴",
-    "MRVL": "마벨",
-    "INTC": "인텔"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +3.76%(전일 종가 대비) · 개장 후 -0.96% · 8종목 중 8종목 상승 · 최고 ARM +7.10% · 관련 속보 49건(12시간)",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:SMH",
-   "since": "2026-10-31",
-   "until": "2026-12-18"
-  },
-  {
    "id": "MAG7",
    "name": "빅테크(M7)",
    "market": "미국",
@@ -418,25 +472,6 @@
    "hl": "xyz:TSLA",
    "since": "2026-11-05",
    "until": "2026-12-16"
-  },
-  {
-   "id": "SPACE",
-   "name": "우주",
-   "market": "미국",
-   "kw": "로켓랩|Rocket Lab|AST스페이스모바일|AST SpaceMobile|인튜이티브 머신스|Intuitive Machines|스페이스X|SpaceX|우주|space",
-   "members": {
-    "RKLB": "로켓랩",
-    "ASTS": "AST스페이스모바일",
-    "LUNR": "인튜이티브머신스",
-    "PL": "플래닛랩스",
-    "FLY": "파이어플라이"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +2.32%(전일 종가 대비) · 개장 후 +3.27% · 5종목 중 5종목 상승 · 최고 플래닛랩스 +7.02% · 관련 속보 1건(12시간) · 평균 3일 연속 상승",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:RKLB",
-   "since": "2026-11-10",
-   "until": "2026-12-12"
   },
   {
    "id": "NU",
@@ -731,28 +766,6 @@
    "on": false,
    "auto": true,
    "since": "2026-11-18",
-   "until": "2026-11-20"
-  },
-  {
-   "id": "NUCLEAR",
-   "name": "원전·SMR·우라늄",
-   "market": "미국",
-   "kw": "원전|원자력|SMR|우라늄|uranium|nuclear|오클로|Oklo|뉴스케일|NuScale|컨스텔레이션|Constellation|카메코|Cameco|비스트라|Vistra",
-   "members": {
-    "CEG": "컨스텔레이션",
-    "VST": "비스트라",
-    "CCJ": "카메코",
-    "OKLO": "오클로",
-    "SMR": "뉴스케일",
-    "NNE": "나노뉴클리어",
-    "LEU": "센트러스",
-    "BWXT": "BWX테크"
-   },
-   "reason": "미국 개장(23:30) 후 30분 · 평균 +2.22%(전일 종가 대비) · 개장 후 +1.57% · 8종목 중 5종목 상승 · 최고 뉴스케일 +8.56% · 관련 속보 5건(12시간)",
-   "on": false,
-   "auto": true,
-   "hl": "xyz:URNM",
-   "since": "2026-11-19",
    "until": "2026-11-20"
   },
   {
