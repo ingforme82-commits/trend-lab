@@ -14,16 +14,6 @@
 "PLUS 삼성전자선물 인버스{0}X 일봉·지지와 저항·{1}일선": {
 "ja": "PLUSサムスン電子プレゼントインバース{0}X一峰・支持と抵抗・{1}一線"
 },
-"S&P{0} +{1}% · 나스닥{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 미국의 경직된 인플레이션으로 인해 연준은 {10}년 금리 인상을 궤도에 올려 놓았습니다 · 로이터": {
-"ar": "S&P{0} +{1}% · ناسداك{2} +{3}% · SOXL ${4} (-{5}%) · كورو ${6} (-{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة التضخم الشديد في الولايات المتحدة يضع الاحتياطي الفيدرالي على المسار الصحيح لرفع أسعار الفائدة في {10} · رويترز",
-"de": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten Die starke Inflation in den Vereinigten Staaten bringt die Federal Reserve auf den Weg, die Zinssätze in {10} · Reuters",
-"en": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News Stiff inflation in the United States puts the Federal Reserve on track to raise interest rates in {10} · Reuters",
-"fr": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles La forte inflation aux États-Unis met la Réserve fédérale sur la bonne voie pour augmenter les taux d'intérêt en {10} · Reuters",
-"id": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Inflasi yang kaku di Amerika Serikat membuat Federal Reserve berada di jalur yang tepat untuk menaikkan suku bunga di {10} · Reuters",
-"vi": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng Lạm phát gay gắt ở Hoa Kỳ khiến Cục Dự trữ Liên bang đi đúng hướng để tăng lãi suất trong {10} · Reuters",
-"zh-hans": "S&P{0} +{1}% · 纳斯达克指数{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 美国通胀加剧，美联储有望加息 {10} · 路透社",
-"zh-hant": "S&P{0} +{1}% · 納斯達克指數{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 美國通脹加劇，美聯儲有望加息 {10} · 路透社"
-},
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"
 },
@@ -41,9 +31,6 @@
 },
 "스페이스X가 내년 엔비디아 칩을 약 {0}억 달러어치 살 예정이라는 내용이 공유됨": {
 "ja": "スペースXが来年NVIDIAチップを約{0}億ドル買う予定だという内容が共有される"
-},
-"전력 단가도 주요 경쟁력으로 꼽힌다. 내몽골의 평균 전력요금은 각종 비용을 포함해 {0}kWh당 약 {1}달러로, 주요 도시의 절반 수준이다.": {
-"ja": "電力単価も主要競争力に挙げられる。内モンゴルの平均電力料金は各種費用を含めて{0}kWhあたり約{1}ドルで、主要都市の半分の水準である。"
 },
 "📐 장중 {0}일선 상향 관측 — SOXS 반도체 인버스 {1}배 ${2}가 {3}일선 ${4} 위로 (어제 ${5}는 {6}일선 아래) · 채널 상단선 ${7}까지 -{8}%": {
 "ar": "📐 المراقبة اللحظية للخط {0} لأعلى — معكوس أشباه الموصلات SOXS {1} مرات ${2} فوق الخط {3} ${4} (كان ${5} بالأمس أقل من الخط {6}) · -{8}% إلى الخط العلوي للقناة ${7}",
