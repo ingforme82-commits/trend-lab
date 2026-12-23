@@ -112,12 +112,32 @@ def cta(today: str | None = None) -> str:
     return "".join(out)
 
 
+def kospi_trade_date(d: dict) -> dt.date | None:
+    """코스피 원천 시각이 없으면 동일 지수값의 S7 거래일로만 확인한다."""
+    ko = (d.get("kr") or {}).get("KOSPI") or {}
+    at = ko.get("at")
+    if isinstance(at, (int, float)) and at > 0:
+        return dt.datetime.fromtimestamp(at / 1000, KST).date()
+    s7 = d.get("s7") or {}
+    sk = s7.get("kospi") or {}
+    px, sp = ko.get("px"), sk.get("px")
+    if not (isinstance(px, (int, float)) and isinstance(sp, (int, float))
+            and px > 0 and abs(px - sp) < 0.011):
+        return None
+    try:
+        return dt.date.fromisoformat(s7.get("day") or "")
+    except (ValueError, TypeError):
+        return None
+
+
 def render(d: dict, now: dt.datetime, phase: str | None = None) -> tuple[str, str, str]:
     b = d.get("brief", {})
     kr, reg, s7 = d.get("kr", {}), d.get("reg", {}), d.get("s7", {})
     fut = {f["name"]: f for f in b.get("futures", [])}
     ko, kq, k2 = kr.get("KOSPI", {}), kr.get("KOSDAQ", {}), kr.get("KR200", {})
-    kday = dt.datetime.fromtimestamp(ko.get("at", 0) / 1000, KST)
+    kday = kospi_trade_date(d)
+    if kday is None or kday > now.date():
+        raise ValueError("코스피 거래일 미확인: 시황 원고 생성 보류")
     kd = f"{kday.month}/{kday.day}({WD[kday.weekday()]})"
     nf = fut.get("코스피200 야간선물", {})
     sx = next((x for x in d.get("lev", {}).get("items", []) if x["sym"] == "SOXL"), {})
@@ -126,7 +146,7 @@ def render(d: dict, now: dt.datetime, phase: str | None = None) -> tuple[str, st
     upd = ts(d.get("updated", 0))
     k = s7.get("kospi", {})
     # 국면: 오늘 국내장이 열렸고 15:30 전이면 장중(12:30 전은 오전장), 15:30 뒤면 마감, 아니면 장전
-    today = kday.date() == now.date()
+    today = kday == now.date()
     if phase is None:
         if today and now.time() < dt.time(15, 30):
             phase = "오전장" if now.time() < dt.time(12, 30) else "장중"
