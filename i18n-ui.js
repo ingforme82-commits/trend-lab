@@ -34568,6 +34568,126 @@ window.TRL_UI = {
 "vi": "Rise {0}/{1} · Sears, Lunit, 3 tỷ",
 "id": "Bangkit {0}/{1} · Sears, Lunit, 3 miliar",
 "ar": "الارتفاع {0}/{1} · سيرز، لونيت، 3 مليارات"
+},
+"삼표시멘트": {
+"_mt": 1,
+"en": "Sampyo Cement",
+"ja": "三票セメント",
+"zh-hans": "三标水泥",
+"zh-hant": "三標水泥",
+"fr": "Ciment Samyo",
+"de": "Sampyo-Zement",
+"vi": "Xi Măng Sampyo",
+"id": "Semen Samyo",
+"ar": "اسمنت سامبيو"
+},
+"💊 바이오 섹터:": {
+"_mt": 1,
+"en": "💊 Bio sector:",
+"ja": "💊バイオセクター：",
+"zh-hans": "💊生物领域：",
+"zh-hant": "💊生物領域：",
+"fr": "💊 Filière Bio :",
+"de": "💊 Biosektor:",
+"vi": "💊 Ngành sinh học:",
+"id": "💊 Sektor bio:",
+"ar": "💊 القطاع الحيوي:"
+},
+"속보 공공기관 지방 이전 확정과 코스피·비트코인 반등까지 이시각 주요뉴스": {
+"_mt": 1,
+"en": "Breaking news: Confirmation of relocation of public institutions to regional areas, KOSPI and Bitcoin rebound, major news at this time",
+"ja": "速報公共機関地方移転確定とコスピ・ビットコイン反騰まで",
+"zh-hans": "突发新闻：确认公共机构搬迁至偏远地区，KOSPI和比特币反弹，此时重大新闻",
+"zh-hant": "突發新聞：確認公共機構搬遷至偏遠地區，KOSPI和比特幣反彈，此時重大新聞",
+"fr": "Dernières nouvelles : Confirmation de la délocalisation des institutions publiques vers les zones régionales, rebond du KOSPI et du Bitcoin, actualité majeure en ce moment",
+"de": "Aktuelle Nachrichten: Bestätigung der Verlagerung öffentlicher Einrichtungen in regionale Gebiete, KOSPI- und Bitcoin-Erholung, wichtige Neuigkeiten zu diesem Zeitpunkt",
+"vi": "Tin nóng: Xác nhận di dời các tổ chức công đến các khu vực khu vực, KOSPI và Bitcoin phục hồi, tin tức quan trọng tại thời điểm này",
+"id": "Berita terkini: Konfirmasi relokasi lembaga publik ke wilayah regional, KOSPI dan Bitcoin rebound, berita utama saat ini",
+"ar": "الأخبار العاجلة: تأكيد نقل المؤسسات العامة إلى المناطق الإقليمية، وانتعاش KOSPI وBitcoin، والأخبار الرئيسية في هذا الوقت"
+},
+"그린광학": {
+"_mt": 1,
+"en": "Green Optics",
+"ja": "グリーン光学",
+"zh-hans": "绿色光学",
+"zh-hant": "綠色光學",
+"fr": "Optique verte",
+"de": "Grüne Optik",
+"vi": "Quang học xanh",
+"id": "Optik Hijau",
+"ar": "البصريات الخضراء"
+},
+"상승 {0}/{1} · 계룡건설, 현대건설, 대우건설": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Gyeryong Construction, Hyundai Construction, Daewoo Construction",
+"ja": "上昇{0}/{1}・桂龍建設、現代建設、大宇建設",
+"zh-hans": "Rise {0}/{1}·鸡龙建设、现代建设、大宇建设",
+"zh-hant": "Rise {0}/{1}·雞龍建設、現代建設、大宇建設",
+"fr": "Augmentation {0}/{1} · Gyeryong Construction, Hyundai Construction, Daewoo Construction",
+"de": "Aufstieg {0}/{1} · Gyeryong Construction, Hyundai Construction, Daewoo Construction",
+"vi": "Rise {0}/{1} · Xây dựng Gyeryong, Xây dựng Hyundai, Xây dựng Daewoo",
+"id": "Bangkit {0}/{1} · Konstruksi Gyeryong, Konstruksi Hyundai, Konstruksi Daewoo",
+"ar": "الارتفاع {0}/{1} · جيريونج للإنشاءات، هيونداي للإنشاءات، دايو للإنشاءات"
+},
+"상승 {0}/{1} · 삐아, 에이피알, 현대바이오": {
+"_mt": 1,
+"en": "Rise {0}/{1} · BBIA, APR, Hyundai Bio",
+"ja": "上昇{0}/{1}・ピア、エピアル、現代バイオ",
+"zh-hans": "崛起 {0}/{1} · BBIA、APR、现代生物",
+"zh-hant": "崛起 {0}/{1} · BBIA、APR、現代生物",
+"fr": "Hausse {0}/{1} · BBIA, APR, Hyundai Bio",
+"de": "Anstieg {0}/{1} · BBIA, APR, Hyundai Bio",
+"vi": "Tăng {0}/{1} · BBIA, APR, Hyundai Bio",
+"id": "Naik {0}/{1} · BBIA, APR, Hyundai Bio",
+"ar": "الارتفاع {0}/{1} · BBIA، APR، Hyundai Bio"
+},
+"상승 {0}/{1} · 신세계, 현대백화점, 롯데쇼핑": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Shinsegae, Hyundai Department Store, Lotte Shopping",
+"ja": "上昇{0}/{1}・新世界、現代デパート、ロッテショッピング",
+"zh-hans": "Rise {0}/{1}·新世界、现代百货、乐天购物",
+"zh-hant": "Rise {0}/{1}·新世界、現代百貨、樂天購物",
+"fr": "Montée {0}/{1} · Shinsegae, grand magasin Hyundai, Lotte Shopping",
+"de": "Aufstieg {0}/{1} · Shinsegae, Hyundai-Kaufhaus, Lotte Shopping",
+"vi": "Rise {0}/{1} · Shinsegae, Cửa hàng bách hóa Hyundai, Lotte Mua sắm",
+"id": "Bangkit {0}/{1} · Shinsegae, Toserba Hyundai, Lotte Shopping",
+"ar": "الارتفاع {0}/{1} · شينسيغاي، متجر هيونداي متعدد الأقسام، تسوق لوتي"
+},
+"상승 {0}/{1} · 엠디에스코리아, 메지온, 동원산업": {
+"_mt": 1,
+"en": "Rise {0}/{1} · MDS Korea, Mezzion, Dongwon Industries",
+"ja": "上昇{0}/{1}・Mディエスコリア、メジオン、動員産業",
+"zh-hans": "崛起 {0}/{1} · MDS 韩国、Mezzion、Dongwon Industries",
+"zh-hant": "崛起 {0}/{1} · MDS 韓國、Mezzion、Dongwon Industries",
+"fr": "Hausse {0}/{1} · MDS Corée, Mezzion, Dongwon Industries",
+"de": "Aufstieg {0}/{1} · MDS Korea, Mezzion, Dongwon Industries",
+"vi": "Rise {0}/{1} · MDS Korea, Mezzion, Dongwon Industries",
+"id": "Bangkit {0}/{1} · MDS Korea, Mezzion, Dongwon Industries",
+"ar": "الارتفاع {0}/{1} · MDS كوريا، Mezzion، Dongwon Industries"
+},
+"상승 {0}/{1} · 유니온, 삼표시멘트, KCC": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Union, Sampyo Cement, KCC",
+"ja": "上昇{0}/{1}・ユニオン、三票セメント、KCC",
+"zh-hans": "崛起 {0}/{1} · 联合、三标水泥、KCC",
+"zh-hant": "崛起 {0}/{1} · 聯合、三標水泥、KCC",
+"fr": "Augmentation {0}/{1} · Union, Sampyo Cement, KCC",
+"de": "Aufstieg {0}/{1} · Union, Sampyo Cement, KCC",
+"vi": "Rise {0}/{1} · Liên minh, Xi măng Sampyo, KCC",
+"id": "Bangkit {0}/{1} · Union, Sampyo Cement, KCC",
+"ar": "الارتفاع {0}/{1} · الاتحاد، سامبيو للأسمنت، KCC"
+},
+"오르비텍": {
+"_mt": 1,
+"en": "Orbitec",
+"ja": "オルヴィテック",
+"zh-hans": "奥比泰克",
+"zh-hant": "奧比泰克",
+"fr": "Orbitec",
+"de": "Orbitec",
+"vi": "Quỹ đạo",
+"id": "Orbitek",
+"ar": "اوربيتك"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
