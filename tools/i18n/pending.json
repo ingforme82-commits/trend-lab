@@ -20,6 +20,16 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
+"{0} KST · {1}분 지연": {
+"de": "{0} KST · {1} Minuten Verzögerung",
+"en": "{0} KST · {1} minute delay",
+"fr": "{0} KST · {1} minute de retard",
+"id": "{0} KST · penundaan {1} menit",
+"ja": "{0} KST・{1}分遅延",
+"vi": "{0} KST · {1} phút trễ",
+"zh-hans": "{0} KST · {1} 分钟延迟",
+"zh-hant": "{0} KST · {1} 分鐘延遲"
+},
 "미 의회의 대중국 반도체 수출통제 법안(S.{0}) 통과 뒤 화요일 미국장에서 반도체 섹터가 약세를 보였다.": {
 "ar": "أظهر قطاع أشباه الموصلات ضعفا في السوق الأمريكية يوم الثلاثاء بعد أن أقر الكونجرس الأمريكي مشروع قانون مراقبة تصدير أشباه الموصلات إلى الصين (س.{0}).",
 "de": "Der Halbleitersektor zeigte am Dienstag eine Schwäche auf dem US-Markt, nachdem der US-Kongress das Gesetz zur Exportkontrolle von Halbleitern nach China verabschiedet hatte (S.{0}).",
@@ -45,15 +55,17 @@
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"코스피 {0} (+{1}%) · 코스닥 {2} (-{3}%) · 삼성전자 +{4}% · SK하이닉스 -{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} -{9}% · SOXL 주간거래(증권사) ${10} (-{11}% · {12} 한국 시간 조회) · KORU 주간거래(증권사) ${13} (+{14}% · {15} 한국 시간 조회) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 공공기관 지방 이전 확정과 코스피·비트코인 반등까지 이시각 주요뉴스 · 연합인포맥스": {
-"ar": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} -{9}% · تداول SOXL الأسبوعي (شركة وساطة مالية) ${10} (-{11}% · {12} الاستعلام بالتوقيت الكوري) · تداول KORU الأسبوعي (الأوراق المالية) الشركة) ${13} (+{14}% · {15} عرض بالتوقيت الكوري) · خام غرب تكساس الوسيط ${16} (+{17}%) · برنت ${18} (+{19}%) · الأخبار العاجلة تأكيد نقل المؤسسات العامة إلى المناطق الإقليمية وانتعاش KOSPI وBitcoin الأخبار الرئيسية في الوقت الحالي · Yonhap Infomax",
-"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} -{9}% · wöchentlicher SOXL-Handel (Maklerunternehmen) ${10} (-{11}% · {12} koreanische Zeitabfrage) · wöchentlicher KORU-Handel (Wertpapierunternehmen) {13} $ (+{14}% · {15} Koreanische Zeitansicht) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Aktuelle Nachrichten Bestätigung der Verlagerung öffentlicher Institutionen in regionale Gebiete und KOSPI- und Bitcoin-Erholung Wichtige Neuigkeiten zu diesem Zeitpunkt · Yonhap Infomax",
-"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} -{9}% · SOXL weekly trading (brokerage company) ${10} (-{11}% · {12} Korean time inquiry) · KORU weekly trading (securities company) ${13} (+{14}% · {15} Korean time view) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking news Confirmation of relocation of public institutions to regional areas and KOSPI and Bitcoin rebound Major news at this time · Yonhap Infomax",
-"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} -{9}% · Négociation hebdomadaire SOXL (société de courtage) {10} $ (-{11}% · {12} enquête horaire coréenne) · Négociation hebdomadaire KORU (société de valeurs mobilières) {13} $ (+{14}% · {15} Heure coréenne) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Dernières nouvelles Confirmation de la délocalisation des institutions publiques dans les zones régionales et rebond du KOSPI et du Bitcoin Actualités majeures en ce moment · Yonhap Infomax",
-"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} -{9}% · Perdagangan mingguan SOXL (perusahaan pialang) ${10} (-{11}% · {12} penyelidikan waktu Korea) · Perdagangan mingguan KORU (perusahaan sekuritas) ${13} (+{14}% · {15} tampilan waktu Korea) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Berita terkini Konfirmasi relokasi lembaga publik ke wilayah regional dan rebound KOSPI dan Bitcoin Berita utama saat ini · Yonhap Infomax",
-"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} +{7}% · NASDAQ{8} -{9}% · Giao dịch hàng tuần SOXL (công ty môi giới) ${10} (-{11}% · {12} truy vấn theo giờ Hàn Quốc) · Giao dịch hàng tuần KORU (công ty chứng khoán) ${13} (+{14}% · {15} Chế độ xem theo giờ Hàn Quốc) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng Xác nhận việc di dời các tổ chức công đến các khu vực và sự phục hồi của KOSPI và Bitcoin Tin tức quan trọng tại thời điểm này · Yonhap Infomax",
-"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · 三星电子 +{4}% · SK Hynix -{5}% · 美国常规交易收盘 S&P{6} +{7}% · NASDAQ{8} -{9}% · SOXL 每周交易 (经纪公司) ${10} (-{11}% · {12} 韩国时间查询) · KORU 每周交易(证券公司) ${13} (+{14}% · {15}韩国时间观点) · WTI ${16} (+{17}%) · 布伦特原油 ${18} (+{19}%) · 突发新闻 确认公共机构搬迁到偏远地区以及 KOSPI 和比特币反弹 此时的重大新闻 · 韩联社 Infomax",
-"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · 三星電子 +{4}% · SK Hynix -{5}% · 美國常規交易收盤 S&P{6} +{7}% · NASDAQ{8} -{9}% · SOXL 每週交易 (經紀公司) ${10} (-{11}% · {12} 韓國時間查詢) · KORU 每週交易(證券公司) ${13} (+{14}% · {15}韓國時間觀點) · WTI ${16} (+{17}%) · 布倫特原油 ${18} (+{19}%) · 突發新聞 確認公共機構搬遷到偏遠地區以及 KOSPI 和比特幣反彈 此時的重大新聞 · 韓聯社 Infomax"
+"상승 {0}/{1} · 엑시온그룹, 계룡건설, 현대건설": {
+"en": "Rise {0}/{1} · Exion Group, Gyeryong Construction, Hyundai Construction"
+},
+"상승 {0}/{1} · 오르비텍, 비에이치아이, SNT에너지": {
+"en": "Rise {0}/{1} · Orbitec, BHI, SNT Energy"
+},
+"상승 {0}/{1} · 한전기술, 한국전력, 한전KPS": {
+"en": "Rise {0}/{1} · KEPCO Technology, Korea Electric Power Corporation, KEPCO KPS"
+},
+"엑시온그룹": {
+"en": "Exion Group"
 },
 "하나 주식전략": {
 "ar": "استراتيجية الأسهم هانا",
@@ -64,5 +76,8 @@
 "vi": "Chiến lược cổ phiếu Hana",
 "zh-hans": "韩亚股票策略",
 "zh-hant": "韓亞股票策略"
+},
+"📐 장중 {0}일선 상향 관측 — NEXT FUNDS 닛케이 더블인버스 {1}X {2}엔이 {3}일선 {4}엔 위로 (어제 {5}엔은 {6}일선 아래) · 채널 상단선 {7}엔까지 +{8}%": {
+"ja": "📐 張中{0}一線上向き観測 — NEXT FUNDS 日経ダブルインバース{1}X{2}円が{3}一線{4}円上へ(昨日{5}円は{6}一線下)・チャンネル上段線{7}円まで+{8}%"
 }
 }
