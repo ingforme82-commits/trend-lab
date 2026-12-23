@@ -35672,6 +35672,102 @@ window.TRL_UI = {
 "vi": "Trị liệu Chimera",
 "id": "Terapi Chimera",
 "ar": "Chimera Therapeutics"
+},
+"S&P{0} +{1}% · 나스닥{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 트럼프가 칩 법안에 대한 불확실성을 던진 후 미국 주식이 상승했습니다 · WSJ": {
+"_mt": 1,
+"en": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News US stocks rise after Trump casts uncertainty over chip bill · WSJ",
+"ja": "S&P{0} +{1}% · ナスダック{2} + {3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · ブレント ${9}",
+"zh-hans": "标准普尔{0} +{1}% · 纳斯达克{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 特朗普对芯片账单产生不确定性后美国股市上涨 · 华尔街日报",
+"zh-hant": "標準普爾{0} +{1}% · 納斯達克{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 特朗普對晶片賬單產生不確定性後美國股市上漲 · 華爾街日報",
+"fr": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles Les actions américaines augmentent après que Trump ait semé l'incertitude sur la facture des puces · WSJ",
+"de": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten US-Aktien steigen, nachdem Trump Unsicherheit über Chip-Rechnung äußert · WSJ",
+"vi": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng Chứng khoán Mỹ tăng sau khi Trump đưa ra quan điểm không chắc chắn về hóa đơn chip · WSJ",
+"id": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Saham AS naik setelah Trump memberikan ketidakpastian atas tagihan chip · WSJ",
+"ar": "S&P{0} +{1}% · ناسداك{2} +{3}% · SOXL ${4} (-{5}%) · كورو ${6} (-{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة الأسهم الأمريكية ترتفع بعد أن ألقى ترامب حالة من عدم اليقين بشأن فاتورة الرقائق · وول ستريت جورنال"
+},
+"속보 트럼프가 칩 법안에 대한 불확실성을 던진 후 미국 주식이 상승했습니다": {
+"_mt": 1,
+"en": "BREAKING NEWS US Stocks Rise After Trump Casts Uncertainty Over Chip Bill",
+"ja": "速報トランプがチップ法案の不確実性を投げた後、米国の株式が上昇",
+"zh-hans": "突发新闻 特朗普给奇普法案带来不确定性后美国股市上涨",
+"zh-hant": "突發新聞 特朗普給奇普法案帶來不確定性後美國股市上漲",
+"fr": "DERNIÈRES NOUVELLES Les actions américaines augmentent après que Trump ait jeté l’incertitude sur le projet de loi sur les puces",
+"de": "AKTUELLE NACHRICHTEN US-Aktien steigen, nachdem Trump Unsicherheit über Chip Bill geäußert hat",
+"vi": "TIN MỚI NHẤT Chứng khoán Mỹ tăng sau khi Trump đưa ra sự không chắc chắn về dự luật chip",
+"id": "BREAKING NEWS Saham AS Naik Setelah Trump Melemparkan Ketidakpastian Atas RUU Chip",
+"ar": "أخبار عاجلة: الأسهم الأمريكية ترتفع بعد أن ألقى ترامب حالة من عدم اليقين بشأن مشروع قانون تشيب"
+},
+"상승 {0}/{1} · 버티브 홀딩스, 로크웰 오토메이션, 캐리어 글로벌": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Vertiv Holdings, Rockwell Automation, Carrier Global",
+"ja": "上昇{0}/{1}・バーティブホールディングス、ロックウェルオートメーション、キャリアグローバル",
+"zh-hans": "上升 {0}/{1} · Vertiv Holdings、罗克韦尔自动化、Carrier Global",
+"zh-hant": "上升 {0}/{1} · Vertiv Holdings、羅克韋爾自動化、Carrier Global",
+"fr": "Hausse {0}/{1} · Vertiv Holdings, Rockwell Automation, Carrier Global",
+"de": "Aufstieg {0}/{1} · Vertiv Holdings, Rockwell Automation, Carrier Global",
+"vi": "Rise {0}/{1} · Vertiv Holdings, Rockwell Automation, Carrier Global",
+"id": "Bangkit {0}/{1} · Vertiv Holdings, Rockwell Automation, Carrier Global",
+"ar": "الارتفاع {0}/{1} · Vertiv Holdings، Rockwell Automation، Carrier Global"
+},
+"상승 {0}/{1} · 캐터필러, 디어, 파카": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Caterpillar, Deer, Parka",
+"ja": "上昇{0}/{1}・キャタピラー、ディア、パーカ",
+"zh-hans": "上升 {0}/{1} · 毛毛虫、鹿、派克大衣",
+"zh-hant": "上升 {0}/{1} · 毛毛蟲、鹿、派克大衣",
+"fr": "Montée {0}/{1} · Chenille, Cerf, Parka",
+"de": "Aufstieg {0}/{1} · Raupe, Hirsch, Parka",
+"vi": "Rise {0}/{1} · Sâu bướm, Hươu, Parka",
+"id": "Bangkit {0}/{1} · Ulat, Rusa, Jaket",
+"ar": "الارتفاع {0}/{1} · اليرقة، الغزال، سترة"
+},
+"상승 {0}/{1} · 코닝, 플렉스, TE 커넥티비티": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Corning, Flex, TE Connectivity",
+"ja": "上昇{0}/{1}・コーニング、フレックス、TEコネクティビティ",
+"zh-hans": "崛起 {0}/{1} · 康宁、Flex、TE Connectivity",
+"zh-hant": "崛起 {0}/{1} · 康寧、Flex、TE Connectivity",
+"fr": "Montée {0}/{1} · Corning, Flex, TE Connectivity",
+"de": "Anstieg {0}/{1} · Corning, Flex, TE Connectivity",
+"vi": "Rise {0}/{1} · Kết nối Corning, Flex, TE",
+"id": "Naik {0}/{1} · Konektivitas Corning, Flex, TE",
+"ar": "الارتفاع {0}/{1} · اتصال كورنينج، فليكس، TE"
+},
+"상승 {0}/{1} · 프로타고니스트 테라퓨틱스, 프락시스 프리시젼 메디신, 키메라 테라퓨틱스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Protagonist Therapeutics, Praxis Precision Medicine, Chimera Therapeutics",
+"ja": "上昇 {0}/{1}",
+"zh-hans": "Rise {0}/{1} · Protagonist Therapeutics、Praxis Precision Medicine、Chimera Therapeutics",
+"zh-hant": "Rise {0}/{1} · Protagonist Therapeutics、Praxis Precision Medicine、Chimera Therapeutics",
+"fr": "Montée {0}/{1} · Protagonist Therapeutics, Praxis Precision Medicine, Chimera Therapeutics",
+"de": "Rise {0}/{1} · Protagonist Therapeutics, Praxis Precision Medicine, Chimera Therapeutics",
+"vi": "Rise {0}/{1} · Trị liệu nhân vật chính, Y học chính xác Praxis, Trị liệu Chimera",
+"id": "Bangkit {0}/{1} · Terapi Protagonis, Pengobatan Presisi Praksis, Terapi Chimera",
+"ar": "صعود {0}/{1} · علاجات البطل، الطب العملي الدقيق، علاجات الوهم"
+},
+"중장비 및 차량": {
+"_mt": 1,
+"en": "heavy equipment and vehicles",
+"ja": "重機と車両",
+"zh-hans": "重型设备和车辆",
+"zh-hant": "重型裝置和車輛",
+"fr": "équipement et véhicules lourds",
+"de": "schweres Gerät und Fahrzeuge",
+"vi": "thiết bị nặng và xe cộ",
+"id": "alat berat dan kendaraan",
+"ar": "المعدات الثقيلة والمركبات"
+},
+"프로타고니스트 테라퓨틱스": {
+"_mt": 1,
+"en": "Protagonist Therapeutics",
+"ja": "プロタゴニスト・テラピュティクス",
+"zh-hans": "主角疗法",
+"zh-hant": "主角療法",
+"fr": "Thérapeutique protagoniste",
+"de": "Protagonistentherapeutika",
+"vi": "Nhân vật chính trị liệu",
+"id": "Terapi Protagonis",
+"ar": "علاجات بطل الرواية"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
