@@ -23,36 +23,29 @@
 "관심 종목 NXT 거래대금 {0}조": {
 "ja": "関心種目NXT取引代金{0}組"
 },
-"나쁜양파는 코스피{0} 선물이 {1}월 이후 하락 추세선 돌파를 시도 중이나 연말 얇은 장의 불트랩 가능성도 있다고 봄.": {
-"ja": "悪玉玉ねぎはコスピ{0}プレゼントが{1}月以降下落トレンド線突破を試みている中や年末薄い章のブルトラップの可能性もあると春。"
+"러시아 노바크 부총리는 {0}년 원유 생산 전망 {1}억 {2}만 톤을 유지한다고 밝힘": {
+"ja": "ロシアのノバク副首相は{0}年の原油生産見通し{1}億{2}万トンを維持すると明らかにした"
 },
-"미 의회의 AI 칩 수출통제법 통과 여파로 간밤 필라델피아 반도체지수가 {0}% 내렸고 AMD·램리서치는 {1}%대 하락.": {
-"ar": "في أعقاب إقرار الكونجرس الأمريكي لقانون مراقبة تصدير شرائح الذكاء الاصطناعي، انخفض مؤشر فيلادلفيا لأشباه الموصلات بنسبة {0}% الليلة الماضية، وانخفض مؤشر AMD وLam Research بنسبة {1}%.",
-"de": "Nach der Verabschiedung des AI Chip Export Control Act durch den US-Kongress fiel der Philadelphia Semiconductor Index gestern Abend um {0} % und AMD und Lam Research fielen um {1} %.",
-"en": "In the aftermath of the passage of the AI Chip Export Control Act by the U.S. Congress, the Philadelphia Semiconductor Index fell by {0}% last night, and AMD and Lam Research fell by {1}%.",
-"fr": "À la suite de l'adoption de l'AI Chip Export Control Act par le Congrès américain, l'indice des semi-conducteurs de Philadelphie a chuté de {0} % hier soir, et AMD et Lam Research ont chuté de {1} %.",
-"id": "Setelah disahkannya Undang-Undang Kontrol Ekspor Chip AI oleh Kongres AS, Indeks Semikonduktor Philadelphia turun {0}% tadi malam, dan AMD serta Lam Research turun {1}%.",
-"vi": "Sau khi Quốc hội Hoa Kỳ thông qua Đạo luật kiểm soát xuất khẩu chip AI, Chỉ số chất bán dẫn Philadelphia đã giảm {0}% vào đêm qua, còn AMD và Lam Research đã giảm {1}%.",
-"zh-hans": "美国国会通过AI芯片出口管制法案后，费城半导体指数昨晚下跌{0}%，AMD和Lam Research下跌{1}%。",
-"zh-hant": "美國國會透過AI晶片出口管制法案後，費城半導體指數昨晚下跌{0}%，AMD和Lam Research下跌{1}%。"
+"브렌트유 선물은 트럼프의 이란 관련 발언 뒤 {0}달러 내린 배럴당 {1}달러까지 하락": {
+"ja": "ブレント油の贈り物はトランプのイラン関連発言の後に{0}ドル下がったバレル当たり{1}ドルまで下落"
 },
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"앤트로픽의 양자 내성 암호 연구 발표 뒤 비트코인이 장중 {0}달러까지 올랐다는 보도.": {
-"ja": "アントロピックの量子耐性暗号研究発表後、ビットコインが長中{0}ドルまで上がったという報道。"
+"속보 연준이 선호하는 인플레이션 지수는 {0}월에 예상보다 높은 {1}%로 연준에 대한 압박을 가중시켰습니다": {
+"ja": "速報連盟が好むインフレ指数は、{0}月に予想より高い{1}%で連邦への圧力を加重しました"
 },
-"전력 단가도 주요 경쟁력으로 꼽힌다. 내몽골의 평균 전력요금은 각종 비용을 포함해 {0}kWh당 약 {1}달러로, 주요 도시의 절반 수준이다.": {
-"ja": "電力単価も主要競争力に挙げられる。内モンゴルの平均電力料金は各種費用を含めて{0}kWhあたり約{1}ドルで、主要都市の半分の水準である。"
+"스페이스X가 내년 엔비디아 칩을 약 {0}억 달러어치 살 예정이라는 내용이 공유됨": {
+"ja": "スペースXが来年NVIDIAチップを約{0}億ドル買う予定だという内容が共有される"
 },
-"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} -{13}% · 속보 Moderna는 올해 S&P {14}을 선도하고 있습니다. 맞춤형 암 백신의 다음 단계는 다음과 같습니다 · MarketWatch": {
-"ar": "سعر إغلاق KOSPI {0} (+{1}%) · العناصر ذات الأهمية مبلغ تداول NXT {2} تريليون · SOXL Free Jang ${3} (-{4}% · {5} عرض بالتوقيت الكوري) · KORU Free Jang ${6} (+{7}% · {8} عرض بالتوقيت الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} +{11}% · Nasdaq{12} -{13}% · كسر أخبار موديرنا هذا العام الرائدة في S&P {14}. إليك ما هو التالي بالنسبة إلى MarketWatch الخاصة بلقاحات السرطان المخصصة",
-"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitansicht) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitansicht) · {9} Siehe Zeitindex S&P{10} +{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten von Moderna in diesem Jahr Führender S&P {14}. Hier erfahren Sie, was als nächstes bei personalisierten Krebsimpfstoffen MarketWatch ansteht",
-"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time view) · KORU free market ${6} (+{7}% · {8} Korean time view) · {9} Refer to time index S&P{10} +{11}% · Nasdaq{12} -{13}% · Breaking news Moderna this year Leading S&P {14}. Here's what's next for personalized cancer vaccines MarketWatch",
-"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} Vue horaire coréenne) · Marché libre KORU ${6} (+{7}% · {8} Vue horaire coréenne) · {9} Se référer à l'indice temporel S&P{10} +{11}% · Nasdaq{12} -{13}% · Dernières nouvelles Moderna cette année Leader S&P {14}. Voici quelle est la prochaine étape pour les vaccins personnalisés contre le cancer",
-"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} tampilan waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} tampilan waktu Korea) · {9} Lihat indeks waktu S&P{10} +{11}% · Nasdaq{12} -{13}% · Berita terkini Moderna tahun ini Terkemuka S&P {14}. Inilah langkah selanjutnya untuk vaksin kanker yang dipersonalisasi MarketWatch",
-"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Xem theo giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Xem theo giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} +{11}% · Nasdaq{12} -{13}% · Tin tức nổi bật Moderna năm nay Dẫn đầu S&P {14}. Đây là bước tiến tiếp theo đối với vắc xin ung thư cá nhân hóa",
-"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间视图) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间视图) · {9} 参考时间指数 S&P{10} +{11}% · 纳斯达克{12} -{13}% · 突发新闻 Moderna今年领先标准普尔 {14}。这是个性化癌症疫苗的下一步发展 MarketWatch",
-"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間檢視) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間檢視) · {9} 參考時間指數 S&P{10} +{11}% · 納斯達克{12} -{13}% · 突發新聞 Moderna今年領先標準普爾 {14}。這是個性化癌症疫苗的下一步發展 MarketWatch"
+"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} -{13}% · 속보 연준이 선호하는 인플레이션 지수는 {14}월에 예상보다 높은 {15}%로 연준에 대한 압박을 가중시켰습니다 · CNBC": {
+"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (+{7}% · {8} الاستعلام الزمني الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} +{11}% · Nasdaq{12} -{13}% · الأخبار العاجلة ارتفع مؤشر التضخم المفضل لدى بنك الاحتياطي الفيدرالي بنسبة {14}% أعلى من المتوقع في الشهر {15}، مما زاد الضغط على بنك الاحتياطي الفيدرالي · سي إن بي سي",
+"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} +{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten werden von der Fed bevorzugt Der Inflationsindex stieg im Monat {15} um {14} % stärker als erwartet, was den Druck auf die Fed · CNBC erhöhte",
+"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time query) · KORU free market ${6} (+{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} +{11}% · Nasdaq{12} -{13}% · Breaking news Fed's preferred Inflation index rose {14}% higher than expected in month {15}, increasing pressure on Fed · CNBC",
+"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (+{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} +{11}% · Nasdaq{12} -{13}% · Dernières nouvelles L'indice d'inflation préféré de la Fed a augmenté de {14}% plus élevé que prévu au cours du mois {15}, augmentant la pression sur la Fed · CNBC",
+"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} +{11}% · Nasdaq{12} -{13}% · Berita terkini Inflasi pilihan Fed indeks naik {14}% lebih tinggi dari perkiraan di bulan {15}, meningkatkan tekanan pada Fed · CNBC",
+"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} +{11}% · Nasdaq{12} -{13}% · Tin nóng Chỉ số lạm phát ưa thích của Fed tăng {14}% cao hơn dự kiến trong tháng {15}, gia tăng áp lực lên Fed · CNBC",
+"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} +{11}% · 纳斯达克{12} -{13}% · 突发新闻美联储首选通胀指数{15}月上涨{14}%，高于预期，美联储压力加大 · CNBC",
+"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} +{11}% · 納斯達克{12} -{13}% · 突發新聞美聯儲首選通脹指數{15}月上漲{14}%，高於預期，美聯儲壓力加大 · CNBC"
 }
 }
