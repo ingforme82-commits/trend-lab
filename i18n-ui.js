@@ -35072,6 +35072,30 @@ window.TRL_UI = {
 "vi": "Tin nóng Theo truyền thông nhà nước Iran, Thống đốc Ngân hàng Trung ương Iran Abdolnasser Hemati đang dẫn đầu một phái đoàn nhằm tăng cường và mở rộng hợp tác tiền tệ và tài chính với Nga.",
 "id": "Breaking News Menurut media pemerintah Iran, Gubernur Bank Sentral Iran Abdolnasser Hemati memimpin delegasi untuk memperkuat dan memperluas kerja sama moneter dan keuangan dengan Rusia.",
 "ar": "أخبار عاجلة وفقاً لوسائل الإعلام الرسمية الإيرانية، يترأس محافظ البنك المركزي الإيراني عبد الناصر همتي وفداً لتعزيز وتوسيع التعاون النقدي والمالي مع روسيا."
+},
+"황 CEO가 팟캐스트 'No Priors' 인터뷰에서 밝힌 구상으로, 엔비디아가 장비를 직접 소유한 채 지역 클라우드 사업자(네오클라우드)에 빌려주는 모델. 장비 위치를 수명 내내 물리적·디지털로 추적할 수 있어 제…": {
+"_mt": 1,
+"en": "This is a model that CEO Hwang revealed in an interview with the podcast 'No Priors', where NVIDIA directly owns the equipment and lends it to a local cloud operator (NeoCloud). Equipment location can be physically and digitally tracked throughout its life…",
+"ja": "ファンCEOがポッドキャスト「No Priors」インタビューで明らかにした構想で、NVIDIAが機器を直接所有したまま地域クラウド事業者（ネオクラウド）に貸すモデル。装備位置を寿命を通して物理・デジタルで追跡することができました。",
+"zh-hans": "这是首席执行官 Hw​​ang 在接受播客“No Priors”采访时透露的一种模式，其中 NVIDIA 直接拥有设备并将其借给本地云运营商（NeoCloud）。设备位置可以在其整个生命周期内进行物理和数字跟踪……",
+"zh-hant": "這是執行長 Hw​​ang 在接受播客“No Priors”採訪時透露的一種模式，其中 NVIDIA 直接擁有裝置並將其借給本地雲運營商（NeoCloud）。裝置位置可以在其整個生命週期內進行物理和數字跟蹤……",
+"fr": "C'est un modèle que le PDG Hwang a révélé dans une interview avec le podcast « No Priors », où NVIDIA possède directement l'équipement et le prête à un opérateur cloud local (NeoCloud). La localisation des équipements peut être suivie physiquement et numériquement tout au long de leur durée de vie…",
+"de": "Dies ist ein Modell, das CEO Hwang in einem Interview mit dem Podcast „No Priors“ enthüllte, bei dem NVIDIA die Ausrüstung direkt besitzt und sie an einen lokalen Cloud-Betreiber (NeoCloud) verleiht. Der Standort der Ausrüstung kann während ihrer gesamten Lebensdauer physisch und digital verfolgt werden.",
+"vi": "Đây là mô hình mà CEO Hwang đã tiết lộ trong một cuộc phỏng vấn với podcast 'No Priors', nơi NVIDIA trực tiếp sở hữu thiết bị và cho một nhà điều hành đám mây địa phương (NeoCloud) mượn. Vị trí thiết bị có thể được theo dõi vật lý và kỹ thuật số trong suốt vòng đời của thiết bị…",
+"id": "Ini adalah model yang diungkapkan CEO Hwang dalam sebuah wawancara dengan podcast 'No Priors', di mana NVIDIA memiliki langsung peralatan tersebut dan meminjamkannya ke operator cloud lokal (NeoCloud). Lokasi peralatan dapat dilacak secara fisik dan digital sepanjang masa pakainya…",
+"ar": "هذا نموذج كشف عنه الرئيس التنفيذي هوانج في مقابلة مع البودكاست No Priors، حيث تمتلك NVIDIA المعدات مباشرة وتقرضها لمشغل سحابي محلي (NeoCloud). يمكن تتبع موقع المعدات ماديًا ورقميًا طوال عمرها الافتراضي..."
+},
+"속보 Moderna는 올해 S&P {0}을 선도하고 있습니다. 맞춤형 암 백신의 다음 단계는 다음과 같습니다": {
+"_mt": 1,
+"en": "BREAKING NEWS Moderna is leading the S&P {0} this year. What's next for personalized cancer vaccines:",
+"ja": "速報Modernaは今年S&P {0}をリードしています。カスタマイズされた癌ワクチンの次のステップは次のとおりです。",
+"zh-hans": "突发新闻 Moderna 今年领先标准普尔 {0}。个性化癌症疫苗的下一步是什么：",
+"zh-hant": "突發新聞 Moderna 今年領先標準普爾 {0}。個性化癌症疫苗的下一步是什麼：",
+"fr": "DERNIÈRES NOUVELLES Moderna est en tête du S&P {0} cette année. Quelle est la prochaine étape pour les vaccins personnalisés contre le cancer :",
+"de": "AKTUELLE NACHRICHTEN Moderna führt dieses Jahr den S&P {0} an. Was kommt als nächstes für personalisierte Krebsimpfstoffe:",
+"vi": "TIN MỚI NHẤT Moderna đang dẫn đầu chỉ số S&P {0} năm nay. Điều gì tiếp theo đối với vắc-xin ung thư được cá nhân hóa:",
+"id": "BREAKING NEWS Moderna memimpin S&P {0} tahun ini. Langkah selanjutnya untuk vaksin kanker yang dipersonalisasi:",
+"ar": "أخبار عاجلة تتصدر شركة Moderna مؤشر S&P {0} هذا العام. ما هي الخطوة التالية بالنسبة للقاحات السرطان الشخصية:"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
