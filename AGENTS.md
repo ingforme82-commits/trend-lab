@@ -6,6 +6,10 @@
 - **Claude를 쓸 수 없을 때만**(사용량 초과·장애) Codex가 같은 규칙으로 대신 수행하고, Claude가 돌아오면 기록을 넘긴다.
 - 매매 주문·카톡·실계좌 등 기존 금지·운영자 확인 규칙은 역할과 무관하게 그대로다.
 
+## CMO 공통 CTA (2026-12-23)
+- Claude·Codex는 원고마다 `data/study-cta.txt` 및 `data/studies.json`의 최신 일정을 확인한다. `data/site.json`은 장소·주차·무료 안내·링크, `data/curriculum.json`은 커리큘럼 원본이다. 복사해 둔 과거 CTA·기억·이전 원고를 재사용하지 않는다.
+- Oracle의 `tools/cmo_post.py`는 `study_cta.build()`를 원고 생성 시 호출한다. `ops-stats/cta.html`이나 로컬 cta.html은 더 이상 일정 원본으로 사용하지 않는다. 원본을 읽지 못하면 날짜 없이 상시 안내만 쓰고 오류를 기록한다. 투자 글은 외부 게시 초안만 생성한다.
+
 ## 공통 인계 (2026-11-12)
 - Claude가 중단되면 Codex도 같은 규칙으로 이어받는다. 시작할 때 [운영 인계](docs/OPERATIONS_HANDOFF.md)를 읽고 최신 실행 기록을 확인한다.
 - WTI 관전 기준은 운영자 지시로 **100달러 → 85달러 → 80달러(12/11)**로 바뀌었다. 실제 시세나 과거 기록을 80달러로 덮어쓰지 않는다.
