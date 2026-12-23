@@ -35972,6 +35972,66 @@ window.TRL_UI = {
 "vi": "doanh nghiệp Ferguson",
 "id": "perusahaan ferguson",
 "ar": "شركات فيرغسون"
+},
+"{0} · 유안타 {1}차전지": {
+"_mt": 1,
+"en": "{0} · Yuanta {1} Rechargeable battery",
+"ja": "{0}・ユアンタ{1}車電池",
+"zh-hans": "{0} · 元大 {1} 充电电池",
+"zh-hant": "{0} · 元大 {1} 充電電池",
+"fr": "{0} · Yuanta {1} Batterie rechargeable",
+"de": "{0} · Yuanta {1} Wiederaufladbarer Akku",
+"vi": "{0} · Yuanta {1} Pin sạc",
+"id": "{0} · Yuanta {1} Baterai isi ulang",
+"ar": "{0} · يوانتا {1} بطارية قابلة للشحن"
+},
+"● 에코프로비엠, 양극재 공장 증설 또 {0}년 연기…왜 자꾸 미뤄지나": {
+"_mt": 1,
+"en": "● Ecopro BM postpones expansion of cathode material plant for another {0} year… Why do I keep putting it off?",
+"ja": "●エコプロビエム、陽極材工場増設また{0}年延期…なぜ何度も遅れないのか",
+"zh-hans": "● Ecopro BM 正极材料工厂扩建再推迟{0}年……为什么我一再推迟？",
+"zh-hant": "● Ecopro BM 正極材料工廠擴建再推遲{0}年……為什麼我一再推遲？",
+"fr": "● Ecopro BM reporte l'agrandissement de l'usine de matériaux cathodiques d'un autre {0} an… Pourquoi est-ce que je continue de le reporter ?",
+"de": "● Ecopro BM verschiebt den Ausbau der Kathodenmaterialanlage um ein weiteres {0} Jahr … Warum schiebe ich das immer wieder auf?",
+"vi": "● Ecopro BM hoãn việc mở rộng nhà máy sản xuất vật liệu cathode thêm {0} năm nữa… Tại sao tôi lại tiếp tục trì hoãn?",
+"id": "● Ecopro BM menunda perluasan pabrik bahan katoda selama {0} tahun lagi… Mengapa saya terus menundanya?",
+"ar": "● شركة Ecopro BM تؤجل توسعة مصنع المواد الكاثودية لمدة {0} سنة أخرى... لماذا أستمر في تأجيلها؟"
+},
+"에코프로비엠": {
+"_mt": 1,
+"en": "Eco Pro BM",
+"ja": "エコプロビエム",
+"zh-hans": "生态专业 BM",
+"zh-hant": "生態專業 BM",
+"fr": "Eco Pro BM",
+"de": "Eco Pro BM",
+"vi": "Eco Pro BM",
+"id": "Ramah Lingkungan BM",
+"ar": "ايكو برو بي ام"
+},
+"에코프로비엠 {0} KRW": {
+"_mt": 1,
+"en": "Ecopro BM {0} KRW",
+"ja": "エコプロビエム {0} JPY",
+"zh-hans": "Ecopro BM {0} 韩元",
+"zh-hant": "Ecopro BM {0} 韓元",
+"fr": "Ecopro BM {0} KRW",
+"de": "Ecopro BM {0} KRW",
+"vi": "Ecopro BM {0} KRW",
+"id": "Ecopro BM {0} KRW",
+"ar": "إكوبرو بي إم {0} وون كوري جنوبي"
+},
+"속보 백악관 무역고문 “관세는 트럼프 최대 유산?한국 등 보호주의 맞설 수단”": {
+"_mt": 1,
+"en": "Breaking News White House Trade Advisor: “Tariffs are Trump’s greatest legacy? A means to combat protectionism, including in Korea.”",
+"ja": "速報ホワイトハウス貿易顧問「関税はトランプ最大遺産？韓国など保護主義対立手段」",
+"zh-hans": "突发新闻 白宫贸易顾问：“关税是特朗普最伟大的遗产？是打击保护主义的手段，包括韩国的保护主义。”",
+"zh-hant": "突發新聞 白宮貿易顧問：“關稅是特朗普最偉大的遺產？是打擊保護主義的手段，包括韓國的保護主義。”",
+"fr": "Dernières nouvelles Conseiller commercial de la Maison Blanche : \"Les tarifs douaniers sont le plus grand héritage de Trump ? Un moyen de combattre le protectionnisme, y compris en Corée.\"",
+"de": "Aktuelle Nachrichten Handelsberater des Weißen Hauses: „Zölle sind Trumps größtes Erbe? Ein Mittel zur Bekämpfung des Protektionismus, auch in Korea.“",
+"vi": "Cố vấn Thương mại Nhà Trắng: \"Thuế quan là di sản lớn nhất của Trump? Một phương tiện để chống lại chủ nghĩa bảo hộ, kể cả ở Hàn Quốc.\"",
+"id": "Breaking News Penasihat Perdagangan Gedung Putih: \"Tarif adalah warisan terbesar Trump? Sebuah sarana untuk memerangi proteksionisme, termasuk di Korea.\"",
+"ar": "الأخبار العاجلة المستشار التجاري للبيت الأبيض: \"التعريفات الجمركية هي أعظم إرث لترامب؟ وسيلة لمكافحة الحمائية، بما في ذلك في كوريا.\""
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
