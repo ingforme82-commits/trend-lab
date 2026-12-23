@@ -20,42 +20,31 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"미 의회의 대중국 반도체 수출통제 법안(S.{0}) 통과 뒤 화요일 미국장에서 반도체 섹터가 약세를 보였다.": {
-"ar": "أظهر قطاع أشباه الموصلات ضعفا في السوق الأمريكية يوم الثلاثاء بعد أن أقر الكونجرس الأمريكي مشروع قانون مراقبة تصدير أشباه الموصلات إلى الصين (س.{0}).",
-"de": "Der Halbleitersektor zeigte am Dienstag eine Schwäche auf dem US-Markt, nachdem der US-Kongress das Gesetz zur Exportkontrolle von Halbleitern nach China verabschiedet hatte (S.{0}).",
-"en": "The semiconductor sector showed weakness in the US market on Tuesday after the US Congress passed the semiconductor export control bill to China (S.{0}).",
-"fr": "Le secteur des semi-conducteurs a montré une faiblesse sur le marché américain mardi après que le Congrès américain a adopté le projet de loi sur le contrôle des exportations de semi-conducteurs vers la Chine (S.{0}).",
-"id": "Sektor semikonduktor menunjukkan pelemahan di pasar AS pada hari Selasa setelah Kongres AS mengesahkan undang-undang pengendalian ekspor semikonduktor ke Tiongkok (S.{0}).",
-"vi": "Lĩnh vực bán dẫn cho thấy sự yếu kém trên thị trường Mỹ vào thứ Ba sau khi Quốc hội Mỹ thông qua dự luật kiểm soát xuất khẩu chất bán dẫn sang Trung Quốc (S.{0}).",
-"zh-hans": "美国国会通过对华半导体出口管制法案后，周二美国市场半导体板块表现疲软(S.{0})。",
-"zh-hant": "美國國會透過對華半導體出口管制法案後，週二美國市場半導體板塊表現疲軟(S.{0})。"
+"WSJ · ✔ 복수 출처": {
+"de": "WSJ · ✔ Mehrere Quellen",
+"en": "WSJ · ✔ Multiple sources",
+"fr": "WSJ · ✔ Sources multiples",
+"vi": "WSJ · ✔ Nhiều nguồn",
+"zh-hans": "《华尔街日报》·✔ 多个来源",
+"zh-hant": "《華爾街日報》·✔ 多個來源"
 },
-"바이트댄스, 알리바바, 텐센트 등이 인텔 '크레센트 아일랜드' 칩 {0}만 개 이상을 구매하기로 약정. 금액으로는 {1}억달러를 넘을 수 있으나 확정 주문은 아직 없음. 칩당 가격은 {2}~{3}달러로 전해…": {
-"ja": "バイトダンス、アリババ、テンセントなどがインテル「クレセントアイランド」チップ{0}のみ個以上を購入することを約束。金額では{1}億ドルを超えることができるが確定注文はまだない。チップあたりの価格は{2}～{3}ドルで伝え…"
+"나쁜양파는 코스피{0} 선물이 {1}월 이후 하락 추세선 돌파를 시도 중이나 연말 얇은 장의 불트랩 가능성도 있다고 봄.": {
+"ja": "悪玉玉ねぎはコスピ{0}プレゼントが{1}月以降下落トレンド線突破を試みている中や年末薄い章のブルトラップの可能性もあると春。"
 },
-"브렌트유는 배럴당 {0}달러대, WTI는 {1}달러대로 약 {2}% 올랐고 장중 WTI {3}달러·브렌트 {4}달러를 넘었다.": {
-"ar": "ارتفع خام برنت بحوالي {2}% في نطاق {0} دولار للبرميل الواحد وخام غرب تكساس الوسيط في نطاق {1} دولار، وتجاوز خام غرب تكساس الوسيط خلال اليوم {3} دولارات وبرنت {4} دولارات.",
-"de": "Brent-Rohöl stieg um etwa {2} % im Bereich von {0} Dollar pro Barrel und WTI im Bereich von {1} Dollar, und im Tagesverlauf übertraf WTI {3} Dollar und Brent {4} Dollar.",
-"en": "Brent crude oil rose by about {2}% in the {0} dollar range per barrel and WTI in the {1} dollar range, and intraday WTI exceeded {3} dollars and Brent {4} dollars.",
-"fr": "Le pétrole brut Brent a augmenté d'environ {2} % dans la fourchette de {0} dollar par baril et le WTI dans la fourchette de {1} dollar, et le WTI intrajournalier a dépassé {3} dollars et le Brent {4} dollars.",
-"id": "Minyak mentah Brent naik sekitar {2}% dalam kisaran {0} dolar per barel dan WTI dalam kisaran {1} dolar, dan WTI intraday melebihi {3} dolar dan Brent {4} dolar.",
-"ja": "ブレント油はバレル当たり{0}ドル台、WTIは{1}ドル台で約{2}%上がり、張中WTI{3}ドル・ブレント{4}ドルを超えた。",
-"vi": "Dầu thô Brent tăng khoảng {2}% trong phạm vi {0} đô la mỗi thùng và WTI trong phạm vi {1} đô la, và WTI trong ngày đã vượt quá {3} đô la và đô la Brent {4}."
+"미 의회의 AI 칩 수출통제법 통과 여파로 간밤 필라델피아 반도체지수가 {0}% 내렸고 AMD·램리서치는 {1}%대 하락.": {
+"ar": "في أعقاب إقرار الكونجرس الأمريكي لقانون مراقبة تصدير شرائح الذكاء الاصطناعي، انخفض مؤشر فيلادلفيا لأشباه الموصلات بنسبة {0}% الليلة الماضية، وانخفض مؤشر AMD وLam Research بنسبة {1}%.",
+"de": "Nach der Verabschiedung des AI Chip Export Control Act durch den US-Kongress fiel der Philadelphia Semiconductor Index gestern Abend um {0} % und AMD und Lam Research fielen um {1} %.",
+"en": "In the aftermath of the passage of the AI Chip Export Control Act by the U.S. Congress, the Philadelphia Semiconductor Index fell by {0}% last night, and AMD and Lam Research fell by {1}%.",
+"fr": "À la suite de l'adoption de l'AI Chip Export Control Act par le Congrès américain, l'indice des semi-conducteurs de Philadelphie a chuté de {0} % hier soir, et AMD et Lam Research ont chuté de {1} %.",
+"id": "Setelah disahkannya Undang-Undang Kontrol Ekspor Chip AI oleh Kongres AS, Indeks Semikonduktor Philadelphia turun {0}% tadi malam, dan AMD serta Lam Research turun {1}%.",
+"vi": "Sau khi Quốc hội Hoa Kỳ thông qua Đạo luật kiểm soát xuất khẩu chip AI, Chỉ số chất bán dẫn Philadelphia đã giảm {0}% vào đêm qua, còn AMD và Lam Research đã giảm {1}%.",
+"zh-hans": "美国国会通过AI芯片出口管制法案后，费城半导体指数昨晚下跌{0}%，AMD和Lam Research下跌{1}%。",
+"zh-hant": "美國國會透過AI晶片出口管制法案後，費城半導體指數昨晚下跌{0}%，AMD和Lam Research下跌{1}%。"
 },
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"코스피 {0} (+{1}%) · 코스닥 {2} (-{3}%) · S{4} 기여 {5}p ({6}%) · 상승/하락 {7}/{8} · 외국인 -{9}억 · 기관 {10}억 · 속보 월스트리트가 AI 칩 수출 규제로 인해 하락한 후 미국 주식 선물이 하락했습니다. PCE 데이터 직기 · Investing.com": {
-"ja": "コスピ {0} (+{1}%) ・コスダック {2} (-{3}%) · S{4} 貢献 {5}p ({6}%) · 上昇/下落 {7}/{8} · 外国人 -{9}億 · 機関 {10}億PCEデータ織機 · Investing.com"
-},
-"하나 주식전략": {
-"ar": "استراتيجية الأسهم هانا",
-"de": "Hana-Aktienstrategie",
-"fr": "Stratégie boursière Hana",
-"id": "Strategi saham Hana",
-"ja": "ハナ株式戦略",
-"vi": "Chiến lược cổ phiếu Hana",
-"zh-hans": "韩亚股票策略",
-"zh-hant": "韓亞股票策略"
+"앤트로픽의 양자 내성 암호 연구 발표 뒤 비트코인이 장중 {0}달러까지 올랐다는 보도.": {
+"ja": "アントロピックの量子耐性暗号研究発表後、ビットコインが長中{0}ドルまで上がったという報道。"
 }
 }
