@@ -37,3 +37,27 @@ def test_curriculum_line():
     assert "2/13" not in line   # 확정 전 뒤 회차 날짜는 넣지 않는다
     assert s.curriculum_line({"series": "book", "no": 3}, cur) == ""
     assert s.curriculum_line({"series": "regular", "no": 99, "date": "2030-01-01"}, cur) == ""
+
+
+def test_cmo_html_uses_current_schedule(monkeypatch):
+    import cmo_post
+    monkeypatch.setattr(cmo_post, "gh", lambda *args: (_ for _ in ()).throw(AssertionError("legacy CTA")))
+    txt = cmo_post.cta("2026-12-23")
+    assert "12/12(토)" not in txt
+    assert "1/9(토)" in txt and "눌림목 이해" in txt
+    assert "날짜 확정 전" in txt and "12/29(화)" in txt
+    assert "최초 30분 무료" in txt
+    assert "거래량과 거래대금" in txt
+    assert txt.count('href="https://invite.kakao.com/tc/p7OX5rMjd0"') == 1
+    assert "특정 종목을 추천하지 않고 수익을 보장하지 않습니다" in txt
+    assert "1/9(토)" not in cmo_post.cta("2027-01-10")
+
+
+def test_cmo_html_missing_data_never_uses_old_cta(monkeypatch):
+    import cmo_post
+    def unavailable(*args, **kwargs):
+        raise OSError("missing")
+    monkeypatch.setattr(s, "build", unavailable)
+    monkeypatch.setattr(cmo_post, "gh", lambda *args: "12/12(토)")
+    txt = cmo_post.cta("2026-12-23")
+    assert "12/12" not in txt and "다음 일정은 TRL 사이트" in txt
