@@ -36584,6 +36584,126 @@ window.TRL_UI = {
 "vi": "Rise {0}/{1} · Neo Auto, Hwashin Precision, Taeyang Metal",
 "id": "Bangkit {0}/{1} · Neo Otomatis, Presisi Hwashin, Taeyang Metal",
 "ar": "الارتفاع {0}/{1} · نيو أوتو، هواشين بريسيشن، تايانج ميتال"
+},
+"속보 [코스닥] {0}p({1}%) 내린 {2}(장종료)": {
+"_mt": 1,
+"en": "Breaking News [KOSDAQ] {0}p({1}%) down {2} (Closed)",
+"ja": "速報 [コスダック] {0}p({1}%) 下げた {2}(長終了)",
+"zh-hans": "突发新闻 [科斯达克] {0}p({1}%) 下跌 {2}（已关闭）",
+"zh-hant": "突發新聞 [科斯達克] {0}p({1}%) 下跌 {2}（已關閉）",
+"fr": "Dernières nouvelles [KOSDAQ] {0}p({1}%) en baisse {2} (Fermé)",
+"de": "Aktuelle Nachrichten [KOSDAQ] {0}p({1}%) gesunken {2} (Geschlossen)",
+"vi": "Tin nóng [KOSDAQ] {0}p({1}%) giảm {2} (Đã đóng)",
+"id": "Berita Terkini [KOSDAQ] {0}p({1}%) turun {2} (Tutup)",
+"ar": "الأخبار العاجلة [KOSDAQ] {0}p({1}%) down {2} (مغلق)"
+},
+"PS일렉트로닉스": {
+"_mt": 1,
+"en": "PS Electronics",
+"ja": "PSエレクトロニクス",
+"zh-hans": "PS电子",
+"zh-hant": "PS電子",
+"fr": "PS Électronique",
+"de": "PS-Elektronik",
+"vi": "PS Điện tử",
+"id": "PS Elektronik",
+"ar": "بي اس للإلكترونيات"
+},
+"사피엔반도체": {
+"_mt": 1,
+"en": "Sapien Semiconductor",
+"ja": "サピエン半導体",
+"zh-hans": "智半导体",
+"zh-hant": "智半導體",
+"fr": "Sapien Semi-conducteur",
+"de": "Sapien-Halbleiter",
+"vi": "Chất bán dẫn Sapien",
+"id": "Semikonduktor Sapien",
+"ar": "سابين أشباه الموصلات"
+},
+"상승 {0}/{1} · HD현대마린솔루션, HD한국조선해양, 한화엔진": {
+"_mt": 1,
+"en": "Rise {0}/{1} · HD Hyundai Marine Solutions, HD Korea Shipbuilding & Marine Engineering, Hanwha Engine",
+"ja": "上昇{0}/{1}・HD現代マリンソリューション、HD韓国造船海洋、ハンファエンジン",
+"zh-hans": "崛起 {0}/{1} · HD 现代船舶解决方案、HD 韩国造船与海洋工程、韩华发动机",
+"zh-hant": "崛起 {0}/{1} · HD 現代船舶解決方案、HD 韓國造船與海洋工程、韓華發動機",
+"fr": "Hausse {0}/{1} · HD Hyundai Marine Solutions, HD Korea Shipbuilding & Marine Engineering, Hanwha Engine",
+"de": "Aufstieg {0}/{1} · HD Hyundai Marine Solutions, HD Korea Shipbuilding & Marine Engineering, Hanwha Engine",
+"vi": "Rise {0}/{1} · HD Hyundai Marine Solutions, HD Korea Shipbuilding & Marine Engineering, Hanwha Engine",
+"id": "Bangkit {0}/{1} · HD Hyundai Marine Solutions, HD Korea Shipbuilding & Marine Engineering, Hanwha Engine",
+"ar": "الارتفاع {0}/{1} · HD Hyundai Marine Solutions، HD Korea لبناء السفن والهندسة البحرية، Hanwha Engine"
+},
+"상승 {0}/{1} · 비아트론, 프로이천, 선익시스템": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Viatron, Proicheon, Sunic System",
+"ja": "上昇{0}/{1}・ビアトロン、プロイチョン、サンイックシステム",
+"zh-hans": "崛起 {0}/{1} · Viatron、Proicheon、Sunic 系统",
+"zh-hant": "崛起 {0}/{1} · Viatron、Proicheon、Sunic 系統",
+"fr": "Montée {0}/{1} · Viatron, Proicheon, système Sunic",
+"de": "Aufstieg {0}/{1} · Viatron, Proicheon, Sunisches System",
+"vi": "Rise {0}/{1} · Viatron, Proicheon, Sunic System",
+"id": "Bangkit {0}/{1} · Viatron, Proicheon, Sistem Sunic",
+"ar": "الارتفاع {0}/{1} · فياترون، برويتشيون، نظام سونيك"
+},
+"상승 {0}/{1} · 우리금융지주, BNK금융지주, 카카오뱅크": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Woori Financial Group, BNK Financial Group, Kakao Bank",
+"ja": "上昇{0}/{1}・ウリ金融持株、BNK金融持株、カカオバンク",
+"zh-hans": "上升{0}/{1}·友利金融集团、BNK金融集团、Kakao银行",
+"zh-hant": "上升{0}/{1}·友利金融集團、BNK金融集團、Kakao銀行",
+"fr": "Hausse {0}/{1} · Woori Financial Group, BNK Financial Group, Kakao Bank",
+"de": "Aufstieg {0}/{1} · Woori Financial Group, BNK Financial Group, Kakao Bank",
+"vi": "Rise {0}/{1} · Tập đoàn tài chính Woori, Tập đoàn tài chính BNK, Ngân hàng Kakao",
+"id": "Bangkit {0}/{1} · Woori Financial Group, BNK Financial Group, Kakao Bank",
+"ar": "الارتفاع {0}/{1} · مجموعة ووري المالية، مجموعة بي إن كيه المالية، بنك كاكاو"
+},
+"상승 {0}/{1} · 위메이드맥스, 크래프톤, NC": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Wemade Max, Krafton, NC",
+"ja": "上昇{0}/{1}・ウィメイドマックス、クラフトン、NC",
+"zh-hans": "崛起 {0}/{1} · Wemade Max，北卡罗来纳州克拉夫顿",
+"zh-hant": "崛起 {0}/{1} · Wemade Max，北卡羅來納州克拉夫頓",
+"fr": "Augmenter {0}/{1} · Wemade Max, Krafton, Caroline du Nord",
+"de": "Aufstieg {0}/{1} · Wemade Max, Krafton, NC",
+"vi": "Rise {0}/{1} · Wemade Max, Krafton, NC",
+"id": "Bangkit {0}/{1} · Wemade Max, Krafton, NC",
+"ar": "الارتفاع {0}/{1} · ويماد ماكس، كرافتون، كارولاينا الشمالية"
+},
+"상승 {0}/{1} · 코스맥스, 코스메카코리아, 현대바이오": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Cosmax, Cosmecca Korea, Hyundai Bio",
+"ja": "上昇{0}/{1}・コスマックス、コスメカコリア、現代バイオ",
+"zh-hans": "崛起 {0}/{1} · Cosmax、Cosmecca 韩国、现代 Bio",
+"zh-hant": "崛起 {0}/{1} · Cosmax、Cosmecca 韓國、現代 Bio",
+"fr": "Montée {0}/{1} · Cosmax, Cosmecca Corée, Hyundai Bio",
+"de": "Aufstieg {0}/{1} · Cosmax, Cosmecca Korea, Hyundai Bio",
+"vi": "Rise {0}/{1} · Cosmax, Cosmecca Korea, Hyundai Bio",
+"id": "Bangkit {0}/{1} · Cosmax, Cosmecca Korea, Hyundai Bio",
+"ar": "الارتفاع {0}/{1} · كوزماكس، كوزميكا كوريا، هيونداي بيو"
+},
+"위메이드맥스": {
+"_mt": 1,
+"en": "Wemade Max",
+"ja": "ウィメイドマックス",
+"zh-hans": "韦马德·麦克斯",
+"zh-hant": "韋馬德·麥克斯",
+"fr": "Nous avons fait Max",
+"de": "Wir haben Max gemacht",
+"vi": "Wemade Max",
+"id": "Kami membuat Max",
+"ar": "ويميد ماكس"
+},
+"피앤에스로보틱스": {
+"_mt": 1,
+"en": "P&S Robotics",
+"ja": "ピアンエスロボティクス",
+"zh-hans": "P&S 机器人公司",
+"zh-hant": "P&S 機器人公司",
+"fr": "Robotique P&S",
+"de": "P&S Robotik",
+"vi": "Robot P&S",
+"id": "Robotika P&S",
+"ar": "الروبوتات بي آند إس"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
