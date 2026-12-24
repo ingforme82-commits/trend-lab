@@ -14,16 +14,6 @@
 "PLUS 삼성전자선물 인버스{0}X 일봉·지지와 저항·{1}일선": {
 "ja": "PLUSサムスン電子プレゼントインバース{0}X一峰・支持と抵抗・{1}一線"
 },
-"S&P{0} +{1}% · 나스닥{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} ({7}%) · WTI ${8} · 브렌트 ${9} · 속보 {10}Shares 및 ProShares, 미국 내 암호화폐 ETF {11}개 상장 폐지 예정 · 김치터미널": {
-"ar": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} ({7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة {10} تخطط Shares وProShares لشطب {11} صناديق استثمار متداولة للعملات المشفرة في الولايات المتحدة · محطة Kimchi",
-"de": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} ({7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten {10}Shares und ProShares planen, {11} Kryptowährungs-ETFs in den USA von der Börse zu nehmen · Kimchi Terminal",
-"en": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} ({7}%) · WTI ${8} · Brent ${9} · Breaking News {10}Shares and ProShares plan to delist {11} cryptocurrency ETFs in the US · Kimchi Terminal",
-"fr": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} ({7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles {10}Shares et ProShares prévoient de radier {11} les ETF de crypto-monnaie aux États-Unis · Kimchi Terminal",
-"id": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} ({7}%) · WTI ${8} · Brent ${9} · Berita Terkini {10}Saham dan ProShares berencana untuk menghapus {11} ETF mata uang kripto di AS · Terminal Kimchi",
-"vi": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} ({7}%) · WTI ${8} · Brent ${9} · Tin nóng {10}Shares và ProShares có kế hoạch hủy niêm yết {11} quỹ ETF tiền điện tử ở Hoa Kỳ · Kimchi Terminal",
-"zh-hans": "S&P{0} +{1}% · 纳斯达克{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} ({7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 {10}Shares 和 ProShares 计划在美国摘牌 {11} 个加密货币 ETF · Kimchi Terminal",
-"zh-hant": "S&P{0} +{1}% · 納斯達克{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} ({7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 {10}Shares 和 ProShares 計劃在美國摘牌 {11} 個加密貨幣 ETF · Kimchi Terminal"
-},
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"
 },
