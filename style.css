@@ -1486,3 +1486,6 @@ html:lang(ko) .pwa-panel{word-break:keep-all}
 
 /* 12/20 주봉 고점·저점 범례 글자색(칸 색과 같게) */
 .lwhr{color:#b91c1c}.lwhs{color:#0f8a7e}
+
+/* 12/24 분석 채널 요약 — 어느 때 요약인지 */
+.ai-slot{font-size:12px;font-weight:700;padding:1px 7px;border-radius:9px;background:var(--line,#eee);margin-left:4px;white-space:nowrap}

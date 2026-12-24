@@ -4050,6 +4050,61 @@ window.TRL_UI = {
 "id": "Penting",
 "ar": "مهم"
 },
+"새벽 요약": {
+"en": "Overnight summary",
+"ja": "深夜のまとめ",
+"zh-hans": "凌晨摘要",
+"zh-hant": "凌晨摘要",
+"fr": "Résumé de la nuit",
+"de": "Nachtzusammenfassung",
+"vi": "Tóm tắt rạng sáng",
+"id": "Ringkasan dini hari",
+"ar": "ملخص الفجر"
+},
+"오전 요약": {
+"en": "Morning summary",
+"ja": "午前のまとめ",
+"zh-hans": "上午摘要",
+"zh-hant": "上午摘要",
+"fr": "Résumé du matin",
+"de": "Morgenzusammenfassung",
+"vi": "Tóm tắt buổi sáng",
+"id": "Ringkasan pagi",
+"ar": "ملخص الصباح"
+},
+"오후 요약": {
+"en": "Afternoon summary",
+"ja": "午後のまとめ",
+"zh-hans": "下午摘要",
+"zh-hant": "下午摘要",
+"fr": "Résumé de l'après-midi",
+"de": "Nachmittagszusammenfassung",
+"vi": "Tóm tắt buổi chiều",
+"id": "Ringkasan siang",
+"ar": "ملخص بعد الظهر"
+},
+"저녁 요약": {
+"en": "Evening summary",
+"ja": "夕方のまとめ",
+"zh-hans": "晚间摘要",
+"zh-hant": "晚間摘要",
+"fr": "Résumé du soir",
+"de": "Abendzusammenfassung",
+"vi": "Tóm tắt buổi tối",
+"id": "Ringkasan malam",
+"ar": "ملخص المساء"
+},
+"⚠ 지난 요약": {
+"en": "⚠ Earlier summary",
+"ja": "⚠ 前回のまとめ",
+"zh-hans": "⚠ 早前摘要",
+"zh-hant": "⚠ 早前摘要",
+"fr": "⚠ Résumé précédent",
+"de": "⚠ Frühere Zusammenfassung",
+"vi": "⚠ Tóm tắt trước đó",
+"id": "⚠ Ringkasan sebelumnya",
+"ar": "⚠ ملخص سابق"
+},
 "🧠 분석 채널 요약": {
 "en": "🧠 Analyst channel digest",
 "ja": "🧠 分析チャンネル要約",

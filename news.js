@@ -3114,7 +3114,10 @@ SOFTWARE.
     const d = aiDigest, at = d && Date.parse(d.at);
     if (!d || !(d.topics || []).length || !Number.isFinite(at) || Date.now() - at > 36 * 3600e3) { box.hidden = true; return; }
     const open = box.querySelector("details") ? (box.querySelector("details").open ? " open" : "") : " open";
-    box.innerHTML = `<details${open}><summary class="tg-head">🧠 분석 채널 요약 <small>${esc(md2(at))} ${esc(hm(at))} KST · 최근 ${esc(String(d.hours))}시간 · 채널 ${esc(String(d.n_ch))}곳 · AI 요약</small></summary>`
+    // 12/24 운영자 "저녁인데 오전 시황이면 시간이 안 맞고" — 어느 때 요약인지 표시, 다음 회차(최대 10시간 간격)를 놓쳐 11시간 넘으면 지난 요약 표시
+    const hr = parseInt(hm(at), 10), slot = hr < 6 ? "새벽 요약" : hr < 12 ? "오전 요약" : hr < 18 ? "오후 요약" : "저녁 요약";
+    const stale = Date.now() - at > 11 * 3600e3;
+    box.innerHTML = `<details${open}><summary class="tg-head">🧠 분석 채널 요약 <b class="ai-slot">${esc(slot)}</b>${stale ? ` <b class="down">⚠ 지난 요약</b>` : ""} <small>${esc(md2(at))} ${esc(hm(at))} KST · 최근 ${esc(String(d.hours))}시간 · 채널 ${esc(String(d.n_ch))}곳 · AI 요약</small></summary>`
       + `<div class="tg-grid">` + d.topics.map((tp) => `<div class="tg-card"><p class="tg-name">${esc(tp.name)}<span>${esc((tp.srcs || []).join(" · "))}</span></p><ul>`
         + (tp.bullets || []).map((b) => `<li><span class="tg-t">${esc(b)}</span></li>`).join("") + `</ul></div>`).join("")
       + `</div>` + ((d.views || []).length ? `<p class="tg-name">🧭 채널별 시장 시각</p><ul class="ai-views">` + d.views.map((v) => `<li><b class="${v.side === "상승" ? "up" : v.side === "하락" ? "down" : ""}">${esc(v.side)}</b> <span class="tg-m">${esc(v.src)}</span> ${esc(v.view)}</li>`).join("") + `</ul><p class="fine">각 채널·증권사의 의견이며 이 사이트의 판단이 아닙니다.</p>` : "")
