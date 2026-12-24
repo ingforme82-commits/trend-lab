@@ -36500,6 +36500,54 @@ window.TRL_UI = {
 "vi": "🏷️ Chủ đề do Hàn Quốc chủ trì: Yanolja",
 "id": "🏷️ Tema yang dipimpin Korea: Yanolja",
 "ar": "🏷️ موضوع بقيادة كوريا: يانوليا"
+},
+"속보 올해 마지막 IPO 제논, 코스닥 상장 첫날 장중 {0}% 급등 [종목 NOW]": {
+"_mt": 1,
+"en": "Breaking News Xenon, the last IPO of the year, surges {0}% during the first day of listing on KOSDAQ [Stock NOW]",
+"ja": "速報 今年最後のIPOキセノン、コスダック上場初日の場中{0}%急上昇[種目NOW]",
+"zh-hans": "突发新闻 Xenon，今年最后一次 IPO，在科斯达克上市首日飙升 {0}% [Stock NOW]",
+"zh-hant": "突發新聞 Xenon，今年最後一次 IPO，在科斯達克上市首日飆升 {0}% [Stock NOW]",
+"fr": "Breaking News Xenon, la dernière introduction en bourse de l'année, bondit de {0}% au cours du premier jour de cotation sur le KOSDAQ [Stock MAINTENANT]",
+"de": "Aktuelle Nachrichten Xenon, der letzte Börsengang des Jahres, steigt am ersten Tag der Notierung an der KOSDAQ um {0} % [Stock NOW]",
+"vi": "Tin nóng Xenon, đợt IPO cuối cùng trong năm, tăng {0}% trong ngày đầu tiên niêm yết trên KOSDAQ [Có hàng NGAY]",
+"id": "Breaking News Xenon, IPO terakhir tahun ini, melonjak {0}% pada hari pertama pencatatan di KOSDAQ [Stock NOW]",
+"ar": "الأخبار العاجلة ارتفاع Xenon، آخر طرح عام أولي لهذا العام، بنسبة {0}% خلال اليوم الأول من إدراجه في KOSDAQ [الأسهم الآن]"
+},
+"상승 {0}/{1} · E{2}, 지니언스, 파수AI": {
+"_mt": 1,
+"en": "Rise {0}/{1} · E{2}, Genius, Sentinel AI",
+"ja": "上昇{0}/{1}・E{2}、ジニアンス、波数AI",
+"zh-hans": "崛起 {0}/{1} · E{2}、天才、哨兵 AI",
+"zh-hant": "崛起 {0}/{1} · E{2}、天才、哨兵 AI",
+"fr": "Montée {0}/{1} · E{2}, Genius, Sentinel AI",
+"de": "Rise {0}/{1} · E{2}, Genius, Sentinel AI",
+"vi": "Rise {0}/{1} · E{2}, Thiên tài, AI canh gác",
+"id": "Bangkit {0}/{1} · E{2}, Jenius, Sentinel AI",
+"ar": "صعود {0}/{1} · E{2}، Genius، Sentinel AI"
+},
+"상승 {0}/{1} · 네오오토, 화신정공, 한국피아이엠": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Neo Auto, Hwashin Precision, Korea PIM",
+"ja": "上昇{0}/{1}・ネオオト、ファシン正孔、韓国ピアイエム",
+"zh-hans": "崛起 {0}/{1} · Neo Auto、和信精密、韩国 PIM",
+"zh-hant": "崛起 {0}/{1} · Neo Auto、和信精密、韓國 PIM",
+"fr": "Hausse {0}/{1} · Neo Auto, Hwashin Precision, Corée PIM",
+"de": "Anstieg {0}/{1} · Neo Auto, Hwashin Precision, Korea PIM",
+"vi": "Rise {0}/{1} · Neo Auto, Hwashin Precision, Korea PIM",
+"id": "Naik {0}/{1} · Neo Auto, Hwashin Precision, Korea PIM",
+"ar": "الارتفاع {0}/{1} · نيو أوتو، هواشين بريسيشن، كوريا PIM"
+},
+"상승 {0}/{1} · 비에이치, LG이노텍, HT로보틱스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · BH, LG Innotek, HT Robotics",
+"ja": "上昇{0}/{1}・ビエイチ、LGイノテック、HTロボティクス",
+"zh-hans": "崛起 {0}/{1} · BH、LG Innotek、HT Robotics",
+"zh-hant": "崛起 {0}/{1} · BH、LG Innotek、HT Robotics",
+"fr": "Montée {0}/{1} · BH, LG Innotek, HT Robotics",
+"de": "Aufstieg {0}/{1} · BH, LG Innotek, HT Robotics",
+"vi": "Tăng {0}/{1} · BH, LG Innotek, HT Robotics",
+"id": "Bangkit {0}/{1} · BH, LG Innotek, HT Robotika",
+"ar": "الارتفاع {0}/{1} · BH، LG Innotek، HT Robotics"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
