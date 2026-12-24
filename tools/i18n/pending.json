@@ -23,17 +23,49 @@
 "관심 종목 NXT 거래대금 {0}조": {
 "ja": "関心種目NXT取引代金{0}組"
 },
+"나쁜양파는 {0}/{1} 기준 하이퍼스케일러 {2}사 합산 연간 반복 매출(ARR)을 약 {3}억달러로 추정함.": {
+"ja": "悪玉ねぎは{0}/{1}基準ハイパースケーラ{2}社の合算年間繰り返し売上(ARR)を約{3}億ドルと推定した。"
+},
+"미·중은 무역 휴전을 {0}년 {1}월 {2}일까지 {3}개월 연장했고, 트럼프는 칩 수출을 다소 낮게 유지한다고 언급함.": {
+"ja": "米中は貿易休戦を{0}年{1}月{2}日まで{3}ヶ月延長し、トランプはチップ輸出をやや低く維持すると述べた。"
+},
+"미래에셋 전략은 {0}월 {1}주차 전 세계 이익 전망이 하향으로 돌아섰고 한국·호주·중국이 내렸다고 집계함.": {
+"ja": "未来アセット戦略は{0}月{1}駐車全世界利益の見通しが下向きに戻り、韓国・オーストラリア・中国が下がったと集計した。"
+},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (-{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} +{13}% · 속보 모하마드 바게르 갈리바프 의장은 목요일, 이란 최고지도자 모즈타바 하메네이가 전쟁의 시기와 방식, 그리고 협상 여부를 결정하는 지시를 · 김치터미널": {
-"ar": "سعر إغلاق KOSPI {0} (+{1}%) · العناصر محل الاهتمام مبلغ تداول NXT {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (-{7}% · {8} الاستعلام الزمني الكوري) · {9} مرجع مؤشر الوقت S&P{10} +{11}% · ناسداك{12} +{13}% · الأخبار العاجلة محمد رئيس مجلس الإدارة وقال باقر قاليباف يوم الخميس إن الزعيم الأعلى الإيراني مجتبى خامنئي أصدر تعليمات لتحديد توقيت وطريقة الحرب وما إذا كان سيتم التفاوض. · محطة الكيمتشي",
-"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (-{7}% · {8} koreanische Zeitabfrage) · {9} Zeitindexreferenz S&P{10} +{11}% · Nasdaq{12} +{13}% · Aktuelle Nachrichten Mohammad Chairman Bagher Ghalibaf sagte am Donnerstag, dass Irans Oberster Führer Mojtaba Khamenei Anweisungen gegeben habe, über den Zeitpunkt und die Art des Krieges zu entscheiden und ob Verhandlungen geführt werden sollen. Kimchi-Terminal",
-"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time query) · KORU free market ${6} (-{7}% · {8} Korean time query) · {9} Time index reference S&P{10} +{11}% · Nasdaq{12} +{13}% · Breaking news Mohammad Chairman Bagher Ghalibaf said on Thursday that Iran's Supreme Leader Mojtaba Khamenei had given instructions to decide the timing and method of war and whether to negotiate. · Kimchi Terminal",
-"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (-{7}% · {8} Requête temporelle coréenne) · {9} Référence de l'indice temporel S&P{10} +{11}% · Nasdaq{12} +{13}% · Dernières nouvelles Mohammad Président Bagher Ghalibaf a déclaré jeudi que le guide suprême iranien Mojtaba Khamenei avait donné des instructions pour décider du moment et de la méthode de la guerre et de l'opportunité de négocier. · Terminal Kimchi",
-"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (-{7}% · {8} kueri waktu Korea) · {9} Referensi indeks waktu S&P{10} +{11}% · Nasdaq{12} +{13}% · Berita terkini Ketua Mohammad Bagher Ghalibaf mengatakan pada hari Kamis bahwa Pemimpin Tertinggi Iran Mojtaba Khamenei telah memberikan instruksi untuk memutuskan waktu dan metode perang dan apakah akan bernegosiasi. · Terminal Kimchi",
-"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn theo giờ Hàn Quốc) · Thị trường tự do KORU ${6} (-{7}% · {8} Truy vấn theo giờ Hàn Quốc) · {9} Tham chiếu chỉ số thời gian S&P{10} +{11}% · Nasdaq{12} +{13}% · Tin tức nóng hổi Chủ tịch Mohammad Bagher Ghalibaf cho biết trên Hôm thứ Năm, Lãnh đạo tối cao Iran Mojtaba Khamenei đã đưa ra chỉ thị để quyết định thời gian và phương pháp chiến tranh cũng như có nên đàm phán hay không. · Trạm kim chi",
-"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的项目 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (-{7}% · {8} 韩国时间查询) · {9} 时间指数参考 S&P{10} +{11}% · 纳斯达克{12} +{13}% · 突发新闻 Mohammad主席巴格尔·加利巴夫周四表示，伊朗最高领袖哈梅内伊已发出指示，决定战争的时间、方式以及是否进行谈判。 · 泡菜码头",
-"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的專案 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (-{7}% · {8} 韓國時間查詢) · {9} 時間指數參考 S&P{10} +{11}% · 納斯達克{12} +{13}% · 突發新聞 Mohammad主席巴格爾·加利巴夫週四表示，伊朗最高領袖哈梅內伊已發出指示，決定戰爭的時間、方式以及是否進行談判。 · 泡菜碼頭"
+"예멘 후티는 사우디 셰드굼 가스 시설 공격을 주장했고, 사우디 {0}월 원유 수출은 {1}% 늘었음.": {
+"ja": "イエメン・フーティはサウジシェッドグームガス施設攻撃を主張し、サウジ{0}月の原油輸出は{1}%増えた。"
+},
+"이란혁명수비대는 {0}/{1} 호르무즈 해협 인근에서 유조선 {2}척이 기뢰에 부딪혀 폭발했다고 발표함.": {
+"ar": "أعلن الحرس الثوري الإيراني، أن {0}/{1} انفجرت ناقلة نفط {2} بعد اصطدامها بلغم بالقرب من مضيق هرمز.",
+"de": "Die iranischen Revolutionsgarden gaben bekannt, dass {0}/{1} ein Öltanker {2} explodierte, nachdem er in der Nähe der Straße von Hormus auf eine Mine gefahren war.",
+"en": "Iran's Revolutionary Guard announced that {0}/{1} an oil tanker {2} exploded after hitting a mine near the Strait of Hormuz.",
+"id": "Garda Revolusi Iran mengumumkan bahwa {0}/{1} sebuah kapal tanker minyak {2} meledak setelah menabrak ranjau di dekat Selat Hormuz.",
+"ja": "イラン革命守備隊は{0}/{1}ホルムズ海峡付近でタンカー{2}隻が機雷にぶつかって爆発したと発表した。",
+"vi": "Lực lượng Vệ binh Cách mạng Iran thông báo rằng {0}/{1} một tàu chở dầu {2} đã phát nổ sau khi va phải một quả mìn gần eo biển Hormuz.",
+"zh-hans": "伊朗革命卫队宣布，{0}/{1}一艘油轮{2}在霍尔木兹海峡附近触雷后发生爆炸。",
+"zh-hant": "伊朗革命衛隊宣佈，{0}/{1}一艘油輪{2}在霍爾木茲海峽附近觸雷後發生爆炸。"
+},
+"카이에 드 마켓은 금·은·반도체·비트코인·코스피{0}을 같은 고베타 모멘텀 흐름으로 봄.": {
+"ar": "ينظر Kaied Market إلى الذهب والفضة وأشباه الموصلات والبيتكوين وKOSPI{0} على أنها نفس تدفق الزخم عالي بيتا.",
+"de": "Kaied Market betrachtet Gold, Silber, Halbleiter, Bitcoin und KOSPI{0} als denselben Momentumfluss mit hohem Beta.",
+"en": "Kaied Market views gold, silver, semiconductors, Bitcoin, and KOSPI{0} as the same high-beta momentum flow.",
+"fr": "Kaied Market considère l'or, l'argent, les semi-conducteurs, le Bitcoin et le KOSPI{0} comme le même flux de dynamique à bêta élevé.",
+"id": "Kaied Market memandang emas, perak, semikonduktor, Bitcoin, dan KOSPI{0} sebagai aliran momentum beta tinggi yang sama.",
+"vi": "Kaied Market xem vàng, bạc, chất bán dẫn, Bitcoin và KOSPI{0} là cùng một dòng động lượng beta cao.",
+"zh-hans": "Kaied Market 将黄金、白银、半导体、比特币和 KOSPI{0} 视为相同的高贝塔动量流。",
+"zh-hant": "Kaied Market 將黃金、白銀、半導體、比特幣和 KOSPI{0} 視為相同的高貝塔動量流。"
+},
+"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (-{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} +{13}%": {
+"ar": "سعر إغلاق KOSPI {0} (+{1}%) · العناصر محل الاهتمام مبلغ تداول NXT {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (-{7}% · {8} الاستعلام الزمني الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} +{11}% · NASDAQ{12} +{13}%",
+"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (-{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} +{11}% · NASDAQ{12} +{13}%",
+"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time query) · KORU free market ${6} (-{7}% · {8} Korean time query) · {9} Refer to time index S&P{10} +{11}% · NASDAQ{12} +{13}%",
+"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (-{7}% · {8} Requête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} +{11}% · NASDAQ{12} +{13}%",
+"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (-{7}% · {8} kueri waktu Korea) · {9} Lihat indeks waktu S&P{10} +{11}% · NASDAQ{12} +{13}%",
+"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (-{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} +{11}% · NASDAQ{12} +{13}%",
+"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (-{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} +{11}% · NASDAQ{12} +{13}%",
+"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (-{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} +{11}% · NASDAQ{12} +{13}%"
 }
 }
