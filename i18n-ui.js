@@ -37107,6 +37107,18 @@ window.TRL_UI = {
 "vi": "Nhật báo kinh tế Hàn Quốc",
 "id": "Harian Ekonomi Korea",
 "ar": "كوريا الاقتصادية اليومية"
+},
+"속보 모하마드 바게르 갈리바프 의장은 목요일, 이란 최고지도자 모즈타바 하메네이가 전쟁의 시기와 방식, 그리고 협상 여부를 결정하는 지시를": {
+"_mt": 1,
+"en": "BREAKING NEWS Chairman Mohammad Bagher Ghalibaf said on Thursday that Iran's Supreme Leader Mojtaba Khamenei will issue instructions to decide the timing and method of war and whether or not to negotiate.",
+"ja": "速報モハマドバゲルガリバフ議長は木曜日、イラン最高指導者モスタバハメネイが戦争の時期と方法、そして交渉するかどうかを決定する指示を",
+"zh-hans": "突发新闻 主席穆罕默德·巴格尔·加利巴夫周四表示，伊朗最高领袖哈梅内伊将发布指示，决定战争的时间和方式以及是否进行谈判。",
+"zh-hant": "突發新聞 主席穆罕默德·巴格爾·加利巴夫週四表示，伊朗最高領袖哈梅內伊將釋出指示，決定戰爭的時間和方式以及是否進行談判。",
+"fr": "DERNIÈRES NOUVELLES Le président Mohammad Bagher Ghalibaf a déclaré jeudi que le guide suprême iranien Mojtaba Khamenei donnerait des instructions pour décider du moment et de la méthode de la guerre et de l'opportunité de négocier ou non.",
+"de": "AKTUELLE NACHRICHTEN Der Vorsitzende Mohammad Bagher Ghalibaf sagte am Donnerstag, dass Irans Oberster Führer Mojtaba Khamenei Anweisungen erteilen werde, um über den Zeitpunkt und die Methode eines Krieges zu entscheiden und darüber, ob Verhandlungen geführt werden sollen oder nicht.",
+"vi": "TIN MỚI NHẤT Chủ tịch Mohammad Bagher Ghalibaf hôm thứ Năm cho biết Lãnh đạo tối cao Iran Mojtaba Khamenei sẽ ban hành chỉ thị để quyết định thời gian và phương pháp chiến tranh cũng như có nên đàm phán hay không.",
+"id": "Ketua BREAKING NEWS Mohammad Bagher Ghalibaf mengatakan pada hari Kamis bahwa Pemimpin Tertinggi Iran Mojtaba Khamenei akan mengeluarkan instruksi untuk memutuskan waktu dan metode perang dan apakah akan bernegosiasi atau tidak.",
+"ar": "عاجل قال رئيس الجمهورية محمد باقر قاليباف، اليوم الخميس، إن المرشد الأعلى للجمهورية الإسلامية مجتبى خامنئي سيصدر تعليمات لتحديد توقيت وطريقة الحرب وما إذا كان سيتم التفاوض أم لا."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
