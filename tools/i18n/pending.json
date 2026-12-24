@@ -20,21 +20,31 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"{0} KST · {1}분 지연": {
-"de": "{0} KST · {1} Minuten Verzögerung",
-"en": "{0} KST · {1} minute delay",
-"fr": "{0} KST · {1} minute de retard",
-"id": "{0} KST · penundaan {1} menit",
-"ja": "{0} KST・{1}分遅延",
-"vi": "{0} KST · {1} phút trễ",
-"zh-hans": "{0} KST · {1} 分钟延迟",
-"zh-hant": "{0} KST · {1} 分鐘延遲"
-},
 "러시아·우크라이나 {0}시간 휴전이 시작됐다는 보도가 나옴": {
 "ja": "ロシア・ウクライナ{0}時間休戦が始まったという報道が出る"
 },
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
+},
+"속보 트럼프 \"美 최대 문제는 중국 아닌 연준…금리 세계 최저 수준이어야\"": {
+"ar": "عاجل ترامب: \"مشكلة أمريكا الكبرى ليست الصين، بل الاحتياطي الفيدرالي.. أسعار الفائدة يجب أن تكون الأدنى في العالم\"",
+"de": "Aktuelle Nachrichten Trump: „Amerikas größtes Problem ist nicht China, sondern die Federal Reserve … Die Zinssätze sollten die niedrigsten der Welt sein“",
+"en": "Breaking News Trump: “America’s biggest problem is not China, but the Federal Reserve… Interest rates should be the lowest in the world”",
+"fr": "Dernières nouvelles Trump : « Le plus gros problème de l’Amérique n’est pas la Chine, mais la Réserve fédérale… Les taux d’intérêt devraient être les plus bas du monde »",
+"id": "Breaking News Trump: “Masalah terbesar Amerika bukanlah Tiongkok, namun Federal Reserve… Suku bunga harus menjadi yang terendah di dunia”",
+"vi": "Tin nóng Trump: “Vấn đề lớn nhất của Mỹ không phải là Trung Quốc, mà là Cục Dự trữ Liên bang… Lãi suất phải thấp nhất thế giới”",
+"zh-hans": "突发新闻 特朗普：“美国最大的问题不是中国，而是美联储……利率应该是全球最低的”",
+"zh-hant": "突發新聞 特朗普：“美國最大的問題不是中國，而是美聯儲……利率應該是全球最低的”"
+},
+"코스피 {0} (+{1}%) · 코스닥 {2} (-{3}%) · 삼성전자 +{4}% · SK하이닉스 +{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 주간거래(증권사) ${10} (-{11}% · {12} 한국 시간 조회) · KORU 주간거래(증권사) ${13} (-{14}% · {15} 한국 시간 조회) · WTI ${16} (-{17}%) · 브렌트 ${18} (-{19}%) · 속보 트럼프 \"美 최대 문제는 중국 아닌 연준…금리 세계 최저 수준이어야\" · 연합인포맥스": {
+"ar": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · تداول SOXL الأسبوعي (شركة وساطة مالية) ${10} (-{11}% · {12} استعلام بالتوقيت الكوري) · تداول KORU الأسبوعي (الأوراق المالية) الشركة) ${13} (-{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (-{17}%) · برنت ${18} (-{19}%) · الأخبار العاجلة ترامب \"أكبر مشكلة في الولايات المتحدة هي الاحتياطي الفيدرالي، وليس الصين... أسعار الفائدة يجب أن تكون الأدنى في العالم\" · يونهاب إنفوماكس",
+"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} +{9}% · wöchentlicher SOXL-Handel (Maklerunternehmen) ${10} (-{11}% · {12} koreanische Zeitabfrage) · wöchentlicher KORU-Handel (Wertpapierunternehmen) {13} $ (-{14}% · {15} Koreanische Zeit anzeigen) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Aktuelle Nachrichten Trump „Das größte Problem in den USA ist die Federal Reserve, nicht China... Die Zinssätze sollten die niedrigsten der Welt sein“ · Yonhap Infomax",
+"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL weekly trading (brokerage company) ${10} (-{11}% · {12} Korean time inquiry) · KORU weekly trading (securities company) ${13} (-{14}% · {15} View Korean time) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News Trump \"The biggest problem in the U.S. is the Federal Reserve, not China... Interest rates should be the lowest in the world\" · Yonhap Infomax",
+"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · Négociation hebdomadaire SOXL (société de courtage) {10} $ (-{11}% · {12} enquête horaire coréenne) · Négociation hebdomadaire KORU (société de valeurs mobilières) {13} $ (-{14}% · {15} Afficher l'heure coréenne) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Dernières nouvelles Trump \"Le plus gros problème aux États-Unis est la Réserve fédérale, pas la Chine... Les taux d'intérêt devraient être les plus bas du monde\" · Yonhap Infomax",
+"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · Perdagangan mingguan SOXL (perusahaan pialang) ${10} (-{11}% · {12} penyelidikan waktu Korea) · Perdagangan mingguan KORU (perusahaan sekuritas) ${13} (-{14}% · {15} Lihat waktu Korea) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News Trump \"Masalah terbesar di AS adalah Federal Reserve, bukan Tiongkok... Suku bunga harus menjadi yang terendah di dunia\" · Yonhap Infomax",
+"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix +{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} +{7}% · NASDAQ{8} +{9}% · Giao dịch hàng tuần SOXL (công ty môi giới) ${10} (-{11}% · {12} yêu cầu theo giờ Hàn Quốc) · Giao dịch hàng tuần KORU (công ty chứng khoán) ${13} (-{14}% · {15} Xem giờ Hàn Quốc) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Tin nóng Trump \"Vấn đề lớn nhất ở Mỹ là Cục Dự trữ Liên bang, không phải Trung Quốc... Lãi suất phải thấp nhất thế giới\" · Yonhap Infomax",
+"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · 三星电子 +{4}% · SK Hynix +{5}% · 美国常规交易收盘 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 每周交易 (经纪公司) ${10} (-{11}% · {12} 韩国时间查询) · KORU 每周交易(证券公司) ${13} (-{14}% · {15} 查看韩国时间) · WTI ${16} (-{17}%) · 布伦特原油 ${18} (-{19}%) · 突发新闻 特朗普“美国最大的问题是美联储，而不是中国...利率应该是世界最低的” · 韩联社 Infomax",
+"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · 三星電子 +{4}% · SK Hynix +{5}% · 美國常規交易收盤 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 每週交易 (經紀公司) ${10} (-{11}% · {12} 韓國時間查詢) · KORU 每週交易(證券公司) ${13} (-{14}% · {15} 檢視韓國時間) · WTI ${16} (-{17}%) · 布倫特原油 ${18} (-{19}%) · 突發新聞 特朗普“美國最大的問題是美聯儲，而不是中國...利率應該是世界最低的” · 韓聯社 Infomax"
 },
 "📐 장중(정규장) {0}일선 상향 관측 — SK스퀘어 {1}원이 {2}일선 {3}원 위로 (어제 {4}원은 {5}일선 아래) · 채널 상단선 {6}원까지 -{7}%": {
 "ar": "📐 التداول اليومي (السوق العادي) {0} ملاحظة تصاعدية للخط - مربع SK {1} فاز فوق الخط {2} و{3} فاز ({4} فاز بالأمس أسفل الخط {5}) · الخط العلوي للقناة يصل إلى {6} فاز -{7}%",

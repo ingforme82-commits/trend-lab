@@ -36404,6 +36404,102 @@ window.TRL_UI = {
 "vi": "xenon",
 "id": "xenon",
 "ar": "زينون"
+},
+"상승 {0}/{1} · 그린광학, RF머트리얼즈, 하나에어로": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Green Optics, RF Materials, Hana Aero",
+"ja": "上昇{0}/{1} ・グリーン光学、RFマトリアルズ、ハナエアロ",
+"zh-hans": "崛起 {0}/{1} · 绿色光学、射频材料、Hana Aero",
+"zh-hant": "崛起 {0}/{1} · 綠色光學、射頻材料、Hana Aero",
+"fr": "Montée {0}/{1} · Optique verte, matériaux RF, Hana Aero",
+"de": "Rise {0}/{1} · Grüne Optik, RF-Materialien, Hana Aero",
+"vi": "Rise {0}/{1} · Quang học xanh, Vật liệu RF, Hana Aero",
+"id": "Bangkit {0}/{1} · Optik Hijau, Material RF, Hana Aero",
+"ar": "الارتفاع {0}/{1} · البصريات الخضراء، مواد الترددات اللاسلكية، هناء إيرو"
+},
+"상승 {0}/{1} · 다우데이타, 키움증권, 미래에셋증권": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Dow Data, Kiwoom Securities, Mirae Asset Securities",
+"ja": "上昇{0}/{1}・ダウデータ、キウム証券、未来アセット証券",
+"zh-hans": "上涨 {0}/{1} · 道琼斯数据、Kiwoom 证券、未来资产证券",
+"zh-hant": "上漲 {0}/{1} · 道瓊斯資料、Kiwoom 證券、未來資產證券",
+"fr": "Hausse {0}/{1} · Dow Data, Kiwoom Securities, Mirae Asset Securities",
+"de": "Anstieg {0}/{1} · Dow Data, Kiwoom Securities, Mirae Asset Securities",
+"vi": "Rise {0}/{1} · Dow Data, Kiwoom Securities, Mirae Asset Securities",
+"id": "Naik {0}/{1} · Dow Data, Kiwoom Securities, Mirae Asset Securities",
+"ar": "الارتفاع {0}/{1} · بيانات داو، وكيوم سيكيوريتيز، وميراي أسيت سيكيوريتيز"
+},
+"상승 {0}/{1} · 아주IB투자, 미래에셋벤처투자, SV인베스트먼트": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Aju IB Investment, Mirae Asset Venture Investment, SV Investment",
+"ja": "上昇{0}/{1}・非常IB投資、未来アセットベンチャー投資、SVインベストメント",
+"zh-hans": "上升{0}/{1} · Aju IB Investment、Mirae Asset Venture Investment、SV Investment",
+"zh-hant": "上升{0}/{1} · Aju IB Investment、Mirae Asset Venture Investment、SV Investment",
+"fr": "Hausse {0}/{1} · Investissement Aju IB, Investissement Mirae Asset Venture, Investissement SV",
+"de": "Aufstieg {0}/{1} · Aju IB Investment, Mirae Asset Venture Investment, SV Investment",
+"vi": "Rise {0}/{1} · Aju IB Investment, Mirae Asset Venture Investment, SV Investment",
+"id": "Bangkit {0}/{1} · Investasi Aju IB, Investasi Ventura Aset Mirae, Investasi SV",
+"ar": "الارتفاع {0}/{1} · Aju IB Investment، Mirae Asset Venture Investment، SV Investment"
+},
+"상승 {0}/{1} · 제논, 아이티센씨티에스, 카페{2}": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Zenon, IT CTS, Cafe{2}",
+"ja": "上昇 {0}/{1} ・キセノン、ハイチセンシティエス、カフェ{2}",
+"zh-hans": "崛起 {0}/{1} · Zenon、IT CTS、咖啡馆{2}",
+"zh-hant": "崛起 {0}/{1} · Zenon、IT CTS、咖啡館{2}",
+"fr": "Rise {0}/{1} · Zenon, IT CTS, Café{2}",
+"de": "Rise {0}/{1} · Zenon, IT CTS, Café{2}",
+"vi": "Rise {0}/{1} · Zenon, IT CTS, Cafe{2}",
+"id": "Bangkit {0}/{1} · Zenon, IT CTS, Kafe{2}",
+"ar": "الارتفاع {0}/{1} · زينون، IT CTS، مقهى{2}"
+},
+"상승 {0}/{1} · 파이오링크, 오이솔루션, 자화전자": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Piolink, Oi Solution, Jahwa Electronics",
+"ja": "上昇{0}/{1}・パイオリンク、オイソリューション、磁化電子",
+"zh-hans": "崛起{0}/{1} · Piolink、Oi Solution、家化电子",
+"zh-hant": "崛起{0}/{1} · Piolink、Oi Solution、家化電子",
+"fr": "Montée {0}/{1} · Piolink, Oi Solution, Jahwa Electronics",
+"de": "Rise {0}/{1} · Piolink, Oi Solution, Jahwa Electronics",
+"vi": "Rise {0}/{1} · Piolink, Giải pháp Oi, Jahwa Electronics",
+"id": "Bangkit {0}/{1} · Piolink, Oi Solution, Jahwa Electronics",
+"ar": "الارتفاع {0}/{1} · بايولينك، أوي سوليوشن، جهوا للإلكترونيات"
+},
+"아이티센씨티에스": {
+"_mt": 1,
+"en": "IT CTS",
+"ja": "ハイチセンシティエス",
+"zh-hans": "信息技术CTS",
+"zh-hant": "資訊科技CTS",
+"fr": "CTS informatique",
+"de": "IT-CTS",
+"vi": "CTS CNTT",
+"id": "ITU CTS",
+"ar": "تكنولوجيا المعلومات CTS"
+},
+"오가노이드사이언스": {
+"_mt": 1,
+"en": "Organoid Science",
+"ja": "オルガノイドサイエンス",
+"zh-hans": "类器官科学",
+"zh-hant": "類器官科學",
+"fr": "Science organoïde",
+"de": "Organoidwissenschaft",
+"vi": "Khoa học hữu cơ",
+"id": "Ilmu Organoid",
+"ar": "علم الأعضاء"
+},
+"🏷️ 한국 주도 테마: 야놀자(Yanolja)": {
+"_mt": 1,
+"en": "🏷️ Korea-led theme: Yanolja",
+"ja": "🏷️韓国主導テーマ：ヤノルジャ（Yanolja）",
+"zh-hans": "🏷️韩国主导的主题：Yanolja",
+"zh-hant": "🏷️韓國主導的主題：Yanolja",
+"fr": "🏷️ Thème dirigé par la Corée : Yanolja",
+"de": "🏷️ Von Korea geleitetes Thema: Yanolja",
+"vi": "🏷️ Chủ đề do Hàn Quốc chủ trì: Yanolja",
+"id": "🏷️ Tema yang dipimpin Korea: Yanolja",
+"ar": "🏷️ موضوع بقيادة كوريا: يانوليا"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
