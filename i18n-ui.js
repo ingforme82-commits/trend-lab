@@ -36548,6 +36548,42 @@ window.TRL_UI = {
 "vi": "Tăng {0}/{1} · BH, LG Innotek, HT Robotics",
 "id": "Bangkit {0}/{1} · BH, LG Innotek, HT Robotika",
 "ar": "الارتفاع {0}/{1} · BH، LG Innotek، HT Robotics"
+},
+"상승 {0}/{1} · E{2}, 지니언스, 엔키화이트햇": {
+"_mt": 1,
+"en": "Rise {0}/{1} · E{2}, Genius, Enki White Hat",
+"ja": "上昇{0}/{1}・E{2}、ジニアンス、エンキーホワイトハット",
+"zh-hans": "崛起 {0}/{1} · E{2}、天才、恩基白帽",
+"zh-hant": "崛起 {0}/{1} · E{2}、天才、恩基白帽",
+"fr": "Rise {0}/{1} · E{2}, Génie, Enki Chapeau Blanc",
+"de": "Rise {0}/{1} · E{2}, Genius, Enki White Hat",
+"vi": "Rise {0}/{1} · E{2}, Thiên tài, Mũ trắng Enki",
+"id": "Bangkit {0}/{1} · E{2}, Jenius, Topi Putih Enki",
+"ar": "صعود {0}/{1} · E{2}، العبقري، إنكي وايت هات"
+},
+"상승 {0}/{1} · 그린광학, 켄코아에어로스페이스, RF머트리얼즈": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Green Optics, Kencore Aerospace, RF Materials",
+"ja": "上昇{0}/{1}・グリーン光学、ケンコアエアロスペース、RFマトリアルズ",
+"zh-hans": "崛起 {0}/{1} · 绿色光学、Kencore Aerospace、RF Materials",
+"zh-hant": "崛起 {0}/{1} · 綠色光學、Kencore Aerospace、RF Materials",
+"fr": "Montée {0}/{1} · Optique verte, Kencore Aerospace, matériaux RF",
+"de": "Rise {0}/{1} · Green Optics, Kencore Aerospace, RF Materials",
+"vi": "Rise {0}/{1} · Quang học xanh, Hàng không vũ trụ Kencore, Vật liệu RF",
+"id": "Bangkit {0}/{1} · Optik Hijau, Kencore Aerospace, Material RF",
+"ar": "الارتفاع {0}/{1} · Green Optics، Kencore Aerospace، RF Materials"
+},
+"상승 {0}/{1} · 네오오토, 화신정공, 태양금속": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Neo Auto, Hwashin Precision, Taeyang Metal",
+"ja": "上昇{0}/{1}・ネオオート、化身正孔、太陽金属",
+"zh-hans": "Rise {0}/{1} · Neo Auto、和信精密、太阳金属",
+"zh-hant": "Rise {0}/{1} · Neo Auto、和信精密、太陽金屬",
+"fr": "Montée {0}/{1} · Neo Auto, Hwashin Precision, Taeyang Metal",
+"de": "Rise {0}/{1} · Neo Auto, Hwashin Precision, Taeyang Metal",
+"vi": "Rise {0}/{1} · Neo Auto, Hwashin Precision, Taeyang Metal",
+"id": "Bangkit {0}/{1} · Neo Otomatis, Presisi Hwashin, Taeyang Metal",
+"ar": "الارتفاع {0}/{1} · نيو أوتو، هواشين بريسيشن، تايانج ميتال"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
