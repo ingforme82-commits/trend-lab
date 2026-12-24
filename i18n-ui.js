@@ -37383,6 +37383,78 @@ window.TRL_UI = {
 "vi": "Rise {0}/{1} · Lượng tử, Antropic, Coreweave",
 "id": "Bangkit {0}/{1} · Quantinum, Antropik, Coreweave",
 "ar": "الارتفاع {0}/{1} · الكم، أنتروبيك، كورويف"
+},
+"속보 {0}Shares 및 ProShares, 미국 내 암호화폐 ETF {1}개 상장 폐지 예정": {
+"_mt": 1,
+"en": "Breaking News {0}Shares and ProShares plan to delist {1} cryptocurrency ETFs in the US",
+"ja": "速報{0}SharesおよびProShares、米国内暗号通貨ETF{1}個上場廃止予定",
+"zh-hans": "突发新闻 {0}Shares 和 ProShares 计划在美国摘牌 {1} 个加密货币 ETF",
+"zh-hant": "突發新聞 {0}Shares 和 ProShares 計劃在美國摘牌 {1} 個加密貨幣 ETF",
+"fr": "Dernières nouvelles {0}Shares et ProShares prévoient de radier {1} les ETF de crypto-monnaie aux États-Unis",
+"de": "Aktuelle Nachrichten {0}Shares und ProShares planen, {1} Kryptowährungs-ETFs in den USA von der Börse zu nehmen",
+"vi": "Tin nóng {0}Shares và ProShares có kế hoạch hủy niêm yết {1} quỹ ETF tiền điện tử ở Hoa Kỳ",
+"id": "Berita Terkini {0}Saham dan ProShares berencana untuk menghapus {1} ETF mata uang kripto di AS",
+"ar": "الأخبار العاجلة {0}تخطط Shares وProShares لشطب {1} صناديق الاستثمار المتداولة للعملات المشفرة في الولايات المتحدة"
+},
+"📐 장중 {0}일선 상향 관측 — 웨스턴디지털 ${1}가 {2}일선 ${3} 위로 (어제 ${4}는 {5}일선 아래) · 채널 상단선 ${6}까지 +{7}%": {
+"_mt": 1,
+"en": "📐 Intraday {0} upward observation — Western Digital ${1} is above the {2} line ${3} (yesterday ${4} is below the {5} line) · +{7}% to the upper line of the channel ${6}",
+"ja": "📐 長中{0}一線上向き観測 — ウエスタンデジタル${1}が{2}一線${3}上（昨日${4}は{5}一線下）・チャンネル上段${6}まで+{7}%",
+"zh-hans": "📐 盘中{0}向上观察——西部数据${1}在{2}线${3}上方（昨天${4}在{5}线下方）·+{7}%至通道${6}上方线",
+"zh-hant": "📐 盤中{0}向上觀察——西部資料${1}在{2}線${3}上方（昨天${4}在{5}線下方）·+{7}%至通道${6}上方線",
+"fr": "📐 Observation ascendante intrajournalière {0} — Western Digital ${1} est au-dessus de la ligne {2} ${3} (hier ${4} est en dessous de la ligne {5}) · +{7}% à la ligne supérieure du canal ${6}",
+"de": "📐 Intraday {0} Aufwärtsbeobachtung – Western Digital ${1} liegt über der {2}-Linie ${3} (gestern lag ${4} unter der {5}-Linie) · +{7}% zur oberen Linie des Kanals ${6}",
+"vi": "📐 Quan sát hướng lên trong ngày {0} — Western Digital ${1} nằm trên đường {2} ${3} (ngày hôm qua ${4} nằm dưới đường {5}) · +{7}% so với đường trên của kênh ${6}",
+"id": "📐 Pengamatan intraday {0} ke atas — Western Digital ${1} berada di atas garis {2} ${3} (kemarin ${4} berada di bawah garis {5}) · +{7}% ke garis atas saluran ${6}",
+"ar": "📐 المراقبة اللحظية {0} الصعودية — Western Digital ${1} أعلى الخط {2} ${3} (أمس ${4} تحت الخط {5}) · +{7}% إلى الخط العلوي للقناة ${6}"
+},
+"상승 {0}/{1} · 델테크놀로지, 슈퍼 마이크로 컴퓨터, 넷앱": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Dell Technology, Super Micro Computer, NetApp",
+"ja": "上昇{0}/{1}・デルテクノロジー、スーパーマイコン、ネットアプリ",
+"zh-hans": "崛起 {0}/{1} · 戴尔科技、超微电脑、NetApp",
+"zh-hant": "崛起 {0}/{1} · 戴爾科技、超微電腦、NetApp",
+"fr": "Augmentation {0}/{1} · Technologie Dell, Super Micro Computer, NetApp",
+"de": "Rise {0}/{1} · Dell Technology, Super Micro Computer, NetApp",
+"vi": "Rise {0}/{1} · Công nghệ Dell, Máy tính siêu nhỏ, NetApp",
+"id": "Bangkit {0}/{1} · Teknologi Dell, Komputer Super Mikro, NetApp",
+"ar": "الارتفاع {0}/{1} · تقنية Dell، Super Micro Computer، NetApp"
+},
+"상승 {0}/{1} · 스카이댄스, TKO 그룹 홀딩스, 워너 뮤직 그룹": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Skydance, TKO Group Holdings, Warner Music Group",
+"ja": "上昇{0}/{1}・スカイダンス、TKOグループホールディングス、ワーナーミュージックグループ",
+"zh-hans": "崛起 {0}/{1} · Skydance、TKO 集团控股、华纳音乐集团",
+"zh-hant": "崛起 {0}/{1} · Skydance、TKO 集團控股、華納音樂集團",
+"fr": "Montée {0}/{1} · Skydance, TKO Group Holdings, Warner Music Group",
+"de": "Rise {0}/{1} · Skydance, TKO Group Holdings, Warner Music Group",
+"vi": "Rise {0}/{1} · Skydance, TKO Group Holdings, Tập đoàn âm nhạc Warner",
+"id": "Bangkit {0}/{1} · Skydance, TKO Group Holdings, Warner Music Group",
+"ar": "الارتفاع {0}/{1} · Skydance، TKO Group Holdings، Warner Music Group"
+},
+"상승 {0}/{1} · 앤트로픽, 퀀티넘, 코어위브": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Antropic, Quantinum, Coreweave",
+"ja": "上昇{0}/{1}・アントロピック、クォンティナム、コアウィブ",
+"zh-hans": "崛起 {0}/{1} · Antropic、Quantinum、Coreweave",
+"zh-hant": "崛起 {0}/{1} · Antropic、Quantinum、Coreweave",
+"fr": "Montée {0}/{1} · Antropique, Quantinum, Coreweave",
+"de": "Rise {0}/{1} · Antropic, Quantinum, Coreweave",
+"vi": "Rise {0}/{1} · Antropic, Quantinum, Coreweave",
+"id": "Bangkit {0}/{1} · Antropik, Quantinum, Coreweave",
+"ar": "الارتفاع {0}/{1} · أنتروبيك، كوانتينوم، كورويف"
+},
+"상승 {0}/{1} · 폭스 Class A, 시리우스 XM 홀딩스, 폭스 Class B": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Fox Class A, Sirius XM Holdings, Fox Class B",
+"ja": "上昇{0}/{1}・フォックスクラスA、シリウスXMホールディングス、フォックスクラスB",
+"zh-hans": "崛起 {0}/{1} · Fox A 级、Sirius XM Holdings、Fox B 级",
+"zh-hant": "崛起 {0}/{1} · Fox A 級、Sirius XM Holdings、Fox B 級",
+"fr": "Hausse {0}/{1} · Fox Classe A, Sirius XM Holdings, Fox Classe B",
+"de": "Rise {0}/{1} · Fox-Klasse A, Sirius XM Holdings, Fox-Klasse B",
+"vi": "Rise {0}/{1} · Fox loại A, Sirius XM Holdings, Fox loại B",
+"id": "Bangkit {0}/{1} · Fox Kelas A, Sirius XM Holdings, Fox Kelas B",
+"ar": "الارتفاع {0}/{1} · Fox Class A، Sirius XM Holdings، Fox Class B"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
