@@ -37275,6 +37275,114 @@ window.TRL_UI = {
 "vi": "Chiến lược đầu tư Hanwha · Chiến lược Daishin · Tình hình thị trường · Câu lạc bộ đầu tư giá trị",
 "id": "Strategi investasi Hanwha · Strategi Daishin · Situasi pasar · Klub investasi nilai",
 "ar": "استراتيجية هانوا للاستثمار · استراتيجية دايشين · وضع السوق · نادي استثمار القيمة"
+},
+"· 돌파 포함 선 위 {0}개 · TSMC ADR": {
+"_mt": 1,
+"en": "· {0} above line including breakout · TSMC ADR",
+"ja": "・突破含む線上{0}個・TSMC ADR",
+"zh-hans": "· {0} 以上线，包括突破 · 台积电 ADR",
+"zh-hant": "· {0} 以上線，包括突破 · 臺積電 ADR",
+"fr": "· {0} au-dessus de la ligne, y compris la cassure · TSMC ADR",
+"de": "· {0} über der Linie einschließlich Ausbruch · TSMC ADR",
+"vi": "· {0} trên đường bao gồm đột phá · TSMC ADR",
+"id": "· {0} di atas garis termasuk breakout · TSMC ADR",
+"ar": "· {0} السطر أعلاه بما في ذلك الاختراق · TSMC ADR"
+},
+"S&P{0} +{1}% · 나스닥{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 브렌트 ${9} · 속보 [속보]뉴욕증시, 산타랠리 기대감에 상승 출발…나스닥 {10}·{11}%↑ · 뉴시스": {
+"_mt": 1,
+"en": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News [Breaking News] New York stock market starts rising on expectations of Santa rally... NASDAQ {10}·{11}%↑ · Newsis",
+"ja": "S&P{0} +{1}% · ナスダック{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · ブレント ${9}ナスダック {10}・{11}%↑ · ニューシス",
+"zh-hans": "标准普尔{0} +{1}% · 纳斯达克{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 [突发新闻] 纽约股市在圣诞老人集会的预期下开始上涨...纳斯达克 {10}·{11}%↑ · Newsis",
+"zh-hant": "標準普爾{0} +{1}% · 納斯達克{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 [突發新聞] 紐約股市在聖誕老人集會的預期下開始上漲...納斯達克 {10}·{11}%↑ · Newsis",
+"fr": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles [Breaking News] La bourse de New York commence à augmenter face aux attentes du rallye du Père Noël... NASDAQ {10}·{11}%↑ · Newsis",
+"de": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten [Breaking News] Der New Yorker Aktienmarkt beginnt aufgrund der Erwartung einer Weihnachtsrallye zu steigen... NASDAQ {10}·{11}% ↑ · Newsis",
+"vi": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Tin nóng [Tin nóng] Thị trường chứng khoán New York bắt đầu tăng nhờ kỳ vọng về cuộc biểu tình của ông già Noel... NASDAQ {10}·{11}%↑ · Newsis",
+"id": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Berita Terkini [Breaking News] Pasar saham New York mulai naik karena ekspektasi reli Santa... NASDAQ {10}·{11}%↑ · Newsis",
+"ar": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (+{5}%) · KORU ${6} (+{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة [أخبار عاجلة] سوق الأسهم في نيويورك يبدأ في الارتفاع وسط توقعات بارتفاع سانتا... ناسداك {10}·{11}%↑ · الأخبار"
+},
+"속보 [속보]뉴욕증시, 산타랠리 기대감에 상승 출발…나스닥 {0}·{1}%↑": {
+"_mt": 1,
+"en": "Breaking News [Breaking News] New York stock market starts rising on expectations of Santa Rally... NASDAQ {0}·{1}%↑",
+"ja": "速報【速報】ニューヨーク証券市場、サンタラリー期待感に上昇出発…ナスダック{0}・{1}%↑",
+"zh-hans": "突发新闻 【突发新闻】纽约股市在圣诞老人集会的预期下开始上涨...纳斯达克{0}·{1}%↑",
+"zh-hant": "突發新聞 【突發新聞】紐約股市在聖誕老人集會的預期下開始上漲...納斯達克{0}·{1}%↑",
+"fr": "Dernières nouvelles [Breaking News] La bourse de New York commence à augmenter suite aux attentes du Santa Rally... NASDAQ {0}·{1}%↑",
+"de": "Aktuelle Nachrichten [Aktuelle Nachrichten] Der New Yorker Aktienmarkt beginnt aufgrund der Erwartungen der Santa-Rallye zu steigen... NASDAQ {0}·{1}% ↑",
+"vi": "Breaking News [Breaking News] Thị trường chứng khoán New York bắt đầu tăng nhờ kỳ vọng về Santa Rally... NASDAQ {0}·{1}%↑",
+"id": "Breaking News [Breaking News] Pasar saham New York mulai naik seiring ekspektasi Santa Rally... NASDAQ {0}·{1}%↑",
+"ar": "الأخبار العاجلة [أخبار عاجلة] سوق الأسهم في نيويورك يبدأ في الارتفاع وسط توقعات برالي سانتا... ناسداك {0}·{1}%↑"
+},
+"벤딩 스푼스": {
+"_mt": 1,
+"en": "bending spoons",
+"ja": "曲げスプーン",
+"zh-hans": "弯勺",
+"zh-hant": "彎勺",
+"fr": "cuillères à plier",
+"de": "Biegen von Löffeln",
+"vi": "thìa uốn",
+"id": "sendok lentur",
+"ar": "ملاعق الانحناء"
+},
+"상승 {0}/{1} · 샌디스크, 델테크놀로지, 슈퍼 마이크로 컴퓨터": {
+"_mt": 1,
+"en": "Rise {0}/{1} · SanDisk, Dell Technology, Super Micro Computer",
+"ja": "上昇{0}/{1}・サンディスク、デルテクノロジー、スーパーマイコン",
+"zh-hans": "崛起{0}/{1}·闪迪、戴尔科技、超微电脑",
+"zh-hant": "崛起{0}/{1}·閃迪、戴爾科技、超微電腦",
+"fr": "Montée {0}/{1} · SanDisk, technologie Dell, Super Micro Computer",
+"de": "Rise {0}/{1} · SanDisk, Dell Technology, Super Micro Computer",
+"vi": "Rise {0}/{1} · SanDisk, Công nghệ Dell, Máy tính siêu vi",
+"id": "Bangkit {0}/{1} · SanDisk, Teknologi Dell, Komputer Super Mikro",
+"ar": "الارتفاع {0}/{1} · سانديسك، ديل تكنولوجي، سوبر مايكرو كمبيوتر"
+},
+"상승 {0}/{1} · 스카이댄스, 워너 뮤직 그룹, TKO 그룹 홀딩스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Skydance, Warner Music Group, TKO Group Holdings",
+"ja": "上昇{0}/{1}・スカイダンス、ワーナーミュージックグループ、TKOグループホールディングス",
+"zh-hans": "崛起 {0}/{1} · Skydance、华纳音乐集团、TKO 集团控股",
+"zh-hant": "崛起 {0}/{1} · Skydance、華納音樂集團、TKO 集團控股",
+"fr": "Montée {0}/{1} · Skydance, Warner Music Group, TKO Group Holdings",
+"de": "Rise {0}/{1} · Skydance, Warner Music Group, TKO Group Holdings",
+"vi": "Rise {0}/{1} · Skydance, Tập đoàn âm nhạc Warner, TKO Group Holdings",
+"id": "Bangkit {0}/{1} · Skydance, Grup Musik Warner, TKO Group Holdings",
+"ar": "الارتفاع {0}/{1} · Skydance، Warner Music Group، TKO Group Holdings"
+},
+"상승 {0}/{1} · 스트래티지, 넷스코프, 벤딩 스푼스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Strategy, Netscope, Bending Spoons",
+"ja": "上昇{0}/{1}・ストラテジー、ネットスコープ、曲げスプーン",
+"zh-hans": "崛起 {0}/{1} · 策略、Netscope、弯勺",
+"zh-hant": "崛起 {0}/{1} · 策略、Netscope、彎勺",
+"fr": "Rise {0}/{1} · Stratégie, Netscope, Bending Spoons",
+"de": "Aufstieg {0}/{1} · Strategie, Netscope, Löffel verbiegen",
+"vi": "Rise {0}/{1} · Chiến lược, Netscope, Thìa uốn",
+"id": "Bangkit {0}/{1} · Strategi, Netscope, Sendok Bending",
+"ar": "صعود {0}/{1} · الإستراتيجية، نتسكوب، ثني الملاعق"
+},
+"상승 {0}/{1} · 어펌 홀딩스, 인튜이트, 차임 파이낸셜": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Affirm Holdings, Intuit, Chime Financial",
+"ja": "上昇{0}/{1}・アファームホールディングス、インチュイト、チャイムファイナンシャル",
+"zh-hans": "上升{0}/{1} · Affirm Holdings、Intuit、Chime Financial",
+"zh-hant": "上升{0}/{1} · Affirm Holdings、Intuit、Chime Financial",
+"fr": "Hausse {0}/{1} · Affirm Holdings, Intuit, Chime Financial",
+"de": "Rise {0}/{1} · Affirm Holdings, Intuit, Chime Financial",
+"vi": "Rise {0}/{1} · Khẳng định Holdings, Intuit, Chime Financial",
+"id": "Naik {0}/{1} · Afirmasi Kepemilikan, Intuit, Chime Financial",
+"ar": "الارتفاع {0}/{1} · تأكيد القابضة، Intuit، Chime Financial"
+},
+"상승 {0}/{1} · 퀀티넘, 앤트로픽, 코어위브": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Quantinum, Antropic, Coreweave",
+"ja": "上昇{0}/{1}・クォンティナム、アントロピック、コアウィーブ",
+"zh-hans": "崛起 {0}/{1} · 量子、Antropic、Coreweave",
+"zh-hant": "崛起 {0}/{1} · 量子、Antropic、Coreweave",
+"fr": "Montée {0}/{1} · Quantinum, Antropique, Coreweave",
+"de": "Aufstieg {0}/{1} · Quantinum, Antropic, Coreweave",
+"vi": "Rise {0}/{1} · Lượng tử, Antropic, Coreweave",
+"id": "Bangkit {0}/{1} · Quantinum, Antropik, Coreweave",
+"ar": "الارتفاع {0}/{1} · الكم، أنتروبيك، كورويف"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
