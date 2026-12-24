@@ -37755,6 +37755,18 @@ window.TRL_UI = {
 "vi": "Dịch vụ và thiết bị môi trường",
 "id": "Jasa dan peralatan lingkungan",
 "ar": "الخدمات والمعدات البيئية"
+},
+"속보 도널드 트럼프가 중국에 AI 칩 수출 통제를 부과할 예정": {
+"_mt": 1,
+"en": "Breaking News Donald Trump plans to impose AI chip export controls on China",
+"ja": "速報ドナルドトランプが中国にAIチップ輸出制御を課す予定",
+"zh-hans": "突发新闻唐纳德·特朗普计划对中国实施人工智能芯片出口管制",
+"zh-hant": "突發新聞唐納德·特朗普計劃對中國實施人工智慧晶片出口管制",
+"fr": "Dernières nouvelles Donald Trump envisage d’imposer des contrôles sur les exportations de puces d’IA en Chine",
+"de": "Aktuelle Nachrichten Donald Trump plant, Exportkontrollen für KI-Chips in China einzuführen",
+"vi": "Tin tức mới nhất Donald Trump có kế hoạch áp đặt các biện pháp kiểm soát xuất khẩu chip AI đối với Trung Quốc",
+"id": "Berita Terkini Donald Trump berencana menerapkan kontrol ekspor chip AI di Tiongkok",
+"ar": "الأخبار العاجلة يخطط دونالد ترامب لفرض ضوابط على تصدير شرائح الذكاء الاصطناعي إلى الصين"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
