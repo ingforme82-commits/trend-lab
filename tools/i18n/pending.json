@@ -17,20 +17,7 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
-},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
-},
-"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 애프터 마지막 체결 ${3} (-{4}% · {5}) · KORU 애프터 마지막 체결 ${6} (+{7}% · {8}) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} +{13}% · 속보 UAE 시장, 미국 금리 기대감에 거래 침체 지속 · 김치터미널": {
-"ar": "سعر إغلاق KOSPI {0} (+{1}%) · عناصر الفائدة مبلغ تداول NXT {2} تريليون · SOXL بعد المعاملة الأخيرة ${3} (-{4}% · {5}) · KORU بعد المعاملة الأخيرة ${6} (+{7}% · {8}) · {9} ارجع إلى مؤشر الساعة S&P{10} +{11}% · ناسداك{12} +{13}% · الأخبار العاجلة سوق الإمارات العربية المتحدة، الولايات المتحدة أسعار الفائدة يستمر الانكماش التجاري بسبب التوقعات · محطة كيمتشي",
-"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL nach der letzten Transaktion ${3} (-{4}% · {5}) · KORU nach der letzten Transaktion ${6} (+{7}% · {8}) · {9} Siehe Stundenindex S&P{10} +{11}% · Nasdaq{12} +{13}% · Aktuelle Nachrichten VAE-Markt, US-Zinssätze Handel Der Abschwung setzt sich aufgrund der Erwartungen fort · Kimchi Terminal",
-"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL after last transaction ${3} (-{4}% · {5}) · KORU after last transaction ${6} (+{7}% · {8}) · {9} Refer to hourly index S&P{10} +{11}% · Nasdaq{12} +{13}% · Breaking news UAE market, US interest rates Trade downturn continues due to expectations · Kimchi Terminal",
-"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · SOXL après la dernière transaction {3} $ (-{4}% · {5}) · KORU après la dernière transaction ${6} (+{7}% · {8}) · {9} Se référer à l'indice horaire S&P{10} +{11}% · Nasdaq{12} +{13}% · Dernières nouvelles marché des Émirats arabes unis, taux d'intérêt américains Le ralentissement commercial se poursuit en raison aux attentes · Kimchi Terminal",
-"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · SOXL setelah transaksi terakhir ${3} (-{4}% · {5}) · KORU setelah transaksi terakhir ${6} (+{7}% · {8}) · {9} Lihat indeks per jam S&P{10} +{11}% · Nasdaq{12} +{13}% · Berita terkini pasar UEA, suku bunga AS Penurunan perdagangan terus berlanjut karena ekspektasi · Terminal Kimchi",
-"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số tiền giao dịch NXT {2} nghìn tỷ · SOXL sau giao dịch cuối cùng ${3} (-{4}% · {5}) · KORU sau giao dịch cuối cùng ${6} (+{7}% · {8}) · {9} Tham khảo chỉ số hàng giờ S&P{10} +{11}% · Nasdaq{12} +{13}% · Tin nóng Thị trường UAE, lãi suất Mỹ Suy thoái thương mại tiếp tục do kỳ vọng · Trạm kim chi",
-"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的项目 NXT 交易金额 {2} 万亿 · 最后交易后的 SOXL ${3} (-{4}% · {5}) · 最后交易后的 KORU ${6} (+{7}% · {8}) · {9} 参考每小时指数 S&P{10} +{11}% · 纳斯达克{12} +{13}% · 突发新闻 阿联酋市场，美国利息 rates Trade downturn continues due to expectations · Kimchi Terminal",
-"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的專案 NXT 交易金額 {2} 萬億 · 最後交易後的 SOXL ${3} (-{4}% · {5}) · 最後交易後的 KORU ${6} (+{7}% · {8}) · {9} 參考每小時指數 S&P{10} +{11}% · 納斯達克{12} +{13}% · 突發新聞 阿聯酋市場，美國利息 rates Trade downturn continues due to expectations · Kimchi Terminal"
 }
 }

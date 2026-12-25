@@ -38151,6 +38151,30 @@ window.TRL_UI = {
 "vi": "Tin nóng Thị trường UAE tiếp tục sụt giảm do kỳ vọng lãi suất của Mỹ",
 "id": "Breaking News Pasar UEA terus merosot karena ekspektasi suku bunga AS",
 "ar": "الأخبار العاجلة يواصل سوق الإمارات العربية المتحدة تراجعه بسبب توقعات أسعار الفائدة الأمريكية"
+},
+"S&P{0} +{1}% · 나스닥{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 교황 레오, AI와 세계 전쟁에 대한 크리스마스 '경종' 촉구 · 로이터": {
+"_mt": 1,
+"en": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News Pope Leo calls for Christmas 'wake-up call' on AI and global war · Reuters",
+"ja": "S&P{0} +{1}% · ナスダック{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · ブレント ${9}",
+"zh-hans": "标准普尔{0} +{1}% · 纳斯达克{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 教皇利奥呼吁圣诞节为人工智能和全球战争“敲响警钟” · 路透社",
+"zh-hant": "標準普爾{0} +{1}% · 納斯達克{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 教皇利奧呼籲聖誕節為人工智慧和全球戰爭“敲響警鐘” · 路透社",
+"fr": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles Le pape Léon appelle au « réveil » de Noël sur l'IA et la guerre mondiale · Reuters",
+"de": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten Papst Leo fordert zu Weihnachten einen „Weckruf“ in Bezug auf KI und globalen Krieg · Reuters",
+"vi": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng Giáo hoàng Leo kêu gọi 'lời cảnh tỉnh' Giáng sinh về AI và chiến tranh toàn cầu · Reuters",
+"id": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Paus Leo menyerukan 'seruan peringatan' Natal terhadap AI dan perang global · Reuters",
+"ar": "S&P{0} +{1}% · ناسداك{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة البابا ليو يدعو إلى \"نداء الاستيقاظ\" في عيد الميلاد بشأن الذكاء الاصطناعي والحرب العالمية · رويترز"
+},
+"속보 교황 레오, AI와 세계 전쟁에 대한 크리스마스 '경종' 촉구": {
+"_mt": 1,
+"en": "BREAKING NEWS Pope Leo calls Christmas 'wake-up call' on AI and global war",
+"ja": "速報教皇レオ、AIと世界戦争のためのクリスマス「警鐘」を促す",
+"zh-hans": "突发新闻 教皇利奥称圣诞节为人工智能和全球战争敲响了“警钟”",
+"zh-hant": "突發新聞 教皇利奧稱聖誕節為人工智慧和全球戰爭敲響了“警鐘”",
+"fr": "DERNIÈRES NOUVELLES Le pape Léon appelle Noël un « signal d’alarme » sur l’IA et la guerre mondiale",
+"de": "AKTUELLE NACHRICHTEN Papst Leo nennt Weihnachten einen „Weckruf“ in Bezug auf KI und globalen Krieg",
+"vi": "TIN TỨC Giáo hoàng Leo gọi Giáng sinh là 'lời cảnh tỉnh' về AI và chiến tranh toàn cầu",
+"id": "BREAKING NEWS Paus Leo menyebut Natal sebagai 'seruan peringatan' terhadap AI dan perang global",
+"ar": "أخبار عاجلة البابا ليو يدعو عيد الميلاد \"دعوة للاستيقاظ\" بشأن الذكاء الاصطناعي والحرب العالمية"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
