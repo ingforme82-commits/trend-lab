@@ -38019,6 +38019,18 @@ window.TRL_UI = {
 "vi": "Tin nóng: Vận tải Hormuz sẽ được phát hành vào năm tới, giá dầu sẽ giảm... Phố Wall, {0} triển vọng phạm vi đồng đô la",
 "id": "Berita terkini: Transportasi Hormuz akan dirilis tahun depan, harga minyak akan turun... Wall Street, {0} perkiraan kisaran dolar",
 "ar": "عاجل: سيتم إطلاق النقل في هرمز العام المقبل، وستنخفض أسعار النفط.. وول ستريت، {0} توقعات بنطاق الدولار"
+},
+"속보 中, 美 반도체법 겨냥 \"외부 압박은 기술 혁신의 디딤돌 될 것\"": {
+"_mt": 1,
+"en": "Among the breaking news, targeting the US semiconductor law, “External pressure will be a stepping stone for technological innovation”",
+"ja": "続報中、米半導体法を狙う「外部圧迫は技術革新の踏み石になるだろう」",
+"zh-hans": "爆料中，针对美国半导体法，“外部压力将成为技术创新的垫脚石”",
+"zh-hant": "爆料中，針對美國半導體法，“外部壓力將成為技術創新的墊腳石”",
+"fr": "Parmi les dernières nouvelles, ciblant la loi américaine sur les semi-conducteurs, « la pression extérieure sera un tremplin pour l’innovation technologique »",
+"de": "Zu den aktuellen Nachrichten, die auf das US-Halbleitergesetz abzielen, gehört: „Externer Druck wird ein Sprungbrett für technologische Innovation sein.“",
+"vi": "Trong số các tin tức nóng hổi nhắm vào luật bán dẫn của Hoa Kỳ, “Áp lực từ bên ngoài sẽ là bước đệm cho sự đổi mới công nghệ”",
+"id": "Di antara berita terkini, yang menargetkan undang-undang semikonduktor AS, “Tekanan eksternal akan menjadi batu loncatan untuk inovasi teknologi”",
+"ar": "ومن بين الأخبار العاجلة، استهداف قانون أشباه الموصلات الأمريكي، “الضغوط الخارجية ستكون نقطة انطلاق للابتكار التكنولوجي”"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
