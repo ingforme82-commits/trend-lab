@@ -37863,6 +37863,30 @@ window.TRL_UI = {
 "vi": "· Yanolja",
 "id": "· Yanolja",
 "ar": "· يانوليا"
+},
+"속보 일본은행(BOJ), 오전 운영에서 국채 즉시 대출 제안": {
+"_mt": 1,
+"en": "Breaking News Bank of Japan (BOJ) proposes immediate government bond lending during morning operation",
+"ja": "速報日本銀行(BOJ)、午前運営で国債即時貸出提案",
+"zh-hans": "突发新闻 日本央行（BOJ）提议在早间操作期间立即发放政府债券",
+"zh-hant": "突發新聞 日本央行（BOJ）提議在早間操作期間立即發放政府債券",
+"fr": "Dernières nouvelles La Banque du Japon (BOJ) propose un prêt immédiat d'obligations d'État lors de son opération matinale",
+"de": "Aktuelle Nachrichten: Die Bank of Japan (BOJ) schlägt während der Morgenoperation eine sofortige Kreditvergabe für Staatsanleihen vor",
+"vi": "Tin nóng Ngân hàng Nhật Bản (BOJ) đề xuất cho vay trái phiếu chính phủ ngay lập tức trong phiên giao dịch buổi sáng",
+"id": "Breaking News Bank of Japan (BOJ) mengusulkan pinjaman obligasi pemerintah segera pada operasi pagi hari",
+"ar": "الأخبار العاجلة يقترح بنك اليابان (BOJ) الإقراض الفوري للسندات الحكومية خلال فترة العمل الصباحية"
+},
+"상승 {0}/{1} · 현대차, 기아, KG에코솔루션": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Hyundai Motors, Kia, KG Eco Solution",
+"ja": "上昇{0}/{1}・現代車、起亜、KGエコソリューション",
+"zh-hans": "崛起 {0}/{1} · 现代汽车、起亚、KG Eco Solution",
+"zh-hant": "崛起 {0}/{1} · 現代汽車、起亞、KG Eco Solution",
+"fr": "Augmentation {0}/{1} · Hyundai Motors, Kia, KG Eco Solution",
+"de": "Aufstieg {0}/{1} · Hyundai Motors, Kia, KG Eco Solution",
+"vi": "Rise {0}/{1} · Hyundai Motors, Kia, KG Eco Solution",
+"id": "Naik {0}/{1} · Hyundai Motors, Kia, KG Eco Solution",
+"ar": "الارتفاع {0}/{1} · هيونداي موتورز، كيا، كي جي إيكو سوليوشن"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
