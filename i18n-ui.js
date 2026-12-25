@@ -38295,6 +38295,18 @@ window.TRL_UI = {
 "vi": "TIN TỨC Kiểm soát chip của Mỹ sẽ gây ra 'cú sốc lớn' cho chuỗi cung ứng, Trung Quốc cảnh báo",
 "id": "BREAKING NEWS Kontrol chip AS akan menyebabkan 'kejutan besar' pada rantai pasokan, Tiongkok memperingatkan",
 "ar": "عاجل الصين تحذر من أن الضوابط الأمريكية على الرقائق ستسبب \"صدمة هائلة\" لسلسلة التوريد"
+},
+"속보 연준이 금리인상을 멈추면…어떤 주식이 주목받을까[주末머니]": {
+"_mt": 1,
+"en": "Breaking News: If the Federal Reserve stops raising interest rates... Which stocks will receive attention [Pocket Money]",
+"ja": "速報連盟が金利引き上げを止めれば…どの株式が注目されるか[週末マネー]",
+"zh-hans": "突发新闻：如果美联储停止加息……哪些股票将受到关注[零花钱]",
+"zh-hant": "突發新聞：如果美聯儲停止加息……哪些股票將受到關注[零花錢]",
+"fr": "Dernières nouvelles : Si la Réserve fédérale cesse d'augmenter les taux d'intérêt... Quelles actions retiendront l'attention [Pocket Money]",
+"de": "Eilmeldung: Wenn die Federal Reserve aufhört, die Zinsen anzuheben ... Welche Aktien werden Aufmerksamkeit erregen [Taschengeld]",
+"vi": "Tin Nóng: Nếu Cục Dự trữ Liên bang ngừng tăng lãi suất... Cổ phiếu nào sẽ nhận được sự chú ý [Tiền bỏ túi]",
+"id": "Berita Terkini: Jika Federal Reserve berhenti menaikkan suku bunga... Saham mana yang akan mendapat perhatian [Uang Saku]",
+"ar": "خبر عاجل: إذا توقف بنك الاحتياطي الفيدرالي عن رفع أسعار الفائدة... ما هي الأسهم التي ستحظى بالاهتمام [مصروف الجيب]"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
