@@ -37899,6 +37899,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Trump “Ký Đạo luật kiểm soát xuất khẩu chip”… Chỉ có chất bán dẫn ‘chán nản’ ở Santa Rally [Sở giao dịch chứng khoán New York]",
 "id": "Berita Terkini Trump “Menandatangani Undang-Undang Kontrol Ekspor Chip”… Hanya semikonduktor yang ‘goyah’ di Santa Rally [Bursa Efek New York]",
 "ar": "عاجل ترامب \"يوقع قانون مراقبة تصدير الرقائق\"... فقط أشباه الموصلات \"تتعثر\" في سانتا رالي [بورصة نيويورك]"
+},
+"속보 미국의 칩 억제로 보복 위험이 높아지면서 중국 희토류 주가 상승": {
+"_mt": 1,
+"en": "Breaking News Chinese rare earth stocks rise as U.S. chip curbs raise risk of retaliation",
+"ja": "速報 米国のチップ抑制で報復リスクが高まり、中国希土類株価上昇",
+"zh-hans": "突发新闻 美国芯片限制措施增加报复风险 中国稀土库存上涨",
+"zh-hant": "突發新聞 美國晶片限制措施增加報復風險 中國稀土庫存上漲",
+"fr": "Dernières nouvelles Les stocks chinois de terres rares augmentent alors que les restrictions américaines sur les puces augmentent le risque de représailles",
+"de": "Aktuelle Nachrichten Chinesische Seltenerdaktien steigen, da US-Chipbeschränkungen das Risiko von Vergeltungsmaßnahmen erhöhen",
+"vi": "Tin tức nóng hổi Dự trữ đất hiếm của Trung Quốc tăng do hạn chế sản xuất chip của Mỹ làm tăng nguy cơ bị trả đũa",
+"id": "Berita Terkini Stok logam tanah jarang Tiongkok naik karena pembatasan chip AS meningkatkan risiko pembalasan",
+"ar": "الأخبار العاجلة: ارتفاع مخزونات المعادن النادرة في الصين مع زيادة مخاطر الانتقام بسبب القيود المفروضة على الرقائق الأمريكية"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
