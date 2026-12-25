@@ -38043,6 +38043,114 @@ window.TRL_UI = {
 "vi": "Tin nóng hổi Quân đoàn Vệ binh Cách mạng Iran (IRGC) đặt mục tiêu thoát khỏi sự phụ thuộc vào xuất khẩu dầu thô",
 "id": "Breaking News Korps Garda Revolusi Iran (IRGC) bertujuan untuk melepaskan diri dari ketergantungan pada ekspor minyak mentah",
 "ar": "الأخبار العاجلة يهدف الحرس الثوري الإيراني إلى الابتعاد عن الاعتماد على صادرات النفط الخام"
+},
+"{0}월 구리값이 {1}% 넘게 빠져 {2}년 만에 가장 나쁜 달이었고, 가치투자클럽은 유동성 매도가 주도했고 실물은 빠듯하다고 봄": {
+"_mt": 1,
+"en": "{0} Copper prices fell by more than {1}% in March, making it the worst month in {2} years, and the Value Investment Club believed that liquidity selling was the driving force and that the real price was tight.",
+"ja": "{0}月の銅値が{1}％以上落ち、{2}年ぶりに最も悪い月であり、価値投資クラブは流動性売りが主導し、実物はギリギリだと春",
+"zh-hans": "{0}3月份铜价跌幅超过{1}%，为{2}年来最糟糕的一个月，价值投资俱乐部认为流动性抛售是驱动力，实际价格吃紧。",
+"zh-hant": "{0}3月份銅價跌幅超過{1}%，為{2}年來最糟糕的一個月，價值投資俱樂部認為流動性拋售是驅動力，實際價格吃緊。",
+"fr": "{0} Les prix du cuivre ont chuté de plus de {1} % en mars, ce qui en fait le pire mois depuis {2} ans, et le Value Investment Club estime que la vente de liquidités est la force motrice et que le prix réel est serré.",
+"de": "{0} Die Kupferpreise fielen im März um mehr als {1} %, was ihn zum schlechtesten Monat seit {2} Jahren machte, und der Value Investment Club glaubte, dass Liquiditätsverkäufe die treibende Kraft waren und dass der reale Preis knapp war.",
+"vi": "{0} Giá đồng đã giảm hơn {1}% trong tháng 3, khiến đây trở thành tháng tồi tệ nhất trong {2} năm và Câu lạc bộ Đầu tư Giá trị tin rằng việc bán thanh khoản là động lực và giá thực bị thắt chặt.",
+"id": "{0} Harga tembaga turun lebih dari {1}% pada bulan Maret, menjadikannya bulan terburuk dalam {2} tahun, dan Value Investment Club percaya bahwa penjualan likuiditas adalah kekuatan pendorong dan harga riil sedang ketat.",
+"ar": "{0} انخفضت أسعار النحاس بأكثر من {1}% في شهر مارس، مما جعله أسوأ شهر منذ {2} سنوات، ويعتقد نادي استثمار القيمة أن بيع السيولة كان القوة الدافعة وأن السعر الحقيقي كان ضيقًا."
+},
+"가치투자클럽은 연말 배당 기준일 일정을 다룬 기사를 공유함": {
+"_mt": 1,
+"en": "Value Investment Club shared an article covering the year-end dividend record date schedule.",
+"ja": "バリュー投資クラブは、年末配当基準日のスケジュールをカバーした記事を共有しています",
+"zh-hans": "价值投资俱乐部分享了一篇有关年终股息记录日期时间表的文章。",
+"zh-hant": "價值投資俱樂部分享了一篇有關年終股息記錄日期時間表的文章。",
+"fr": "Value Investment Club a partagé un article couvrant le calendrier des dates d’enregistrement des dividendes de fin d’année.",
+"de": "Der Value Investment Club hat einen Artikel über den Zeitplan für den Dividendenstichtag zum Jahresende veröffentlicht.",
+"vi": "Câu lạc bộ Đầu tư Giá trị đã chia sẻ một bài viết về lịch ghi nhận cổ tức cuối năm.",
+"id": "Value Investment Club membagikan artikel yang membahas jadwal pencatatan dividen akhir tahun.",
+"ar": "شارك Value Investment Club مقالًا يغطي جدول تاريخ تسجيل أرباح نهاية العام."
+},
+"김치터미널은 {0}일 저녁 비트코인이 {1}만 달러를 다시 넘었다고 전함": {
+"_mt": 1,
+"en": "Kimchi Terminal reported that on the evening of {0}, Bitcoin again exceeded {1} million dollars.",
+"ja": "キムチターミナルは、{0}日の夕方、ビットコインが{1}万ドルを再び超えたと伝えた。",
+"zh-hans": "泡菜终端报道称，{0}晚间，比特币再次突破{1}百万美元。",
+"zh-hant": "泡菜終端報道稱，{0}晚間，比特幣再次突破{1}百萬美元。",
+"fr": "Kimchi Terminal a rapporté que le soir du {0}, Bitcoin dépassait à nouveau {1} millions de dollars.",
+"de": "Kimchi Terminal berichtete, dass Bitcoin am Abend des {0} erneut die Marke von {1} Million Dollar überstieg.",
+"vi": "Kimchi Terminal báo cáo rằng vào tối {0}, Bitcoin một lần nữa vượt quá {1} triệu đô la.",
+"id": "Terminal Kimchi melaporkan bahwa pada malam {0}, Bitcoin kembali melampaui {1} juta dolar.",
+"ar": "ذكرت محطة Kimchi أنه في مساء يوم {0}، تجاوزت عملة البيتكوين مرة أخرى {1} مليون دولار."
+},
+"요약하는 고잉은 {0}년 반감기 주기를 {1}년 반감기에 맞춰 겹친 비트코인 시세 궤적을 소개함": {
+"_mt": 1,
+"en": "Going to summarize introduces the Bitcoin price trajectory that overlaps the {0} year half-life cycle with the {1} year half-life cycle.",
+"ja": "要約するゴイングは{0}年半減期周期を{1}年半減期に合わせて重ねたビットコイン相場軌跡を紹介する",
+"zh-hans": "总结一下，介绍了比特币价格轨迹，其{0}年半生命周期与{1}年半生命周期重叠。",
+"zh-hant": "總結一下，介紹了比特幣價格軌跡，其{0}年半生命週期與{1}年半生命週期重疊。",
+"fr": "Le résumé présente la trajectoire des prix du Bitcoin qui chevauche le cycle de demi-vie de {0} an avec le cycle de demi-vie de {1} an.",
+"de": "Zusammenfassend stellen wir die Bitcoin-Preisentwicklung vor, die den {0}-Jahres-Halbwertszeitzyklus mit dem {1}-Jahres-Halbwertszeitzyklus überschneidet.",
+"vi": "Phần tóm tắt sẽ giới thiệu quỹ đạo giá Bitcoin trùng với chu kỳ bán rã {0} năm với chu kỳ bán rã {1} năm.",
+"id": "Rangkuman ini memperkenalkan lintasan harga Bitcoin yang tumpang tindih dengan siklus paruh waktu {0} tahun dengan siklus paruh waktu {1} tahun.",
+"ar": "يقدم التلخيص مسار سعر البيتكوين الذي يتداخل مع دورة نصف عمر {0} سنة مع دورة نصف عمر {1} سنة."
+},
+"이란은 중국과 원유 판매를 넘는 에너지 협력을 찾겠다고 했고, 사우디 연합군은 리야드 겨냥 드론을 요격했다고 보고함": {
+"_mt": 1,
+"en": "Iran said it would seek energy cooperation with China beyond crude oil sales, and the Saudi coalition reported intercepting a drone targeting Riyadh.",
+"ja": "イランは中国と原油販売を超えるエネルギー協力を求めるとし、サウジ連合軍はリヤドを狙うドローンを迎撃したと報告した",
+"zh-hans": "伊朗表示，除原油销售外，还将寻求与中国的能源合作，沙特联军报告称拦截了一架瞄准利雅得的无人机。",
+"zh-hant": "伊朗表示，除原油銷售外，還將尋求與中國的能源合作，沙特聯軍報告稱攔截了一架瞄準利雅得的無人機。",
+"fr": "L’Iran a déclaré qu’il chercherait à coopérer avec la Chine dans le domaine énergétique au-delà des ventes de pétrole brut, et la coalition saoudienne a annoncé avoir intercepté un drone visant Riyad.",
+"de": "Der Iran sagte, er strebe eine Energiekooperation mit China über den Rohölverkauf hinaus an, und die saudische Koalition berichtete, sie habe eine Drohne abgefangen, die auf Riad abzielte.",
+"vi": "Iran cho biết họ sẽ tìm kiếm sự hợp tác năng lượng với Trung Quốc ngoài việc bán dầu thô và liên minh Saudi cho biết đã chặn một máy bay không người lái nhắm vào Riyadh.",
+"id": "Iran mengatakan akan mengupayakan kerja sama energi dengan Tiongkok di luar penjualan minyak mentah, dan koalisi Saudi melaporkan mencegat pesawat tak berawak yang menargetkan Riyadh.",
+"ar": "وقالت إيران إنها ستسعى إلى التعاون في مجال الطاقة مع الصين بما يتجاوز مبيعات النفط الخام، وأفاد التحالف السعودي باعتراض طائرة بدون طيار تستهدف الرياض."
+},
+"이란은 호르무즈 해협 인근에서 유조선 {0}척이 기뢰에 부딪혀 불이 났다고 발표함": {
+"_mt": 1,
+"en": "Iran announced that an oil tanker {0} hit a mine near the Strait of Hormuz and caught fire.",
+"ja": "イランは、ホルムズ海峡の近くでタンカー{0}隻が機雷に当たって火が出たと発表した",
+"zh-hans": "伊朗宣布一艘油轮{0}在霍尔木兹海峡附近触雷并起火。",
+"zh-hant": "伊朗宣佈一艘油輪{0}在霍爾木茲海峽附近觸雷並起火。",
+"fr": "L'Iran a annoncé qu'un pétrolier {0} avait heurté une mine près du détroit d'Ormuz et pris feu.",
+"de": "Der Iran gab bekannt, dass ein Öltanker {0} in der Nähe der Straße von Hormus auf eine Mine gefahren sei und Feuer gefangen habe.",
+"vi": "Iran thông báo tàu chở dầu {0} đã va phải một mỏ gần eo biển Hormuz và bốc cháy.",
+"id": "Iran mengumumkan bahwa sebuah kapal tanker minyak {0} menabrak ranjau dekat Selat Hormuz dan terbakar.",
+"ar": "أعلنت إيران أن ناقلة نفط{0} اصطدمت بلغم قرب مضيق هرمز واشتعلت فيها النيران."
+},
+"이란혁명수비대는 미국과의 대치가 교착 상태라며 무역 제한에 굴복하지 않겠다고 거듭 밝힘": {
+"_mt": 1,
+"en": "Iran's Revolutionary Guard has repeatedly said it will not give in to trade restrictions, calling the standoff with the United States a stalemate.",
+"ja": "イラン革命守備隊は、米国との対峙がデッドロックだとし、貿易制限に屈服しないと何度も明らかにした",
+"zh-hans": "伊朗革命卫队一再表示不会屈服于贸易限制，称与美国的对峙已陷入僵局。",
+"zh-hant": "伊朗革命衛隊一再表示不會屈服於貿易限制，稱與美國的對峙已陷入僵局。",
+"fr": "Les Gardiens de la révolution iraniens ont déclaré à plusieurs reprises qu'ils ne céderaient pas aux restrictions commerciales, qualifiant l'impasse avec les États-Unis d'impasse.",
+"de": "Die iranischen Revolutionsgarden haben wiederholt erklärt, dass sie den Handelsbeschränkungen nicht nachgeben werden, und nannten die Pattsituation mit den Vereinigten Staaten eine Pattsituation.",
+"vi": "Lực lượng Vệ binh Cách mạng Iran đã nhiều lần tuyên bố sẽ không nhượng bộ trước các hạn chế thương mại, gọi cuộc đối đầu với Mỹ là bế tắc.",
+"id": "Garda Revolusi Iran telah berulang kali mengatakan bahwa mereka tidak akan menyerah pada pembatasan perdagangan, dan menyebut kebuntuan dengan Amerika Serikat sebagai jalan buntu.",
+"ar": "وقال الحرس الثوري الإيراني مرارا وتكرارا إنه لن يستسلم للقيود التجارية، واصفا المواجهة مع الولايات المتحدة بالجمود."
+},
+"중국 외교부는 트럼프 대통령의 반도체 법 서명 계획에 대해 경제·기술 문제의 무기화를 멈추라고 촉구함": {
+"_mt": 1,
+"en": "China's Foreign Ministry urges President Trump's plan to sign the semiconductor law to stop weaponizing economic and technological issues",
+"ja": "中国外交部はトランプ大統領の半導体法署名計画に対して経済・技術問題の無機化を止めるよう促す",
+"zh-hans": "中国外交部敦促特朗普总统签署半导体法的计划，停止将经济和技术问题武器化",
+"zh-hant": "中國外交部敦促特朗普總統簽署半導體法的計劃，停止將經濟和技術問題武器化",
+"fr": "Le ministère chinois des Affaires étrangères exhorte le président Trump à signer la loi sur les semi-conducteurs afin de cesser de transformer les questions économiques et technologiques en armes",
+"de": "Das chinesische Außenministerium drängt auf den Plan von Präsident Trump, das Halbleitergesetz zu unterzeichnen, um wirtschaftliche und technologische Probleme nicht mehr zu Waffen zu machen",
+"vi": "Bộ Ngoại giao Trung Quốc thúc giục kế hoạch ký luật bán dẫn của Tổng thống Trump nhằm ngừng vũ khí hóa các vấn đề kinh tế và công nghệ",
+"id": "Kementerian Luar Negeri Tiongkok mendesak rencana Presiden Trump untuk menandatangani undang-undang semikonduktor untuk berhenti mempersenjatai masalah ekonomi dan teknologi",
+"ar": "وزارة الخارجية الصينية تحث خطة الرئيس ترامب للتوقيع على قانون أشباه الموصلات لوقف تسليح القضايا الاقتصادية والتكنولوجية"
+},
+"속보 UAE 시장, 미국 금리 기대감에 거래 침체 지속": {
+"_mt": 1,
+"en": "Breaking News UAE market continues to slump due to US interest rate expectations",
+"ja": "速報アラブ首長国連邦市場、米国の金利予想に取引の低迷を継続",
+"zh-hans": "Breaking News UAE market continues to slump due to US interest rate expectations",
+"zh-hant": "Breaking News UAE market continues to slump due to US interest rate expectations",
+"fr": "Dernières nouvelles Le marché des Émirats arabes unis continue de s'effondrer en raison des attentes en matière de taux d'intérêt américains",
+"de": "Aktuelle Nachrichten Der Markt in den Vereinigten Arabischen Emiraten bricht aufgrund der Zinserwartungen in den USA weiter ein",
+"vi": "Tin nóng Thị trường UAE tiếp tục sụt giảm do kỳ vọng lãi suất của Mỹ",
+"id": "Breaking News Pasar UEA terus merosot karena ekspektasi suku bunga AS",
+"ar": "الأخبار العاجلة يواصل سوق الإمارات العربية المتحدة تراجعه بسبب توقعات أسعار الفائدة الأمريكية"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
