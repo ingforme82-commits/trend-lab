@@ -38031,6 +38031,18 @@ window.TRL_UI = {
 "vi": "Trong số các tin tức nóng hổi nhắm vào luật bán dẫn của Hoa Kỳ, “Áp lực từ bên ngoài sẽ là bước đệm cho sự đổi mới công nghệ”",
 "id": "Di antara berita terkini, yang menargetkan undang-undang semikonduktor AS, “Tekanan eksternal akan menjadi batu loncatan untuk inovasi teknologi”",
 "ar": "ومن بين الأخبار العاجلة، استهداف قانون أشباه الموصلات الأمريكي، “الضغوط الخارجية ستكون نقطة انطلاق للابتكار التكنولوجي”"
+},
+"속보 이란혁명수비대(IRGC), 원유 수출 의존도 탈피 목표": {
+"_mt": 1,
+"en": "Breaking News Iranian Revolutionary Guard Corps (IRGC) aims to break away from dependence on crude oil exports",
+"ja": "速報イラン革命守備隊（IRGC）、原油輸出依存度脱皮目標",
+"zh-hans": "突发新闻 伊朗革命卫队（IRGC）旨在摆脱对原油出口的依赖",
+"zh-hant": "突發新聞 伊朗革命衛隊（IRGC）旨在擺脫對原油出口的依賴",
+"fr": "Dernières nouvelles Le Corps des Gardiens de la révolution iraniens (CGRI) veut se libérer de sa dépendance aux exportations de pétrole brut",
+"de": "Aktuelle Nachrichten Das Korps der Iranischen Revolutionsgarde (IRGC) will sich von der Abhängigkeit von Rohölexporten lösen",
+"vi": "Tin nóng hổi Quân đoàn Vệ binh Cách mạng Iran (IRGC) đặt mục tiêu thoát khỏi sự phụ thuộc vào xuất khẩu dầu thô",
+"id": "Breaking News Korps Garda Revolusi Iran (IRGC) bertujuan untuk melepaskan diri dari ketergantungan pada ekspor minyak mentah",
+"ar": "الأخبار العاجلة يهدف الحرس الثوري الإيراني إلى الابتعاد عن الاعتماد على صادرات النفط الخام"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
