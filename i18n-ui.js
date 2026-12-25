@@ -37911,6 +37911,18 @@ window.TRL_UI = {
 "vi": "Tin tức nóng hổi Dự trữ đất hiếm của Trung Quốc tăng do hạn chế sản xuất chip của Mỹ làm tăng nguy cơ bị trả đũa",
 "id": "Berita Terkini Stok logam tanah jarang Tiongkok naik karena pembatasan chip AS meningkatkan risiko pembalasan",
 "ar": "الأخبار العاجلة: ارتفاع مخزونات المعادن النادرة في الصين مع زيادة مخاطر الانتقام بسبب القيود المفروضة على الرقائق الأمريكية"
+},
+"속보 ‘반도체 소재 중심’ 체질 개선 나선 OCI...업황 회복 맞춰 설비투자 확대": {
+"_mt": 1,
+"en": "Breaking News OCI improves its structure by focusing on semiconductor materials... Expands facility investment in line with industry recovery",
+"ja": "速報「半導体素材中心」体質改善スパイラルOCI…状況回復に合わせて設備投資拡大",
+"zh-hans": "突发新闻 OCI 通过专注于半导体材料改善结构...根据行业复苏扩大设施投资",
+"zh-hant": "突發新聞 OCI 透過專注於半導體材料改善結構...根據行業復甦擴大設施投資",
+"fr": "Dernières nouvelles OCI améliore sa structure en se concentrant sur les matériaux semi-conducteurs... étend ses investissements dans ses installations conformément à la reprise de l'industrie",
+"de": "Aktuelle Nachrichten OCI verbessert seine Struktur durch Konzentration auf Halbleitermaterialien... Erhöht die Anlageninvestitionen im Einklang mit der Erholung der Branche",
+"vi": "Tin nóng OCI cải thiện cơ cấu bằng cách tập trung vào vật liệu bán dẫn... Mở rộng đầu tư cơ sở vật chất phù hợp với sự phục hồi của ngành",
+"id": "Breaking News OCI memperbaiki strukturnya dengan berfokus pada bahan semikonduktor... Memperluas investasi fasilitas sejalan dengan pemulihan industri",
+"ar": "الأخبار العاجلة شركة OCI تعمل على تحسين هيكلها من خلال التركيز على مواد أشباه الموصلات... توسع استثمار المنشأة بما يتماشى مع انتعاش الصناعة"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
