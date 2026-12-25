@@ -38283,6 +38283,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Máy bay không người lái của Iran, Chính trị Hoa Kỳ, Tham vọng thử nghiệm AI của Vùng Vịnh",
 "id": "Berita Terkini Drone Iran, Politik AS, Ambisi Pengujian AI di Kawasan Teluk",
 "ar": "الأخبار العاجلة الطائرات بدون طيار الإيرانية، والسياسة الأمريكية، وطموحات اختبار الذكاء الاصطناعي في منطقة الخليج"
+},
+"속보 미국의 칩 통제는 공급망에 '대규모 충격'을 초래할 것이라고 중국이 경고했습니다": {
+"_mt": 1,
+"en": "BREAKING NEWS US chip controls will cause 'massive shock' to supply chain, China warns",
+"ja": "ニュースニュース米国のチップ制御は、サプライチェーンに「大規模な衝撃」をもたらすと中国は警告しました",
+"zh-hans": "突发新闻 中国警告美国芯片管制将对供应链造成“巨大冲击”",
+"zh-hant": "突發新聞 中國警告美國晶片管制將對供應鏈造成“巨大沖擊”",
+"fr": "DERNIÈRES NOUVELLES Les contrôles américains sur les puces provoqueront un « choc massif » sur la chaîne d’approvisionnement, prévient la Chine",
+"de": "Eilmeldung: US-Chipkontrollen werden einen „massiven Schock“ für die Lieferkette auslösen, warnt China",
+"vi": "TIN TỨC Kiểm soát chip của Mỹ sẽ gây ra 'cú sốc lớn' cho chuỗi cung ứng, Trung Quốc cảnh báo",
+"id": "BREAKING NEWS Kontrol chip AS akan menyebabkan 'kejutan besar' pada rantai pasokan, Tiongkok memperingatkan",
+"ar": "عاجل الصين تحذر من أن الضوابط الأمريكية على الرقائق ستسبب \"صدمة هائلة\" لسلسلة التوريد"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
