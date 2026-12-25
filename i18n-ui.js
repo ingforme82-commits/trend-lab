@@ -37887,6 +37887,18 @@ window.TRL_UI = {
 "vi": "Rise {0}/{1} · Hyundai Motors, Kia, KG Eco Solution",
 "id": "Naik {0}/{1} · Hyundai Motors, Kia, KG Eco Solution",
 "ar": "الارتفاع {0}/{1} · هيونداي موتورز، كيا، كي جي إيكو سوليوشن"
+},
+"속보 트럼프 “칩 수출통제법 서명”…산타 랠리 속 반도체만 ‘주춤’ [뉴욕증시]": {
+"_mt": 1,
+"en": "Breaking News Trump “Signs Chip Export Control Act”… Only semiconductors ‘falter’ in Santa Rally [New York Stock Exchange]",
+"ja": "速報トランプ「チップ輸出統制法署名」…サンタラリーの中の半導体だけ「ジュダンス」 [ニューヨーク証券市場]",
+"zh-hans": "突发新闻特朗普“签署芯片出口管制法案”……只有半导体在圣诞老人集会上“动摇”[纽约证券交易所]",
+"zh-hant": "突發新聞特朗普“簽署晶片出口管制法案”……只有半導體在聖誕老人集會上“動搖”[紐約證券交易所]",
+"fr": "Dernières nouvelles Trump « signe une loi sur le contrôle des exportations de puces »… Seuls les semi-conducteurs « vacillent » lors du rassemblement du Père Noël [New York Stock Exchange]",
+"de": "Aktuelle Nachrichten: Trump „unterzeichnet Chip-Exportkontrollgesetz“ … Nur Halbleiter „schwächeln“ bei der Santa-Rallye [New York Stock Exchange]",
+"vi": "Tin nóng Trump “Ký Đạo luật kiểm soát xuất khẩu chip”… Chỉ có chất bán dẫn ‘chán nản’ ở Santa Rally [Sở giao dịch chứng khoán New York]",
+"id": "Berita Terkini Trump “Menandatangani Undang-Undang Kontrol Ekspor Chip”… Hanya semikonduktor yang ‘goyah’ di Santa Rally [Bursa Efek New York]",
+"ar": "عاجل ترامب \"يوقع قانون مراقبة تصدير الرقائق\"... فقط أشباه الموصلات \"تتعثر\" في سانتا رالي [بورصة نيويورك]"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
