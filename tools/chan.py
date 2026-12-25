@@ -1377,7 +1377,7 @@ def cover_anchors(rows: list[list], anchors: dict | None, now: datetime) -> list
         return short
     i = next((n for n, r in enumerate(rows) if _iso(r[0], now) >= need), len(rows))
     n = len(rows) - i
-    if n <= NBARS or n > NBARS_MAX or (i == 0 and _iso(rows[0][0], now) > max(_iso(anchors[k][1], now) for k in ("hi1", "lo1"))):
+    if n <= NBARS or n > NBARS_MAX or (i == 0 and any(_iso(rows[0][0], now) > _iso(anchors[k][1], now) for k in ("hi1", "lo1"))):
         return short
     return rows[i:]
 
