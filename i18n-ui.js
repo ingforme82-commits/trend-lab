@@ -38175,6 +38175,114 @@ window.TRL_UI = {
 "vi": "TIN TỨC Giáo hoàng Leo gọi Giáng sinh là 'lời cảnh tỉnh' về AI và chiến tranh toàn cầu",
 "id": "BREAKING NEWS Paus Leo menyebut Natal sebagai 'seruan peringatan' terhadap AI dan perang global",
 "ar": "أخبار عاجلة البابا ليو يدعو عيد الميلاد \"دعوة للاستيقاظ\" بشأن الذكاء الاصطناعي والحرب العالمية"
+},
+"TSMC 본주": {
+"_mt": 1,
+"en": "TSMC main stock",
+"ja": "TSMC本社",
+"zh-hans": "台积电主要股票",
+"zh-hant": "臺積電主要股票",
+"fr": "Stock principal TSMC",
+"de": "TSMC-Hauptlager",
+"vi": "Cổ phiếu chính của TSMC",
+"id": "Stok utama TSMC",
+"ar": "TSMC المخزون الرئيسي"
+},
+"TSMC 본주 일봉·지지와 저항·{0}일선": {
+"_mt": 1,
+"en": "TSMC stock daily chart, support and resistance, {0} front line",
+"ja": "TSMC本州一峰・支持と抵抗・{0}一線",
+"zh-hans": "台积电股票日线图，支撑位和阻力位，{0}前线",
+"zh-hant": "臺積電股票日線圖，支撐位和阻力位，{0}前線",
+"fr": "Graphique journalier des actions TSMC, support et résistance, {0} première ligne",
+"de": "Tageschart der TSMC-Aktie, Unterstützung und Widerstand, {0} Frontlinie",
+"vi": "Biểu đồ hàng ngày của chứng khoán TSMC, hỗ trợ và kháng cự, {0} tiền tuyến",
+"id": "Grafik harian saham TSMC, support dan resistance, garis depan {0}.",
+"ar": "الرسم البياني اليومي لسهم TSMC، الدعم والمقاومة، {0} الخط الأمامي"
+},
+"VIX 공포지수 일봉·지지와 저항·{0}일선": {
+"_mt": 1,
+"en": "VIX fear index daily peak, support and resistance, {0} front line",
+"ja": "VIX 恐怖指数 一峰・支持と抵抗・{0}一線",
+"zh-hans": "VIX恐惧指数日峰值、支撑位和阻力位，{0}前线",
+"zh-hant": "VIX恐懼指數日峰值、支撐位和阻力位，{0}前線",
+"fr": "Pic quotidien de l'indice de peur VIX, support et résistance, {0} ligne de front",
+"de": "Täglicher Höchststand des VIX-Angstindex, Unterstützung und Widerstand, {0} Frontlinie",
+"vi": "Chỉ số sợ hãi VIX đạt đỉnh hàng ngày, hỗ trợ và kháng cự, {0} tiền tuyến",
+"id": "Puncak harian indeks ketakutan VIX, support dan resistance, {0} garis depan",
+"ar": "مؤشر الخوف VIX الذروة اليومية، الدعم والمقاومة، {0} الخط الأمامي"
+},
+"Walsin Technology 일봉·지지와 저항·{0}일선": {
+"_mt": 1,
+"en": "Walsin Technology Front Line·Support and Resistance·{0} Front Line",
+"ja": "Walsin Technology 一峰・支持と抵抗・{0}一線",
+"zh-hans": "华新科技前线·支撑与阻力·{0}前线",
+"zh-hant": "華新科技前線·支撐與阻力·{0}前線",
+"fr": "Walsin Technology Front Line·Support et résistance·{0} Front Line",
+"de": "Walsin Technology Frontlinie·Unterstützung und Widerstand·{0} Frontlinie",
+"vi": "Tuyến đầu công nghệ Walsin·Hỗ trợ và kháng cự·{0} Tuyến đầu",
+"id": "Garis Depan Teknologi Walsin·Dukungan dan Perlawanan·{0} Garis Depan",
+"ar": "الخط الأمامي للتكنولوجيا Walsin · الدعم والمقاومة · {0} الخط الأمامي"
+},
+"도쿄일렉트론": {
+"_mt": 1,
+"en": "Tokyo Electron",
+"ja": "東京エレクトロン",
+"zh-hans": "东京电子",
+"zh-hant": "東京電子",
+"fr": "Électron de Tokyo",
+"de": "Tokio Electron",
+"vi": "Điện tử Tokyo",
+"id": "Elektron Tokyo",
+"ar": "طوكيو إلكترون"
+},
+"도쿄일렉트론 일봉·지지와 저항·{0}일선": {
+"_mt": 1,
+"en": "Tokyo Electron daily peak, support and resistance, {0} front line",
+"ja": "東京エレクトロン一峰・支持と抵抗・{0}一線",
+"zh-hans": "东京电子每日峰值、支撑和阻力，{0}前线",
+"zh-hant": "東京電子每日峰值、支撐和阻力，{0}前線",
+"fr": "Pic quotidien, support et résistance de Tokyo Electron, {0} ligne de front",
+"de": "Täglicher Höhepunkt, Unterstützung und Widerstand von Tokyo Electron, {0} Frontlinie",
+"vi": "Đỉnh cao hàng ngày của Tokyo Electron, hỗ trợ và kháng cự, {0} tiền tuyến",
+"id": "Puncak harian Tokyo Electron, support dan resistance, {0} garis depan",
+"ar": "قمة طوكيو إلكترون اليومية، الدعم والمقاومة، {0} خط المواجهة"
+},
+"어드반테스트": {
+"_mt": 1,
+"en": "Advantest",
+"ja": "アドバンテスト",
+"zh-hans": "爱德万测试",
+"zh-hant": "愛德萬測試",
+"fr": "Avantest",
+"de": "Vorteil",
+"vi": "Lợi thế nhất",
+"id": "paling maju",
+"ar": "أدفانتست"
+},
+"어드반테스트 일봉·지지와 저항·{0}일선": {
+"_mt": 1,
+"en": "Advantest daily peak, support and resistance, {0} front line",
+"ja": "アドバンテスト一峰・支持と抵抗・{0}一線",
+"zh-hans": "Advantest 日峰值、支撑位和阻力位，{0} 前线",
+"zh-hant": "Advantest 日峰值、支撐位和阻力位，{0} 前線",
+"fr": "Pic quotidien le plus avancé, support et résistance, {0} première ligne",
+"de": "Advantest täglicher Höchststand, Unterstützung und Widerstand, {0} Frontlinie",
+"vi": "Đỉnh cao hàng ngày thuận lợi nhất, hỗ trợ và kháng cự, {0} tuyến đầu",
+"id": "Puncak harian terdepan, support dan resistance, garis depan {0}.",
+"ar": "Advantest الذروة اليومية، الدعم والمقاومة، {0} الخط الأمامي"
+},
+"속보 이란 드론과 미국 정치, 걸프 지역의 AI 테스트 야망": {
+"_mt": 1,
+"en": "Breaking News Iranian Drones, US Politics, Gulf Region's AI Testing Ambitions",
+"ja": "速報イランドローンとアメリカの政治、湾岸地域のAIテストの野望",
+"zh-hans": "突发新闻伊朗无人机、美国政治、海湾地区的人工智能测试野心",
+"zh-hant": "突發新聞伊朗無人機、美國政治、海灣地區的人工智慧測試野心",
+"fr": "Dernières nouvelles Drones iraniens, politique américaine et ambitions de tests d’IA dans la région du Golfe",
+"de": "Aktuelle Nachrichten Iranische Drohnen, US-Politik, KI-Testambitionen der Golfregion",
+"vi": "Tin nóng Máy bay không người lái của Iran, Chính trị Hoa Kỳ, Tham vọng thử nghiệm AI của Vùng Vịnh",
+"id": "Berita Terkini Drone Iran, Politik AS, Ambisi Pengujian AI di Kawasan Teluk",
+"ar": "الأخبار العاجلة الطائرات بدون طيار الإيرانية، والسياسة الأمريكية، وطموحات اختبار الذكاء الاصطناعي في منطقة الخليج"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
