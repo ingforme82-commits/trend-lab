@@ -420,7 +420,7 @@ def display(rows, quote, anchors, rules, *, now, channel, candle, state):
         merged[-1] = bar
     else:
         merged.append(bar)
-    merged = merged[-45:]
+    merged = merged[-max(45, len(rows)):]                 # 12/26: 고정 기준점을 덮으려고 늘린 일봉은 그대로
     ch = channel(merged, anchors, rules)
     if not ch:
         return None

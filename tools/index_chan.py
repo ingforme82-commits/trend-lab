@@ -232,7 +232,7 @@ def _current_quote(code: str, now: datetime) -> dict | None:
     return quote
 
 
-def bars(code: str, now: datetime, *, daily_path: Path, live_path: Path, yahoo) -> tuple[list[list], bool, dict]:
+def bars(code: str, now: datetime, *, daily_path: Path, live_path: Path, yahoo, keep: int = 45) -> tuple[list[list], bool, dict]:
     if code not in INDEXES:
         raise ValueError("Unknown index")
     started = monotonic()
@@ -301,4 +301,4 @@ def bars(code: str, now: datetime, *, daily_path: Path, live_path: Path, yahoo) 
         meta["quality_note"] += " · " + warning
     if not active and meta.get("stale"):
         meta["live_diagnostic"] = LIVE_DIAGNOSTICS.get(code, "현재 지수 원천 확인 중")
-    return rows[-45:], active, meta
+    return rows[-keep:], active, meta

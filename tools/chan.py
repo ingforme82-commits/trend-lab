@@ -37,6 +37,7 @@ DAILY = keystore.state_dir() / "chan_daily.json"
 LIVE = keystore.state_dir() / "chan_live.json"
 LOG = keystore.state_dir() / "chan_log.json"
 NBARS = 45
+NBARS_MAX = 75                                          # 12/26: 고정 기준점이 45봉보다 오래되면 여기까지 늘려 선을 그대로 유지
 UA = {"User-Agent": "Mozilla/5.0"}
 INDEX_META: dict[str, dict] = {}
 ODD: dict[str, list[str]] = {}                         # 종목별 비정상 일봉 날짜(odd_bars) — 채널 기준점·접촉 후보에서 뺌
@@ -1363,11 +1364,29 @@ def us_fill_missing(code: str, rows: list[list], now: datetime, fetch=None) -> l
     return rows + add
 
 
-def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
-    """(일봉 + 오늘 봉, 오늘 봉이 진행 중인가)."""
+def cover_anchors(rows: list[list], anchors: dict | None, now: datetime) -> list[list]:
+    """12/26 CTO: 일봉을 45개로 자르면 고정 기준점이 하루에 하나씩 창 밖으로 밀려, 선이 저절로 다른 기준점으로 바뀌거나
+    (KODEX 레버리지) 카드가 통째로 사라졌다(12/25 삼성전자·삼성전자우·0193W0·0193L0 — 10/23 저점).
+    운영자 "기준은 한번 정하면 그대로" → 첫 기준점 창이 들어올 때까지 일봉을 더 쓴다. NBARS_MAX 를 넘으면 45봉(기존 대체 규칙)."""
+    short = rows[-NBARS:]
+    if not anchors or len(rows) <= NBARS:
+        return short
+    try:
+        need = min(_iso(anchors[k][0], now) for k in ("hi1", "lo1"))
+    except (KeyError, IndexError, TypeError, ValueError):
+        return short
+    i = next((n for n, r in enumerate(rows) if _iso(r[0], now) >= need), len(rows))
+    n = len(rows) - i
+    if n <= NBARS or n > NBARS_MAX or (i == 0 and _iso(rows[0][0], now) > max(_iso(anchors[k][1], now) for k in ("hi1", "lo1"))):
+        return short
+    return rows[i:]
+
+
+def bars(cc: str, code: str, now: datetime, keep: int = NBARS) -> tuple[list[list], bool]:
+    """(일봉 + 오늘 봉, 오늘 봉이 진행 중인가). keep = 돌려줄 최대 봉 수."""
     if cc == "kr_index":
         from index_chan import bars as index_bars
-        rows, live, meta = index_bars(code, now, daily_path=DAILY, live_path=LIVE, yahoo=_yahoo)
+        rows, live, meta = index_bars(code, now, daily_path=DAILY, live_path=LIVE, yahoo=_yahoo, keep=keep)
         INDEX_META[code] = meta
         return rows, live
     today = now.strftime("%Y-%m-%d")
@@ -1528,7 +1547,7 @@ def bars(cc: str, code: str, now: datetime) -> tuple[list[list], bool]:
         rows = twse_daily_corrections(code, rows, now)
         rows = twse_fill_gaps(code, rows, now)
     in_session = _is_current_session_bar(cc, live, rows, now, code)
-    return rows[-NBARS:], in_session
+    return rows[-keep:], in_session
 
 
 # 11/30 운영자: 지수(상해종합·항셍·VIX)는 통화가 아니라 포인트로 표시하고 가격제한폭을 따지지 않는다.
@@ -1697,7 +1716,9 @@ def build(now: datetime | None = None) -> dict:
         ERRS.append(f"KRX 종가 저장 {type(x).__name__}")
     ipo_cfg = c.get("ipo") or {}
     monitor_codes = set((c.get("leveraged_monitor") or {}).get("codes") or [])
-    monitor_new = set((c.get("leveraged_monitor") or {}).get("new_codes") or [])
+    auto_codes = set(c.get("auto_anchor_codes") or [])          # 12/26: 새로 넣은 해외 종목 — 자체 일봉으로 기준점을 한 번 골라 고정
+    monitor_new = set((c.get("leveraged_monitor") or {}).get("new_codes") or []) | auto_codes
+    monitor_codes |= auto_codes
     monitor_state = keystore.state_dir() / "chan_monitor_anchors.json"
     monitor_anchors = _load(monitor_state)
 
@@ -1732,7 +1753,8 @@ def build(now: datetime | None = None) -> dict:
             fcc = "kr_index" if code in POINT_CODES else "hk" if g["cc"] == "cn" and hk_code(code) else g["cc"]   # 금액 표기(홍콩 HK$·본토 위안·지수 pt)
             try:
                 observed_at = datetime.now(KST) if realtime_clock and g["cc"] == "kr_index" else now
-                rows, live = bars(g["cc"], code, observed_at)
+                full, live = bars(g["cc"], code, observed_at, 90)
+                rows = full[-NBARS:]
             except Exception as x:  # noqa: BLE001
                 ERRS.append(f"{code} 시세 {type(x).__name__}")
                 if code in monitor_codes:
@@ -1759,10 +1781,11 @@ def build(now: datetime | None = None) -> dict:
             if g.get("inverse") and code not in (c.get("anchors_by_code") or {}):   # 종목별 기준점은 그 종목 자체 일봉으로 고른 것이라 뒤집지 않음(11/28 SOXS)
                 # 11/21 운영자 "SKDD 하방 지지선 오류": 인버스는 기초자산과 반대로 움직이므로
                 anc = {"hi1": anc["lo1"], "hi2": anc["lo2"], "lo1": anc["hi1"], "lo2": anc["hi2"]}   # 기초자산 저점 구간 = 인버스 고점 구간
+            rows = cover_anchors(full, anc, now)
             index_stale = g["cc"] == "kr_index" and INDEX_META.get(code, {}).get("stale")
             provisional = index_stale and rows[-1][0] == observed_at.strftime("%m/%d")
             ch = channel(rows, anc, rules, last_closed=not (live or provisional))
-            if not ch and code in (c.get("anchors_by_code") or {}) and code not in NO_CHANNEL:
+            if not ch and code not in NO_CHANNEL:                 # 12/26: 공통 기준점을 쓰는 종목(삼성전자 등)도 같은 대체
                 # 12/12 운영자 "S&P500 안 보임": 고정 기준점 날짜(10/08 등)가 45봉 창 밖으로 밀리면 채널이 안 그려져 카드가 통째로 빠졌다
                 # → 그 종목 자체 일봉에서 기준점을 다시 고른다(12/7 CTO 방침 '자체 일봉 best_anchors'와 같은 방식). 고정값은 그대로 두고 기록만 남긴다.
                 alt = best_anchors(rows, rules)
@@ -1771,9 +1794,11 @@ def build(now: datetime | None = None) -> dict:
                     ERRS.append(f"{code} 고정 기준점이 일봉 범위 밖 → 자체 일봉 기준점 사용")
             if not ch:
                 ERRS.append(f"{code} 채널 기준점 없음")
-                if code in monitor_codes:
+                if code in monitor_codes or g["cc"] in ("kr", "kr_index"):   # 12/26: 국내는 선을 못 그어도 시세 카드는 남긴다(매매 판정이 값을 읽음)
                     items.append(pending(code, name, rows, live, "채널 기준점 검증 대기"))
                 continue
+            if len(rows) > NBARS:                                  # 전고점·전저점은 지금까지처럼 최근 45봉에서만
+                ch.update(levels(rows[-NBARS:], rows[-1][4], exclude_days=rules.get("exclude_days")))
             kb = None
             if g["cc"] == "kr":                                   # 11/20 운영자: 5일선 = 통합 종가, 기준가 = KRX 종가
                 try:
