@@ -37767,6 +37767,102 @@ window.TRL_UI = {
 "vi": "Tin tức mới nhất Donald Trump có kế hoạch áp đặt các biện pháp kiểm soát xuất khẩu chip AI đối với Trung Quốc",
 "id": "Berita Terkini Donald Trump berencana menerapkan kontrol ekspor chip AI di Tiongkok",
 "ar": "الأخبار العاجلة يخطط دونالد ترامب لفرض ضوابط على تصدير شرائح الذكاء الاصطناعي إلى الصين"
+},
+"{0}/{1} 기준 · 지연 {2}": {
+"_mt": 1,
+"en": "{0}/{1} Baseline/Delay {2}",
+"ja": "{0}/{1}基準・遅延 {2}",
+"zh-hans": "{0}/{1} 基线/延迟 {2}",
+"zh-hant": "{0}/{1} 基線/延遲 {2}",
+"fr": "{0}/{1} Ligne de base/Délai {2}",
+"de": "{0}/{1} Grundlinie/Verzögerung {2}",
+"vi": "{0}/{1} Đường cơ sở/Độ trễ {2}",
+"id": "{0}/{1} Garis Dasar/Penundaan {2}",
+"ar": "{0}/{1} خط الأساس/التأخير {2}"
+},
+"속보 [AI혁명]({0})에이아이비즈, '더치보이'로 반도체 불량 탐지 척척": {
+"_mt": 1,
+"en": "Breaking News [AI Revolution]({0}) AI Biz, detecting defective semiconductors with ‘Dutch Boy’",
+"ja": "速報[AI革命]({0}) エイアイビズ、「ダッチボーイ」で半導体不良検出尺度",
+"zh-hans": "突发新闻 [AI 革命]({0}) AI Biz，利用“Dutch Boy”检测有缺陷的半导体",
+"zh-hant": "突發新聞 [AI 革命]({0}) AI Biz，利用“Dutch Boy”檢測有缺陷的半導體",
+"fr": "Dernières nouvelles [AI Revolution]({0}) AI Biz, détecte les semi-conducteurs défectueux avec « Dutch Boy »",
+"de": "Aktuelle Nachrichten [AI Revolution]({0}) AI Biz erkennt defekte Halbleiter mit „Dutch Boy“",
+"vi": "Tin nóng [AI Revolution]({0}) AI Biz, phát hiện chất bán dẫn bị lỗi với 'Cậu bé Hà Lan'",
+"id": "Breaking News [AI Revolution]({0}) AI Biz, mendeteksi semikonduktor yang rusak dengan ‘Dutch Boy’",
+"ar": "الأخبار العاجلة [ثورة الذكاء الاصطناعي]({0}) AI Biz، تكتشف أشباه الموصلات المعيبة باستخدام \"Dutch Boy\""
+},
+"상승 {0}/{1} · 제논, 이글루, 현대오토에버": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Xenon, Igloo, Hyundai Autoever",
+"ja": "上昇{0}/{1}・キセノン、イグルー、現代オートエバー",
+"zh-hans": "崛起 {0}/{1} · 氙气、冰屋、现代 Autoever",
+"zh-hant": "崛起 {0}/{1} · 氙氣、冰屋、現代 Autoever",
+"fr": "Montée {0}/{1} · Xénon, Igloo, Hyundai Autoever",
+"de": "Aufstieg {0}/{1} · Xenon, Iglu, Hyundai Autoever",
+"vi": "Rise {0}/{1} · Xenon, Igloo, Hyundai Autoever",
+"id": "Bangkit {0}/{1} · Xenon, Igloo, Hyundai Autoever",
+"ar": "الارتفاع {0}/{1} · زينون، إيجلو، هيونداي أوتو إيفر"
+},
+"상승 {0}/{1} · 진흥기업, IPARK현대산업개발, 대우건설": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Promotion Enterprise, IPARK Hyundai Development Company, Daewoo Engineering & Construction",
+"ja": "上昇{0}/{1}・振興企業、IPARK現代産業開発、大宇建設",
+"zh-hans": "崛起{0}/{1}·推广企业、IPARK现代开发公司、大宇工程建设",
+"zh-hant": "崛起{0}/{1}·推廣企業、IPARK現代開發公司、大宇工程建設",
+"fr": "Montée {0}/{1} · Entreprise de promotion, société de développement IPARK Hyundai, Daewoo Engineering & Construction",
+"de": "Rise {0}/{1} · Promotion Enterprise, IPARK Hyundai Development Company, Daewoo Engineering & Construction",
+"vi": "Rise {0}/{1} · Doanh nghiệp xúc tiến, Công ty phát triển Hyundai IPARK, Daewoo Engineering & Construction",
+"id": "Bangkit {0}/{1} · Perusahaan Promosi, Perusahaan Pengembangan Hyundai IPARK, Teknik & Konstruksi Daewoo",
+"ar": "الارتفاع {0}/{1} · مؤسسة الترويج، شركة IPARK Hyundai للتطوير، وشركة Daewoo للهندسة والإنشاءات"
+},
+"상승 {0}/{1} · 프로이천, 선익시스템, 이녹스첨단소재": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Proichen, Sunic System, Innox Advanced Materials",
+"ja": "上昇{0}/{1}・プロイチョン、サンイックシステム、イノックス先端素材",
+"zh-hans": "Rise {0}/{1} · Proichen、Sunic System、Innox Advanced Materials",
+"zh-hant": "Rise {0}/{1} · Proichen、Sunic System、Innox Advanced Materials",
+"fr": "Montée {0}/{1} · Proichen, Sunic System, Innox Advanced Materials",
+"de": "Rise {0}/{1} · Proichen, Sunic System, Innox Advanced Materials",
+"vi": "Rise {0}/{1} · Proichen, Sunic System, Vật liệu nâng cao Innox",
+"id": "Bangkit {0}/{1} · Proichen, Sistem Sunic, Material Tingkat Lanjut Innox",
+"ar": "الارتفاع {0}/{1} · برويتشين، نظام سونيك، مواد إنوكس المتقدمة"
+},
+"알체라": {
+"_mt": 1,
+"en": "Alchera",
+"ja": "アルチェラ",
+"zh-hans": "阿尔切拉",
+"zh-hant": "阿爾切拉",
+"fr": "Alchéra",
+"de": "Alchera",
+"vi": "Alchera",
+"id": "Alchera",
+"ar": "ألشيرا"
+},
+"진흥기업": {
+"_mt": 1,
+"en": "promotion company",
+"ja": "振興企業",
+"zh-hans": "推广公司",
+"zh-hant": "推廣公司",
+"fr": "entreprise de promotion",
+"de": "Werbeunternehmen",
+"vi": "công ty khuyến mãi",
+"id": "perusahaan promosi",
+"ar": "شركة الترويج"
+},
+"· 야놀자(Yanolja)": {
+"_mt": 1,
+"en": "· Yanolja",
+"ja": "・ヤノルジャ（Yanolja）",
+"zh-hans": "· 亚诺利亚",
+"zh-hant": "· 亞諾利亞",
+"fr": "· Yanolja",
+"de": "· Yanolja",
+"vi": "· Yanolja",
+"id": "· Yanolja",
+"ar": "· يانوليا"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

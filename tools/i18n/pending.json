@@ -11,14 +11,21 @@
 "NEXT FUNDS 닛케이 더블인버스 {0}X 일봉·지지와 저항·{1}일선": {
 "ja": "NEXT FUNDS 日経ダブルインバース {0}X 一峰・支持と抵抗・{1}一線"
 },
-"PLUS 삼성전자선물 인버스{0}X 일봉·지지와 저항·{1}일선": {
-"ja": "PLUSサムスン電子プレゼントインバース{0}X一峰・支持と抵抗・{1}一線"
-},
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"
 },
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
+},
+"{0} KST · {1}분 지연": {
+"de": "{0} KST · {1} Minuten Verzögerung",
+"en": "{0} KST · {1} minute delay",
+"fr": "{0} KST · {1} minute de retard",
+"id": "{0} KST · penundaan {1} menit",
+"ja": "{0} KST・{1}分遅延",
+"vi": "{0} KST · {1} phút trễ",
+"zh-hans": "{0} KST · {1} 分钟延迟",
+"zh-hant": "{0} KST · {1} 分鐘延遲"
 },
 "나쁜양파는 {0}/{1} 기준 하이퍼스케일러 {2}사 합산 연간 반복 매출(ARR)을 약 {3}억달러로 추정함.": {
 "ja": "悪玉ねぎは{0}/{1}基準ハイパースケーラ{2}社の合算年間繰り返し売上(ARR)を約{3}億ドルと推定した。"
@@ -55,14 +62,14 @@
 "zh-hans": "Kaied Market 将黄金、白银、半导体、比特币和 KOSPI{0} 视为相同的高贝塔动量流。",
 "zh-hant": "Kaied Market 將黃金、白銀、半導體、比特幣和 KOSPI{0} 視為相同的高貝塔動量流。"
 },
-"코스피 {0} (+{1}%) · 코스닥 {2} (-{3}%) · 삼성전자 +{4}% · SK하이닉스 -{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 애프터 마지막 체결 ${10} (-{11}% · {12}) · KORU 애프터 마지막 체결 ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · 브렌트 ${18} (-{19}%) · 속보 도널드 트럼프가 중국에 AI 칩 수출 통제를 부과할 예정 · FT": {
-"ar": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL بعد آخر معاملة ${10} (-{11}% · {12}) · KORU آخر معاملة بعد البيع ${13} (+{14}% · {15}) · خام غرب تكساس الوسيط ${16} (-{17}%) · برنت ${18} (-{19}%) · الأخبار العاجلة دونالد ترامب يفرض ضوابط تصدير رقائق الذكاء الاصطناعي على الصين · FT",
-"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL nach der letzten Transaktion ${10} (-{11}% · {12}) · KORU nach der letzten Transaktion ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Aktuelle Nachrichten Donald Trump führt China Exportkontrollen für KI-Chips ein · FT",
-"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL after-last transaction ${10} (-{11}% · {12}) · KORU after-market last transaction ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News Donald Trump to impose AI chip export controls on China · FT",
-"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL après-dernière transaction ${10} (-{11}% · {12}) · KORU après-vente dernière transaction ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Dernières nouvelles Donald Trump va imposer des contrôles sur les exportations de puces IA à la Chine · FT",
-"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL setelah transaksi terakhir ${10} (-{11}% · {12}) · KORU transaksi terakhir setelah pasar ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Berita Terkini Donald Trump akan memberlakukan kontrol ekspor chip AI di Tiongkok · FT",
-"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL sau giao dịch cuối cùng ${10} (-{11}% · {12}) · KORU giao dịch cuối cùng sau thị trường ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Tin nóng Donald Trump áp đặt các biện pháp kiểm soát xuất khẩu chip AI đối với Trung Quốc · FT",
-"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · 三星电子 +{4}% · SK Hynix -{5}% · 美国常规交易收盘价 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 后交易 ${10} (-{11}% · {12}) · KORU 后市场最后交易 ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · 布伦特原油 ${18} (-{19}%) · 突发新闻唐纳德·特朗普将对中国实施人工智能芯片出口管制 · FT",
-"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · 三星電子 +{4}% · SK Hynix -{5}% · 美國常規交易收盤價 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 後交易 ${10} (-{11}% · {12}) · KORU 後市場最後交易 ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · 布倫特原油 ${18} (-{19}%) · 突發新聞唐納德·特朗普將對中國實施人工智慧晶片出口管制 · FT"
+"코스피 {0} (+{1}%) · 코스닥 {2} (-{3}%) · 삼성전자 +{4}% · SK하이닉스 -{5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 애프터 마지막 체결 ${10} (-{11}% · {12}) · KORU 애프터 마지막 체결 ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · 브렌트 ${18} (-{19}%) · 속보 [AI혁명]({20})에이아이비즈, '더치보이'로 반도체 불량 탐지 척척 · 아시아 경제": {
+"ar": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL بعد آخر معاملة ${10} (-{11}% · {12}) · KORU آخر معاملة بعد البيع ${13} (+{14}% · {15}) · خام غرب تكساس الوسيط ${16} (-{17}%) · برنت ${18} (-{19}%) · الأخبار العاجلة [ثورة الذكاء الاصطناعي]({20}) أعمال الذكاء الاصطناعي، الكشف عن عيوب أشباه الموصلات باستخدام \"Dutch Boy\" · الاقتصاد الآسيوي",
+"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL nach der letzten Transaktion ${10} (-{11}% · {12}) · KORU nach der letzten Transaktion ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Aktuelle Nachrichten [KI-Revolution]({20}) AI Biz, Erkennung von Halbleiterdefekten mit „Dutch Boy“ · Asiatische Wirtschaft",
+"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL after-last transaction ${10} (-{11}% · {12}) · KORU after-market last transaction ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News [AI Revolution]({20}) AI Biz, Detecting Semiconductor Defects with ‘Dutch Boy’ · Asian Economy",
+"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL après-dernière transaction ${10} (-{11}% · {12}) · KORU après-vente dernière transaction ${13} (+{14}% · {15}) · WTI {16} $ (-{17}%) · Brent {18} $ (-{19}%) · Dernières nouvelles [AI Revolution]({20}) AI Biz, détection des défauts de semi-conducteurs avec « Dutch Boy » · Économie asiatique",
+"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL setelah transaksi terakhir ${10} (-{11}% · {12}) · KORU transaksi terakhir setelah pasar ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking News [AI Revolution]({20}) AI Biz, Mendeteksi Cacat Semikonduktor dengan ‘Dutch Boy’ · Perekonomian Asia",
+"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · Samsung Electronics +{4}% · SK Hynix -{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL sau giao dịch cuối cùng ${10} (-{11}% · {12}) · KORU giao dịch cuối cùng sau thị trường ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Tin nóng [Cuộc cách mạng AI]({20}) AI Biz, Phát hiện khuyết tật chất bán dẫn với 'Cậu bé Hà Lan' · Kinh tế Châu Á",
+"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · 三星电子 +{4}% · SK Hynix -{5}% · 美国常规交易收盘价 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 后交易 ${10} (-{11}% · {12}) · KORU 后市场最后交易 ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · 布伦特原油 ${18} (-{19}%) · 突发新闻 [AI 革命]({20}) AI 商业，用“荷兰男孩”检测半导体缺陷 · 亚洲经济",
+"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · 三星電子 +{4}% · SK Hynix -{5}% · 美國常規交易收盤價 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 後交易 ${10} (-{11}% · {12}) · KORU 後市場最後交易 ${13} (+{14}% · {15}) · WTI ${16} (-{17}%) · 布倫特原油 ${18} (-{19}%) · 突發新聞 [AI 革命]({20}) AI 商業，用“荷蘭男孩”檢測半導體缺陷 · 亞洲經濟"
 }
 }
