@@ -17,39 +17,13 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"나쁜양파는 {0}/{1} 기준 하이퍼스케일러 {2}사 합산 연간 반복 매출(ARR)을 약 {3}억달러로 추정함.": {
-"ja": "悪玉ねぎは{0}/{1}基準ハイパースケーラ{2}社の合算年間繰り返し売上(ARR)を約{3}億ドルと推定した。"
-},
-"미·중은 무역 휴전을 {0}년 {1}월 {2}일까지 {3}개월 연장했고, 트럼프는 칩 수출을 다소 낮게 유지한다고 언급함.": {
-"ja": "米中は貿易休戦を{0}年{1}月{2}日まで{3}ヶ月延長し、トランプはチップ輸出をやや低く維持すると述べた。"
-},
-"미래에셋 전략은 {0}월 {1}주차 전 세계 이익 전망이 하향으로 돌아섰고 한국·호주·중국이 내렸다고 집계함.": {
-"ja": "未来アセット戦略は{0}月{1}駐車全世界利益の見通しが下向きに戻り、韓国・オーストラリア・中国が下がったと集計した。"
+"미국의 추가 대이란 공격 보류 속 브렌트유가 전날 하락폭을 지켰고, 금은 {0}% 올라 온스당 {1}달러 선": {
+"ja": "米国の追加対イラン攻撃保留中のブレント油が前日下落幅を守り、金は{0}%上がりオンス当り{1}ドル"
 },
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"예멘 후티는 사우디 셰드굼 가스 시설 공격을 주장했고, 사우디 {0}월 원유 수출은 {1}% 늘었음.": {
-"ja": "イエメン・フーティはサウジシェッドグームガス施設攻撃を主張し、サウジ{0}月の原油輸出は{1}%増えた。"
-},
-"이란혁명수비대는 {0}/{1} 호르무즈 해협 인근에서 유조선 {2}척이 기뢰에 부딪혀 폭발했다고 발표함.": {
-"ar": "أعلن الحرس الثوري الإيراني، أن {0}/{1} انفجرت ناقلة نفط {2} بعد اصطدامها بلغم بالقرب من مضيق هرمز.",
-"de": "Die iranischen Revolutionsgarden gaben bekannt, dass {0}/{1} ein Öltanker {2} explodierte, nachdem er in der Nähe der Straße von Hormus auf eine Mine gefahren war.",
-"en": "Iran's Revolutionary Guard announced that {0}/{1} an oil tanker {2} exploded after hitting a mine near the Strait of Hormuz.",
-"id": "Garda Revolusi Iran mengumumkan bahwa {0}/{1} sebuah kapal tanker minyak {2} meledak setelah menabrak ranjau di dekat Selat Hormuz.",
-"ja": "イラン革命守備隊は{0}/{1}ホルムズ海峡付近でタンカー{2}隻が機雷にぶつかって爆発したと発表した。",
-"vi": "Lực lượng Vệ binh Cách mạng Iran thông báo rằng {0}/{1} một tàu chở dầu {2} đã phát nổ sau khi va phải một quả mìn gần eo biển Hormuz.",
-"zh-hans": "伊朗革命卫队宣布，{0}/{1}一艘油轮{2}在霍尔木兹海峡附近触雷后发生爆炸。",
-"zh-hant": "伊朗革命衛隊宣佈，{0}/{1}一艘油輪{2}在霍爾木茲海峽附近觸雷後發生爆炸。"
-},
-"카이에 드 마켓은 금·은·반도체·비트코인·코스피{0}을 같은 고베타 모멘텀 흐름으로 봄.": {
-"ar": "ينظر Kaied Market إلى الذهب والفضة وأشباه الموصلات والبيتكوين وKOSPI{0} على أنها نفس تدفق الزخم عالي بيتا.",
-"de": "Kaied Market betrachtet Gold, Silber, Halbleiter, Bitcoin und KOSPI{0} als denselben Momentumfluss mit hohem Beta.",
-"en": "Kaied Market views gold, silver, semiconductors, Bitcoin, and KOSPI{0} as the same high-beta momentum flow.",
-"fr": "Kaied Market considère l'or, l'argent, les semi-conducteurs, le Bitcoin et le KOSPI{0} comme le même flux de dynamique à bêta élevé.",
-"id": "Kaied Market memandang emas, perak, semikonduktor, Bitcoin, dan KOSPI{0} sebagai aliran momentum beta tinggi yang sama.",
-"vi": "Kaied Market xem vàng, bạc, chất bán dẫn, Bitcoin và KOSPI{0} là cùng một dòng động lượng beta cao.",
-"zh-hans": "Kaied Market 将黄金、白银、半导体、比特币和 KOSPI{0} 视为相同的高贝塔动量流。",
-"zh-hant": "Kaied Market 將黃金、白銀、半導體、比特幣和 KOSPI{0} 視為相同的高貝塔動量流。"
+"코스피 {0} (+{1}%) · 코스닥 {2} (-{3}%) · S{4} 기여 {5}p ({6}%) · 상승/하락 {7}/{8} · 외국인 -{9}억 · 기관 {10}억 · 속보 내년 호르무즈 수송 풀리며 유가 내린다…월가, {11}달러대 전망 · 머니투데이": {
+"ja": "コスピ{0} (+{1}%) · コスダック {2} (-{3}%) · S{4} 貢献 {5}p ({6}%) · 上昇/下落 {7}/{8} · 外国人 -{9}億 · 機関 {10}億ウォール街、{11}ドル台展望・マネートデー"
 }
 }

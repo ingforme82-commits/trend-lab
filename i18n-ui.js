@@ -37923,6 +37923,102 @@ window.TRL_UI = {
 "vi": "Tin nóng OCI cải thiện cơ cấu bằng cách tập trung vào vật liệu bán dẫn... Mở rộng đầu tư cơ sở vật chất phù hợp với sự phục hồi của ngành",
 "id": "Breaking News OCI memperbaiki strukturnya dengan berfokus pada bahan semikonduktor... Memperluas investasi fasilitas sejalan dengan pemulihan industri",
 "ar": "الأخبار العاجلة شركة OCI تعمل على تحسين هيكلها من خلال التركيز على مواد أشباه الموصلات... توسع استثمار المنشأة بما يتماشى مع انتعاش الصناعة"
+},
+"{0}월 구리값이 {1}% 넘게 빠져 {2}년 만에 가장 나쁜 달이었고, 가치투자클럽은 유동성 매도가 주도했을 뿐 실물 시장은 빠듯하다고 봄": {
+"_mt": 1,
+"en": "{0} Copper prices fell by more than {1}% in March, making it the worst month in {2} years, and the Value Investment Club believes that the real market is tight, driven only by liquidity selling.",
+"ja": "{0}月の銅値が{1}％以上落ち、{2}年ぶりに最も悪い月であり、価値投資クラブは流動性売りが主導しただけで実物市場はギリギリだと春",
+"zh-hans": "{0} 3月份铜价下跌超过{1}%，成为{2}年来最糟糕的一个月，价值投资俱乐部认为，真正的市场紧张，仅由流动性抛售推动。",
+"zh-hant": "{0} 3月份銅價下跌超過{1}%，成為{2}年來最糟糕的一個月，價值投資俱樂部認為，真正的市場緊張，僅由流動性拋售推動。",
+"fr": "{0} Les prix du cuivre ont chuté de plus de {1} % en mars, ce qui en fait le pire mois depuis {2} ans, et le Value Investment Club estime que le marché réel est tendu, tiré uniquement par la vente de liquidités.",
+"de": "{0} Die Kupferpreise fielen im März um mehr als {1} %, was ihn zum schlechtesten Monat seit {2} Jahren machte, und der Value Investment Club geht davon aus, dass der reale Markt angespannt ist und nur durch Liquiditätsverkäufe getrieben wird.",
+"vi": "{0} Giá đồng đã giảm hơn {1}% trong tháng 3, khiến đây trở thành tháng tồi tệ nhất trong {2} năm và Câu lạc bộ Đầu tư Giá trị tin rằng thị trường thực tế đang thắt chặt, chỉ do hoạt động bán thanh khoản.",
+"id": "{0} Harga tembaga turun lebih dari {1}% di bulan Maret, menjadikannya bulan terburuk dalam {2} tahun, dan Value Investment Club percaya bahwa pasar riil sedang ketat, hanya didorong oleh penjualan likuiditas.",
+"ar": "{0} انخفضت أسعار النحاس بأكثر من {1}% في شهر مارس، مما يجعله أسوأ شهر منذ {2} سنوات، ويعتقد نادي استثمار القيمة أن السوق الحقيقي ضيق، مدفوعًا فقط ببيع السيولة."
+},
+"나쁜양파는 일본 낸드 업체 키옥시아 자료에서 제품 단가가 전년 대비 {0}% 올랐다고 정리함": {
+"_mt": 1,
+"en": "Bad Onion summarized data from Japanese NAND company Kioxia that product prices increased by {0}% compared to the previous year.",
+"ja": "悪玉ねぎは、日本のNANDメーカーキオクシア資料で製品単価が前年比{0}％上がったとまとめた。",
+"zh-hans": "Bad Onion 总结了日本 NAND 公司 Kioxia 的数据，产品价格较前一年上涨了 {0}%。",
+"zh-hant": "Bad Onion 總結了日本 NAND 公司 Kioxia 的資料，產品價格較前一年上漲了 {0}%。",
+"fr": "Bad Onion a résumé les données de la société japonaise NAND Kioxia selon lesquelles les prix des produits ont augmenté de {0} % par rapport à l'année précédente.",
+"de": "Bad Onion fasste Daten des japanischen NAND-Unternehmens Kioxia zusammen, wonach die Produktpreise im Vergleich zum Vorjahr um {0} % gestiegen sind.",
+"vi": "Bad Onion tổng hợp dữ liệu từ công ty NAND Kioxia của Nhật Bản rằng giá sản phẩm đã tăng {0}% so với năm trước.",
+"id": "Bad Onion merangkum data dari perusahaan NAND Jepang Kioxia bahwa harga produk meningkat {0}% dibandingkan tahun sebelumnya.",
+"ar": "لخصت شركة Bad Onion بيانات من شركة NAND اليابانية Kioxia بأن أسعار المنتجات ارتفعت بنسبة {0}% مقارنة بالعام السابق."
+},
+"삼성전자 등 연말 배당을 받으려면 다음 주 월요일({0}/{1}) 거래분이 마지막이라는 일정이 공유됨": {
+"_mt": 1,
+"en": "In order to receive year-end dividends, such as Samsung Electronics, a schedule has been shared that the last transaction is next Monday ({0}/{1}).",
+"ja": "サムスン電子など年末配当を受けるには、来週月曜日（{0}/{1}）の取引分が最後であるというスケジュールが共有される",
+"zh-hans": "为了获得年终分红，例如三星电子，已经分享了最后交易时间为下周一的时间表（{0}/{1}）。",
+"zh-hant": "為了獲得年終分紅，例如三星電子，已經分享了最後交易時間為下週一的時間表（{0}/{1}）。",
+"fr": "Afin de recevoir des dividendes de fin d'année, comme Samsung Electronics, un calendrier a été partagé selon lequel la dernière transaction aura lieu lundi prochain ({0}/{1}).",
+"de": "Um Dividenden zum Jahresende zu erhalten, wurde beispielsweise bei Samsung Electronics ein Zeitplan veröffentlicht, wonach die letzte Transaktion am kommenden Montag ({0}/{1}) erfolgt.",
+"vi": "Để nhận cổ tức cuối năm như Samsung Electronics, đã có lịch chia sẻ giao dịch cuối cùng là thứ Hai tuần sau ({0}/{1}).",
+"id": "Untuk menerima dividen akhir tahun, seperti Samsung Electronics, telah dibagikan jadwal bahwa transaksi terakhir adalah Senin depan ({0}/{1}).",
+"ar": "من أجل الحصول على أرباح نهاية العام، مثل Samsung Electronics، تمت مشاركة جدول بأن آخر معاملة ستكون يوم الاثنين المقبل ({0}/{1})."
+},
+"연말을 앞두고 배당수익률 {0}%대 종목군 등 배당 관련 기사가 잇따라 공유됨": {
+"_mt": 1,
+"en": "Ahead of the end of the year, dividend-related articles, including stocks with dividend yields in the {0}% range, were shared one after another.",
+"ja": "年末を控えて配当利回り{0}%大種目群など配当関連記事が相次いで共有される",
+"zh-hans": "年底前，与股息相关的文章，包括股息收益率在{0}%区间的股票，纷纷被分享。",
+"zh-hant": "年底前，與股息相關的文章，包括股息收益率在{0}%區間的股票，紛紛被分享。",
+"fr": "Avant la fin de l'année, les articles liés aux dividendes, y compris les actions dont le rendement en dividendes se situait dans la fourchette de {0} %, ont été partagés les uns après les autres.",
+"de": "Vor Jahresende wurden nacheinander Artikel zum Thema Dividende geteilt, darunter Aktien mit Dividendenrenditen im Bereich von {0} %.",
+"vi": "Trước thời điểm cuối năm, các bài viết liên quan đến cổ tức, bao gồm cả những cổ phiếu có tỷ suất cổ tức trong khoảng {0}%, lần lượt được chia sẻ.",
+"id": "Menjelang akhir tahun, artikel terkait dividen, termasuk saham dengan imbal hasil dividen di kisaran {0}%, dibagikan satu demi satu.",
+"ar": "قبل نهاية العام، تمت مشاركة المقالات المتعلقة بأرباح الأسهم، بما في ذلك الأسهم ذات عوائد توزيعات الأرباح في نطاق {0}٪، الواحدة تلو الأخرى."
+},
+"일본은행(BOJ)은 {0}일 오전 공개시장 운영에서 국채 즉시 대출을 제안함": {
+"_mt": 1,
+"en": "The Bank of Japan (BOJ) proposed immediate lending of government bonds in open market operations on the morning of {0}",
+"ja": "日本銀行（BOJ）は{0}日午前公開市場運営で国債即時ローンを提案する",
+"zh-hans": "日本央行（BOJ）提议在公开市场操作中立即借贷政府债券 {0}",
+"zh-hant": "日本央行（BOJ）提議在公開市場操作中立即借貸政府債券 {0}",
+"fr": "La Banque du Japon (BOJ) a proposé le prêt immédiat d'obligations d'État dans le cadre d'opérations d'open market le matin du {0}",
+"de": "Die Bank of Japan (BOJ) schlug am Morgen des {0} eine sofortige Ausleihe von Staatsanleihen im Rahmen von Offenmarktgeschäften vor.",
+"vi": "Ngân hàng Nhật Bản (BOJ) đề xuất cho vay ngay trái phiếu Chính phủ trong hoạt động thị trường mở vào sáng {0}",
+"id": "Bank of Japan (BOJ) mengusulkan pinjaman segera obligasi pemerintah dalam operasi pasar terbuka pada pagi hari {0}",
+"ar": "اقترح بنك اليابان (BOJ) الإقراض الفوري للسندات الحكومية في عمليات السوق المفتوحة صباح يوم {0}"
+},
+"트럼프 대통령은 {0}일 오전 유가가 내려가는 중이며 앞으로 더 내릴 것으로 본다고 발언함": {
+"_mt": 1,
+"en": "President Trump said on the morning of {0} that oil prices are falling and that he expects them to fall further in the future.",
+"ja": "トランプ大統領は{0}日午前、原油価格が下がっており、今後さらに下がると思うと発言する",
+"zh-hans": "特朗普总统于{0}上午表示，油价正在下跌，他预计未来还会进一步下跌。",
+"zh-hant": "特朗普總統於{0}上午表示，油價正在下跌，他預計未來還會進一步下跌。",
+"fr": "Le président Trump a déclaré le matin du {0} que les prix du pétrole étaient en baisse et qu’il s’attendait à ce qu’ils baissent encore à l’avenir.",
+"de": "Präsident Trump sagte am Morgen des {0}, dass die Ölpreise fallen und er erwarte, dass sie in Zukunft noch weiter fallen werden.",
+"vi": "Tổng thống Trump cho biết vào sáng ngày {0} rằng giá dầu đang giảm và ông dự đoán giá sẽ còn giảm hơn nữa trong tương lai.",
+"id": "Presiden Trump mengatakan pada pagi hari {0} bahwa harga minyak sedang turun dan dia memperkirakan harga akan turun lebih jauh di masa depan.",
+"ar": "قال الرئيس ترامب صباح يوم {0} أن أسعار النفط تنخفض وأنه يتوقع أن تنخفض أكثر في المستقبل."
+},
+"트럼프는 베네수엘라에서 거둔 것과 같은 형태의 승리를 이란에서도 원한다고 언급함": {
+"_mt": 1,
+"en": "Trump said he wanted the same type of victory in Iran as he achieved in Venezuela.",
+"ja": "トランプは、ベネズエラで収められたのと同じ形の勝利をイランでも望んでいると述べています。",
+"zh-hans": "特朗普表示，他希望在伊朗取得与委内瑞拉相同的胜利。",
+"zh-hant": "特朗普表示，他希望在伊朗取得與委內瑞拉相同的勝利。",
+"fr": "Trump a déclaré qu’il souhaitait le même type de victoire en Iran qu’il a obtenu au Venezuela.",
+"de": "Trump sagte, er wolle im Iran den gleichen Sieg erringen, den er in Venezuela errungen habe.",
+"vi": "Trump cho biết ông muốn chiến thắng ở Iran giống như ông đã đạt được ở Venezuela.",
+"id": "Trump mengatakan dia menginginkan kemenangan yang sama di Iran seperti yang diraihnya di Venezuela.",
+"ar": "وقال ترامب إنه يريد نفس النوع من النصر في إيران الذي حققه في فنزويلا."
+},
+"속보 내년 호르무즈 수송 풀리며 유가 내린다…월가, {0}달러대 전망": {
+"_mt": 1,
+"en": "Breaking news: Hormuz transport will be released next year, oil prices will fall... Wall Street, {0} dollar range outlook",
+"ja": "続報 来年ホルムズ輸送解放して油が下る…ウォール街、{0}ドル台の見通し",
+"zh-hans": "突发新闻：霍尔木兹运输将于明年发布，油价将下跌...华尔街，{0}美元区间展望",
+"zh-hant": "突發新聞：霍爾木茲運輸將於明年釋出，油價將下跌...華爾街，{0}美元區間展望",
+"fr": "Dernières nouvelles : le transport d'Ormuz sera libéré l'année prochaine, les prix du pétrole vont baisser... Wall Street, perspectives de fourchette {0} dollar",
+"de": "Eilmeldung: Der Hormuz-Transport wird nächstes Jahr freigegeben, die Ölpreise werden fallen ... Wall Street, Ausblick in der Spanne des {0}-Dollars",
+"vi": "Tin nóng: Vận tải Hormuz sẽ được phát hành vào năm tới, giá dầu sẽ giảm... Phố Wall, {0} triển vọng phạm vi đồng đô la",
+"id": "Berita terkini: Transportasi Hormuz akan dirilis tahun depan, harga minyak akan turun... Wall Street, {0} perkiraan kisaran dolar",
+"ar": "عاجل: سيتم إطلاق النقل في هرمز العام المقبل، وستنخفض أسعار النفط.. وول ستريت، {0} توقعات بنطاق الدولار"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
