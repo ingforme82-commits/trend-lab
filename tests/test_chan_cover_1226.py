@@ -49,3 +49,15 @@ def test_new_asia_codes_registered():
     c = json.loads(chan.CONF.read_text(encoding="utf-8"))
     codes = {k for g in c["groups"] for k, _ in g["items"]}
     assert {"2330.TW", "8035.T", "6857.T"} == set(c["auto_anchor_codes"]) and set(c["auto_anchor_codes"]) <= codes
+
+
+def test_krx_holiday_makes_no_bar(tmp_path, monkeypatch):
+    now = datetime(2026, 12, 25, 13, 0, tzinfo=ZoneInfo("Asia/Seoul"))
+    daily = rows(50, date(2026, 12, 24))
+    monkeypatch.setattr(chan, "DAILY", tmp_path / "d.json")
+    monkeypatch.setattr(chan, "LIVE", tmp_path / "l.json")
+    monkeypatch.setattr(chan, "_kis_daily", lambda code: daily)
+    monkeypatch.setattr(chan, "_kis_now", lambda code: ["12/25", *daily[-1][1:]])
+    monkeypatch.setattr(chan, "kr_daily_corrections", lambda code, r, now: r)
+    got, live = chan.bars("kr", "005930", now)
+    assert got[-1][0] == "12/24" and not live and not chan._open_now("kr", now)

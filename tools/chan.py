@@ -36,6 +36,7 @@ CONF = ROOT / "data" / "channels.json"
 DAILY = keystore.state_dir() / "chan_daily.json"
 LIVE = keystore.state_dir() / "chan_live.json"
 LOG = keystore.state_dir() / "chan_log.json"
+KRX_CLOSED = {"2026-12-25", "2026-12-31", "2027-01-01"}   # 12/26: 평일 휴장 — 증권사가 직전 거래일 값을 돌려줘 가짜 오늘 봉이 생겼다(12/25). 새해 휴장일은 KRX 공지로 더한다
 NBARS = 45
 NBARS_MAX = 75                                          # 12/26: 고정 기준점이 45봉보다 오래되면 여기까지 늘려 선을 그대로 유지
 UA = {"User-Agent": "Mozilla/5.0"}
@@ -1468,7 +1469,7 @@ def bars(cc: str, code: str, now: datetime, keep: int = NBARS) -> tuple[list[lis
         try:
             if cc == "kr":
                 hm = now.hour * 100 + now.minute
-                live = [_kis_now(code)] if now.weekday() < 5 and hm >= 900 else []
+                live = [_kis_now(code)] if now.weekday() < 5 and hm >= 900 and today not in KRX_CLOSED else []
                 live = [b for b in live if b]
             elif cc == "jp":
                 # Closed market: use the latest daily close; do not query the live quote endpoint.
@@ -1582,7 +1583,7 @@ def cn_limit_state(code: str, chg: float | None) -> str | None:
 def _open_now(cc: str, now: datetime, code: str = "") -> bool:
     if cc == "kr":
         hm = now.hour * 100 + now.minute
-        return now.weekday() < 5 and 900 <= hm < 1530
+        return now.weekday() < 5 and 900 <= hm < 1530 and now.strftime("%Y-%m-%d") not in KRX_CLOSED
     if cc == "jp":
         hm = now.hour * 100 + now.minute
         return now.weekday() < 5 and (900 <= hm < 1130 or 1230 <= hm < 1530)

@@ -5,3 +5,4 @@
 - 2026-12-20 Claude: count.js 전송 성공 뒤에만 trl-day·trl-first 저장 · tools/slack_visits.py + scripts/oracle_slack_visits_install.sh(매일 08:13 KST 슬랙 방문 통계, 실패=확인 불가) · 12/12·11/30 후기.
 - 2026-12-21 Claude: tools/slack_perp.py + scripts/oracle_slack_perp_install.sh — 평일 08:30 KST 한국 주식 24시간 무기한 선물(코스피200·삼성전자·SK하이닉스·현대차) 슬랙 보고: KRX 정규장 종가 대비·5일선/최근 고점 위치·코스피 환산·펀딩 갈림. tests/test_slack_perp.py.
 - 2026-12-26 Claude: 추세 목록에서 삼성전자·삼성전자우·0193W0·0193L0 이 12/25 사라진 원인 수정 — 45봉 창에서 고정 기준점(10/19~24 저점)이 밀림. tools/chan.py cover_anchors(기준점까지 최대 75봉), 국내 카드는 선이 없어도 유지. TSMC 본주·도쿄일렉트론·어드반테스트 추가(auto_anchor_codes). tests/test_chan_cover_1226.py.
+- 2026-12-26 Claude: 평일 휴장일에 국내 종목 가짜 오늘 봉이 생기던 것 막음(chan.KRX_CLOSED, 12/31 포함).
