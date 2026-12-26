@@ -38307,6 +38307,102 @@ window.TRL_UI = {
 "vi": "Tin Nóng: Nếu Cục Dự trữ Liên bang ngừng tăng lãi suất... Cổ phiếu nào sẽ nhận được sự chú ý [Tiền bỏ túi]",
 "id": "Berita Terkini: Jika Federal Reserve berhenti menaikkan suku bunga... Saham mana yang akan mendapat perhatian [Uang Saku]",
 "ar": "خبر عاجل: إذا توقف بنك الاحتياطي الفيدرالي عن رفع أسعار الفائدة... ما هي الأسهم التي ستحظى بالاهتمام [مصروف الجيب]"
+},
+"{0}/{1} {2}시 {3}분 비트코인이 {4}만 달러를 다시 넘었다는 속보가 나옴": {
+"_mt": 1,
+"en": "{0}/{1} {2}: {3} Minutes: Breaking news comes out that Bitcoin has exceeded {4} million dollars again.",
+"ja": "{0} / {1} {2}時{3}分ビットコインが{4}万ドルを再び超えたという速報が出る",
+"zh-hans": "{0}/{1} {2}: {3}纪要：突发新闻传出比特币再次突破{4}百万美元。",
+"zh-hant": "{0}/{1} {2}: {3}紀要：突發新聞傳出比特幣再次突破{4}百萬美元。",
+"fr": "{0}/{1} {2} : {3} Minutes : Les dernières nouvelles arrivent selon lesquelles Bitcoin a de nouveau dépassé {4} millions de dollars.",
+"de": "{0}/{1} {2}: {3} Minuten: Es kommt die Eilmeldung heraus, dass Bitcoin erneut die Marke von {4} Millionen Dollar überschritten hat.",
+"vi": "{0}/{1} {2}: {3} Phút: Tin tức nóng hổi xuất hiện rằng Bitcoin lại vượt quá {4} triệu đô la.",
+"id": "{0}/{1} {2}: {3} Menit: Berita terkini muncul bahwa Bitcoin telah melampaui {4} juta dolar lagi.",
+"ar": "{0}/{1} {2}: {3} محضر: خبر عاجل يظهر أن عملة البيتكوين تجاوزت {4} مليون دولار مرة أخرى."
+},
+"{0}/{1} {2}시 보도: 중국은 법안이 서명되면 '혼란'이 생길 것이라고 경고함 — 서명 여부·시점은 아직 확인 전": {
+"_mt": 1,
+"en": "{0}/{1} {2}City report: China warns of 'chaos' if bill is signed — Whether and when it will be signed is yet to be confirmed",
+"ja": "{0}/{1} {2}時報道: 中国は法案が署名されると「混乱」が生じると警告する — 署名可・視点はまだ確認前",
+"zh-hans": "{0}/{1} {2}城市报告：中国警告如果法案签署将出现“混乱”——是否以及何时签署尚未确定",
+"zh-hant": "{0}/{1} {2}城市報告：中國警告如果法案簽署將出現“混亂”——是否以及何時簽署尚未確定",
+"fr": "{0}/{1} {2}Rapport municipal : la Chine met en garde contre un « chaos » si le projet de loi est signé — Reste à confirmer si et quand il sera signé",
+"de": "{0}/{1} {2}Stadtbericht: China warnt vor „Chaos“, wenn Gesetzesentwurf unterzeichnet wird – Ob und wann er unterzeichnet wird, muss noch bestätigt werden",
+"vi": "{0}/{1} {2}Báo cáo của thành phố: Trung Quốc cảnh báo về 'sự hỗn loạn' nếu dự luật được ký - Việc liệu nó có được ký hay không và khi nào vẫn chưa được xác nhận",
+"id": "{0}/{1} {2}Laporan kota: Tiongkok memperingatkan 'kekacauan' jika RUU ditandatangani — Apakah dan kapan RUU akan ditandatangani masih belum dapat dikonfirmasi",
+"ar": "{0}/{1} {2}تقرير المدينة: الصين تحذر من \"الفوضى\" إذا تم التوقيع على مشروع القانون - لم يتم تأكيد ما إذا كان سيتم التوقيع عليه ومتى سيتم ذلك"
+},
+"{0}/{1} 저녁 이란 혁명수비대는 미국과의 전쟁이 교착 상태라고 밝히고 무역 제한에 굴복하지 않겠다고 재차 강조함": {
+"_mt": 1,
+"en": "{0}/{1} In the evening, Iran's Revolutionary Guard declared that the war with the United States was a stalemate and reiterated that it would not give in to trade restrictions.",
+"ja": "{0}/{1}夕方イラン革命守備隊は、米国との戦争がデッドロックだと明らかにし、貿易制限に屈服しないと改めて強調する",
+"zh-hans": "{0}/{1}晚间，伊朗革命卫队宣布与美国的战争陷入僵局，并重申不会屈服于贸易限制。",
+"zh-hant": "{0}/{1}晚間，伊朗革命衛隊宣佈與美國的戰爭陷入僵局，並重申不會屈服於貿易限制。",
+"fr": "{0}/{1} Dans la soirée, les Gardiens de la révolution iraniens ont déclaré que la guerre avec les États-Unis était dans une impasse et ont réitéré qu'ils ne céderaient pas aux restrictions commerciales.",
+"de": "{0}/{1} Am Abend erklärten die iranischen Revolutionsgarden, dass der Krieg mit den Vereinigten Staaten eine Pattsituation sei und bekräftigten, dass sie den Handelsbeschränkungen nicht nachgeben würden.",
+"vi": "{0}/{1} Vào buổi tối, Lực lượng Vệ binh Cách mạng Iran tuyên bố rằng cuộc chiến với Hoa Kỳ là bế tắc và nhắc lại rằng họ sẽ không nhượng bộ trước các hạn chế thương mại.",
+"id": "{0}/{1} Pada malam harinya, Garda Revolusi Iran menyatakan bahwa perang dengan Amerika Serikat menemui jalan buntu dan menegaskan kembali bahwa mereka tidak akan menyerah pada pembatasan perdagangan.",
+"ar": "{0}/{1} وفي المساء، أعلن الحرس الثوري الإيراني أن الحرب مع الولايات المتحدة وصلت إلى طريق مسدود وأكد مجددا أنه لن يستسلم للقيود التجارية."
+},
+"요약하는 고잉은 {0}년 반감기 주기를 기준으로 비트코인 시세 흐름을 비교한 차트를 소개함": {
+"_mt": 1,
+"en": "Summarizing Going introduces a chart comparing Bitcoin price trends based on the {0} year half-life cycle.",
+"ja": "要約するゴイングは{0}年半減期周期を基準にビットコイン相場フローを比較したチャートを紹介する",
+"zh-hans": "Summarizing Going 引入了一个图表，比较基于 {0} 年半生命周期的比特币价格趋势。",
+"zh-hant": "Summarizing Going 引入了一個圖表，比較基於 {0} 年半生命週期的比特幣價格趨勢。",
+"fr": "Résumé de Going présente un graphique comparant les tendances des prix du Bitcoin en fonction du cycle de demi-vie de {0} an.",
+"de": "Zusammenfassend führt Going ein Diagramm ein, das die Bitcoin-Preistrends basierend auf dem Halbwertszeitzyklus von {0} Jahren vergleicht.",
+"vi": "Tóm tắt Đi giới thiệu biểu đồ so sánh xu hướng giá Bitcoin dựa trên chu kỳ bán rã {0} năm.",
+"id": "Summarizing Going memperkenalkan grafik yang membandingkan tren harga Bitcoin berdasarkan siklus paruh waktu {0} tahun.",
+"ar": "يقدم تلخيص Going مخططًا يقارن اتجاهات أسعار البيتكوين بناءً على دورة نصف العمر {0} سنة."
+},
+"이란은 원유 수출 의존을 줄이고 중국과 에너지 협력을 넓히려 한다고 밝혔고, 호주 해군을 테러 조직으로 지정함": {
+"_mt": 1,
+"en": "Iran has said it wants to reduce its dependence on crude oil exports and expand energy cooperation with China, and has designated the Australian Navy a terrorist organization.",
+"ja": "イランは原油輸出依存を減らし、中国とのエネルギー協力を広げようとしていると明らかにし、オーストラリア海軍をテロ組織に指定",
+"zh-hans": "伊朗表示希望减少对原油出口的依赖，扩大与中国的能源合作，并将澳大利亚海军列为恐怖组织。",
+"zh-hant": "伊朗表示希望減少對原油出口的依賴，擴大與中國的能源合作，並將澳大利亞海軍列為恐怖組織。",
+"fr": "L'Iran a déclaré vouloir réduire sa dépendance à l'égard des exportations de pétrole brut et élargir sa coopération énergétique avec la Chine, et a désigné la marine australienne comme organisation terroriste.",
+"de": "Der Iran hat erklärt, er wolle seine Abhängigkeit von Rohölexporten verringern und die Energiekooperation mit China ausbauen, und hat die australische Marine als Terrororganisation eingestuft.",
+"vi": "Iran cho biết họ muốn giảm sự phụ thuộc vào xuất khẩu dầu thô và mở rộng hợp tác năng lượng với Trung Quốc, đồng thời liệt Hải quân Australia vào danh sách tổ chức khủng bố.",
+"id": "Iran mengatakan pihaknya ingin mengurangi ketergantungannya pada ekspor minyak mentah dan memperluas kerja sama energi dengan Tiongkok, dan telah menetapkan Angkatan Laut Australia sebagai organisasi teroris.",
+"ar": "وقالت إيران إنها تريد تقليل اعتمادها على صادرات النفط الخام وتوسيع التعاون في مجال الطاقة مع الصين، وصنفت البحرية الأسترالية منظمة إرهابية."
+},
+"이란은 호르무즈 해협 인근에서 유조선 {0}척이 기뢰에 부딪혀 불이 났다고 발표함({1}/{2} {3}시 보도)": {
+"_mt": 1,
+"en": "Iran announced that oil tanker {0} hit a mine near the Strait of Hormuz and caught fire (reported by {1}/{2} {3})",
+"ja": "イランはホルムズ海峡付近でタンカー{0}隻が機雷にぶつかって火がついたと発表した({1}/{2}{3}時報道)",
+"zh-hans": "伊朗宣布油轮{0}在霍尔木兹海峡附近触雷并起火（{1}/{2}{3}报道）",
+"zh-hant": "伊朗宣佈油輪{0}在霍爾木茲海峽附近觸雷並起火（{1}/{2}{3}報道）",
+"fr": "L'Iran a annoncé que le pétrolier {0} a heurté une mine près du détroit d'Ormuz et a pris feu (rapporté par {1}/{2} {3})",
+"de": "Der Iran gab bekannt, dass der Öltanker {0} in der Nähe der Straße von Hormus auf eine Mine gestoßen sei und Feuer gefangen habe (berichtet von {1}/{2} {3})",
+"vi": "Iran thông báo tàu chở dầu {0} trúng mìn gần eo biển Hormuz và bốc cháy (đưa tin của {1}/{2} {3})",
+"id": "Iran mengumumkan bahwa kapal tanker minyak {0} menabrak ranjau di dekat Selat Hormuz dan terbakar (dilaporkan oleh {1}/{2} {3})",
+"ar": "أعلنت إيران أن ناقلة النفط {0} اصطدمت بلغم بالقرب من مضيق هرمز واشتعلت فيها النيران (أخبره {1}/{2} {3})"
+},
+"트럼프 대통령의 첨단 AI 칩 접근 제한 법안 서명 계획에 중국 외교부가 기술 문제의 무기화를 멈추라고 촉구함": {
+"_mt": 1,
+"en": "China's Foreign Ministry urges China to stop weaponizing technology issues as President Trump plans to sign legislation restricting access to advanced AI chips",
+"ja": "トランプ大統領の先端AIチップアクセス制限法案署名計画に中国外交部が技術問題の武器化を止めるよう促す",
+"zh-hans": "特朗普总统计划签署限制先进人工智能芯片的立法，中国外交部敦促中国停止将技术问题武器化",
+"zh-hant": "特朗普總統計劃簽署限制先進人工智慧晶片的立法，中國外交部敦促中國停止將技術問題武器化",
+"fr": "Le ministère chinois des Affaires étrangères exhorte la Chine à cesser de transformer les problèmes technologiques en armes alors que le président Trump envisage de signer une législation restreignant l'accès aux puces d'IA avancées.",
+"de": "Das chinesische Außenministerium drängt China dazu, die Waffentechnologie zu stoppen, da Präsident Trump die Unterzeichnung eines Gesetzes plant, das den Zugang zu fortschrittlichen KI-Chips einschränkt",
+"vi": "Bộ Ngoại giao Trung Quốc kêu gọi Trung Quốc ngừng vũ khí hóa các vấn đề công nghệ khi Tổng thống Trump có kế hoạch ký luật hạn chế quyền truy cập vào chip AI tiên tiến",
+"id": "Kementerian Luar Negeri Tiongkok mendesak Tiongkok untuk berhenti mempersenjatai isu-isu teknologi ketika Presiden Trump berencana menandatangani undang-undang yang membatasi akses terhadap chip AI yang canggih",
+"ar": "تحث وزارة الخارجية الصينية الصين على التوقف عن استخدام قضايا التكنولوجيا كسلاح، حيث يخطط الرئيس ترامب للتوقيع على تشريع يقيد الوصول إلى رقائق الذكاء الاصطناعي المتقدمة"
+},
+"속보 호남 반도체 클러스터 내년 첫 삽…'제{0}의 반도체 생산거점' 도약": {
+"_mt": 1,
+"en": "Breaking News Honam Semiconductor Cluster’s first shovel next year… Leaping to become ‘the {0} semiconductor production base’",
+"ja": "速報湖南半導体クラスタ来年初のシャベル… 「第{0}の半導体生産拠点」飛躍",
+"zh-hans": "突发新闻 湖南半导体集群明年第一铲...跃升为“{0}半导体生产基地”",
+"zh-hant": "突發新聞 湖南半導體叢集明年第一鏟...躍升為“{0}半導體生產基地”",
+"fr": "Dernières nouvelles La première pelle du Honam Semiconductor Cluster l’année prochaine… Bondissant pour devenir « la {0} base de production de semi-conducteurs »",
+"de": "Aktuelle Nachrichten Der erste Spatenstich des Honam Semiconductor Clusters im nächsten Jahr … Der Sprung zur „{0} Halbleiterproduktionsbasis“",
+"vi": "Tin tức nóng hổi Xẻng đầu tiên của Cụm bán dẫn Honam vào năm tới… Nhảy vọt để trở thành 'cơ sở sản xuất chất bán dẫn {0}'",
+"id": "Berita Terkini Sekop pertama Klaster Semikonduktor Honam tahun depan… Melompat menjadi 'basis produksi semikonduktor {0}'",
+"ar": "الأخبار العاجلة أول مجرفة لمجموعة هونام لأشباه الموصلات في العام المقبل... تقفز لتصبح \"قاعدة إنتاج أشباه الموصلات {0}\""
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
