@@ -38895,6 +38895,18 @@ window.TRL_UI = {
 "vi": "KOSPI{0} {1} ({2}%, dựa trên {3} giờ trước {4})",
 "id": "KOSPI{0} {1} ({2}%, berdasarkan {3} jam yang lalu {4})",
 "ar": "KOSPI{0} {1} ({2}%، استنادًا إلى {3} قبل ساعات {4})"
+},
+"속보 [신년인터뷰] ② 민형배 전남광주시장 \"반도체 산단, 호남차별 없앨 기회\"": {
+"_mt": 1,
+"en": "Breaking News [New Year Interview] ② Min Hyeong-bae, Mayor of Gwangju, Jeollanam-do, “Semiconductor industrial complex is an opportunity to eliminate discrimination in Honam”",
+"ja": "速報[新年インタビュー] ②ミンヒョンベ全南光州市場「半導体産団、湖南差別を取り除く機会」",
+"zh-hans": "突发新闻[新年采访] ② 全罗南道光州市长闵亨培“半导体产业园区是消除湖南歧视的机会”",
+"zh-hant": "突發新聞[新年採訪] ② 全羅南道光州市長閔亨培“半導體產業園區是消除湖南歧視的機會”",
+"fr": "Dernières nouvelles [Interview du Nouvel An] ② Min Hyeong-bae, maire de Gwangju, Jeollanam-do, « Le complexe industriel des semi-conducteurs est une opportunité d'éliminer la discrimination à Honam »",
+"de": "Aktuelle Nachrichten [Neujahrsinterview] ② Min Hyeong-bae, Bürgermeister von Gwangju, Jeollanam-do: „Der Halbleiterindustriekomplex ist eine Chance, Diskriminierung in Honam zu beseitigen.“",
+"vi": "Tin nóng [Phỏng vấn năm mới] ② Min Hyeong-bae, Thị trưởng Gwangju, Jeollanam-do, “Khu công nghiệp bán dẫn là cơ hội để xóa bỏ sự phân biệt đối xử ở Honam”",
+"id": "Berita Terkini [Wawancara Tahun Baru] ② Min Hyeong-bae, Walikota Gwangju, Jeollanam-do, “Kompleks industri semikonduktor adalah peluang untuk menghilangkan diskriminasi di Honam”",
+"ar": "الأخبار العاجلة [مقابلة العام الجديد] ② مين هيونج باي، عمدة مدينة جوانججو، مقاطعة جولانام دو، \"المجمع الصناعي لأشباه الموصلات يمثل فرصة للقضاء على التمييز في هونام\""
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
