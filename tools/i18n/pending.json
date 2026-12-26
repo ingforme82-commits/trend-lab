@@ -23,7 +23,14 @@
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"코스피 {0} (+{1}%) · 코스닥 {2} (-{3}%) · 코스피{4} 야간선물 {5} (주간 종가 {6} 대비 -{7}%, NH) · 코스피{8} {9} (-{10}%, 기준 {11}시간 전 {12}) · 나스닥{13} {14} (-{15}%, 기준 {16}시간 전 {17}) · S&P{18} {19} (-{20}%, 기준 {21}시간 전 {22}) · WTI ${23} (+{24}%, 기준 {25}시간 전 ${26}) · 브렌트 ${27} (+{28}%, 기준 {29}시간 전 ${30}) · 금 ${31} (+{32}%, 기준 {33}시간 전 ${34}) · 원/달러 {35} (-{36}%, 기준 전일 종가 {37}) · 속보 호남 반도체 클러스터 내년 첫 삽…'제{38}의 반도체 생산거점' 도약 · 전자신문": {
-"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · KOSPI{4} Kontrak Berjangka Malam {5} (-{7}% dibandingkan harga penutupan mingguan {6}, NH) · KOSPI{8} {9} (-{10}%, standar {11} jam yang lalu {12}) · NASDAQ{13} {14} (-{15}%, standar {16} jam yang lalu {17}) · S&P{18} {19} (-{20}%, sejak {21} jam yang lalu {22}) · WTI ${23} (+{24}%, sejak {25} jam yang lalu ${26}) · Brent ${27} (+{28}%, sejak {29} jam yang lalu ${30}) · Emas ${31} (+{32}%, sejak {33} jam yang lalu ${34}) · KRW/USD {35} (-{36}%, berdasarkan harga penutupan hari sebelumnya {37}) · Berita terkini klaster semikonduktor Honam pertama kali disekop tahun depan… Lompatan untuk menjadi 'basis produksi semikonduktor {38}' Koran Elektronik"
+"속보 코스피 거래 연중 최저, 외국인 지분율도 {0}개월래 최저치": {
+"ar": "الأخبار العاجلة: تداول كوسبي عند أدنى مستوياته على الإطلاق، والملكية الأجنبية أيضًا عند {0} أدنى مستوى لها منذ أشهر",
+"en": "Breaking news: KOSPI trading is at the lowest of all year, foreign ownership is also at {0} lowest level in months",
+"fr": "Dernières nouvelles : les échanges du KOSPI sont au plus bas de toute l'année, la propriété étrangère est également au {0} niveau le plus bas depuis des mois",
+"id": "Berita terkini: Perdagangan KOSPI berada pada titik terendah sepanjang tahun, kepemilikan asing juga berada pada level {0} terendah dalam beberapa bulan",
+"ja": "速報コスピ取引 年中最低、外国人持分率も{0}月経最低値",
+"vi": "Tin nóng: Giao dịch KOSPI thấp nhất đầu năm, sở hữu ngoại cũng ở mức {0} thấp nhất trong nhiều tháng",
+"zh-hans": "突发新闻：KOSPI 交易量处于全年最低水平，外资持股比例也处于 {0} 几个月来的最低水平",
+"zh-hant": "突發新聞：KOSPI 交易量處於全年最低水平，外資持股比例也處於 {0} 幾個月來的最低水平"
 }
 }
