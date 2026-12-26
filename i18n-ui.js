@@ -38763,6 +38763,102 @@ window.TRL_UI = {
 "vi": "Tin nóng Truyền thông Iran \"Tàu chở dầu {0} va chạm với mỏ gần Hormuz\"",
 "id": "Breaking News Media Iran \"Kapal tanker minyak {0} bertabrakan dengan ranjau di dekat Hormuz\"",
 "ar": "عاجل وسائل إعلام إيرانية \"اصطدام ناقلة نفط {0} بلغم قرب هرمز\""
+},
+"{0}/{1} {2}~{3}시 이란은 미국과 진지한 협상 창구가 없다고 밝혔고, 이란 의원은 호르무즈 해협을 힘의 수단으로 언급함": {
+"_mt": 1,
+"en": "{0}/{1} At {2}~{3}, Iran stated that there was no serious negotiation window with the United States, and an Iranian lawmaker mentioned the Strait of Hormuz as a means of power.",
+"ja": "{0}/{1} {2}～{3} 市イランは米国と真剣な交渉窓口がないと明らかにし、イラン議員はホルムズ海峡を力の手段と呼ぶ",
+"zh-hans": "{0}/{1}在{2}~{3}中，伊朗表示与美国不存在认真的谈判窗口，一名伊朗议员提到霍尔木兹海峡是一种权力手段。",
+"zh-hant": "{0}/{1}在{2}~{3}中，伊朗表示與美國不存在認真的談判視窗，一名伊朗議員提到霍爾木茲海峽是一種權力手段。",
+"fr": "{0}/{1} Dans {2}~{3}, l'Iran a déclaré qu'il n'y avait pas de fenêtre de négociation sérieuse avec les États-Unis, et un législateur iranien a mentionné le détroit d'Ormuz comme moyen de pouvoir.",
+"de": "{0}/{1} Bei {2}~{3} erklärte der Iran, dass es kein ernsthaftes Verhandlungsfenster mit den Vereinigten Staaten gebe, und ein iranischer Gesetzgeber erwähnte die Straße von Hormus als Machtmittel.",
+"vi": "{0}/{1} Tại {2}~{3}, Iran tuyên bố không có cơ hội đàm phán nghiêm túc với Mỹ, và một nhà lập pháp Iran đã đề cập đến eo biển Hormuz như một phương tiện quyền lực.",
+"id": "{0}/{1} Pada {2}~{3}, Iran menyatakan bahwa tidak ada peluang negosiasi serius dengan Amerika Serikat, dan seorang anggota parlemen Iran menyebut Selat Hormuz sebagai sarana kekuasaan.",
+"ar": "{0}/{1} في {2}~{3} أعلنت إيران أنه لا توجد نافذة تفاوض جدية مع الولايات المتحدة، وذكر أحد المشرعين الإيرانيين مضيق هرمز كوسيلة للقوة."
+},
+"{0}/{1} {2}시 가치투자클럽은 AI 반도체 경쟁이 속도에서 저전력으로 넓어지고 내년부터 여러 GPU·CPU 업체가 소캠을 쓸 것으로 봄": {
+"_mt": 1,
+"en": "{0}/{1} {2} City's Value Investment Club believes that competition for AI semiconductors will expand from speed to low power, and that several GPU and CPU companies will use SoCam starting next year.",
+"ja": "{0}/{1} {2}市価値投資クラブはAI半導体競争がスピードから低電力に広がり、来年から複数のGPU・CPUメーカーが小カムを使うと春",
+"zh-hans": "{0}/{1} {2} City's Value Investment Club认为，AI半导体的竞争将从速度扩展到低功耗，多家GPU和CPU公司将从明年开始使用SoCam。",
+"zh-hant": "{0}/{1} {2} City's Value Investment Club認為，AI半導體的競爭將從速度擴充套件到低功耗，多家GPU和CPU公司將從明年開始使用SoCam。",
+"fr": "{0}/{1} {2} Le Value Investment Club de City estime que la concurrence pour les semi-conducteurs d'IA s'étendra de la vitesse à la faible consommation, et que plusieurs sociétés de GPU et de CPU utiliseront SoCam à partir de l'année prochaine.",
+"de": "{0}/{1} {2} Der Value Investment Club der Stadt geht davon aus, dass sich der Wettbewerb um KI-Halbleiter von der Geschwindigkeit auf den niedrigen Stromverbrauch ausweiten wird und dass mehrere GPU- und CPU-Unternehmen ab dem nächsten Jahr SoCam verwenden werden.",
+"vi": "{0}/{1} {2} Câu lạc bộ Đầu tư Giá trị của Thành phố tin rằng sự cạnh tranh về chất bán dẫn AI sẽ mở rộng từ tốc độ sang năng lượng thấp và một số công ty GPU và CPU sẽ sử dụng SoCam bắt đầu từ năm tới.",
+"id": "{0}/{1} {2} City's Value Investment Club percaya bahwa persaingan semikonduktor AI akan meluas dari kecepatan ke daya rendah, dan beberapa perusahaan GPU dan CPU akan menggunakan SoCam mulai tahun depan.",
+"ar": "{0}/{1} {2} يعتقد نادي City's Value Investment Club أن المنافسة على أشباه موصلات الذكاء الاصطناعي سوف تتوسع من السرعة إلى الطاقة المنخفضة، وأن العديد من شركات GPU وCPU ستستخدم SoCam بدءًا من العام المقبل."
+},
+"{0}/{1} {2}시 김치터미널은 Strive CEO가 현재 비트코인 가격 수준에 대해 강한 낙관론을 밝혔다고 전함": {
+"_mt": 1,
+"en": "{0}/{1} {2} City Kimchi Terminal reported that Strive CEO expressed strong optimism about the current Bitcoin price level.",
+"ja": "{0} / {1} {2}市キムチターミナルは、Strive CEOが現在ビットコイン価格水準について強い楽観論を明らかにしたと伝えた",
+"zh-hans": "{0}/{1} {2} City Kimchi Terminal报道称，Strive首席执行官对当前比特币价格水平表示强烈乐观。",
+"zh-hant": "{0}/{1} {2} City Kimchi Terminal報道稱，Strive執行長對當前比特幣價格水平表示強烈樂觀。",
+"fr": "{0}/{1} {2} City Kimchi Terminal a rapporté que le PDG de Strive avait exprimé un fort optimisme quant au niveau actuel des prix du Bitcoin.",
+"de": "{0}/{1} {2} City Kimchi Terminal berichtete, dass der CEO von Strive großen Optimismus hinsichtlich des aktuellen Bitcoin-Preisniveaus zum Ausdruck brachte.",
+"vi": "{0}/{1} {2} City Kimchi Terminal báo cáo rằng Giám đốc điều hành Strive bày tỏ sự lạc quan mạnh mẽ về mức giá Bitcoin hiện tại.",
+"id": "{0}/{1} {2} Terminal Kimchi Kota melaporkan bahwa CEO Strive menyatakan optimisme yang kuat tentang tingkat harga Bitcoin saat ini.",
+"ar": "{0}/{1} {2} ذكرت محطة City Kimchi أن الرئيس التنفيذي لشركة Strive أعرب عن تفاؤله القوي بشأن مستوى سعر البيتكوين الحالي."
+},
+"{0}/{1} {2}시 사우디 주도 연합군이 리야드를 향한 후티 반군 순항 미사일을 요격했다고 발표": {
+"_mt": 1,
+"en": "{0}/{1} {2} The Saudi-led coalition announced that it had intercepted a Houthi cruise missile headed for Riyadh.",
+"ja": "{0}/{1} {2}市サウジ主導連合軍がリヤドに向かったフーティ反軍巡航ミサイルを迎撃したと発表",
+"zh-hans": "{0}/{1} {2} 沙特领导的联军宣布拦截了一枚前往利雅得的胡塞巡航导弹。",
+"zh-hant": "{0}/{1} {2} 沙特領導的聯軍宣佈攔截了一枚前往利雅得的胡塞巡航導彈。",
+"fr": "{0}/{1} {2} La coalition dirigée par l'Arabie saoudite a annoncé avoir intercepté un missile de croisière Houthi en direction de Riyad.",
+"de": "{0}/{1} {2} Die von Saudi-Arabien geführte Koalition gab bekannt, dass sie eine auf Riad gerichtete Houthi-Marschflugkörper abgefangen habe.",
+"vi": "{0}/{1} {2} Liên minh do Saudi dẫn đầu thông báo rằng họ đã đánh chặn một tên lửa hành trình của Houthi hướng tới Riyadh.",
+"id": "{0}/{1} {2} Koalisi pimpinan Saudi mengumumkan bahwa mereka telah mencegat rudal jelajah Houthi yang menuju Riyadh.",
+"ar": "{0}/{1} {2} أعلن التحالف الذي تقوده السعودية أنه اعترض صاروخ كروز حوثي كان متجهاً إلى الرياض."
+},
+"{0}/{1} {2}시 이란 국영 매체: 호르무즈 해협 인근에서 기뢰에 부딪힌 유조선 {3}척에 불이 났다고 발표({4}시 {5}척·{6}시 {7}척 보도에 이어)": {
+"_mt": 1,
+"en": "{0}/{1} {2} Iranian state media: Announced that {3} oil tankers hit a mine near the Strait of Hormuz and caught fire (following reports of {5} and {6} {7} tankers in {4})",
+"ja": "{0}/{1} {2}市イラン国営媒体：ホルムズ海峡付近で機雷にぶつかったタンカー{3}隻に火がついたと発表（{4}市{5}隻・{6}市{7}隻報道に続き）",
+"zh-hans": "{0}/{1}{2}伊朗官方媒体：宣布{3}号油轮在霍尔木兹海峡附近触雷并起火（继{4}中{5}和{6}{7}号油轮报道）",
+"zh-hant": "{0}/{1}{2}伊朗官方媒體：宣佈{3}號油輪在霍爾木茲海峽附近觸雷並起火（繼{4}中{5}和{6}{7}號油輪報道）",
+"fr": "{0}/{1} {2} Médias d'État iraniens : ont annoncé que {3} pétroliers avaient heurté une mine près du détroit d'Ormuz et avaient pris feu (à la suite d'informations faisant état de {5} et {6} {7} pétroliers en {4})",
+"de": "{0}/{1} {2} Iranische Staatsmedien: gaben bekannt, dass {3} Öltanker eine Mine in der Nähe der Straße von Hormus rammten und Feuer fingen (nach Berichten über {5} und {6} {7} Tanker in {4})",
+"vi": "{0}/{1} {2} Truyền thông nhà nước Iran: Thông báo rằng {3} tàu chở dầu đã đâm phải một mỏ gần eo biển Hormuz và bốc cháy (sau các báo cáo về {5} và {6} {7} tàu chở dầu ở {4})",
+"id": "{0}/{1} {2} Media pemerintah Iran: Mengumumkan bahwa {3} kapal tanker minyak menabrak ranjau dekat Selat Hormuz dan terbakar (mengikuti laporan {5} dan {6} {7} kapal tanker di {4})",
+"ar": "{0}/{1} {2} وسائل الإعلام الحكومية الإيرانية: أعلنت أن {3} ناقلات نفط اصطدمت بلغم بالقرب من مضيق هرمز واشتعلت فيها النيران (بعد تقارير عن {5} و{6} {7} ناقلات في {4})"
+},
+"S&P{0} {1} ({2}%, 기준 {3}시간 전 {4})": {
+"_mt": 1,
+"en": "S&P{0} {1} ({2}%, since {4} {3} hours ago)",
+"ja": "S&P{0} {1} ({2}%, 基準 {3}時間前 {4})",
+"zh-hans": "S&P{0} {1}（{2}%，自 {4} {3} 小时前起）",
+"zh-hant": "S&P{0} {1}（{2}%，自 {4} {3} 小時前起）",
+"fr": "S&P{0} {1} ({2}%, depuis il y a {4} {3} heures)",
+"de": "S&P{0} {1} ({2} %, seit {4} {3} Stunden)",
+"vi": "S&P{0} {1} ({2}%, kể từ {4} {3} giờ trước)",
+"id": "S&P{0} {1} ({2}%, sejak {4} {3} jam yang lalu)",
+"ar": "S&P{0} {1} ({2}%، منذ {4} {3} قبل ساعات)"
+},
+"금 ${0} ({1}%, 기준 {2}시간 전 ${3})": {
+"_mt": 1,
+"en": "Gold ${0} ({1}%, as of {2} hours ago ${3})",
+"ja": "金 ${0} ({1}%, 基準 {2}時間前 ${3})",
+"zh-hans": "黄金 ${0}（{1}%，截至 {2} 小时前 ${3}）",
+"zh-hant": "黃金 ${0}（{1}%，截至 {2} 小時前 ${3}）",
+"fr": "Or {0} $ ({1} %, il y a {2} heures ${3})",
+"de": "Gold ${0} ({1}%, Stand {2} Stunden vor ${3})",
+"vi": "Vàng ${0} ({1}%, tính đến {2} giờ trước ${3})",
+"id": "Emas ${0} ({1}%, per {2} jam yang lalu ${3})",
+"ar": "الذهب ${0} ({1}%، اعتبارًا من {2} قبل ساعات ${3})"
+},
+"속보 엔비디아의 가장 오래된 동맹인 Super Micro가 어떻게 중국 칩 밀수를 위한 백도어가 되었습니까?": {
+"_mt": 1,
+"en": "BREAKING NEWS How Super Micro, Nvidia's oldest ally, became a backdoor for Chinese chip smuggling?",
+"ja": "速報Nvidiaの最も古い同盟国Super Microはどのように中国のチップ密輸のためのバックドアになりましたか。",
+"zh-hans": "突发新闻 英伟达最老的盟友超微如何成为中国芯片走私的后门？",
+"zh-hant": "突發新聞 英偉達最老的盟友超微如何成為中國晶片走私的後門？",
+"fr": "DERNIÈRES NOUVELLES Comment Super Micro, le plus ancien allié de Nvidia, est devenu une porte dérobée pour la contrebande de puces chinoises ?",
+"de": "AKTUELLE NACHRICHTEN Wie Super Micro, Nvidias ältester Verbündeter, zur Hintertür für den chinesischen Chipschmuggel wurde?",
+"vi": "TIN MỚI NHẤT Làm thế nào Super Micro, đồng minh lâu đời nhất của Nvidia, lại trở thành cửa hậu cho hoạt động buôn lậu chip Trung Quốc?",
+"id": "BREAKING NEWS Bagaimana Super Micro, sekutu tertua Nvidia, menjadi pintu belakang penyelundupan chip Tiongkok?",
+"ar": "أخبار عاجلة كيف أصبح Super Micro، أقدم حليف لـ Nvidia، بابًا خلفيًا لتهريب الرقائق الصينية؟"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
