@@ -20,11 +20,31 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
+"{0}월 {1}일({w}) 오후 {2}시 · 베델회관 {3}층": {
+"ar": "{0}الاثنين {1} ({w}) {2} مساءً · قاعة بيت إيل {3} الطابق",
+"en": "{0}Monday {1} ({w}) {2} PM · Bethel Hall {3} Floor",
+"fr": "{0}Lundi {1} ({w}) {2} PM · Bethel Hall {3} Étage",
+"id": "{0}Senin {1} ({w}) {2} PM · Aula Betel {3} Lantai",
+"ja": "{0}月{1}日({w}) 午後{2}市・ベテル会館{3}階",
+"vi": "{0}Thứ Hai {1} ({w}) {2} Chiều · Tòa Bê-tên {3} Tầng",
+"zh-hans": "{0}星期一 {1} ({w}) {2} 下午·伯特利堂 {3} 楼",
+"zh-hant": "{0}星期一 {1} ({w}) {2} 下午·伯特利堂 {3} 樓"
+},
 "미국 현지 {0}월 {1}일 {2}(한국 {3}월 {4}일 {5}). {6}월 회의는 만장일치 {7}%p 인상({8}~{9}%)이었고 내년 두 차례 추가 인상을 시사했습니다. {10}월 근원 PCE가 {11}%로 {12}년 {13}월 이후 최고를 기록한 뒤 나오는 자료라 물가·고용 판단의 강도를 확인합니다. 국내는 휴장이라 {14}월 {15}일 개장에 반영됩니다.": {
 "ja": "米国現地{0}月{1}日{2}(韓国{3}月{4}日{5})。 {6}月の会議は全会一致{7}％pの印象（{8}〜{9}％）で、来年の2回の追加印象を示唆しました。 {10}月 源 PCEが{11}%で{12}年{13}月以降最高を記録した後出る資料で物価・雇用判断の強度を確認します。国内は休場だから{14}月{15}日開場に反映されます。"
 },
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
+},
+"오후 {0}시~{1}시 · 서울 양재시민의숲역 베델회관 {2}층. 『현명한 투자자』에는 시장 타이밍과 추세 매매로 꾸준히 수익을 내기 어렵다는 대목이 있습니다. 추세추종을 기준으로 삼는 스터디와 부딪치는 지점이라 이번 회차에서 그 대목을 함께 펴 놓고, 추세추종의 기준과 성장주 종목 발굴 순서를 같이 이야기합니다. 장 마감 뒤 시간이라 그날 확인한 연말 수급도 함께 봅니다.": {
+"ar": "{0} مساءً - {1} مساءً · قاعة بيثيل {2} الطابق، محطة غابة يانغجاي سيتيزن، سيول. في كتاب \"المستثمر الحكيم\"، هناك فقرة تتحدث عن مدى صعوبة تحقيق أرباح متسقة من خلال توقيت السوق وتداول الاتجاه. وبما أن هذه نقطة تتعارض فيها مع الدراسات التي تستخدم تتبع الاتجاه كمعيار، فسوف نناقش هذا الموضوع معًا في هذه الحلقة ونناقش معايير اتباع الاتجاه وترتيب اكتشاف أسهم النمو. وبما أنه كان بعد إغلاق السوق، فقد نظرت أيضًا إلى العرض والطلب في نهاية العام الذي تم فحصه في ذلك اليوم.",
+"en": "{0} PM - {1} PM · Bethel Hall {2} Floor, Yangjae Citizen's Forest Station, Seoul. In 『The Wise Investor』, there is a passage about how it is difficult to make consistent profits through market timing and trend trading. Since this is a point where it clashes with studies that use trend following as a standard, we will discuss that topic together in this episode and discuss the standards for trend following and the order of discovering growth stocks. Since it was after the market closed, I also looked at the year-end supply and demand checked that day.",
+"fr": "{0} PM - {1} PM · Bethel Hall {2} Étage, Station forestière citoyenne de Yangjae, Séoul. Dans 『The Wise Investor』, il y a un passage sur la difficulté de réaliser des bénéfices constants grâce au market timing et au trading de tendance. Puisqu’il s’agit d’un point où cela entre en conflit avec les études qui utilisent le suivi de tendance comme norme, nous discuterons de ce sujet ensemble dans cet épisode et discuterons des normes de suivi de tendance et de l’ordre de découverte des actions de croissance. Comme c'était après la fermeture du marché, j'ai également regardé l'offre et la demande de fin d'année vérifiées ce jour-là.",
+"id": "{0} PM - {1} PM · Lantai Aula Betel {2}, Stasiun Hutan Warga Yangjae, Seoul. Dalam 『The Wise Investor』, ada bagian tentang betapa sulitnya menghasilkan keuntungan yang konsisten melalui penentuan waktu pasar dan perdagangan tren. Karena hal ini bertentangan dengan penelitian yang menggunakan tren berikut sebagai standar, kita akan membahas topik tersebut bersama-sama dalam episode ini dan membahas standar untuk mengikuti tren dan urutan penemuan saham pertumbuhan. Karena setelah pasar tutup, saya juga memeriksa pasokan dan permintaan akhir tahun pada hari itu.",
+"ja": "午後{0}市～{1}市・ソウル洋裁市民の森駅ベテル会館{2}階。 『賢い投資家』には、市場タイミングとトレンド売買で着実に収益を出すのが難しいという課題があります。トレンド追従を基準とするスタディとぶつかる地点なので、今回の会でその主題をまとめて置き、トレンド追従の基準と成長株種目発掘の順番を一緒に話します。長期終了後の時間なので、その日確認した年末の需給も一緒に見ます。",
+"vi": "{0} Chiều - {1} Chiều · Tòa Bê-tên {2} Tầng, Trạm Lâm nghiệp Công dân Yangjae, Seoul. Trong 『Nhà đầu tư khôn ngoan』, có một đoạn nói về việc khó kiếm được lợi nhuận ổn định thông qua việc xác định thời điểm thị trường và giao dịch theo xu hướng. Vì đây là điểm xung đột với các nghiên cứu sử dụng việc theo dõi xu hướng làm tiêu chuẩn nên chúng ta sẽ cùng nhau thảo luận về chủ đề đó trong tập này và thảo luận về các tiêu chuẩn để theo dõi xu hướng cũng như trình tự khám phá các cổ phiếu tăng trưởng. Vì đó là sau khi thị trường đóng cửa nên tôi cũng xem xét cung cầu cuối năm được kiểm tra vào ngày hôm đó.",
+"zh-hans": "{0} 下午 - {1} 下午·伯特利堂 {2} 首尔良才市民森林站一层。在《明智的投资者》中，有一段话讲的是如何通过市场时机和趋势交易来获得持续的利润是困难的。由于这与以趋势跟踪为标准的研究有冲突，所以本期我们就一起讨论这个话题，讨论趋势跟踪的标准和发现成长股的顺序。由于是收市后，我也看了当天查到的年末供需情况。",
+"zh-hant": "{0} 下午 - {1} 下午·伯特利堂 {2} 首爾良才市民森林站一層。在《明智的投資者》中，有一段話講的是如何透過市場時機和趨勢交易來獲得持續的利潤是困難的。由於這與以趨勢跟蹤為標準的研究有衝突，所以本期我們就一起討論這個話題，討論趨勢跟蹤的標準和發現成長股的順序。由於是收市後，我也看了當天查到的年末供需情況。"
 },
 "코스피 {0} (+{1}%) · 코스닥 {2} (-{3}%) · 코스피{4} 야간선물 {5} (주간 종가 {6} 대비 -{7}%, NH) · 코스피{8} {9} (-{10}%, 기준 {11}시간 전 {12}) · 나스닥{13} {14} (-{15}%, 기준 {16}시간 전 {17}) · S&P{18} {19} (-{20}%, 기준 {21}시간 전 {22}) · WTI ${23} (+{24}%, 기준 {25}시간 전 ${26}) · 브렌트 ${27} (+{28}%, 기준 {29}시간 전 ${30}) · 금 ${31} (+{32}%, 기준 {33}시간 전 ${34}) · 원/달러 {35} (-{36}%, 기준 전일 종가 {37}) · 속보 이란 국영 매체: 이란 군, 토요일 호르무즈 해협 인근에서 지뢰를 충돌한 유조선 {38}척에 화재 발생했다고 발표 · 김치터미널": {
 "ar": "كوسبي {0} (+{1}%) · كوسداك {2} (-{3}%) · كوسبي{4} العقود الآجلة الليلية {5} (-{7}% مقارنة بسعر الإغلاق الأسبوعي {6}، نيو هامبشاير) · كوسبي{8} {9} (-{10}%، قياسي {11} منذ ساعات {12}) · ناسداك{13} {14} (-{15}%، قياسي {16} قبل ساعات {17}) · S&P{18} {19} (-{20}%، منذ {21} ساعات مضت {22}) · خام غرب تكساس الوسيط ${23} (+{24}%، منذ {25} ساعات قبل ${26}) · برنت ${27} (+{28}%، منذ {29} ساعات قبل ${30}) · الذهب ${31} (+{32}%، منذ {33} ساعات مضت ${34}) · وون كوري/دولار {35} (-{36}%، بناءً على سعر إغلاق اليوم السابق {37}) · أخبار عاجلة وسائل الإعلام الرسمية الإيرانية: أعلن الجيش الإيراني أن حريقًا اندلع في ناقلة نفط {38} أصابت منجمًا بالقرب من مضيق هرمز يوم السبت · محطة كيمتشي",
@@ -35,5 +55,14 @@
 "vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · KOSPI{4} Hợp đồng tương lai đêm {5} (-{7}% so với giá đóng cửa hàng tuần {6}, NH) · KOSPI{8} {9} (-{10}%, tiêu chuẩn {11} giờ trước {12}) · NASDAQ{13} {14} (-{15}%, tiêu chuẩn {16} giờ trước {17}) · S&P{18} {19} (-{20}%, kể từ {21} giờ trước {22}) · WTI ${23} (+{24}%, kể từ {25} giờ trước ${26}) · Brent ${27} (+{28}%, kể từ {29} giờ trước ${30}) · Vàng ${31} (+{32}%, kể từ {33} giờ trước ${34}) · KRW/USD {35} (-{36}%, dựa trên giá đóng cửa ngày hôm trước {37}) · Tin nóng Truyền thông nhà nước Iran: Quân đội Iran thông báo rằng một đám cháy đã bùng phát trên tàu chở dầu {38} va phải một mỏ gần eo biển Hormuz vào thứ Bảy · Trạm Kimchi",
 "zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · KOSPI{4} 夜间期货 {5} (-{7}% 与每周收盘价 {6} 相比，NH) · KOSPI{8} {9} (-{10}%，标准 {11} 小时前 {12}) · NASDAQ{13} {14} (-{15}%，标准 {16} 小时前{17}) · S&P{18} {19} (-{20}%，自 {21} 小时前 {22}) · WTI ${23} (+{24}%，自 {25} 小时前 ${26}) · 布伦特原油 ${27} (+{28}%，自 {29} 小时前 ${30}) · 黄金 ${31} (+{32}%，自 {33} 小时前${34}) · 韩元/美元 {35} (-{36}%，基于前一日收盘价 {37}) · 突发新闻 伊朗官方媒体：伊朗军方宣布周六在霍尔木兹海峡附近撞上矿井的油轮 {38} 起火 · Kimchi Terminal",
 "zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · KOSPI{4} 夜間期貨 {5} (-{7}% 與每週收盤價 {6} 相比，NH) · KOSPI{8} {9} (-{10}%，標準 {11} 小時前 {12}) · NASDAQ{13} {14} (-{15}%，標準 {16} 小時前{17}) · S&P{18} {19} (-{20}%，自 {21} 小時前 {22}) · WTI ${23} (+{24}%，自 {25} 小時前 ${26}) · 布倫特原油 ${27} (+{28}%，自 {29} 小時前 ${30}) · 黃金 ${31} (+{32}%，自 {33} 小時前${34}) · 韓元/美元 {35} (-{36}%，基於前一日收盤價 {37}) · 突發新聞 伊朗官方媒體：伊朗軍方宣佈週六在霍爾木茲海峽附近撞上礦井的油輪 {38} 起火 · Kimchi Terminal"
+},
+"🗓️ {0}년 {1}월 {2}일({w}) 오후 {3}시": {
+"ar": "🗓️اليوم {1}، الشهر {2}، السنة {0} ({w}) الساعة {3} مساءً",
+"en": "🗓️Day {1}, Month {2}, Year {0} ({w}) at {3} PM",
+"id": "🗓️Hari {1}, Bulan {2}, Tahun {0} ({w}) pukul {3} sore",
+"ja": "🗓️ {0}年 {1}月 {2}日({w}) 午後 {3}時",
+"vi": "🗓️Ngày {1}, Tháng {2}, Năm {0} ({w}) lúc {3} giờ chiều",
+"zh-hans": "🗓️日 {1}、月 {2}、年 {0} ({w}) 下午 {3}",
+"zh-hant": "🗓️日 {1}、月 {2}、年 {0} ({w}) 下午 {3}"
 }
 }
