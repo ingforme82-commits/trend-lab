@@ -45,7 +45,9 @@ def _end(hm: str) -> str:
     if not m:
         return ""
     h, mi = int(m.group(1)), int(m.group(2))
-    return f"~{h}시" + (f" {mi}분" if mi else "")
+    # 시작 시각과 같은 12시간제로 — 16:00 은 '~16시'가 아니라 '~4시'(12/26 운영자: 오후 2시~4시)
+    h12 = h if h <= 12 else h - 12
+    return f"~{h12}시" + (f" {mi}분" if mi else "")
 
 
 def _rule_time(rule: str) -> str:

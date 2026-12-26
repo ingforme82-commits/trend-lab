@@ -27,6 +27,8 @@ def test_stale_dates():
 
 def test_hour():
     assert s._hour("10:00") == "오전 10시" and s._hour("13:30") == "오후 1시 30분" and s._end("12:00") == "~12시"
+    # 종료 시각도 12시간제 — 16:00 은 '~4시'(12/26 운영자: 오후 2시~4시)
+    assert s._end("16:00") == "~4시" and s._end("17:30") == "~5시 30분"
 
 
 def test_curriculum_line():
