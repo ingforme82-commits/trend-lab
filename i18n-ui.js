@@ -38859,6 +38859,18 @@ window.TRL_UI = {
 "vi": "TIN MỚI NHẤT Làm thế nào Super Micro, đồng minh lâu đời nhất của Nvidia, lại trở thành cửa hậu cho hoạt động buôn lậu chip Trung Quốc?",
 "id": "BREAKING NEWS Bagaimana Super Micro, sekutu tertua Nvidia, menjadi pintu belakang penyelundupan chip Tiongkok?",
 "ar": "أخبار عاجلة كيف أصبح Super Micro، أقدم حليف لـ Nvidia، بابًا خلفيًا لتهريب الرقائق الصينية؟"
+},
+"속보 F/m 미국 재무부 {0}년 채권 ETF(UTHY.O) | 주가 및 최신 뉴스": {
+"_mt": 1,
+"en": "Breaking News F/m US Treasury {0}Year Bond ETF (UTHY.O) | Stock prices and latest news",
+"ja": "速報F / m米国財務省{0}年債券ETF（UTHY.O）|株価と最新ニュース",
+"zh-hans": "重大新闻 F/m 美国国债 {0} 年期债券 ETF (UTHY.O) |股票价格和最新消息",
+"zh-hant": "重大新聞 F/m 美國國債 {0} 年期債券 ETF (UTHY.O) |股票價格和最新訊息",
+"fr": "Dernières nouvelles F/m Trésor américain {0}Year Bond ETF (UTHY.O) | Cours des actions et dernières nouvelles",
+"de": "Aktuelle Nachrichten F/m US Treasury {0}Year Bond ETF (UTHY.O) | Aktienkurse und aktuelle Nachrichten",
+"vi": "Tin nóng F/tháng Kho bạc Hoa Kỳ {0}Year Bond ETF (UTHY.O) | Giá cổ phiếu và tin tức mới nhất",
+"id": "Berita Terkini F/m Departemen Keuangan AS {0}Tahun ETF Obligasi (UTHY.O) | Harga saham dan berita terkini",
+"ar": "الأخبار العاجلة F/m وزارة الخزانة الأمريكية {0}صندوق الاستثمار المتداول للسندات (UTHY.O) | أسعار الأسهم وآخر الأخبار"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
