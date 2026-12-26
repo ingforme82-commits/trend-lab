@@ -38415,6 +38415,18 @@ window.TRL_UI = {
 "vi": "Tin nóng “Samsung Electronics tìm cách giới thiệu chức năng tóm tắt ứng dụng AI trong Galaxy Store”",
 "id": "Berita Terkini “Samsung Electronics berupaya memperkenalkan fungsi ringkasan aplikasi AI di Galaxy Store”",
 "ar": "أخبار عاجلة \"تسعى شركة Samsung Electronics إلى تقديم وظيفة تلخيص تطبيقات الذكاء الاصطناعي في Galaxy Store\""
+},
+"속보 中 추격에 좁혀진 AI 격차…美 반도체 수출 규제로 반전하나": {
+"_mt": 1,
+"en": "Breaking news: AI gap narrowed in pursuit... Will there be a reversal due to U.S. semiconductor export regulations?",
+"ja": "速報中追撃に絞られたAI格差…米半導体輸出規制に反転",
+"zh-hans": "突发新闻：AI差距追赶中缩小……美国半导体出口法规是否会出现逆转？",
+"zh-hant": "突發新聞：AI差距追趕中縮小……美國半導體出口法規是否會出現逆轉？",
+"fr": "Dernières nouvelles : l'écart en matière d'IA s'est réduit dans la poursuite... Y aura-t-il un renversement en raison des réglementations américaines sur l'exportation de semi-conducteurs ?",
+"de": "Eilmeldung: Die KI-Lücke hat sich bei der Verfolgung verringert ... Wird es aufgrund der US-Halbleiterexportbestimmungen eine Trendwende geben?",
+"vi": "Tin nóng: Khoảng cách AI được thu hẹp trong việc theo đuổi... Liệu có sự đảo ngược do các quy định xuất khẩu chất bán dẫn của Hoa Kỳ?",
+"id": "Berita terkini: Kesenjangan AI menyempit dalam upaya... Akankah ada pembalikan akibat peraturan ekspor semikonduktor AS?",
+"ar": "خبر عاجل: تضييق فجوة الذكاء الاصطناعي في السعي... هل سيكون هناك انعكاس بسبب لوائح تصدير أشباه الموصلات الأمريكية؟"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
