@@ -38427,6 +38427,78 @@ window.TRL_UI = {
 "vi": "Tin nóng: Khoảng cách AI được thu hẹp trong việc theo đuổi... Liệu có sự đảo ngược do các quy định xuất khẩu chất bán dẫn của Hoa Kỳ?",
 "id": "Berita terkini: Kesenjangan AI menyempit dalam upaya... Akankah ada pembalikan akibat peraturan ekspor semikonduktor AS?",
 "ar": "خبر عاجل: تضييق فجوة الذكاء الاصطناعي في السعي... هل سيكون هناك انعكاس بسبب لوائح تصدير أشباه الموصلات الأمريكية؟"
+},
+"{0}/{1} {2}시 김치터미널은 Strive CEO가 지금 비트코인 가격 수준을 역사적으로 드문 기회라며 강한 낙관론을 밝혔다고 전함": {
+"_mt": 1,
+"en": "{0}/{1} {2} City Kimchi Terminal reported that Strive CEO expressed strong optimism, calling the current Bitcoin price level a historically rare opportunity.",
+"ja": "{0} / {1} {2}市キムチターミナルは、Strive CEOが今ビットコイン価格水準を歴史的に珍しい機会とし、強い楽観論を明らかにしたと伝えた。",
+"zh-hans": "{0}/{1} {2} City Kimchi Terminal报道称，Strive首席执行官表达了强烈的乐观态度，称当前的比特币价格水平是历史上难得的机会。",
+"zh-hant": "{0}/{1} {2} City Kimchi Terminal報道稱，Strive執行長表達了強烈的樂觀態度，稱當前的比特幣價格水平是歷史上難得的機會。",
+"fr": "{0}/{1} {2} City Kimchi Terminal a rapporté que le PDG de Strive a exprimé un fort optimisme, qualifiant le niveau de prix actuel du Bitcoin d'opportunité historiquement rare.",
+"de": "{0}/{1} {2} City Kimchi Terminal berichtete, dass der CEO von Strive großen Optimismus zum Ausdruck brachte und das aktuelle Bitcoin-Preisniveau als eine historisch seltene Gelegenheit bezeichnete.",
+"vi": "{0}/{1} {2} City Kimchi Terminal báo cáo rằng Giám đốc điều hành Strive bày tỏ sự lạc quan mạnh mẽ, gọi mức giá Bitcoin hiện tại là một cơ hội hiếm có trong lịch sử.",
+"id": "{0}/{1} {2} Terminal Kimchi Kota melaporkan bahwa CEO Strive menyatakan optimisme yang kuat, menyebut tingkat harga Bitcoin saat ini sebagai peluang yang langka secara historis.",
+"ar": "{0}/{1} {2} ذكرت محطة City Kimchi أن الرئيس التنفيذي لشركة Strive أعرب عن تفاؤله القوي، واصفًا مستوى سعر البيتكوين الحالي بأنه فرصة نادرة تاريخيًا."
+},
+"{0}/{1} {2}시 보도: 이란은 미국과 진지한 협상 창구가 전혀 없다고 밝혀 갈등이 풀릴 신호는 아직 보이지 않음": {
+"_mt": 1,
+"en": "{0}/{1} {2} City report: Iran has revealed that it has no serious negotiation window with the United States, so there are no signs yet of a resolution to the conflict.",
+"ja": "{0} / {1} {2}市報道：イランはアメリカと真剣な交渉窓口が全くないと明らかにし、葛藤が解ける信号はまだ見えない",
+"zh-hans": "{0}/{1} {2} 城市报告：伊朗透露，与美国没有认真的谈判窗口，因此尚无解决冲突的迹象。",
+"zh-hant": "{0}/{1} {2} 城市報告：伊朗透露，與美國沒有認真的談判視窗，因此尚無解決衝突的跡象。",
+"fr": "{0}/{1} {2} Rapport de la ville : l'Iran a révélé qu'il n'avait pas de fenêtre de négociation sérieuse avec les États-Unis, il n'y a donc aucun signe d'une résolution du conflit pour l'instant.",
+"de": "{0}/{1} {2} Stadtbericht: Iran hat bekannt gegeben, dass es kein ernsthaftes Verhandlungsfenster mit den Vereinigten Staaten hat, sodass es noch keine Anzeichen für eine Lösung des Konflikts gibt.",
+"vi": "{0}/{1} {2} Báo cáo của Thành phố: Iran tiết lộ rằng họ không có cơ hội đàm phán nghiêm túc với Hoa Kỳ nên chưa có dấu hiệu nào cho thấy xung đột sẽ được giải quyết.",
+"id": "{0}/{1} {2} Laporan kota: Iran telah mengungkapkan bahwa mereka tidak memiliki peluang negosiasi serius dengan Amerika Serikat, sehingga belum ada tanda-tanda penyelesaian konflik tersebut.",
+"ar": "{0}/{1} {2} تقرير المدينة: كشفت إيران أنه ليس لديها نافذة تفاوض جدية مع الولايات المتحدة، لذلك لا توجد دلائل حتى الآن على حل الصراع."
+},
+"{0}/{1} {2}시 보도: 중국은 트럼프 대통령이 첨단 AI 칩 접근 제한 법안에 서명하면 '혼란'이 생길 것이라고 경고함": {
+"_mt": 1,
+"en": "{0}/{1} {2}City Report: China warns of 'chaos' if President Trump signs bill restricting access to advanced AI chips",
+"ja": "{0} / {1} {2}市報道：中国はトランプ大統領が先端AIチップアクセス制限法案に署名すると「混乱」が生じると警告する",
+"zh-hans": "{0}/{1} {2}城市报告：如果特朗普总统签署限制获得先进人工智能芯片的法案，中国警告将出现“混乱”",
+"zh-hant": "{0}/{1} {2}城市報告：如果特朗普總統簽署限制獲得先進人工智慧晶片的法案，中國警告將出現“混亂”",
+"fr": "{0}/{1} {2}City Report : La Chine met en garde contre un « chaos » si le président Trump signe un projet de loi restreignant l'accès aux puces d'IA avancées",
+"de": "{0}/{1} {2}Stadtbericht: China warnt vor „Chaos“, wenn Präsident Trump einen Gesetzentwurf unterzeichnet, der den Zugang zu fortschrittlichen KI-Chips einschränkt",
+"vi": "{0}/{1} {2}City Report: Trung Quốc cảnh báo 'hỗn loạn' nếu Tổng thống Trump ký dự luật hạn chế quyền truy cập vào chip AI tiên tiến",
+"id": "{0}/{1} {2}Laporan Kota: Tiongkok memperingatkan 'kekacauan' jika Presiden Trump menandatangani undang-undang yang membatasi akses ke chip AI canggih",
+"ar": "{0}/{1} {2}تقرير المدينة: الصين تحذر من \"الفوضى\" إذا وقع الرئيس ترامب على مشروع قانون يقيد الوصول إلى رقائق الذكاء الاصطناعي المتقدمة"
+},
+"가치투자클럽은 AI 반도체 경쟁이 속도에서 저전력으로 넓어지고 내년부터 여러 GPU·CPU 업체가 소캠을 쓸 것으로 봄": {
+"_mt": 1,
+"en": "Value Investment Club believes that competition in AI semiconductors will expand from speed to low power, and that several GPU and CPU companies will use Socam starting next year.",
+"ja": "バリュー投資クラブはAI半導体競争がスピードから低電力に広がり、来年から複数のGPU・CPUメーカーが小カムを使うと春",
+"zh-hans": "价值投资俱乐部认为，AI半导体的竞争将从速度扩展到低功耗，多家GPU和CPU公司将从明年开始使用Socam。",
+"zh-hant": "價值投資俱樂部認為，AI半導體的競爭將從速度擴充套件到低功耗，多家GPU和CPU公司將從明年開始使用Socam。",
+"fr": "Value Investment Club estime que la concurrence dans les semi-conducteurs d’IA s’étendra de la vitesse à la faible consommation, et que plusieurs sociétés de GPU et de CPU utiliseront Socam à partir de l’année prochaine.",
+"de": "Der Value Investment Club geht davon aus, dass sich der Wettbewerb bei KI-Halbleitern von der Geschwindigkeit auf den niedrigen Stromverbrauch ausweiten wird und dass mehrere GPU- und CPU-Unternehmen ab dem nächsten Jahr Socam verwenden werden.",
+"vi": "Câu lạc bộ Đầu tư Giá trị tin rằng sự cạnh tranh trong lĩnh vực bán dẫn AI sẽ mở rộng từ tốc độ sang năng lượng thấp và một số công ty GPU và CPU sẽ sử dụng Socam bắt đầu từ năm tới.",
+"id": "Value Investment Club percaya bahwa persaingan dalam semikonduktor AI akan berkembang dari kecepatan ke daya rendah, dan beberapa perusahaan GPU dan CPU akan menggunakan Socam mulai tahun depan.",
+"ar": "يعتقد Value Investment Club أن المنافسة في أشباه موصلات الذكاء الاصطناعي سوف تتوسع من السرعة إلى الطاقة المنخفضة، وأن العديد من شركات GPU وCPU ستستخدم Socam بدءًا من العام المقبل."
+},
+"법안 서명 여부와 시점은 아직 확인되지 않았고, 미·중 반도체 갈등 이슈가 연휴 중에도 이어지는 모습": {
+"_mt": 1,
+"en": "Whether and when the bill will be signed has not yet been confirmed, and the issue of semiconductor conflict between the U.S. and China appears to continue even during the holidays.",
+"ja": "法案署名の有無と時点はまだ確認されておらず、米中半導体紛争問題が連休中にも続く様子",
+"zh-hans": "该法案是否以及何时签署尚未确定，中美之间的半导体冲突问题似乎即使在假期期间仍在继续。",
+"zh-hant": "該法案是否以及何時簽署尚未確定，中美之間的半導體衝突問題似乎即使在假期期間仍在繼續。",
+"fr": "La question de savoir si et quand le projet de loi sera signé n'a pas encore été confirmée, et la question du conflit sur les semi-conducteurs entre les États-Unis et la Chine semble se poursuivre même pendant les vacances.",
+"de": "Ob und wann der Gesetzentwurf unterzeichnet wird, ist noch nicht bestätigt, und die Frage des Halbleiterkonflikts zwischen den USA und China scheint auch während der Feiertage fortzubestehen.",
+"vi": "Liệu dự luật có được ký kết hay không và khi nào vẫn chưa được xác nhận và vấn đề xung đột chất bán dẫn giữa Mỹ và Trung Quốc dường như vẫn tiếp diễn ngay cả trong kỳ nghỉ lễ.",
+"id": "Belum ada kepastian apakah dan kapan RUU tersebut akan ditandatangani, dan masalah konflik semikonduktor antara AS dan Tiongkok tampaknya terus berlanjut bahkan selama hari libur.",
+"ar": "لم يتم تأكيد ما إذا كان سيتم التوقيع على مشروع القانون ومتى سيتم ذلك، ويبدو أن قضية صراع أشباه الموصلات بين الولايات المتحدة والصين مستمرة حتى خلال العطلات."
+},
+"속보 이란, 토요일 호르무즈 동부에서 유조선이 기뢰에 충돌했다고 Mehr 보도": {
+"_mt": 1,
+"en": "Breaking News Iran says oil tanker hit mine east of Hormuz on Saturday, Mehr reports",
+"ja": "速報は、土曜日ホルムズ東部でタンカーが機雷に衝突したとMehr報道",
+"zh-hans": "突发新闻 梅尔报道，伊朗称油轮周六在霍尔木兹以东撞上了矿井",
+"zh-hant": "突發新聞 梅爾報道，伊朗稱油輪週六在霍爾木茲以東撞上了礦井",
+"fr": "L'Iran affirme qu'un pétrolier a heurté une mine à l'est d'Ormuz samedi, rapporte Mehr.",
+"de": "Aktuelle Nachrichten Iran sagt, dass ein Öltanker am Samstag östlich von Hormus eine Mine getroffen hat, berichtet Mehr",
+"vi": "Tin nóng Iran cho biết tàu chở dầu đã đâm phải mỏ ở phía đông Hormuz hôm thứ Bảy, Mehr đưa tin",
+"id": "Breaking News Iran mengatakan kapal tanker minyak menabrak tambang di sebelah timur Hormuz pada hari Sabtu, Mehr melaporkan",
+"ar": "إيران تقول إن ناقلة نفط اصطدمت بمنجم شرق هرمز يوم السبت، حسبما أفادت وكالة مهر"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
