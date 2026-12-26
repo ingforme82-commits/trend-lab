@@ -97,10 +97,12 @@ def build(today: str | None = None, md: bool = False) -> str:
     for s in ups:
         sr = series.get(s.get("series"), {})
         d = dt.date.fromisoformat(s["date"])
-        # 시간이 비어 있으면 시리즈 규칙 시각 — 단, 확정 전 안내(date_note)가 있으면 채우지 않는다
-        t = s.get("time") or ("" if s.get("date_note") else _rule_time(sr.get("rule", "")))
+        # 시간이 비어 있으면 시리즈 규칙 시각 — 단, 확정 전 안내(date_note·time_note)가 있으면 채우지 않는다
+        note = s.get("date_note") or s.get("time_note")
+        t = s.get("time") or ("" if note else _rule_time(sr.get("rule", "")))
         when = f"{d.month}/{d.day}({WD[d.weekday()]})"
-        tm = (_hour(t) + _end(s.get("end", ""))) if t else ""
+        # 시각이 없으면 time_note('오후' 등)를 그대로 — 규칙 시각(오전 10시)을 멋대로 쓰지 않는다
+        tm = (_hour(t) + _end(s.get("end", ""))) if t else (s.get("time_note") or "")
         if s.get("date_note") and not s.get("time"):
             when = "날짜 확정 전"     # 12/20 운영자: 투표 중인 날짜를 하나로 적지 않는다 — 후보는 아래 ※ 줄
         no = f" {s['no']}회" if s.get("no") else ""

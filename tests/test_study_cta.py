@@ -45,7 +45,9 @@ def test_cmo_html_uses_current_schedule(monkeypatch):
     txt = cmo_post.cta("2026-12-23")
     assert "12/12(토)" not in txt
     assert "1/9(토)" in txt and "눌림목 이해" in txt
-    assert "날짜 확정 전" in txt and "12/29(화)" in txt
+    # 12/26 운영자: 독서 토론 3회 날짜 확정(12/28 월) · 시작 시각만 미정 → 날짜는 그대로 적고 시각은 time_note 로
+    assert "날짜 확정 전" not in txt and "12/28(월)" in txt
+    assert "오후" in txt and "오전 10시 · 12/28" not in txt
     assert "최초 30분 무료" in txt
     assert "거래량과 거래대금" in txt
     assert txt.count('href="https://invite.kakao.com/tc/p7OX5rMjd0"') == 1
@@ -61,3 +63,23 @@ def test_cmo_html_missing_data_never_uses_old_cta(monkeypatch):
     monkeypatch.setattr(cmo_post, "gh", lambda *args: "12/12(토)")
     txt = cmo_post.cta("2026-12-23")
     assert "12/12" not in txt and "다음 일정은 TRL 사이트" in txt
+
+
+def test_time_note_keeps_date_and_skips_rule_time():
+    """날짜는 확정, 시작 시각만 미정 — 시리즈 규칙 시각(오전 10시)을 멋대로 채우지 않는다(12/26 운영자)."""
+    site = {"series": {"book": {"short": "독서 토론", "rule": "매월 마지막 주 월요일 오전 10시"}},
+            "place": "서울 양재시민의숲역 베델회관 7층", "kakao": "https://invite.kakao.com/tc/p7OX5rMjd0"}
+    st = [{"series": "book", "no": 3, "date": "2026-12-28", "time": "",
+           "time_note": "오후 (시작 시각 확정 예정)", "book": "『현명한 투자자』 — 벤저민 그레이엄"}]
+    txt = _build_with(site, st, "2026-12-26")
+    assert "12/28(월) 오후 (시작 시각 확정 예정)" in txt
+    assert "오전 10시" not in txt and "날짜 확정 전" not in txt
+
+
+def _build_with(site, studies, today):
+    import json as _j
+    from unittest import mock
+    def _load(name):
+        return site if name == "site.json" else studies
+    with mock.patch.object(s, "_load", _load):
+        return s.build(today)
