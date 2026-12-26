@@ -38871,6 +38871,30 @@ window.TRL_UI = {
 "vi": "Tin nóng F/tháng Kho bạc Hoa Kỳ {0}Year Bond ETF (UTHY.O) | Giá cổ phiếu và tin tức mới nhất",
 "id": "Berita Terkini F/m Departemen Keuangan AS {0}Tahun ETF Obligasi (UTHY.O) | Harga saham dan berita terkini",
 "ar": "الأخبار العاجلة F/m وزارة الخزانة الأمريكية {0}صندوق الاستثمار المتداول للسندات (UTHY.O) | أسعار الأسهم وآخر الأخبار"
+},
+"속보 자영업자 빚 {0}천{1}조 육박…금리 {2}%p 오르면 이자 {3}조↑": {
+"_mt": 1,
+"en": "Breaking News Self-employed people's debt approaches {0} thousand {1} trillion... If interest rates rise by {2}%p, interest rises by {3} trillion.",
+"ja": "速報自営業の借金{0}千{1}組肉迫…金利{2}％p上がると利子{3}兆↑",
+"zh-hans": "突发新闻 自营职业者的债务逼近{0}千{1}万亿...如果利率上升{2}%p，利息就会上涨{3}万亿。",
+"zh-hant": "突發新聞 自營職業者的債務逼近{0}千{1}萬億...如果利率上升{2}%p，利息就會上漲{3}萬億。",
+"fr": "Dernières nouvelles La dette des travailleurs indépendants approche {0} mille {1} billions... Si les taux d'intérêt augmentent de {2}%p, les intérêts augmentent de {3} billions.",
+"de": "Aktuelle Nachrichten Die Verschuldung von Selbstständigen nähert sich {0} Tausend {1} Billionen ... Wenn die Zinssätze um {2} %p steigen, steigen die Zinsen um {3} Billionen.",
+"vi": "Tin nóng Nợ của người tự kinh doanh sắp đến {0} nghìn {1} nghìn tỷ... Nếu lãi suất tăng {2}%p, lãi suất tăng {3} nghìn tỷ.",
+"id": "Breaking News Utang wiraswasta mendekati {0} ribu {1} triliun... Jika suku bunga naik {2}%p, bunga naik {3} triliun.",
+"ar": "عاجل ديون العاملين لحسابهم الخاص تقترب من {0} ألف {1} تريليون... إذا ارتفعت أسعار الفائدة بنسبة {2}%p، ترتفع الفائدة بمقدار {3} تريليون."
+},
+"코스피{0} {1} ({2}%, 기준 {3}시간 전 {4})": {
+"_mt": 1,
+"en": "KOSPI{0} {1} ({2}%, based on {3} hours ago {4})",
+"ja": "コスピ{0} {1} ({2}%, 基準 {3}時間前 {4})",
+"zh-hans": "KOSPI{0} {1}（{2}%，基于 {3} 小时前 {4}）",
+"zh-hant": "KOSPI{0} {1}（{2}%，基於 {3} 小時前 {4}）",
+"fr": "KOSPI{0} {1} ({2}%, sur la base d'il y a {3} heures {4})",
+"de": "KOSPI{0} {1} ({2} %, basierend auf {3} Stunden vor {4})",
+"vi": "KOSPI{0} {1} ({2}%, dựa trên {3} giờ trước {4})",
+"id": "KOSPI{0} {1} ({2}%, berdasarkan {3} jam yang lalu {4})",
+"ar": "KOSPI{0} {1} ({2}%، استنادًا إلى {3} قبل ساعات {4})"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
