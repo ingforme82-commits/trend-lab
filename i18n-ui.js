@@ -38991,6 +38991,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Santa Rally có đi qua nước không? Phụ thuộc vào lãi suất của Mỹ và cung cầu cuối năm [Triển vọng thị trường chứng khoán hàng tuần]",
 "id": "Breaking News Apakah Santa Rally melewati air? Tergantung pada suku bunga AS serta penawaran dan permintaan akhir tahun [Prospek pasar saham mingguan]",
 "ar": "أخبار عاجلة هل مر رالي سانتا بالمياه؟ يعتمد على أسعار الفائدة الأمريكية والعرض والطلب في نهاية العام [التوقعات الأسبوعية لسوق الأسهم]"
+},
+"속보 '코스피 {0}' 내걸고 레버리지 허용…FT가 짚은 증시 광풍의 그늘": {
+"_mt": 1,
+"en": "Breaking news ‘KOSPI {0}’ and allowing leverage… The shadow of the stock market frenzy highlighted by FT",
+"ja": "速報「コスピ{0}」掲げてレバレッジを許可… FTがわらの証し 狂風の色合い",
+"zh-hans": "突发新闻“KOSPI {0}”并允许杠杆……《金融时报》凸显了股市狂热的阴影",
+"zh-hant": "突發新聞“KOSPI {0}”並允許槓桿……《金融時報》凸顯了股市狂熱的陰影",
+"fr": "Dernière nouvelle « KOSPI {0} » et autorisation de l’effet de levier… L’ombre de la frénésie boursière soulignée par FT",
+"de": "Eilmeldung „KOSPI {0}“ und erlaubte Hebelwirkung … Der Schatten des Börsenrauschs, hervorgehoben von FT",
+"vi": "Tin nóng ‘KOSPI {0}’ và cho phép đòn bẩy… Bóng tối của cơn điên cuồng thị trường chứng khoán được FT nhấn mạnh",
+"id": "Berita terkini 'KOSPI {0}' dan memungkinkan leverage… Bayangan hiruk pikuk pasar saham disorot oleh FT",
+"ar": "الأخبار العاجلة \"KOSPI {0}\" والسماح بالرافعة المالية... ظل جنون سوق الأسهم أبرزته FT"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
