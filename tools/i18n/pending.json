@@ -52,8 +52,21 @@
 "올해 국내 투자자의 미국 주식 순매수가 {0}억 달러에 이른다는 연말 결산 기사가 공유됨": {
 "ja": "今年の国内投資家の米国株式純売買数が{0}億ドルに達するという年末決算記事が共有される"
 },
+"코스피 {0} ({1}%) · 코스닥 {2} ({3}%) · 삼성전자 {4}% · SK하이닉스 {5}% · 미국 정규장 마감 S&P{6} +{7}% · 나스닥{8} +{9}% · SOXL 애프터 마지막 체결 ${10} (-{11}% · {12}) · KORU 애프터 마지막 체결 ${13} (+{14}% · {15}) · WTI ${16} (+{17}%) · 브렌트 ${18} (+{19}%) · 속보 트럼프는 AI 칩 수출을 엄격하게 제한하는 법안에 서명하지 않을 것이라고 말했습니다 · BBC": {
+"ar": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · إغلاق التداول المنتظم الأمريكي S&P{6} +{7}% · NASDAQ{8} +{9}% · تداول ما بعد الإغلاق لـ SOXL ${10} (-{11}% · {12}) · آخر تداول بعد انتهاء السوق لـ KORU ${13} (+{14}%) · {15}) · خام غرب تكساس الوسيط ${16} (+{17}%) · برنت ${18} (+{19}%) · أخبار عاجلة يقول ترامب إنه لن يوقع على مشروع قانون للحد بشدة من صادرات رقائق الذكاء الاصطناعي · بي بي سي",
+"de": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · regulärer Handelsschluss in den USA S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL nach dem letzten Handel ${10} (-{11}% · {12}) · KORU nach dem letzten Handel nach dem Markt ${13} (+{14}% · {15}) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Aktuelle Nachrichten Trump sagt, er werde den Gesetzentwurf zur starken Einschränkung der Exporte von KI-Chips nicht unterzeichnen · BBC",
+"en": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · US regular trading close S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL after-last trading ${10} (-{11}% · {12}) · KORU after-market last trading ${13} (+{14}% · {15}) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News Trump says he will not sign bill to severely limit AI chip exports · BBC",
+"fr": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Clôture régulière aux États-Unis S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL après-dernière négociation ${10} (-{11}% · {12}) · KORU après-bourse dernière négociation ${13} (+{14}% · {15}) · WTI {16} $ (+{17}%) · Brent ${18} (+{19}%) · Dernières nouvelles Trump dit qu'il ne signera pas de projet de loi visant à limiter sévèrement les exportations de puces IA · BBC",
+"id": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Penutupan perdagangan reguler AS S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL setelah perdagangan terakhir ${10} (-{11}% · {12}) · KORU perdagangan terakhir setelah pasar ${13} (+{14}% · {15}) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Breaking News Trump mengatakan dia tidak akan menandatangani undang-undang yang membatasi ekspor chip AI · BBC",
+"vi": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Giao dịch thường xuyên của Hoa Kỳ đóng S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL sau giao dịch cuối cùng ${10} (-{11}% · {12}) · KORU giao dịch cuối cùng sau thị trường ${13} (+{14}% · {15}) · WTI ${16} (+{17}%) · Brent ${18} (+{19}%) · Tin nóng Trump nói rằng ông sẽ không ký dự luật hạn chế nghiêm ngặt việc xuất khẩu chip AI · BBC",
+"zh-hans": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星电子 {4}% · SK Hynix {5}% · 美国常规交易收盘价 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 盘后交易 ${10} (-{11}% · {12}) · KORU 盘后交易 ${13} (+{14}% · {15}) · WTI ${16} (+{17}%) · 布伦特原油 ${18} (+{19}%) · 突发新闻 特朗普表示他不会签署严格限制人工智能芯片出口的法案 · BBC",
+"zh-hant": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星電子 {4}% · SK Hynix {5}% · 美國常規交易收盤價 S&P{6} +{7}% · NASDAQ{8} +{9}% · SOXL 盤後交易 ${10} (-{11}% · {12}) · KORU 盤後交易 ${13} (+{14}% · {15}) · WTI ${16} (+{17}%) · 布倫特原油 ${18} (+{19}%) · 突發新聞 特朗普表示他不會簽署嚴格限制人工智慧晶片出口的法案 · BBC"
+},
 "트럼프 대통령이 {0}/{1} 중국의 AI 칩 접근을 더 막는 법안에 서명하겠다고 했고, 중국은 대응 조치를 경고함": {
 "ja": "トランプ大統領が{0}/{1}中国のAIチップへのアクセスをさらに防ぐ法案に署名すると、中国は対応措置を警告した。"
+},
+"트럼프, {0}년 수출통제 현대화법(Export Controls Modernization Act of {1}) 서명 거부": {
+"ja": "トランプ、{0}年輸出統制現代化法(Export Controls Modernization Act of {1}) 署名拒否"
 },
 "하나 주식전략": {
 "ar": "استراتيجية الأسهم هانا",

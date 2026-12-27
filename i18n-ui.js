@@ -39459,6 +39459,30 @@ window.TRL_UI = {
 "vi": "TIN MỚI NHẤT Tổng thống Trump nói Mỹ đang tập trung gây áp lực kinh tế lên Iran; Đề cập rằng ông đã yêu cầu Eisenhower bình thường hóa quan hệ với Syria.",
 "id": "BREAKING NEWS Presiden Trump mengatakan AS fokus pada tekanan ekonomi terhadap Iran; Disebutkan bahwa dia telah meminta Eisenhower untuk menormalisasi hubungan dengan Suriah.",
 "ar": "عاجل الرئيس ترامب يقول إن الولايات المتحدة تركز على الضغط الاقتصادي على إيران. يذكر أنه طلب من أيزنهاور تطبيع العلاقات مع سوريا."
+},
+"아시아 경제 · ✔ 복수 출처": {
+"_mt": 1,
+"en": "Asian Economy · ✔ Multiple Sources",
+"ja": "アジア経済 · ✔複数のソース",
+"zh-hans": "亚洲经济 · ✔ 多种来源",
+"zh-hant": "亞洲經濟 · ✔ 多種來源",
+"fr": "Économie asiatique · ✔ Sources multiples",
+"de": "Asiatische Wirtschaft · ✔ Mehrere Quellen",
+"vi": "Kinh tế Châu Á · ✔ Nhiều nguồn",
+"id": "Ekonomi Asia · ✔ Berbagai Sumber",
+"ar": "الاقتصاد الآسيوي · ✔ مصادر متعددة"
+},
+"속보 트럼프는 AI 칩 수출을 엄격하게 제한하는 법안에 서명하지 않을 것이라고 말했습니다": {
+"_mt": 1,
+"en": "BREAKING NEWS Trump says he won't sign bill to severely limit AI chip exports",
+"ja": "速報トランプは、AIチップの輸出を厳しく制限する法案に署名しないと述べた",
+"zh-hans": "突发新闻特朗普表示他不会签署严格限制人工智能芯片出口的法案",
+"zh-hant": "突發新聞特朗普表示他不會簽署嚴格限制人工智慧晶片出口的法案",
+"fr": "DERNIÈRES NOUVELLES Trump dit qu'il ne signera pas le projet de loi visant à limiter sévèrement les exportations de puces IA",
+"de": "AKTUELLE NACHRICHTEN Trump sagt, er werde keinen Gesetzentwurf unterzeichnen, der den Export von KI-Chips stark einschränken soll",
+"vi": "TIN TỨC Trump nói rằng ông sẽ không ký dự luật hạn chế nghiêm ngặt việc xuất khẩu chip AI",
+"id": "BREAKING NEWS Trump mengatakan dia tidak akan menandatangani undang-undang yang membatasi ekspor chip AI",
+"ar": "أخبار عاجلة يقول ترامب إنه لن يوقع على مشروع قانون للحد بشدة من صادرات شرائح الذكاء الاصطناعي"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
