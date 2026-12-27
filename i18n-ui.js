@@ -39447,6 +39447,18 @@ window.TRL_UI = {
 "vi": "BREAKING TRUMP: Iran cho biết hoạt động hạt nhân của họ mạnh mẽ hơn trước",
 "id": "BREAKING TRUMP: Iran mengatakan aktivitas nuklirnya lebih kuat dari sebelumnya",
 "ar": "عاجل ترامب: تقول إيران إن أنشطتها النووية أصبحت أقوى من ذي قبل"
+},
+"속보 트럼프 대통령, 미국은 이란에 대한 경제적 압박에 집중하고 있다고 밝힘; 시리아와의 관계 정상화를 위해 아이젠하워에게 요청했다고 언급": {
+"_mt": 1,
+"en": "BREAKING NEWS President Trump says US is focused on economic pressure on Iran; Mentioned that he had asked Eisenhower to normalize relations with Syria.",
+"ja": "速報トランプ大統領、米国はイランへの経済的圧力に集中していると述べた。シリアとの関係正規化のためにアイゼンハワーに要請したと言及",
+"zh-hans": "突发新闻特朗普总统表示美国的重点是对伊朗的经济压力；提到他已要求艾森豪威尔与叙利亚实现关系正常化。",
+"zh-hant": "突發新聞特朗普總統表示美國的重點是對伊朗的經濟壓力；提到他已要求艾森豪威爾與敘利亞實現關係正常化。",
+"fr": "DERNIÈRES NOUVELLES Le président Trump affirme que les États-Unis se concentrent sur la pression économique sur l’Iran ; Il a mentionné qu'il avait demandé à Eisenhower de normaliser les relations avec la Syrie.",
+"de": "AKTUELLE NACHRICHTEN Präsident Trump sagt, die USA konzentrieren sich auf den wirtschaftlichen Druck auf den Iran; Erwähnte, dass er Eisenhower gebeten hatte, die Beziehungen zu Syrien zu normalisieren.",
+"vi": "TIN MỚI NHẤT Tổng thống Trump nói Mỹ đang tập trung gây áp lực kinh tế lên Iran; Đề cập rằng ông đã yêu cầu Eisenhower bình thường hóa quan hệ với Syria.",
+"id": "BREAKING NEWS Presiden Trump mengatakan AS fokus pada tekanan ekonomi terhadap Iran; Disebutkan bahwa dia telah meminta Eisenhower untuk menormalisasi hubungan dengan Suriah.",
+"ar": "عاجل الرئيس ترامب يقول إن الولايات المتحدة تركز على الضغط الاقتصادي على إيران. يذكر أنه طلب من أيزنهاور تطبيع العلاقات مع سوريا."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
