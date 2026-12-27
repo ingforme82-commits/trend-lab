@@ -39003,6 +39003,18 @@ window.TRL_UI = {
 "vi": "Tin nóng ‘KOSPI {0}’ và cho phép đòn bẩy… Bóng tối của cơn điên cuồng thị trường chứng khoán được FT nhấn mạnh",
 "id": "Berita terkini 'KOSPI {0}' dan memungkinkan leverage… Bayangan hiruk pikuk pasar saham disorot oleh FT",
 "ar": "الأخبار العاجلة \"KOSPI {0}\" والسماح بالرافعة المالية... ظل جنون سوق الأسهم أبرزته FT"
+},
+"속보 KOTRA, 일본 제조업 AI 시장 진출 보고서…日 {0}년까지 {1}조원 국책 투자": {
+"_mt": 1,
+"en": "Breaking News KOTRA, Japanese manufacturing AI market entry report… Japan {1} trillion won national investment by {0} year",
+"ja": "速報KOTRA、日本製造業AI市場進出レポート…日{0}年まで{1}兆ウォン国策投資",
+"zh-hans": "突发新闻 KOTRA，日本制造业人工智能市场进入报告...日本 {1} 万亿韩元到 {0} 年国家投资",
+"zh-hant": "突發新聞 KOTRA，日本製造業人工智慧市場進入報告...日本 {1} 萬億韓元到 {0} 年國家投資",
+"fr": "Dernières nouvelles KOTRA, rapport sur l'entrée sur le marché de l'IA manufacturière japonaise… Japon {1} billion de won d'investissement national d'ici {0} an",
+"de": "Aktuelle Nachrichten KOTRA, Markteintrittsbericht für japanische Fertigungs-KI… Japan {1} Billionen Won nationale Investitionen bis {0} Jahr",
+"vi": "Tin nóng KOTRA, báo cáo gia nhập thị trường AI sản xuất của Nhật Bản… Nhật Bản {1} nghìn tỷ won đầu tư quốc gia vào {0} năm",
+"id": "Breaking News KOTRA, laporan masuk pasar AI manufaktur Jepang… Jepang {1} triliun won investasi nasional pada {0} tahun",
+"ar": "الأخبار العاجلة KOTRA، تقرير دخول سوق الذكاء الاصطناعي الياباني للتصنيع... اليابان {1} تريليون وون من الاستثمارات الوطنية بحلول {0} عام"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
