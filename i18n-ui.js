@@ -38979,6 +38979,18 @@ window.TRL_UI = {
 "vi": "Tin nóng HBM Sự thống trị của Nvidia đã kết thúc? Samsung bắt kịp SK Hynix",
 "id": "Breaking News HBM Apakah dominasi Nvidia sudah berakhir? Samsung mengejar SK Hynix",
 "ar": "الأخبار العاجلة HBM هل انتهت هيمنة إنفيديا؟ سامسونج تلاحق SK Hynix"
+},
+"속보 산타랠리 물 건너갔나…美금리·연말 수급에 달렸다[주간증시전망]": {
+"_mt": 1,
+"en": "Breaking News Did Santa Rally go through the water? Depends on US interest rates and year-end supply and demand [Weekly stock market outlook]",
+"ja": "速報サンタラリー水渡ったか…美金利・年末需給に駆けつけた[週刊証券展望]",
+"zh-hans": "突发新闻 圣诞老人集会落水了吗？取决于美国利率和年底供需【每周股市展望】",
+"zh-hant": "突發新聞 聖誕老人集會落水了嗎？取決於美國利率和年底供需【每週股市展望】",
+"fr": "Dernières nouvelles Le Santa Rally a-t-il traversé l'eau ? Dépend des taux d'intérêt américains et de l'offre et de la demande de fin d'année [Perspectives hebdomadaires du marché boursier]",
+"de": "Aktuelle Nachrichten Ist Santa Rally durch das Wasser gegangen? Hängt von den US-Zinsen sowie Angebot und Nachfrage zum Jahresende ab [Wöchentlicher Börsenausblick]",
+"vi": "Tin nóng Santa Rally có đi qua nước không? Phụ thuộc vào lãi suất của Mỹ và cung cầu cuối năm [Triển vọng thị trường chứng khoán hàng tuần]",
+"id": "Breaking News Apakah Santa Rally melewati air? Tergantung pada suku bunga AS serta penawaran dan permintaan akhir tahun [Prospek pasar saham mingguan]",
+"ar": "أخبار عاجلة هل مر رالي سانتا بالمياه؟ يعتمد على أسعار الفائدة الأمريكية والعرض والطلب في نهاية العام [التوقعات الأسبوعية لسوق الأسهم]"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
