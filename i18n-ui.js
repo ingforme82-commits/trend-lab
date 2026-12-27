@@ -39435,6 +39435,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Bất chấp các cuộc tấn công của Mỹ và Israel, Iran thề sẽ tiếp tục chương trình hạt nhân \"mạnh hơn trước\".",
 "id": "Berita Terkini Meskipun ada serangan AS dan Israel, Iran berjanji untuk melanjutkan program nuklirnya \"lebih kuat dari sebelumnya\".",
 "ar": "خبر عاجل رغم الهجمات الأمريكية والإسرائيلية، إيران تتعهد بمواصلة برنامجها النووي \"أقوى من ذي قبل\"."
+},
+"속보 트럼프: 이란, 핵 활동이 이전보다 더 강력해졌다고 밝혀": {
+"_mt": 1,
+"en": "BREAKING TRUMP: Iran says its nuclear activities are more powerful than before",
+"ja": "速報トランプ：イラン、核活動が以前よりも強力になったと明らかに",
+"zh-hans": "打破特朗普：伊朗称其核活动比以前更强大",
+"zh-hant": "打破特朗普：伊朗稱其核活動比以前更強大",
+"fr": "BREAKING TRUMP : L’Iran affirme que ses activités nucléaires sont plus puissantes qu’avant",
+"de": "BREAKING TRUMP: Der Iran sagt, seine Nuklearaktivitäten seien mächtiger als zuvor",
+"vi": "BREAKING TRUMP: Iran cho biết hoạt động hạt nhân của họ mạnh mẽ hơn trước",
+"id": "BREAKING TRUMP: Iran mengatakan aktivitas nuklirnya lebih kuat dari sebelumnya",
+"ar": "عاجل ترامب: تقول إيران إن أنشطتها النووية أصبحت أقوى من ذي قبل"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
