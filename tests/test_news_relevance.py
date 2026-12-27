@@ -40,6 +40,8 @@ class RelevanceTest(unittest.TestCase):
             "태진아, '7년 째 치매 투병 중' 아내 간병하며 만든 곡…태진아 작사 이루 작곡 (금타는금요일)",
             "Football transfer market: player signs record contract",
             "프로야구 우승팀에 우승 선물…팬들 환호",
+            "[AI상보] '박지수의 완벽한 골밑 장악' KB, 신한은행 꺾고 단독 선두 등극",
+            "KB, 우리은행 꺾고 5연승",
         ]:
             with self.subTest(title=title):
                 self.assertEqual(group([dict(ts=1, src="뉴스핌", via="한투",
@@ -52,6 +54,8 @@ class RelevanceTest(unittest.TestCase):
             "NBA media rights deal boosts broadcaster revenue",
             "프로야구 중계권 확보에 플랫폼 주가 상승",
             "올림픽 경제 효과, 관광 매출 증가",
+            "삼성전자, 애플 꺾고 스마트폰 점유율 단독 선두",
+            "[AI상보] 코스피 외국인 매도에 하락 마감",
             "엔트로픽, 상장을 통해 투자에 필요한 선수금 확보",
         ]:
             with self.subTest(title=title):

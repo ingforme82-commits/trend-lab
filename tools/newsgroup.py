@@ -37,6 +37,9 @@ SPORTS = re.compile(
     r"스포츠|야구|축구|농구|배구|골프|태권도|올림픽|월드컵|K리그|"
     r"\b(?:WKBL|KBL|KBO|APBC|V리그|NBA|WNBA|MLB|NFL|NHL|FIFA|UEFA|UFC)\b|"
     r"홈런|투수|마운드|리바운드|데뷔전|국가대표|"
+    # 12/27 운영자 "농구 등 스포츠 기사 제외" — 종목 이름 없이 경기 말투만 있는 제목('골밑 장악 … 꺾고 단독 선두 등극')
+    r"골\s?밑|덩크\s?슛|3점\s?슛|트리플\s?더블|챔피언\s?결정전|플레이오프|꺾고\s*\d+\s*연승|"
+    r"\[AI(?:상보|그래픽)\].*(?:꺾|완승|대승|제압|연승|연패|단독\s*선두)|"
     r"\d+\s*점\s*(?:차|을)?\s*(?:완승|대승|승리|패배)|"
     r"\b(?:sports?|baseball|football|soccer|basketball|volleyball|golf|olympics?|world cup|scored \d+ points)\b",
     re.I,
