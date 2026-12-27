@@ -38907,6 +38907,78 @@ window.TRL_UI = {
 "vi": "Tin nóng [Phỏng vấn năm mới] ② Min Hyeong-bae, Thị trưởng Gwangju, Jeollanam-do, “Khu công nghiệp bán dẫn là cơ hội để xóa bỏ sự phân biệt đối xử ở Honam”",
 "id": "Berita Terkini [Wawancara Tahun Baru] ② Min Hyeong-bae, Walikota Gwangju, Jeollanam-do, “Kompleks industri semikonduktor adalah peluang untuk menghilangkan diskriminasi di Honam”",
 "ar": "الأخبار العاجلة [مقابلة العام الجديد] ② مين هيونج باي، عمدة مدينة جوانججو، مقاطعة جولانام دو، \"المجمع الصناعي لأشباه الموصلات يمثل فرصة للقضاء على التمييز في هونام\""
+},
+"사우디 주도 연합군은 리야드를 향한 후티 반군 순항 미사일을 요격했다고 발표함": {
+"_mt": 1,
+"en": "Saudi-led coalition announces interception of Houthi cruise missiles heading for Riyadh",
+"ja": "サウジ主導連合軍はリヤドに向かったフーティ反軍巡航ミサイルを迎撃したと発表した",
+"zh-hans": "沙特领导的联军宣布拦截前往利雅得的胡塞武装巡航导弹",
+"zh-hant": "沙特領導的聯軍宣佈攔截前往利雅得的胡塞武裝巡航導彈",
+"fr": "La coalition dirigée par l'Arabie saoudite annonce l'interception de missiles de croisière Houthis en direction de Riyad",
+"de": "Die von Saudi-Arabien geführte Koalition kündigt das Abfangen von Houthi-Marschflugkörpern auf dem Weg nach Riad an",
+"vi": "Liên minh do Saudi dẫn đầu tuyên bố đánh chặn tên lửa hành trình của Houthi hướng tới Riyadh",
+"id": "Koalisi pimpinan Saudi mengumumkan intersepsi rudal jelajah Houthi yang menuju Riyadh",
+"ar": "التحالف بقيادة السعودية يعلن اعتراض صواريخ كروز الحوثية متجهة إلى الرياض"
+},
+"이란 매체는 {0}일 호르무즈 해협 동·서부에서 유조선들이 기뢰에 부딪혔고 {1}척에 불이 났다고 전함": {
+"_mt": 1,
+"en": "Iranian media reported that on the {0} oil tankers hit a mine in the eastern and western parts of the Strait of Hormuz and {1} ship caught fire.",
+"ja": "イランメディアは{0}日ホルムズ海峡東・西部でタンカーが機雷にぶつかり、{1}隻に火がついたと伝えた。",
+"zh-hans": "伊朗媒体报道称，{0}号油轮在霍尔木兹海峡东部和西部地区触雷，{1}轮船起火。",
+"zh-hant": "伊朗媒體報道稱，{0}號油輪在霍爾木茲海峽東部和西部地區觸雷，{1}輪船起火。",
+"fr": "Les médias iraniens ont rapporté que le {0} des pétroliers ont heurté une mine dans les parties est et ouest du détroit d'Ormuz et que {1} un navire a pris feu.",
+"de": "Iranische Medien berichteten, dass am {0} Öltanker im östlichen und westlichen Teil der Straße von Hormus eine Mine trafen und {1} Schiff Feuer fing.",
+"vi": "Phương tiện truyền thông Iran đưa tin rằng trên {0} tàu chở dầu đã đâm phải một mỏ ở phía đông và phía tây eo biển Hormuz và {1} tàu bốc cháy.",
+"id": "Media Iran melaporkan bahwa {0} kapal tanker minyak menabrak ranjau di bagian timur dan barat Selat Hormuz dan {1} kapal terbakar.",
+"ar": "وذكرت وسائل إعلام إيرانية أنه على {0} اصطدمت ناقلات النفط بلغم في الأجزاء الشرقية والغربية من مضيق هرمز، واشتعلت النيران في السفينة {1}."
+},
+"이란 외교장관은 이라크 정당들에 자제와 분쟁 확대 방지를 촉구함": {
+"_mt": 1,
+"en": "Iran's foreign minister urges Iraqi political parties to show restraint and prevent conflict from escalating",
+"ja": "イラン外交長官はイラク政党に自制と紛争拡大防止を促す",
+"zh-hans": "伊朗外长敦促伊拉克政党保持克制，防止冲突升级",
+"zh-hant": "伊朗外長敦促伊拉克政黨保持克制，防止衝突升級",
+"fr": "Le ministre iranien des Affaires étrangères exhorte les partis politiques irakiens à faire preuve de retenue et à empêcher une escalade du conflit",
+"de": "Der iranische Außenminister fordert die politischen Parteien im Irak auf, Zurückhaltung zu zeigen und eine Eskalation des Konflikts zu verhindern",
+"vi": "Ngoại trưởng Iran kêu gọi các đảng chính trị Iraq thể hiện sự kiềm chế và ngăn chặn xung đột leo thang",
+"id": "Menteri Luar Negeri Iran mendesak partai-partai politik Irak untuk menahan diri dan mencegah konflik meningkat",
+"ar": "حث وزير الخارجية الإيراني الأحزاب السياسية العراقية على ضبط النفس ومنع تصعيد الصراع"
+},
+"이란 의원은 호르무즈 해협으로 세계 경제를 압박하는 것을 자국의 힘이라고 발언함": {
+"_mt": 1,
+"en": "An Iranian lawmaker said that putting pressure on the global economy through the Strait of Hormuz was his country's strength.",
+"ja": "イラン議員はホルムズ海峡で世界経済を圧迫することを自国の力だと発言",
+"zh-hans": "伊朗议员表示，通过霍尔木兹海峡向全球经济施压是伊朗的强项。",
+"zh-hant": "伊朗議員表示，透過霍爾木茲海峽向全球經濟施壓是伊朗的強項。",
+"fr": "Un député iranien a déclaré que la force de son pays était de faire pression sur l'économie mondiale via le détroit d'Ormuz.",
+"de": "Ein iranischer Gesetzgeber sagte, dass es die Stärke seines Landes sei, durch die Straße von Hormus Druck auf die Weltwirtschaft auszuüben.",
+"vi": "Một nhà lập pháp Iran cho rằng việc gây áp lực lên nền kinh tế toàn cầu thông qua eo biển Hormuz là thế mạnh của nước ông.",
+"id": "Seorang anggota parlemen Iran mengatakan bahwa memberikan tekanan pada perekonomian global melalui Selat Hormuz adalah kekuatan negaranya.",
+"ar": "قال أحد المشرعين الإيرانيين إن الضغط على الاقتصاد العالمي عبر مضيق هرمز يمثل نقطة قوة لبلاده."
+},
+"이스라엘군 관계자는 헤즈볼라 참모총장을 표적으로 삼았다고 밝힘({0}일 새벽)": {
+"_mt": 1,
+"en": "Israeli military officials revealed that they targeted Hezbollah's chief of staff (dawn of {0})",
+"ja": "イスラエル軍関係者は、ヘズボラ参謀総長を標的としたと明らかにした（{0}日明け）",
+"zh-hans": "以色列军方官员透露，他们的目标是真主党参谋长（{0}黎明）",
+"zh-hant": "以色列軍方官員透露，他們的目標是真主黨參謀長（{0}黎明）",
+"fr": "Des responsables militaires israéliens ont révélé avoir ciblé le chef d'état-major du Hezbollah (aube du {0})",
+"de": "Israelische Militärbeamte gaben bekannt, dass sie den Stabschef der Hisbollah ins Visier genommen hatten (Morgendämmerung {0})",
+"vi": "Quan chức quân đội Israel tiết lộ nhắm mục tiêu vào tham mưu trưởng Hezbollah (bình minh {0})",
+"id": "Pejabat militer Israel mengungkapkan bahwa mereka menargetkan kepala staf Hizbullah (fajar {0})",
+"ar": "مسؤولون عسكريون إسرائيليون يكشفون أنهم استهدفوا رئيس أركان حزب الله (فجر {0})"
+},
+"속보 HBM 엔비디아 독주 끝나나?SK하이닉스 따라잡는 삼성": {
+"_mt": 1,
+"en": "Breaking News HBM Is Nvidia’s dominance over? Samsung catching up with SK Hynix",
+"ja": "速報HBM NVIDIAソロ終了？SKハイニックスに追いつくサムスン",
+"zh-hans": "突发新闻 HBM Nvidia 的统治地位结束了吗？三星追赶SK海力士",
+"zh-hant": "突發新聞 HBM Nvidia 的統治地位結束了嗎？三星追趕SK海力士",
+"fr": "Dernières nouvelles HBM La domination de Nvidia est-elle terminée ? Samsung rattrape SK Hynix",
+"de": "Aktuelle Nachrichten HBM Ist Nvidias Dominanz vorbei? Samsung holt SK Hynix ein",
+"vi": "Tin nóng HBM Sự thống trị của Nvidia đã kết thúc? Samsung bắt kịp SK Hynix",
+"id": "Breaking News HBM Apakah dominasi Nvidia sudah berakhir? Samsung mengejar SK Hynix",
+"ar": "الأخبار العاجلة HBM هل انتهت هيمنة إنفيديا؟ سامسونج تلاحق SK Hynix"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
