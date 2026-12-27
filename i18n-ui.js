@@ -39423,6 +39423,18 @@ window.TRL_UI = {
 "vi": "Ngày mua cuối cùng trong sổ cổ tức · Ngày cơ sở tính thuế chuyển nhượng cho cổ đông lớn ·",
 "id": "Tanggal pembelian terakhir dalam buku dividen · Transfer tanggal dasar pajak untuk pemegang saham utama ·",
 "ar": "تاريخ آخر عملية شراء في دفتر الأرباح · تاريخ الأساس الضريبي للتحويل لكبار المساهمين ·"
+},
+"속보 미국과 이스라엘의 공격에도 불구하고, 이란은 핵 프로그램을 \"이전보다 더 강력하게\" 지속하겠다고 다짐함.": {
+"_mt": 1,
+"en": "Breaking News Despite US and Israeli attacks, Iran vows to continue nuclear program \"stronger than before\".",
+"ja": "速報アメリカとイスラエルの攻撃にもかかわらず、イランは核プログラムを「以前よりも強力に」持続すると誓う。",
+"zh-hans": "突发新闻 尽管美国和以色列发动袭击，伊朗仍誓言“比以前更强大”地继续实施核计划。",
+"zh-hant": "突發新聞 儘管美國和以色列發動襲擊，伊朗仍誓言“比以前更強大”地繼續實施核計劃。",
+"fr": "Dernières nouvelles Malgré les attaques américaines et israéliennes, l'Iran s'engage à poursuivre son programme nucléaire \"plus fort qu'auparavant\".",
+"de": "Aktuelle Nachrichten: Trotz US-amerikanischer und israelischer Angriffe verspricht Iran, sein Atomprogramm „stärker als bisher“ fortzusetzen.",
+"vi": "Tin nóng Bất chấp các cuộc tấn công của Mỹ và Israel, Iran thề sẽ tiếp tục chương trình hạt nhân \"mạnh hơn trước\".",
+"id": "Berita Terkini Meskipun ada serangan AS dan Israel, Iran berjanji untuk melanjutkan program nuklirnya \"lebih kuat dari sebelumnya\".",
+"ar": "خبر عاجل رغم الهجمات الأمريكية والإسرائيلية، إيران تتعهد بمواصلة برنامجها النووي \"أقوى من ذي قبل\"."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

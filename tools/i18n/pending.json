@@ -30,16 +30,6 @@
 "zh-hans": "{0}/{1}伊朗总统费泽什基安提出了预算计划并宣布了导弹和无人机的{2}小时生产系统，原子能机构负责人提到了加速核活动。",
 "zh-hant": "{0}/{1}伊朗總統費澤什基安提出了預算計劃並宣佈了導彈和無人機的{2}小時生產系統，原子能機構負責人提到了加速核活動。"
 },
-"{0}월 {1}일({w}) 오후 {2}시 · 베델회관 {3}층": {
-"ar": "{0}الاثنين {1} ({w}) {2} مساءً · قاعة بيت إيل {3} الطابق",
-"en": "{0}Monday {1} ({w}) {2} PM · Bethel Hall {3} Floor",
-"fr": "{0}Lundi {1} ({w}) {2} PM · Bethel Hall {3} Étage",
-"id": "{0}Senin {1} ({w}) {2} PM · Aula Betel {3} Lantai",
-"ja": "{0}月{1}日({w}) 午後{2}市・ベテル会館{3}階",
-"vi": "{0}Thứ Hai {1} ({w}) {2} Chiều · Tòa Bê-tên {3} Tầng",
-"zh-hans": "{0}星期一 {1} ({w}) {2} 下午·伯特利堂 {3} 楼",
-"zh-hant": "{0}星期一 {1} ({w}) {2} 下午·伯特利堂 {3} 樓"
-},
 "대만 PCB협회는 AI 투자 덕에 올해 대만 PCB 생산액이 {0}% 늘어 처음 {1}조 대만달러를 넘을 것으로 전망함": {
 "ja": "台湾PCB協会はAI投資のおかげで今年、台湾PCB生産額が{0}%増えて初めて{1}兆台湾ドルを超えると見込んだ"
 },
@@ -62,16 +52,6 @@
 "올해 국내 투자자의 미국 주식 순매수가 {0}억 달러에 이른다는 연말 결산 기사가 공유됨": {
 "ja": "今年の国内投資家の米国株式純売買数が{0}億ドルに達するという年末決算記事が共有される"
 },
-"코스피 {0} (+{1}%) · 코스닥 {2} (-{3}%) · 코스피{4} 야간선물 {5} (주간 종가 {6} 대비 -{7}%, NH) · 코스피{8} {9} (+{10}%, 기준 {11}시간 전 {12}) · 나스닥{13} {14} (+{15}%, 기준 {16}시간 전 {17}) · S&P{18} {19} (+{20}%, 기준 {21}시간 전 {22}) · WTI ${23} (+{24}%, 기준 {25}시간 전 ${26}) · 브렌트 ${27} (+{28}%, 기준 {29}시간 전 ${30}) · 금 ${31} (+{32}%, 기준 {33}시간 전 ${34}) · 원/달러 {35} (-{36}%, 기준 전일 종가 {37}) · 속보 [포토] 국내 소부장 기업, 차세대 {38}D 반도체 패키징 기술 개발에 매진 · 전자신문": {
-"ar": "كوسبي {0} (+{1}%) · كوسداك {2} (-{3}%) · كوسبي{4} العقود الآجلة الليلية {5} (-{7}% مقارنة بسعر الإغلاق الأسبوعي {6}، نيو هامبشاير) · كوسبي{8} {9} (+{10}%، قياسي {11} منذ ساعات {12}) · ناسداك{13} {14} (+{15}%، قياسي {16} قبل ساعات {17}) · S&P{18} {19} (+{20}%، منذ {21} قبل ساعات {22}) · خام غرب تكساس الوسيط ${23} (+{24}%، منذ {25} ساعات قبل ${26}) · برنت ${27} (+{28}%، منذ {29} قبل ساعات ${30}) · الذهب ${31} (+{32}%، منذ {33} ساعات قبل ${34}) · وون كوري/دولار أمريكي {35} (-{36}%، استنادًا إلى سعر إغلاق اليوم السابق {37}) · الأخبار العاجلة [صورة] تركز شركة تصنيع محلية صغيرة ومتوسطة الحجم على تطوير الجيل التالي من تكنولوجيا تعبئة أشباه الموصلات ثلاثية الأبعاد {38} · الجريدة الإلكترونية",
-"de": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · KOSPI{4} Nacht-Futures {5} (-{7}% im Vergleich zum wöchentlichen Schlusskurs {6}, NH) · KOSPI{8} {9} (+{10}%, Standard vor {11} Stunden {12}) · NASDAQ{13} {14} (+{15}%, Standard vor {16} Stunden {17}) · S&P{18} {19} (+{20}%, seit {21} Stunden {22}) · WTI ${23} (+{24}%, seit {25} Stunden {26}) · Brent ${27} (+{28}%, seit {29} Stunden {30}) · Gold ${31} (+{32}%, seit {33} Stunden {34}) · KRW/USD {35} (-{36} %, basierend auf dem Schlusskurs des Vortages {37}) · Aktuelle Nachrichten [Foto] Inländisches kleines und mittleres Fertigungsunternehmen konzentriert sich auf die Entwicklung der nächsten Generation {38}D-Halbleiterverpackungstechnologie · Elektronische Zeitung",
-"en": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · KOSPI{4} Night Futures {5} (-{7}% compared to weekly closing price {6}, NH) · KOSPI{8} {9} (+{10}%, standard {11} hours ago {12}) · NASDAQ{13} {14} (+{15}%, standard {16} hours ago {17}) · S&P{18} {19} (+{20}%, since {21} hours ago {22}) · WTI ${23} (+{24}%, since {25} hours ago ${26}) · Brent ${27} (+{28}%, since {29} hours ago ${30}) · Gold ${31} (+{32}%, since {33} hours ago ${34}) · KRW/USD {35} (-{36}%, based on the previous day’s closing price {37}) · Breaking News [Photo] Domestic small and medium-sized manufacturing company focuses on developing next-generation {38}D semiconductor packaging technology · Electronic Newspaper",
-"fr": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · KOSPI{4} Night Futures {5} (-{7}% par rapport au cours de clôture hebdomadaire {6}, NH) · KOSPI{8} {9} (+{10}%, standard il y a {11} heures {12}) · NASDAQ{13} {14} (+{15}%, standard il y a {16} heures {17}) · S&P{18} {19} (+{20}%, depuis {21} heures {22}) · WTI ${23} (+{24}%, depuis {25} heures ${26}) · Brent ${27} (+{28}%, depuis {29} heures ${30}) · Or ${31} (+{32}%, depuis {33} heures ${34}) · KRW/USD {35} (-{36}%, sur la base du cours de clôture de la veille {37}) · Dernières nouvelles [Photo] Une petite et moyenne entreprise manufacturière nationale se concentre sur le développement de la prochaine génération {38}D technologie d'emballage des semi-conducteurs · Journal électronique",
-"id": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · KOSPI{4} Kontrak Berjangka Malam {5} (-{7}% dibandingkan harga penutupan mingguan {6}, NH) · KOSPI{8} {9} (+{10}%, standar {11} jam yang lalu {12}) · NASDAQ{13} {14} (+{15}%, standar {16} jam yang lalu {17}) · S&P{18} {19} (+{20}%, sejak {21} jam yang lalu {22}) · WTI ${23} (+{24}%, sejak {25} jam yang lalu ${26}) · Brent ${27} (+{28}%, sejak {29} jam yang lalu ${30}) · Emas ${31} (+{32}%, sejak {33} jam yang lalu ${34}) · KRW/USD {35} (-{36}%, berdasarkan harga penutupan hari sebelumnya {37}) · Berita Terkini [Foto] Perusahaan manufaktur kecil dan menengah dalam negeri berfokus pada pengembangan teknologi pengemasan semikonduktor {38}D generasi berikutnya · Surat Kabar Elektronik",
-"vi": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · KOSPI{4} Hợp đồng tương lai đêm {5} (-{7}% so với giá đóng cửa hàng tuần {6}, NH) · KOSPI{8} {9} (+{10}%, tiêu chuẩn {11} giờ trước {12}) · NASDAQ{13} {14} (+{15}%, tiêu chuẩn {16} giờ trước {17}) · S&P{18} {19} (+{20}%, kể từ {21} giờ trước {22}) · WTI ${23} (+{24}%, kể từ {25} giờ trước ${26}) · Brent ${27} (+{28}%, kể từ {29} giờ trước ${30}) · Vàng ${31} (+{32}%, kể từ {33} giờ trước ${34}) · KRW/USD {35} (-{36}%, dựa trên giá đóng cửa ngày hôm trước {37}) · Tin nóng [Ảnh] Công ty sản xuất vừa và nhỏ trong nước tập trung phát triển công nghệ đóng gói bán dẫn thế hệ tiếp theo {38}D · Báo điện tử",
-"zh-hans": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · KOSPI{4} 夜间期货 {5} (-{7}% 与每周收盘价 {6} 相比，NH) · KOSPI{8} {9} (+{10}%，标准 {11} 小时前 {12}) · NASDAQ{13} {14} (+{15}%，标准 {16} 小时前{17}) · S&P{18} {19} (+{20}%，自 {21} 小时前 {22}) · WTI ${23} (+{24}%，自 {25} 小时前 ${26}) · 布伦特原油 ${27} (+{28}%，自 {29} 小时前 ${30}) · 黄金 ${31} (+{32}%，自 {33} 小时前${34}) · 韩元/美元 {35} (-{36}%，基于前一交易日收盘价 {37}) · 突发新闻 [图] 国内中小型制造公司专注于开发下一代 {38}D 半导体封装技术 · 电子报",
-"zh-hant": "KOSPI {0} (+{1}%) · KOSDAQ {2} (-{3}%) · KOSPI{4} 夜間期貨 {5} (-{7}% 與每週收盤價 {6} 相比，NH) · KOSPI{8} {9} (+{10}%，標準 {11} 小時前 {12}) · NASDAQ{13} {14} (+{15}%，標準 {16} 小時前{17}) · S&P{18} {19} (+{20}%，自 {21} 小時前 {22}) · WTI ${23} (+{24}%，自 {25} 小時前 ${26}) · 布倫特原油 ${27} (+{28}%，自 {29} 小時前 ${30}) · 黃金 ${31} (+{32}%，自 {33} 小時前${34}) · 韓元/美元 {35} (-{36}%，基於前一交易日收盤價 {37}) · 突發新聞 [圖] 國內中小型製造公司專注於開發下一代 {38}D 半導體封裝技術 · 電子報"
-},
 "트럼프 대통령이 {0}/{1} 중국의 AI 칩 접근을 더 막는 법안에 서명하겠다고 했고, 중국은 대응 조치를 경고함": {
 "ja": "トランプ大統領が{0}/{1}中国のAIチップへのアクセスをさらに防ぐ法案に署名すると、中国は対応措置を警告した。"
 },
@@ -84,14 +64,5 @@
 "vi": "Chiến lược cổ phiếu Hana",
 "zh-hans": "韩亚股票策略",
 "zh-hant": "韓亞股票策略"
-},
-"🗓️ {0}년 {1}월 {2}일({w}) 오후 {3}시": {
-"ar": "🗓️اليوم {1}، الشهر {2}، السنة {0} ({w}) الساعة {3} مساءً",
-"en": "🗓️Day {1}, Month {2}, Year {0} ({w}) at {3} PM",
-"id": "🗓️Hari {1}, Bulan {2}, Tahun {0} ({w}) pukul {3} sore",
-"ja": "🗓️ {0}年 {1}月 {2}日({w}) 午後 {3}時",
-"vi": "🗓️Ngày {1}, Tháng {2}, Năm {0} ({w}) lúc {3} giờ chiều",
-"zh-hans": "🗓️日 {1}、月 {2}、年 {0} ({w}) 下午 {3}",
-"zh-hant": "🗓️日 {1}、月 {2}、年 {0} ({w}) 下午 {3}"
 }
 }
