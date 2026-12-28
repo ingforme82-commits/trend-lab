@@ -1,5 +1,7 @@
 # 작업 인계
 
+- 2026-12-28 22시20분 Claude(CTO·CIO·CMO): 운영자 "마감 시황 이렇게 숫자 나열하는 내용은 쓰지 말라고 저장해, 내가 따로 보면서 체크" — cmo_post 마감 원고·1540 보관 중단(마감 뒤에는 최신 CTA만), 15:47 예약 작업 지시를 재료·보도·섹터 흐름 위주로 변경, AGENTS.md 규칙 추가. 장전·오전장 원고는 그대로.
+
 - 2026-12-28 22시 Claude(CTO·CMO): 운영자 "정기 스터디·독서토론 예약 전부 업데이트, 어디서 계속 오류가 나는지 찾아봐". 원인 4가지와 고침: ① 끝난 회차를 날짜로만 판단 → 12/28 16시에 끝난 독서 토론이 CTA에 계속 남음 → 종료 시각(없으면 시작+2시간) 기준(study_cta.ended · app.js studyOver · study.html, 세 곳 같은 규칙), Actions study-cta 매시간 7분 ② 회차가 끝나도 다음 회차를 사람이 등록해야 해서 빠짐 → tools/study_roll.py 가 커리큘럼·선정 도서에서 자동 등록(독서 토론은 마지막 주 월요일을 '예정'으로만, 시간은 비움) ③ 사이트는 책 표지 사진이 있으면 시작 전부터 '완료' 처리 → 사진 유무 판단 삭제 ④ market-site tg_research/config.yaml 에 손으로 적은 12/12 CTA → trlab.net/data/study-cta.txt 를 읽게 바꿈. 독서 토론 4회(2027-01-25 예정, 『전설로 떠나는 월가의 영웅』) 등록. 운영자가 붙인 옛 문구(「꽉 차면」「사무실 이용료」)는 두 저장소 전 브랜치·Claude 예약 작업·구글 캘린더·드라이브에 없음 — 외부에 저장된 복사본으로 추정. 남은 일: 1/25 날짜·시간 확정되면 `python study.py edit 2027-01-25 --date 2027-01-25 --time HH:MM --push`.
 
 - 2026-12-23 22:42 KST Oracle 실측 보완(Codex): CTA PATCH OK·8개 확인 ALL PASS. 원고 파일은 코스피 통합시세 `at:null`에서 TypeError로 15:40 이후 갱신 중단. f30b495: 코스피 원천 시각 우선, 결측이면 동일 지수값의 S7 거래일만 사용(불일치·미확인은 원고 보류). cdac2e0: 보관 슬롯도 같은 날짜 확인, 장중/마감 혼용 방지, 실제 cmo_board.py cron에서 짧은 CTA 독립 갱신. 2490af9 날짜 회귀 시험 3개 및 공개 live 피드 재현 렌더 통과. Oracle 재동기화·로컬 원고 최신 시각 확인 남음. market-site autopull의 21:59·22:09 'Cannot fast-forward to multiple branches' 별도 문제는 진단 필요(설정·주문 미변경).

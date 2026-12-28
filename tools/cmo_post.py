@@ -130,6 +130,13 @@ def kospi_trade_date(d: dict) -> dt.date | None:
         return None
 
 
+def no_closing(now: dt.datetime) -> tuple[str, str, str]:
+    """12/28 운영자: 지수·수급 숫자를 늘어놓는 마감 시황은 쓰지 않는다(직접 보며 확인). 마감 뒤에는 원고 대신 최신 CTA 만 둔다."""
+    body = (f'<div style="line-height:210%; color:#000000;">{P}마감 시황 자동 원고는 만들지 않습니다(2026-12-28 운영자 지시). '
+            f"아래는 다른 글에 붙일 수 있는 최신 스터디 안내입니다.</p>{SP}{cta(now.date().isoformat())}</div>")
+    return "마감 시황 원고 없음 — 스터디 안내만", body, ""
+
+
 def render(d: dict, now: dt.datetime, phase: str | None = None) -> tuple[str, str, str]:
     b = d.get("brief", {})
     kr, reg, s7 = d.get("kr", {}), d.get("reg", {}), d.get("s7", {})
@@ -154,13 +161,13 @@ def render(d: dict, now: dt.datetime, phase: str | None = None) -> tuple[str, st
             phase = "마감"
         else:
             phase = "장전"
+    if phase == "마감":
+        return no_closing(now)
     live = phase in ("오전장", "장중")
     fs = f"외국인 {k.get('frgn', 0):+,.0f}억"
     us = f"나스닥100 {pct(reg.get('XYZ100', {}).get('chg'))}" + (f" · 미국 반도체 {pct(us_sem['avg'])}" if us_sem else "")
     if live:
         title = f"{now.month}월 {now.day}일 {phase} 시황 | 코스피 {num(ko.get('px'))}({pct(ko.get('chg'))}) · 코스닥 {pct(kq.get('chg'))} · {fs} · {us}"
-    elif phase == "마감":
-        title = f"{now.month}월 {now.day}일 마감 시황 | 코스피 {num(ko.get('px'))}({pct(ko.get('chg'))}) · 코스닥 {pct(kq.get('chg'))} · {fs} · 프로그램 {k.get('prog', 0):+,.0f}억"
     else:
         title = f"{now.month}월 {now.day}일 장전 시황 | 코스피 {num(ko.get('px'))}({pct(ko.get('chg'))}) 마감 뒤 코스피200 야간선물 {pct(nf.get('chg'))} · {us}"
 
@@ -178,12 +185,11 @@ def render(d: dict, now: dt.datetime, phase: str | None = None) -> tuple[str, st
                 f"코스피에서 외국인은 {fb}, 프로그램은 {pb}입니다. "
                 f"밤사이 미국은 나스닥100 {cpct(reg.get('XYZ100', {}).get('chg'))}, S&amp;P500 {cpct(reg.get('SP500', {}).get('chg'))}로 마감했습니다.")
     else:
-        o.append(f"{H2}한 줄 요약: 코스피 {num(ko.get('px'))} {pct(ko.get('chg'))} 마감" + ("" if phase == "마감" else f", 야간선물 {pct(nf.get('chg'))}") + "</h2>")
+        o.append(f"{H2}한 줄 요약: 코스피 {num(ko.get('px'))} {pct(ko.get('chg'))} 마감" + f", 야간선물 {pct(nf.get('chg'))}</h2>")
         lead = (f"{kd} 코스피는 {cpct(ko.get('chg'))}, 코스닥은 {cpct(kq.get('chg'))}로 마감했습니다. "
                 f"외국인은 코스피에서 {fb}, 프로그램은 {pb}을 기록했습니다. ")
-        if phase != "마감":
-            lead += (f"이후 코스피200 야간선물은 {num(nf.get('px'))}({cpct(nf.get('chg'))}, 주간 종가 {num(nf.get('ref'))} 대비)입니다. "
-                     f"미국은 나스닥100 {cpct(reg.get('XYZ100', {}).get('chg'))}, S&amp;P500 {cpct(reg.get('SP500', {}).get('chg'))}로 마감했습니다.")
+        lead += (f"이후 코스피200 야간선물은 {num(nf.get('px'))}({cpct(nf.get('chg'))}, 주간 종가 {num(nf.get('ref'))} 대비)입니다. "
+                 f"미국은 나스닥100 {cpct(reg.get('XYZ100', {}).get('chg'))}, S&amp;P500 {cpct(reg.get('SP500', {}).get('chg'))}로 마감했습니다.")
     o.append(f"{P}{lead}</p>{SP}")
 
     # 1. 국내

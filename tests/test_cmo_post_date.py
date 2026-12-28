@@ -18,11 +18,21 @@ def test_null_quote_timestamp_uses_matching_s7():
     d = fixture()
     now = dt.datetime(2026, 12, 23, 22, 42, tzinfo=c.KST)
     assert c.kospi_trade_date(d) == now.date()
-    title, body, _ = c.render(d, now)
-    assert "12월 23일 마감 시황" in title
-    assert "5,223.44" in title
-    assert "12/23(수) 정규장 마감" in body
-    assert "1/9(토)" in body
+    title, body, tags = c.render(d, now)
+    # 12/28 운영자: 숫자를 늘어놓는 마감 시황은 만들지 않는다 — CTA 만
+    assert "5,223.44" not in title + body and "외국인" not in title + body and not tags
+    assert "코스피 5" not in title and "1/9(토)" in body
+
+
+def test_no_closing_slot():
+    import cmo_board
+    assert [x[0] for x in cmo_board.SLOTS] == ["1200"]
+
+
+def test_premarket_draft_still_made():
+    d = fixture()
+    title, body, _ = c.render(d, dt.datetime(2026, 12, 24, 7, 0, tzinfo=c.KST))
+    assert "장전 시황" in title and "야간선물" in body
 
 
 def test_missing_or_conflicting_date_is_not_invented():
