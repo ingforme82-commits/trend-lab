@@ -85,3 +85,27 @@ def _build_with(site, studies, today):
         return site if name == "site.json" else studies
     with mock.patch.object(s, "_load", _load):
         return s.build(today)
+
+
+def test_today_session_drops_after_end():
+    """12/28: 오후 4시에 끝난 독서 토론이 밤까지 남아 있던 문제."""
+    b = {"series": "book", "no": 3, "date": "2026-12-28", "time": "14:00", "end": "16:00"}
+    assert s.upcoming([b], "2026-12-28", "15:59") == [b]
+    assert s.upcoming([b], "2026-12-28", "16:00") == []
+    r = {"series": "regular", "no": 9, "date": "2027-01-09", "time": "10:00"}
+    assert s.upcoming([r], "2027-01-09", "11:59") == [r] and s.upcoming([r], "2027-01-09", "12:00") == []
+    assert s.upcoming([{**b, "time": "", "end": ""}], "2026-12-28", "23:00")     # 시각 미정이면 그날은 남긴다
+
+
+def test_roll_registers_next_sessions():
+    import study_roll as r
+    cur = {"parts": [{"items": [{"no": 9, "date": "2027-01-09", "topic": "눌림목 이해"}, {"no": 10, "date": "2027-02-13", "topic": "거래량과 거래대금"}]}]}
+    books = {"books": [{"title": "가", "author": "A", "study": "2026-12-28"}, {"title": "나", "author": "B", "study": ""}]}
+    st = [{"series": "regular", "date": "2027-01-09", "time": "10:00"}, {"series": "book", "date": "2026-12-28", "time": "14:00", "end": "16:00"}]
+    assert r.missing(st, cur, books, "", "2026-12-28", "15:00") == []
+    (b,) = r.missing(st, cur, books, "", "2026-12-28", "16:00")
+    assert (b["date"], b["no"], b["title"], b["time"]) == ("2027-01-25", 2, "나", "") and "1/25(월) 예정" in b["date_note"]
+    g = r.missing(st, cur, books, "", "2027-01-09", "12:00")[0]
+    assert (g["date"], g["no"], g["title"]) == ("2027-02-13", 10, "거래량과 거래대금")
+    books["books"][1]["study"] = "x"
+    assert r.missing(st, cur, books, "", "2026-12-29") == []

@@ -59,12 +59,25 @@ def _rule_time(rule: str) -> str:
     return f"{h:02d}:{int(m.group(3) or 0):02d}"
 
 
-def upcoming(studies: list, today: str) -> list:
-    """시리즈마다 오늘 이후 가장 가까운 회차 하나(숨김·취소 제외), 날짜순."""
+def ended(s: dict, today: str, hm: str = "") -> bool:
+    """끝난 회차인가 — 지난 날짜, 또는 오늘이고 종료 시각(없으면 시작+2시간)이 지난 것.
+    12/28 사고: 날짜만 봐서 오후 4시에 끝난 독서 토론이 자정까지 '다가오는' 칸에 남았다. app.js·study.html 의 studyOver 와 같은 규칙."""
+    d = s.get("date", "")
+    if d != today or not hm:
+        return d < today
+    end = s.get("end") or ""
+    if not end and s.get("time"):
+        h, m = map(int, s["time"].split(":"))
+        end = f"{min(h + 2, 24):02d}:{m:02d}"
+    return bool(end) and hm >= end
+
+
+def upcoming(studies: list, today: str, hm: str = "") -> list:
+    """시리즈마다 아직 끝나지 않은 가장 가까운 회차 하나(숨김·취소 제외), 날짜순."""
     nxt: dict[str, dict] = {}
     for s in studies:
         d = s.get("date", "")
-        if not d or d < today or s.get("hidden") or s.get("cancelled"):
+        if not d or ended(s, today, hm) or s.get("hidden") or s.get("cancelled"):
             continue
         k = s.get("series", "")
         if k not in nxt or d < nxt[k]["date"]:
@@ -90,12 +103,15 @@ def curriculum_line(s: dict, cur: dict | None = None) -> str:
     return ""
 
 
-def build(today: str | None = None, md: bool = False) -> str:
-    today = today or dt.datetime.now(KST).date().isoformat()
+def build(today: str | None = None, md: bool = False, hm: str | None = None) -> str:
+    now = dt.datetime.now(KST)
+    today = today or now.date().isoformat()
+    if hm is None:      # 오늘 문구면 지금 시각까지 보고, 끝난 회차는 바로 뺀다
+        hm = now.strftime("%H:%M") if today == now.date().isoformat() else ""
     site, studies = _load("site.json"), _load("studies.json")
     series = site.get("series", {})
     out = ["조영근 추세추종 리서치 랩 | Trend Research Lab", "📅 다가오는 그룹 스터디"]
-    ups = upcoming(studies, today)
+    ups = upcoming(studies, today, hm)
     for s in ups:
         sr = series.get(s.get("series"), {})
         d = dt.date.fromisoformat(s["date"])

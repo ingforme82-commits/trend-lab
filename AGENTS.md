@@ -10,6 +10,8 @@
 - Claude·Codex는 원고마다 `data/study-cta.txt` 및 `data/studies.json`의 최신 일정을 확인한다. `data/site.json`은 장소·주차·무료 안내·링크, `data/curriculum.json`은 커리큘럼 원본이다. 복사해 둔 과거 CTA·기억·이전 원고를 재사용하지 않는다.
 - Oracle의 `tools/cmo_post.py`는 `study_cta.build()`를 원고 생성 시 호출한다. `ops-stats/cta.html`이나 로컬 cta.html은 더 이상 일정 원본으로 사용하지 않는다. 원본을 읽지 못하면 날짜 없이 상시 안내만 쓰고 오류를 기록한다. 투자 글은 외부 게시 초안만 생성한다.
 
+- 12/28: 회차는 **종료 시각**이 지나면 빠지고(`study_cta.ended`), 다음 회차가 없으면 `tools/study_roll.py` 가 커리큘럼·선정 도서에서 자동 등록한다(Actions `study-cta` 매시간). 독서 토론은 날짜를 '예정'으로만 넣으므로 확정되면 `study.py edit <id> --date … --time … --push`. 일정을 다른 파일에 손으로 복사해 두지 않는다.
+
 ## 공통 인계 (2026-11-12)
 - Claude가 중단되면 Codex도 같은 규칙으로 이어받는다. 시작할 때 [운영 인계](docs/OPERATIONS_HANDOFF.md)를 읽고 최신 실행 기록을 확인한다.
 - WTI 관전 기준은 운영자 지시로 **100달러 → 85달러 → 80달러(12/11)**로 바뀌었다. 실제 시세나 과거 기록을 80달러로 덮어쓰지 않는다.

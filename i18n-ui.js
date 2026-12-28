@@ -8838,16 +8838,15 @@ window.TRL_UI = {
 "ar": "إن وقف الخسارة الجيد ليس وقف خسارة بنتائج جيدة، ولكنه وقف الخسارة الذي يتم تنفيذه وفقًا للقواعد المعمول بها."
 },
 "전설로 떠나는 월가의 영웅": {
-"_mt": 1,
-"en": "A Wall Street hero who becomes a legend",
-"ja": "伝説に出るウォール街のヒーロー",
-"zh-hans": "成为传奇的华尔街英雄",
-"zh-hant": "成為傳奇的華爾街英雄",
-"fr": "Un héros de Wall Street devenu légende",
-"de": "Ein Wall-Street-Held, der zur Legende wird",
-"vi": "Người hùng Phố Wall trở thành huyền thoại",
-"id": "Pahlawan Wall Street yang menjadi legenda",
-"ar": "بطل وول ستريت الذي يصبح أسطورة"
+"en": "One Up on Wall Street",
+"ja": "ピーター・リンチの株で勝つ",
+"zh-hans": "彼得·林奇的成功投资",
+"zh-hant": "彼得林區選股戰略",
+"fr": "Et si vous en saviez assez pour gagner en Bourse !",
+"de": "Der Börse einen Schritt voraus",
+"vi": "Trên đỉnh Phố Wall",
+"id": "One Up on Wall Street",
+"ar": "One Up on Wall Street"
 },
 "점수 기준 보기": {
 "_mt": 1,
@@ -12425,16 +12424,15 @@ window.TRL_UI = {
 "ar": "🏷️ موضوعات تقودها كوريا:"
 },
 "🗓️ {0}년 {1}월 {2}일({w})": {
-"_mt": 1,
-"en": "🗓️ Day {1} Month {2} Year {0} ({w})",
-"ja": "🗓️ {0}年 {1}月 {2}日({w})",
-"zh-hans": "🗓️日 {1} 月 {2} 年 {0} ({w})",
-"zh-hant": "🗓️日 {1} 月 {2} 年 {0} ({w})",
-"fr": "🗓️ Jour {1} Mois {2} Année {0} ({w})",
-"de": "🗓️ Tag {1} Monat {2} Jahr {0} ({w})",
-"vi": "🗓️ Ngày {1} Tháng {2} Năm {0} ({w})",
-"id": "🗓️ Hari {1} Bulan {2} Tahun {0} ({w})",
-"ar": "🗓️ اليوم {1} الشهر {2} السنة {0} ({w})"
+"en": "🗓️ {w}, {1}/{2}/{0}",
+"ja": "🗓️ {0}年{1}月{2}日（{w}）",
+"zh-hans": "🗓️ {0}年{1}月{2}日（{w}）",
+"zh-hant": "🗓️ {0}年{1}月{2}日（{w}）",
+"fr": "🗓️ {w} {2}/{1}/{0}",
+"de": "🗓️ {w}, {2}.{1}.{0}",
+"vi": "🗓️ {w}, {2}/{1}/{0}",
+"id": "🗓️ {w}, {2}/{1}/{0}",
+"ar": "🗓️ {w}، {2}/{1}/{0}"
 },
 "속보 트럼프는 엔비디아 CEO가 의회에서 연설한 다음날 젠슨 황을 변호했습니다": {
 "_mt": 1,
@@ -29919,6 +29917,39 @@ window.TRL_UI = {
 "vi": "※ {0}/{1}({w}) hoặc {2}/{3}({w}) · Bỏ phiếu trong phòng trò chuyện nhóm ({4}/{5} cho đến thứ Bảy) · Thời gian được xác định",
 "id": "※ {0}/{1}({w}) atau {2}/{3}({w}) · Voting ruang obrolan grup ({4}/{5} hingga Sabtu) · Waktu akan ditentukan",
 "ar": "※ {0}/{1}({w}) أو {2}/{3}({w}) · التصويت في غرفة الدردشة الجماعية ({4}/{5} حتى السبت) · سيتم تحديد الوقت لاحقًا"
+},
+"『전설로 떠나는 월가의 영웅』 — 피터 린치·존 로스차일드": {
+"en": "“One Up on Wall Street” — Peter Lynch & John Rothchild",
+"ja": "『ピーター・リンチの株で勝つ』 — ピーター・リンチ、ジョン・ロスチャイルド",
+"zh-hans": "《彼得·林奇的成功投资》 — 彼得·林奇、约翰·罗瑟查尔德",
+"zh-hant": "《彼得林區選股戰略》 — 彼得·林區、約翰·羅斯查得",
+"fr": "“Et si vous en saviez assez pour gagner en Bourse !” — Peter Lynch & John Rothchild",
+"de": "“Der Börse einen Schritt voraus” — Peter Lynch & John Rothchild",
+"vi": "“Trên đỉnh Phố Wall” — Peter Lynch & John Rothchild",
+"id": "“One Up on Wall Street” — Peter Lynch & John Rothchild",
+"ar": "“One Up on Wall Street” — بيتر لينش وجون روتشيلد"
+},
+"📖 『전설로 떠나는 월가의 영웅』 — 피터 린치·존 로스차일드": {
+"en": "📖 “One Up on Wall Street” — Peter Lynch & John Rothchild",
+"ja": "📖 『ピーター・リンチの株で勝つ』 — ピーター・リンチ、ジョン・ロスチャイルド",
+"zh-hans": "📖 《彼得·林奇的成功投资》 — 彼得·林奇、约翰·罗瑟查尔德",
+"zh-hant": "📖 《彼得林區選股戰略》 — 彼得·林區、約翰·羅斯查得",
+"fr": "📖 “Et si vous en saviez assez pour gagner en Bourse !” — Peter Lynch & John Rothchild",
+"de": "📖 “Der Börse einen Schritt voraus” — Peter Lynch & John Rothchild",
+"vi": "📖 “Trên đỉnh Phố Wall” — Peter Lynch & John Rothchild",
+"id": "📖 “One Up on Wall Street” — Peter Lynch & John Rothchild",
+"ar": "📖 “One Up on Wall Street” — بيتر لينش وجون روتشيلد"
+},
+"※ {0}/{1}({w}) 예정 · 날짜와 시간은 단톡방에서 확정 안내": {
+"en": "※ {0}/{1}({w}) planned · date and time to be confirmed in the open chat",
+"ja": "※ {0}/{1}({w})予定 · 日時はオープンチャットで確定後にご案内",
+"zh-hans": "※ 预定{0}/{1}({w}) · 日期和时间确定后在群聊中通知",
+"zh-hant": "※ 預定{0}/{1}({w}) · 日期和時間確定後在群聊中通知",
+"fr": "※ Prévu le {0}/{1}({w}) · date et heure confirmées dans le chat",
+"de": "※ Geplant {0}/{1}({w}) · Datum und Uhrzeit werden im Chat bestätigt",
+"vi": "※ Dự kiến {0}/{1}({w}) · ngày giờ sẽ được xác nhận trong nhóm chat",
+"id": "※ Rencana {0}/{1}({w}) · tanggal dan jam dikonfirmasi di grup chat",
+"ar": "※ مقرر {0}/{1}({w}) · يُؤكَّد التاريخ والوقت في غرفة الدردشة"
 },
 "WTI ${0} ({1}%, 기준 {2}시간 전 ${3})": {
 "_mt": 1,

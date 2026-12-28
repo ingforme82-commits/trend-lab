@@ -93,7 +93,10 @@ let shots = [], cur = 0;
   if (!s) { $("#sv").innerHTML = `<p class="empty">스터디 기록을 찾지 못했습니다. <a href="index.html#archive">아카이브로 돌아가기</a></p>`; return; }
   const se = (site.series || {})[s.series] || {};
   const kakao = site.kakao || "https://invite.kakao.com/tc/p7OX5rMjd0";
-  const isUp = s.date > today || (s.date === today && !(s.photos || []).length);
+  // 끝나는 시각(없으면 시작+2시간)까지 예정 — app.js studyOver 와 같은 규칙
+  const hm = `${String(k.getHours()).padStart(2, "0")}:${String(k.getMinutes()).padStart(2, "0")}`, tp = (s.time || "").split(":");
+  const end = s.end || (s.time ? `${String(Math.min(+tp[0] + 2, 24)).padStart(2, "0")}:${tp[1]}` : "");
+  const isUp = s.date > today || (s.date === today && !(end && hm >= end));
   document.title = `${s.title} | ${se.short || "스터디"} | Trend Research Lab`;
 
   const photos = s.photos || [];
@@ -186,7 +189,7 @@ let tx = null;
 $("#lb").addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
 $("#lb").addEventListener("touchend", (e) => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) openLb(cur + (dx < 0 ? 1 : -1)); tx = null; });
 </script>
-<script src="i18n-ui.js?v=202612281913-auto" defer></script>
+<script src="i18n-ui.js?v=20261228-study4" defer></script>
 <script src="localize.js?v=20261205-relay" defer></script>
 <script src="gtranslate.js?v=20261121-lang9" defer></script>
 </body>

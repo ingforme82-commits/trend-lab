@@ -583,14 +583,21 @@ ${habitTxt}` +
 const fmtD = (d, withYear) => { const x = new Date(d + "T00:00:00"); return `${withYear ? x.getFullYear() + "년 " : ""}${x.getMonth() + 1}월 ${x.getDate()}일(${DOW[x.getDay()]})`; };
 const ampm = (t) => { if (!t) return ""; const [h, m] = t.split(":").map(Number); return `${h < 12 ? "오전" : "오후"} ${h % 12 || 12}시${m ? " " + m + "분" : ""}`; };
 const dday = (d) => { const n = Math.round((new Date(d + "T00:00:00") - new Date(ymd(KST()) + "T00:00:00")) / 864e5); return n === 0 ? "오늘" : n > 0 ? `D-${n}` : ""; };
+// 끝난 회차인가: 지난 날짜, 또는 오늘이고 종료 시각(없으면 시작+2시간)이 지난 것. tools/study_cta.py ended() 와 같은 규칙
+const studyOver = (s, today, hm) => {
+  if (s.date !== today) return s.date < today;
+  const p = (s.time || "").split(":"), end = s.end || (s.time ? `${String(Math.min(+p[0] + 2, 24)).padStart(2, "0")}:${p[1]}` : "");
+  return !!end && hm >= end;
+};
 let archCat = "all";
 
 async function loadStudies() {
   try {
     const [site, list, cur, books] = await Promise.all(["site", "studies", "curriculum", "books"].map((f) => fetch(`data/${f}.json?t=${Date.now()}`).then((r) => r.json())));
     const today = ymd(KST());
-    // 오늘 열리는 모임은 사진이 올라오기 전까지 '다가오는 모임'으로 둔다
-    const upcoming = list.filter((s) => s.date > today || (s.date === today && !(s.photos || []).length)).sort((a, b) => a.date.localeCompare(b.date));
+    const kn = KST(), hm = `${String(kn.getHours()).padStart(2, "0")}:${String(kn.getMinutes()).padStart(2, "0")}`;
+    // 오늘 회차는 끝나는 시각까지 '다가오는' 칸에 둔다(사진 유무로 판단하지 않음 — 책 표지 사진 때문에 시작 전부터 '완료'로 보였다)
+    const upcoming = list.filter((s) => !studyOver(s, today, hm)).sort((a, b) => a.date.localeCompare(b.date));
     const nextOf = (k) => upcoming.find((s) => s.series === k);
     const ups = ["regular", "book"].map(nextOf).filter(Boolean).sort((a, b) => a.date.localeCompare(b.date));
     const label = (s) => { const se = site.series[s.series] || {}; return `${se.emoji || ""} ${se.short || ""}${s.no ? ` ${s.no}회` : ""}`; };
@@ -669,7 +676,7 @@ async function loadStudies() {
     const byDate = Object.fromEntries(list.filter((s) => s.series === "regular").map((s) => [s.date, s]));
     const nextReg = nextOf("regular");
     $("#curList").innerHTML = cur.parts.map((p) => `<div class="cur-part"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><ol>${p.items.map((it) => {
-      const full = it.date.length === 10, done = full && it.date < today, st = byDate[it.date], isNext = !!(nextReg && nextReg.date === it.date);
+      const full = it.date.length === 10, st = byDate[it.date], done = full && (it.date < today || !!(st && !upcoming.includes(st))), isNext = !!(nextReg && nextReg.date === it.date);
       const tag = isNext ? `<em class="cur-next">다음 회차</em>` : done ? `<em class="cur-done">완료</em>` : "";
       const d = full ? fmtD(it.date) : it.date.replace("-", "년 ") + "월~";
       const inner = `<span class="cur-no">${it.no ? it.no + "회" : "2년차"}</span><span class="cur-d">${d}</span><span class="cur-t">${esc(it.topic)}</span>${tag}`;
