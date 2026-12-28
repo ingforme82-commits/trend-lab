@@ -20,23 +20,7 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
-},
-"미국 현지 {0}월 {1}일 {2}(한국 {3}월 {4}일 {5}). {6}월 회의는 만장일치 {7}%p 인상({8}~{9}%)이었고 내년 두 차례 추가 인상을 시사했습니다. {10}월 근원 PCE가 {11}%로 {12}년 {13}월 이후 최고를 기록한 뒤 나오는 자료라 물가·고용 판단의 강도를 확인합니다. 국내는 휴장이라 {14}월 {15}일 개장에 반영됩니다.": {
-"ja": "米国現地{0}月{1}日{2}(韓国{3}月{4}日{5})。 {6}月の会議は全会一致{7}％pの印象（{8}〜{9}％）で、来年の2回の追加印象を示唆しました。 {10}月 源 PCEが{11}%で{12}年{13}月以降最高を記録した後出る資料で物価・雇用判断の強度を確認します。国内は休場だから{14}月{15}日開場に反映されます。"
-},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
-},
-"코스피 종가 {0} (-{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (-{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} -{13}% · 속보 미 달러화 강세…대중 반도체 규제\u001a쿠바 공습에 위험회피 · 연합뉴스": {
-"ar": "سعر إغلاق KOSPI {0} (-{1}%) · العناصر محل الاهتمام مبلغ تداول NXT {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} الاستعلام الزمني الكوري) · السوق الحرة KORU ${6} (-{7}% · {8} الاستعلام الزمني الكوري) · {9} مرجع مؤشر الوقت S&P{10} -{11}% · Nasdaq{12} -{13}% · الأخبار العاجلة الدولار الأمريكي قوي... لوائح أشباه الموصلات العامة تتجنب المخاطر الناجمة عن الغارة الجوية الكوبية · أخبار يونهاب",
-"de": "KOSPI-Schlusskurs {0} (-{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (-{7}% · {8} koreanische Zeitabfrage) · {9} Zeitindexreferenz S&P{10} -{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten US-Dollar Stark... Öffentliche Halbleitervorschriften vermeiden Risiko durch kubanischen Luftangriff · Yonhap News",
-"en": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time query) · KORU free market ${6} (-{7}% · {8} Korean time query) · {9} Time index reference S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking news US dollar Strong... Public semiconductor regulations avoid risk due to Cuban airstrike · Yonhap News",
-"fr": "Cours de clôture du KOSPI {0} (-{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} Requête temporelle coréenne) · Marché libre KORU ${6} (-{7}% · {8} Requête temporelle coréenne) · {9} Référence de l'indice temporel S&P{10} -{11}% · Nasdaq{12} -{13}% · Dernières nouvelles Dollar américain Forte... Réglementation publique sur les semi-conducteurs éviter les risques liés à la frappe aérienne cubaine · Actualités Yonhap",
-"id": "Harga penutupan KOSPI {0} (-{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} kueri waktu Korea) · Pasar bebas KORU ${6} (-{7}% · {8} kueri waktu Korea) · {9} Referensi indeks waktu S&P{10} -{11}% · Nasdaq{12} -{13}% · Berita terkini Dolar AS Kuat... Publik peraturan semikonduktor menghindari risiko akibat serangan udara Kuba · Yonhap News",
-"vi": "Giá đóng cửa KOSPI {0} (-{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Truy vấn giờ Hàn Quốc) · Thị trường tự do KORU ${6} (-{7}% · {8} Truy vấn giờ Hàn Quốc) · {9} Tham chiếu chỉ số thời gian S&P{10} -{11}% · Nasdaq{12} -{13}% · Tin nóng Đô la Mỹ Mạnh... Quy định bán dẫn công khai tránh rủi ro do cuộc không kích của Cuba · Yonhap News",
-"zh-hans": "KOSPI 收盘价 {0} (-{1}%) · 感兴趣的项目 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (-{7}% · {8} 韩国时间查询) · {9} 时间指数参考 S&P{10} -{11}% · 纳斯达克{12} -{13}% · 突发新闻美元强...公共半导体法规避免古巴空袭带来的风险 · 韩联社",
-"zh-hant": "KOSPI 收盤價 {0} (-{1}%) · 感興趣的專案 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (-{7}% · {8} 韓國時間查詢) · {9} 時間指數參考 S&P{10} -{11}% · 納斯達克{12} -{13}% · 突發新聞美元強...公共半導體法規避免古巴空襲帶來的風險 · 韓聯社"
 }
 }
