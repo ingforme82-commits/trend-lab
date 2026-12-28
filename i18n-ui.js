@@ -40930,6 +40930,42 @@ window.TRL_UI = {
 "vi": "im lặng",
 "id": "diam",
 "ar": "الصمت"
+},
+"속보 연준이 두 차례 인상을 한 후 깜짝 인하를 하게 됩니까? 골드만삭스의 새로운 {0}년 플레이북은 다음과 같습니다": {
+"_mt": 1,
+"en": "BREAKING NEWS Will the Fed make a surprise cut after two hikes? Here's Goldman Sachs' new Year {0} playbook:",
+"ja": "速報連盟が二度の印象をした後、びっくり引き下げるようになりますか？ゴールドマンサックスの新しい{0}年プレイブックは次のとおりです。",
+"zh-hans": "突发新闻 两次加息后美联储会意外降息吗？这是高盛的新年 {0} 策略：",
+"zh-hant": "突發新聞 兩次加息後美聯儲會意外降息嗎？這是高盛的新年 {0} 策略：",
+"fr": "DERNIÈRES NOUVELLES La Fed procédera-t-elle à une réduction surprise après deux hausses ? Voici le manuel de jeu du Nouvel An {0} de Goldman Sachs :",
+"de": "AKTUELLE NACHRICHTEN Wird die Fed nach zwei Zinserhöhungen eine überraschende Zinssenkung vornehmen? Hier ist das Playbook für das neue Jahr {0} von Goldman Sachs:",
+"vi": "TIN MỚI NHẤT Liệu Fed có thực hiện cắt giảm bất ngờ sau hai lần tăng lãi suất? Đây là cẩm nang năm mới {0} của Goldman Sachs:",
+"id": "BREAKING NEWS Apakah The Fed akan melakukan pemotongan suku bunga secara mengejutkan setelah dua kali kenaikan suku bunga? Inilah buku pedoman Tahun Baru {0} Goldman Sachs:",
+"ar": "أخبار عاجلة: هل سيقوم بنك الاحتياطي الفيدرالي بتخفيض مفاجئ بعد رفع أسعار الفائدة مرتين؟ إليك كتاب قواعد اللعبة للعام الجديد لـ Goldman Sachs {0}:"
+},
+"상승 {0}/{1} · ASML 홀딩 ADR, 테라다인, 램 리서치": {
+"_mt": 1,
+"en": "Rise {0}/{1} · ASML Holding ADR, Teradyne, RAM Research",
+"ja": "上昇{0}/{1}・ASMLホールディングADR、テラダイン、ラムリサーチ",
+"zh-hans": "上涨 {0}/{1} · ASML Holding ADR、Teradyne、RAM Research",
+"zh-hant": "上漲 {0}/{1} · ASML Holding ADR、Teradyne、RAM Research",
+"fr": "Montée {0}/{1} · ASML Holding ADR, Teradyne, RAM Research",
+"de": "Aufstieg {0}/{1} · ASML Holding ADR, Teradyne, RAM Research",
+"vi": "Rise {0}/{1} · ASML Holding ADR, Teradyne, RAM Research",
+"id": "Bangkit {0}/{1} · ASML Memegang ADR, Teradyne, Riset RAM",
+"ar": "الارتفاع {0}/{1} · ASML Holding ADR، Teradyne، RAM Research"
+},
+"상승 {0}/{1} · 텍사스 로드하우스, 스타벅스, 도미노피자": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Texas Roadhouse, Starbucks, Domino's Pizza",
+"ja": "上昇{0}/{1}・テキサスロードハウス、スターバックス、ドミノピザ",
+"zh-hans": "Rise {0}/{1} · 德克萨斯州路屋、星巴克、达美乐披萨",
+"zh-hant": "Rise {0}/{1} · 德克薩斯州路屋、星巴克、達美樂披薩",
+"fr": "Augmenter {0}/{1} · Texas Roadhouse, Starbucks, Domino's Pizza",
+"de": "Rise {0}/{1} · Texas Roadhouse, Starbucks, Domino's Pizza",
+"vi": "Rise {0}/{1} · Texas Roadhouse, Starbucks, Domino's Pizza",
+"id": "Bangkit {0}/{1} · Texas Roadhouse, Starbucks, Domino's Pizza",
+"ar": "الارتفاع {0}/{1} · تكساس رودهاوس، ستاربكس، دومينوز بيتزا"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
