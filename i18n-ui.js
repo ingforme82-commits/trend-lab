@@ -41230,6 +41230,42 @@ window.TRL_UI = {
 "vi": "xây nhà",
 "id": "pembangunan rumah",
 "ar": "بناء المنزل"
+},
+"업계 소식통에 따르면 AI 및 고성능 컴퓨팅(HPC) 수요가 워낙 강력해 A{0} 공정을 포함한 TSMC의 {1}나노 계열 공정은 심각한 공급 부족에 직면해 있다. 최대 고객인 엔비디아조차 필요한 생산 물량을 충분히 확보…": {
+"_mt": 1,
+"en": "According to industry sources, demand for AI and high-performance computing (HPC) is so strong that TSMC's {1} nano series processes, including the A {0} process, are facing serious supply shortages. Even NVIDIA, our largest customer, has secured sufficient production volume...",
+"ja": "業界の情報源によると、AIと高性能コンピューティング（HPC）の需要が非常に強力であり、A {0}プロセスを含むTSMCの{1}ナノシリーズプロセスは深刻な供給不足に直面している。最大の顧客であるNVIDIAでさえ、必要な生産量を十分に確保…",
+"zh-hans": "据业内人士透露，人工智能和高性能计算（HPC）的需求如此强劲，以至于台积电的{1}纳米系列工艺，包括A{0}工艺，都面临着严重的供应短缺。就连我们最大的客户NVIDIA，也已经保证了足够的产量……",
+"zh-hant": "據業內人士透露，人工智慧和高效能運算（HPC）的需求如此強勁，以至於臺積電的{1}奈米系列工藝，包括A{0}工藝，都面臨著嚴重的供應短缺。就連我們最大的客戶NVIDIA，也已經保證了足夠的產量……",
+"fr": "Selon des sources industrielles, la demande en IA et en calcul haute performance (HPC) est si forte que les processus de la série nano de TSMC {1}, y compris le processus A {0}, sont confrontés à de graves pénuries d'approvisionnement. Même NVIDIA, notre plus gros client, a obtenu un volume de production suffisant...",
+"de": "Branchenquellen zufolge ist die Nachfrage nach KI und Hochleistungsrechnen (HPC) so groß, dass die Nanoserienprozesse von TSMC {1}, einschließlich des A{0}-Prozesses, mit ernsthaften Lieferengpässen konfrontiert sind. Sogar NVIDIA, unser größter Kunde, hat sich ausreichend Produktionsvolumen gesichert...",
+"vi": "Theo các nguồn tin trong ngành, nhu cầu về AI và điện toán hiệu năng cao (HPC) mạnh đến mức các quy trình chuỗi nano {1} của TSMC, bao gồm cả quy trình A {0}, đang phải đối mặt với tình trạng thiếu nguồn cung nghiêm trọng. Ngay cả NVIDIA, khách hàng lớn nhất của chúng tôi, cũng đã đảm bảo đủ khối lượng sản xuất...",
+"id": "Menurut sumber industri, permintaan akan AI dan komputasi kinerja tinggi (HPC) begitu kuat sehingga proses seri nano TSMC {1}, termasuk proses A {0}, menghadapi kekurangan pasokan yang serius. Bahkan NVIDIA, pelanggan terbesar kami, telah mendapatkan volume produksi yang cukup...",
+"ar": "وفقًا لمصادر الصناعة، فإن الطلب على الذكاء الاصطناعي والحوسبة عالية الأداء (HPC) قوي جدًا لدرجة أن عمليات سلسلة النانو {1} الخاصة بشركة TSMC، بما في ذلك عملية A {0}، تواجه نقصًا خطيرًا في العرض. حتى NVIDIA، أكبر عملائنا، حصلت على حجم إنتاج كافٍ..."
+},
+"트럼프 대통령이 {0}일 AI 칩 대중 수출통제 법안을 서명 없이 법으로 발효되게 두겠다고 밝힘. 사흘 전 서명하겠다던 입장을 번복한 것. 트루스소셜 글에서 이 법이 불필요하고 대중 관계를 해치며 중국의 미국 기술 의…": {
+"_mt": 1,
+"en": "President Trump announced on the {0}th that he would allow the AI ​​chip export control bill to become law without his signature. He reversed his stance that he would sign three days ago. In an article on TruthSocial, this law is unnecessary, harms relations with China, and undermines China's use of American technology...",
+"ja": "トランプ大統領が{0}日AIチップ大衆輸出統制法案を署名せずに法で発効するようにすると明らかにした。 3日前に署名したという立場を復活させたもの。トゥルースソーシャル文でこの法律が不要で大衆関係を損なって中国の米国技術の…",
+"zh-hans": "特朗普总统{0}日宣布，他将允许AI芯片出口管制法案无需他签署就成为法律。他三天前改变了要签字的立场。在 TruthSocial 的一篇文章中，这项法律是不必要的，损害了与中国的关系，并破坏了中国对美国技术的使用......",
+"zh-hant": "特朗普總統{0}日宣佈，他將允許AI晶片出口管制法案無需他簽署就成為法律。他三天前改變了要簽字的立場。在 TruthSocial 的一篇文章中，這項法律是不必要的，損害了與中國的關係，並破壞了中國對美國技術的使用......",
+"fr": "Le président Trump a annoncé le {0} qu'il permettrait que le projet de loi sur le contrôle des exportations de puces d'IA devienne loi sans sa signature. Il est revenu sur sa position selon laquelle il signerait il y a trois jours. Dans un article sur TruthSocial, cette loi est inutile, nuit aux relations avec la Chine et porte atteinte à l'utilisation par la Chine de la technologie américaine...",
+"de": "Präsident Trump kündigte am {0} an, dass er zulassen würde, dass das Gesetz zur Kontrolle des Exports von KI-Chips ohne seine Unterschrift zum Gesetz wird. Er änderte seine Haltung, dass er vor drei Tagen unterschreiben würde. In einem Artikel auf TruthSocial heißt es, dieses Gesetz sei unnötig, schade den Beziehungen zu China und untergrabe Chinas Einsatz amerikanischer Technologie ...",
+"vi": "Tổng thống Trump hôm {0} tuyên bố sẽ cho phép dự luật kiểm soát xuất khẩu chip AI trở thành luật mà không cần chữ ký của ông. Anh ấy đã đảo ngược lập trường mà anh ấy sẽ ký ba ngày trước. Trong một bài viết trên TruthSocial, luật này là không cần thiết, gây tổn hại đến quan hệ với Trung Quốc và làm suy yếu việc Trung Quốc sử dụng công nghệ Mỹ...",
+"id": "Presiden Trump mengumumkan pada tanggal {0} bahwa ia akan mengizinkan rancangan undang-undang pengendalian ekspor chip AI menjadi undang-undang tanpa tanda tangannya. Dia membalikkan pendiriannya yang akan dia tandatangani tiga hari lalu. Dalam sebuah artikel di TruthSocial, undang-undang ini tidak diperlukan, merugikan hubungan dengan Tiongkok, dan melemahkan penggunaan teknologi Amerika oleh Tiongkok...",
+"ar": "أعلن الرئيس ترامب في {0} أنه سيسمح بتحول مشروع قانون مراقبة تصدير شرائح الذكاء الاصطناعي إلى قانون دون توقيعه. وتراجع عن موقفه الذي كان سيوقعه قبل ثلاثة أيام. وفي مقال على موقع TruthSocial، هذا القانون غير ضروري، ويضر بالعلاقات مع الصين، ويقوض استخدام الصين للتكنولوجيا الأمريكية..."
+},
+"속보 [브라질증시] 美 쿠바 공격·대중 반도체 규제에도 강보합…마가진 루이자 {0}% 급등": {
+"_mt": 1,
+"en": "Breaking News [Brazil Stock Market] U.S. takes strong stance against Cuba attack and regulation of popular semiconductors… Magazin Louisa {0}% surge",
+"ja": "速報 [ブラジル証券市場] 米キューバ攻撃・大衆半導体規制にも強歩合…マーガジンルイザ{0}％急上昇",
+"zh-hans": "突发新闻 [巴西股市] 美国对古巴袭击和流行半导体监管采取强硬立场……路易莎杂志 {0}% 飙升",
+"zh-hant": "突發新聞 [巴西股市] 美國對古巴襲擊和流行半導體監管採取強硬立場……路易莎雜誌 {0}% 飆升",
+"fr": "Dernières nouvelles [Marché boursier du Brésil] Les États-Unis adoptent une position ferme contre l'attaque de Cuba et la réglementation des semi-conducteurs populaires… Magazin Louisa {0}% de hausse",
+"de": "Aktuelle Nachrichten [Brasilianischer Aktienmarkt] Die USA nehmen eine entschiedene Haltung gegen den Angriff Kubas und die Regulierung beliebter Halbleiter ein … Magazin Louisa {0}% Anstieg",
+"vi": "Tin nóng [Thị trường chứng khoán Brazil] Hoa Kỳ có lập trường mạnh mẽ chống lại cuộc tấn công của Cuba và quy định về chất bán dẫn phổ biến… Magazin Louisa {0}% tăng đột biến",
+"id": "Berita Terkini [Pasar Saham Brasil] AS mengambil sikap tegas terhadap serangan Kuba dan regulasi semikonduktor populer… Magazin Louisa {0}% melonjak",
+"ar": "الأخبار العاجلة [سوق الأسهم البرازيلية] الولايات المتحدة تتخذ موقفًا قويًا ضد الهجوم على كوبا وتنظيم أشباه الموصلات المشهورة... مجلة لويزا {0}% زيادة"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
