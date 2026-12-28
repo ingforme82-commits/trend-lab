@@ -20,26 +20,6 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"{0} KST · {1}분 지연": {
-"de": "{0} KST · {1} Minuten Verzögerung",
-"en": "{0} KST · {1} minute delay",
-"fr": "{0} KST · {1} minute de retard",
-"id": "{0} KST · penundaan {1} menit",
-"ja": "{0} KST・{1}分遅延",
-"vi": "{0} KST · {1} phút trễ",
-"zh-hans": "{0} KST · {1} 分钟延迟",
-"zh-hant": "{0} KST · {1} 分鐘延遲"
-},
-"{0} · theguru.co.kr · 여의도스토리 경유": {
-"ar": "{0} · theguru.co.kr · عبر قصة Yeouido",
-"de": "{0} · theguru.co.kr · Via Yeouido Story",
-"fr": "{0} · theguru.co.kr · Histoire de Via Yeouido",
-"id": "{0} · theguru.co.kr · Melalui Kisah Yeouido",
-"ja": "{0} · theguru.co.kr · 汝矣島ストーリー経由",
-"vi": "{0} · theguru.co.kr · Qua câu chuyện Yeouido",
-"zh-hans": "{0} · theguru.co.kr · 通过汝矣岛故事",
-"zh-hant": "{0} · theguru.co.kr · 透過汝矣島故事"
-},
 "미국 현지 {0}월 {1}일 {2}(한국 {3}월 {4}일 {5}). {6}월 회의는 만장일치 {7}%p 인상({8}~{9}%)이었고 내년 두 차례 추가 인상을 시사했습니다. {10}월 근원 PCE가 {11}%로 {12}년 {13}월 이후 최고를 기록한 뒤 나오는 자료라 물가·고용 판단의 강도를 확인합니다. 국내는 휴장이라 {14}월 {15}일 개장에 반영됩니다.": {
 "ja": "米国現地{0}月{1}日{2}(韓国{3}月{4}日{5})。 {6}月の会議は全会一致{7}％pの印象（{8}〜{9}％）で、来年の2回の追加印象を示唆しました。 {10}月 源 PCEが{11}%で{12}年{13}月以降最高を記録した後出る資料で物価・雇用判断の強度を確認します。国内は休場だから{14}月{15}日開場に反映されます。"
 },

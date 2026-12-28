@@ -39939,6 +39939,138 @@ window.TRL_UI = {
 "vi": "Tăng {0}/{1} · Thép Hyundai BNG, POSCO M-Tech, Thép Hyundai",
 "id": "Naik {0}/{1} · Hyundai BNG Steel, POSCO M-Tech, Hyundai Steel",
 "ar": "الارتفاع {0}/{1} · هيونداي بي إن جي ستيل، بوسكو إم-تيك، هيونداي ستيل"
+},
+"{0} · 이투데이 · 여의도스토리 경유": {
+"_mt": 1,
+"en": "{0} · EToday · Via Yeouido Story",
+"ja": "{0}・イトデー・汝矣島ストーリー経由",
+"zh-hans": "{0} · EToday · 通过汝矣岛故事",
+"zh-hant": "{0} · EToday · 透過汝矣島故事",
+"fr": "{0} · ETAujourd · Histoire de Via Yeouido",
+"de": "{0} · EToday · Via Yeouido Story",
+"vi": "{0} · EToday · Qua câu chuyện Yeouido",
+"id": "{0} · EToday · Melalui Cerita Yeouido",
+"ar": "{0} · EToday · عبر قصة Yeouido"
+},
+"두산에너빌리티 {0} KRW": {
+"_mt": 1,
+"en": "Doosan Energy {0} KRW",
+"ja": "Doosan Energy {0} JPY",
+"zh-hans": "斗山能源 {0} 韩元",
+"zh-hant": "斗山能源 {0} 韓元",
+"fr": "Doosan Energy {0} KRW",
+"de": "Doosan Energy {0} KRW",
+"vi": "Năng lượng Doosan {0} KRW",
+"id": "Energi Doosan {0} KRW",
+"ar": "دوسان للطاقة {0} وون كوري جنوبي"
+},
+"인포스탁": {
+"_mt": 1,
+"en": "Infostock",
+"ja": "インフォスタック",
+"zh-hans": "信息库存",
+"zh-hant": "資訊庫存",
+"fr": "Banque d'informations",
+"de": "Infostock",
+"vi": "Thông tin",
+"id": "Info stok",
+"ar": "إنفوستوك"
+},
+"속보 연준의 금리 인상 베팅, 확고한 달러의 무게로 금값 {0}% 하락": {
+"_mt": 1,
+"en": "Breaking News Federal Reserve bets to raise interest rates, gold price falls {0}% under weight of firm dollar",
+"ja": "速報連盟の金利引き上げベット、しっかりしたドルの重みで金値{0}%下落",
+"zh-hans": "突发新闻 美联储押注加息，美元坚挺打压金价下跌 {0}%",
+"zh-hant": "突發新聞 美聯儲押注加息，美元堅挺打壓金價下跌 {0}%",
+"fr": "Dernières nouvelles La Réserve fédérale parie sur une hausse des taux d’intérêt, le prix de l’or chute de {0}% sous le poids du dollar ferme",
+"de": "Aktuelle Nachrichten: Die Federal Reserve setzt auf eine Zinserhöhung, der Goldpreis fällt um {0} % unter der Gewichtung des festen Dollars",
+"vi": "Tin nóng Cục Dự trữ Liên bang đặt cược tăng lãi suất, giá vàng giảm {0}% dưới sức ép của đồng đô la vững",
+"id": "Berita Terkini Taruhan Federal Reserve untuk menaikkan suku bunga, harga emas turun {0}% karena beban dolar yang kuat",
+"ar": "الأخبار العاجلة يراهن الاحتياطي الفيدرالي على رفع أسعار الفائدة، وانخفاض سعر الذهب {0}% تحت وطأة ارتفاع الدولار"
+},
+"외국인 {0}억": {
+"_mt": 1,
+"en": "Foreigners {0} billion",
+"ja": "外国人{0}億",
+"zh-hans": "外国人 {0} 亿",
+"zh-hant": "外國人 {0} 億",
+"fr": "Étrangers {0} milliards",
+"de": "Ausländer {0} Milliarden",
+"vi": "Người nước ngoài {0} tỷ",
+"id": "Orang asing {0} miliar",
+"ar": "الأجانب {0} مليار"
+},
+"상승 {0}/{1} · 아이씨티케이, 우리넷, 코위버": {
+"_mt": 1,
+"en": "Rise {0}/{1} · ICTK, Woorinet, CoWeaver",
+"ja": "上昇{0}/{1} ・アイシティケイ、ウリネット、コーウィーバー",
+"zh-hans": "崛起 {0}/{1} · ICTK、Woorinet、CoWeaver",
+"zh-hant": "崛起 {0}/{1} · ICTK、Woorinet、CoWeaver",
+"fr": "Montée {0}/{1} · ICTK, Woorinet, CoWeaver",
+"de": "Aufstieg {0}/{1} · ICTK, Woorinet, CoWeaver",
+"vi": "Rise {0}/{1} · ICTK, Woorinet, CoWeaver",
+"id": "Bangkit {0}/{1} · ICTK, Woorinet, CoWeaver",
+"ar": "الارتفاع {0}/{1} · ICTK، Woorinet، CoWeaver"
+},
+"상승 {0}/{1} · 아톤, 안랩, 윈스테크넷": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Aton, AhnLab, Winstechnet",
+"ja": "上昇{0}/{1}・アトン、アンラップ、ウィンステクネット",
+"zh-hans": "崛起 {0}/{1} · Aton、AhnLab、Winstechnet",
+"zh-hant": "崛起 {0}/{1} · Aton、AhnLab、Winstechnet",
+"fr": "Montée {0}/{1} · Aton, AhnLab, Winstechnet",
+"de": "Rise {0}/{1} · Aton, AhnLab, Winstechnet",
+"vi": "Rise {0}/{1} · Aton, AhnLab, Winstechnet",
+"id": "Bangkit {0}/{1} · Aton, AhnLab, Winstechnet",
+"ar": "الارتفاع {0}/{1} · آتون، آهنلاب، وينستكنيت"
+},
+"상승 {0}/{1} · 에스피소프트, 쿠콘, 노타": {
+"_mt": 1,
+"en": "Rise {0}/{1} · SPSoft, Cucon, Nota",
+"ja": "上昇{0}/{1}・エスピソフト、クーコン、ノタ",
+"zh-hans": "崛起 {0}/{1} · SPSoft、Cucon、Nota",
+"zh-hant": "崛起 {0}/{1} · SPSoft、Cucon、Nota",
+"fr": "Montée {0}/{1} · SPSoft, Cucon, Nota",
+"de": "Aufstieg {0}/{1} · SPSoft, Cucon, Nota",
+"vi": "Rise {0}/{1} · SPSoft, Cucon, Nota",
+"id": "Bangkit {0}/{1} · SPSoft, Cucon, Nota",
+"ar": "الارتفاع {0}/{1} · SPSoft، Cucon، Nota"
+},
+"상승 {0}/{1} · 한전기술, 한국전력, 한전KPS": {
+"_mt": 1,
+"en": "Rise {0}/{1} · KEPCO Technology, Korea Electric Power Corporation, KEPCO KPS",
+"ja": "上昇{0}/{1}・韓電技術、韓国電力、韓電KPS",
+"zh-hans": "崛起{0}/{1} · KEPCO Technology、韩国电力公司、KEPCO KPS",
+"zh-hant": "崛起{0}/{1} · KEPCO Technology、韓國電力公司、KEPCO KPS",
+"fr": "Augmentation {0}/{1} · Technologie KEPCO, Korea Electric Power Corporation, KEPCO KPS",
+"de": "Aufstieg {0}/{1} · KEPCO Technology, Korea Electric Power Corporation, KEPCO KPS",
+"vi": "Rise {0}/{1} · KEPCO Technology, Tập đoàn Điện lực Hàn Quốc, KEPCO KPS",
+"id": "Bangkit {0}/{1} · Teknologi KEPCO, Korea Electric Power Corporation, KEPCO KPS",
+"ar": "الارتفاع {0}/{1} · شركة كيبكو للتكنولوجيا، الشركة الكورية للطاقة الكهربائية، كيبكو كيه بي إس"
+},
+"에스피소프트": {
+"_mt": 1,
+"en": "SP SOFT",
+"ja": "エスピソフト",
+"zh-hans": "SP软件",
+"zh-hant": "SP軟體",
+"fr": "SP DOUX",
+"de": "SP WEICH",
+"vi": "SP PHẦN MỀM",
+"id": "SP LEMBUT",
+"ar": "اس بي سوفت"
+},
+"음료": {
+"_mt": 1,
+"en": "drink",
+"ja": "飲み物",
+"zh-hans": "喝",
+"zh-hant": "喝",
+"fr": "boire",
+"de": "trinken",
+"vi": "uống",
+"id": "minum",
+"ar": "شرب"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
