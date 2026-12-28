@@ -51,8 +51,33 @@ def studies(now: dt.datetime) -> list[dict]:
         rows = json.loads((ROOT / "data" / "studies.json").read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         return []
-    today = now.date().isoformat()
-    return sorted([s for s in rows if s.get("date", "") >= today], key=lambda s: s["date"])[:3]
+    # Same eligibility and expiry rules as the public site and CMO CTA.
+    import study_cta
+    now = now.astimezone(KST)
+    return study_cta.upcoming(rows, now.date().isoformat(), now.strftime("%H:%M"))
+
+
+def study_rows(st: list[dict], now: dt.datetime) -> str:
+    """Render only upcoming sessions; preserve tentative dates and time notes."""
+    now = now.astimezone(KST)
+    out = []
+    for s in st:
+        d = dt.date.fromisoformat(s["date"])
+        kind = "독서 토론" if s.get("series") == "book" else "정기 스터디"
+        no = f" {s['no']}회" if s.get("no") else ""
+        note = s.get("date_note") or ""
+        time = s.get("time") or s.get("time_note") or ""
+        title = s.get("title", "")
+        if note and not s.get("time"):
+            when = "날짜 확정 전"
+        else:
+            dd = (d - now.date()).days
+            when = f"D-{dd} · {d.month}/{d.day}" + (f" {time}" if time else "")
+        line = f"{kind}{no} · {when} — {title}"
+        if note:
+            line += f" · {note}"
+        out.append(f"<li>{html.escape(line)}</li>")
+    return "".join(out) or "<li>다음 일정은 TRL 사이트에서 확인</li>"
 
 
 def render(d: dict, vis: dict, st: list[dict], now: dt.datetime) -> str:
@@ -143,13 +168,7 @@ def render(d: dict, vis: dict, st: list[dict], now: dt.datetime) -> str:
     tg=''.join(f"<li><b>{E(t['name'])}</b> {t['n']}건/{t['ch']}채널 — {E(t['lines'][0]['text'][:80])}</li>" for t in d['tgsum']['topics'][:7])
     mv=''.join(f"<li><b>{E(m['name'])}</b> <span class='{c(m['move'])}'>{pct(m['move'])}</span> {T(m['start'])}~{T(m['end'])[6:]} {('— '+E(m['news'][0][:70])) if m['news'] else ''}</li>" for m in b['moves'])
     # --- CMO
-    sti=''
-    for s in st:
-        dd=(dt.date.fromisoformat(s['date'])-now.date()).days
-        kind='독서 토론' if s.get('series')=='book' else '정기 스터디'
-        conf='' if s.get('confirmed') or s.get('series')=='book' else ' · 미확정'
-        sti+=f"<li><b>D-{dd}</b> {E(s['date'][5:].replace('-','/'))} {E(s.get('time',''))} {kind} — {E(s.get('title',''))}{conf}</li>"
-    sti=sti or '<li>studies.json 에 예정 회차 없음</li>'
+    sti=study_rows(st, now)
     vi='';srcs={}
     days=(vis.get('channels') or {}).get('days') or [] if isinstance(vis.get('channels'),dict) else []
     for x in days[-7:]:
