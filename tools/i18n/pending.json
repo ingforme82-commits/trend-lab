@@ -14,16 +14,6 @@
 "PLUS 삼성전자선물 인버스{0}X 일봉·지지와 저항·{1}일선": {
 "ja": "PLUSサムスン電子プレゼントインバース{0}X一峰・支持と抵抗・{1}一線"
 },
-"S&P{0} -{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 연준이 두 차례 인상을 한 후 깜짝 인하를 하게 됩니까? 골드만삭스의 새로운 {10}년 플레이북은 다음과 같습니다 · MarketWatch": {
-"ar": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة هل سيقوم بنك الاحتياطي الفيدرالي بتخفيض مفاجئ بعد رفع أسعار الفائدة مرتين؟ إليك كتاب Goldman Sachs الجديد {10} سنوات · MarketWatch",
-"de": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten Wird die Fed nach zwei Zinserhöhungen eine überraschende Zinssenkung vornehmen? Hier ist das New {10} Year Playbook · MarketWatch von Goldman Sachs",
-"en": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News Will the Fed make a surprise cut after two hikes? Here's Goldman Sachs' New {10} Year Playbook · MarketWatch",
-"id": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Apakah The Fed akan melakukan pemotongan suku bunga secara mengejutkan setelah dua kenaikan suku bunga? Inilah Buku Pedoman Tahun {10} Baru Goldman Sachs · MarketWatch",
-"ja": "S&P{0} -{1}% ・ナスダック{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · ブレント ${9}ゴールドマンサックスの新しい{10}年プレイブックは次のとおりです · MarketWatch",
-"vi": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng Liệu Fed có thực hiện cắt giảm bất ngờ sau hai lần tăng lãi suất không? Đây là Cẩm nang năm mới {10} của Goldman Sachs · MarketWatch",
-"zh-hans": "标准普尔{0} -{1}% · 纳斯达克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油${9} · 突发新闻 美联储在两次加息后会突然降息吗？这是高盛的新 {10} 年策略·MarketWatch",
-"zh-hant": "標準普爾{0} -{1}% · 納斯達克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油${9} · 突發新聞 美聯儲在兩次加息後會突然降息嗎？這是高盛的新 {10} 年策略·MarketWatch"
-},
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"
 },

@@ -40966,6 +40966,126 @@ window.TRL_UI = {
 "vi": "Rise {0}/{1} · Texas Roadhouse, Starbucks, Domino's Pizza",
 "id": "Bangkit {0}/{1} · Texas Roadhouse, Starbucks, Domino's Pizza",
 "ar": "الارتفاع {0}/{1} · تكساس رودهاوس، ستاربكس، دومينوز بيتزا"
+},
+"S&P{0} -{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 [美특징주]금광株, 美 금리 인상 우려에 금값 하락…동반 약세 · 이데일리": {
+"_mt": 1,
+"en": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News [U.S. Featured Stocks] Gold mining stocks, gold prices fall due to concerns about U.S. interest rate hike... Simultaneous weakness · Edaily",
+"ja": "S&P{0} -{1}% · ナスダック{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · ブレント ${9} · 速報 [美特徴主]同伴弱気・イデイリー",
+"zh-hans": "标准普尔{0} -{1}% · 纳斯达克指数{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 [美国精选个股]金矿股、金价因担忧美国加息而下跌...同时走弱·Edaily",
+"zh-hant": "標準普爾{0} -{1}% · 納斯達克指數{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 [美國精選個股]金礦股、金價因擔憂美國加息而下跌...同時走弱·Edaily",
+"fr": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles [États-Unis Actions en vedette] Les actions des mines d'or et les prix de l'or chutent en raison des inquiétudes concernant la hausse des taux d'intérêt aux États-Unis... Faiblesse simultanée · Edaily",
+"de": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten [U.S. Ausgewählte Aktien] Goldminenaktien, Goldpreise fallen aufgrund von Sorgen über eine Zinserhöhung in den USA... Gleichzeitige Schwäche · Edaily",
+"vi": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng [U.S. Cổ phiếu nổi bật] Cổ phiếu khai thác vàng, giá vàng giảm do lo ngại Mỹ tăng lãi suất... Điểm yếu đồng thời · Edaily",
+"id": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini [U.S. Saham Unggulan] Saham pertambangan emas, harga emas turun karena kekhawatiran kenaikan suku bunga AS... Pelemahan secara bersamaan · Edaily",
+"ar": "S&P{0} -{1}% · ناسداك{2} -{3}% · SOXL ${4} (-{5}%) · كورو ${6} (-{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة [الولايات المتحدة. الأسهم المميزة] أسهم تعدين الذهب، وانخفاض أسعار الذهب بسبب المخاوف بشأن رفع أسعار الفائدة الأمريكية... ضعف متزامن · Edaily"
+},
+"속보 [美특징주]금광株, 美 금리 인상 우려에 금값 하락…동반 약세": {
+"_mt": 1,
+"en": "Breaking News [US Featured Stock] Gold mining stocks, gold prices fall due to concerns about US interest rate hike... accompanying weakness",
+"ja": "速報【美特徴株】金光株、米金利引き上げの懸念に金値下落…伴う弱さ",
+"zh-hans": "突发新闻【美国精选股】金矿股、金价因担心美国加息而下跌...伴随疲软",
+"zh-hant": "突發新聞【美國精選股】金礦股、金價因擔心美國加息而下跌...伴隨疲軟",
+"fr": "Dernières nouvelles [US Featured Stock] Les actions minières aurifères et les prix de l'or chutent en raison des inquiétudes concernant la hausse des taux d'intérêt américains... la faiblesse qui les accompagne",
+"de": "Aktuelle Nachrichten [US-Aktien] Goldminenaktien, Goldpreise fallen aufgrund von Sorgen über eine US-Zinserhöhung ... begleitende Schwäche",
+"vi": "Tin nóng [Cổ phiếu nổi bật của Mỹ] Cổ phiếu khai thác vàng, giá vàng giảm do lo ngại Mỹ tăng lãi suất... đi kèm suy yếu",
+"id": "Berita Terkini [Saham Unggulan AS] Saham pertambangan emas, harga emas anjlok karena kekhawatiran terhadap kenaikan suku bunga AS... menyertai pelemahan",
+"ar": "خبر عاجل [الأسهم الأمريكية المميزة] أسهم شركات تعدين الذهب وانخفاض أسعار الذهب بسبب مخاوف بشأن رفع أسعار الفائدة الأمريكية...ضعف مصاحب"
+},
+"상승 {0}/{1} · KLA, 램 리서치, 글로벌파운드리": {
+"_mt": 1,
+"en": "Rise {0}/{1} · KLA, RAM Research, Global Foundries",
+"ja": "上昇{0}/{1}・KLA、ラムリサーチ、グローバルファウンドリ",
+"zh-hans": "崛起 {0}/{1} · KLA、RAM Research、Global Foundries",
+"zh-hant": "崛起 {0}/{1} · KLA、RAM Research、Global Foundries",
+"fr": "Montée {0}/{1} · KLA, RAM Research, Global Foundries",
+"de": "Rise {0}/{1} · KLA, RAM Research, Global Foundries",
+"vi": "Rise {0}/{1} · KLA, Nghiên cứu RAM, Xưởng đúc toàn cầu",
+"id": "Bangkit {0}/{1} · KLA, Penelitian RAM, Pengecoran Global",
+"ar": "الارتفاع {0}/{1} · KLA، RAM Research، Global Foundries"
+},
+"상승 {0}/{1} · 델테크놀로지, 에버퓨어, 샌디스크": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Dell Technology, Everpure, SanDisk",
+"ja": "上昇{0}/{1}・デルテクノロジー、エバーピュア、サンディスク",
+"zh-hans": "崛起 {0}/{1} · 戴尔科技、爱惠纯、SanDisk",
+"zh-hant": "崛起 {0}/{1} · 戴爾科技、愛惠純、SanDisk",
+"fr": "Augmentation {0}/{1} · Technologie Dell, Everpure, SanDisk",
+"de": "Rise {0}/{1} · Dell Technology, Everpure, SanDisk",
+"vi": "Rise {0}/{1} · Dell Technology, Everpure, SanDisk",
+"id": "Bangkit {0}/{1} · Teknologi Dell, Everpure, SanDisk",
+"ar": "الارتفاع {0}/{1} · تقنية Dell، Everpure، SanDisk"
+},
+"상승 {0}/{1} · 래티스 세미컨덕터, 인텔, 램버스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Lattice Semiconductor, Intel, Rambus",
+"ja": "上昇{0}/{1}・ラティスセミコンダクタ、インテル、ランバス",
+"zh-hans": "崛起{0}/{1}·莱迪思半导体、英特尔、Rambus",
+"zh-hant": "崛起{0}/{1}·萊迪思半導體、英特爾、Rambus",
+"fr": "Augmentation {0}/{1} · Semi-conducteur en treillis, Intel, Rambus",
+"de": "Rise {0}/{1} · Lattice Semiconductor, Intel, Rambus",
+"vi": "Rise {0}/{1} · Chất bán dẫn dạng lưới, Intel, Rambus",
+"id": "Naik {0}/{1} · Semikonduktor Kisi, Intel, Rambus",
+"ar": "الارتفاع {0}/{1} · شعرية أشباه الموصلات، إنتل، رامبوس"
+},
+"상승 {0}/{1} · 루멘텀 홀딩스, 시에나, 가민": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Lumentum Holdings, Siena, Garmin",
+"ja": "上昇{0}/{1}・ルーメンタムホールディングス、シエナ、ガーミン",
+"zh-hans": "崛起 {0}/{1} · Lumentum Holdings、锡耶纳、Garmin",
+"zh-hant": "崛起 {0}/{1} · Lumentum Holdings、錫耶納、Garmin",
+"fr": "Hausse {0}/{1} · Lumentum Holdings, Sienne, Garmin",
+"de": "Aufstieg {0}/{1} · Lumentum Holdings, Siena, Garmin",
+"vi": "Rise {0}/{1} · Lumentum Holdings, Siena, Garmin",
+"id": "Bangkit {0}/{1} · Lumentum Holdings, Siena, Garmin",
+"ar": "الارتفاع {0}/{1} · شركة Lumentum Holdings، سيينا، جارمين"
+},
+"상승 {0}/{1} · 마스, 아카마이 테크놀로지, 옥타": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Mars, Akamai Technology, Okta",
+"ja": "上昇{0}/{1}・マス、アカマイテクノロジー、オクタ",
+"zh-hans": "Rise {0}/{1} · Mars、Akamai Technology、Okta",
+"zh-hant": "Rise {0}/{1} · Mars、Akamai Technology、Okta",
+"fr": "Montée {0}/{1} · Mars, Akamai Technology, Okta",
+"de": "Rise {0}/{1} · Mars, Akamai Technology, Okta",
+"vi": "Rise {0}/{1} · Sao Hỏa, Công nghệ Akamai, Okta",
+"id": "Bangkit {0}/{1} · Mars, Teknologi Akamai, Okta",
+"ar": "الصعود {0}/{1} · المريخ، أكاماي تكنولوجي، أوكتا"
+},
+"세일포인트": {
+"_mt": 1,
+"en": "Sale point",
+"ja": "セールポイント",
+"zh-hans": "销售点",
+"zh-hant": "銷售點",
+"fr": "Point de vente",
+"de": "Verkaufsstelle",
+"vi": "Điểm bán hàng",
+"id": "Titik penjualan",
+"ar": "نقطة البيع"
+},
+"래티스 세미컨덕터": {
+"_mt": 1,
+"en": "Lattice Semiconductor",
+"ja": "ラティスセミコンダクタ",
+"zh-hans": "莱迪思半导体",
+"zh-hant": "萊迪思半導體",
+"fr": "Semi-conducteur en treillis",
+"de": "Gitterhalbleiter",
+"vi": "Chất bán dẫn mạng",
+"id": "Semikonduktor Kisi",
+"ar": "شعرية أشباه الموصلات"
+},
+"마스": {
+"_mt": 1,
+"en": "mas",
+"ja": "マス",
+"zh-hans": "马斯",
+"zh-hant": "馬斯",
+"fr": "mas",
+"de": "mas",
+"vi": "mẹ",
+"id": "mas",
+"ar": "ماس"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
