@@ -39843,6 +39843,102 @@ window.TRL_UI = {
 "vi": "🏷️ Chủ đề Hàn Quốc: Kim loại hiếm (đất hiếm, v.v.)",
 "id": "🏷️ Tema yang dipimpin Korea: Logam langka (tanah jarang, dll.)",
 "ar": "🏷️ موضوع بقيادة كوريا: المعادن النادرة (الأتربة النادرة، وما إلى ذلك)"
+},
+"뉴스케일": {
+"_mt": 1,
+"en": "news scale",
+"ja": "ニュースケール",
+"zh-hans": "新闻尺度",
+"zh-hant": "新聞尺度",
+"fr": "échelle de nouvelles",
+"de": "Nachrichtenskala",
+"vi": "quy mô tin tức",
+"id": "skala berita",
+"ar": "مقياس الأخبار"
+},
+"뉴스케일 {0} USD": {
+"_mt": 1,
+"en": "Newsscale {0} USD",
+"ja": "ニュースケール {0} USD",
+"zh-hans": "新闻规模 {0} 美元",
+"zh-hant": "新聞規模 {0} 美元",
+"fr": "Échelle d'actualités {0} USD",
+"de": "Newsscale {0} USD",
+"vi": "Tờ báo {0} USD",
+"id": "Skala Berita {0} USD",
+"ar": "مقياس الأخبار {0} دولار أمريكي"
+},
+"제주반도체": {
+"_mt": 1,
+"en": "Jeju Semiconductor",
+"ja": "済州半導体",
+"zh-hans": "济州半导体",
+"zh-hant": "濟州半導體",
+"fr": "Semi-conducteur de Jeju",
+"de": "Jeju-Halbleiter",
+"vi": "Chất bán dẫn Jeju",
+"id": "Semikonduktor Jeju",
+"ar": "جيجو لأشباه الموصلات"
+},
+"드림씨아이에스": {
+"_mt": 1,
+"en": "Dream CIS",
+"ja": "ドリームシーアイエス",
+"zh-hans": "梦想CIS",
+"zh-hant": "夢想CIS",
+"fr": "Rêve CEI",
+"de": "Traum-GUS",
+"vi": "giấc mơ CIS",
+"id": "Mimpi CIS",
+"ar": "حلم رابطة الدول المستقلة"
+},
+"상승 {0}/{1} · GC메디아이, 쓰리빌리언, 루닛": {
+"_mt": 1,
+"en": "Rise {0}/{1} · GC Media Eye, Three Billion, Lunit",
+"ja": "上昇{0}/{1}・GCメディア、スリビリオン、ルネット",
+"zh-hans": "崛起 {0}/{1} · GC Media Eye、三十亿、Lunit",
+"zh-hant": "崛起 {0}/{1} · GC Media Eye、三十億、Lunit",
+"fr": "Montée {0}/{1} · GC Media Eye, trois milliards, Lunit",
+"de": "Rise {0}/{1} · GC Media Eye, Three Billion, Lunit",
+"vi": "Rise {0}/{1} · GC Media Eye, Ba tỷ, Lunit",
+"id": "Bangkit {0}/{1} · GC Media Eye, Tiga Miliar, Lunit",
+"ar": "الارتفاع {0}/{1} · جي سي ميديا آي، ثلاثة مليارات، لونيت"
+},
+"상승 {0}/{1} · KH바텍, 노바텍, 디케이티": {
+"_mt": 1,
+"en": "Rise {0}/{1} · KH Vatech, Novatech, DKT",
+"ja": "上昇{0}/{1}・KHバーテック、ノバテック、ディケイティ",
+"zh-hans": "崛起 {0}/{1} · KH Vatech、Novatech、DKT",
+"zh-hant": "崛起 {0}/{1} · KH Vatech、Novatech、DKT",
+"fr": "Hausse {0}/{1} · KH Vatech, Novatech, DKT",
+"de": "Anstieg {0}/{1} · KH Vatech, Novatech, DKT",
+"vi": "Tăng {0}/{1} · KH Vatech, Novatech, DKT",
+"id": "Bangkit {0}/{1} · KH Vatech, Novatech, DKT",
+"ar": "الارتفاع {0}/{1} · KH Vatech، Novatech، DKT"
+},
+"상승 {0}/{1} · 바이오톡스텍, 소마젠, 마크로젠": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Biotoxtech, Psomagen, Macrogen",
+"ja": "上昇{0}/{1}・バイオトークステック、ソマゼン、マクロジェン",
+"zh-hans": "崛起 {0}/{1} · Biotoxtech、Psomagen、Macrogen",
+"zh-hant": "崛起 {0}/{1} · Biotoxtech、Psomagen、Macrogen",
+"fr": "Augmentation {0}/{1} · Biotoxtech, Psomagen, Macrogen",
+"de": "Aufstieg {0}/{1} · Biotoxtech, Psomagen, Macrogen",
+"vi": "Rise {0}/{1} · Biotoxtech, Psomagen, Macrogen",
+"id": "Bangkit {0}/{1} · Biotoxtech, Psomagen, Makrogen",
+"ar": "الارتفاع {0}/{1} · بيوتوكستك، بسوماجين، ماكروجين"
+},
+"상승 {0}/{1} · 현대비앤지스틸, 포스코엠텍, 현대제철": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Hyundai BNG Steel, POSCO M-Tech, Hyundai Steel",
+"ja": "上昇{0}/{1}",
+"zh-hans": "崛起 {0}/{1} · 现代 BNG 钢铁、POSCO M-Tech、现代钢铁",
+"zh-hant": "崛起 {0}/{1} · 現代 BNG 鋼鐵、POSCO M-Tech、現代鋼鐵",
+"fr": "Montée {0}/{1} · Hyundai BNG Steel, POSCO M-Tech, Hyundai Steel",
+"de": "Aufstieg {0}/{1} · Hyundai BNG Steel, POSCO M-Tech, Hyundai Steel",
+"vi": "Tăng {0}/{1} · Thép Hyundai BNG, POSCO M-Tech, Thép Hyundai",
+"id": "Naik {0}/{1} · Hyundai BNG Steel, POSCO M-Tech, Hyundai Steel",
+"ar": "الارتفاع {0}/{1} · هيونداي بي إن جي ستيل، بوسكو إم-تيك، هيونداي ستيل"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
