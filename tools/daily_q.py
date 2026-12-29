@@ -344,8 +344,11 @@ def nx_fetch(codes: list[str], now: datetime) -> dict:
             continue
         session = "프리" if clock < "09:00" else "애프터"
         q = {"px": p["px"], "at": p["at"], "session": session}
-        if session != nx_session(now) or not 0 < p["at"] <= int(now.timestamp() * 1000):
+        # 12/30: 이 시각은 '응답한 순간'이라 요청 전에 잰 now 보다 늘 조금 뒤 → 미래 체결로 보고 전부 버려 /nx 가 비어 있었다. 1분까지 허용하고 now 로 맞춘다.
+        now_ms = int(now.timestamp() * 1000)
+        if session != nx_session(now) or not 0 < p["at"] <= now_ms + 60000:
             continue
+        q["at"] = min(p["at"], now_ms)
         if q["at"] >= (out.get(code) or {}).get("at", 0):
             out[code] = q
     for code in NX_REST_CODES.intersection(codes):

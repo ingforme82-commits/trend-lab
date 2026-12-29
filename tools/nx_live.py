@@ -2,7 +2,8 @@
 
 웹소켓은 키당 3종목뿐이라 나머지(SK스퀘어·삼성전기·삼성생명·삼성물산 …)는 속보 갱신(약 2분)을 기다려야 했다.
 - 한투 '주식현재가 체결'(FHKST01010300, 시장 NX): S7 7종목의 마지막 체결가·체결 시각. 오늘 시가·고가·저가는 현재가(FHKST01010100, NX).
-- 한투가 막히거나 늦으면 공개 NXT 시세(한 번에 최대 20종목)로 채운다. 종목마다 체결 시각이 더 최근인 값을 쓴다.
+- 한투가 막히거나 늦으면 공개 NXT 시세(한 번에 최대 20종목)로 채운다. 공개 시세의 시각은 '응답한 순간'이라 실제 체결 시각이 있는
+  한투 값을 먼저 쓰고, 한투 값이 10초 넘게 안 오면 공개 시세로 바꾼다.
 - 한투 체결 응답에는 날짜가 없다 → 오늘 거래일인지 공개 시세 날짜로 확인된 뒤에만 쓴다(휴장일에 전날 체결을 오늘 값으로 쓰지 않게).
 - kis.get() 은 접속 실패 한 번에 한투 전체를 10분 쉬게 하므로 여기서는 쓰지 않는다. 이 모듈의 실패는 이 모듈만 잠시 쉰다.
 - 결과: 저장소 밖 rt_nx.json → rt_serve /rt 의 'nx'. 키·토큰은 쓰지 않는다. rt_kis.py 가 스레드로 돌린다.
@@ -103,11 +104,11 @@ def parse_public(rows: list, now: datetime, session: str) -> dict[str, dict]:
             p = _parse(row)
         except (ValueError, TypeError):
             continue
-        if not p or not p["at"] or p["at"] > now.timestamp() * 1000:
+        if not p or not p["at"] or p["at"] > now.timestamp() * 1000 + 60000:
             continue
         at = datetime.fromtimestamp(p["at"] / 1000, KST)
         if at.date() == now.date() and lo <= at.strftime("%H%M%S") <= hi:
-            out[str(row.get("itemCode"))] = {"px": p["px"], "at": p["at"]}
+            out[str(row.get("itemCode"))] = {"px": p["px"], "at": min(p["at"], int(now.timestamp() * 1000)), "open": row.get("marketStatus") == "OPEN"}
     return out
 
 
@@ -129,6 +130,7 @@ class Poller:
 
     def _reset(self, key):
         self.key, self.q, self.ohlc, self.ohlc_at, self.day_ok, self.refs = key, {}, {}, {}, False, {}
+        self.kis_at: dict[str, float] = {}                    # 한투에서 마지막으로 값을 받은 때
 
     @staticmethod
     def _ref(code, now, session):
@@ -146,10 +148,12 @@ class Poller:
             self.refs[code] = hit
         return hit[1]
 
-    def _take(self, code, v):
-        old = self.q.get(code)
-        if not old or v["at"] >= old["at"]:
-            self.q[code] = v
+    def _take(self, code, v, kis=False):
+        if kis:
+            self.kis_at[code] = time.time()
+        elif time.time() - self.kis_at.get(code, 0) <= 10:
+            return
+        self.q[code] = {"px": v["px"], "at": v["at"]}
 
     def step(self, now: datetime) -> dict | None:
         """한 바퀴. 세션 밖이면 None."""
@@ -162,7 +166,7 @@ class Poller:
         try:
             got = self.pub(every, now, session)
             self.stat["공개 NXT"][0] += 1
-            if got:
+            if any(v.get("open") for v in got.values()):
                 self.day_ok = True                          # 오늘 날짜가 찍힌 체결 = 오늘은 거래일
             for c, v in got.items():
                 self._take(c, v)
@@ -173,7 +177,7 @@ class Poller:
                 for c in core:
                     v = parse_ccnl(self.kis("FHKST01010300", "inquire-ccnl", c), now, session)
                     if v:
-                        self._take(c, v)
+                        self._take(c, v, kis=True)
                     self.stat["한투"][0] += 1
                     time.sleep(0.08)
                 self.gap = max(CYCLE, self.gap - 0.5)

@@ -30,6 +30,17 @@ class NxLive(unittest.TestCase):
         self.assertEqual(nl.parse_ohlc(j, 177900.0), [177400.0, 177900.0, 176500.0])
         self.assertIsNone(nl.parse_ohlc({"output": {"stck_oprc": "0", "stck_hgpr": "0", "stck_lwpr": "0"}}, 1.0))
 
+    def test_public_stamp_is_response_time(self):
+        """공개 시세 시각이 요청 시각보다 조금 뒤여도 버리지 않는다(/nx 가 늘 비던 버그)."""
+        import daily_q as dq
+        row = {"itemCode": "005930", "closePriceRaw": "177200", "compareToPreviousClosePriceRaw": "3900", "compareToPreviousPrice": {"code": "5"},
+               "localTradedAt": "2026-12-30T08:00:05.700+09:00", "marketStatus": "OPEN"}
+        self.assertEqual(nl.parse_public([row], NOW, "프리")["005930"], {"px": 177200.0, "at": ms(NOW), "open": True})
+        self.assertEqual(nl.parse_public([{**row, "localTradedAt": "2026-12-29T19:59:59+09:00"}], NOW, "프리"), {})
+        body = __import__("json").dumps({"datas": [row]}).encode()
+        with patch.object(dq.urllib.request, "urlopen", return_value=type("R", (), {"read": lambda s: body})()), patch.object(dq, "_krx_ref", return_value=(180400.0, "2026-12-29")):
+            self.assertEqual(dq.nx_fetch(["005930"], NOW)["005930"]["chg"], -1.77)
+
     def _p(self, pub, kis):
         return nl.Poller(kis=kis, pub=pub, ref=lambda c, n, s: (180400.0, "2026-12-29"))
 
@@ -44,7 +55,7 @@ class NxLive(unittest.TestCase):
             if tr == "FHKST01010100":
                 return {"output": {"stck_oprc": "177400", "stck_hgpr": "177700", "stck_lwpr": "176500"}}
             return CC(("080004", "177200"))
-        p = self._p(lambda *a: {"005930": {"px": 177000.0, "at": ms(NOW.replace(second=1))}}, kis)
+        p = self._p(lambda *a: {"005930": {"px": 177000.0, "at": ms(NOW), "open": True}}, kis)
         with patch.object(nl.time, "sleep"):
             d = p.step(NOW)
         q = d["q"]["005930"]
@@ -53,7 +64,7 @@ class NxLive(unittest.TestCase):
         self.assertIsNone(p.step(NOW.replace(hour=9)))
 
     def test_limit_slows_and_error_rests_but_public_stays(self):
-        pub = lambda *a: {"005930": {"px": 177000.0, "at": ms(NOW)}}  # noqa: E731
+        pub = lambda *a: {"005930": {"px": 177000.0, "at": ms(NOW), "open": True}}  # noqa: E731
         def lim(*a): raise nl.Limit
         p = self._p(pub, lim)
         self.assertIn("005930", p.step(NOW)["q"]); self.assertGreater(p.gap, nl.CYCLE)
