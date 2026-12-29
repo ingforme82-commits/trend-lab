@@ -42538,6 +42538,114 @@ window.TRL_UI = {
 "vi": "TIN TỨC Lợi suất trái phiếu kho bạc tăng khi các nhà đầu tư mong chờ biên bản của Fed, với {0} lợi suất năm trên {1}%",
 "id": "BREAKING NEWS Imbal hasil Treasury naik karena investor menantikan risalah rapat Fed, dengan imbal hasil {0} tahun di atas {1}%",
 "ar": "أخبار عاجلة ترتفع عوائد سندات الخزانة مع تطلع المستثمرين إلى محضر اجتماع بنك الاحتياطي الفيدرالي، مع عوائد سنوية {0} أعلى من {1}%"
+},
+"S&P{0} -{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 푸틴, 국제법을 위반하여 수행된 미국의 강압적 조치에 대해 원칙적인 평가를 내렸다고 IFAX 발표 · 김치터미널": {
+"_mt": 1,
+"en": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News Putin announces IFAX that he has made a principled assessment of US coercive measures carried out in violation of international law · Kimchi Terminal",
+"ja": "S&P{0} -{1}% ・ナスダック{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · ブレント ${9}",
+"zh-hans": "标准普尔{0} -{1}% · 纳斯达克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 普京宣布 IFAX 对美国违反国际法实施的强制措施进行了原则性评估 · Kimchi Terminal",
+"zh-hant": "標準普爾{0} -{1}% · 納斯達克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 普京宣佈 IFAX 對美國違反國際法實施的強制措施進行了原則性評估 · Kimchi Terminal",
+"fr": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles Poutine annonce à l'IFAX qu'il a procédé à une évaluation fondée sur des principes des mesures coercitives américaines mises en œuvre en violation du droit international · Kimchi Terminal",
+"de": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten Putin gibt IFAX bekannt, dass er eine grundsätzliche Bewertung der unter Verstoß gegen internationales Recht durchgeführten US-Zwangsmaßnahmen vorgenommen hat · Kimchi-Terminal",
+"vi": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng Putin thông báo IFAX rằng ông đã đưa ra đánh giá có nguyên tắc về các biện pháp cưỡng chế của Hoa Kỳ được thực hiện vi phạm luật pháp quốc tế · Cảng Kimchi",
+"id": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Putin mengumumkan IFAX bahwa ia telah melakukan penilaian mendasar terhadap tindakan koersif AS yang dilakukan dengan melanggar hukum internasional · Terminal Kimchi",
+"ar": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · أخبار عاجلة بوتين يعلن IFAX أنه أجرى تقييمًا مبدئيًا للإجراءات القسرية الأمريكية التي تم تنفيذها في انتهاك للقانون الدولي · محطة كيمتشي"
+},
+"속보 푸틴, 국제법을 위반하여 수행된 미국의 강압적 조치에 대해 원칙적인 평가를 내렸다고 IFAX 발표": {
+"_mt": 1,
+"en": "Breaking News Putin announces IFAX that he has made a principled assessment of US coercive measures carried out in violation of international law",
+"ja": "速報プーチン、国際法に違反して行われた米国の強圧的措置について原則的な評価を下したとIFAX発表",
+"zh-hans": "突发新闻 普京向IFAX宣布，已对美国实施违反国际法的强制措施作出原则性评估",
+"zh-hant": "突發新聞 普京向IFAX宣佈，已對美國實施違反國際法的強制措施作出原則性評估",
+"fr": "Dernières nouvelles Poutine annonce à l'IFAX qu'il a procédé à une évaluation fondée sur des principes des mesures coercitives américaines appliquées en violation du droit international",
+"de": "Aktuelle Nachrichten Putin gibt auf IFAX bekannt, dass er eine grundsätzliche Bewertung der Zwangsmaßnahmen der USA vorgenommen hat, die gegen das Völkerrecht verstoßen",
+"vi": "Tin nóng Putin tuyên bố IFAX rằng ông đã đưa ra đánh giá có nguyên tắc về các biện pháp cưỡng chế của Mỹ được thực hiện vi phạm luật pháp quốc tế",
+"id": "Breaking News Putin mengumumkan kepada IFAX bahwa ia telah membuat penilaian mendasar terhadap tindakan koersif AS yang dilakukan dengan melanggar hukum internasional",
+"ar": "عاجل بوتين يعلن لـ IFAX أنه أجرى تقييمًا مبدئيًا للإجراءات القسرية الأمريكية التي تم تنفيذها في انتهاك للقانون الدولي"
+},
+"📐 장중 {0}일선 상향 관측 — 어플라이드 머티어리얼즈 ${1}가 {2}일선 ${3} 위로 (어제 ${4}는 {5}일선 아래) · 채널 상단선 ${6}까지 +{7}%": {
+"_mt": 1,
+"en": "📐 Intraday {0} line upward observation — Applied Materials ${1} is above the {2} line ${3} (yesterday ${4} was below the {5} line) · +{7}% to the upper line of the channel ${6}",
+"ja": "📐章中{0}一線上向き観測 - アプライドマテリアルズ${1}が{2}一線${3}上（昨日${4}は{5}一線下）・チャンネル上段線${6}まで+{7}%",
+"zh-hans": "📐 日内 {0} 线向上观察 — 应用材料公司 ${1} 位于 {2} 线 ${3} 上方（昨天 ${4} 位于 {5} 线下方） · +{7}% 至通道上方线 ${6}",
+"zh-hant": "📐 日內 {0} 線向上觀察 — 應用材料公司 ${1} 位於 {2} 線 ${3} 上方（昨天 ${4} 位於 {5} 線下方） · +{7}% 至通道上方線 ${6}",
+"fr": "📐 Observation ascendante de la ligne intrajournalière {0} — Matériaux appliqués ${1} est au-dessus de la ligne {2} ${3} (hier, ${4} était en dessous de la ligne {5}) · +{7}% à la ligne supérieure du canal ${6}",
+"de": "📐 Intraday-Aufwärtsbeobachtung der {0}-Linie – Applied Materials ${1} liegt über der {2}-Linie ${3} (gestern lag ${4} unter der {5}-Linie) · +{7}% zur oberen Linie des Kanals ${6}",
+"vi": "📐 Quan sát hướng lên trên của dòng {0} trong ngày — Vật liệu ứng dụng ${1} nằm trên dòng {2} ${3} (ngày hôm qua ${4} nằm dưới dòng {5}) · +{7}% đối với dòng trên của kênh ${6}",
+"id": "📐 Pengamatan garis ke atas intrahari {0} — Material Terapan ${1} berada di atas garis {2} ${3} (kemarin ${4} berada di bawah garis {5}) · +{7}% ke garis atas saluran ${6}",
+"ar": "📐 ملاحظة تصاعدية لخط {0} اليوم — المواد التطبيقية ${1} فوق الخط {2} ${3} (أمس ${4} كان تحت الخط {5}) · +{7}% إلى الخط العلوي للقناة ${6}"
+},
+"상승 {0}/{1} · 데번 에너지, 우드사이드 에너지 그룹 ADR, EOG 리소시스": {
+"_mt": 1,
+"en": "Up {0}/{1} · Devon Energy, Woodside Energy Group ADR, EOG Resources",
+"ja": "上昇{0}/{1}・デボンエネルギー、ウッドサイドエネルギーグループADR、EOGリソシス",
+"zh-hans": "上涨 {0}/{1} · Devon Energy、Woodside Energy Group ADR、EOG Resources",
+"zh-hant": "上漲 {0}/{1} · Devon Energy、Woodside Energy Group ADR、EOG Resources",
+"fr": "En hausse {0}/{1} · Devon Energy, Woodside Energy Group ADR, EOG Resources",
+"de": "Nach oben {0}/{1} · Devon Energy, Woodside Energy Group ADR, EOG Resources",
+"vi": "Lên {0}/{1} · Devon Energy, Woodside Energy Group ADR, EOG Resources",
+"id": "Naik {0}/{1} · Devon Energy, Woodside Energy Group ADR, EOG Resources",
+"ar": "لأعلى {0}/{1} · شركة Devon Energy، Woodside Energy Group ADR، EOG Resources"
+},
+"상승 {0}/{1} · 로켓 랩, 레오나르도 DRS, 엘빗 시스템즈": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Rocket Lab, Leonardo DRS, Elbit Systems",
+"ja": "上昇{0}/{1}・ロケットラップ、レオナルドDRS、エルビットシステムズ",
+"zh-hans": "崛起 {0}/{1} · 火箭实验室、莱昂纳多 DRS、埃尔比特系统",
+"zh-hant": "崛起 {0}/{1} · 火箭實驗室、萊昂納多 DRS、埃爾位元系統",
+"fr": "Montée {0}/{1} · Rocket Lab, Leonardo DRS, Elbit Systems",
+"de": "Rise {0}/{1} · Rocket Lab, Leonardo DRS, Elbit Systems",
+"vi": "Rise {0}/{1} · Phòng thí nghiệm tên lửa, Leonardo DRS, Hệ thống Elbit",
+"id": "Bangkit {0}/{1} · Lab Roket, Leonardo DRS, Sistem Elbit",
+"ar": "صعود {0}/{1} · روكيت لاب، ليوناردو دي آر إس، إلبيت سيستمز"
+},
+"상승 {0}/{1} · 퀀티넘, 옥타, 코어위브": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Quantinum, Octa, Coreweave",
+"ja": "上昇{0}/{1}・クォンティナム、オクタ、コアウィブ",
+"zh-hans": "崛起 {0}/{1} · Quantinum、Octa、Coreweave",
+"zh-hant": "崛起 {0}/{1} · Quantinum、Octa、Coreweave",
+"fr": "Montée {0}/{1} · Quantinum, Octa, Coreweave",
+"de": "Aufstieg {0}/{1} · Quantinum, Octa, Coreweave",
+"vi": "Rise {0}/{1} · Quantinum, Octa, Coreweave",
+"id": "Naik {0}/{1} · Quantinum, Octa, Coreweave",
+"ar": "الارتفاع {0}/{1} · كوانتوم، أوكتا، كوريويف"
+},
+"상승 {0}/{1} · 페트로브라스 ADR, 페트로브라스 우선주 ADR, 에니 ADR": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Petrobras ADR, Petrobras preferred stock ADR, Eni ADR",
+"ja": "上昇{0}/{1}・ペトロブラスADR、ペトロブラス優先株ADR、エニーADR",
+"zh-hans": "上涨 {0}/{1} · Petrobras ADR、Petrobras 优先股 ADR、Eni ADR",
+"zh-hant": "上漲 {0}/{1} · Petrobras ADR、Petrobras 優先股 ADR、Eni ADR",
+"fr": "Hausse {0}/{1} · Petrobras ADR, actions privilégiées Petrobras ADR, Eni ADR",
+"de": "Anstieg {0}/{1} · Petrobras ADR, Petrobras-Vorzugsaktien-ADR, Eni ADR",
+"vi": "Rise {0}/{1} · Petrobras ADR, cổ phiếu ưu đãi Petrobras ADR, Eni ADR",
+"id": "Naik {0}/{1} · Petrobras ADR, Saham Preferensi Petrobras ADR, Eni ADR",
+"ar": "الارتفاع {0}/{1} · بتروبراس ADR، الأسهم المفضلة بتروبراس ADR، إيني ADR"
+},
+"상승 {0}/{1} · 필립스 {2}, 선코어 에너지, BP ADR": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Phillips {2}, Suncor Energy, BP ADR",
+"ja": "上昇{0}/{1}・フィリップス{2}、サンコアエネルギー、BP ADR",
+"zh-hans": "上涨 {0}/{1} · 菲利普斯 {2}、Suncor Energy、BP ADR",
+"zh-hant": "上漲 {0}/{1} · 菲利普斯 {2}、Suncor Energy、BP ADR",
+"fr": "Hausse {0}/{1} · Phillips {2}, Suncor Énergie, BP ADR",
+"de": "Anstieg {0}/{1} · Phillips {2}, Suncor Energy, BP ADR",
+"vi": "Rise {0}/{1} · Phillips {2}, Suncor Energy, BP ADR",
+"id": "Bangkit {0}/{1} · Phillips {2}, Suncor Energy, BP ADR",
+"ar": "الارتفاع {0}/{1} · فيليبس {2}، Suncor Energy، BP ADR"
+},
+"제이프로그": {
+"_mt": 1,
+"en": "JFrog",
+"ja": "ジェイプログ",
+"zh-hans": "杰蛙",
+"zh-hant": "傑蛙",
+"fr": "JFrog",
+"de": "JFrog",
+"vi": "Ếch",
+"id": "JFrog",
+"ar": "JFrog"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

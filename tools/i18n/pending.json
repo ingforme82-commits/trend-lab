@@ -20,8 +20,15 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
+"{0} · theguru.co.kr · 여의도스토리 경유": {
+"ar": "{0} · theguru.co.kr · عبر قصة Yeouido",
+"de": "{0} · theguru.co.kr · Via Yeouido Story",
+"fr": "{0} · theguru.co.kr · Histoire de Via Yeouido",
+"id": "{0} · theguru.co.kr · Melalui Kisah Yeouido",
+"ja": "{0} · theguru.co.kr · 汝矣島ストーリー経由",
+"vi": "{0} · theguru.co.kr · Qua câu chuyện Yeouido",
+"zh-hans": "{0} · theguru.co.kr · 通过汝矣岛故事",
+"zh-hant": "{0} · theguru.co.kr · 透過汝矣島故事"
 },
 "국내 전력기기 {0}사 수주잔고가 {1}년 말 {2}조원에서 {3}월 말 약 {4}조원으로 늘었다는 보도, 가치투자클럽은 공급 부족 지속으로 봄": {
 "de": "Es wurde berichtet, dass der Auftragsbestand inländischer Energieausrüstungsunternehmen {0} von {2} Billionen Won Ende {1} auf etwa {4} Billionen Won Ende {3} gestiegen ist, und der Value Investment Club geht davon aus, dass die Lieferknappheit anhält.",
@@ -32,15 +39,5 @@
 },
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
-},
-"코스피 종가 {0} (+{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (-{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} +{11}% · 나스닥{12} +{13}% · 속보 투자자들이 연준 회의록을 기대함에 따라 국채 수익률이 상승하여 {14}년 수익률이 {15}%를 넘었습니다 · CNBC": {
-"ar": "سعر إغلاق KOSPI {0} (+{1}%) · حجم تداول NXT للعناصر محل الاهتمام {2} تريليون · السوق الحرة SOXL ${3} (-{4}% · {5} عرض التوقيت الكوري) · سوق KORU الحر ${6} (-{7}% · {8} عرض التوقيت الكوري) · {9} مرجع مؤشر الوقت S&P{10} +{11}% · Nasdaq{12} +{13}% · الأخبار العاجلة التي يقولها المستثمرون من بنك الاحتياطي الفيدرالي ترتفع عوائد سندات الخزانة تحسبًا لمحضر الاجتماع، حيث تتجاوز العائدات {14}% في {15} عامًا · سي إن بي سي",
-"de": "KOSPI-Schlusskurs {0} (+{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (-{4}% · {5} koreanische Zeitansicht) · KORU freier Markt ${6} (-{7}% · {8} koreanische Zeitansicht) · {9} Zeitindexreferenz S&P{10} +{11}% · Nasdaq{12} +{13}% · Aktuelle Nachrichten, sagen Investoren, Fed Die Renditen von Staatsanleihen steigen im Vorfeld des Protokolls und liegen in {15} Jahren bei über {14} % · CNBC",
-"en": "KOSPI closing price {0} (+{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (-{4}% · {5} Korean time view) · KORU free market ${6} (-{7}% · {8} Korean time view) · {9} Time index reference S&P{10} +{11}% · Nasdaq{12} +{13}% · Breaking news investors say Fed Treasury yields rise in anticipation of the minutes, with yields exceeding {14}% in {15} years · CNBC",
-"fr": "Cours de clôture du KOSPI {0} (+{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (-{4}% · {5} vue horaire coréenne) · Marché libre KORU ${6} (-{7}% · {8} vue heure coréenne) · {9} Référence de l'indice temporel S&P{10} +{11}% · Nasdaq{12} +{13}% · Dernières nouvelles les investisseurs disent que les rendements du Trésor de la Fed augmentent par anticipation des minutes, avec des rendements supérieurs à {14}% en {15} ans · CNBC",
-"id": "Harga penutupan KOSPI {0} (+{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (-{4}% · {5} tampilan waktu Korea) · Pasar bebas KORU ${6} (-{7}% · {8} tampilan waktu Korea) · {9} Referensi indeks waktu S&P{10} +{11}% · Nasdaq{12} +{13}% · Berita terkini investor mengatakan imbal hasil Treasury Fed naik untuk mengantisipasi risalah, dengan hasil melebihi {14}% dalam {15} tahun · CNBC",
-"vi": "Giá đóng cửa KOSPI {0} (+{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (-{4}% · {5} Xem theo giờ Hàn Quốc) · Thị trường tự do KORU ${6} (-{7}% · {8} Xem theo giờ Hàn Quốc) · {9} Tham chiếu chỉ số thời gian S&P{10} +{11}% · Nasdaq{12} +{13}% · Tin tức nóng hổi các nhà đầu tư nói rằng lãi suất Kho bạc Fed tăng do dự đoán về lãi suất phút, với sản lượng vượt quá {14}% trong {15} năm · CNBC",
-"zh-hans": "KOSPI 收盘价 {0} (+{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (-{4}% · {5} 韩国时间观点) · KORU 自由市场 ${6} (-{7}% · {8} 韩国时间观点) · {9} 时间指数参考 S&P{10} +{11}% · 纳斯达克{12} +{13}% · 投资者称美联储的突发新闻会议纪要预期中，国债收益率上涨，{15}年内收益率超过{14}% · CNBC",
-"zh-hant": "KOSPI 收盤價 {0} (+{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (-{4}% · {5} 韓國時間觀點) · KORU 自由市場 ${6} (-{7}% · {8} 韓國時間觀點) · {9} 時間指數參考 S&P{10} +{11}% · 納斯達克{12} +{13}% · 投資者稱美聯儲的突發新聞會議紀要預期中，國債收益率上漲，{15}年內收益率超過{14}% · CNBC"
 }
 }
