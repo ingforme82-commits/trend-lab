@@ -41902,6 +41902,90 @@ window.TRL_UI = {
 "vi": "🏷️ Chủ đề do Hàn Quốc chủ trì: Pin nhiên liệu oxit rắn (SOFC)",
 "id": "🏷️ Tema yang dipimpin Korea: Sel Bahan Bakar Oksida Padat (SOFC)",
 "ar": "🏷️ الموضوع الذي تقوده كوريا: خلية وقود الأكسيد الصلب (SOFC)"
+},
+"속보 연합뉴스 보도: 한국, 원자력 잠수함용 연료에 대한 미국의 신속한 합의를 원함": {
+"_mt": 1,
+"en": "Breaking Yonhap News Report: South Korea Wants Quick U.S. Agreement on Fuel for Nuclear Submarines",
+"ja": "速報連合ニュース報道：韓国、原子力潜水艦用燃料に対する米国の迅速な合意を望む",
+"zh-hans": "韩联社突发新闻报道：韩国希望美国尽快就核潜艇燃料达成协议",
+"zh-hant": "韓聯社突發新聞報道：韓國希望美國儘快就核潛艇燃料達成協議",
+"fr": "Dernier rapport de Yonhap : la Corée du Sud veut un accord rapide avec les États-Unis sur le combustible pour les sous-marins nucléaires",
+"de": "Aktueller Yonhap-Nachrichtenbericht: Südkorea will schnelle Einigung der USA über Treibstoff für Atom-U-Boote",
+"vi": "Tin nóng của Yonhap: Hàn Quốc muốn Mỹ nhanh chóng đạt được thỏa thuận về nhiên liệu cho tàu ngầm hạt nhân",
+"id": "Laporan Berita Yonhap Terkini: Korea Selatan Menginginkan Perjanjian AS yang Cepat mengenai Bahan Bakar untuk Kapal Selam Nuklir",
+"ar": "تقرير يونهاب الإخباري العاجل: كوريا الجنوبية تريد اتفاقًا أمريكيًا سريعًا بشأن وقود الغواصات النووية"
+},
+"뉴온": {
+"_mt": 1,
+"en": "newon",
+"ja": "ニューオン",
+"zh-hans": "纽翁",
+"zh-hant": "紐翁",
+"fr": "nouveau",
+"de": "Newon",
+"vi": "Newon",
+"id": "baru",
+"ar": "نيوون"
+},
+"더블유씨피": {
+"_mt": 1,
+"en": "WCP",
+"ja": "ダブルユーシピ",
+"zh-hans": "WCP",
+"zh-hant": "WCP",
+"fr": "PCM",
+"de": "WCP",
+"vi": "WCP",
+"id": "WCP",
+"ar": "WCP"
+},
+"상승 {0}/{1} · 넥스아이, 펩트론, 지아이이노베이션": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Nexi, Peptron, GI Innovation",
+"ja": "上昇{0}/{1}・ネックスアイ、ペプトロン、ジアイノベーション",
+"zh-hans": "崛起 {0}/{1} · Nexi、Peptron、GI Innovation",
+"zh-hant": "崛起 {0}/{1} · Nexi、Peptron、GI Innovation",
+"fr": "Montée {0}/{1} · Nexi, Peptron, GI Innovation",
+"de": "Aufstieg {0}/{1} · Nexi, Peptron, GI Innovation",
+"vi": "Rise {0}/{1} · Nexi, Peptron, GI Đổi mới",
+"id": "Bangkit {0}/{1} · Nexi, Peptron, GI Innovation",
+"ar": "الارتفاع {0}/{1} · Nexi، Peptron، GI Innovation"
+},
+"상승 {0}/{1} · 더블유씨피, 에코프로머티, 상신이디피": {
+"_mt": 1,
+"en": "Rise {0}/{1} · WCP, Ecopromity, Sangsin EDP",
+"ja": "上昇{0}/{1}",
+"zh-hans": "上升 {0}/{1} · WCP、Ecopromity、Sangsin EDP",
+"zh-hant": "上升 {0}/{1} · WCP、Ecopromity、Sangsin EDP",
+"fr": "Augmentation {0}/{1} · WCP, Ecopromity, Sangsin EDP",
+"de": "Rise {0}/{1} · WCP, Ecopromity, Sangsin EDP",
+"vi": "Rise {0}/{1} · WCP, Ecopromity, Sangsin EDP",
+"id": "Bangkit {0}/{1} · WCP, Ecopromity, Sangsin EDP",
+"ar": "الارتفاع {0}/{1} · WCP، Ecopromity، Sangsin EDP"
+},
+"상승 {0}/{1} · 서진시스템, 데스틴파워, 한중엔시에스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Seojin System, Destin Power, Hanjung NCS",
+"ja": "上昇{0}/{1}・ソジンシステム、デスティンパワー、韓中エンシエス",
+"zh-hans": "崛起 {0}/{1} · Seojin System、Destin Power、Hanjung NCS",
+"zh-hant": "崛起 {0}/{1} · Seojin System、Destin Power、Hanjung NCS",
+"fr": "Montée {0}/{1} · Système Seojin, Destin Power, Hanjung NCS",
+"de": "Aufstieg {0}/{1} · Seojin-System, Destin Power, Hanjung NCS",
+"vi": "Rise {0}/{1} · Hệ thống Seojin, Sức mạnh Destin, Hanjung NCS",
+"id": "Bangkit {0}/{1} · Sistem Seojin, Destin Power, Hanjung NCS",
+"ar": "الارتفاع {0}/{1} · نظام سيوجين، ديستن باور، هانجونج إن سي إس"
+},
+"상승 {0}/{1} · 스피어, 한화시스템, 니어스랩": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Sphere, Hanwha Systems, Near Lab",
+"ja": "上昇{0}/{1}・スピア、ハンファシステム、ニアスラップ",
+"zh-hans": "Rise {0}/{1} · Sphere、韩华系统、Near Lab",
+"zh-hant": "Rise {0}/{1} · Sphere、韓華系統、Near Lab",
+"fr": "Rise {0}/{1} · Sphère, Hanwha Systems, près du laboratoire",
+"de": "Aufstieg {0}/{1} · Kugel, Hanwha Systems, Near Lab",
+"vi": "Rise {0}/{1} · Sphere, Hanwha Systems, Near Lab",
+"id": "Bangkit {0}/{1} · Bola, Sistem Hanwha, Dekat Lab",
+"ar": "الارتفاع {0}/{1} · المجال، أنظمة هانوا، بالقرب من المختبر"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
