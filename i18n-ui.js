@@ -41842,6 +41842,66 @@ window.TRL_UI = {
 "vi": "📐 Trong ngày (thị trường thông thường) {0} quan sát đường đi lên — KOSPI {1} pt nằm trên đường {2} {3} pt ({4} pt của ngày hôm qua nằm dưới đường {5}) · +{7}% so với đường trên của kênh {6} pt",
 "id": "📐 Pengamatan garis ke atas {0} intraday (pasar reguler) — KOSPI {1} pt berada di atas garis {2} {3} pt ({4} pt kemarin berada di bawah garis {5}) · +{7}% ke garis atas saluran {6} pt",
 "ar": "📐 التداول اليومي (السوق العادي) {0} ملاحظة تصاعدية للخط — مؤشر KOSPI {1} نقطة فوق الخط {2} {3} نقطة (كان سعر الأمس {4} نقطة تحت الخط {5}) · +{7}% إلى الخط العلوي للقناة {6} نقطة"
+},
+"속보 올해 코스닥 신규 상장 {0}년만 최저…AI·방산·우주 기업↑": {
+"_mt": 1,
+"en": "Breaking News New KOSDAQ listing this year {0} Lowest in years… AI, defense, space companies↑",
+"ja": "速報今年のコスダック新規上場{0}年ぶり最低… AI・防散・宇宙企業↑",
+"zh-hans": "突发新闻 今年新科斯达克上市 {0} 多年来最低……人工智能、国防、航天公司↑",
+"zh-hant": "突發新聞 今年新科斯達克上市 {0} 多年來最低……人工智慧、國防、航天公司↑",
+"fr": "Dernières nouvelles Nouvelle cotation au KOSDAQ cette année {0} La plus basse depuis des années… Entreprises d'IA, de défense et d'espace↑",
+"de": "Aktuelle Nachrichten Neue KOSDAQ-Notierung in diesem Jahr {0} Niedrigster Stand seit Jahren… KI-, Verteidigungs- und Raumfahrtunternehmen ↑",
+"vi": "Tin nóng Niêm yết KOSDAQ mới trong năm nay {0} Thấp nhất trong nhiều năm… AI, quốc phòng, các công ty vũ trụ↑",
+"id": "Berita Terkini Daftar KOSDAQ baru tahun ini {0} Terendah dalam beberapa tahun… AI, pertahanan, perusahaan luar angkasa↑",
+"ar": "الأخبار العاجلة قائمة KOSDAQ الجديدة هذا العام {0} الأدنى منذ سنوات... شركات الذكاء الاصطناعي والدفاع والفضاء↑"
+},
+"HD현대에너지솔루션": {
+"_mt": 1,
+"en": "HD Hyundai Energy Solution",
+"ja": "HD現代エネルギーソリューション",
+"zh-hans": "HD 现代能源解决方案",
+"zh-hant": "HD 現代能源解決方案",
+"fr": "Solution énergétique HD Hyundai",
+"de": "HD-Energielösung von Hyundai",
+"vi": "Giải pháp năng lượng HD Hyundai",
+"id": "Solusi Energi HD Hyundai",
+"ar": "HD هيونداي حل الطاقة"
+},
+"상승 {0}/{1} · 서진시스템, 데스틴파워, 지엔씨에너지": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Seojin System, Destin Power, GNC Energy",
+"ja": "上昇{0}/{1}・ソジンシステム、デスティンパワー、ジエンシエナジー",
+"zh-hans": "崛起 {0}/{1} · Seojin System、Destin Power、GNC Energy",
+"zh-hant": "崛起 {0}/{1} · Seojin System、Destin Power、GNC Energy",
+"fr": "Montée {0}/{1} · Système Seojin, Destin Power, GNC Energy",
+"de": "Aufstieg {0}/{1} · Seojin-System, Destin Power, GNC Energy",
+"vi": "Rise {0}/{1} · Hệ thống Seojin, Sức mạnh Destin, Năng lượng GNC",
+"id": "Bangkit {0}/{1} · Sistem Seojin, Destin Power, GNC Energy",
+"ar": "الارتفاع {0}/{1} · نظام سيوجين، ديستن باور، جي إن سي للطاقة"
+},
+"· 전력저장장치(ESS)": {
+"_mt": 1,
+"en": "· Electric power storage system (ESS)",
+"ja": "・電力貯蔵装置（ESS）",
+"zh-hans": "· 电力存储系统（ESS）",
+"zh-hant": "· 電力儲存系統（ESS）",
+"fr": "· Système de stockage d'énergie électrique (ESS)",
+"de": "· Stromspeichersystem (ESS)",
+"vi": "· Hệ thống lưu trữ điện năng (ESS)",
+"id": "· Sistem penyimpanan tenaga listrik (ESS)",
+"ar": "· نظام تخزين الطاقة الكهربائية (ESS)"
+},
+"🏷️ 한국 주도 테마: 고체산화물 연료전지(SOFC)": {
+"_mt": 1,
+"en": "🏷️ Korea-led theme: Solid Oxide Fuel Cell (SOFC)",
+"ja": "🏷️韓国主導テーマ：固体酸化物燃料電池（SOFC）",
+"zh-hans": "🏷️韩国主导主题：固体氧化物燃料电池（SOFC）",
+"zh-hant": "🏷️韓國主導主題：固體氧化物燃料電池（SOFC）",
+"fr": "🏷️ Thème dirigé par la Corée : Pile à combustible à oxyde solide (SOFC)",
+"de": "🏷️ Von Korea geleitetes Thema: Festoxidbrennstoffzelle (SOFC)",
+"vi": "🏷️ Chủ đề do Hàn Quốc chủ trì: Pin nhiên liệu oxit rắn (SOFC)",
+"id": "🏷️ Tema yang dipimpin Korea: Sel Bahan Bakar Oksida Padat (SOFC)",
+"ar": "🏷️ الموضوع الذي تقوده كوريا: خلية وقود الأكسيد الصلب (SOFC)"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
