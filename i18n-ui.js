@@ -43006,6 +43006,18 @@ window.TRL_UI = {
 "vi": "Itau Unibank Holding ADR",
 "id": "Itau Unibank Memegang ADR",
 "ar": "إيتاو يونيبانك القابضة ADR"
+},
+"속보 'PE공룡' KKR도 고금리 부담…적정가치 {0}%↓[클릭 e종목]": {
+"_mt": 1,
+"en": "Breaking News ‘PE Dinosaur’ KKR is also burdened with high interest rates… Fair value {0}%↓[Click e-stock]",
+"ja": "速報「PE恐竜」KKRも高金利負担…適正価値 {0}%↓[クリック e種目]",
+"zh-hans": "爆料‘PE恐龙’KKR也背负着高利率……公允价值{0}%↓【点击e股】",
+"zh-hant": "爆料‘PE恐龍’KKR也揹負著高利率……公允價值{0}%↓【點選e股】",
+"fr": "Dernières nouvelles « PE Dinosaur » KKR est également confronté à des taux d’intérêt élevés… Juste valeur {0}%↓[Cliquez sur e-stock]",
+"de": "Aktuelle Nachrichten „PE-Dinosaurier“ KKR ist ebenfalls mit hohen Zinssätzen belastet … Fairer Wert {0}%↓[Klicken Sie auf E-Aktie]",
+"vi": "Tin nóng ‘PE Dinosaur’ KKR cũng phải gánh lãi suất cao… Giá trị hợp lý {0}%↓[Click e-stock]",
+"id": "Breaking News KKR ‘PE Dinosaur’ juga dibebani dengan suku bunga yang tinggi… Nilai wajar {0}%↓[Klik e-stock]",
+"ar": "الأخبار العاجلة \"PE Dinosaur\" KKR مثقلة أيضًا بأسعار الفائدة المرتفعة... القيمة العادلة {0}%↓[انقر على الأسهم الإلكترونية]"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
