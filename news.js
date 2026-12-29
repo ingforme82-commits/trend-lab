@@ -853,7 +853,7 @@
       // 12/5 운영자: 증권사 앱 숫자와 다르다 → 집계 범위(KRX만·넥장 제외)와 단계(최종·잠정)를 숫자 옆에 바로 보이게
       const scope = key === "fut" ? "KRX 파생시장" : key === "kospi_nxt" ? "넥장(NXT)만" : key === "kospi_all" ? "KRX+NXT 통합 · 증권사 앱 기준"
         : key === "naver" || key === "kosdaq" || (data && data === fallback) ? "네이버 · 거래소 범위 미확인" : "KRX만 · 넥장(NXT) 제외";
-      const phase = key === "kosdaq" && data ? (data.day < day ? "이전 거래일" : s7?.open && kdAt && Date.now() - kdAt > 300000 ? "갱신 지연" : s7?.open && kdAt ? "장중 잠정" : "") : data && data === daily ? "최종 집계" : data && data === intraday ? "장중 잠정" : "";
+      const phase = key === "kosdaq" && data ? (kdBefore ? "개장 전" : data.day < day ? "이전 거래일" : s7?.open && kdAt && Date.now() - kdAt > 300000 ? "갱신 지연" : s7?.open && kdAt ? "장중 잠정" : "") : data && data === daily ? "최종 집계" : data && data === intraday ? "장중 잠정" : "";
       const scopeTag = dated(data?.day) ? '<br><small class="fl-basis"><span>' + esc(scope) + '</span>' + (phase ? ' · <span>' + esc(phase) + '</span>' : '') + '</small>' : '';
       return '<tr><th scope="row">' + label + '<br><small class="dim" title="' + esc(basis) + '">' + esc(stamp) + '</small>' + scopeTag + '</th><td>' + amount(data?.val) + contracts(data?.frgn_qty) + '</td><td>' + amount(data?.org) + contracts(data?.org_qty) + '</td><td>' + amount(data?.ind) + '</td></tr>';   // 12/5 운영자: 외국인·기관·개인 순
     };
@@ -873,6 +873,9 @@
       day: kdDay, hour: kdAt ? (kstDay(kdAt) === kdDay ? "" : kstDay(kdAt) + " ") + hm(kdAt) : "",
       val: kd.frgn, org: kd.org, ind: kd.ind
     } : null;
+    // 12/30: 개장 전에는 오늘 날짜의 0·0·0 이 온다 → '0'이 아니라 '—'(개장 전)
+    const kdBefore = kdFlow && kdFlow.day === day && !kdFlow.val && !kdFlow.org && !kdFlow.ind && typeof s7PreOpen === "function" && s7PreOpen(s7);
+    if (kdBefore) { kdFlow.val = kdFlow.org = kdFlow.ind = null; }
     // 12/5: KRX 확정과 같은 거래일의 넥장·통합이 있을 때만 두 줄을 더한다(날짜 섞임 방지)
     const nxtRows = nh?.daily?.kospi_all && nh.daily.kospi_all.day === nh?.daily?.kospi?.day && nh.daily.kospi_nxt?.day === nh.daily.kospi.day;
     box.innerHTML = '<div class="fl-scroll"><table class="fl-t"><thead><tr><th scope="col">국내 수급 · 순매수(억 원)</th><th scope="col">외국인</th><th scope="col">기관</th><th scope="col">개인</th></tr></thead><tbody>'
