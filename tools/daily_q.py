@@ -124,7 +124,7 @@ def get(code: str, ip: str, fetcher=fetch, now: float | None = None) -> dict:
 # ── 넥장(NXT) 프리·애프터 현재가 (12/7 운영자 "8시 프리장까지 각 종목 반영") ──
 # 네이버 NXT 실시간(chan.py 와 같은 주소) → 체결가·시각. 등락은 KRX 직전 종가(네이버 일봉, 오늘 봉은 애프터에만) 대비로 서버에서 계산.
 # 장 밖(08:50~15:30·20:00 이후·주말)이나 오늘 체결이 아니면 내보내지 않는다(어제 값을 현재가로 보이지 않게).
-NX_TTL = 50
+NX_TTL = 12                                             # 12/30: 사이트가 15초마다 묻는다(전 50)
 _nx: dict[str, tuple[float, dict | None]] = {}
 _ref: dict[str, tuple[float, list]] = {}
 KST = timezone(timedelta(hours=9))

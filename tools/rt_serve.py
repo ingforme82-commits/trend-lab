@@ -38,6 +38,7 @@ import extended  # noqa: E402
 import us_session  # noqa: E402
 import pick_stats  # noqa: E402
 import asia_rt  # noqa: E402
+import nx_live  # noqa: E402
 
 RT = keystore.state_dir() / "rt.json"
 URL_FILE = keystore.state_dir() / "rt_url.txt"
@@ -280,6 +281,12 @@ class H(BaseHTTPRequestHandler):
             body = RT.read_bytes()
         except OSError:
             body = b'{"q":{}}'
+        nx = nx_live.read()                                  # 12/30: 넥장 프리·애프터 전 종목(약 2초마다)
+        if nx:
+            try:
+                body = json.dumps({**json.loads(body), "nx": nx}, ensure_ascii=False).encode("utf-8")
+            except ValueError:
+                pass
         self.send_response(200)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Access-Control-Allow-Origin", "*")

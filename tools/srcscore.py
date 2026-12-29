@@ -98,7 +98,7 @@ def rank(group: str, default: list[str], data: dict | None = None) -> list[str]:
     return out
 
 
-NAMES = {"kr": "국내 지수·주가(증권사 교차 확인)", "rt": "실시간 체결(웹소켓)", "fx:원/달러": "원/달러", "fx:달러인덱스": "달러인덱스"}
+NAMES = {"kr": "국내 지수·주가(증권사 교차 확인)", "rt": "실시간 체결(웹소켓)", "nx": "넥장 프리·애프터", "fx:원/달러": "원/달러", "fx:달러인덱스": "달러인덱스"}
 
 
 def summary(data: dict | None = None) -> list[dict]:

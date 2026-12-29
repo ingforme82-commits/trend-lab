@@ -1339,7 +1339,7 @@
       if (top3(k?.theme)) L.push(`🏷️ 한국 주도 테마: ${top3(k.theme)}`);
       const hk = leaders && leaders.hourly && leaders.hourly.kr && (leaders.hourly.kr.slots || [])[0];
       if (hk && hk.live) L.push(`⏱ 이번 시간(${hk.h}시~) 강세: ${(hk.sectors || []).slice(0, 2).map((g) => `${esc(g.name)} ${sg2(g.slot)}`).join(" · ")} | ${(hk.stocks || []).slice(0, 3).map((r) => `${esc(r.name)} ${sg2(r.slot)}`).join(" · ")}`);
-      if (s7 && s7.s7 && s7.day === today) {
+      if (s7 && s7.s7 && s7.day === today && !s7PreOpen(s7)) {
         const kk = s7.kospi || {};
         L.push(`🏛️ S7 지수 기여 ${s7.s7.pts > 0 ? "+" : ""}${s7.s7.pts}p${s7.s7.share != null ? `(지수 변화의 ${s7.s7.share}%)` : ""} · S7 제외 코스피 ${sg2(s7.s7.ex_chg)} · 코스피 외국인 ${kk.frgn != null ? Math.round(kk.frgn).toLocaleString("ko-KR") + "억" : "-"} · 기관 ${kk.org != null ? Math.round(kk.org).toLocaleString("ko-KR") + "억" : "-"} · 프로그램 ${kk.prog != null ? Math.round(kk.prog).toLocaleString("ko-KR") + "억" : "-"}`);
       }
@@ -2388,6 +2388,23 @@ SOFTWARE.
     tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${t.label}</text></g>`);
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·지지와 저항·5일선">${s}</svg>`;   // 12/20 운영자: 차트 아래 설명 줄 없음(가격은 오른쪽 칸)
   }
+  // 08:00 직후(추세 피드가 아직 어제 봉일 때)나 프리장 봉이 안 오는 종목(삼성전자우): 넥장 실제 시·고·저가로 오늘 봉을 붙인다. 판정용 원본은 그대로.
+  function chKrPre(regular, now = Date.now()) {
+    const rows = regular.rows || [], last = rows.at(-1), v = chNx(regular.code, now);
+    if (!last || !v || v.session !== "프리" || !Array.isArray(v.ohlc) || v.ohlc.length !== 4 || !v.ohlc.every((x) => x > 0)) return regular;
+    const md = kstDay(v.at).slice(5).replace("-", "/"), base = last[4];
+    if (kstDay(v.at) !== kstDay(now) || last[0] === md || !(base > 0)) return regular;
+    if (regular.display?.live && regular.display.day === md) return regular;
+    const o = v.ohlc[0], all = [...rows, [md, ...v.ohlc]];
+    const up = regular.up_now + regular.su, lo = regular.lo_now + regular.sl;
+    const d = {rows: all, reg_closes: rows.map((r) => [r[0], r[4]]), day: md, px: v.px, base, base_day: last[0], change_basis: "정규장 종가",
+      up_now: up, lo_now: lo, up_next: up + regular.su, lo_next: lo + regular.sl, gap_next: ((up + regular.su) / v.px - 1) * 100, gap_low: (lo / v.px - 1) * 100,
+      ma5: all.slice(-5).reduce((a, r) => a + r[4], 0) / Math.min(5, all.length),
+      candle: {name: v.px > o ? "양봉" : v.px < o ? "음봉" : "보합", kind: v.px > o ? "up" : v.px < o ? "dn" : "flat"},
+      live: true, stale: false, session: "NXT 프리", source_at: v.at, checked_at: now, reference_only: true, signal_eligible: false};
+    d.state = chState({...regular, ...d}, v.px);
+    return {...regular, display: d};
+  }
   // 12/29 운영자 "난야·왈신 차트 안 보임": 거래소 시세에 차트 자료(trend)가 없어도 추세 피드의 일봉이 있으면 그 차트를 그린다.
   // 오늘 봉이 있으면 현재가만 맞추고, 없으면 전일 종가가 이어질 때만 오늘 봉을 붙인다. 이어지지 않으면 null(가격만 표시).
   function chTwBars(it, quote, md) {
@@ -2411,6 +2428,7 @@ SOFTWARE.
     return o;
   }
   function chMarketQuote(regular, cc) {
+    if (cc === "kr") regular = chKrPre(regular);
     // 11/28 운영자: 장 마감 뒤(넥장·애프터 거래 끝)엔 카드 현재가·등락 = 그날 정규장 종가·등락. 끝난 시간외 값(NXT 마지막 −0.06%)을
     // 일간 등락처럼 머리에 쓰지 않고, 시간외는 종가 칸·보조 줄로만 보인다. CME 선물(24시간)은 그대로.
     const display = regular.display;
@@ -2542,8 +2560,20 @@ SOFTWARE.
     if (Math.max(it.gap_next, it.res_h ? (it.res_h / px - 1) * 100 : -Infinity) <= 3) return "상단 근접";
     return "채널 안";
   }
+  // 12/30 운영자 "8시 시작하면 바로 · 프리장부터 실시간": 웹소켓 3종목 밖의 넥장 종목은 서버가 약 2초마다 모은 체결(rt.nx)을 쓴다.
+  // 종목 체결이 뜸할 수 있어 '모은 시각'이 15초 안이면 그 종목의 마지막 체결로 본다.
+  function chNx(code, now = Date.now()) {
+    const n = (window.trlRt || {}).nx, v = n && n.q && n.q[code];
+    if (!v || !(v.px > 0) || !Number.isFinite(v.at) || !(now - n.at <= 15000 && n.at <= now + 1000) || v.at > now + 1000 || n.session !== v.session) return null;
+    return v;
+  }
   function chLive(it) {
-    const k = CH_RT[it.code], q = k && ((window.trlRt || {}).q || {})[k];
+    const k = CH_RT[it.code];
+    let q = k && ((window.trlRt || {}).q || {})[k];
+    if ((!q || Date.now() - q.at > 15000) && /^NXT (프리|애프터)$/.test(it.session || "")) {
+      const v = chNx(it.code);
+      if (v && it.session === `NXT ${v.session}` && !(it.source_at > v.at)) q = {px: v.px, at: Date.now(), mk: "NXT"};
+    }
     if (!q || !(q.px > 0) || !Number.isFinite(q.at) || Date.now() - q.at > 15000 || q.at > Date.now() + 1000 || !it.live || !(it.rows || []).length) return it;
     if (it.code === "005935" && (q.mk !== "NXT" || !/^NXT (프리|애프터)$/.test(it.session || ""))) return it;
     const rows = it.rows.map((r) => r.slice()), n = rows.length, last = rows[n - 1];
@@ -2733,7 +2763,8 @@ SOFTWARE.
   let chanRtSig = "";
   if (typeof window.addEventListener === "function") window.addEventListener("trl:quotes", () => {   // 실시간 값이 바뀌었을 때만 다시 그림
     const c = window.trlChan, q = (window.trlRt || {}).q || {}; if (!c) return;
-    const sig = Object.values(CH_RT).map((k) => q[k] ? `${k}:${q[k].px}` : "").join("|");
+    const nq = ((window.trlRt || {}).nx || {}).q || {};
+    const sig = Object.values(CH_RT).map((k) => q[k] ? `${k}:${q[k].px}` : "").join("|") + "|" + Object.keys(nq).map((k) => `${k}:${nq[k].px}`).join("|");
     if (sig !== chanRtSig) { chanRtSig = sig; drawChan(); }
   });
   /* ── 📐 추세 상태(12/20 운영자 승인): 주요 지수가 5일선 위·아래인지 숫자로만 — 매매 권유·방향 판단 문구 없음 ── */
@@ -2777,7 +2808,8 @@ SOFTWARE.
     box.hidden = false;
     const sgBox = q("#chanSig"), liveItems = [];
     const live = allGroups.some((g) => g.items.some((it) => it.display ? it.display.live : it.live));
-    const rtOn = Object.values(CH_RT).some((k) => { const r = ((window.trlRt || {}).q || {})[k]; return r && Date.now() - r.at < 15000; });
+    const rtOn = Object.values(CH_RT).some((k) => { const r = ((window.trlRt || {}).q || {})[k]; return r && Date.now() - r.at < 15000; })
+      || Object.keys(((window.trlRt || {}).nx || {}).q || {}).some((k) => chNx(k));
     const at = Math.max(c?.at || 0, ...asiaGroups.map((g) => g.items[0].source_at || 0));
     q("#chanStamp").textContent = `${hm(at)} KST${live ? " · 진행 중인 봉 포함" : ""}${rtOn ? " · 일부 실시간 체결" : ""}`;
     let html = "", lastC = null;
@@ -2994,30 +3026,56 @@ SOFTWARE.
     if (r.prog.scope) return `${eokS(r.prog.amt)}<small class="fl-k">매동 잠정 · ${esc(r.prog.hm)}</small>`;
     return progCell(r);
   }
-  /* ── 넥장(NXT) 프리·애프터 현재가(12/7 운영자 "8시 프리장까지 각 종목 반영") — Oracle /nx, 1분마다 · 등락은 KRX 종가 대비 ── */
-  let nx = null, nxBusy = false;
-  function nxOpen() {
-    const d = new Date(Date.now() + 9 * 3600e3), wd = d.getUTCDay(), t = d.getUTCHours() * 100 + d.getUTCMinutes();
-    return wd > 0 && wd < 6 && ((t >= 800 && t < 850) || (t >= 1530 && t < 2000));
+  /* ── 넥장(NXT) 프리·애프터 현재가 · 등락은 KRX 종가 대비. 12/30 운영자 "8시 시작하면 바로 · 프리장부터 실시간":
+     ① 서버가 약 2초마다 모은 값(/rt 의 nx) ② 그 밖의 ⭐ 내 종목은 /nx(15초) ③ 실시간 통로가 끊기면 속보 자료에 실린 값(s7.nx) — 종목마다 체결이 더 최근인 것 ── */
+  let nx = null, nxHttp = null, nxBusy = false, nxSig = "";
+  function nxSession(now = Date.now()) {
+    const d = new Date(now + 9 * 3600e3), wd = d.getUTCDay(), t = d.getUTCHours() * 100 + d.getUTCMinutes();
+    return wd < 1 || wd > 5 ? null : t >= 800 && t < 850 ? "프리" : t >= 1530 && t < 2000 ? "애프터" : null;
   }
-  function loadNx() {
-    if (!nxOpen()) {
-      if (nx) { nx = null; window.trlNx = null; drawS7(); document.dispatchEvent(new Event("trl-nx")); }
-      return;
+  function nxPick(sources, session, now = Date.now()) {
+    const out = {};
+    if (session) for (const src of sources) for (const [code, v] of Object.entries((src && src.q) || {})) {
+      if (!v || !(v.px > 0) || v.session !== session || !(v.at > 0) || v.at > now + 1000 || kstDay(v.at) !== kstDay(now)) continue;
+      if (!out[code] || v.at > out[code].at) out[code] = v;
     }
-    const base = window.trlRtUrl; if (!base || nxBusy) return;
+    return Object.keys(out).length ? {session, q: out} : null;
+  }
+  function nxRefresh() {
+    const session = nxSession(), rt = (window.trlRt || {}).nx, fast = rt && Date.now() - rt.at < 20000 ? rt : null;
+    nx = nxPick([fast, nxHttp, s7 && s7.nx], session);
+    window.trlNx = nx;
+    const sig = nx ? session + Object.keys(nx.q).sort().map((c) => `${c}:${nx.q[c].px}:${hm(nx.q[c].at)}`).join("|") : "";
+    if (sig === nxSig) return false;
+    nxSig = sig;
+    return true;
+  }
+  function nxDraw() { if (nxRefresh()) { drawS7(); document.dispatchEvent(new Event("trl-nx")); } }
+  function loadNx() {
+    nxDraw();
+    if (!nxSession()) { nxHttp = null; return; }
+    const base = window.trlRtUrl; if (!base || nxBusy || document.hidden) return;
+    const rt = (window.trlRt || {}).nx, fast = rt && Date.now() - rt.at < 20000 ? rt.q || {} : {};
     const codes = [...new Set([...((s7 && s7.rows) || []).map((r) => String(r.code)),
-      ...(window.trlMineCodes || [])].filter((c) => /^[0-9][0-9A-Z]{5}$/.test(c)))].slice(0, 20);
+      ...(window.trlMineCodes || [])].filter((c) => /^[0-9][0-9A-Z]{5}$/.test(c) && !fast[c]))].slice(0, 20);
     if (!codes.length) return;
     nxBusy = true;
-    fetch(`${base}/nx?codes=${codes.join(",")}`, { mode: "cors" }).then((r) => r.ok ? r.json() : null)
-      .then((j) => { if (j && j.q && j.session) { nx = j; window.trlNx = j; drawS7(); document.dispatchEvent(new Event("trl-nx")); } })
+    fetch(`${base}/nx?codes=${codes.join(",")}`, { mode: "cors", signal: AbortSignal.timeout(8000) }).then((r) => r.ok ? r.json() : null)
+      .then((j) => { if (j && j.q && j.session) { nxHttp = j; nxDraw(); } })
       .catch(() => {}).finally(() => { nxBusy = false; });
   }
   window.trlLoadNx = loadNx;
-  setInterval(loadNx, 60000); setTimeout(loadNx, 2500); setTimeout(loadNx, 8000);
+  if (typeof window.addEventListener === "function") window.addEventListener("trl:quotes", nxDraw);   // 2초마다 받는 값이 바뀌었을 때만 다시 그림
+  setInterval(loadNx, 15000); setTimeout(loadNx, 2500); setTimeout(loadNx, 6000);
+  // KRX 개장 전(평일 07:00~09:00): 거래가 없어 0 으로 오는 지수·기여·수급을 '보합·0억'처럼 보이지 않게 한다
+  function s7PreOpen(d, now = Date.now()) {
+    const k = new Date(now + 9 * 3600e3), t = k.getUTCHours() * 100 + k.getUTCMinutes();
+    return !!d && !d.open && t >= 700 && t < 900 && d.day === kstDay(now);
+  }
   function drawS7() {
     const box = q("#s7Box"); if (!box) return;
+    nxRefresh();
+    const scrollX = box.querySelector(".fl-scroll")?.scrollLeft || 0, before = s7PreOpen(s7);
     if (!s7 || !(s7.rows || []).length) { box.hidden = true; return; }
     box.hidden = false;
     const k = s7.kospi || {}, s = s7.s7 || {};
@@ -3025,12 +3083,12 @@ SOFTWARE.
     const ek = (v) => v == null ? "-" : `<b class="${cls(v)}">${v > 0 ? "+" : ""}${Math.round(v).toLocaleString("ko-KR")}억</b>`;
     const mx = Math.max(...s7.rows.map((r) => Math.abs(r.pts || 0)), 1);
     const bar = (v) => `<span class="s7-bar"><i class="${v >= 0 ? "s7-u" : "s7-d"}" style="width:${Math.round(Math.abs(v || 0) / mx * 100)}%"></i></span>`;
-    const nq = (nx && nx.session && nx.q) || {}, nxOn = !s7.open && Object.keys(nq).length > 0, pre = nxOn && nx.session === "프리";
-    const partial = s7.reconcile, st = `${hm(s7.at)} 기준${s7.open ? " · 1분마다 갱신" : nxOn ? "" : " · 장 마감"}${partial ? " · 일부 종목 시세 확인 중" : ""}`;
-    const nxSt = nxOn ? ` <small class="s7-nx-st">${pre ? "넥장 프리 진행 중 · KRX 개장 전" : "넥장 애프터 진행 중 · KRX 마감"}</small>` : "";
+    const nq = (nx && nx.session && nx.q) || {}, nxOn = !s7.open && Object.keys(nq).length > 0, pre = before || (nxOn && nx.session === "프리");
+    const partial = s7.reconcile, st = `${hm(s7.at)} 기준${s7.open ? " · 1분마다 갱신" : nxOn ? "" : before ? " · KRX 개장 전" : " · 장 마감"}${partial ? " · 일부 종목 시세 확인 중" : ""}`;
+    const nxSt = nxOn ? ` <small class="s7-nx-st">${nx.session === "프리" ? "넥장 프리 진행 중 · KRX 개장 전" : "넥장 애프터 진행 중 · KRX 마감"}</small>` : "";
     const nxCell = (r) => { const v = nq[String(r.code)]; return v ? `<span class="mn">${(+v.px).toLocaleString("ko-KR")}</span> ${v.chg != null ? pct(v.chg) : ""}${v.at > 0 ? `<small class="fl-k">${hm(v.at)} KST${v.time_kind === "1분봉" ? " · 1분봉" : ""}</small>` : ""}` : '<span class="dim">-</span>'; };
     const body = sortRows(s7.rows, "s7").map((r) => `<tr><td class="fl-n">${esc(r.name)}</td><td>${pre ? '<span class="dim">개장 전</span>' : pct(r.chg)}</td>${nxOn ? `<td>${nxCell(r)}</td>` : ""}
-      <td class="s7-c">${partial ? (r.indexUnverified ? '<span class="dim">대조 중</span>' : r.code === "005935" ? '<span class="dim">지수 미포함</span>' : '<span class="dim">재계산 중</span>') : r.w == null ? '<span class="dim">지수 미포함</span>' : `${pt(r.pts)}${bar(r.pts)}`}</td><td>${partial ? (r.code === "005935" ? "-" : '<span class="dim">대조 중</span>') : r.w == null ? "-" : r.w.toFixed(1) + "%"}</td>
+      <td class="s7-c">${partial ? (r.indexUnverified ? '<span class="dim">대조 중</span>' : r.code === "005935" ? '<span class="dim">지수 미포함</span>' : '<span class="dim">재계산 중</span>') : r.w == null ? '<span class="dim">지수 미포함</span>' : before ? '<span class="dim">개장 전</span>' : `${pt(r.pts)}${bar(r.pts)}`}</td><td>${partial ? (r.code === "005935" ? "-" : '<span class="dim">대조 중</span>') : r.w == null ? "-" : r.w.toFixed(1) + "%"}</td>
       <td>${r.val ? eok(r.val) : "-"}</td><td>${s7IntegratedShares(r.win_integrated, "qty") || (r.win ? eokS(r.win.amt) : "-")}</td><td>${s7IntegratedShares(r.inv_integrated, "frgn_qty") || invCell(r, "frgn")}</td><td>${s7IntegratedShares(r.inv_integrated, "org_qty") || s7Org(r)}</td>
       <td class="fl-5">${r.inv ? `${eokS(r.inv.frgn3 ?? r.inv.frgn5)} / ${eokS(r.inv.org3 ?? r.inv.org5)}` : "-"}</td><td>${s7Program(r)}</td></tr>`).join("");
     const orgRows = s7.rows.map((r) => {
@@ -3046,18 +3104,19 @@ SOFTWARE.
       ["코스피200 주간선물", "코스피200 야간선물"].includes(f.name) && Number.isFinite(f.px));
     box.innerHTML = `<p class="spot-h">🏛️ S7 · 코스피 영향 큰 7종목 <small>${st}</small>${nxSt}</p>
       <div class="s7-sum">
-        <div><span>코스피</span><b>${(+k.px).toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b> ${pct(k.chg)} ${pt(k.pts)}</div>
-        <div><span>S7 기여</span>${partial ? '<b class="dim">재검증 중</b>' : `${pt(s.pts)} <small>${s.share != null ? `지수 변화의 ${s.share}%` : ""} · 비중 ${s.w}%</small>`}</div>
-        <div><span>S7 제외 코스피</span>${partial ? '<b class="dim">재검증 중</b>' : `${s.ex_chg != null ? pct(s.ex_chg) : "-"} ${pt(s.ex_pts)}`}</div>
-        <div><span>상승·하락 종목</span><b>${k.up != null ? `${k.up} / ${k.dn}` : "-"}</b></div>
+        <div><span>코스피</span><b>${(+k.px).toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b> ${before ? '<span class="dim">전일 종가</span>' : `${pct(k.chg)} ${pt(k.pts)}`}</div>
+        <div><span>S7 기여</span>${partial ? '<b class="dim">재검증 중</b>' : before ? '<span class="dim">개장 전</span>' : `${pt(s.pts)} <small>${s.share != null ? `지수 변화의 ${s.share}%` : ""} · 비중 ${s.w}%</small>`}</div>
+        <div><span>S7 제외 코스피</span>${partial ? '<b class="dim">재검증 중</b>' : before ? '<span class="dim">개장 전</span>' : `${s.ex_chg != null ? pct(s.ex_chg) : "-"} ${pt(s.ex_pts)}`}</div>
+        <div><span>상승·하락 종목</span><b>${before ? '<span class="dim">개장 전</span>' : k.up != null ? `${k.up} / ${k.dn}` : "-"}</b></div>
         <div><span>S7 기관 합계 <small>${orgBasis} · ${orgRows.length}/7종목</small></span>${eokS(orgToday)}</div>
-        <div><span>코스피 투자자 <small>${k.flow_day ? md(k.flow_day.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3")) : ""}${s7.open ? " · 장중 잠정" : ""}</small></span>개인 ${ek(k.ind)} · 외국인 ${ek(k.frgn)} · 기관 ${ek(k.org)}</div>
+        <div><span>코스피 투자자 <small>${k.flow_day ? md(k.flow_day.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3")) : ""}${s7.open ? " · 장중 잠정" : ""}</small></span>${before ? '<span class="dim">개장 전</span>' : `개인 ${ek(k.ind)} · 외국인 ${ek(k.frgn)} · 기관 ${ek(k.org)}`}</div>
         ${frgnTurnRow(s7.frgn_turn)}
-        <div><span>코스닥 투자자 <small>${s7.kosdaq?.flow_day ? md(s7.kosdaq.flow_day.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3")) : ""}</small></span>${s7.kosdaq?.px ? `<b>${(+s7.kosdaq.px).toLocaleString("ko-KR", {minimumFractionDigits:2,maximumFractionDigits:2})}</b> ${pct(s7.kosdaq.chg)} · ` : ""}개인 ${ek(s7.kosdaq?.ind)} · 외국인 ${ek(s7.kosdaq?.frgn)} · 기관 ${ek(s7.kosdaq?.org)}</div>
-        <div><span>프로그램 매매</span>차익 ${ek(k.arb)} · 비차익 ${ek(k.nonarb)} · 합계 ${ek(k.prog)}</div>
+        <div><span>코스닥 투자자 <small>${s7.kosdaq?.flow_day ? md(s7.kosdaq.flow_day.replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3")) : ""}</small></span>${s7.kosdaq?.px ? `<b>${(+s7.kosdaq.px).toLocaleString("ko-KR", {minimumFractionDigits:2,maximumFractionDigits:2})}</b> ${before ? '<span class="dim">전일 종가</span>' : pct(s7.kosdaq.chg)} · ` : ""}${before ? '<span class="dim">개장 전</span>' : `개인 ${ek(s7.kosdaq?.ind)} · 외국인 ${ek(s7.kosdaq?.frgn)} · 기관 ${ek(s7.kosdaq?.org)}`}</div>
+        <div><span>프로그램 매매</span>${before ? '<span class="dim">개장 전</span>' : `차익 ${ek(k.arb)} · 비차익 ${ek(k.nonarb)} · 합계 ${ek(k.prog)}`}</div>
         ${futures.map((f) => `<div><span>${esc(f.name)}</span><b>${f.px.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}</b> ${f.chg == null ? "" : pct(f.chg)}${f.base ? ` <small>기준 ${esc(f.base)}</small>` : ""}</div>`).join("")}
       </div>
-      <div class="fl-scroll"><table class="fl-t"><tr>${sth("s7", "name", "종목")}${sth("s7", "chg", "등락")}${nxOn ? `<th>넥장<small>${pre ? "프리" : "애프터"} · KRX 종가 대비</small></th>` : ""}${sth("s7", "pts", "지수 기여", "추정 포인트")}${sth("s7", "w", "코스피 비중", "전일 시총")}${sth("s7", "val", "거래대금", "통합")}${sth("s7", "win", "외국계 창구", "오늘")}${sth("s7", "frgn", "외국인", invSub(s7.rows, invDay ? md(invDay.day) : ""))}${sth("s7", "org", "기관", invSub(s7.rows, invDay ? md(invDay.day) : ""))}${sth("s7", "s5", "외국인·기관", "3일 합계")}${sth("s7", "prog", "프로그램", "오늘 순매수")}</tr>${body}</table></div>`;
+      <div class="fl-scroll"><table class="fl-t"><tr>${sth("s7", "name", "종목")}${sth("s7", "chg", "등락")}${nxOn ? `<th>넥장<small>${nx.session} · KRX 종가 대비</small></th>` : ""}${sth("s7", "pts", "지수 기여", "추정 포인트")}${sth("s7", "w", "코스피 비중", "전일 시총")}${sth("s7", "val", "거래대금", "통합")}${sth("s7", "win", "외국계 창구", "오늘")}${sth("s7", "frgn", "외국인", invSub(s7.rows, invDay ? md(invDay.day) : ""))}${sth("s7", "org", "기관", invSub(s7.rows, invDay ? md(invDay.day) : ""))}${sth("s7", "s5", "외국인·기관", "3일 합계")}${sth("s7", "prog", "프로그램", "오늘 순매수")}</tr>${body}</table></div>`;
+    if (scrollX) { const sc = box.querySelector(".fl-scroll"); if (sc) sc.scrollLeft = scrollX; }   // 2초마다 다시 그려도 옆으로 민 자리 유지
   }
   function drawFlows() {
     const box = q("#flowBox"); if (!box) return;

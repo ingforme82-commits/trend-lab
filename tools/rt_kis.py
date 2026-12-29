@@ -21,6 +21,7 @@ import os
 import socket
 import struct
 import sys
+import threading
 import time
 import urllib.request
 from pathlib import Path
@@ -43,16 +44,22 @@ SUBS = SUBS_KR + SUBS_NXT + SUBS_US
 def subs_now(now: float | None = None) -> list[tuple]:
     from datetime import datetime, timedelta, timezone
     k = datetime.fromtimestamp(now or time.time(), timezone(timedelta(hours=9)))
-    m = k.hour * 60 + k.minute
-    if k.weekday() < 5 and 9 * 60 <= m < 15 * 60 + 30:      # KRX 정규장
+    m = k.hour * 60 + k.minute + (0.5 if k.second >= 30 else 0)   # 12/30: 장 시작 30초 전에 미리 바꿔 붙는다(8시·9시 첫 체결부터)
+    if k.weekday() < 5 and 9 * 60 - 0.5 <= m < 15 * 60 + 30:      # KRX 정규장
         return SUBS_KR[:MAX_SUBS]
-    if k.weekday() < 5 and 8 * 60 <= m < 20 * 60:           # NXT 프리마켓(08:00~08:50)·애프터마켓(15:40~20:00) — 단일가 구간 포함
+    if k.weekday() < 5 and 8 * 60 - 0.5 <= m < 20 * 60:           # NXT 프리마켓(08:00~08:50)·애프터마켓(15:40~20:00) — 단일가 구간 포함
         return SUBS_NXT[:MAX_SUBS]
     return SUBS_US[:MAX_SUBS]
 
 
 # 체결 메시지에서 (현재가, 부호, 전일 대비, 시각) 칸 위치
 FIELDS = {"H0STCNT0": (2, 3, 4, 1), "H0UNCNT0": (2, 3, 4, 1), "H0UPCNT0": (2, 3, 4, 1), "HDFSCNT0": (11, 12, 13, 7)}
+
+
+def wait_s(now: float | None = None) -> float:
+    """체결이 없어도 장 시작 30초 전(07:59:30·08:59:30)에 깨어나 종목을 바꾸게 할 대기 시간(초, 1~20)."""
+    left = 30 - (now or time.time()) % 60
+    return max(1.0, min(20.0, left + 0.2)) if left > 0 else 20.0
 
 
 def approval_key() -> str:
@@ -212,6 +219,7 @@ def run(seconds: float | None = None, verbose: bool = False) -> dict:
                 if time.time() - last_w >= 30:
                     write(state)
                     last_w = time.time()
+                ws.s.settimeout(wait_s())
                 try:
                     m = ws.recv()
                 except socket.timeout:
@@ -226,6 +234,8 @@ def run(seconds: float | None = None, verbose: bool = False) -> dict:
                         acks.append(f"{h.get('tr_id')} {h.get('tr_key')}: {b.get('msg1', '').strip()}")
                         if verbose:
                             print("  구독", acks[-1])
+                        if "ALREADY IN USE" in str(b.get("msg1")):   # 직전 접속이 아직 안 닫힘 → 조용히 기다리지 말고 다시 붙는다(12/30)
+                            raise ConnectionError("이전 접속 정리 대기")
                     continue
                 for r in parse(m, keymap):
                     r["at"] = int(time.time() * 1000)
@@ -255,6 +265,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", type=float, help="이 초만큼만 받아 보고 끝")
     a = ap.parse_args()
+    if not a.once:                                          # 12/30: 넥장 프리·애프터 전 종목(약 2초마다)
+        import nx_live
+        threading.Thread(target=nx_live.loop, daemon=True).start()
     r = run(a.once, verbose=bool(a.once))
     if a.once:
         print(f"구독 응답 {len(r['acks'])}건 · 받은 종목 {len(r['q'])}개 → {OUT}")

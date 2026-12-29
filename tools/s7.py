@@ -394,7 +394,18 @@ def build() -> dict:
     qdiff, qsign = abs(_n(qd.get("compareToPreviousClosePriceRaw"))), _sign(qd)
     qprev = qpx - qsign * qdiff if qpx else 0
     qday = str(qd.get("localTradedAt", ""))[:10] or qg.get("day", "")
-    return {"at": int(t * 1000), "open": is_open, "day": kday,
+    nx = None
+    try:                                                     # 12/30: 실시간 통로가 끊겨도 프리·애프터 현재가가 표에 남게 함께 싣는다
+        import daily_q
+        ns = daily_q.nx_session(datetime.now(KST))
+        if ns:
+            import nx_live
+            fast = nx_live.read()
+            q = (fast or {}).get("q") or daily_q.nx_fetch(list(S7), datetime.now(KST))
+            nx = {"session": ns, "q": {c: v for c, v in q.items() if c in S7}}
+    except Exception:  # noqa: BLE001
+        nx = None
+    return {"at": int(t * 1000), "open": is_open, "day": kday, **({"nx": nx} if nx else {}),
             "quote_source": "KB Open API IVU10140" if kb_quotes else "Naver realtime fallback",
             "kospi": {"px": kpx, "prev": kprev, "pts": round(kpts, 2), "chg": round(kpts / kprev * 100, 2) if kprev else 0.0,
                       **{k: ig.get(k) for k in ("ind", "frgn", "org", "arb", "nonarb", "prog", "up", "dn")},
