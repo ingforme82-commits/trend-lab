@@ -2388,6 +2388,28 @@ SOFTWARE.
     tags.forEach((t) => s += `<g class="ch-tag ${t.k}"><rect x="${W - M.r + 2}" y="${t.y - 7}" width="${M.r - 3}" height="14" rx="3"/><text x="${W - M.r + 5}" y="${t.y + 4}">${t.label}</text></g>`);
     return `<svg class="ch-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(it.name)} 일봉·지지와 저항·5일선">${s}</svg>`;   // 12/20 운영자: 차트 아래 설명 줄 없음(가격은 오른쪽 칸)
   }
+  // 12/29 운영자 "난야·왈신 차트 안 보임": 거래소 시세에 차트 자료(trend)가 없어도 추세 피드의 일봉이 있으면 그 차트를 그린다.
+  // 오늘 봉이 있으면 현재가만 맞추고, 없으면 전일 종가가 이어질 때만 오늘 봉을 붙인다. 이어지지 않으면 null(가격만 표시).
+  function chTwBars(it, quote, md) {
+    const last = it.rows?.at(-1), px = quote.px;
+    if (!last || it.rows.length < 5) return null;
+    const v = quote.ohlc, ok = Array.isArray(v) && v.length === 4 && v.every((x) => x > 0);
+    if (last[0] === md) {
+      if (last[4] === px) return it;
+      const bar = ok ? [md, ...v] : [md, last[1], Math.max(last[2], px), Math.min(last[3], px), px];
+      return chTwLevels({...it, rows: [...it.rows.slice(0, -1), bar]}, px);
+    }
+    const next = md > last[0] || (last[0].startsWith("12") && md.startsWith("01"));
+    if (!ok || !next || !(Math.abs(last[4] - quote.prev) < 0.01)) return null;
+    const up = it.up_now + it.su, lo = it.lo_now + it.sl;
+    return chTwLevels({...it, rows: [...it.rows, [md, ...v]], up_now: up, lo_now: lo, up_next: up + it.su, lo_next: lo + it.sl}, px);
+  }
+  function chTwLevels(it, px) {
+    const o = {...it, px, ma5: chCl(it).slice(-5).reduce((a, b) => a + b, 0) / 5,
+      gap_next: (it.up_next / px - 1) * 100, gap_low: (it.lo_now / px - 1) * 100};
+    o.state = chState(o, px);
+    return o;
+  }
   function chMarketQuote(regular, cc) {
     // 11/28 운영자: 장 마감 뒤(넥장·애프터 거래 끝)엔 카드 현재가·등락 = 그날 정규장 종가·등락. 끝난 시간외 값(NXT 마지막 −0.06%)을
     // 일간 등락처럼 머리에 쓰지 않고, 시간외는 종가 칸·보조 줄로만 보인다. CME 선물(24시간)은 그대로.
@@ -2446,8 +2468,9 @@ SOFTWARE.
       if (closed || current) {
         const trend = quote.trend?.source_at === quote.at ? quote.trend : null;
         const chg = quote.prev > 0 ? Math.round((quote.px / quote.prev - 1) * 10000) / 100 : quote.chg;
-        return {...(trend || it), day: md, px: quote.px, chg, base: quote.prev,
-          source_at: quote.at, live: !!quote.intraday, stale: false, quoteOnly: !trend};
+        const bars = trend ? null : chTwBars(it, quote, md);
+        return {...(trend ? {odd_days: it.odd_days, wk_res: it.wk_res, ...trend} : bars || it), day: md, px: quote.px, chg, base: quote.prev,
+          source_at: quote.at, live: !!quote.intraday, stale: false, quoteOnly: !trend && !bars};
       }
     }
     if (cc === "tw" && it.live && it.source_at > 0 && !taiwanIntradayCurrent(it.source_at)) {

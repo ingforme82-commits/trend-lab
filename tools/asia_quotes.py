@@ -7,7 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, time
 from zoneinfo import ZoneInfo
 
-from chan import CONF, NBARS, _yahoo, best_anchors, candle, channel, state
+from chan import (CONF, NBARS, ODD, _yahoo, best_anchors, candle, channel, cover_anchors, levels, state,
+                  twse_daily_corrections, twse_fill_gaps)
 from market_extra import _taiex, _yf, taiex_daily, taiex_intraday
 from nh_quotes import REPO, gh
 
@@ -37,12 +38,21 @@ def expired(row, now=None):
 def trend(row, bars, config, live, source):
     if len(bars) < 20:
         return
-    bars = bars[-NBARS:]
+    full = bars
     # 12/7 CTO: 종목별 기준점(anchors_by_code)이 있으면 그것 — 가권은 코스피용 공통 기준점으로 그려 폭 53% '재설정 필요'였다
     anchors = (config.get("anchors_by_code") or {}).get(row["sym"]) or config["anchors"]
-    result = channel(bars, anchors, config.get("contact_rules"), last_closed=not live)
+    # 12/29 CTO "난야·왈신 차트 안 보임": 45봉으로 먼저 자르면 오래된 기준점(난야 10/23·왈신 10/13)이 창 밖으로 밀려 trend 가 통째로
+    # 빠졌다. chan.py(12/26)와 같은 규칙 — 기준점까지 봉을 늘리고, 그래도 안 되면 자체 일봉에서 다시 고른다.
+    rules = {**(config.get("contact_rules") or {}), "exclude_days": ODD.get(row["sym"]) or []}
+    bars = cover_anchors(full, anchors, datetime.now(ZoneInfo("Asia/Seoul")))
+    result = channel(bars, anchors, rules, last_closed=not live)
+    if result is None:
+        anchors = best_anchors(bars, rules)
+        result = channel(bars, anchors, rules, last_closed=not live) if anchors else None
     if result is None:
         return
+    if len(bars) > NBARS:
+        result.update(levels(bars[-NBARS:], bars[-1][4], exclude_days=rules["exclude_days"]))
     day, o, h, l, px = bars[-1]
     prev = bars[-2][4]
     row["trend"] = {
@@ -51,6 +61,9 @@ def trend(row, bars, config, live, source):
         "candle": candle(o, h, l, px, prev), "state": state(result, px, live),
         "rows": bars, "source": source, "source_at": row["at"],
     }
+    odd = [bar[0] for bar in bars if bar[0] in rules["exclude_days"]]
+    if odd:
+        row["trend"]["odd_days"] = odd
 
 
 def add_japan_trend(row, config=None):
@@ -224,13 +237,17 @@ def taiwan_stocks():
             return None
         row = {"sym": sym, "name": name, "region": "대만", "px": px, "at": at,
                "chg": round((px / prev - 1) * 100, 2), "prev": prev,
-               "day": traded.strftime("%m/%d"), "source": "TWSE 체결", "intraday": traded.hour * 100 + traded.minute < 1330}
+               "day": traded.strftime("%m/%d"), "source": "TWSE 체결", "intraday": traded.hour * 100 + traded.minute < 1330,
+               "ohlc": [op, hi, lo, px]}                      # 12/29: trend 가 없어도 화면이 오늘 봉을 그릴 수 있게
         try:
             bars = _yahoo(sym, "3mo", "1d")
             if bars and bars[-1][0] == row["day"]:
                 bars.pop()
-            if bars and abs(bars[-1][4] - prev) < 0.01:
+            if bars:
+                # 야후 일봉에 직전 거래일이 빠지면(12/17·12/28) 전일 종가가 안 맞아 차트가 사라졌다 → 거래소 일별 시세로 먼저 채움
                 bars.append([row["day"], op, hi, lo, px])
+                bars = twse_fill_gaps(sym, twse_daily_corrections(sym, bars, now), now)
+            if len(bars) > 1 and bars[-1][0] == row["day"] and abs(bars[-2][4] - prev) < 0.01:
                 trend(row, bars, config, row["intraday"], row["source"])
         except (OSError, ValueError, KeyError, TypeError, IndexError):
             pass

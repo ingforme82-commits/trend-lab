@@ -72,7 +72,8 @@ class TaiexAnchors(unittest.TestCase):
         import asia_quotes
         cfg = {"anchors": {"hi1": ["01/01", "01/01"]}, "anchors_by_code": {"TAIEX": {"hi1": ["10/06", "10/06"]}}}
         seen = []
-        with patch.object(asia_quotes, "channel", side_effect=lambda bars, anc, *a, **k: seen.append(anc)):
+        with patch.object(asia_quotes, "channel", side_effect=lambda bars, anc, *a, **k: seen.append(anc)), \
+                patch.object(asia_quotes, "best_anchors", return_value=None):   # 12/29: 대체 기준점 단계는 test_asia_trend_1229 에서
             asia_quotes.trend({"sym": "TAIEX", "name": "가권", "at": 0}, [["10/%02d" % i, 1, 1, 1, 1] for i in range(1, 31)], cfg, False, "t")
             asia_quotes.trend({"sym": "^N225", "name": "니케이", "at": 0}, [["10/%02d" % i, 1, 1, 1, 1] for i in range(1, 31)], cfg, False, "t")
         self.assertEqual(seen, [{"hi1": ["10/06", "10/06"]}, {"hi1": ["01/01", "01/01"]}])
