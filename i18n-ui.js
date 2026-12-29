@@ -41602,6 +41602,138 @@ window.TRL_UI = {
 "vi": "· KOSPI Người nước ngoài {0} tỷ · Tổ chức - {1} tỷ · Chương trình {2} tỷ",
 "id": "· KOSPI Asing {0} miliar · Institusi - {1} miliar · Program {2} miliar",
 "ar": "· أجانب KOSPI {0} مليار. · المؤسسات – {1} مليار. · البرنامج {2} مليار"
+},
+"{0} · Daum | 연합인포맥스 · 여의도스토리 경유": {
+"_mt": 1,
+"en": "{0} · Daum | Via Yonhap Infomax · Yeouido Story",
+"ja": "{0} · Daum |連合インフォマックス・汝矣島ストーリー経由",
+"zh-hans": "{0} · 道姆 |来自 韩联社 Infomax ·汝矣岛故事",
+"zh-hant": "{0} · 道姆 |來自 韓聯社 Infomax ·汝矣島故事",
+"fr": "{0} · Daum | Via Yonhap Infomax · Histoire de Yeouido",
+"de": "{0} · Daum | Über Yonhap Infomax · Yeouido Story",
+"vi": "{0} · Daum | Qua Yonhap Infomax · Câu chuyện Yeouido",
+"id": "{0} · Daum | Melalui Yonhap Infomax · Kisah Yeouido",
+"ar": "{0} · داوم | عبر يونهاب إنفوماكس · قصة يويدو"
+},
+"유니마이크론 · 상한가 일봉·지지와 저항·{0}일선": {
+"_mt": 1,
+"en": "Unimicron · daily price upper limit · support and resistance · {0} first line",
+"ja": "ユニミクロン・上限街一峰・支持と抵抗・{0}一線",
+"zh-hans": "欣兴电子 · 每日价格上限 · 支撑与阻力 · {0}一线",
+"zh-hant": "欣興電子 · 每日價格上限 · 支撐與阻力 · {0}一線",
+"fr": "Unimicron · limite supérieure du prix quotidien · support et résistance · {0} première ligne",
+"de": "Unimicron · Tagespreisobergrenze · Unterstützung und Widerstand · {0} erste Zeile",
+"vi": "Unimicron · giới hạn trên của giá hàng ngày · hỗ trợ và kháng cự · {0} dòng đầu tiên",
+"id": "Unimicron · batas atas harga harian · support dan resistance · {0} baris pertama",
+"ar": "Unimicron · الحد الأعلى للسعر اليومي · الدعم والمقاومة · {0} الخط الأول"
+},
+"속보 코스피, {0}% 반등하며 {1}선…삼전닉스도 강세": {
+"_mt": 1,
+"en": "Breaking News KOSPI rebounds by {0}%, reaching {1} line… Samchunix is also strong.",
+"ja": "速報コスピ、{0}%反騰して{1}線…サムジョンニックスも強い",
+"zh-hans": "突发新闻 KOSPI 反弹 {0}%，触及 {1} 线……Samchunix 也很强劲。",
+"zh-hant": "突發新聞 KOSPI 反彈 {0}%，觸及 {1} 線……Samchunix 也很強勁。",
+"fr": "Dernières nouvelles KOSPI rebondit de {0}%, atteignant la ligne {1}… Samchunix est également fort.",
+"de": "Aktuelle Nachrichten KOSPI erholt sich um {0} % und erreicht die {1}-Linie … Samchunix ist ebenfalls stark.",
+"vi": "Tin nóng KOSPI tăng trở lại {0}%, đạt dòng {1}… Samchunix cũng rất mạnh.",
+"id": "Breaking News KOSPI rebound sebesar {0}%, mencapai garis {1}… Samchunix juga kuat.",
+"ar": "الأخبار العاجلة: ارتداد KOSPI بنسبة {0}% ليصل إلى الخط {1}... Samchunix قوي أيضًا."
+},
+"상승 {0}/{1} · 넥스아이, 지아이이노베이션, 바이오니아": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Nexi, GI Innovation, Bioneer",
+"ja": "上昇{0}/{1}・ネックスアイ、ジアイイノベーション、バイオニア",
+"zh-hans": "崛起 {0}/{1} · Nexi、GI Innovation、Bioneer",
+"zh-hant": "崛起 {0}/{1} · Nexi、GI Innovation、Bioneer",
+"fr": "Montée {0}/{1} · Nexi, GI Innovation, Bioneer",
+"de": "Aufstieg {0}/{1} · Nexi, GI-Innovation, Bioneer",
+"vi": "Rise {0}/{1} · Nexi, GI Đổi mới, Bioneer",
+"id": "Bangkit {0}/{1} · Nexi, Inovasi GI, Bioneer",
+"ar": "الارتفاع {0}/{1} · Nexi، GI Innovation، Bioneer"
+},
+"상승 {0}/{1} · 더블유씨피, 삼성SDI, 상신이디피": {
+"_mt": 1,
+"en": "Rise {0}/{1} · WCP, Samsung SDI, Sangsin EDP",
+"ja": "上昇{0}/{1}・ダブルユーシピ、サムスンSDI、上身イディフィ",
+"zh-hans": "崛起 {0}/{1} · WCP、三星 SDI、相信 EDP",
+"zh-hant": "崛起 {0}/{1} · WCP、三星 SDI、相信 EDP",
+"fr": "Montée {0}/{1} · WCP, Samsung SDI, Sangsin EDP",
+"de": "Rise {0}/{1} · WCP, Samsung SDI, Sangsin EDP",
+"vi": "Tăng {0}/{1} · WCP, Samsung SDI, Sangsin EDP",
+"id": "Naik {0}/{1} · WCP, Samsung SDI, Sangsin EDP",
+"ar": "الارتفاع {0}/{1} · WCP، Samsung SDI، Sangsin EDP"
+},
+"상승 {0}/{1} · 소마젠, 바이오톡스텍, 큐리오시스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Psomagen, Biotoxtech, Curiosis",
+"ja": "上昇{0}/{1}・ソマゼン、バイオトークステック、キュリオシス",
+"zh-hans": "崛起 {0}/{1} · Psomagen、Biotoxtech、Curiosis",
+"zh-hant": "崛起 {0}/{1} · Psomagen、Biotoxtech、Curiosis",
+"fr": "Montée {0}/{1} · Psomagen, Biotoxtech, Curiose",
+"de": "Aufstieg {0}/{1} · Psomagen, Biotoxtech, Curiose",
+"vi": "Rise {0}/{1} · Psomagen, Biotoxtech, Curiosis",
+"id": "Bangkit {0}/{1} · Psomagen, Biotoxtech, Curiosis",
+"ar": "الارتفاع {0}/{1} · بسوماجين، بيوتوكستك، كيوريوسيس"
+},
+"상승 {0}/{1} · 스피어, 니어스랩, 한화시스템": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Sphere, Near Lab, Hanwha Systems",
+"ja": "上昇{0}/{1}・スピア、ニアスラップ、ハンファシステム",
+"zh-hans": "Rise {0}/{1} · Sphere、Near Lab、韩华系统",
+"zh-hant": "Rise {0}/{1} · Sphere、Near Lab、韓華系統",
+"fr": "Rise {0}/{1} · Sphère, Near Lab, Hanwha Systems",
+"de": "Aufstieg {0}/{1} · Kugel, Near Lab, Hanwha Systems",
+"vi": "Rise {0}/{1} · Sphere, Near Lab, Hanwha Systems",
+"id": "Bangkit {0}/{1} · Bola, Dekat Lab, Sistem Hanwha",
+"ar": "الارتفاع {0}/{1} · المجال، بالقرب من المختبر، أنظمة هانوا"
+},
+"상승 {0}/{1} · 파라택시스이더리움, 인터엑스, 네오사피엔스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Parataxis Ethereum, InterX, Neo Sapiens",
+"ja": "上昇{0}/{1} ・パラタクシスイーサリアム、インターエックス、ネオサピエンス",
+"zh-hans": "崛起 {0}/{1} · Parataxis 以太坊、InterX、Neo Sapiens",
+"zh-hant": "崛起 {0}/{1} · Parataxis 以太坊、InterX、Neo Sapiens",
+"fr": "Montée {0}/{1} · Parataxis Ethereum, InterX, Neo Sapiens",
+"de": "Aufstieg {0}/{1} · Parataxis Ethereum, InterX, Neo Sapiens",
+"vi": "Rise {0}/{1} · Parataxis Ethereum, InterX, Neo Sapiens",
+"id": "Bangkit {0}/{1} · Parataxis Ethereum, InterX, Neo Sapiens",
+"ar": "الارتفاع {0}/{1} · Parataxis Ethereum، InterX، Neo Sapiens"
+},
+"· 코스피 외국인 -{0}억 · 기관 -{1}억 · 프로그램 {2}억": {
+"_mt": 1,
+"en": "· KOSPI Foreigners - {0} billion · Institutions - {1} billion · Program {2} billion",
+"ja": "・コスピ外国人-{0}億・機関-{1}億・プログラム{2}億",
+"zh-hans": "· KOSPI 外国人 - {0} 亿 · 机构 - {1} 亿 · 计划 {2} 亿",
+"zh-hant": "· KOSPI 外國人 - {0} 億 · 機構 - {1} 億 · 計劃 {2} 億",
+"fr": "· KOSPI Étrangers - {0} milliards · Institutions - {1} milliards · Programme {2} milliards",
+"de": "· KOSPI-Ausländer – {0} Milliarden · Institutionen – {1} Milliarden · Programm {2} Milliarden",
+"vi": "· KOSPI Người nước ngoài - {0} tỷ · Tổ chức - {1} tỷ · Chương trình {2} tỷ",
+"id": "· KOSPI Asing - {0} miliar · Institusi - {1} miliar · Program {2} miliar",
+"ar": "· أجانب KOSPI - {0} مليار. · المؤسسات - {1} مليار. · البرنامج {2} مليار"
+},
+"파라택시스이더리움": {
+"_mt": 1,
+"en": "ParataxisEthereum",
+"ja": "パラタクシースイーサリウム",
+"zh-hans": "Parataxis以太坊",
+"zh-hant": "Parataxis以太坊",
+"fr": "ParataxisEthereum",
+"de": "ParataxisEthereum",
+"vi": "ParataxisEthereum",
+"id": "ParataksisEthereum",
+"ar": "ParataxisEthereum"
+},
+"🏷️ 한국 주도 테마: 모더나(MODERNA)": {
+"_mt": 1,
+"en": "🏷️ Korea-led theme: MODERNA",
+"ja": "🏷️韓国主導テーマ：モデナ（MODERNA）",
+"zh-hans": "🏷️韩国主导的主题：MODERNA",
+"zh-hant": "🏷️韓國主導的主題：MODERNA",
+"fr": "🏷️ Thème dirigé par la Corée : MODERNA",
+"de": "🏷️ Von Korea geleitetes Thema: MODERNA",
+"vi": "🏷️ Chủ đề do Hàn Quốc chủ trì: MODERNA",
+"id": "🏷️ Tema yang dipimpin Korea: MODERNA",
+"ar": "🏷️ الموضوع الذي تقوده كوريا: MODERNA"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
