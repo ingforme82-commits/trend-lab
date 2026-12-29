@@ -42802,6 +42802,102 @@ window.TRL_UI = {
 "vi": "Rise {0}/{1} · Tập đoàn năng lượng Woodside ADR, Devon Energy, ConocoPhillips",
 "id": "Bangkit {0}/{1} · Grup Energi Woodside ADR, Devon Energy, ConocoPhillips",
 "ar": "الارتفاع {0}/{1} · Woodside Energy Group ADR، Devon Energy، ConocoPhillips"
+},
+"국내 전력기기 {0}사 수주잔고가 {1}년 말 {2}조원에서 {3}월 말 약 {4}조원으로 늘었다는 보도, 가치투자클럽은 공급 부족 지속으로 봄": {
+"_mt": 1,
+"en": "It was reported that the order backlog of domestic power equipment {0} companies increased from {2} trillion won at the end of {1} to about {4} trillion won at the end of {3}, and the Value Investment Club believes that the supply shortage continues.",
+"ja": "国内電力機器{0}社受注残高が{1}年末{2}兆ウォンから{3}月末約{4}兆ウォンに増えたという報道、価値投資クラブは供給不足持続で春",
+"zh-hans": "据报道，国内电力设备{0}公司的订单积压从{1}年底的{2}万亿韩元增加到{3}月底的{4}万亿韩元左右，价值投资俱乐部认为供应短缺仍在持续。",
+"zh-hant": "據報道，國內電力裝置{0}公司的訂單積壓從{1}年底的{2}萬億韓元增加到{3}月底的{4}萬億韓元左右，價值投資俱樂部認為供應短缺仍在持續。",
+"fr": "Il a été rapporté que le carnet de commandes des entreprises nationales d'équipement électrique {0} est passé de {2} billions de won à la fin de {1} à environ {4} billions de won à la fin de {3}, et le Value Investment Club estime que la pénurie d'approvisionnement persiste.",
+"de": "Es wurde berichtet, dass der Auftragsbestand inländischer Energieausrüstungsunternehmen {0} von {2} Billionen Won Ende {1} auf etwa {4} Billionen Won Ende {3} gestiegen ist, und der Value Investment Club geht davon aus, dass die Lieferknappheit anhält.",
+"vi": "Có thông tin cho rằng lượng đơn đặt hàng tồn đọng của các công ty thiết bị điện trong nước {0} đã tăng từ {2} nghìn tỷ won vào cuối {1} lên khoảng {4} nghìn tỷ won vào cuối {3}, và Câu lạc bộ Đầu tư Giá trị tin rằng tình trạng thiếu nguồn cung vẫn tiếp tục.",
+"id": "Dilaporkan bahwa simpanan pesanan peralatan listrik dalam negeri {0} perusahaan meningkat dari {2} triliun won pada akhir {1} menjadi sekitar {4} triliun won pada akhir {3}, dan Value Investment Club percaya bahwa kekurangan pasokan terus berlanjut.",
+"ar": "أفيد أن الطلبيات المتراكمة لمعدات الطاقة المحلية {0} زادت من {2} تريليون وون في نهاية {1} إلى حوالي {4} تريليون وون في نهاية {3}، ويعتقد نادي استثمار القيمة أن نقص العرض مستمر."
+},
+"속보 💾 미국 반도체 섹터:": {
+"_mt": 1,
+"en": "Breaking News 💾 US Semiconductor Sector:",
+"ja": "速報💾アメリカ半導体セクター：",
+"zh-hans": "美国半导体行业突发新闻：",
+"zh-hant": "美國半導體行業突發新聞：",
+"fr": "Dernières nouvelles 💾 Secteur américain des semi-conducteurs :",
+"de": "Aktuelle Nachrichten 💾 US-Halbleitersektor:",
+"vi": "Tin nóng 💾 Ngành bán dẫn Hoa Kỳ:",
+"id": "Berita Terkini 💾 Sektor Semikonduktor AS:",
+"ar": "الأخبار العاجلة 💾 قطاع أشباه الموصلات في الولايات المتحدة:"
+},
+"상승 {0}/{1} · 브릿지바이오 파머, 모더나, 유나이티드 테라퓨틱스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Bridge Bio Pharma, Moderna, United Therapeutics",
+"ja": "上昇{0}/{1}",
+"zh-hans": "崛起 {0}/{1} · Bridge Bio Pharma、Moderna、United Therapeutics",
+"zh-hant": "崛起 {0}/{1} · Bridge Bio Pharma、Moderna、United Therapeutics",
+"fr": "Montée {0}/{1} · Bridge Bio Pharma, Moderna, United Therapeutics",
+"de": "Aufstieg {0}/{1} · Bridge Bio Pharma, Moderna, United Therapeutics",
+"vi": "Rise {0}/{1} · Bridge Bio Pharma, Moderna, United Therapeutics",
+"id": "Bangkit {0}/{1} · Bridge Bio Pharma, Moderna, United Therapeutics",
+"ar": "الارتفاع {0}/{1} · بريدج بيو فارما، موديرنا، يونايتد ثيرابيوتيكس"
+},
+"상승 {0}/{1} · 알트리아그룹, 브리티쉬 아메리칸 토바코 ADR, 필립 모리스 인터내셔널": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Altria Group, British American Tobacco ADR, Philip Morris International",
+"ja": "上昇{0}/{1}・アルトリアグループ、ブリティッシュ・アメリカン・トバコADR、フィリップ・モリス・インターナショナル",
+"zh-hans": "上升 {0}/{1} · 奥驰亚集团、英美烟草 ADR、菲利普莫里斯国际",
+"zh-hant": "上升 {0}/{1} · 奧馳亞集團、英美菸草 ADR、菲利普莫里斯國際",
+"fr": "Hausse {0}/{1} · Groupe Altria, British American Tobacco ADR, Philip Morris International",
+"de": "Rise {0}/{1} · Altria Group, British American Tobacco ADR, Philip Morris International",
+"vi": "Rise {0}/{1} · Tập đoàn Altria, British American Tobacco ADR, Philip Morris International",
+"id": "Bangkit {0}/{1} · Altria Group, British American Tobacco ADR, Philip Morris International",
+"ar": "الارتفاع {0}/{1} · مجموعة التريا، شركة التبغ البريطانية الأمريكية ADR، شركة فيليب موريس إنترناشيونال"
+},
+"상승 {0}/{1} · 타겟, TJX 컴퍼니스, 코스트코 홀세일": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Target, TJX Companies, Costco Wholesale",
+"ja": "上昇{0}/{1} ・ターゲット、TJXカンパニース、コストコホールセール",
+"zh-hans": "上升 {0}/{1} · Target、TJX Companies、Costco Wholesale",
+"zh-hant": "上升 {0}/{1} · Target、TJX Companies、Costco Wholesale",
+"fr": "Hausse {0}/{1} · Cible, sociétés TJX, Costco Wholesale",
+"de": "Rise {0}/{1} · Target, TJX Companies, Costco Wholesale",
+"vi": "Tăng {0}/{1} · Target, Công ty TJX, Bán buôn Costco",
+"id": "Naik {0}/{1} · Target, Perusahaan TJX, Grosir Costco",
+"ar": "الارتفاع {0}/{1} · الهدف، شركات TJX، كوستكو بالجملة"
+},
+"상승 {0}/{1} · 휴마나, 시그나, 엘레반스 헬스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Humana, Signa, Elevance Health",
+"ja": "上昇{0}/{1}・ヒューマナ、シグナ、エレバンスヘルス",
+"zh-hans": "崛起 {0}/{1} · Humana、Signa、Elevance Health",
+"zh-hant": "崛起 {0}/{1} · Humana、Signa、Elevance Health",
+"fr": "Rise {0}/{1} · Humana, Signa, Elevance Santé",
+"de": "Rise {0}/{1} · Humana, Signa, Elevance Health",
+"vi": "Rise {0}/{1} · Humana, Signa, Elevance Health",
+"id": "Bangkit {0}/{1} · Humana, Signa, Elevance Kesehatan",
+"ar": "الارتفاع {0}/{1} · هيومانا، سيجنا، إليفانس هيلث"
+},
+"페일로시티 홀딩": {
+"_mt": 1,
+"en": "Palocity Holding",
+"ja": "フェイロシティホールディング",
+"zh-hans": "帕罗西控股",
+"zh-hant": "帕羅西控股",
+"fr": "Palocité détenant",
+"de": "Palocity Holding",
+"vi": "Palocity Holding",
+"id": "Kepemilikan Palocity",
+"ar": "بالوسيتي القابضة"
+},
+"휴마나": {
+"_mt": 1,
+"en": "humana",
+"ja": "ヒューマナ",
+"zh-hans": "胡马纳",
+"zh-hant": "胡馬納",
+"fr": "humaine",
+"de": "Humana",
+"vi": "nhân loại",
+"id": "kemanusiaan",
+"ar": "Humana"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
