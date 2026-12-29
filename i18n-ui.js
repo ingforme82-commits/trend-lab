@@ -42898,6 +42898,114 @@ window.TRL_UI = {
 "vi": "nhân loại",
 "id": "kemanusiaan",
 "ar": "Humana"
+},
+"속보 [뉴욕증시-{0}보] 산타 랠리 식힌 AI 규제\u001a{1}%대 금리…나스닥 {2}%↓": {
+"_mt": 1,
+"en": "Breaking News [New York Stock Market-{0} Report] AI regulations cool Santa rally {1} Interest rates in the % range… Nasdaq {2}%↓",
+"ja": "速報[ニューヨーク証券市場-{0}ボー]サンタラリー冷やされたAI規制{1}％対金利…ナスダック {2}%↓",
+"zh-hans": "突发新闻 [纽约股市-{0}报告]人工智能法规冷却圣诞老人集会{1}%范围内的利率...纳斯达克{2}%↓",
+"zh-hant": "突發新聞 [紐約股市-{0}報告]人工智慧法規冷卻聖誕老人集會{1}%範圍內的利率...納斯達克{2}%↓",
+"fr": "Dernières nouvelles [Marché boursier de New York-{0} Rapport] La réglementation sur l'IA refroidit le rallye du Père Noël {1} Taux d'intérêt dans la fourchette %… Nasdaq {2}%↓",
+"de": "Aktuelle Nachrichten [New York Stock Market-{0} Report] KI-Vorschriften kühlen Weihnachtsrallye ab {1} Zinssätze im %-Bereich… Nasdaq {2}%↓",
+"vi": "Tin nóng [Báo cáo Thị trường chứng khoán New York-{0}] AI quy định cuộc biểu tình thú vị của ông già Noel {1} Lãi suất trong phạm vi %… Nasdaq {2}%↓",
+"id": "Berita Terkini [Pasar Saham New York-{0} Laporan] Peraturan AI mendinginkan reli Santa {1} Suku bunga dalam kisaran %… Nasdaq {2}%↓",
+"ar": "الأخبار العاجلة [سوق نيويورك للأوراق المالية-{0} تقرير] لوائح الذكاء الاصطناعي تهدئ مسيرة سانتا {1} أسعار الفائدة في نطاق %... ناسداك {2}%↓"
+},
+"ASE 테크놀로지 홀딩 ADR": {
+"_mt": 1,
+"en": "ASE Technology Holding ADR",
+"ja": "ASEテクノロジーホールディングADR",
+"zh-hans": "日月光科技控股美国存托凭证",
+"zh-hant": "日月光科技控股美國存託憑證",
+"fr": "ASE Technology Holding ADR",
+"de": "ASE Technology Holding ADR",
+"vi": "ASE Technology Holding ADR",
+"id": "Teknologi ASE Memegang ADR",
+"ar": "شركة ASE Technology Holding ADR"
+},
+"GE 에어로스페이스": {
+"_mt": 1,
+"en": "GE Aerospace",
+"ja": "GEエアロスペース",
+"zh-hans": "通用电气航空航天公司",
+"zh-hant": "通用電氣航空航天公司",
+"fr": "GE Aéronautique",
+"de": "GE Aerospace",
+"vi": "Hàng không vũ trụ GE",
+"id": "GE Dirgantara",
+"ar": "جنرال إلكتريك الفضاء"
+},
+"램버스": {
+"_mt": 1,
+"en": "Lambeth",
+"ja": "ランバス",
+"zh-hans": "兰贝斯",
+"zh-hant": "蘭貝斯",
+"fr": "Lambeth",
+"de": "Lambeth",
+"vi": "Lambeth",
+"id": "lambeth",
+"ar": "لامبث"
+},
+"상승 {0}/{1} · ASE 테크놀로지 홀딩 ADR, 글로벌파운드리, 어플라이드 머티어리얼즈": {
+"_mt": 1,
+"en": "Rise {0}/{1} · ASE Technology Holding ADR, Global Foundry, Applied Materials",
+"ja": "上昇{0}/{1}・ASEテクノロジーホールディングADR、グローバルファウンドリ、アプライドマテリアルズ",
+"zh-hans": "崛起 {0}/{1} · 日月光科技控股 ADR、Global Foundry、Applied Materials",
+"zh-hant": "崛起 {0}/{1} · 日月光科技控股 ADR、Global Foundry、Applied Materials",
+"fr": "Hausse {0}/{1} · ASE Technology Holding ADR, fonderie mondiale, matériaux appliqués",
+"de": "Rise {0}/{1} · ASE Technology Holding ADR, Global Foundry, Applied Materials",
+"vi": "Rise {0}/{1} · ASE Technology Holding ADR, Global Foundry, Vật liệu ứng dụng",
+"id": "Bangkit {0}/{1} · Teknologi ASE Memegang ADR, Pengecoran Global, Material Terapan",
+"ar": "الارتفاع {0}/{1} · ASE Technology Holding ADR، المسبك العالمي، المواد التطبيقية"
+},
+"상승 {0}/{1} · 바릭 마이닝, 앵글로골드 아샨티, 로얄 골드": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Barik Mining, AngloGold Ashanti, Royal Gold",
+"ja": "上昇{0}/{1} ・バリックマイニング、アングロゴールドアシャンティ、ロイヤルゴールド",
+"zh-hans": "崛起 {0}/{1} · Barik Mining、AngloGold Ashanti、Royal Gold",
+"zh-hant": "崛起 {0}/{1} · Barik Mining、AngloGold Ashanti、Royal Gold",
+"fr": "Hausse {0}/{1} · Barik Mining, AngloGold Ashanti, Royal Gold",
+"de": "Aufstieg {0}/{1} · Barik Mining, AngloGold Ashanti, Royal Gold",
+"vi": "Rise {0}/{1} · Khai thác Barik, AngloGold Ashanti, Royal Gold",
+"id": "Bangkit {0}/{1} · Penambangan Barik, AngloGold Ashanti, Royal Gold",
+"ar": "الارتفاع {0}/{1} · باريك للتعدين، أنجلو جولد أشانتي، رويال جولد"
+},
+"상승 {0}/{1} · 워터스, 보스턴 사이언티픽, 애질런트 테크놀로지스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Waters, Boston Scientific, Agilent Technologies",
+"ja": "上昇{0}/{1}・ウォーターズ、ボストン・サイエンティフィック、アジレント・テクノロジーズ",
+"zh-hans": "崛起 {0}/{1} · 沃特世、波士顿科学公司、安捷伦科技",
+"zh-hant": "崛起 {0}/{1} · 沃特世、波士頓科學公司、安捷倫科技",
+"fr": "Augmentation {0}/{1} · Waters, Boston Scientific, Agilent Technologies",
+"de": "Rise {0}/{1} · Waters, Boston Scientific, Agilent Technologies",
+"vi": "Rise {0}/{1} · Waters, Boston Scientific, Agilent Technologies",
+"id": "Bangkit {0}/{1} · Waters, Boston Scientific, Agilent Technologies",
+"ar": "صعود {0}/{1} · ووترز، بوسطن العلمية، أجيلنت تكنولوجيز"
+},
+"상승 {0}/{1} · 유비퀴티, 노키아 ADR, 가민": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Ubiquiti, Nokia ADR, Garmin",
+"ja": "上昇{0}/{1}・ユビキティ、ノキアADR、ガーミン",
+"zh-hans": "崛起 {0}/{1} · Ubiquiti、诺基亚 ADR、Garmin",
+"zh-hant": "崛起 {0}/{1} · Ubiquiti、諾基亞 ADR、Garmin",
+"fr": "Montée {0}/{1} · Ubiquiti, Nokia ADR, Garmin",
+"de": "Rise {0}/{1} · Ubiquiti, Nokia ADR, Garmin",
+"vi": "Rise {0}/{1} · Ubiquiti, Nokia ADR, Garmin",
+"id": "Bangkit {0}/{1} · Ubiquiti, Nokia ADR, Garmin",
+"ar": "الارتفاع {0}/{1} · Ubiquiti، Nokia ADR، Garmin"
+},
+"이타우 우니방쿠 홀딩 ADR": {
+"_mt": 1,
+"en": "Itau Unibank Holding ADR",
+"ja": "イタウウニバンクホールディングADR",
+"zh-hans": "Itau Unibank 持有 ADR",
+"zh-hant": "Itau Unibank 持有 ADR",
+"fr": "Itau Unibank Holding ADR",
+"de": "Itau Unibank Holding ADR",
+"vi": "Itau Unibank Holding ADR",
+"id": "Itau Unibank Memegang ADR",
+"ar": "إيتاو يونيبانك القابضة ADR"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
