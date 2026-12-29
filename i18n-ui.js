@@ -41734,6 +41734,114 @@ window.TRL_UI = {
 "vi": "🏷️ Chủ đề do Hàn Quốc chủ trì: MODERNA",
 "id": "🏷️ Tema yang dipimpin Korea: MODERNA",
 "ar": "🏷️ الموضوع الذي تقوده كوريا: MODERNA"
+},
+"테슬라": {
+"_mt": 1,
+"en": "tesla",
+"ja": "テスラ",
+"zh-hans": "特斯拉",
+"zh-hant": "特斯拉",
+"fr": "Tesla",
+"de": "Tesla",
+"vi": "tesla",
+"id": "tesla",
+"ar": "تسلا"
+},
+"· 돌파 포함 선 위 {0}개 · SK하이닉스": {
+"_mt": 1,
+"en": "· {0} above line including breakthrough · SK Hynix",
+"ja": "・突破含む線上{0}個・SKハイニックス",
+"zh-hans": "· {0} 以上线包括突破 · SK 海力士",
+"zh-hant": "· {0} 以上線包括突破 · SK 海力士",
+"fr": "· {0} au-dessus de la ligne, y compris la percée · SK Hynix",
+"de": "· {0} über der Zeile einschließlich Durchbruch · SK Hynix",
+"vi": "· {0} đường trên bao gồm bước đột phá · SK Hynix",
+"id": "· {0} di atas garis termasuk terobosan · SK Hynix",
+"ar": "· {0} السطر أعلاه بما في ذلك الاختراق · SK Hynix"
+},
+", 알멕…": {
+"_mt": 1,
+"en": ", Almec…",
+"ja": "、アルメック…",
+"zh-hans": "、阿尔梅克…",
+"zh-hant": "、阿爾梅克…",
+"fr": ", Almec…",
+"de": ", Almec…",
+"vi": ", Almec…",
+"id": ", Almec…",
+"ar": "، ألميك…"
+},
+"⚛️ 원전 섹터:": {
+"_mt": 1,
+"en": "⚛️ Nuclear power sector:",
+"ja": "⚛️原発セクター：",
+"zh-hans": "⚛️核电领域：",
+"zh-hant": "⚛️核電領域：",
+"fr": "⚛️ Secteur nucléaire :",
+"de": "⚛️ Kernenergiesektor:",
+"vi": "⚛️ Lĩnh vực điện hạt nhân:",
+"id": "⚛️ Sektor tenaga nuklir:",
+"ar": "⚛️ قطاع الطاقة النووية:"
+},
+"현대건설": {
+"_mt": 1,
+"en": "Hyundai Engineering & Construction",
+"ja": "現代建設",
+"zh-hans": "现代工程建设",
+"zh-hant": "現代工程建設",
+"fr": "Ingénierie et construction Hyundai",
+"de": "Hyundai Engineering & Construction",
+"vi": "Hyundai Kỹ thuật & Xây dựng",
+"id": "Rekayasa & Konstruksi Hyundai",
+"ar": "هيونداي للهندسة والبناء"
+},
+"상승 {0}/{1} · HD현대에너지솔루션, 한화솔루션, SK이터닉스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · HD Hyundai Energy Solution, Hanwha Solution, SK Eternix",
+"ja": "上昇{0}/{1}・HD現代エネルギーソリューション、ハンファソリューション、SKイタニクス",
+"zh-hans": "崛起 {0}/{1} · HD 现代能源解决方案、韩华解决方案、SK Eternix",
+"zh-hant": "崛起 {0}/{1} · HD 現代能源解決方案、韓華解決方案、SK Eternix",
+"fr": "Montée {0}/{1} · HD Hyundai Energy Solution, Hanwha Solution, SK Eternix",
+"de": "Aufstieg {0}/{1} · HD Hyundai Energy Solution, Hanwha Solution, SK Eternix",
+"vi": "Rise {0}/{1} · Giải pháp năng lượng HD Hyundai, Giải pháp Hanwha, SK Eternix",
+"id": "Bangkit {0}/{1} · Solusi Energi HD Hyundai, Solusi Hanwha, SK Eternix",
+"ar": "الارتفاع {0}/{1} · HD Hyundai Energy Solution، Hanwha Solution، SK Eternix"
+},
+"상승 {0}/{1} · 더블유씨피, 상신이디피, 삼성SDI": {
+"_mt": 1,
+"en": "Rise {0}/{1} · WCP, Sangsin EDP, Samsung SDI",
+"ja": "上昇{0}/{1}・ダブルユーシピ、上身イディフィ、サムスンSDI",
+"zh-hans": "崛起 {0}/{1} · WCP、相信 EDP、三星 SDI",
+"zh-hant": "崛起 {0}/{1} · WCP、相信 EDP、三星 SDI",
+"fr": "Montée {0}/{1} · WCP, Sangsin EDP, Samsung SDI",
+"de": "Rise {0}/{1} · WCP, Sangsin EDP, Samsung SDI",
+"vi": "Tăng {0}/{1} · WCP, Sangsin EDP, Samsung SDI",
+"id": "Naik {0}/{1} · WCP, Sangsin EDP, Samsung SDI",
+"ar": "الارتفاع {0}/{1} · WCP، Sangsin EDP، Samsung SDI"
+},
+"· 스페이스X(SpaceX)": {
+"_mt": 1,
+"en": "· SpaceX",
+"ja": "・スペースX（SpaceX）",
+"zh-hans": "· 太空探索技术公司",
+"zh-hant": "· 太空探索技術公司",
+"fr": "· EspaceX",
+"de": "· SpaceX",
+"vi": "· SpaceX",
+"id": "· Luar AngkasaX",
+"ar": "· سبيس اكس"
+},
+"📐 장중(정규장) {0}일선 상향 관측 — 코스피 {1}pt가 {2}일선 {3}pt 위로 (어제 {4}pt는 {5}일선 아래) · 채널 상단선 {6}pt까지 +{7}%": {
+"_mt": 1,
+"en": "📐 Intraday (regular market) {0} line upward observation — KOSPI {1} pt is above the {2} line {3} pt (yesterday’s {4} pt was below the {5} line) · +{7}% to the channel upper line {6} pt",
+"ja": "📐 チャンジュン(正規長) {0}一線上向き観測 - コスピ{1}ptが{2}一線{3}pt上に(昨日{4}ptは{5}一線下) ・チャンネル上段線{6}ptまで+{7}%",
+"zh-hans": "📐 日内（常规市场）{0}线向上观察 — KOSPI {1} 点位于 {2} 线 {3} 点上方（昨天的 {4} 点位于 {5} 线下方） · +{7}% 至通道上方线 {6} 点",
+"zh-hant": "📐 日內（常規市場）{0}線向上觀察 — KOSPI {1} 點位於 {2} 線 {3} 點上方（昨天的 {4} 點位於 {5} 線下方） · +{7}% 至通道上方線 {6} 點",
+"fr": "📐 Observation ascendante de la ligne intrajournalière (marché régulier) {0} — KOSPI {1} pt est au-dessus de la ligne {2} {3} pt (le {4} pt d'hier était en dessous de la ligne {5}) · +{7}% par rapport à la ligne supérieure du canal {6} pt",
+"de": "📐 Intraday (regulärer Markt) {0}-Linie nach oben Beobachtung – KOSPI {1} pt liegt über der {2}-Linie {3} pt (der gestrige {4} pt lag unter der {5}-Linie) · +{7} % zur oberen Kanallinie {6} pt",
+"vi": "📐 Trong ngày (thị trường thông thường) {0} quan sát đường đi lên — KOSPI {1} pt nằm trên đường {2} {3} pt ({4} pt của ngày hôm qua nằm dưới đường {5}) · +{7}% so với đường trên của kênh {6} pt",
+"id": "📐 Pengamatan garis ke atas {0} intraday (pasar reguler) — KOSPI {1} pt berada di atas garis {2} {3} pt ({4} pt kemarin berada di bawah garis {5}) · +{7}% ke garis atas saluran {6} pt",
+"ar": "📐 التداول اليومي (السوق العادي) {0} ملاحظة تصاعدية للخط — مؤشر KOSPI {1} نقطة فوق الخط {2} {3} نقطة (كان سعر الأمس {4} نقطة تحت الخط {5}) · +{7}% إلى الخط العلوي للقناة {6} نقطة"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
