@@ -42334,6 +42334,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Lợi suất trái phiếu kho bạc Mỹ tiếp tục giảm, {0} lợi suất năm tăng {2}bp lên {1}%",
 "id": "Berita Terkini Imbal hasil Treasury AS terus menurun, imbal hasil {0} tahun naik {2}bp menjadi {1}%",
 "ar": "الأخبار العاجلة: عوائد سندات الخزانة الأمريكية تستمر في الانخفاض، {0} ترتفع عائدات العام {2} نقطة أساس إلى {1}٪"
+},
+"속보 유럽 증시는 쿠바의 경고와 연준의 지시 속에 {0}주 최고치를 기록했습니다": {
+"_mt": 1,
+"en": "Breaking News European stock markets hit {0} week high amid warning from Cuba and directive from Federal Reserve",
+"ja": "速報欧州証券市場はキューバの警告と連盟の指示の中で{0}週の最高値を記録しました",
+"zh-hans": "突发新闻 古巴警告和美联储指令，欧洲股市触及 {0} 周高点",
+"zh-hant": "突發新聞 古巴警告和美聯儲指令，歐洲股市觸及 {0} 周高點",
+"fr": "Dernières nouvelles Les marchés boursiers européens ont atteint un sommet de {0} semaine au milieu des avertissements de Cuba et des directives de la Réserve fédérale",
+"de": "Aktuelle Nachrichten Die europäischen Aktienmärkte erreichten aufgrund der Warnung Kubas und der Anweisung der Federal Reserve ein Wochenhoch von {0}.",
+"vi": "Tin nóng Thị trường chứng khoán châu Âu đạt mức cao {0} tuần trong bối cảnh cảnh báo từ Cuba và chỉ thị từ Cục Dự trữ Liên bang",
+"id": "Berita Terkini Pasar saham Eropa mencapai level tertinggi {0} dalam seminggu di tengah peringatan dari Kuba dan arahan dari Federal Reserve",
+"ar": "الأخبار العاجلة وصلت أسواق الأسهم الأوروبية إلى أعلى مستوى لها في الأسبوع {0} وسط تحذير من كوبا وتوجيهات من الاحتياطي الفيدرالي"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
