@@ -17,9 +17,6 @@
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"
 },
-"Strategy는 {0}월 {1}~{2}일 비트코인을 사지 않고 MSTR 주식 발행 자금으로 STRC를 되샀다고 공시했다.": {
-"ja": "Strategyは、{0}月{1}～{2}日、ビットコインを買わずにMSTR株式発行資金でSTRCを買い戻したと公示した。"
-},
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
@@ -33,26 +30,19 @@
 "zh-hans": "{0} · theguru.co.kr · 通过汝矣岛故事",
 "zh-hant": "{0} · theguru.co.kr · 透過汝矣島故事"
 },
-"브렌트유 선물은 {0}% 내린 배럴당 {1}달러로 마감했다.": {
-"ja": "ブレント油の贈り物は{0}%下げたバレル当たり{1}ドルで締め切った。"
+"간밤 뉴욕 {0}대 지수는 쿠바 공습과 수출통제법 발효 수순에 빅테크 중심으로 소폭 하락({1}/{2})": {
+"ja": "間夜ニューヨーク{0}大指数はキューバ空襲と輸出統制法発効手順にビッグテク中心に小幅下落({1}/{2})"
+},
+"골드만삭스는 내년 AI 투자 규모가 {0}조{1}천억 달러로 늘어날 것으로 봄": {
+"ja": "ゴールドマンサックスは来年のAI投資規模が{0}兆{1}千億ドルに増えると春"
+},
+"골드만삭스는 연준이 예상보다 덜 매파적이며 내년 금리 인상은 {0}회로 봄": {
+"ja": "ゴールドマンサックスは、延年が予想よりもあまり魅力的ではなく、来年の金利引き上げは{0}回路春"
 },
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"코스피 {0} (+{1}%) · 코스닥 {2} (+{3}%) · S{4} 기여 {5}p ({6}%) · 상승/하락 {7}/{8} · 외국인 -{9}억 · 기관 -{10}억 · 속보 투자자들이 미국의 쿠바 공습과 칩 억제를 무시하면서 아시아 증시는 반등했습니다 · Investing.com": {
-"ja": "コスピ{0}(+{1}%)・コスダック{2}(+{3}%)・S{4}貢献{5}p({6}%)・上昇/下落{7}/{8}・外国人-{9}億・機関-{10}億"
-},
-"트럼프 대통령이 대중 반도체 수출통제법에 서명도 거부권도 하지 않아 {0}월 {1}일 자동 발효된다는 보도가 나왔다.": {
-"ja": "トランプ大統領が大衆半導体輸出統制法に署名も拒否権もせず、{0}月{1}日に自動発効するという報道が出た。"
-},
-"📐 장중(정규장) {0}일선 상향 관측 — 삼성전자 {1}원이 {2}일선 {3}원 위로 (어제 {4}원은 {5}일선 아래) · 채널 상단선 {6}원까지 -{7}%": {
-"ar": "📐 التداول اليومي (السوق العادي) {0} ملاحظة تصاعدية للخط — Samsung Electronics {1} فاز فوق الخط {2} و{3} فاز (فوز {4} بالأمس أسفل الخط {5}) · الخط العلوي للقناة يصل إلى {6} فاز -{7}%",
-"de": "📐 Intraday (regulärer Markt) {0} Linie nach oben Beobachtung – Samsung Electronics {1} Won liegt über der {2} Linie und {3} Won (der gestrige {4} Won liegt unter der {5} Linie) · Kanalobere Linie bis zu {6} Won -{7} %",
-"en": "📐 Intraday (regular market) {0} line upward observation — Samsung Electronics {1} won is above the {2} line and {3} won (yesterday’s {4} won is below the {5} line) · Channel upper line up to {6} won -{7}%",
-"fr": "📐 Observation ascendante de la ligne {0} intrajournalière (marché régulier) — Samsung Electronics {1} won est au-dessus de la ligne {2} et {3} won (le {4} won d'hier est en dessous de la ligne {5}) · Ligne supérieure de la chaîne jusqu'à {6} won -{7}%",
-"id": "📐 Pengamatan garis ke atas dalam hari (pasar reguler) {0} — Samsung Electronics {1} won berada di atas garis {2} dan {3} won ({4} won kemarin berada di bawah garis {5}) · Garis atas saluran hingga {6} won -{7}%",
-"vi": "📐 Trong ngày (thị trường thông thường) {0} quan sát hướng lên trên — Samsung Electronics {1} won nằm trên đường {2} và {3} won ({4} won của ngày hôm qua nằm dưới đường {5}) · Dòng trên của kênh lên tới {6} won -{7}%",
-"zh-hans": "📐盘中（常规市场）{0}线向上观察 - 三星电子{1}韩元位于{2}线上方，{3}韩元（昨天的{4}韩元位于{5}线下方） · 通道上方线高达{6}韩元 -{7}%",
-"zh-hant": "📐盤中（常規市場）{0}線向上觀察 - 三星電子{1}韓元位於{2}線上方，{3}韓元（昨天的{4}韓元位於{5}線下方） · 通道上方線高達{6}韓元 -{7}%"
+"앤트로픽이 중개업체를 거치지 않고 {0}억 달러 규모 데이터센터 {1}년 임대를 직접 맺었다는 보도": {
+"ja": "アントロピックが仲介業者を経ずに{0}億ドル規模のデータセンター{1}年賃貸を直接結んだという報道"
 }
 }
