@@ -41986,6 +41986,90 @@ window.TRL_UI = {
 "vi": "Rise {0}/{1} · Sphere, Hanwha Systems, Near Lab",
 "id": "Bangkit {0}/{1} · Bola, Sistem Hanwha, Dekat Lab",
 "ar": "الارتفاع {0}/{1} · المجال، أنظمة هانوا، بالقرب من المختبر"
+},
+"속보 투자자들이 미국의 쿠바 공습과 칩 억제를 무시하면서 아시아 증시는 반등했습니다": {
+"_mt": 1,
+"en": "BREAKING NEWS Asian stocks rebound as investors ignore US airstrikes on Cuba and chip curbs",
+"ja": "速報投資家がアメリカのキューバ空襲とチップ抑制を無視し、アジア証券市場は反発した",
+"zh-hans": "突发新闻 亚洲股市反弹，投资者无视美国对古巴的空袭和芯片限制",
+"zh-hant": "突發新聞 亞洲股市反彈，投資者無視美國對古巴的空襲和晶片限制",
+"fr": "DERNIÈRES NOUVELLES Les actions asiatiques rebondissent alors que les investisseurs ignorent les frappes aériennes américaines sur Cuba et les restrictions imposées aux puces.",
+"de": "AKTUELLE NACHRICHTEN Asiatische Aktien erholen sich, da Anleger die US-Luftangriffe auf Kuba und Chipbeschränkungen ignorieren",
+"vi": "TIN TỨC Chứng khoán châu Á phục hồi khi nhà đầu tư phớt lờ cuộc không kích của Mỹ vào Cuba và hạn chế sản xuất chip",
+"id": "BREAKING NEWS Saham-saham Asia rebound karena investor mengabaikan serangan udara AS terhadap Kuba dan pembatasan chip",
+"ar": "أخبار عاجلة انتعشت الأسهم الآسيوية مع تجاهل المستثمرين للغارات الجوية الأمريكية على كوبا والقيود المفروضة على الرقائق"
+},
+"나라스페이스테크놀로지": {
+"_mt": 1,
+"en": "Nara Space Technology",
+"ja": "ナラススペーステクノロジー",
+"zh-hans": "奈良空间技术公司",
+"zh-hant": "奈良空間技術公司",
+"fr": "Technologie spatiale de Nara",
+"de": "Nara-Weltraumtechnologie",
+"vi": "Công nghệ vũ trụ Nara",
+"id": "Teknologi Luar Angkasa Nara",
+"ar": "نارا لتكنولوجيا الفضاء"
+},
+"상승 {0}/{1} · 드림시큐리티, 에스원, 에코프로에이치엔": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Dream Security, S1, EcoProHN",
+"ja": "上昇{0}/{1}・ドリームセキュリティ、エスワン、エコプロエイチエン",
+"zh-hans": "崛起 {0}/{1} · 梦想安全、S1、EcoProHN",
+"zh-hant": "崛起 {0}/{1} · 夢想安全、S1、EcoProHN",
+"fr": "Montée {0}/{1} · Dream Security, S1, EcoProHN",
+"de": "Rise {0}/{1} · Dream Security, S1, EcoProHN",
+"vi": "Rise {0}/{1} · Dream Security, S1, EcoProHN",
+"id": "Bangkit {0}/{1} · Keamanan Impian, S1, EcoProHN",
+"ar": "الارتفاع {0}/{1} · Dream Security، S1، EcoProHN"
+},
+"상승 {0}/{1} · 선익시스템, 비아트론, 금호전기": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Sunic System, Viatron, Kumho Electric",
+"ja": "上昇{0}/{1} ・サンイックシステム、ビアトロン、錦湖電気",
+"zh-hans": "崛起 {0}/{1} · Sunic System、Viatron、锦湖电气",
+"zh-hant": "崛起 {0}/{1} · Sunic System、Viatron、錦湖電氣",
+"fr": "Montée {0}/{1} · Système Sunic, Viatron, Kumho Electric",
+"de": "Aufstieg {0}/{1} · Sunic System, Viatron, Kumho Electric",
+"vi": "Rise {0}/{1} · Sunic System, Viatron, Kumho Electric",
+"id": "Bangkit {0}/{1} · Sistem Sunic, Viatron, Kumho Electric",
+"ar": "الارتفاع {0}/{1} · نظام سونيك، فياترون، كومهو إليكتريك"
+},
+"상승 {0}/{1} · 소마젠, 지씨지놈, 마크로젠": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Psomagen, GC Genome, Macrogen",
+"ja": "上昇{0}/{1}・ソマゼン、チシージノム、マクロジェン",
+"zh-hans": "崛起 {0}/{1} · Psomagen、GC 基因组、Macrogen",
+"zh-hant": "崛起 {0}/{1} · Psomagen、GC 基因組、Macrogen",
+"fr": "Augmentation {0}/{1} · Psomagen, GC Génome, Macrogène",
+"de": "Anstieg {0}/{1} · Psomagen, GC-Genom, Macrogen",
+"vi": "Rise {0}/{1} · Psomagen, GC Genome, Macrogen",
+"id": "Bangkit {0}/{1} · Psomagen, Genom GC, Makrogen",
+"ar": "الارتفاع {0}/{1} · بسوماجين، جي سي جينوم، ماكروجين"
+},
+"상승 {0}/{1} · 에이치브이엠, 한컴위드, 고려아연": {
+"_mt": 1,
+"en": "Rise {0}/{1} · HVM, Hancom With, Korea Zinc",
+"ja": "上昇{0}/{1}",
+"zh-hans": "崛起{0}/{1} · HVM、Hancom With、韩国锌",
+"zh-hant": "崛起{0}/{1} · HVM、Hancom With、韓國鋅",
+"fr": "Hausse {0}/{1} · HVM, Hancom Avec, Corée Zinc",
+"de": "Aufstieg {0}/{1} · HVM, Hancom With, Korea Zinc",
+"vi": "Rise {0}/{1} · HVM, Hancom With, Korea Zinc",
+"id": "Bangkit {0}/{1} · HVM, Hancom With, Korea Zinc",
+"ar": "الارتفاع {0}/{1} · HVM، هانكوم مع، زنك كوريا"
+},
+"상승 {0}/{1} · 엔키화이트햇, 지니언스, 휴네시온": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Enki White Hat, Genians, Hunession",
+"ja": "上昇{0}/{1}・エンキホワイトハット、ジニアンス、ヒューネシオン",
+"zh-hans": "崛起 {0}/{1} · 恩基白帽、吉尼安斯、休内森",
+"zh-hant": "崛起 {0}/{1} · 恩基白帽、吉尼安斯、休內森",
+"fr": "Rise {0}/{1} · Enki Chapeau Blanc, Genians, Hunession",
+"de": "Aufstieg {0}/{1} · Enki White Hat, Genians, Hunession",
+"vi": "Rise {0}/{1} · Enki Mũ Trắng, Genians, Hunnession",
+"id": "Bangkit {0}/{1} · Topi Putih Enki, Genian, Hunession",
+"ar": "صعود {0}/{1} · إنكي وايت هات، جينيانس، هونيشن"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
