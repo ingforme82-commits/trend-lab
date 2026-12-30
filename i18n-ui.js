@@ -43558,6 +43558,138 @@ window.TRL_UI = {
 "vi": "· Biosimilar (dược phẩm sinh học chung)",
 "id": "· Biosimilar (biofarmasi generik)",
 "ar": "· البدائل الحيوية (المستحضرات الصيدلانية الحيوية العامة)"
+},
+"{0}-{1}-{2} {3} KST · 네이버·토스·NH·한투": {
+"_mt": 1,
+"en": "{0}-{1}-{2} {3} KST · Naver · Toss · NH · Hantoo",
+"ja": "{0}-{1}-{2} {3} KST・ネイバー・トス・NH・ハントゥ",
+"zh-hans": "{0}-{1}-{2}{3} KST·Naver·托斯·NH·Hantoo",
+"zh-hant": "{0}-{1}-{2}{3} KST·Naver·託斯·NH·Hantoo",
+"fr": "{0}-{1}-{2} {3} KST · Naver · Lancer · NH · Hantoo",
+"de": "{0}-{1}-{2} {3} KST · Naver · Toss · NH · Hantoo",
+"vi": "{0}-{1}-{2} {3} KST · Naver · Tung · NH · Hantoo",
+"id": "{0}-{1}-{2} {3} KST · Naver · Toss · NH · Hantoo",
+"ar": "{0}-{1}-{2} {3} بتوقيت كوريا · Naver · Toss · NH · Hantoo"
+},
+"오라클 {0} USD": {
+"_mt": 1,
+"en": "Oracle {0} USD",
+"ja": "Oracle {0} USD",
+"zh-hans": "甲骨文 {0} 美元",
+"zh-hant": "甲骨文 {0} 美元",
+"fr": "Oracle {0} USD",
+"de": "Oracle {0} USD",
+"vi": "Oracle {0} USD",
+"id": "Oracle {0} Rp",
+"ar": "أوراكل {0} دولار أمريكي"
+},
+"속보 [속보] '{0}천' 찍었던 코스피, {1}로 올해 거래 마감": {
+"_mt": 1,
+"en": "Breaking News [Breaking News] KOSPI, which reached '{0} thousand', closes trading this year at {1}",
+"ja": "速報[速報] '{0}千'撮ったコスピ、{1}で今年取引締め切り",
+"zh-hans": "突发新闻 [突发新闻] KOSPI 指数达到“{0}千”，今年收盘价为{1}",
+"zh-hant": "突發新聞 [突發新聞] KOSPI 指數達到“{0}千”，今年收盤價為{1}",
+"fr": "Breaking News [Breaking News] KOSPI, qui a atteint « {0} mille », clôture ses échanges cette année à {1}",
+"de": "Aktuelle Nachrichten [Breaking News] KOSPI, das „{0} Tausend“ erreichte, schließt den Handel dieses Jahr bei {1}",
+"vi": "Tin nóng [Tin nóng] KOSPI, đạt '{0} nghìn', đóng cửa giao dịch năm nay ở mức {1}",
+"id": "Breaking News [Breaking News] KOSPI yang mencapai '{0} ribu' menutup perdagangan tahun ini di {1}",
+"ar": "الأخبار العاجلة [الأخبار العاجلة] KOSPI، الذي وصل إلى \"{0} ألف\"، يغلق التداول هذا العام عند {1}"
+},
+"📐 선물 {0}시간 {1}일선 상향 관측 — 나스닥{2} 선물 ${3}가 {4}일선 ${5} 위로 (어제 ${6}는 {7}일선 아래) · 채널 상단선 ${8}까지 -{9}%": {
+"_mt": 1,
+"en": "📐 Futures {0} time {1} first line upward observation — Nasdaq{2} futures ${3} is above the {4} line ${5} (yesterday ${6} was below the {7} line) · -{9}% to the upper channel line ${8}",
+"ja": "📐ギフト{0}時間{1}一線上向き観測 - ナスダック{2}ギフト${3}が{4}一線${5}上（昨日${6}は{7}一線下）・チャンネル上段線${8}まで-{9}%",
+"zh-hans": "📐 期货 {0} 时间 {1} 第一线向上观察 — 纳斯达克{2} 期货 ${3} 位于 {4} 线 ${5} 上方（昨天 ${6} 位于 {7} 线下方） · -{9}% 至上方通道线 ${8}",
+"zh-hant": "📐 期貨 {0} 時間 {1} 第一線向上觀察 — 納斯達克{2} 期貨 ${3} 位於 {4} 線 ${5} 上方（昨天 ${6} 位於 {7} 線下方） · -{9}% 至上方通道線 ${8}",
+"fr": "📐 Futures {0} heure {1} observation à la hausse de première ligne — Nasdaq{2} futures ${3} est au-dessus de la ligne {4} ${5} (hier ${6} était en dessous de la ligne {7}) · -{9}% par rapport à la ligne du canal supérieur ${8}",
+"de": "📐 Futures {0} Zeit {1} erste Linie Aufwärtsbeobachtung – Nasdaq{2} Futures ${3} liegt über der {4}-Linie ${5} (gestern lag ${6} unter der {7}-Linie) · -{9}% zur oberen Kanallinie ${8}",
+"vi": "📐 Tương lai {0} thời gian {1} quan sát đường đi lên đầu tiên — Nasdaq{2} tương lai ${3} nằm trên đường {4} ${5} (ngày hôm qua ${6} nằm dưới đường {7}) · -{9}% so với đường kênh trên ${8}",
+"id": "📐 Kontrak berjangka {0} waktu {1} observasi garis pertama ke atas — Nasdaq{2} berjangka ${3} berada di atas garis {4} ${5} (kemarin ${6} berada di bawah garis {7}) · -{9}% ke garis saluran atas ${8}",
+"ar": "📐 العقود الآجلة {0} الوقت {1} المراقبة الصعودية للخط الأول — العقود الآجلة لـ Nasdaq{2} ${3} أعلى الخط {4} ${5} (كان ${6} بالأمس أقل من الخط {7}) · -{9}% إلى خط القناة العلوي ${8}"
+},
+"· 코스피{0} 선물 외국인 −{1}조": {
+"_mt": 1,
+"en": "· KOSPI{0} futures foreigners -{1} trillion",
+"ja": "・コスピ{0}プレゼント外国人−{1}組",
+"zh-hans": "· KOSPI{0}期货外国人-{1}万亿",
+"zh-hant": "· KOSPI{0}期貨外國人-{1}萬億",
+"fr": "· KOSPI{0} contrats à terme étrangers -{1} billions",
+"de": "· KOSPI{0} Futures-Ausländer –{1} Billionen",
+"vi": "· KOSPI{0} hợp đồng tương lai người nước ngoài -{1} nghìn tỷ",
+"id": "· KOSPI{0} berjangka asing -{1} triliun",
+"ar": "· كوسبي{0} العقود الآجلة للأجانب -{1} تريليون"
+},
+"롯데에너지머티리얼즈": {
+"_mt": 1,
+"en": "Lotte Energy Materials",
+"ja": "ロッテエネルギーマテリアルズ",
+"zh-hans": "乐天能源材料",
+"zh-hant": "樂天能源材料",
+"fr": "Matériaux énergétiques Lotte",
+"de": "Lotte Energiematerialien",
+"vi": "Vật liệu Năng lượng Lotte",
+"id": "Bahan Energi Lotte",
+"ar": "لوت مواد الطاقة"
+},
+"상승 {0}/{1} · 비아트론, 미래나노텍, 이녹스첨단소재": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Viatron, MNTech, Innox Advanced Materials",
+"ja": "上昇{0}/{1}・ビアトロン、未来ナノテック、イノックス先端素材",
+"zh-hans": "崛起 {0}/{1} · Viatron、MNTech、Innox Advanced Materials",
+"zh-hant": "崛起 {0}/{1} · Viatron、MNTech、Innox Advanced Materials",
+"fr": "Hausse {0}/{1} · Viatron, MNTech, Innox Advanced Materials",
+"de": "Aufstieg {0}/{1} · Viatron, MNTech, Innox Advanced Materials",
+"vi": "Rise {0}/{1} · Viatron, MNTech, Vật liệu nâng cao Innox",
+"id": "Bangkit {0}/{1} · Viatron, MNTech, Bahan Lanjutan Innox",
+"ar": "الارتفاع {0}/{1} · فياترون، إم إن تيك، إنوكس للمواد المتقدمة"
+},
+"상승 {0}/{1} · 지니언스, 아우토크립트, 안랩": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Genians, Autocrypt, AhnLab",
+"ja": "上昇{0}/{1}・ジニアンス、アウトクリプト、アンラップ",
+"zh-hans": "崛起 {0}/{1} · Genians、Autocrypt、AhnLab",
+"zh-hant": "崛起 {0}/{1} · Genians、Autocrypt、AhnLab",
+"fr": "Rise {0}/{1} · Géniens, Autocrypt, AhnLab",
+"de": "Rise {0}/{1} · Genians, Autocrypt, AhnLab",
+"vi": "Rise {0}/{1} · Genians, Autocrypt, AhnLab",
+"id": "Bangkit {0}/{1} · Genian, Autocrypt, AhnLab",
+"ar": "الارتفاع {0}/{1} · Genians، Autocrypt، AhnLab"
+},
+"상승 {0}/{1} · 케이씨텍, 피에스케이홀딩스, 마이크로컨텍솔": {
+"_mt": 1,
+"en": "Rise {0}/{1} · KC Tech, PSK Holdings, Microcontexol",
+"ja": "上昇{0}/{1}",
+"zh-hans": "崛起 {0}/{1} · KC Tech、PSK Holdings、Microcontexol",
+"zh-hant": "崛起 {0}/{1} · KC Tech、PSK Holdings、Microcontexol",
+"fr": "Hausse {0}/{1} · KC Tech, PSK Holdings, Microcontexol",
+"de": "Aufstieg {0}/{1} · KC Tech, PSK Holdings, Microcontexol",
+"vi": "Rise {0}/{1} · KC Tech, PSK Holdings, Microcontexol",
+"id": "Naik {0}/{1} · KC Tech, PSK Holdings, Microcontexol",
+"ar": "الارتفاع {0}/{1} · KC Tech، وPSK Holdings، وMicrocontexol"
+},
+"파수AI": {
+"_mt": 1,
+"en": "Sentinel AI",
+"ja": "波数AI",
+"zh-hans": "哨兵人工智能",
+"zh-hant": "哨兵人工智慧",
+"fr": "IA Sentinelle",
+"de": "Sentinel-KI",
+"vi": "AI canh gác",
+"id": "AI penjaga",
+"ar": "الحارس منظمة العفو الدولية"
+},
+"피에스케이홀딩스": {
+"_mt": 1,
+"en": "PSK Holdings",
+"ja": "ピエスケーホールディングス",
+"zh-hans": "普思克控股",
+"zh-hant": "普思克控股",
+"fr": "PSK Holdings",
+"de": "PSK-Beteiligungen",
+"vi": "Tập đoàn PSK",
+"id": "Kepemilikan PSK",
+"ar": "القابضة بي إس كيه"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

@@ -30,16 +30,6 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"{0} KST · {1}분 지연": {
-"de": "{0} KST · {1} Minuten Verzögerung",
-"en": "{0} KST · {1} minute delay",
-"fr": "{0} KST · {1} minute de retard",
-"id": "{0} KST · penundaan {1} menit",
-"ja": "{0} KST・{1}分遅延",
-"vi": "{0} KST · {1} phút trễ",
-"zh-hans": "{0} KST · {1} 分钟延迟",
-"zh-hant": "{0} KST · {1} 分鐘延遲"
-},
 "구글이 해킹으로 제미나이 AI 모델 코드가 유출됐다고 발표({0}일 새벽, 카이에 드 마켓 정리)": {
 "ar": "أعلنت Google أن كود نموذج Gemini AI قد تم تسريبه بسبب القرصنة (في وقت مبكر من اليوم {0}، تم تلخيصه بواسطة Caied Market)",
 "de": "Google gab bekannt, dass der Code des Gemini AI-Modells aufgrund von Hackerangriffen durchgesickert ist (Anfang des {0} Tages, zusammengefasst von Caied Market)",
@@ -55,16 +45,6 @@
 },
 "중국 열연·철근 가격은 톤당 {0}달러 안팎으로 소폭 올랐고 철강 선물은 약세(키움 리서치 {1}일 아침 집계)": {
 "ja": "中国熱演・鉄筋価格はトン当たり{0}ドル前後で小幅アップし、鉄鋼プレゼントは弱気（キウムリサーチ{1}日朝集計）"
-},
-"코스피 {0} (-{1}%) · 코스닥 {2} (+{3}%) · 삼성전자 -{4}% · SK하이닉스 -{5}% · 미국 정규장 마감 S&P{6} -{7}% · 나스닥{8} -{9}% · SOXL 주간거래(증권사) ${10} (+{11}% · {12} 한국 시간 조회) · KORU 주간거래(증권사) ${13} ({14}% · {15} 한국 시간 조회) · WTI ${16} (-{17}%) · 브렌트 ${18} (-{19}%) · 속보 🇰🇷 한국 반도체 섹터: SK스퀘어 -{20}% {21}% 넘게 하락 (섹터 평균 -{22}%) · 섹터 시세 감시": {
-"ar": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · إغلاق التداول المنتظم الأمريكي S&P{6} -{7}% · NASDAQ{8} -{9}% · تداول SOXL الأسبوعي (شركة وساطة مالية) ${10} (+{11}% · {12} الاستعلام بالتوقيت الكوري) · تداول KORU الأسبوعي (الأوراق المالية) الشركة) ${13} ({14}% · {15} عرض بالتوقيت الكوري) · خام غرب تكساس الوسيط ${16} (-{17}%) · برنت ${18} (-{19}%) · خبر عاجل 🇰🇷 قطاع أشباه الموصلات الكوري: SK Square -{20}% انخفض بأكثر من {21}% (متوسط القطاع -{22}%) · مراقبة أسعار القطاع",
-"de": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · regulärer Handelsschluss in den USA S&P{6} -{7}% · NASDAQ{8} -{9}% · wöchentlicher SOXL-Handel (Maklerunternehmen) ${10} (+{11}% · {12} koreanische Zeitabfrage) · KORU wöchentlicher Handel (Wertpapierunternehmen) {13} $ ({14}% · {15} Koreanische Zeitansicht) · WTI {16} $ (-{17}%) · Brent ${18} (-{19}%) · Aktuelle Nachrichten 🇰🇷 Koreanischer Halbleitersektor: SK Square -{20}% fiel um mehr als {21}% (Sektordurchschnitt -{22}%) · Sektorpreisüberwachung",
-"en": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · US regular trading close S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL weekly trading (brokerage company) ${10} (+{11}% · {12} Korean time inquiry) · KORU weekly trading (securities company) ${13} ({14}% · {15} Korean time view) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking news 🇰🇷 Korean semiconductor sector: SK Square -{20}% fell by more than {21}% (sector average -{22}%) · Sector price monitoring",
-"fr": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Clôture régulière aux États-Unis S&P{6} -{7}% · NASDAQ{8} -{9}% · Négociation hebdomadaire SOXL (société de courtage) {10} $ (+{11}% · {12} enquête horaire coréenne) · Négociation hebdomadaire KORU (société de valeurs mobilières) {13} $ ({14}% · {15} heure coréenne) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Dernières nouvelles 🇰🇷 Secteur coréen des semi-conducteurs : SK Square -{20}% a chuté de plus de {21}% (moyenne du secteur -{22}%) · Surveillance des prix du secteur",
-"id": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Penutupan perdagangan reguler AS S&P{6} -{7}% · NASDAQ{8} -{9}% · Perdagangan mingguan SOXL (perusahaan pialang) ${10} (+{11}% · {12} penyelidikan waktu Korea) · Perdagangan mingguan KORU (perusahaan sekuritas) ${13} ({14}% · {15} tampilan waktu Korea) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Berita terkini Sektor semikonduktor Korea Selatan: SK Square -{20}% turun lebih dari {21}% (rata-rata sektor -{22}%) · Pemantauan harga sektor",
-"vi": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · Samsung Electronics -{4}% · SK Hynix -{5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} -{7}% · NASDAQ{8} -{9}% · Giao dịch hàng tuần SOXL (công ty môi giới) ${10} (+{11}% · {12} truy vấn theo giờ Hàn Quốc) · Giao dịch hàng tuần KORU (công ty chứng khoán) ${13} ({14}% · {15} Chế độ xem theo giờ Hàn Quốc) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Tin nóng 🇰🇷 Ngành bán dẫn Hàn Quốc: SK Square -{20}% giảm hơn {21}% (trung bình ngành -{22}%) · Giám sát giá ngành",
-"zh-hans": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · 三星电子 -{4}% · SK Hynix -{5}% · 美国常规交易收盘 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL 每周交易 (经纪公司) ${10} (+{11}% · {12} 韩国时间查询) · KORU 每周交易（证券公司）${13}（{14}%·{15}韩国时间观点）·WTI ${16}（-{17}%）·布伦特原油${18}（-{19}%）·突发新闻🇰🇷韩国半导体板块：SK Square -{20}%跌幅超过{21}%（板块平均-{22}%）·板块价格监测",
-"zh-hant": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · 三星電子 -{4}% · SK Hynix -{5}% · 美國常規交易收盤 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL 每週交易 (經紀公司) ${10} (+{11}% · {12} 韓國時間查詢) · KORU 每週交易（證券公司）${13}（{14}%·{15}韓國時間觀點）·WTI ${16}（-{17}%）·布倫特原油${18}（-{19}%）·突發新聞🇰🇷韓國半導體板塊：SK Square -{20}%跌幅超過{21}%（板塊平均-{22}%）·板塊價格監測"
 },
 "트럼프 대통령은 이란 문제에 대해 '{0}야드 거리에 있다'고 발언, 밴스 부통령은 이스라엘 측과 대응 논의 예정": {
 "ja": "トランプ大統領はイラン問題に対して「{0}ヤードの距離にある」と発言、バンス副大統領はイスラエル側と対応議論予定"
