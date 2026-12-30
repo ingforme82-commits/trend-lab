@@ -8,16 +8,6 @@
 "KODEX {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "KODEX{0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"MS AI 수장 술레이만은 상위 연구소들이 공개 모델보다 {0}배 넘는 연산을 쓴 내부 모델을 갖고 있다고 언급": {
-"ar": "ذكر رئيس MS AI سليمان أن معاهد الأبحاث الكبرى لديها نماذج داخلية تستخدم حسابات أكثر {0} مرة من النماذج العامة.",
-"de": "Suleiman, Leiter von MS AI, erwähnte, dass Spitzenforschungsinstitute über interne Modelle verfügen, die {0}-mal mehr Berechnungen verwenden als öffentliche Modelle.",
-"en": "MS AI head Suleiman mentioned that top research institutes have internal models that use {0} times more calculations than public models.",
-"fr": "Suleiman, responsable de MS AI, a mentionné que les principaux instituts de recherche disposent de modèles internes qui utilisent {0} fois plus de calculs que les modèles publics.",
-"id": "Kepala MS AI Suleiman menyebutkan bahwa lembaga penelitian terkemuka memiliki model internal yang menggunakan perhitungan {0} kali lebih banyak dibandingkan model publik.",
-"vi": "Người đứng đầu MS AI Suleiman đã đề cập rằng các viện nghiên cứu hàng đầu có các mô hình nội bộ sử dụng tính toán nhiều hơn {0} lần so với các mô hình công cộng.",
-"zh-hans": "MS AI 负责人 Suleiman 提到，顶级研究机构的内部模型使用的计算量是公共模型的 {0} 倍。",
-"zh-hant": "MS AI 負責人 Suleiman 提到，頂級研究機構的內部模型使用的計算量是公共模型的 {0} 倍。"
-},
 "NEXT FUNDS 닛케이 더블인버스 {0}X 일봉·지지와 저항·{1}일선": {
 "ja": "NEXT FUNDS 日経ダブルインバース {0}X 一峰・支持と抵抗・{1}一線"
 },
@@ -30,23 +20,13 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"구글이 해킹으로 제미나이 AI 모델 코드가 유출됐다고 발표({0}일 새벽, 카이에 드 마켓 정리)": {
-"ar": "أعلنت Google أن كود نموذج Gemini AI قد تم تسريبه بسبب القرصنة (في وقت مبكر من اليوم {0}، تم تلخيصه بواسطة Caied Market)",
-"de": "Google gab bekannt, dass der Code des Gemini AI-Modells aufgrund von Hackerangriffen durchgesickert ist (Anfang des {0} Tages, zusammengefasst von Caied Market)",
-"en": "Google announced that the Gemini AI model code was leaked due to hacking (Early of the {0} day, summarized by Caied Market)",
-"fr": "Google a annoncé que le code du modèle Gemini AI avait été divulgué en raison d'un piratage (au début de la journée {0}, résumé par Caied Market)",
-"id": "Google mengumumkan bahwa kode model AI Gemini bocor karena peretasan (Awal hari {0}, dirangkum oleh Caied Market)",
-"vi": "Google thông báo mã mô hình Gemini AI bị rò rỉ do bị hack (Đầu ngày {0}, do Caied Market tóm tắt)",
-"zh-hans": "谷歌宣布 Gemini AI 模型代码因黑客攻击而泄露（{0}日早些时候，Caied Market 汇总）",
-"zh-hant": "谷歌宣佈 Gemini AI 模型程式碼因駭客攻擊而洩露（{0}日早些時候，Caied Market 彙總）"
-},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"중국 열연·철근 가격은 톤당 {0}달러 안팎으로 소폭 올랐고 철강 선물은 약세(키움 리서치 {1}일 아침 집계)": {
-"ja": "中国熱演・鉄筋価格はトン当たり{0}ドル前後で小幅アップし、鉄鋼プレゼントは弱気（キウムリサーチ{1}日朝集計）"
+"코스닥 {0}% 급등이 {1}월 효과의 예고편일 수 있다고 봄": {
+"ja": "コスダック{0}％の急上昇が{1}月の効果の予告編である可能性がある春"
 },
-"트럼프 대통령은 이란 문제에 대해 '{0}야드 거리에 있다'고 발언, 밴스 부통령은 이스라엘 측과 대응 논의 예정": {
-"ja": "トランプ大統領はイラン問題に対して「{0}ヤードの距離にある」と発言、バンス副大統領はイスラエル側と対応議論予定"
+"키움 한지영은 {0}월 들어 급등락이 줄며 변동성이 진정 국면에 들어섰다고 봄": {
+"ja": "キウムハン・ジヨンは{0}月に入って急騰が減り、ボラティリティが落ち着いた局面に入ったと春"
 }
 }
