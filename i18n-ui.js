@@ -44506,6 +44506,90 @@ window.TRL_UI = {
 "vi": "con chó dữ liệu",
 "id": "anjing data",
 "ar": "كلب البيانات"
+},
+"룰루레몬 애슬레티카": {
+"_mt": 1,
+"en": "Lululemon Athletica",
+"ja": "ルルレモンアスレティカ",
+"zh-hans": "露露柠檬运动",
+"zh-hant": "露露檸檬運動",
+"fr": "Lululemon Athletica",
+"de": "Lululemon Athletica",
+"vi": "Lululemon Athletica",
+"id": "Lululemon Atletik",
+"ar": "لولوليمون أثليتيكا"
+},
+"보잉": {
+"_mt": 1,
+"en": "boeing",
+"ja": "ボーイング",
+"zh-hans": "波音公司",
+"zh-hant": "波音公司",
+"fr": "Boeing",
+"de": "Boeing",
+"vi": "boing",
+"id": "Boeing",
+"ar": "بوينغ"
+},
+"상승 {0}/{1} · 애그니코 이글 마인스, 로얄 골드, 뉴몬트": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Agnico Eagle Mines, Royal Gold, Newmont",
+"ja": "上昇{0}/{1}・アグニコ・イーグル・マインズ、ロイヤルゴールド、ニューモント",
+"zh-hans": "崛起 {0}/{1} · 阿格尼科鹰矿、皇家黄金、纽蒙特",
+"zh-hant": "崛起 {0}/{1} · 阿格尼科鷹礦、皇家黃金、紐蒙特",
+"fr": "Hausse {0}/{1} · Mines Agnico Eagle, Royal Gold, Newmont",
+"de": "Aufstieg {0}/{1} · Agnico Eagle Mines, Royal Gold, Newmont",
+"vi": "Rise {0}/{1} · Mỏ Agnico Eagle, Royal Gold, Newmont",
+"id": "Bangkit {0}/{1} · Tambang Agnico Eagle, Royal Gold, Newmont",
+"ar": "الارتفاع {0}/{1} · مناجم أجنيكو إيجل، ورويال جولد، ونيومونت"
+},
+"상승 {0}/{1} · 에코스타, 보다폰 그룹 ADR, T-모바일 US": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Ecostar, Vodafone Group ADR, T-Mobile US",
+"ja": "上昇{0}/{1}・エコスター、ボーダフォングループADR、T-モバイル US",
+"zh-hans": "上升 {0}/{1} · Ecostar、沃达丰集团 ADR、T-Mobile US",
+"zh-hant": "上升 {0}/{1} · Ecostar、沃達豐集團 ADR、T-Mobile US",
+"fr": "Hausse {0}/{1} · Ecostar, Vodafone Group ADR, T-Mobile US",
+"de": "Anstieg {0}/{1} · Ecostar, Vodafone Group ADR, T-Mobile US",
+"vi": "Rise {0}/{1} · Ecostar, Vodafone Group ADR, T-Mobile US",
+"id": "Bangkit {0}/{1} · Ecostar, Vodafone Group ADR, T-Mobile AS",
+"ar": "الارتفاع {0}/{1} · Ecostar، Vodafone Group ADR، T-Mobile US"
+},
+"상승 {0}/{1} · 유나이티드 에어라인스 홀딩스, 라이언에어 홀딩스 ADR, 델타 에어라인스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · United Airlines Holdings, Ryanair Holdings ADR, Delta Airlines",
+"ja": "上昇{0}/{1}・ユナイテッドエアラインズホールディングス、ライアンエアホールディングスADR、デルタエアラインズ",
+"zh-hans": "上升 {0}/{1} · 联合航空控股公司、瑞安航空控股公司 ADR、达美航空",
+"zh-hant": "上升 {0}/{1} · 聯合航空控股公司、瑞安航空控股公司 ADR、達美航空",
+"fr": "Hausse {0}/{1} · United Airlines Holdings, Ryanair Holdings ADR, Delta Airlines",
+"de": "Anstieg {0}/{1} · United Airlines Holdings, Ryanair Holdings ADR, Delta Airlines",
+"vi": "Tăng {0}/{1} · United Airlines Holdings, Ryanair Holdings ADR, Delta Airlines",
+"id": "Naik {0}/{1} · United Airlines Holdings, Ryanair Holdings ADR, Delta Airlines",
+"ar": "الارتفاع {0}/{1} · يونايتد إيرلاينز هولدينجز، رايان إير هولدنجز ADR، دلتا إيرلاينز"
+},
+"상승 {0}/{1} · 트레이드웹 마켓, 인터컨티넨털 익스체인지, 나스닥": {
+"_mt": 1,
+"en": "Rise {0}/{1} · TradeWeb Market, Intercontinental Exchange, Nasdaq",
+"ja": "上昇{0}/{1}・トレードウェブマーケット、インターコンチネンタルエクスチェンジ、ナスダック",
+"zh-hans": "上涨 {0}/{1} · TradeWeb 市场、洲际交易所、纳斯达克",
+"zh-hant": "上漲 {0}/{1} · TradeWeb 市場、洲際交易所、納斯達克",
+"fr": "Hausse {0}/{1} · Marché TradeWeb, Intercontinental Exchange, Nasdaq",
+"de": "Anstieg {0}/{1} · TradeWeb Market, Intercontinental Exchange, Nasdaq",
+"vi": "Rise {0}/{1} · TradeWeb Market, Sàn giao dịch xuyên lục địa, Nasdaq",
+"id": "Naik {0}/{1} · Pasar TradeWeb, Bursa Antarbenua, Nasdaq",
+"ar": "الارتفاع {0}/{1} · سوق TradeWeb، وبورصة إنتركونتيننتال، وناسداك"
+},
+"의류 및 액세서리": {
+"_mt": 1,
+"en": "Clothing and Accessories",
+"ja": "衣類とアクセサリー",
+"zh-hans": "服装及配饰",
+"zh-hant": "服裝及配飾",
+"fr": "Vêtements et accessoires",
+"de": "Kleidung und Accessoires",
+"vi": "Quần áo và Phụ kiện",
+"id": "Pakaian dan Aksesoris",
+"ar": "الملابس والإكسسوارات"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

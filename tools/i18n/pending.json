@@ -14,6 +14,16 @@
 "PLUS 삼성전자선물 인버스{0}X 일봉·지지와 저항·{1}일선": {
 "ja": "PLUSサムスン電子プレゼントインバース{0}X一峰・支持と抵抗・{1}一線"
 },
+"S&P{0} -{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 💾 미국 반도체 섹터: 램리서치 -{10}% {11}% 넘게 하락 (섹터 평균 -{12}%) · 섹터 시세 감시": {
+"ar": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · أخبار عاجلة 💾 قطاع أشباه الموصلات الأمريكي: Lam Research -{10}% انخفض بأكثر من {11}% (متوسط القطاع -{12}%) · مراقبة أسعار القطاع",
+"de": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten 💾 US-Halbleitersektor: Lam Research -{10}% fiel um mehr als {11}% (Sektordurchschnitt -{12}%) · Sektorpreisüberwachung",
+"en": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News 💾 US semiconductor sector: Lam Research -{10}% fell by more than {11}% (sector average -{12}%) · Sector price surveillance",
+"fr": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles 💾 Secteur américain des semi-conducteurs : Lam Research -{10}% a chuté de plus de {11}% (moyenne du secteur -{12}%) · Surveillance des prix du secteur",
+"id": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini 💾 Sektor semikonduktor AS: Lam Research -{10}% turun lebih dari {11}% (rata-rata sektor -{12}%) · Pengawasan harga sektor",
+"vi": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng 💾 Ngành bán dẫn Hoa Kỳ: Lam Research -{10}% giảm hơn {11}% (trung bình ngành -{12}%) · Giám sát giá ngành",
+"zh-hans": "S&P{0} -{1}% · 纳斯达克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 💾 美国半导体行业：泛林研究 -{10}% 下跌超过 {11}%（行业平均值 -{12}%） · 行业价格监控",
+"zh-hant": "S&P{0} -{1}% · 納斯達克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 💾 美國半導體行業：泛林研究 -{10}% 下跌超過 {11}%（行業平均值 -{12}%） · 行業價格監控"
+},
 "SK하이닉스가 ASML DUV 장비 {0}조원 취득을 공시했고, {1}월 국내 반도체 재고는": {
 "ja": "SKハイニックスがASML DUV装備{0}兆ウォン取得を公示し、{1}月国内半導体在庫は"
 },
