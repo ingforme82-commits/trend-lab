@@ -43294,6 +43294,102 @@ window.TRL_UI = {
 "vi": "vuno",
 "id": "Vuno",
 "ar": "فونو"
+},
+"{0}-{1}-{2} {3} KST · 토스·네이버·한투": {
+"_mt": 1,
+"en": "{0}-{1}-{2} {3} KST · Toss · Naver · Hantoo",
+"ja": "{0}-{1}-{2} {3} KST・トス・ネイバー・ハントゥ",
+"zh-hans": "{0}-{1}-{2}{3} KST·投掷·Naver·Hantoo",
+"zh-hant": "{0}-{1}-{2}{3} KST·投擲·Naver·Hantoo",
+"fr": "{0}-{1}-{2} {3} KST · Lancer · Naver · Hantoo",
+"de": "{0}-{1}-{2} {3} KST · Toss · Naver · Hantoo",
+"vi": "{0}-{1}-{2} {3} KST · Tung · Naver · Hantoo",
+"id": "{0}-{1}-{2} {3} KST · Lempar · Naver · Hantoo",
+"ar": "{0}-{1}-{2} {3} KST · Toss · Naver · Hantoo"
+},
+"속보 동부건설, SK하이닉스 용인반도체 클러스터 {0}천{1}억 공사 수주": {
+"_mt": 1,
+"en": "Breaking News Dongbu Construction wins SK Hynix Yongin Semiconductor Cluster {0}100{1} billion won construction order",
+"ja": "速報東部建設、SKハイニックス龍仁半導体クラスタ{0}千{1}億工事受注",
+"zh-hans": "突发新闻 东部建设赢得 SK 海力士龙仁半导体集群 {0}100{1} 十亿韩元建设订单",
+"zh-hant": "突發新聞 東部建設贏得 SK 海力士龍仁半導體叢集 {0}100{1} 十億韓元建設訂單",
+"fr": "Dernières nouvelles Dongbu Construction remporte une commande de construction de SK Hynix Yongin Semiconductor Cluster {0}100{1} milliards de wons",
+"de": "Aktuelle Nachrichten: Dongbu Construction erhält Bauauftrag für SK Hynix Yongin Semiconductor Cluster {0}100{1} Milliarden Won",
+"vi": "Tin nóng Dongbu Construction thắng thầu cụm bán dẫn SK Hynix Yongin {0}100{1} tỷ won đơn hàng xây dựng",
+"id": "Berita Terkini Dongbu Construction memenangkan Klaster Semikonduktor SK Hynix Yongin {0}100{1} miliar won pesanan konstruksi",
+"ar": "الأخبار العاجلة شركة Dongbu Construction تفوز بأمر بناء SK Hynix Yongin Semiconductor Cluster {0}100{1} مليار وون"
+},
+"강원에너지": {
+"_mt": 1,
+"en": "Gangwon Energy",
+"ja": "江原エネルギー",
+"zh-hans": "江原能源",
+"zh-hant": "江原能源",
+"fr": "Énergie Gangwon",
+"de": "Gangwon-Energie",
+"vi": "Năng lượng Gangwon",
+"id": "Energi Gangwon",
+"ar": "جانجوون للطاقة"
+},
+"상승 {0}/{1} · JYP Ent., 하이브, 에스엠": {
+"_mt": 1,
+"en": "Rise {0}/{1} · JYP Ent., Hive, SM",
+"ja": "上昇{0}/{1}・JYP Ent.、ハイブ、SM",
+"zh-hans": "崛起 {0}/{1} · JYP Ent.、Hive、SM",
+"zh-hant": "崛起 {0}/{1} · JYP Ent.、Hive、SM",
+"fr": "Montée {0}/{1} · JYP Ent., Hive, SM",
+"de": "Aufstieg {0}/{1} · JYP Ent., Hive, SM",
+"vi": "Rise {0}/{1} · JYP Ent., Hive, SM",
+"id": "Bangkit {0}/{1} · JYP Ent., Hive, SM",
+"ar": "الارتفاع {0}/{1} · JYP Ent., Hive, SM"
+},
+"상승 {0}/{1} · 모니터랩, 인터엑스, 엠로": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Monitor Lab, InterX, Emro",
+"ja": "上昇{0}/{1}・モニタラップ、インターエックス、エムロ",
+"zh-hans": "崛起 {0}/{1} · Monitor Lab、InterX、Emro",
+"zh-hant": "崛起 {0}/{1} · Monitor Lab、InterX、Emro",
+"fr": "Montée {0}/{1} · Monitor Lab, InterX, Emro",
+"de": "Rise {0}/{1} · Monitor Lab, InterX, Emro",
+"vi": "Rise {0}/{1} · Phòng thí nghiệm giám sát, InterX, Emro",
+"id": "Bangkit {0}/{1} · Lab Monitor, InterX, Emro",
+"ar": "الارتفاع {0}/{1} · مونيتور لاب، إنتركس، إمرو"
+},
+"상승 {0}/{1} · 뷰노, 코어라인소프트, 루닛": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Vuno, Coreline Soft, Lunit",
+"ja": "上昇{0}/{1}・ビューノ、コアラインソフト、ルーネット",
+"zh-hans": "上升 {0}/{1} · Vuno、Coreline Soft、Lunit",
+"zh-hant": "上升 {0}/{1} · Vuno、Coreline Soft、Lunit",
+"fr": "Monter {0}/{1} · Vuno, Coreline Soft, Lunit",
+"de": "Aufstieg {0}/{1} · Vuno, Coreline Soft, Lunit",
+"vi": "Rise {0}/{1} · Vuno, Coreline Soft, Lunit",
+"id": "Bangkit {0}/{1} · Vuno, Coreline Lembut, Lunit",
+"ar": "الارتفاع {0}/{1} · فونو، كورلاين سوفت، لونيت"
+},
+"상승 {0}/{1} · 소마젠, 지씨지놈, 큐리옥스바이오시스템즈": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Psomagen, GC Genome, Curiox Biosystems",
+"ja": "上昇 {0}/{1}",
+"zh-hans": "崛起 {0}/{1} · Psomagen、GC Genome、Curiox Biosystems",
+"zh-hant": "崛起 {0}/{1} · Psomagen、GC Genome、Curiox Biosystems",
+"fr": "Augmentation {0}/{1} · Psomagen, GC Génome, Curiox Biosystems",
+"de": "Rise {0}/{1} · Psomagen, GC Genome, Curiox Biosystems",
+"vi": "Rise {0}/{1} · Psomagen, GC Genome, Curiox Biosystems",
+"id": "Bangkit {0}/{1} · Psomagen, Genom GC, Biosistem Curiox",
+"ar": "الارتفاع {0}/{1} · بسوماجين، جي سي جينوم، كيوريوكس للأنظمة الحيوية"
+},
+"상승 {0}/{1} · 지니너스, 알지노믹스, 케어젠": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Geninus, Rgnomics, Caregen",
+"ja": "上昇{0}/{1}・ジニナス、アルジノミックス、ケアゼン",
+"zh-hans": "崛起 {0}/{1} · Geninus、Rgnomics、Caregen",
+"zh-hant": "崛起 {0}/{1} · Geninus、Rgnomics、Caregen",
+"fr": "Montée {0}/{1} · Geninus, Rgnomics, Caregen",
+"de": "Rise {0}/{1} · Geninus, Rgnomics, Caregen",
+"vi": "Rise {0}/{1} · Geninus, Rgnomics, Caregen",
+"id": "Bangkit {0}/{1} · Geninus, Rgnomics, Caregen",
+"ar": "الارتفاع {0}/{1} · Geninus، Rgnomics، Caregen"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
