@@ -43474,6 +43474,90 @@ window.TRL_UI = {
 "vi": "Rise {0}/{1} · RGnomics, Geninus, Aimed Bio",
 "id": "Bangkit {0}/{1} · RGnomics, Geninus, Biografi Bertujuan",
 "ar": "الارتفاع {0}/{1} · RGnomics، Geninus، Aimed Bio"
+},
+"KORU 주간거래(증권사) ${0} ({1}% · {2} 한국 시간 조회)": {
+"_mt": 1,
+"en": "KORU Weekly Trading (Securities Company) ${0} ({1}% · {2} Korean time inquiry)",
+"ja": "KORU週間取引（証券会社） ${0} ({1}% · {2} 韓国時間照会)",
+"zh-hans": "KORU Weekly Trading（证券公司）${0}（{1}%·{2}韩国时间查询）",
+"zh-hant": "KORU Weekly Trading（證券公司）${0}（{1}%·{2}韓國時間查詢）",
+"fr": "KORU Weekly Trading (Société de valeurs mobilières) {0} $ ({1}% · {2} enquête sur l'heure coréenne)",
+"de": "KORU Weekly Trading (Wertpapierunternehmen) ${0} ({1}% · {2} koreanische Zeitabfrage)",
+"vi": "Giao dịch hàng tuần KORU (Công ty chứng khoán) ${0} ({1}% · {2} truy vấn giờ Hàn Quốc)",
+"id": "Perdagangan Mingguan KORU (Perusahaan Sekuritas) ${0} ({1}% · {2} pertanyaan waktu Korea)",
+"ar": "KORU Weekly Trading (شركة الأوراق المالية) ${0} ({1}% · {2} الاستعلام عن الوقت باللغة الكورية)"
+},
+"📐 장중 {0}일선 상향 관측 — 키옥시아 {1}엔이 {2}일선 {3}엔 위로 (어제 {4}엔은 {5}일선 아래) · 채널 상단선 {6}엔까지 +{7}%": {
+"_mt": 1,
+"en": "📐 Intraday upward observation of the {0} line — Kioxia {1} yen is above the {2} line and {3} yen (yesterday’s {4} yen is below the {5} line) · +{7}% to the {6} yen at the top of the channel.",
+"ja": "📐 長中{0}一線上向き観測 — キオクシア{1}円が{2}一線{3}円上へ(昨日{4}円は{5}一線下) ・チャンネル上段線{6}円まで+{7}%",
+"zh-hans": "📐 日内向上观察 {0} 线 — Kioxia {1} 日元位于 {2} 线上方，{3} 日元（昨天的 {4} 日元位于 {5} 线下方） · +{7}% 至通道顶部的 {6} 日元。",
+"zh-hant": "📐 日內向上觀察 {0} 線 — Kioxia {1} 日元位於 {2} 線上方，{3} 日元（昨天的 {4} 日元位於 {5} 線下方） · +{7}% 至通道頂部的 {6} 日元。",
+"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — Kioxia {1} yen est au-dessus de la ligne {2} et {3} yen (le {4} yen d'hier est en dessous de la ligne {5}) · +{7}% au {6} yen en haut du canal.",
+"de": "📐 Intraday-Aufwärtsbeobachtung der {0}-Linie – Kioxia {1} Yen liegt über der {2}-Linie und {3} Yen (der gestrige {4} Yen liegt unter der {5}-Linie) · +{7} % gegenüber dem {6} Yen an der Spitze des Kanals.",
+"vi": "📐 Quan sát hướng lên trong ngày của đường {0} — Kioxia {1} yên nằm trên đường {2} và {3} yên (đồng {4} yên của ngày hôm qua nằm dưới đường {5}) · +{7}% so với {6} yên ở đầu kênh.",
+"id": "📐 Pengamatan ke atas harian pada garis {0} — Kioxia {1} yen berada di atas garis {2} dan {3} yen (yen {4} kemarin berada di bawah garis {5}) · +{7}% terhadap {6} yen di bagian atas saluran.",
+"ar": "📐 ملاحظة صعودية خلال اليوم للخط {0} — كيوكسيا {1} ين فوق الخط {2} و{3} ين (سعر الأمس {4} ين تحت الخط {5}) · +{7}% إلى {6} ين في أعلى القناة."
+},
+"상승 {0}/{1} · JYP Ent., 하이브, 와이지엔터테인먼트": {
+"_mt": 1,
+"en": "Rise {0}/{1} · JYP Ent., Hive, YG Entertainment",
+"ja": "上昇{0}/{1}・JYP Ent.、ハイブ、ワイジエンターテイメント",
+"zh-hans": "崛起 {0}/{1} · JYP Ent.、Hive、YG 娱乐",
+"zh-hant": "崛起 {0}/{1} · JYP Ent.、Hive、YG 娛樂",
+"fr": "Monter {0}/{1} · JYP Ent., Hive, YG Entertainment",
+"de": "Rise {0}/{1} · JYP Ent., Hive, YG Entertainment",
+"vi": "Rise {0}/{1} · YG Ent., Hive, YG Entertainment",
+"id": "Bangkit {0}/{1} · JYP Ent., Hive, YG Entertainment",
+"ar": "صعود {0}/{1} · JYP Ent.، Hive، YG Entertainment"
+},
+"상승 {0}/{1} · 바이넥스, 이엔셀, 드림씨아이에스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Binex, ENcell, Dream CIS",
+"ja": "上昇{0}/{1}・バイネックス、イエンセル、ドリームシーアイエス",
+"zh-hans": "崛起 {0}/{1} · Binex、ENcell、Dream CIS",
+"zh-hant": "崛起 {0}/{1} · Binex、ENcell、Dream CIS",
+"fr": "Montée {0}/{1} · Binex, ENcell, Dream CIS",
+"de": "Aufstieg {0}/{1} · Binex, ENcell, Dream CIS",
+"vi": "Rise {0}/{1} · Binex, ENcell, Dream CIS",
+"id": "Bangkit {0}/{1} · Binex, ENcell, Dream CIS",
+"ar": "الارتفاع {0}/{1} · Binex، ENcell، Dream CIS"
+},
+"상승 {0}/{1} · 소마젠, 바이오톡스텍, 지씨지놈": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Psomagen, BiotoxTech, GC Genome",
+"ja": "上昇{0}/{1}",
+"zh-hans": "崛起 {0}/{1} · Psomagen、BiotoxTech、GC 基因组",
+"zh-hant": "崛起 {0}/{1} · Psomagen、BiotoxTech、GC 基因組",
+"fr": "Augmentation {0}/{1} · Psomagen, BiotoxTech, GC Génome",
+"de": "Rise {0}/{1} · Psomagen, BiotoxTech, GC Genome",
+"vi": "Rise {0}/{1} · Psomagen, BiotoxTech, GC Genome",
+"id": "Bangkit {0}/{1} · Psomagen, BiotoxTech, GC Genome",
+"ar": "الارتفاع {0}/{1} · بسوماجين، بيوتوكس تك، جي سي جينوم"
+},
+"상승 {0}/{1} · 엠로, 네오사피엔스, 인터엑스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Emro, Neosapiens, InterX",
+"ja": "上昇{0}/{1}・エムロ、ネオサピエンス、インターエックス",
+"zh-hans": "崛起 {0}/{1} · Emro、Nesapiens、InterX",
+"zh-hant": "崛起 {0}/{1} · Emro、Nesapiens、InterX",
+"fr": "Montée {0}/{1} · Emro, Néosapiens, InterX",
+"de": "Aufstieg {0}/{1} · Emro, Neosapiens, InterX",
+"vi": "Rise {0}/{1} · Emro, Neosapiens, InterX",
+"id": "Bangkit {0}/{1} · Emro, Neosapiens, InterX",
+"ar": "الارتفاع {0}/{1} · Emro، Neosapiens، InterX"
+},
+"· 바이오시밀러(복제 바이오의약품)": {
+"_mt": 1,
+"en": "· Biosimilar (generic biopharmaceutical)",
+"ja": "・バイオシミラー（複製バイオ医薬品）",
+"zh-hans": "· 生物仿制药（仿制药）",
+"zh-hant": "· 生物仿製藥（仿製藥）",
+"fr": "· Biosimilaire (produit biopharmaceutique générique)",
+"de": "· Biosimilar (generisches Biopharmazeutikum)",
+"vi": "· Biosimilar (dược phẩm sinh học chung)",
+"id": "· Biosimilar (biofarmasi generik)",
+"ar": "· البدائل الحيوية (المستحضرات الصيدلانية الحيوية العامة)"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
