@@ -44806,6 +44806,18 @@ window.TRL_UI = {
 "vi": "Quản lý đầu tư và vận hành quỹ",
 "id": "Pengelolaan investasi dan pengoperasian dana",
 "ar": "إدارة الاستثمار وتشغيل الصناديق"
+},
+"속보 이란 국영 언론은 트럼프 총격을 위협하는 영상을 보도했습니다": {
+"_mt": 1,
+"en": "BREAKING NEWS Iranian state media reported video threatening to shoot Trump",
+"ja": "速報イラン国営メディアは、トランプ銃撃を脅かす映像を報じた",
+"zh-hans": "突发新闻 伊朗官方媒体报道了威胁要射杀特朗普的视频",
+"zh-hant": "突發新聞 伊朗官方媒體報道了威脅要射殺特朗普的影片",
+"fr": "DERNIÈRES NOUVELLES Les médias d’État iraniens ont rapporté une vidéo menaçant de tirer sur Trump",
+"de": "AKTUELLE NACHRICHTEN Iranische Staatsmedien berichteten über ein Video, in dem gedroht wurde, Trump zu erschießen",
+"vi": "TIN MỚI NHẤT Truyền thông nhà nước Iran đưa tin video dọa bắn ông Trump",
+"id": "BREAKING NEWS Media pemerintah Iran melaporkan video yang mengancam akan menembak Trump",
+"ar": "عاجل نشرت وسائل الإعلام الرسمية الإيرانية مقطع فيديو يهدد فيه ترامب بإطلاق النار"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
