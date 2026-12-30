@@ -43390,6 +43390,90 @@ window.TRL_UI = {
 "vi": "Rise {0}/{1} · Geninus, Rgnomics, Caregen",
 "id": "Bangkit {0}/{1} · Geninus, Rgnomics, Caregen",
 "ar": "الارتفاع {0}/{1} · Geninus، Rgnomics، Caregen"
+},
+"{0}-{1}-{2} {3} KST · 토스·네이버": {
+"_mt": 1,
+"en": "{0}-{1}-{2} {3} KST · Toss · Naver",
+"ja": "{0}-{1}-{2} {3} KST・トス・ネイバー",
+"zh-hans": "{0}-{1}-{2}{3} KST·投掷·Naver",
+"zh-hant": "{0}-{1}-{2}{3} KST·投擲·Naver",
+"fr": "{0}-{1}-{2} {3} KST · Lancer · Naver",
+"de": "{0}-{1}-{2} {3} KST · Toss · Naver",
+"vi": "{0}-{1}-{2} {3} KST · Tung · Naver",
+"id": "{0}-{1}-{2} {3} KST · Lempar · Naver",
+"ar": "{0}-{1}-{2} {3} KST · إرم · نافير"
+},
+"속보 [신년사] 송병준 벤처기업협회장 \"코스닥 제도 개선 끌어낼 것\"": {
+"_mt": 1,
+"en": "Breaking News [New Year's Address] Song Byeong-jun, Chairman of the Venture Business Association, \"We will bring about improvements in the KOSDAQ system\"",
+"ja": "速報[新年史]ソン・ビョンジュンベンチャー企業協会長「コスダック制度改善引き出す」",
+"zh-hans": "突发新闻【新年致辞】创业企业协会会长宋秉俊“我们将改进科斯达克系统”",
+"zh-hant": "突發新聞【新年致辭】創業企業協會會長宋秉俊“我們將改進科斯達克系統”",
+"fr": "Dernières nouvelles [Discours du Nouvel An] Song Byeong-jun, président de la Venture Business Association, \"Nous apporterons des améliorations au système KOSDAQ\"",
+"de": "Eilmeldung [Neujahrsansprache] Song Byeong-jun, Vorsitzender der Venture Business Association: „Wir werden Verbesserungen im KOSDAQ-System herbeiführen“",
+"vi": "Tin nóng [Diễn văn năm mới] Song Byeong-jun, Chủ tịch Hiệp hội doanh nghiệp mạo hiểm, \"Chúng tôi sẽ mang lại những cải tiến trong hệ thống KOSDAQ\"",
+"id": "Berita Terkini [Pidato Tahun Baru] Song Byeong-jun, Ketua Asosiasi Bisnis Ventura, \"Kami akan melakukan perbaikan pada sistem KOSDAQ\"",
+"ar": "الأخبار العاجلة [خطاب العام الجديد] سونج بيونج جون، رئيس جمعية الأعمال الاستثمارية، \"سنقوم بإدخال تحسينات على نظام KOSDAQ\""
+},
+"바이넥스": {
+"_mt": 1,
+"en": "Binex",
+"ja": "バイネックス",
+"zh-hans": "比内克斯",
+"zh-hant": "比內克斯",
+"fr": "Binex",
+"de": "Binex",
+"vi": "Binex",
+"id": "Binex",
+"ar": "بينكس"
+},
+"상승 {0}/{1} · 래블업, 모니터랩, 인터엑스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Ravel Up, Monitor Lab, InterX",
+"ja": "上昇{0}/{1}・ラブアップ、モニターラップ、インターエックス",
+"zh-hans": "崛起 {0}/{1} · Ravel Up、Monitor Lab、InterX",
+"zh-hant": "崛起 {0}/{1} · Ravel Up、Monitor Lab、InterX",
+"fr": "Rise {0}/{1} · Ravel Up, Monitor Lab, InterX",
+"de": "Rise {0}/{1} · Ravel Up, Monitor Lab, InterX",
+"vi": "Rise {0}/{1} · Ravel Up, Monitor Lab, InterX",
+"id": "Bangkit {0}/{1} · Naik, Lab Monitor, InterX",
+"ar": "الارتفاع {0}/{1} · Ravel Up، Monitor Lab، InterX"
+},
+"상승 {0}/{1} · 셀바스헬스케어, 메쥬, 엠에스바이오": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Selvas Healthcare, Meju, MS Bio",
+"ja": "上昇{0}/{1}・セルバスヘルスケア、メジュ、エムエスバイオ",
+"zh-hans": "崛起 {0}/{1} · Selvas Healthcare、Meju、MS Bio",
+"zh-hant": "崛起 {0}/{1} · Selvas Healthcare、Meju、MS Bio",
+"fr": "Augmentation {0}/{1} · Selvas Healthcare, Meju, MS Bio",
+"de": "Aufstieg {0}/{1} · Selvas Healthcare, Meju, MS Bio",
+"vi": "Rise {0}/{1} · Selvas Healthcare, Meju, MS Bio",
+"id": "Bangkit {0}/{1} · Selvas Healthcare, Meju, MS Bio",
+"ar": "الارتفاع {0}/{1} · Selvas Healthcare, Meju, MS Bio"
+},
+"상승 {0}/{1} · 소마젠, 지씨지놈, 엠비디": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Psomagen, GC Genome, MBD",
+"ja": "上昇{0}/{1} ・ソマゼン、ジシージノム、エンビディ",
+"zh-hans": "崛起 {0}/{1} · Psomagen、GC 基因组、MBD",
+"zh-hant": "崛起 {0}/{1} · Psomagen、GC 基因組、MBD",
+"fr": "Augmentation {0}/{1} · Psomagen, GC Génome, MBD",
+"de": "Anstieg {0}/{1} · Psomagen, GC-Genom, MBD",
+"vi": "Rise {0}/{1} · Psomagen, GC Genome, MBD",
+"id": "Bangkit {0}/{1} · Psomagen, GC Genome, MBD",
+"ar": "الارتفاع {0}/{1} · بسوماجين، جي سي جينوم، MBD"
+},
+"상승 {0}/{1} · 알지노믹스, 지니너스, 에임드바이오": {
+"_mt": 1,
+"en": "Rise {0}/{1} · RGnomics, Geninus, Aimed Bio",
+"ja": "上昇{0}/{1}・アルジノミックス、ジニナス、エイムドバイオ",
+"zh-hans": "崛起 {0}/{1} · RGnomics、Geninus、Aimed Bio",
+"zh-hant": "崛起 {0}/{1} · RGnomics、Geninus、Aimed Bio",
+"fr": "Montée {0}/{1} · RGnomics, Geninus, Aimed Bio",
+"de": "Aufstieg {0}/{1} · RGnomics, Geninus, Aimed Bio",
+"vi": "Rise {0}/{1} · RGnomics, Geninus, Aimed Bio",
+"id": "Bangkit {0}/{1} · RGnomics, Geninus, Biografi Bertujuan",
+"ar": "الارتفاع {0}/{1} · RGnomics، Geninus، Aimed Bio"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
