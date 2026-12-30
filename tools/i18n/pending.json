@@ -43,27 +43,8 @@
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"속보 \"소개팅엔 하이닉스 점퍼\"…억대 성과급에 달라진 이상형 [유지희의 미혼앤기혼]": {
-"ar": "خبر عاجل \"قفزة Hynix للمواعيد العمياء\"... تغير النوع المثالي مع مكافأة الأداء بمئات الملايين [أغنية Yoo Ji-hee العازبة والمتزوجة]",
-"de": "Eilmeldung „Hynix-Pullover für Blind Dates“… Idealtyp durch Hunderte Millionen Leistungsbonus geändert [Yoo Ji-hee ist Single und verheiratet]",
-"fr": "Dernières nouvelles « Sauteur Hynix pour les rendez-vous à l'aveugle »… Type idéal modifié avec des centaines de millions de bonus de performance [Yoo Ji-hee's Single and Married]",
-"id": "Berita terkini “Hynix jumper untuk kencan buta”… Tipe ideal berubah dengan bonus penampilan ratusan juta [Yoo Ji-hee's Single and Married]",
-"ja": "速報「紹介でハイニックスジャンパー」…億大成果級に変わった理想型[ユ・ジヒの未婚＆既婚]",
-"vi": "Tin nóng “Hynix jumper cho những buổi hẹn hò mù quáng”… Mẫu người lý tưởng đã thay đổi với hàng trăm triệu tiền thưởng hiệu suất [Yoo Ji-hee's Single and Married]",
-"zh-hans": "突发新闻“海力士相亲套头衫”……数亿业绩奖金改变理想型【刘智熙单身与已婚】",
-"zh-hant": "突發新聞“海力士相親套頭衫”……數億業績獎金改變理想型【劉智熙單身與已婚】"
-},
 "중국 열연·철근 가격은 톤당 {0}달러 안팎으로 소폭 올랐고 철강 선물은 약세(키움 리서치 {1}일 아침 집계)": {
 "ja": "中国熱演・鉄筋価格はトン当たり{0}ドル前後で小幅アップし、鉄鋼プレゼントは弱気（キウムリサーチ{1}日朝集計）"
-},
-"코스피 {0} ({1}%) · 코스닥 {2} ({3}%) · 삼성전자 {4}% · SK하이닉스 {5}% · 미국 정규장 마감 S&P{6} -{7}% · 나스닥{8} -{9}% · SOXL 애프터 ${10} (-{11}% · {12} 한국 시간 조회) · KORU 애프터 ${13} (+{14}% · {15} 한국 시간 조회) · WTI ${16} (-{17}%) · 브렌트 ${18} (-{19}%) · 속보 \"소개팅엔 하이닉스 점퍼\"…억대 성과급에 달라진 이상형 [유지희의 미혼앤기혼] · 한국경제신문": {
-"ar": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · إغلاق التداول المنتظم الأمريكي S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL بعد ${10} (-{11}% · {12} عرض التوقيت الكوري) · KORU بعد ${13} (+{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (-{17}%) · برنت ${18} (-{19}%) · الأخبار العاجلة \"قفزات Hynix للتواريخ العمياء\"... تغير النوع المثالي مع مكافأة الأداء بمئات الملايين [Yoo Ji-hee أعزب ومتزوج] · Korea Economic Daily",
-"de": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · regulärer Handelsschluss in den USA S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL nach ${10} (-{11}% · {12} Koreanische Zeit anzeigen) · KORU nach ${13} (+{14}% · {15} Koreanisch anzeigen Zeit) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Aktuelle Nachrichten „Hynix-Springer für Blind Dates“… Idealtyp geändert mit Hunderten von Millionen Leistungsbonus [Yoo Ji-hee ist Single und verheiratet] · Korea Economic Daily",
-"fr": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Clôture régulière aux États-Unis S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Après {10} $ (-{11}% · {12} Voir l'heure coréenne) · KORU Après {13} $ (+{14}% · {15} Voir l'heure coréenne) · WTI {16} $ (-{17}%) · Brent ${18} (-{19}%) · Dernières nouvelles « des cavaliers Hynix pour des rendez-vous à l'aveugle »… Le type idéal a changé avec des centaines de millions de bonus de performance [Yoo Ji-hee's Single and Married] · Korea Economic Daily",
-"id": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · penutupan perdagangan reguler AS S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Setelah ${10} (-{11}% · {12} Lihat waktu Korea) · KORU Setelah ${13} (+{14}% · {15} Lihat bahasa Korea waktu) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Berita terkini “Hynix jumper untuk kencan buta”… Tipe ideal berubah dengan bonus penampilan ratusan juta [Yoo Ji-hee Lajang dan Menikah] · Harian Ekonomi Korea",
-"vi": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Sau ${10} (-{11}% · {12} Xem giờ Hàn Quốc) · KORU Sau ${13} (+{14}% · {15} Xem giờ Hàn Quốc) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Tin nóng “Hynix jumpers for blind date”… Loại lý tưởng đã thay đổi với hàng trăm triệu tiền thưởng hiệu suất [Yoo Ji-hee's Single and Married] · Korea Economic Daily",
-"zh-hans": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星电子 {4}% · SK Hynix {5}% · 美国常规交易收盘价 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL ${10} 之后 (-{11}% · {12} 查看韩国时间) · KORU ${13} (+{14}% 之后) · {15} 查看韩国时间) · WTI ${16} (-{17}%) · 布伦特原油 ${18} (-{19}%) · 突发新闻“海力士相亲跳线”…数亿业绩奖金改变理想型【刘智熙单身与已婚】·韩国经济日报",
-"zh-hant": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星電子 {4}% · SK Hynix {5}% · 美國常規交易收盤價 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL ${10} 之後 (-{11}% · {12} 檢視韓國時間) · KORU ${13} (+{14}% 之後) · {15} 檢視韓國時間) · WTI ${16} (-{17}%) · 布倫特原油 ${18} (-{19}%) · 突發新聞“海力士相親跳線”…數億業績獎金改變理想型【劉智熙單身與已婚】·韓國經濟日報"
 },
 "트럼프 대통령은 이란 문제에 대해 '{0}야드 거리에 있다'고 발언, 밴스 부통령은 이스라엘 측과 대응 논의 예정": {
 "ja": "トランプ大統領はイラン問題に対して「{0}ヤードの距離にある」と発言、バンス副大統領はイスラエル側と対応議論予定"

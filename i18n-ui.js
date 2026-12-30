@@ -43186,6 +43186,114 @@ window.TRL_UI = {
 "vi": "KRX {0} tỷ · NXT −{1} tỷ",
 "id": "KRX {0} miliar · NXT −{1} miliar",
 "ar": "KRX {0} مليار · NXT -{1} مليار"
+},
+"신평사 {0}년 전망, 견고한 수요로 실적 호황 지속": {
+"_mt": 1,
+"en": "Rating agency's {0} year outlook, performance continues to boom due to solid demand",
+"ja": "新平社{0}年の見通し、堅牢な需要で実績好況継続",
+"zh-hans": "评级机构的{0}年展望，由于需求强劲，业绩持续繁荣",
+"zh-hant": "評級機構的{0}年展望，由於需求強勁，業績持續繁榮",
+"fr": "Perspectives de {0} ans de l'agence de notation, la performance continue d'exploser grâce à une demande solide",
+"de": "Laut Prognose der Ratingagentur {0} Jahr boomt die Leistung aufgrund der soliden Nachfrage weiterhin",
+"vi": "Triển vọng năm của cơ quan xếp hạng {0}, hiệu suất tiếp tục bùng nổ do nhu cầu vững chắc",
+"id": "Prospek lembaga pemeringkat {0} tahun, kinerja terus meningkat karena permintaan yang kuat",
+"ar": "وفقًا لتوقعات وكالة التصنيف {0} للعام، يستمر الأداء في الازدهار بسبب الطلب القوي"
+},
+"속보 코스피, '마지막 거래일' {0}%대 하락 출발…코스닥 보합": {
+"_mt": 1,
+"en": "Breaking News KOSPI, 'last trading day' starts down in the {0}% range... KOSDAQ remains flat",
+"ja": "速報コスピ、「最後の取引日」{0}%台下落出発…コスダックの組み合わせ",
+"zh-hans": "突发新闻 KOSPI，“最后一个交易日”开始下跌 {0}% 范围...科斯达克指数保持平稳",
+"zh-hant": "突發新聞 KOSPI，“最後一個交易日”開始下跌 {0}% 範圍...科斯達克指數保持平穩",
+"fr": "Dernières nouvelles KOSPI, le «dernier jour de bourse» commence en baisse dans la fourchette de {0}%... Le KOSDAQ reste stable",
+"de": "Aktuelle Nachrichten KOSPI, der „letzte Handelstag“ beginnt im Bereich von {0} %... KOSDAQ bleibt unverändert",
+"vi": "Tin nóng KOSPI, 'ngày giao dịch cuối cùng' bắt đầu giảm trong phạm vi {0}%... KOSDAQ vẫn không thay đổi",
+"id": "Breaking News KOSPI, 'hari perdagangan terakhir' dimulai turun di kisaran {0}%... KOSDAQ tetap datar",
+"ar": "الأخبار العاجلة: مؤشر KOSPI، \"آخر يوم تداول\" يبدأ بانخفاض في نطاق {0}%... ومؤشر KOSDAQ يظل ثابتًا"
+},
+"상승 {0}/{1} · 뷰노, 루닛, 씨어스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Vuno, Lunit, Sears",
+"ja": "上昇{0}/{1}・ビューノ、ルネット、シアーズ",
+"zh-hans": "崛起 {0}/{1} · 武诺、卢尼特、西尔斯",
+"zh-hant": "崛起 {0}/{1} · 武諾、盧尼特、西爾斯",
+"fr": "Monter {0}/{1} · Vuno, Lunit, Sears",
+"de": "Aufstieg {0}/{1} · Vuno, Lunit, Sears",
+"vi": "Rise {0}/{1} · Vuno, Lunit, Sears",
+"id": "Bangkit {0}/{1} · Vuno, Lunit, Sears",
+"ar": "الارتفاع {0}/{1} · فونو، لونيت، سيرز"
+},
+"상승 {0}/{1} · 삼아알미늄, 한컴위드, 에이치브이엠": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Sama Aluminum, Hancom With, HVM",
+"ja": "上昇{0}/{1}・三亜アルミニウム、ハンコンウィード、エイチブエム",
+"zh-hans": "崛起 {0}/{1} · Sama 铝业、Hancom With、HVM",
+"zh-hant": "崛起 {0}/{1} · Sama 鋁業、Hancom With、HVM",
+"fr": "Montée {0}/{1} · Sama Aluminium, Hancom Avec, HVM",
+"de": "Aufstieg {0}/{1} · Sama Aluminium, Hancom With, HVM",
+"vi": "Rise {0}/{1} · Sama Aluminium, Hancom With, HVM",
+"id": "Naik {0}/{1} · Sama Aluminium, Hancom With, HVM",
+"ar": "الارتفاع {0}/{1} · سما للألمنيوم، هانكوم مع، HVM"
+},
+"상승 {0}/{1} · 소마젠, 엠비디, 지씨지놈": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Psomagen, MBD, GC Genome",
+"ja": "上昇{0}/{1}・ソマゼン、エンビディ、ジシージノム",
+"zh-hans": "上升 {0}/{1} · Psomagen、MBD、GC 基因组",
+"zh-hant": "上升 {0}/{1} · Psomagen、MBD、GC 基因組",
+"fr": "Augmentation {0}/{1} · Psomagen, MBD, GC Génome",
+"de": "Anstieg {0}/{1} · Psomagen, MBD, GC-Genom",
+"vi": "Rise {0}/{1} · Psomagen, MBD, GC Bộ gen",
+"id": "Bangkit {0}/{1} · Psomagen, MBD, GC Genom",
+"ar": "الارتفاع {0}/{1} · بسوماجين، إم بي دي، جي سي جينوم"
+},
+"상승 {0}/{1} · 인터엑스, 엠로, 지니언스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · InterX, MRO, Genians",
+"ja": "上昇{0}/{1}・インターエックス、エムロ、ジニアンス",
+"zh-hans": "崛起 {0}/{1} · InterX、MRO、Genians",
+"zh-hant": "崛起 {0}/{1} · InterX、MRO、Genians",
+"fr": "Montée {0}/{1} · InterX, MRO, Genians",
+"de": "Rise {0}/{1} · InterX, MRO, Genians",
+"vi": "Rise {0}/{1} · InterX, MRO, Genians",
+"id": "Bangkit {0}/{1} · InterX, MRO, Genian",
+"ar": "الارتفاع {0}/{1} · InterX، MRO، Genians"
+},
+"상승 {0}/{1} · 제논, 아크릴, 한국정보인증": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Xenon, acrylic, Korea Information Certification",
+"ja": "上昇{0}/{1}・キセノン、アクリル、韓国情報認証",
+"zh-hans": "瑞斯{0}/{1}·氙气、亚克力、韩国信息认证",
+"zh-hant": "瑞斯{0}/{1}·氙氣、亞克力、韓國資訊認證",
+"fr": "Rise {0}/{1} · Xénon, acrylique, Corée Informations Certification",
+"de": "Rise {0}/{1} · Xenon, Acryl, koreanische Informationszertifizierung",
+"vi": "Rise {0}/{1} · Xenon, acrylic, Chứng nhận thông tin Hàn Quốc",
+"id": "Bangkit {0}/{1} · Xenon, akrilik, Sertifikasi Informasi Korea",
+"ar": "الارتفاع {0}/{1} · زينون، أكريليك، شهادة معلومات كوريا"
+},
+"에코프로머티": {
+"_mt": 1,
+"en": "Eco Promity",
+"ja": "エコプロマーティ",
+"zh-hans": "生态承诺",
+"zh-hant": "生態承諾",
+"fr": "Promesse écologique",
+"de": "Öko-Promity",
+"vi": "Lời hứa sinh thái",
+"id": "Janji Ramah Lingkungan",
+"ar": "الوعد البيئي"
+},
+"뷰노": {
+"_mt": 1,
+"en": "Vuno",
+"ja": "ビューノ",
+"zh-hans": "武诺",
+"zh-hant": "武諾",
+"fr": "Vuno",
+"de": "Vuno",
+"vi": "vuno",
+"id": "Vuno",
+"ar": "فونو"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
