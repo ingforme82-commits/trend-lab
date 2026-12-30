@@ -8,6 +8,16 @@
 "KODEX {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "KODEX{0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
+"MS AI 수장 술레이만은 상위 연구소들이 공개 모델보다 {0}배 넘는 연산을 쓴 내부 모델을 갖고 있다고 언급": {
+"ar": "ذكر رئيس MS AI سليمان أن معاهد الأبحاث الكبرى لديها نماذج داخلية تستخدم حسابات أكثر {0} مرة من النماذج العامة.",
+"de": "Suleiman, Leiter von MS AI, erwähnte, dass Spitzenforschungsinstitute über interne Modelle verfügen, die {0}-mal mehr Berechnungen verwenden als öffentliche Modelle.",
+"en": "MS AI head Suleiman mentioned that top research institutes have internal models that use {0} times more calculations than public models.",
+"fr": "Suleiman, responsable de MS AI, a mentionné que les principaux instituts de recherche disposent de modèles internes qui utilisent {0} fois plus de calculs que les modèles publics.",
+"id": "Kepala MS AI Suleiman menyebutkan bahwa lembaga penelitian terkemuka memiliki model internal yang menggunakan perhitungan {0} kali lebih banyak dibandingkan model publik.",
+"vi": "Người đứng đầu MS AI Suleiman đã đề cập rằng các viện nghiên cứu hàng đầu có các mô hình nội bộ sử dụng tính toán nhiều hơn {0} lần so với các mô hình công cộng.",
+"zh-hans": "MS AI 负责人 Suleiman 提到，顶级研究机构的内部模型使用的计算量是公共模型的 {0} 倍。",
+"zh-hant": "MS AI 負責人 Suleiman 提到，頂級研究機構的內部模型使用的計算量是公共模型的 {0} 倍。"
+},
 "NEXT FUNDS 닛케이 더블인버스 {0}X 일봉·지지와 저항·{1}일선": {
 "ja": "NEXT FUNDS 日経ダブルインバース {0}X 一峰・支持と抵抗・{1}一線"
 },
@@ -20,17 +30,45 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
+"구글이 해킹으로 제미나이 AI 모델 코드가 유출됐다고 발표({0}일 새벽, 카이에 드 마켓 정리)": {
+"ar": "أعلنت Google أن كود نموذج Gemini AI قد تم تسريبه بسبب القرصنة (في وقت مبكر من اليوم {0}، تم تلخيصه بواسطة Caied Market)",
+"de": "Google gab bekannt, dass der Code des Gemini AI-Modells aufgrund von Hackerangriffen durchgesickert ist (Anfang des {0} Tages, zusammengefasst von Caied Market)",
+"en": "Google announced that the Gemini AI model code was leaked due to hacking (Early of the {0} day, summarized by Caied Market)",
+"fr": "Google a annoncé que le code du modèle Gemini AI avait été divulgué en raison d'un piratage (au début de la journée {0}, résumé par Caied Market)",
+"id": "Google mengumumkan bahwa kode model AI Gemini bocor karena peretasan (Awal hari {0}, dirangkum oleh Caied Market)",
+"vi": "Google thông báo mã mô hình Gemini AI bị rò rỉ do bị hack (Đầu ngày {0}, do Caied Market tóm tắt)",
+"zh-hans": "谷歌宣布 Gemini AI 模型代码因黑客攻击而泄露（{0}日早些时候，Caied Market 汇总）",
+"zh-hant": "谷歌宣佈 Gemini AI 模型程式碼因駭客攻擊而洩露（{0}日早些時候，Caied Market 彙總）"
+},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"코스피 {0} ({1}%) · 코스닥 {2} ({3}%) · 삼성전자 {4}% · SK하이닉스 {5}% · 미국 정규장 마감 S&P{6} -{7}% · 나스닥{8} -{9}% · SOXL 애프터 ${10} (-{11}% · {12} 한국 시간 조회) · KORU 애프터 ${13} (+{14}% · {15} 한국 시간 조회) · WTI ${16} (-{17}%) · 브렌트 ${18} (-{19}%) · 속보 'PE공룡' KKR도 고금리 부담…적정가치 {20}%↓[클릭 e종목] · 아시아 경제": {
-"ar": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · إغلاق التداول المنتظم الأمريكي S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL بعد ${10} (-{11}% · {12} عرض التوقيت الكوري) · KORU بعد ${13} (+{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (-{17}%) · برنت ${18} (-{19}%) · الأخبار العاجلة \"ديناصور PE\" KKR مثقل أيضًا بأسعار الفائدة المرتفعة... القيمة العادلة {20}%↓[انقر على الأسهم الإلكترونية] · الاقتصاد الآسيوي",
-"de": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · regulärer Handelsschluss in den USA S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL nach ${10} (-{11}% · {12} Koreanische Zeit anzeigen) · KORU nach ${13} (+{14}% · {15} Koreanisch anzeigen Zeit) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Eilmeldung „PE-Dinosaurier“ KKR ist ebenfalls mit hohen Zinssätzen belastet… Fairer Wert {20}%↓[Click e-stock] · Asiatische Wirtschaft",
-"en": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · US regular trading close S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL After ${10} (-{11}% · {12} View Korean time) · KORU After ${13} (+{14}% · {15} View Korean time) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Breaking news ‘PE dinosaur’ KKR is also burdened with high interest rates… Fair value {20}%↓[Click e-stock] · Asian economy",
-"fr": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Clôture régulière aux États-Unis S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Après {10} $ (-{11}% · {12} Voir l'heure coréenne) · KORU Après {13} $ (+{14}% · {15} Voir l'heure coréenne) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Dernières nouvelles Le « dinosaure PE » KKR est également accablé par des taux d'intérêt élevés… Juste valeur {20}%↓[Cliquez sur e-stock] · Économie asiatique",
-"id": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · penutupan perdagangan reguler AS S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Setelah ${10} (-{11}% · {12} Lihat waktu Korea) · KORU Setelah ${13} (+{14}% · {15} Lihat bahasa Korea waktu) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Berita terkini KKR ‘PE dinosaurus’ juga dibebani dengan suku bunga yang tinggi… Nilai wajar {20}%↓[Klik e-stock] · Ekonomi Asia",
-"vi": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Sau ${10} (-{11}% · {12} Xem giờ Hàn Quốc) · KORU Sau ${13} (+{14}% · {15} Xem giờ Hàn Quốc) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Tin nóng 'khủng long PE' KKR cũng đang phải gánh chịu lãi suất cao… Giá trị hợp lý {20}%↓[Click e-stock] · Nền kinh tế châu Á",
-"zh-hans": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星电子 {4}% · SK Hynix {5}% · 美国常规交易收盘价 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL ${10} 之后 (-{11}% · {12} 查看韩国时间) · KORU ${13} (+{14}% 之后) · {15}查看韩国时间） · WTI ${16} (-{17}%) · 布伦特原油 ${18} (-{19}%) · 爆料‘PE恐龙’ KKR也背负着高利率……公允价值{20}%↓[点击电子股票] · 亚洲经济",
-"zh-hant": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星電子 {4}% · SK Hynix {5}% · 美國常規交易收盤價 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL ${10} 之後 (-{11}% · {12} 檢視韓國時間) · KORU ${13} (+{14}% 之後) · {15}檢視韓國時間） · WTI ${16} (-{17}%) · 布倫特原油 ${18} (-{19}%) · 爆料‘PE恐龍’ KKR也揹負著高利率……公允價值{20}%↓[點選電子股票] · 亞洲經濟"
+"속보 \"소개팅엔 하이닉스 점퍼\"…억대 성과급에 달라진 이상형 [유지희의 미혼앤기혼]": {
+"ar": "خبر عاجل \"قفزة Hynix للمواعيد العمياء\"... تغير النوع المثالي مع مكافأة الأداء بمئات الملايين [أغنية Yoo Ji-hee العازبة والمتزوجة]",
+"de": "Eilmeldung „Hynix-Pullover für Blind Dates“… Idealtyp durch Hunderte Millionen Leistungsbonus geändert [Yoo Ji-hee ist Single und verheiratet]",
+"fr": "Dernières nouvelles « Sauteur Hynix pour les rendez-vous à l'aveugle »… Type idéal modifié avec des centaines de millions de bonus de performance [Yoo Ji-hee's Single and Married]",
+"id": "Berita terkini “Hynix jumper untuk kencan buta”… Tipe ideal berubah dengan bonus penampilan ratusan juta [Yoo Ji-hee's Single and Married]",
+"ja": "速報「紹介でハイニックスジャンパー」…億大成果級に変わった理想型[ユ・ジヒの未婚＆既婚]",
+"vi": "Tin nóng “Hynix jumper cho những buổi hẹn hò mù quáng”… Mẫu người lý tưởng đã thay đổi với hàng trăm triệu tiền thưởng hiệu suất [Yoo Ji-hee's Single and Married]",
+"zh-hans": "突发新闻“海力士相亲套头衫”……数亿业绩奖金改变理想型【刘智熙单身与已婚】",
+"zh-hant": "突發新聞“海力士相親套頭衫”……數億業績獎金改變理想型【劉智熙單身與已婚】"
+},
+"중국 열연·철근 가격은 톤당 {0}달러 안팎으로 소폭 올랐고 철강 선물은 약세(키움 리서치 {1}일 아침 집계)": {
+"ja": "中国熱演・鉄筋価格はトン当たり{0}ドル前後で小幅アップし、鉄鋼プレゼントは弱気（キウムリサーチ{1}日朝集計）"
+},
+"코스피 {0} ({1}%) · 코스닥 {2} ({3}%) · 삼성전자 {4}% · SK하이닉스 {5}% · 미국 정규장 마감 S&P{6} -{7}% · 나스닥{8} -{9}% · SOXL 애프터 ${10} (-{11}% · {12} 한국 시간 조회) · KORU 애프터 ${13} (+{14}% · {15} 한국 시간 조회) · WTI ${16} (-{17}%) · 브렌트 ${18} (-{19}%) · 속보 \"소개팅엔 하이닉스 점퍼\"…억대 성과급에 달라진 이상형 [유지희의 미혼앤기혼] · 한국경제신문": {
+"ar": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · إغلاق التداول المنتظم الأمريكي S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL بعد ${10} (-{11}% · {12} عرض التوقيت الكوري) · KORU بعد ${13} (+{14}% · {15} عرض التوقيت الكوري) · خام غرب تكساس الوسيط ${16} (-{17}%) · برنت ${18} (-{19}%) · الأخبار العاجلة \"قفزات Hynix للتواريخ العمياء\"... تغير النوع المثالي مع مكافأة الأداء بمئات الملايين [Yoo Ji-hee أعزب ومتزوج] · Korea Economic Daily",
+"de": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · regulärer Handelsschluss in den USA S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL nach ${10} (-{11}% · {12} Koreanische Zeit anzeigen) · KORU nach ${13} (+{14}% · {15} Koreanisch anzeigen Zeit) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Aktuelle Nachrichten „Hynix-Springer für Blind Dates“… Idealtyp geändert mit Hunderten von Millionen Leistungsbonus [Yoo Ji-hee ist Single und verheiratet] · Korea Economic Daily",
+"fr": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Clôture régulière aux États-Unis S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Après {10} $ (-{11}% · {12} Voir l'heure coréenne) · KORU Après {13} $ (+{14}% · {15} Voir l'heure coréenne) · WTI {16} $ (-{17}%) · Brent ${18} (-{19}%) · Dernières nouvelles « des cavaliers Hynix pour des rendez-vous à l'aveugle »… Le type idéal a changé avec des centaines de millions de bonus de performance [Yoo Ji-hee's Single and Married] · Korea Economic Daily",
+"id": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · penutupan perdagangan reguler AS S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Setelah ${10} (-{11}% · {12} Lihat waktu Korea) · KORU Setelah ${13} (+{14}% · {15} Lihat bahasa Korea waktu) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Berita terkini “Hynix jumper untuk kencan buta”… Tipe ideal berubah dengan bonus penampilan ratusan juta [Yoo Ji-hee Lajang dan Menikah] · Harian Ekonomi Korea",
+"vi": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · Samsung Electronics {4}% · SK Hynix {5}% · Giao dịch thường xuyên tại Hoa Kỳ đóng S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL Sau ${10} (-{11}% · {12} Xem giờ Hàn Quốc) · KORU Sau ${13} (+{14}% · {15} Xem giờ Hàn Quốc) · WTI ${16} (-{17}%) · Brent ${18} (-{19}%) · Tin nóng “Hynix jumpers for blind date”… Loại lý tưởng đã thay đổi với hàng trăm triệu tiền thưởng hiệu suất [Yoo Ji-hee's Single and Married] · Korea Economic Daily",
+"zh-hans": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星电子 {4}% · SK Hynix {5}% · 美国常规交易收盘价 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL ${10} 之后 (-{11}% · {12} 查看韩国时间) · KORU ${13} (+{14}% 之后) · {15} 查看韩国时间) · WTI ${16} (-{17}%) · 布伦特原油 ${18} (-{19}%) · 突发新闻“海力士相亲跳线”…数亿业绩奖金改变理想型【刘智熙单身与已婚】·韩国经济日报",
+"zh-hant": "KOSPI {0} ({1}%) · KOSDAQ {2} ({3}%) · 三星電子 {4}% · SK Hynix {5}% · 美國常規交易收盤價 S&P{6} -{7}% · NASDAQ{8} -{9}% · SOXL ${10} 之後 (-{11}% · {12} 檢視韓國時間) · KORU ${13} (+{14}% 之後) · {15} 檢視韓國時間) · WTI ${16} (-{17}%) · 布倫特原油 ${18} (-{19}%) · 突發新聞“海力士相親跳線”…數億業績獎金改變理想型【劉智熙單身與已婚】·韓國經濟日報"
+},
+"트럼프 대통령은 이란 문제에 대해 '{0}야드 거리에 있다'고 발언, 밴스 부통령은 이스라엘 측과 대응 논의 예정": {
+"ja": "トランプ大統領はイラン問題に対して「{0}ヤードの距離にある」と発言、バンス副大統領はイスラエル側と対応議論予定"
+},
+"📐 장중(정규장) {0}일선 상향 관측 — TIGER {1}선물인버스{2}X {3}원이 {4}일선 {5}원 위로 (어제 {6}원은 {7}일선 아래) · 채널 상단선": {
+"ja": "📐 チャンジュン(正規長) {0}一線上向き観測 - TIGER {1}ギフトインバース{2}X {3}ウォンが{4}一線{5}ウォン上（昨日{6}ウォンは{7}一線下）・チャンネル上段線"
 }
 }
