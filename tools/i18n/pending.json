@@ -23,23 +23,10 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
-"관심 종목 NXT 거래대금 {0}조": {
-"ja": "関心種目NXT取引代金{0}組"
-},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
 "이란은 호르무즈 해협 동부에서 유조선 {0}척이 기뢰에 부딪혔다고 발표함": {
 "ja": "イランは、ホルムズ海峡東部でタンカー{0}チャックが機雷にぶつかったと発表した"
-},
-"코스피 종가 {0} (-{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (+{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} +{13}% · 속보 나스닥 {14} 선물은 투자자들이 이틀간의 하락세 이후 Fed 회의록에 대비하면서 소폭 상승했습니다 · Investing.com": {
-"ar": "سعر إغلاق KOSPI {0} (-{1}%) · العناصر محل الاهتمام مبلغ تداول NXT {2} تريليون · السوق الحرة SOXL ${3} (+{4}% · {5} الاستعلام عن الوقت الكوري) · السوق الحرة KORU ${6} (+{7}% · {8} الاستعلام عن الوقت الكوري) · {9} الرجوع إلى مؤشر الوقت S&P{10} -{11}% · ناسداك{12} +{13}% · الأخبار العاجلة ناسداك {14} ارتفعت العقود الآجلة قليلاً مع استعداد المستثمرين لمحضر اجتماع بنك الاحتياطي الفيدرالي بعد يومين من الانخفاض · Investing.com",
-"de": "KOSPI-Schlusskurs {0} (-{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL freier Markt ${3} (+{4}% · {5} koreanische Zeitabfrage) · KORU freier Markt ${6} (+{7}% · {8} koreanische Zeitabfrage) · {9} Siehe Zeitindex S&P{10} -{11}% · Nasdaq{12} +{13}% · Aktuelle Nachrichten Nasdaq {14} Die Futures stiegen leicht, da sich die Anleger nach zwei Tagen mit Rückgängen auf die Fed-Minuten vorbereiteten · Investing.com",
-"en": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL free market ${3} (+{4}% · {5} Korean time inquiry) · KORU free market ${6} (+{7}% · {8} Korean time inquiry) · {9} Refer to time index S&P{10} -{11}% · Nasdaq{12} +{13}% · Breaking news Nasdaq {14} Futures rose slightly as investors braced for the Fed minutes after two days of declines · Investing.com",
-"fr": "Cours de clôture du KOSPI {0} (-{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · Marché libre SOXL ${3} (+{4}% · {5} enquête temporelle coréenne) · Marché libre KORU ${6} (+{7}% · {8} enquête temporelle coréenne) · {9} Se référer à l'indice temporel S&P{10} -{11}% · Nasdaq{12} +{13}% · Dernières nouvelles Nasdaq {14} Les contrats à terme ont légèrement augmenté alors que les investisseurs se préparaient aux minutes de la Fed après deux jours de baisse · Investing.com",
-"id": "Harga penutupan KOSPI {0} (-{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · Pasar bebas SOXL ${3} (+{4}% · {5} penyelidikan waktu Korea) · Pasar bebas KORU ${6} (+{7}% · {8} penyelidikan waktu Korea) · {9} Lihat indeks waktu S&P{10} -{11}% · Nasdaq{12} +{13}% · Berita terkini Nasdaq {14} Kontrak berjangka naik tipis seiring investor bersiap menyambut risalah The Fed setelah dua hari mengalami penurunan · Investing.com",
-"vi": "Giá đóng cửa KOSPI {0} (-{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · Thị trường tự do SOXL ${3} (+{4}% · {5} Truy vấn theo giờ Hàn Quốc) · Thị trường tự do KORU ${6} (+{7}% · {8} Truy vấn theo giờ Hàn Quốc) · {9} Tham khảo chỉ số thời gian S&P{10} -{11}% · Nasdaq{12} +{13}% · Tin nóng Nasdaq {14} Hợp đồng tương lai tăng nhẹ theo nhà đầu tư chuẩn bị đón biên bản Fed sau hai ngày sụt giảm · Investing.com",
-"zh-hans": "KOSPI 收盘价 {0} (-{1}%) · 感兴趣的项目 NXT 交易金额 {2} 万亿 · SOXL 自由市场 ${3} (+{4}% · {5} 韩国时间查询) · KORU 自由市场 ${6} (+{7}% · {8} 韩国时间查询) · {9} 参考时间指数 S&P{10} -{11}% · 纳斯达克{12} +{13}% · 突发新闻纳斯达克 {14} 期货小幅上涨，投资者在连续两天下跌后等待美联储会议纪要 · Investing.com",
-"zh-hant": "KOSPI 收盤價 {0} (-{1}%) · 感興趣的專案 NXT 交易金額 {2} 萬億 · SOXL 自由市場 ${3} (+{4}% · {5} 韓國時間查詢) · KORU 自由市場 ${6} (+{7}% · {8} 韓國時間查詢) · {9} 參考時間指數 S&P{10} -{11}% · 納斯達克{12} +{13}% · 突發新聞納斯達克 {14} 期貨小幅上漲，投資者在連續兩天下跌後等待美聯儲會議紀要 · Investing.com"
 }
 }

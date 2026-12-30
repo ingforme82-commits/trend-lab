@@ -44254,6 +44254,114 @@ window.TRL_UI = {
 "vi": "TIN TỨC Hợp đồng tương lai Nasdaq {0} tăng nhẹ khi các nhà đầu tư chuẩn bị cho biên bản họp của Fed sau hai ngày sụt giảm",
 "id": "BREAKING NEWS Nasdaq {0} berjangka naik sedikit karena investor bersiap untuk risalah rapat Fed setelah dua hari mengalami penurunan",
 "ar": "أخبار عاجلة ترتفع العقود الآجلة لبورصة ناسداك {0} بشكل طفيف مع استعداد المستثمرين لمحضر اجتماع بنك الاحتياطي الفيدرالي بعد يومين من الانخفاضات"
+},
+"S&P{0} +{1}% · 나스닥{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 브렌트 ${9} · 속보 월스트리트는 연준 회의록에 초점을 맞춰 이틀 간의 하락 이후 거의 변화 없이 개장했습니다 · Investing.com": {
+"_mt": 1,
+"en": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News Wall Street opens little changed after two days of declines with focus on Fed minutes · Investing.com",
+"ja": "S&P{0} +{1}% · ナスダック{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · ブレント ${9}",
+"zh-hans": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News Wall Street opens little changed after two days of declines with focus on Fed minutes · Investing.com",
+"zh-hant": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News Wall Street opens little changed after two days of declines with focus on Fed minutes · Investing.com",
+"fr": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles Wall Street ouvre peu changé après deux jours de baisse avec un focus sur les minutes de la Fed · Investing.com",
+"de": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Eilmeldungen Wall Street eröffnet nach zwei Tagen mit Rückgängen kaum verändert mit Fokus auf Fed-Protokoll · Investing.com",
+"vi": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Tin nóng Phố Wall mở cửa ít thay đổi sau hai ngày sụt giảm tập trung vào biên bản của Fed · Investing.com",
+"id": "S&P{0} +{1}% · NASDAQ{2} +{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Wall Street dibuka sedikit berubah setelah dua hari mengalami penurunan dengan fokus pada risalah rapat Fed · Investing.com",
+"ar": "S&P{0} +{1}% · ناسداك{2} +{3}% · SOXL ${4} (-{5}%) · كورو ${6} (+{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة افتتحت وول ستريت دون تغيير يذكر بعد يومين من الانخفاضات مع التركيز على محضر اجتماع بنك الاحتياطي الفيدرالي · Investing.com"
+},
+"속보 월스트리트는 연준 회의록에 초점을 맞춰 이틀 간의 하락 이후 거의 변화 없이 개장했습니다": {
+"_mt": 1,
+"en": "BREAKING NEWS Wall Street opens little changed after two days of declines with focus on Federal Reserve minutes",
+"ja": "速報ウォールストリートは連邦会議の議事録に焦点を当て、2日間の下落以来、ほとんど変わらずにオープンしました",
+"zh-hans": "BREAKING NEWS Wall Street opens little changed after two days of declines with focus on Federal Reserve minutes",
+"zh-hant": "BREAKING NEWS Wall Street opens little changed after two days of declines with focus on Federal Reserve minutes",
+"fr": "DERNIÈRES NOUVELLES Wall Street ouvre peu changé après deux jours de baisse, avec un focus sur les minutes de la Réserve fédérale",
+"de": "AKTUELLE NACHRICHTEN Die Wall Street eröffnet nach zwei Tagen mit Rückgängen kaum verändert, wobei der Schwerpunkt auf dem Protokoll der Federal Reserve liegt",
+"vi": "TIN TỨC Phố Wall mở cửa ít thay đổi sau hai ngày sụt giảm khi tập trung vào biên bản của Cục Dự trữ Liên bang",
+"id": "BREAKING NEWS Wall Street dibuka sedikit berubah setelah dua hari mengalami penurunan dengan fokus pada risalah Federal Reserve",
+"ar": "الأخبار العاجلة افتتحت وول ستريت دون تغيير يذكر بعد يومين من الانخفاضات مع التركيز على محضر اجتماع مجلس الاحتياطي الفيدرالي"
+},
+"📐 장중 {0}일선 상향 관측 — 인텔 ${1}가 {2}일선 ${3} 위로 (어제 ${4}는 {5}일선 아래) · 채널 상단선 ${6}까지 -{7}%": {
+"_mt": 1,
+"en": "📐 Intraday upward observation of the {0} line — Intel ${1} is above the {2} line ${3} (yesterday ${4} is below the {5} line) · -{7}% to the upper line of the channel ${6}",
+"ja": "📐 長中{0}一線上向き観測 - インテル${1}が{2}一線${3}上（昨日${4}は{5}一線下）・チャンネル上段${6}まで-{7}%",
+"zh-hans": "📐 Intraday upward observation of the {0} line — Intel ${1} is above the {2} line ${3} (yesterday ${4} is below the {5} line) · -{7}% to the upper line of the channel ${6}",
+"zh-hant": "📐 Intraday upward observation of the {0} line — Intel ${1} is above the {2} line ${3} (yesterday ${4} is below the {5} line) · -{7}% to the upper line of the channel ${6}",
+"fr": "📐 Observation intrajournalière à la hausse de la ligne {0} — Intel ${1} est au-dessus de la ligne {2} ${3} (hier, ${4} est en dessous de la ligne {5}) · -{7}% par rapport à la ligne supérieure du canal ${6}",
+"de": "📐 Intraday-Aufwärtsbeobachtung der {0}-Linie – Intel ${1} liegt über der {2}-Linie ${3} (gestern lag ${4} unter der {5}-Linie) · -{7}% zur oberen Linie des Kanals ${6}",
+"vi": "📐 Quan sát hướng lên trong ngày của đường {0} — Intel ${1} nằm trên đường {2} ${3} (ngày hôm qua ${4} nằm dưới đường {5}) · -{7}% so với đường trên của kênh ${6}",
+"id": "📐 Pengamatan ke atas harian pada garis {0} — Intel ${1} berada di atas garis {2} ${3} (kemarin ${4} berada di bawah garis {5}) · -{7}% ke garis atas saluran ${6}",
+"ar": "📐 ملاحظة تصاعدية لحظية للخط {0} — إنتل ${1} أعلى الخط {2} ${3} (أمس ${4} تحت الخط {5}) · -{7}% إلى الخط العلوي للقناة ${6}"
+},
+"상승 {0}/{1} · 넷스코프, 지스케일러, 데이터도그": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Netscope, Zscaler, Datadog",
+"ja": "上昇{0}/{1}・ネットスコープ、ジスケーラ、データドッグ",
+"zh-hans": "崛起 {0}/{1} · Netscope、Zscaler、Datadog",
+"zh-hant": "崛起 {0}/{1} · Netscope、Zscaler、Datadog",
+"fr": "Montée {0}/{1} · Netscope, Zscaler, Datadog",
+"de": "Rise {0}/{1} · Netscope, Zscaler, Datadog",
+"vi": "Rise {0}/{1} · Netscope, Zscaler, Datadog",
+"id": "Bangkit {0}/{1} · Netscope, Zscaler, Datadog",
+"ar": "الارتفاع {0}/{1} · Netscope، Zscaler، Datadog"
+},
+"상승 {0}/{1} · 델테크놀로지, 샌디스크, 넷앱": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Dell Technology, SanDisk, NetApp",
+"ja": "上昇{0}/{1}・デルテクノロジー、サンディスク、ネットアプリ",
+"zh-hans": "崛起 {0}/{1} · 戴尔科技、SanDisk、NetApp",
+"zh-hant": "崛起 {0}/{1} · 戴爾科技、SanDisk、NetApp",
+"fr": "Augmentation {0}/{1} · Technologie Dell, SanDisk, NetApp",
+"de": "Rise {0}/{1} · Dell Technology, SanDisk, NetApp",
+"vi": "Rise {0}/{1} · Công nghệ Dell, SanDisk, NetApp",
+"id": "Bangkit {0}/{1} · Teknologi Dell, SanDisk, NetApp",
+"ar": "الارتفاع {0}/{1} · تقنية Dell، SanDisk، NetApp"
+},
+"상승 {0}/{1} · 시스코 시스템즈, 아리스타 네트웍스, 유비퀴티": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Cisco Systems, Arista Networks, Ubiquiti",
+"ja": "上昇{0}/{1}・シスコシステムズ、アリスタネットワークス、ユビキティ",
+"zh-hans": "Rise {0}/{1} · Cisco Systems, Arista Networks, Ubiquiti",
+"zh-hant": "Rise {0}/{1} · Cisco Systems, Arista Networks, Ubiquiti",
+"fr": "Montée {0}/{1} · Cisco Systems, Arista Networks, Ubiquiti",
+"de": "Rise {0}/{1} · Cisco Systems, Arista Networks, Ubiquiti",
+"vi": "Rise {0}/{1} · Cisco Systems, Arista Networks, Ubiquiti",
+"id": "Bangkit {0}/{1} · Cisco Systems, Arista Networks, Ubiquiti",
+"ar": "الارتفاع {0}/{1} · سيسكو سيستمز، أريستا نتوركس، يوبيكويتي"
+},
+"상승 {0}/{1} · 옥타, 아카마이 테크놀로지, 클라우드플레어": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Okta, Akamai Technology, Cloudflare",
+"ja": "上昇{0}/{1}・オクタ、アカマイテクノロジー、クラウドフレア",
+"zh-hans": "Rise {0}/{1} · Okta, Akamai Technology, Cloudflare",
+"zh-hant": "Rise {0}/{1} · Okta, Akamai Technology, Cloudflare",
+"fr": "Montée {0}/{1} · Okta, Akamai Technology, Cloudflare",
+"de": "Rise {0}/{1} · Okta, Akamai Technology, Cloudflare",
+"vi": "Rise {0}/{1} · Okta, Công nghệ Akamai, Cloudflare",
+"id": "Bangkit {0}/{1} · Okta, Teknologi Akamai, Cloudflare",
+"ar": "الارتفاع {0}/{1} · Okta، Akamai Technology، Cloudflare"
+},
+"클라우드플레어": {
+"_mt": 1,
+"en": "Cloudflare",
+"ja": "クラウドフレア",
+"zh-hans": "云耀",
+"zh-hant": "雲耀",
+"fr": "Flare nuageuse",
+"de": "Wolkenflare",
+"vi": "Đám mây bùng phát",
+"id": "awan suar",
+"ar": "كلاودفلير"
+},
+"팔로 알토 네트웍스": {
+"_mt": 1,
+"en": "Palo Alto Networks",
+"ja": "パロアルトネットワークス",
+"zh-hans": "帕洛阿尔托网络",
+"zh-hant": "帕洛阿爾託網路",
+"fr": "Réseaux de Palo Alto",
+"de": "Palo Alto Networks",
+"vi": "Mạng Palo Alto",
+"id": "Jaringan Palo Alto",
+"ar": "شبكات بالو ألتو"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
