@@ -43990,6 +43990,42 @@ window.TRL_UI = {
 "vi": "Tin nóng KOSPI {0}% tăng {1} đóng cửa… KOSDAQ giảm {2}%",
 "id": "Berita Terkini KOSPI {0}% naik {1} ditutup… KOSDAQ turun {2}%",
 "ar": "الأخبار العاجلة: مؤشر KOSPI يرتفع {0}% {1} يغلق... انخفض مؤشر KOSDAQ بنسبة {2}%"
+},
+"KOSPI는 {0}% 하락한 {1}p. 금리 부담+AI 보안 우려 속 메모리 가격 하향 전망 더해지며 약세": {
+"_mt": 1,
+"en": "KOSPI fell {0}% {1}p. Memory prices weaken amid interest rate burden and AI security concerns",
+"ja": "KOSPIは{0}％下落した{1} p。金利負担+AIセキュリティ懸念の中のメモリ価格下方見通し加わり、弱気",
+"zh-hans": "KOSPI 下跌 {0}% {1}p。由于利率负担和人工智能安全担忧，内存价格走软",
+"zh-hant": "KOSPI 下跌 {0}% {1}p。由於利率負擔和人工智慧安全擔憂，記憶體價格走軟",
+"fr": "Le KOSPI a chuté de {0}% {1}p. Les prix de la mémoire s’affaiblissent face au fardeau des taux d’intérêt et aux problèmes de sécurité de l’IA",
+"de": "KOSPI fiel um {0} % {1} p. Die Speicherpreise schwächeln aufgrund der Zinsbelastung und Bedenken hinsichtlich der KI-Sicherheit",
+"vi": "KOSPI giảm {0}% {1}p. Giá bộ nhớ suy yếu do gánh nặng lãi suất và lo ngại về bảo mật AI",
+"id": "KOSPI turun {0}% {1}p. Harga memori melemah di tengah beban suku bunga dan kekhawatiran keamanan AI",
+"ar": "انخفض مؤشر KOSPI {0}% {1}ص. تضعف أسعار الذاكرة وسط عبء أسعار الفائدة والمخاوف الأمنية المتعلقة بالذكاء الاصطناعي"
+},
+"· 국고채 {0}년 {1}% · 기준금리 {2}%": {
+"_mt": 1,
+"en": "· Treasury bonds {0} years {1}% · Base interest rate {2}%",
+"ja": "・国庫債{0}年{1}% ・基準金利{2}%",
+"zh-hans": "· 国债 {0} 年 {1}% · 基本利率 {2}%",
+"zh-hant": "· 國債 {0} 年 {1}% · 基本利率 {2}%",
+"fr": "· Bons du Trésor {0} ans {1}% · Taux d'intérêt de base {2}%",
+"de": "· Staatsanleihen {0} Jahre {1} % · Basiszinssatz {2} %",
+"vi": "· Trái phiếu kho bạc {0} năm {1}% · Lãi suất cơ bản {2}%",
+"id": "· Obligasi Negara {0} tahun {1}% · Suku bunga dasar {2}%",
+"ar": "· سندات الخزانة {0} سنة {1}% · سعر الفائدة الأساسي {2}%"
+},
+"중국 시장조사업체 시그마인텔에 따르면, 모바일 기기용 저전력 D램 제품인 {0}GB LPDDR{1}X와 {2}GB LPDDR{3}X의 계약 가격은 내년 {4}분기 전분기 대비 각각 {5}%, {6}% 상승할 것으로 예상된다.": {
+"_mt": 1,
+"en": "According to Chinese market research company SigmaIntel, the contract prices for {0}GB LPDDR{1}X and {2}GB LPDDR{3}X, low-power DRAM products for mobile devices, are expected to increase by {5}% and {6}%, respectively, compared to the previous quarter in the {4} quarter of next year.",
+"ja": "中国市場調査会社シグマインテルによると、モバイル機器用低電力DRAM製品である{0}GB LPDDR{1}Xと{2}GB LPDDR{3}Xの契約価格は来年{4}四半期前四半期比それぞれ{5}%、{6}%上昇すると予想される。",
+"zh-hans": "据中国市场研究公司SigmaIntel称，预计明年第{4}季度移动设备低功耗DRAM产品{0}GB LPDDR{1}X和{2}GB LPDDR{3}X的合同价格将分别较上一季度上涨{5}%和{6}%。",
+"zh-hant": "據中國市場研究公司SigmaIntel稱，預計明年第{4}季度移動裝置低功耗DRAM產品{0}GB LPDDR{1}X和{2}GB LPDDR{3}X的合同價格將分別較上一季度上漲{5}%和{6}%。",
+"fr": "Selon la société chinoise d'études de marché SigmaIntel, les prix contractuels pour {0}Go LPDDR{1}X et {2}Go LPDDR{3}X, produits DRAM à faible consommation pour appareils mobiles, devraient augmenter de {5} % et {6} %, respectivement, par rapport au trimestre précédent au {4} trimestre de l'année prochaine.",
+"de": "Nach Angaben des chinesischen Marktforschungsunternehmens SigmaIntel werden die Vertragspreise für {0}GB LPDDR{1}X und {2}GB LPDDR{3}X, DRAM-Produkte mit geringem Stromverbrauch für mobile Geräte, voraussichtlich um {5} % bzw. {6} % im Vergleich zum Vorquartal im {4} Quartal des nächsten Jahres steigen.",
+"vi": "Theo công ty nghiên cứu thị trường Trung Quốc SigmaIntel, giá hợp đồng cho {0}GB LPDDR{1}X và {2}GB LPDDR{3}X, các sản phẩm DRAM tiêu thụ điện năng thấp dành cho thiết bị di động, dự kiến sẽ tăng lần lượt là {5}% và {6}% so với quý trước trong quý {4} năm tới.",
+"id": "Menurut perusahaan riset pasar Tiongkok, SigmaIntel, harga kontrak untuk {0}GB LPDDR{1}X dan {2}GB LPDDR{3}X, produk DRAM berdaya rendah untuk perangkat seluler, diperkirakan akan meningkat masing-masing sebesar {5}% dan {6}%, dibandingkan dengan kuartal sebelumnya pada kuartal {4} tahun depan.",
+"ar": "وفقًا لشركة أبحاث السوق الصينية SigmaIntel، من المتوقع أن ترتفع أسعار عقود {0}GB LPDDR{1}X و{2}GB LPDDR{3}X، وهي منتجات DRAM منخفضة الطاقة للأجهزة المحمولة، بنسبة {5}% و{6}%، على التوالي، مقارنة بالربع السابق في الربع {4} من العام المقبل."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
