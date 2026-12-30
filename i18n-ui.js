@@ -44026,6 +44026,18 @@ window.TRL_UI = {
 "vi": "Theo công ty nghiên cứu thị trường Trung Quốc SigmaIntel, giá hợp đồng cho {0}GB LPDDR{1}X và {2}GB LPDDR{3}X, các sản phẩm DRAM tiêu thụ điện năng thấp dành cho thiết bị di động, dự kiến sẽ tăng lần lượt là {5}% và {6}% so với quý trước trong quý {4} năm tới.",
 "id": "Menurut perusahaan riset pasar Tiongkok, SigmaIntel, harga kontrak untuk {0}GB LPDDR{1}X dan {2}GB LPDDR{3}X, produk DRAM berdaya rendah untuk perangkat seluler, diperkirakan akan meningkat masing-masing sebesar {5}% dan {6}%, dibandingkan dengan kuartal sebelumnya pada kuartal {4} tahun depan.",
 "ar": "وفقًا لشركة أبحاث السوق الصينية SigmaIntel، من المتوقع أن ترتفع أسعار عقود {0}GB LPDDR{1}X و{2}GB LPDDR{3}X، وهي منتجات DRAM منخفضة الطاقة للأجهزة المحمولة، بنسبة {5}% و{6}%، على التوالي، مقارنة بالربع السابق في الربع {4} من العام المقبل."
+},
+"속보 중국, 미국의 반도체 법안과 관련하여 대만이 자체 이익을 배신했다고 비난": {
+"_mt": 1,
+"en": "Breaking News China accuses Taiwan of betraying its own interests regarding US semiconductor bill",
+"ja": "速報中国、米国の半導体法案に関連して台湾が独自の利益を裏切ったと非難",
+"zh-hans": "突发新闻 中国指责台湾在美国半导体法案问题上背叛自身利益",
+"zh-hant": "突發新聞 中國指責臺灣在美國半導體法案問題上背叛自身利益",
+"fr": "La Chine accuse Taïwan de trahir ses propres intérêts concernant le projet de loi américain sur les semi-conducteurs",
+"de": "Aktuelle Nachrichten China wirft Taiwan vor, seine eigenen Interessen im Hinblick auf das US-Halbleitergesetz zu verraten",
+"vi": "Breaking News Trung Quốc cáo buộc Đài Loan phản bội lợi ích của mình liên quan đến dự luật bán dẫn của Mỹ",
+"id": "Breaking News Tiongkok menuduh Taiwan mengkhianati kepentingannya sendiri terkait RUU semikonduktor AS",
+"ar": "الأخبار العاجلة تتهم الصين تايوان بخيانة مصالحها الخاصة فيما يتعلق بمشروع قانون أشباه الموصلات الأمريكي"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
