@@ -45802,6 +45802,90 @@ window.TRL_UI = {
 "vi": "Kim loại quý Wheaton",
 "id": "Logam Mulia Wheaton",
 "ar": "ويتون للمعادن الثمينة"
+},
+"S&P{0} -{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 美 이란 재공격 가능성에…중재국 카타르\u001a오만, 긴장 완화 논의 · 연합뉴스": {
+"_mt": 1,
+"en": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News: US Iran may attack again... Arbitration countries Qatar and Oman discuss easing tensions Yonhap News",
+"ja": "S&P{0} -{1}% · ナスダック{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · ブレント ${9} · 速報美イラン再攻撃可能性に…仲裁国カタール・オマーン、緊張緩和議論・連合ニュース",
+"zh-hans": "标准普尔{0} -{1}% · 纳斯达克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油${9} · 突发新闻：美国伊朗可能再次袭击......仲裁国卡塔尔和阿曼讨论缓解紧张局势 韩联社",
+"zh-hant": "標準普爾{0} -{1}% · 納斯達克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油${9} · 突發新聞：美國伊朗可能再次襲擊......仲裁國卡達和阿曼討論緩解緊張局勢 韓聯社",
+"fr": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles : les États-Unis, l'Iran pourrait attaquer à nouveau... Les pays d'arbitrage, le Qatar et Oman discutent d'un apaisement des tensions Actualités Yonhap",
+"de": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Eilmeldung: US-Iran könnte erneut angreifen... Die Schlichtungsländer Katar und Oman diskutieren über eine Entspannung der Spannungen Yonhap News",
+"vi": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng: Mỹ Iran có thể tấn công lần nữa... Các quốc gia trọng tài Qatar và Oman thảo luận về việc giảm bớt căng thẳng Yonhap News",
+"id": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini: Iran AS mungkin akan menyerang lagi... Negara-negara arbitrase Qatar dan Oman membahas pelonggaran ketegangan Yonhap News",
+"ar": "S&P{0} -{1}% · ناسداك{2} -{3}% · SOXL ${4} (-{5}%) · كورو ${6} (-{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · أخبار عاجلة: إيران قد تهاجم الولايات المتحدة مرة أخرى... دول التحكيم قطر وعمان تناقشان تخفيف التوترات أخبار يونهاب"
+},
+"속보 美 이란 재공격 가능성에…중재국 카타르\u001a오만, 긴장 완화 논의": {
+"_mt": 1,
+"en": "Breaking News: Possibility of re-attack on Iran by US... Arbitration countries Qatar and Oman discuss easing tensions",
+"ja": "速報美イラン再攻撃の可能性に…仲裁局カタール・オマーン、緊張緩和の議論",
+"zh-hans": "突发新闻：美国可能再次袭击伊朗……仲裁国卡塔尔和阿曼讨论缓解紧张局势",
+"zh-hant": "突發新聞：美國可能再次襲擊伊朗……仲裁國卡達和阿曼討論緩解緊張局勢",
+"fr": "Dernières nouvelles : Possibilité d'une nouvelle attaque contre l'Iran par les États-Unis... Les pays d'arbitrage, le Qatar et Oman, discutent d'un apaisement des tensions",
+"de": "Eilmeldung: Möglichkeit eines erneuten Angriffs der USA auf den Iran ... Die Schlichtungsländer Katar und Oman diskutieren über eine Entspannung",
+"vi": "Tin Mới Nhất: Khả năng Mỹ tái tấn công Iran... Quốc gia trọng tài Qatar và Oman thảo luận về việc giảm bớt căng thẳng",
+"id": "Berita Terkini: Kemungkinan serangan ulang terhadap Iran oleh AS... Negara-negara arbitrase Qatar dan Oman membahas peredaan ketegangan",
+"ar": "عاجل: احتمال إعادة الهجوم على إيران من قبل أمريكا.. دولتا التحكيم قطر وعمان تناقشان تخفيف التوترات"
+},
+"메드라인": {
+"_mt": 1,
+"en": "medline",
+"ja": "メドライン",
+"zh-hans": "医学线",
+"zh-hant": "醫學線",
+"fr": "ligne médicale",
+"de": "Medline",
+"vi": "dòng thuốc",
+"id": "garis tengah",
+"ar": "ميدلاين"
+},
+"상승 {0}/{1} · APA, 코노코필립스, 옥시덴털 페트롤리움": {
+"_mt": 1,
+"en": "Rise {0}/{1} · APA, ConocoPhillips, Occidental Petroleum",
+"ja": "上昇{0}/{1}・APA、コノコフィリップス、オキシデンタルペトロリウム",
+"zh-hans": "上涨 {0}/{1} · APA、康菲石油公司、西方石油公司",
+"zh-hant": "上漲 {0}/{1} · APA、康菲石油公司、西方石油公司",
+"fr": "Hausse {0}/{1} · APA, ConocoPhillips, Occidental Petroleum",
+"de": "Aufstieg {0}/{1} · APA, ConocoPhillips, Occidental Petroleum",
+"vi": "Rise {0}/{1} · APA, ConocoPhillips, Dầu khí ngẫu nhiên",
+"id": "Bangkit {0}/{1} · APA, ConocoPhillips, Occidental Petroleum",
+"ar": "الارتفاع {0}/{1} · APA، وكونوكو فيليبس، وأوكسيدنتال بتروليوم"
+},
+"상승 {0}/{1} · 셰브론, 페트로브라스 ADR, 페트로브라스 우선주 ADR": {
+"_mt": 1,
+"en": "Rise {0}/{1} Chevron, Petrobras ADR, Petrobras preferred stock ADR",
+"ja": "上昇{0}/{1}・シェブロン、ペトロブラスADR、ペトロブラス優先株ADR",
+"zh-hans": "上涨 {0}/{1} 雪佛龙、巴西国家石油公司 ADR、巴西国家石油公司优先股 ADR",
+"zh-hant": "上漲 {0}/{1} 雪佛龍、巴西國家石油公司 ADR、巴西國家石油公司優先股 ADR",
+"fr": "Hausse {0}/{1} Chevron, Petrobras ADR, actions privilégiées Petrobras ADR",
+"de": "Anstieg {0}/{1} Chevron, Petrobras ADR, Petrobras Vorzugsaktien ADR",
+"vi": "Rise {0}/{1} Chevron, Petrobras ADR, cổ phiếu ưu đãi Petrobras ADR",
+"id": "Naik {0}/{1} Chevron, Petrobras ADR, saham preferen Petrobras ADR",
+"ar": "الارتفاع {0}/{1} شيفرون، بتروبراس ADR، الأسهم المفضلة بتروبراس ADR"
+},
+"상승 {0}/{1} · 애그니코 이글 마인스, 뉴몬트, 휘턴 프레셔스 메탈스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Agnico Eagle Mines, Newmont, Wheaton Precious Metals",
+"ja": "上昇{0}/{1}・アグニコ・イーグル・マインズ、ニューモント、ウィットン・プレシャス・メタルズ",
+"zh-hans": "上涨 {0}/{1} · Agnico Eagle Mines、Newmont、Wheaton 贵金属",
+"zh-hant": "上漲 {0}/{1} · Agnico Eagle Mines、Newmont、Wheaton 貴金屬",
+"fr": "Hausse {0}/{1} · Mines Agnico Eagle, Newmont, Wheaton Métaux précieux",
+"de": "Rise {0}/{1} · Agnico Eagle Mines, Newmont, Wheaton Precious Metals",
+"vi": "Rise {0}/{1} · Mỏ Agnico Eagle, Newmont, Wheaton Precious Metals",
+"id": "Bangkit {0}/{1} · Tambang Agnico Eagle, Newmont, Logam Mulia Wheaton",
+"ar": "الارتفاع {0}/{1} · مناجم أجنيكو إيجل، نيومونت، ويتون للمعادن الثمينة"
+},
+"상승 {0}/{1} · 플렉스, 산미나, 리틀휴즈": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Flex, Sanmina, Little Huge",
+"ja": "上昇{0}/{1}・フレックス、サンミナ、リトルヒューズ",
+"zh-hans": "崛起 {0}/{1} · 弗莱克斯、桑米娜、小巨大",
+"zh-hant": "崛起 {0}/{1} · 弗萊克斯、桑米娜、小巨大",
+"fr": "Montée {0}/{1} · Flex, Sanmina, Little Huge",
+"de": "Rise {0}/{1} · Flex, Sanmina, Little Huge",
+"vi": "Rise {0}/{1} · Flex, Sanmina, Little Huge",
+"id": "Bangkit {0}/{1} · Fleksibel, Sanmina, Kecil Besar",
+"ar": "الارتفاع {0}/{1} · فليكس، سانمينا، ليتل هيج"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
