@@ -45886,6 +45886,102 @@ window.TRL_UI = {
 "vi": "Rise {0}/{1} · Flex, Sanmina, Little Huge",
 "id": "Bangkit {0}/{1} · Fleksibel, Sanmina, Kecil Besar",
 "ar": "الارتفاع {0}/{1} · فليكس، سانمينا، ليتل هيج"
+},
+"속보 [뉴욕증시-{0}보] 트럼프 머리에 들어간 이란 공격…{1}대 지수 나흘째↓": {
+"_mt": 1,
+"en": "Breaking News [New York Stock Exchange-{0} Report] Iran attack that went into Trump's head... {1} 4th day of major index↓",
+"ja": "速報 [ニューヨーク証券 - {0}ボー] トランプの頭に入ったイラン攻撃… {1}大指数4日目↓",
+"zh-hans": "突发新闻【纽约证券交易所-{0}报道]特朗普脑子里的伊朗袭击事件...{1}主要指数第4天↓",
+"zh-hant": "突發新聞【紐約證券交易所-{0}報道]特朗普腦子裡的伊朗襲擊事件...{1}主要指數第4天↓",
+"fr": "Breaking News [New York Stock Exchange-{0} Report] L'attaque iranienne qui est entrée dans la tête de Trump... {1} 4ème jour de l'indice majeur↓",
+"de": "Aktuelle Nachrichten [New York Stock Exchange-{0} Bericht] Iran-Angriff, der Trump in den Kopf ging... {1} 4. Tag des Hauptindex↓",
+"vi": "Tin nóng [Sở giao dịch chứng khoán New York-{0} Báo cáo] Cuộc tấn công của Iran đã đi vào đầu Trump... {1} Ngày thứ 4 của chỉ số chính↓",
+"id": "Breaking News [Bursa Efek New York-{0} Laporan] Serangan Iran yang terlintas di kepala Trump... {1} hari ke-4 indeks utama↓",
+"ar": "أخبار عاجلة [بورصة نيويورك-{0} تقرير] الهجوم الإيراني الذي أصاب ترامب برأسه... {1} اليوم الرابع للمؤشر الرئيسي↓"
+},
+"델테크놀로지": {
+"_mt": 1,
+"en": "Dell Technology",
+"ja": "デルテクノロジー",
+"zh-hans": "戴尔科技",
+"zh-hant": "戴爾科技",
+"fr": "Technologie Dell",
+"de": "Dell-Technologie",
+"vi": "Công nghệ Dell",
+"id": "Teknologi Dell",
+"ar": "تقنية ديل"
+},
+"마벨 테크놀로지 그룹": {
+"_mt": 1,
+"en": "Marvell Technology Group",
+"ja": "マーベルテクノロジーグループ",
+"zh-hans": "Marvell 科技集团",
+"zh-hant": "Marvell 科技集團",
+"fr": "Groupe technologique Marvell",
+"de": "Marvell Technology Group",
+"vi": "Tập đoàn công nghệ Marvell",
+"id": "Grup Teknologi Marvell",
+"ar": "مجموعة مارفيل للتكنولوجيا"
+},
+"상승 {0}/{1} · ASE 테크놀로지 홀딩 ADR, 인테그리스, KLA": {
+"_mt": 1,
+"en": "Rise {0}/{1} · ASE Technology Holding ADR, Entegris, KLA",
+"ja": "上昇{0}/{1}・ASEテクノロジーホールディングADR、インテグリス、KLA",
+"zh-hans": "上升 {0}/{1} · 日月光科技控股 ADR、Entegris、KLA",
+"zh-hant": "上升 {0}/{1} · 日月光科技控股 ADR、Entegris、KLA",
+"fr": "Hausse {0}/{1} · ASE Technology Holding ADR, Entegris, KLA",
+"de": "Aufstieg {0}/{1} · ASE Technology Holding ADR, Entegris, KLA",
+"vi": "Rise {0}/{1} · ASE Technology Holding ADR, Entegris, KLA",
+"id": "Bangkit {0}/{1} · ASE Technology Holding ADR, Entegris, KLA",
+"ar": "الارتفاع {0}/{1} · ASE Technology Holding ADR، Entegris، KLA"
+},
+"상승 {0}/{1} · 에스티 로더, 콜게이트-팜올리브, 유니레버 ADR": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Estee Lauder, Colgate-Palm Olive, Unilever ADR",
+"ja": "上昇{0}/{1}・エスティローダー、コルゲート-ファームオリーブ、ユニレバーADR",
+"zh-hans": "崛起 {0}/{1} · 雅诗兰黛、高露洁棕榈油、联合利华 ADR",
+"zh-hant": "崛起 {0}/{1} · 雅詩蘭黛、高露潔棕櫚油、聯合利華 ADR",
+"fr": "Hausse {0}/{1} · Estée Lauder, Colgate-Palm Olive, Unilever ADR",
+"de": "Rise {0}/{1} · Estee Lauder, Colgate-Palm Olive, Unilever ADR",
+"vi": "Rise {0}/{1} · Estee Lauder, Colgate-Palm Olive, Unilever ADR",
+"id": "Bangkit {0}/{1} · Estee Lauder, Colgate-Palm Olive, Unilever ADR",
+"ar": "الارتفاع {0}/{1} · إستي لودر، كولجيت بالم أوليف، يونيليفر ADR"
+},
+"상승 {0}/{1} · 웨스팅하우스 에어 브레이크 테크놀로지, 디어, 파카": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Westinghouse Air Brake Technology, Deer, Parka",
+"ja": "上昇{0}/{1}・ウェスティングハウスエアブレーキテクノロジー、ディア、パーカ",
+"zh-hans": "Rise {0}/{1} · 西屋空气制动技术，鹿，派克大衣",
+"zh-hant": "Rise {0}/{1} · 西屋空氣制動技術，鹿，派克大衣",
+"fr": "Montée {0}/{1} · Technologie de freinage pneumatique Westinghouse, cerf, parka",
+"de": "Rise {0}/{1} · Westinghouse Air Brake Technology, Deer, Parka",
+"vi": "Rise {0}/{1} · Công nghệ phanh hơi Westinghouse, Deer, Parka",
+"id": "Bangkit {0}/{1} · Teknologi Rem Udara Westinghouse, Rusa, Parka",
+"ar": "Rise {0}/{1} · Westinghouse Air Brake Technology, Deer, Parka"
+},
+"상승 {0}/{1} · 휴렛패커드 엔터프라이즈, 델테크놀로지, 씨게이트": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Hewlett-Packard Enterprise, Dell Technology, Seagate",
+"ja": "上昇{0}/{1}・ヒューレットパッカードエンタープライズ、デルテクノロジー、シーゲート",
+"zh-hans": "崛起 {0}/{1} · 惠普企业、戴尔科技、希捷",
+"zh-hant": "崛起 {0}/{1} · 惠普企業、戴爾科技、希捷",
+"fr": "Augmentation {0}/{1} · Hewlett-Packard Enterprise, Dell Technology, Seagate",
+"de": "Rise {0}/{1} · Hewlett-Packard Enterprise, Dell Technology, Seagate",
+"vi": "Rise {0}/{1} · Hewlett-Packard Enterprise, Dell Technology, Seagate",
+"id": "Bangkit {0}/{1} · Hewlett-Packard Enterprise, Dell Technology, Seagate",
+"ar": "الارتفاع {0}/{1} · هيوليت باكارد إنتربرايز، ديل تكنولوجي، سيجيت"
+},
+"제너럴 다이내믹스": {
+"_mt": 1,
+"en": "general dynamics",
+"ja": "ゼネラルダイナミックス",
+"zh-hans": "一般动力学",
+"zh-hant": "一般動力學",
+"fr": "dynamique générale",
+"de": "allgemeine Dynamik",
+"vi": "động lực chung",
+"id": "dinamika umum",
+"ar": "الديناميات العامة"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
