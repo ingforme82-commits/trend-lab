@@ -45610,6 +45610,126 @@ window.TRL_UI = {
 "vi": "Tin nóng: Đồng đô la Mỹ mạnh... DXY ổn định ở mức {0} sau cuộc đình công của Iran",
 "id": "Berita terkini: Dolar AS kuat... DXY menetap di garis {0} dalam tinjauan serangan Iran",
 "ar": "عاجل: الدولار الأمريكي قوي.. مؤشر الدولار يستقر عند الخط {0} على خلفية الضربة الإيرانية"
+},
+"속보 AI 불안, 금리 인상으로 식욕 약화로 월스트리트, {0}년 이후 가장 약한 해로 설정": {
+"_mt": 1,
+"en": "Breaking News AI anxiety, interest rate hike weakens appetite, Wall Street sets for weakest year since {0}",
+"ja": "速報AI不安、金利引き上げで食欲弱化でウォールストリート、{0}年以降最も弱い年に設定",
+"zh-hans": "突发新闻人工智能焦虑，加息削弱胃口，华尔街将迎来自 {0} 以来最疲软的一年",
+"zh-hant": "突發新聞人工智慧焦慮，加息削弱胃口，華爾街將迎來自 {0} 以來最疲軟的一年",
+"fr": "Dernières nouvelles L’anxiété liée à l’IA et la hausse des taux d’intérêt affaiblissent l’appétit, Wall Street s’annonce comme l’année la plus faible depuis {0}",
+"de": "Aktuelle Nachrichten KI-Angst, Zinserhöhung schwächt Appetit, Wall Street steht vor dem schwächsten Jahr seit {0}",
+"vi": "Tin nóng AI lo lắng, lãi suất tăng làm giảm nhu cầu, Phố Wall hướng tới năm yếu nhất kể từ {0}",
+"id": "Breaking News Kecemasan AI, kenaikan suku bunga melemahkan selera, Wall Street menetapkan tahun terlemah sejak {0}",
+"ar": "الأخبار العاجلة القلق من الذكاء الاصطناعي وارتفاع أسعار الفائدة يضعف الشهية ووول ستريت تستعد لأضعف عام منذ {0}"
+},
+"BHP 그룹 ADR": {
+"_mt": 1,
+"en": "BHP Group ADR",
+"ja": "BHPグループADR",
+"zh-hans": "必和必拓集团美国存托凭证",
+"zh-hant": "必和必拓集團美國存託憑證",
+"fr": "ADR du groupe BHP",
+"de": "ADR der BHP-Gruppe",
+"vi": "ADR của Tập đoàn BHP",
+"id": "Grup BHP ADR",
+"ar": "مجموعة BHP ADR"
+},
+"CH 로빈슨 월드와이드": {
+"_mt": 1,
+"en": "CH Robinson Worldwide",
+"ja": "CHロビンソンワールドワイド",
+"zh-hans": "罗宾逊物流全球",
+"zh-hant": "羅賓遜物流全球",
+"fr": "CH Robinson dans le monde",
+"de": "CH Robinson weltweit",
+"vi": "CH Robinson Toàn cầu",
+"id": "CH Robinson Seluruh Dunia",
+"ar": "سي إتش روبنسون العالمية"
+},
+"다각적 채굴": {
+"_mt": 1,
+"en": "Multi-faceted mining",
+"ja": "多角的採掘",
+"zh-hans": "多方位挖掘",
+"zh-hant": "多方位挖掘",
+"fr": "Une exploitation minière aux multiples facettes",
+"de": "Vielfältiger Bergbau",
+"vi": "Khai thác đa diện",
+"id": "Penambangan multi-segi",
+"ar": "التعدين متعدد الأوجه"
+},
+"상승 {0}/{1} · 발레로 에너지, 매러선 페트롤리엄, 선코어 에너지": {
+"_mt": 1,
+"en": "Ascension {0}/{1} · Valero Energy, Marathon Petroleum, Suncor Energy",
+"ja": "上昇{0}/{1}・バレロエネルギー、マラソンペトロリアム、サンコアエネルギー",
+"zh-hans": "阿森松岛 {0}/{1} · 瓦莱罗能源公司、马拉松石油公司、森科能源公司",
+"zh-hant": "阿森松島 {0}/{1} · 瓦萊羅能源公司、馬拉松石油公司、森科能源公司",
+"fr": "Ascension {0}/{1} · Valero Énergie, Marathon Petroleum, Suncor Énergie",
+"de": "Aufstieg {0}/{1} · Valero Energy, Marathon Petroleum, Suncor Energy",
+"vi": "Thăng thiên {0}/{1} · Năng lượng Valero, Dầu mỏ Marathon, Năng lượng Suncor",
+"id": "Kenaikan {0}/{1} · Energi Valero, Minyak Bumi Marathon, Energi Suncor",
+"ar": "الصعود {0}/{1} · فاليرو إنيرجي، ماراثون بتروليوم، سانكور إنيرجي"
+},
+"상승 {0}/{1} · 스트래티지, 데이터도그, 루브릭": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Strategy, Datadog, Rubric",
+"ja": "上昇{0}/{1} ・ストラテジー、データドッグ、ルーブリック",
+"zh-hans": "Rise {0}/{1} · Strategy, Datadog, Rubric",
+"zh-hant": "Rise {0}/{1} · Strategy, Datadog, Rubric",
+"fr": "Rise {0}/{1} · Stratégie, Datadog, Rubrique",
+"de": "Aufstieg {0}/{1} · Strategie, Datadog, Rubrik",
+"vi": "Rise {0}/{1} · Chiến lược, Datadog, Phiếu tự đánh giá",
+"id": "Bangkit {0}/{1} · Strategi, Datadog, Rubrik",
+"ar": "الارتفاع {0}/{1} · الإستراتيجية، Datadog، الموضوع"
+},
+"상승 {0}/{1} · 에퀴노르 ADR, 페트로브라스 우선주 ADR, 토탈에너지스": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Equinor ADR, Petrobras preferred stock ADR, Total Energy",
+"ja": "上昇{0}/{1}・エキノールADR、ペトロブラス優先株ADR、トータルエネルギー",
+"zh-hans": "上涨 {0}/{1} · Equinor ADR、Petrobras 优先股 ADR、Total Energy",
+"zh-hant": "上漲 {0}/{1} · Equinor ADR、Petrobras 優先股 ADR、Total Energy",
+"fr": "Hausse {0}/{1} · Equinor ADR, actions privilégiées Petrobras ADR, Total Energy",
+"de": "Anstieg {0}/{1} · Equinor ADR, Petrobras-Vorzugsaktien-ADR, Total Energy",
+"vi": "Rise {0}/{1} · Equinor ADR, cổ phiếu ưu đãi Petrobras ADR, Total Energy",
+"id": "Naik {0}/{1} · Equinor ADR, ADR saham preferen Petrobras, Total Energy",
+"ar": "الارتفاع {0}/{1} · Equinor ADR، سهم Petrobras المفضل ADR، Total Energy"
+},
+"상승 {0}/{1} · 캐나다 내추럴 리소시스, 세노버스 에너지, 우드사이드 에너지 그룹 ADR": {
+"_mt": 1,
+"en": "Up {0}/{1} · Canadian Natural Resources, Cenovus Energy, Woodside Energy Group ADR",
+"ja": "上昇{0}/{1}・カナダナチュラルリソシス、セノバスエネルギー、ウッドサイドエネルギーグループADR",
+"zh-hans": "上涨 {0}/{1} · 加拿大自然资源公司、Cenovus Energy、Woodside Energy Group ADR",
+"zh-hant": "上漲 {0}/{1} · 加拿大自然資源公司、Cenovus Energy、Woodside Energy Group ADR",
+"fr": "Haut {0}/{1} · Ressources naturelles canadiennes, Cenovus Energy, Woodside Energy Group ADR",
+"de": "Nach oben {0}/{1} · Canadian Natural Resources, Cenovus Energy, Woodside Energy Group ADR",
+"vi": "Lên {0}/{1} · Tài nguyên thiên nhiên Canada, Năng lượng Cenovus, Tập đoàn năng lượng Woodside ADR",
+"id": "Naik {0}/{1} · Sumber Daya Alam Kanada, Cenovus Energy, Woodside Energy Group ADR",
+"ar": "إلى الأعلى {0}/{1} · الموارد الطبيعية الكندية، شركة Cenovus Energy، مجموعة Woodside Energy ADR"
+},
+"상승 {0}/{1} · 휘턴 프레셔스 메탈스, 뉴몬트, 바릭 마이닝": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Wheaton Precious Metals, Newmont, Barrick Mining",
+"ja": "上昇{0}/{1}・ホイートンプレシャスメタルズ、ニューモント、バリックマイニング",
+"zh-hans": "上涨 {0}/{1} · 惠顿贵金属、纽蒙特、巴里克矿业",
+"zh-hant": "上漲 {0}/{1} · 惠頓貴金屬、紐蒙特、巴里克礦業",
+"fr": "Hausse {0}/{1} · Wheaton Precious Metals, Newmont, Barrick Mining",
+"de": "Anstieg {0}/{1} · Wheaton Precious Metals, Newmont, Barrick Mining",
+"vi": "Rise {0}/{1} · Kim loại quý Wheaton, Newmont, Barrick Mining",
+"id": "Bangkit {0}/{1} · Logam Mulia Wheaton, Newmont, Barrick Mining",
+"ar": "الارتفاع {0}/{1} · ويتون للمعادن الثمينة، نيومونت، باريك للتعدين"
+},
+"프리포트 맥모란": {
+"_mt": 1,
+"en": "Freeport McMoran",
+"ja": "フリーポートマクモラン",
+"zh-hans": "弗里波特麦克莫兰",
+"zh-hant": "弗裡波特麥克莫蘭",
+"fr": "Freeport McMoran",
+"de": "Freeport McMoran",
+"vi": "Freeport McMoran",
+"id": "Freeport McMoran",
+"ar": "فريبورت ماكموران"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
