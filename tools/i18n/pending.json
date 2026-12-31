@@ -14,15 +14,15 @@
 "PLUS 삼성전자선물 인버스{0}X 일봉·지지와 저항·{1}일선": {
 "ja": "PLUSサムスン電子プレゼントインバース{0}X一峰・支持と抵抗・{1}一線"
 },
-"S&P{0} -{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 브렌트 ${9} · 속보 AI 불안, 금리 인상으로 식욕 약화로 월스트리트, {10}년 이후 가장 약한 해로 설정 · Investing.com": {
-"ar": "S&P{0} -{1}% · ناسداك{2} -{3}% · SOXL ${4} (-{5}%) · كورو ${6} (+{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة توتر الذكاء الاصطناعي، وارتفاع أسعار الفائدة يضعف الشهية، وول ستريت تستعد لأضعف عام منذ {10} · Investing.com",
-"de": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten KI zittert, Zinserhöhung schwächt den Appetit, Wall Street steht vor dem schwächsten Jahr seit {10} · Investing.com",
-"en": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Breaking News AI jitters, interest rate hike weakens appetite, Wall Street sets for weakest year since {10} · Investing.com",
-"fr": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles L'IA tremble, la hausse des taux d'intérêt affaiblit l'appétit, Wall Street s'annonce comme l'année la plus faible depuis {10} · Investing.com",
-"id": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Kegelisahan AI, kenaikan suku bunga melemahkan selera, Wall Street mencatat tahun terlemah sejak {10} · Investing.com",
-"vi": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · Brent ${9} · Tin nóng AI lo lắng, tăng lãi suất làm giảm nhu cầu, Phố Wall thiết lập năm yếu nhất kể từ {10} · Investing.com",
-"zh-hans": "标准普尔{0} -{1}% · 纳斯达克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 人工智能紧张，加息削弱胃口，华尔街将迎来自{10}以来最弱的一年 · Investing.com",
-"zh-hant": "標準普爾{0} -{1}% · 納斯達克{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (+{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 人工智慧緊張，加息削弱胃口，華爾街將迎來自{10}以來最弱的一年 · Investing.com"
+"S&P{0} -{1}% · 나스닥{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 브렌트 ${9} · 속보 유가는 {10}% 급등 트럼프 대통령이 이란에 대한 새로운 대규모 파업을 고려하고 있으며 {11}년 만에 최대 연간 이익을 향해 가고 있습니다 · CNBC": {
+"ar": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · خام غرب تكساس الوسيط ${8} · برنت ${9} · الأخبار العاجلة ارتفاع أسعار النفط {10}% يفكر الرئيس ترامب في توجيه ضربة كبيرة جديدة لإيران، ويتجه نحو تحقيق أكبر مكاسب سنوية منذ {11} عامًا · CNBC",
+"de": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Aktuelle Nachrichten Ölpreise steigen um {10}% Präsident Trump erwägt einen neuen Großschlag gegen den Iran und steuert auf den größten Jahresgewinn seit {11} Jahren zu · CNBC",
+"en": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Breaking News Oil prices surge {10}% President Trump considers new major strike on Iran, heading for biggest annual gain in {11} years · CNBC",
+"fr": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Dernières nouvelles Les prix du pétrole grimpent de {10}% Le président Trump envisage une nouvelle frappe majeure contre l'Iran, se dirigeant vers le plus grand gain annuel depuis {11} ans · CNBC",
+"id": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Berita Terkini Harga minyak melonjak {10}% Presiden Trump mempertimbangkan serangan besar baru terhadap Iran, menuju kenaikan tahunan terbesar dalam {11} tahun · CNBC",
+"vi": "S&P{0} -{1}% · NASDAQ{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · Brent ${9} · Tin nóng Giá dầu tăng {10}% Tổng thống Trump xem xét một cuộc tấn công lớn mới vào Iran, hướng tới mức tăng hàng năm lớn nhất trong {11} năm · CNBC",
+"zh-hans": "标准普尔{0} -{1}% · 纳斯达克指数{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布伦特原油 ${9} · 突发新闻 油价飙升 {10}% 特朗普总统考虑对伊朗进行新的重大打击，有望实现 {11} 年来最大年度涨幅 · CNBC",
+"zh-hant": "標準普爾{0} -{1}% · 納斯達克指數{2} -{3}% · SOXL ${4} (-{5}%) · KORU ${6} (-{7}%) · WTI ${8} · 布倫特原油 ${9} · 突發新聞 油價飆升 {10}% 特朗普總統考慮對伊朗進行新的重大打擊，有望實現 {11} 年來最大年度漲幅 · CNBC"
 },
 "SPCH 스페이스X {0}배 일봉·지지와 저항·{1}일선": {
 "ja": "SPCHスペースX{0}船一峰・支持と抵抗・{1}一線"

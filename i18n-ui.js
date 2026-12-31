@@ -45730,6 +45730,78 @@ window.TRL_UI = {
 "vi": "Freeport McMoran",
 "id": "Freeport McMoran",
 "ar": "فريبورت ماكموران"
+},
+"속보 유가는 {0}% 급등 트럼프 대통령이 이란에 대한 새로운 대규모 파업을 고려하고 있으며 {1}년 만에 최대 연간 이익을 향해 가고 있습니다": {
+"_mt": 1,
+"en": "BREAKING NEWS Oil Prices Soar {0}% President Trump Considers New Massive Strike on Iran and Heads for Biggest Annual Gain in {1} Year",
+"ja": "速報有価は、{0}％急上昇トランプ大統領がイランに対する新たな大規模ストライキを検討しており、{1}年ぶりに最大年間利益に向かっています。",
+"zh-hans": "突发新闻 油价飙升 {0}% 特朗普总统考虑对伊朗实施新一轮大规模打击，并有望实现 {1} 年来最大年度涨幅",
+"zh-hant": "突發新聞 油價飆升 {0}% 特朗普總統考慮對伊朗實施新一輪大規模打擊，並有望實現 {1} 年來最大年度漲幅",
+"fr": "DERNIÈRES NOUVELLES Les prix du pétrole s’envolent de {0}% Le président Trump envisage une nouvelle frappe massive contre l’Iran et se dirige vers le plus gros gain annuel depuis {1} an",
+"de": "AKTUELLE NACHRICHTEN Ölpreise steigen um {0} % Präsident Trump erwägt einen neuen massiven Angriff auf den Iran und steuert auf den größten jährlichen Gewinn seit {1} Jahr zu",
+"vi": "TIN TỨC Giá dầu tăng vọt {0}% Tổng thống Trump cân nhắc một cuộc tấn công quy mô lớn mới vào Iran và hướng tới mức tăng hàng năm lớn nhất trong {1} năm",
+"id": "BREAKING NEWS Harga Minyak Melonjak {0}% Presiden Trump Pertimbangkan Serangan Besar-besaran Baru terhadap Iran dan Menuju Keuntungan Tahunan Terbesar dalam {1} Tahun",
+"ar": "أخبار عاجلة ارتفاع أسعار النفط {0}% الرئيس ترامب يفكر في توجيه ضربة ضخمة جديدة لإيران ويتجه نحو تحقيق أكبر مكاسب سنوية في عام {1}"
+},
+"뉴몬트": {
+"_mt": 1,
+"en": "newmont",
+"ja": "ニューモント",
+"zh-hans": "纽蒙特",
+"zh-hant": "紐蒙特",
+"fr": "nouveaumont",
+"de": "Newmont",
+"vi": "newmont",
+"id": "newmont",
+"ar": "نيومونت"
+},
+"상승 {0}/{1} · CH 로빈슨 월드와이드, J.B 헌트 트랜스포트 서비스, 올드 도미니언 프레이트 라인": {
+"_mt": 1,
+"en": "Rise {0}/{1} · CH Robinson Worldwide, J.B Hunt Transport Services, Old Dominion Freight Lines",
+"ja": "上昇{0}/{1}・CHロビンソンワールドワイド、J.Bハントトランスポートサービス、オールドドミニオンプレートライン",
+"zh-hans": "崛起 {0}/{1} · CH Robinson Worldwide、J.B Hunt Transport Services、Old Dominion Freight Lines",
+"zh-hant": "崛起 {0}/{1} · CH Robinson Worldwide、J.B Hunt Transport Services、Old Dominion Freight Lines",
+"fr": "Augmentation {0}/{1} · CH Robinson Worldwide, J.B Hunt Transport Services, Old Dominion Freight Lines",
+"de": "Rise {0}/{1} · CH Robinson Worldwide, J.B Hunt Transport Services, Old Dominion Freight Lines",
+"vi": "Rise {0}/{1} · CH Robinson Worldwide, J.B Hunt Transport Services, Old Dominion Freight Lines",
+"id": "Bangkit {0}/{1} · CH Robinson Worldwide, Layanan Transportasi J.B Hunt, Jalur Pengangkutan Old Dominion",
+"ar": "الارتفاع {0}/{1} · CH Robinson Worldwide، وJ.B Hunt Transport Services، وOld Dominion Freight Lines"
+},
+"상승 {0}/{1} · 매러선 페트롤리엄, 발레로 에너지, 선코어 에너지": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Marathon Petroleum, Valero Energy, Suncor Energy",
+"ja": "上昇{0}/{1}・マラソンペトロリアム、バレロエネルギー、サンコアエネルギー",
+"zh-hans": "上涨 {0}/{1} · 马拉松石油公司、瓦莱罗能源公司、森科能源公司",
+"zh-hant": "上漲 {0}/{1} · 馬拉松石油公司、瓦萊羅能源公司、森科能源公司",
+"fr": "Hausse {0}/{1} · Marathon Petroleum, Valero Énergie, Suncor Énergie",
+"de": "Aufstieg {0}/{1} · Marathon Petroleum, Valero Energy, Suncor Energy",
+"vi": "Rise {0}/{1} · Dầu mỏ Marathon, Năng lượng Valero, Năng lượng Suncor",
+"id": "Naik {0}/{1} · Marathon Petroleum, Valero Energy, Suncor Energy",
+"ar": "الارتفاع {0}/{1} · ماراثون بتروليوم، فاليرو إنيرجي، سنكور إنيرجي"
+},
+"상승 {0}/{1} · 에퀴노르 ADR, 토탈에너지스, 페트로브라스 우선주 ADR": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Equinor ADR, Total Energy, Petrobras preferred stock ADR",
+"ja": "上昇{0}/{1}・エキノールADR、トータルエネルギー、ペトロブラス優先株ADR",
+"zh-hans": "上涨 {0}/{1} · Equinor ADR、Total Energy、Petrobras 优先股 ADR",
+"zh-hant": "上漲 {0}/{1} · Equinor ADR、Total Energy、Petrobras 優先股 ADR",
+"fr": "Hausse {0}/{1} · Equinor ADR, Total Energy, actions privilégiées Petrobras ADR",
+"de": "Anstieg {0}/{1} · Equinor ADR, Total Energy, Petrobras-Vorzugsaktien-ADR",
+"vi": "Rise {0}/{1} · Equinor ADR, Total Energy, cổ phiếu ưu đãi Petrobras ADR",
+"id": "Naik {0}/{1} · Equinor ADR, Total Energy, ADR saham preferen Petrobras",
+"ar": "الارتفاع {0}/{1} · Equinor ADR، Total Energy، سهم Petrobras المفضل ADR"
+},
+"휘턴 프레셔스 메탈스": {
+"_mt": 1,
+"en": "Wheaton Precious Metals",
+"ja": "ウィットンプレシャスメタルズ",
+"zh-hans": "惠顿贵金属",
+"zh-hant": "惠頓貴金屬",
+"fr": "Métaux précieux Wheaton",
+"de": "Wheaton Edelmetalle",
+"vi": "Kim loại quý Wheaton",
+"id": "Logam Mulia Wheaton",
+"ar": "ويتون للمعادن الثمينة"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
