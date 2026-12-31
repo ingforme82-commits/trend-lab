@@ -45982,6 +45982,18 @@ window.TRL_UI = {
 "vi": "động lực chung",
 "id": "dinamika umum",
 "ar": "الديناميات العامة"
+},
+"속보 \"美 기준금리, 올해 두차례 추가 인상…{0}분기 말 {1}% 전망\"": {
+"_mt": 1,
+"en": "Breaking News “US base interest rate rises twice this year…{0} Expected to be {1}% by the end of the quarter”",
+"ja": "速報「美基準金利、今年二度追加印象…{0}四半期末{1}%見通し」",
+"zh-hans": "突发新闻“美国基准利率今年两次上涨......{0}预计到本季度末将达到{1}%”",
+"zh-hant": "突發新聞“美國基準利率今年兩次上漲......{0}預計到本季度末將達到{1}%”",
+"fr": "Dernières nouvelles « Le taux d’intérêt de base américain augmente deux fois cette année…{0} Il devrait être de {1} % d’ici la fin du trimestre »",
+"de": "Eilmeldung „Der US-Leitzins steigt dieses Jahr zweimal …{0} Bis zum Ende des Quartals wird er voraussichtlich {1} % betragen.“",
+"vi": "Tin nóng “Lãi suất cơ bản của Mỹ tăng hai lần trong năm nay…{0} Dự kiến là {1}% vào cuối quý”",
+"id": "Berita Terkini “Suku bunga dasar AS naik dua kali tahun ini…{0} Diperkirakan menjadi {1}% pada akhir kuartal”",
+"ar": "الأخبار العاجلة \"يرتفع سعر الفائدة الأساسي في الولايات المتحدة مرتين هذا العام...{0} من المتوقع أن يصل إلى {1}% بحلول نهاية الربع\""
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
