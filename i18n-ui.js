@@ -45466,6 +45466,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Giá dầu tăng {0}% sau khi có thông tin Mỹ đang xem xét tấn công thêm vào Iran",
 "id": "Berita Terkini Harga minyak naik {0}% setelah laporan bahwa AS sedang mempertimbangkan serangan tambahan terhadap Iran",
 "ar": "الأخبار العاجلة أسعار النفط ترتفع {0}% بعد تقارير تفيد بأن الولايات المتحدة تفكر في شن هجمات إضافية على إيران"
+},
+"속보 반도체 호황에…이천\u001a용인\u001a평택도 보통교부세 못 받는다": {
+"_mt": 1,
+"en": "Breaking news semiconductor boom... Icheon, Yongin, and Pyeongtaek also cannot receive ordinary grant tax.",
+"ja": "速報半導体活況に…利川龍仁平沢も普通交付税を受けられない",
+"zh-hans": "突发新闻半导体繁荣......利川、龙仁和平泽也无法获得普通补助税。",
+"zh-hant": "突發新聞半導體繁榮......利川、龍仁和平澤也無法獲得普通補助稅。",
+"fr": "Dernières nouvelles Boom des semi-conducteurs... Icheon, Yongin et Pyeongtaek ne peuvent pas non plus bénéficier des subventions ordinaires.",
+"de": "Aktuelle Nachrichten zum Halbleiterboom... Auch Icheon, Yongin und Pyeongtaek können keine normale Zuschusssteuer erhalten.",
+"vi": "Tin nóng về sự bùng nổ chất bán dẫn... Icheon, Yongin và Pyeongtaek cũng không thể nhận được thuế trợ cấp thông thường.",
+"id": "Berita terkini booming semikonduktor... Icheon, Yongin, dan Pyeongtaek juga tidak dapat menerima pajak hibah biasa.",
+"ar": "أخبار عاجلة: طفرة أشباه الموصلات... لا تستطيع مدن إيتشيون ويونجين وبيونجتايك أيضًا الحصول على ضريبة المنح العادية."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
