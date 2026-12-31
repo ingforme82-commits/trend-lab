@@ -30,10 +30,23 @@
 "zh-hans": "{0}美国国债上午，{1}年期收益率计算为{2}%（+{3}bp），{4}年期收益率计算为{5}%（-{6}bp）。",
 "zh-hant": "{0}美國國債上午，{1}年期收益率計算為{2}%（+{3}bp），{4}年期收益率計算為{5}%（-{6}bp）。"
 },
+"관심 종목 NXT 거래대금 {0}조": {
+"ja": "関心種目NXT取引代金{0}組"
+},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
 "이란 국영 매체는 {0}일 밤 {1} 이후 호르무즈 해협에서 유조선 {2}척이 기뢰에 부딪혀 불이 났다고 전함": {
 "ja": "イラン国営メディアは{0}日夜{1}以後、ホルムズ海峡でタンカー{2}隻が機雷にぶつかって火がついたと伝えた。"
+},
+"코스피 종가 {0} (-{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 프리장 ${3} (-{4}% · {5} 한국 시간 조회) · KORU 프리장 ${6} (+{7}% · {8} 한국 시간 조회) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} -{13}% · 속보 미국이 이란에 대한 추가 공격을 고려하고 있다는 보도 이후 유가가 {14}% 상승 · 로이터": {
+"ar": "سعر إغلاق KOSPI {0} (-{1}%) · العناصر محل الاهتمام مبلغ تداول NXT {2} تريليون · SOXL Free Jang ${3} (-{4}% · {5} عرض التوقيت الكوري) · KORU Free Jang ${6} (+{7}% · {8} عرض التوقيت الكوري) · {9} مرجع مؤشر الوقت S&P{10} -{11}% · Nasdaq{12} -{13}% · الأخبار العاجلة الأمريكية الرد على إيران أسعار النفط ترتفع {14}% بعد تقارير عن دراسة هجمات إضافية بواسطة رويترز",
+"de": "KOSPI-Schlusskurs {0} (-{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL Free Jang ${3} (-{4}% · {5} Koreanische Zeitansicht) · KORU Free Jang ${6} (+{7}% · {8} Koreanische Zeitansicht) · {9} Zeitindexreferenz S&P{10} -{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten Reaktion der USA auf Iranische Ölpreise steigen um {14} %, nachdem Reuters berichtet hat, dass weitere Angriffe in Betracht gezogen werden",
+"en": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL Free Jang ${3} (-{4}% · {5} Korean time view) · KORU Free Jang ${6} (+{7}% · {8} Korean time view) · {9} Time index reference S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking news US response to Iran Oil prices rise {14}% after reports that additional attacks are being considered Reuters",
+"fr": "Cours de clôture du KOSPI {0} (-{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · SOXL Free Jang ${3} (-{4}% · {5} heure coréenne) · KORU Free Jang ${6} (+{7}% · {8} heure coréenne) · {9} Référence de l'indice temporel S&P{10} -{11}% · Nasdaq{12} -{13}% · Dernières nouvelles Réponse américaine à la hausse des prix du pétrole iranien {14}% après des informations selon lesquelles des attaques supplémentaires sont envisagées Reuters",
+"id": "Harga penutupan KOSPI {0} (-{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · SOXL Gratis Jang ${3} (-{4}% · {5} tampilan waktu Korea) · KORU Gratis Jang ${6} (+{7}% · {8} tampilan waktu Korea) · {9} Referensi indeks waktu S&P{10} -{11}% · Nasdaq{12} -{13}% · Berita terkini tanggapan AS terhadap kenaikan harga Minyak Iran {14}% setelah laporan bahwa serangan tambahan sedang dipertimbangkan Reuters",
+"vi": "Giá đóng cửa KOSPI {0} (-{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · SOXL Free Jang ${3} (-{4}% · {5} Xem giờ Hàn Quốc) · KORU Free Jang ${6} (+{7}% · {8} Xem giờ Hàn Quốc) · {9} Tham chiếu chỉ số thời gian S&P{10} -{11}% · Nasdaq{12} -{13}% · Tin nóng Phản ứng của Mỹ đối với Iran Giá dầu tăng {14}% sau khi có báo cáo rằng các cuộc tấn công bổ sung đang được xem xét Reuters",
+"zh-hans": "KOSPI 收盘价 {0} (-{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · SOXL Free Jang ${3} (-{4}% · {5} 韩国时间视图) · KORU Free Jang ${6} (+{7}% · {8} 韩国时间视图) · {9} 时间指数参考 S&P{10} -{11}% · Nasdaq{12} -{13}% · 美国突发新闻对伊朗的反应 在有报道称正在考虑实施更多袭击后，油价上涨 {14}% 路透",
+"zh-hant": "KOSPI 收盤價 {0} (-{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · SOXL Free Jang ${3} (-{4}% · {5} 韓國時間檢視) · KORU Free Jang ${6} (+{7}% · {8} 韓國時間檢視) · {9} 時間指數參考 S&P{10} -{11}% · Nasdaq{12} -{13}% · 美國突發新聞對伊朗的反應 在有報道稱正在考慮實施更多襲擊後，油價上漲 {14}% 路透"
 }
 }

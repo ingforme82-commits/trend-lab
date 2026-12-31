@@ -45442,6 +45442,30 @@ window.TRL_UI = {
 "vi": "Tin nóng: Lợi suất trái phiếu chính phủ có kỳ hạn {0} năm tăng hơn {1}% do giá dầu tăng sau báo cáo của Iran.",
 "id": "Berita Terkini: Imbal hasil obligasi pemerintah dengan jangka waktu {0} tahun melonjak lebih dari {1}% karena kenaikan harga minyak sebagai respons terhadap laporan Iran.",
 "ar": "خبر عاجل: ارتفع العائد على السندات الحكومية ذات أجل استحقاق {0} سنة بأكثر من {1}% بسبب ارتفاع أسعار النفط استجابة للتقرير الإيراني."
+},
+"Investing.com · ✔ 복수 출처": {
+"_mt": 1,
+"en": "Investing.com · ✔ Multiple sources",
+"ja": "Investing.com · ✔複数のソース",
+"zh-hans": "Investing.com · ✔ 多个来源",
+"zh-hant": "Investing.com · ✔ 多個來源",
+"fr": "Investing.com · ✔ Sources multiples",
+"de": "Investing.com · ✔ Mehrere Quellen",
+"vi": "Investing.com · ✔ Nhiều nguồn",
+"id": "Investing.com · ✔ Berbagai sumber",
+"ar": "Investing.com · ✔ مصادر متعددة"
+},
+"속보 미국이 이란에 대한 추가 공격을 고려하고 있다는 보도 이후 유가가 {0}% 상승": {
+"_mt": 1,
+"en": "Breaking News Oil prices rise {0}% after reports that the US is considering additional attacks on Iran",
+"ja": "速報 米国がイランに対する追加攻撃を考慮しているという報道以後、油価が{0}%上昇",
+"zh-hans": "突发新闻 有报道称美国正在考虑对伊朗发动更多袭击，油价上涨 {0}%",
+"zh-hant": "突發新聞 有報道稱美國正在考慮對伊朗發動更多襲擊，油價上漲 {0}%",
+"fr": "Dernières nouvelles Les prix du pétrole augmentent de {0}% après des informations selon lesquelles les États-Unis envisagent de nouvelles attaques contre l’Iran",
+"de": "Aktuelle Nachrichten: Die Ölpreise steigen um {0} %, nachdem berichtet wurde, dass die USA weitere Angriffe auf den Iran erwägen",
+"vi": "Tin nóng Giá dầu tăng {0}% sau khi có thông tin Mỹ đang xem xét tấn công thêm vào Iran",
+"id": "Berita Terkini Harga minyak naik {0}% setelah laporan bahwa AS sedang mempertimbangkan serangan tambahan terhadap Iran",
+"ar": "الأخبار العاجلة أسعار النفط ترتفع {0}% بعد تقارير تفيد بأن الولايات المتحدة تفكر في شن هجمات إضافية على إيران"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
