@@ -45478,6 +45478,138 @@ window.TRL_UI = {
 "vi": "Tin nóng về sự bùng nổ chất bán dẫn... Icheon, Yongin và Pyeongtaek cũng không thể nhận được thuế trợ cấp thông thường.",
 "id": "Berita terkini booming semikonduktor... Icheon, Yongin, dan Pyeongtaek juga tidak dapat menerima pajak hibah biasa.",
 "ar": "أخبار عاجلة: طفرة أشباه الموصلات... لا تستطيع مدن إيتشيون ويونجين وبيونجتايك أيضًا الحصول على ضريبة المنح العادية."
+},
+"COMEX 구리 선물이 미국 수입 관세 영향으로 장중 최대 {0}% 급등했다는 보도.": {
+"_mt": 1,
+"en": "Reports show that COMEX copper futures soared up to {0}% during the day due to the impact of US import tariffs.",
+"ja": "COMEXの銅の贈り物が米国の輸入関税の影響で長年最大{0}%急騰したという報道。",
+"zh-hans": "报道显示，受美国进口关税影响，COMEX铜期货日内飙升至{0}%。",
+"zh-hant": "報道顯示，受美國進口關稅影響，COMEX銅期貨日內飆升至{0}%。",
+"fr": "Les rapports montrent que les contrats à terme sur le cuivre du COMEX ont grimpé jusqu'à {0}% au cours de la journée en raison de l'impact des tarifs d'importation américains.",
+"de": "Berichten zufolge stiegen die COMEX-Kupfer-Futures im Laufe des Tages aufgrund der Auswirkungen der US-Importzölle um bis zu {0} %.",
+"vi": "Các báo cáo cho thấy giá đồng tương lai trên COMEX tăng vọt lên {0}% trong ngày do ảnh hưởng từ thuế nhập khẩu của Mỹ.",
+"id": "Laporan menunjukkan bahwa tembaga berjangka COMEX melonjak hingga {0}% pada siang hari karena dampak tarif impor AS.",
+"ar": "تظهر التقارير أن العقود الآجلة للنحاس في كومكس ارتفعت بنسبة تصل إلى {0}% خلال اليوم بسبب تأثير التعريفات الجمركية على الواردات الأمريكية."
+},
+"금 현물은 낮 {0}시 무렵 온스당 {1}달러대로 약 {2}% 올랐음.": {
+"_mt": 1,
+"en": "Spot gold prices rose by about {2}% to {1} dollars per ounce around {0} noon.",
+"ja": "金現物は昼{0}時頃オンス当たり{1}ドル通り約{2}%上がった。",
+"zh-hans": "中午 {0} 左右，现货黄金价格上涨约 {2}% 至每盎司 {1} 美元。",
+"zh-hant": "中午 {0} 左右，現貨黃金價格上漲約 {2}% 至每盎司 {1} 美元。",
+"fr": "Les prix au comptant de l’or ont augmenté d’environ {2} % à {1} dollars l’once vers {0} midi.",
+"de": "Die Spot-Goldpreise stiegen gegen {0} Mittag um etwa {2} % auf {1} Dollar pro Unze.",
+"vi": "Giá vàng giao ngay tăng khoảng {2}% lên {1} đô la mỗi ounce vào khoảng {0} trưa.",
+"id": "Harga emas spot naik sekitar {2}% menjadi {1} dolar per ounce sekitar {0} siang.",
+"ar": "وارتفعت الأسعار الفورية للذهب بنحو {2}% إلى {1} دولار للأونصة حوالي {0} ظهراً."
+},
+"미 국채 금리가 {0}년 이후 처음으로 연말을 {1}% 위에서 마칠 전망이라는 보도.": {
+"_mt": 1,
+"en": "Reports show that U.S. Treasury interest rates are expected to end the year above {1}% for the first time since {0}.",
+"ja": "米国債金利が{0}年以降初めて年末を{1}%上から終える見通しという報道。",
+"zh-hans": "报告显示，美国国债利率预计将在年底高于 {1}%，这是自 {0} 以来首次。",
+"zh-hant": "報告顯示，美國國債利率預計將在年底高於 {1}%，這是自 {0} 以來首次。",
+"fr": "Les rapports montrent que les taux d’intérêt du Trésor américain devraient terminer l’année au-dessus de {1} % pour la première fois depuis {0}.",
+"de": "Berichten zufolge dürften die Zinssätze des US-Finanzministeriums zum Jahresende zum ersten Mal seit {0} über {1} % liegen.",
+"vi": "Các báo cáo cho thấy lãi suất của Kho bạc Hoa Kỳ dự kiến ​​​​sẽ kết thúc năm trên mức {1}% lần đầu tiên kể từ {0}.",
+"id": "Laporan menunjukkan bahwa suku bunga Treasury AS diperkirakan akan berakhir tahun ini di atas {1}% untuk pertama kalinya sejak {0}.",
+"ar": "تشير التقارير إلى أنه من المتوقع أن تنهي أسعار الفائدة على سندات الخزانة الأمريكية العام أعلى من {1}% للمرة الأولى منذ {0}."
+},
+"비트코인이 {0}% 오르면서 미국 장전 거래에서 암호화폐 관련주가 강세를 보임.": {
+"_mt": 1,
+"en": "As Bitcoin rose by {0}%, cryptocurrency-related stocks showed strength in U.S. trading.",
+"ja": "ビットコインが{0}%上がり、米国装填取引で暗号通貨関連株が強勢を見せた。",
+"zh-hans": "随着比特币上涨 {0}%，加密货币相关股票在美国交易中表现强劲。",
+"zh-hant": "隨著比特幣上漲 {0}%，加密貨幣相關股票在美國交易中表現強勁。",
+"fr": "Alors que Bitcoin a augmenté de {0}%, les actions liées aux crypto-monnaies ont montré de la vigueur dans les échanges aux États-Unis.",
+"de": "Als Bitcoin um {0} % stieg, zeigten kryptowährungsbezogene Aktien Stärke im US-Handel.",
+"vi": "Khi Bitcoin tăng {0}%, các cổ phiếu liên quan đến tiền điện tử đã cho thấy sức mạnh trong giao dịch ở Hoa Kỳ.",
+"id": "Ketika Bitcoin naik {0}%, saham terkait mata uang kripto menunjukkan kekuatan dalam perdagangan AS.",
+"ar": "مع ارتفاع عملة البيتكوين بنسبة {0}%، أظهرت الأسهم المرتبطة بالعملات المشفرة قوة في التداول الأمريكي."
+},
+"삼성전자가 기흥 GaN 전력반도체 라인 장비를 DB하이텍에 일괄 매각하는 방안을 검토 중이라는 보도.": {
+"_mt": 1,
+"en": "Reports say that Samsung Electronics is considering selling Giheung GaN power semiconductor line equipment to DB HiTek in bulk.",
+"ja": "サムスン電子が奇興GaN電力半導体ライン機器をDBハイテクに一括売却する案を検討中だという報道。",
+"zh-hans": "报道称，三星电子正在考虑向 DB HiTek 批量出售 Giheung GaN 功率半导体生产线设备。",
+"zh-hant": "報道稱，三星電子正在考慮向 DB HiTek 批次出售 Giheung GaN 功率半導體生產線裝置。",
+"fr": "Les rapports indiquent que Samsung Electronics envisage de vendre en gros des équipements de ligne de semi-conducteurs de puissance Giheung GaN à DB HiTek.",
+"de": "Berichten zufolge erwägt Samsung Electronics, Giheung-GaN-Leistungshalbleiteranlagen in großen Mengen an DB HiTek zu verkaufen.",
+"vi": "Các báo cáo cho biết Samsung Electronics đang xem xét bán số lượng lớn thiết bị dây chuyền bán dẫn điện Giheung GaN cho DB HiTek.",
+"id": "Laporan mengatakan bahwa Samsung Electronics sedang mempertimbangkan untuk menjual peralatan saluran semikonduktor daya Giheung GaN ke DB HiTek dalam jumlah besar.",
+"ar": "تشير التقارير إلى أن شركة Samsung Electronics تدرس بيع معدات خط أشباه موصلات الطاقة Giheung GaN لشركة DB HiTek بكميات كبيرة."
+},
+"유럽장 개장과 함께 미국 {0}년물 금리가 {1}bp 올라 {2}%를 기록함.": {
+"_mt": 1,
+"en": "With the opening of the European market, the US {0} year interest rate rose {1} bp to {2}%.",
+"ja": "ヨーロッパ長の開場とともに、米国の{0}年物金利が{1}bp上がり{2}%を記録した。",
+"zh-hans": "随着欧洲市场的开放，美国{0}年利率上升{1}个基点至{2}%。",
+"zh-hant": "隨著歐洲市場的開放，美國{0}年利率上升{1}個基點至{2}%。",
+"fr": "Avec l'ouverture du marché européen, le taux d'intérêt américain à {0} an a augmenté de {1} pb à {2} %.",
+"de": "Mit der Öffnung des europäischen Marktes stieg der US-Zinssatz für {0} Jahre um {1} Basispunkte auf {2} %.",
+"vi": "Với việc mở cửa thị trường châu Âu, lãi suất năm {0} của Mỹ đã tăng {1} bp lên {2}%.",
+"id": "Dengan dibukanya pasar Eropa, suku bunga AS {0} tahun naik {1} bp menjadi {2}%.",
+"ar": "ومع افتتاح السوق الأوروبية، ارتفع سعر الفائدة في الولايات المتحدة {0} لمدة سنة {1} نقطة أساس إلى {2}%."
+},
+"이란 국영 매체는 호르무즈 해협에서 기뢰 충돌로 유조선 {0}척에 불이 났다고 전함.": {
+"_mt": 1,
+"en": "Iranian state media reported that an oil tanker {0} caught fire due to a mine strike in the Strait of Hormuz.",
+"ja": "イラン国営媒体はホルムズ海峡で機雷衝突でタンカー{0}隻に火がついたと伝えた。",
+"zh-hans": "伊朗官方媒体报道称，一艘油轮{0}因霍尔木兹海峡的水雷袭击而起火。",
+"zh-hant": "伊朗官方媒體報道稱，一艘油輪{0}因霍爾木茲海峽的水雷襲擊而起火。",
+"fr": "Les médias officiels iraniens ont rapporté qu'un pétrolier {0} avait pris feu à cause de l'impact d'une mine dans le détroit d'Ormuz.",
+"de": "Iranische Staatsmedien berichteten, dass ein Öltanker {0} aufgrund eines Minenangriffs in der Straße von Hormus Feuer gefangen habe.",
+"vi": "Truyền thông nhà nước Iran đưa tin một tàu chở dầu {0} bốc cháy do trúng mìn ở eo biển Hormuz.",
+"id": "Media pemerintah Iran melaporkan bahwa sebuah kapal tanker minyak {0} terbakar akibat serangan ranjau di Selat Hormuz.",
+"ar": "أفادت وسائل إعلام رسمية إيرانية أن ناقلة نفط {0} اشتعلت فيها النيران بسبب انفجار لغم في مضيق هرمز."
+},
+"이란 외교부는 전쟁 대비를 마쳤다면서도 지역 국가 간 대화는 진행 중이라고 밝힘.": {
+"_mt": 1,
+"en": "Iran's Ministry of Foreign Affairs stated that it had completed preparations for war, but that dialogue between regional countries was ongoing.",
+"ja": "イラン外交部は戦争対比を終えながらも地域国家間の対話は進行中だと明らかにした。",
+"zh-hans": "伊朗外交部表示已完成战争准备，但地区国家之间的对话仍在进行中。",
+"zh-hant": "伊朗外交部表示已完成戰爭準備，但地區國家之間的對話仍在進行中。",
+"fr": "Le ministère iranien des Affaires étrangères a déclaré qu'il avait achevé les préparatifs de guerre, mais que le dialogue entre les pays de la région était en cours.",
+"de": "Das iranische Außenministerium erklärte, es habe die Kriegsvorbereitungen abgeschlossen, der Dialog zwischen den Ländern der Region sei jedoch im Gange.",
+"vi": "Bộ Ngoại giao Iran tuyên bố rằng họ đã hoàn tất việc chuẩn bị cho chiến tranh, nhưng cuộc đối thoại giữa các nước trong khu vực vẫn đang diễn ra.",
+"id": "Kementerian Luar Negeri Iran menyatakan telah menyelesaikan persiapan perang, namun dialog antar negara kawasan terus berjalan.",
+"ar": "ذكرت وزارة الخارجية الإيرانية أنها أكملت الاستعدادات للحرب، لكن الحوار بين دول المنطقة كان مستمرًا."
+},
+"이란 중앙은행이 암호화폐 거래 감독권을 갖고 모든 거래소에 라이선스를 요구하기로 함.": {
+"_mt": 1,
+"en": "The Central Bank of Iran has the authority to supervise cryptocurrency trading and has decided to require licenses from all exchanges.",
+"ja": "イラン中央銀行が暗号通貨取引監督権を持ち、すべての取引所にライセンスを要求することにする。",
+"zh-hans": "伊朗中央银行有权监管加密货币交易，并决定要求所有交易所颁发许可证。",
+"zh-hant": "伊朗中央銀行有權監管加密貨幣交易，並決定要求所有交易所頒發許可證。",
+"fr": "La Banque centrale d’Iran a le pouvoir de superviser le commerce des cryptomonnaies et a décidé d’exiger des licences pour toutes les bourses.",
+"de": "Die iranische Zentralbank ist befugt, den Handel mit Kryptowährungen zu überwachen und hat beschlossen, von allen Börsen Lizenzen zu verlangen.",
+"vi": "Ngân hàng Trung ương Iran có thẩm quyền giám sát giao dịch tiền điện tử và đã quyết định yêu cầu giấy phép từ tất cả các sàn giao dịch.",
+"id": "Bank Sentral Iran memiliki wewenang untuk mengawasi perdagangan mata uang kripto dan telah memutuskan untuk mewajibkan lisensi dari semua bursa.",
+"ar": "يتمتع البنك المركزي الإيراني بسلطة الإشراف على تداول العملات المشفرة وقرر طلب تراخيص من جميع البورصات."
+},
+"중국이 미국의 AI 칩 규제에 맞서 희토류 수출 제한을 검토 중이라는 보도.": {
+"_mt": 1,
+"en": "Reports say that China is considering restricting rare earth exports in response to US AI chip regulations.",
+"ja": "中国が米国のAIチップ規制に対抗して希土類輸出制限を検討中だという報道。",
+"zh-hans": "报道称，中国正在考虑限制稀土出口，以应对美国人工智能芯片法规。",
+"zh-hant": "報道稱，中國正在考慮限制稀土出口，以應對美國人工智慧晶片法規。",
+"fr": "Des rapports indiquent que la Chine envisage de restreindre les exportations de terres rares en réponse à la réglementation américaine sur les puces IA.",
+"de": "Berichten zufolge erwägt China als Reaktion auf die US-amerikanischen KI-Chip-Vorschriften eine Einschränkung der Exporte seltener Erden.",
+"vi": "Các báo cáo cho biết Trung Quốc đang xem xét hạn chế xuất khẩu đất hiếm nhằm đáp trả các quy định về chip AI của Mỹ.",
+"id": "Laporan mengatakan bahwa Tiongkok sedang mempertimbangkan untuk membatasi ekspor logam tanah jarang sebagai respons terhadap peraturan chip AI AS.",
+"ar": "تشير التقارير إلى أن الصين تدرس تقييد صادرات العناصر الأرضية النادرة ردًا على لوائح شرائح الذكاء الاصطناعي الأمريكية."
+},
+"속보 미 달러화 강세…이란 타격 검토에 DXY {0}선 안착": {
+"_mt": 1,
+"en": "Breaking news: The US dollar is strong... DXY settles at {0} line in review of Iran strike",
+"ja": "速報米ドル化強勢…イラン打撃検討にDXY{0}線安着",
+"zh-hans": "突发新闻：美元走强...DXY 因伊朗罢工而收于 {0} 线",
+"zh-hant": "突發新聞：美元走強...DXY 因伊朗罷工而收於 {0} 線",
+"fr": "Dernières nouvelles : le dollar américain est fort... Le DXY s'établit à la ligne {0} suite à la frappe contre l'Iran",
+"de": "Eilmeldung: Der US-Dollar ist stark... DXY pendelt sich im Rückblick auf den Iran-Angriff bei der {0}-Linie ein",
+"vi": "Tin nóng: Đồng đô la Mỹ mạnh... DXY ổn định ở mức {0} sau cuộc đình công của Iran",
+"id": "Berita terkini: Dolar AS kuat... DXY menetap di garis {0} dalam tinjauan serangan Iran",
+"ar": "عاجل: الدولار الأمريكي قوي.. مؤشر الدولار يستقر عند الخط {0} على خلفية الضربة الإيرانية"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
