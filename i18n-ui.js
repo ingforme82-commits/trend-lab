@@ -45178,6 +45178,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Bất chấp lý thuyết bong bóng AI, Phố Wall ‘tiến xa hơn’… S&P{0} dự kiến sẽ tăng {1}~{2}% trong năm tới",
 "id": "Berita Terkini Terlepas dari teori gelembung AI, Wall Street 'melangkah lebih jauh'… S&P{0} diperkirakan akan naik {1}~{2}% tahun depan",
 "ar": "أخبار عاجلة على الرغم من نظرية فقاعة الذكاء الاصطناعي، إلا أن وول ستريت \"تذهب إلى أبعد من ذلك\"... من المتوقع أن يرتفع مؤشر ستاندرد آند بورز{0} بنسبة {1}~{2}% العام المقبل"
+},
+"속보 COMEX 구리 선물, 미국의 수입 관세 영향으로 최대 {0}% 급등": {
+"_mt": 1,
+"en": "Breaking News COMEX Copper Futures Surge Up to {0}% Due to Impact of US Import Tariffs",
+"ja": "速報COMEX銅プレゼント、米国の輸入関税の影響で最大{0}％急上昇",
+"zh-hans": "突发新闻 由于美国进口关税的影响，COMEX 铜期货飙升至 {0}%",
+"zh-hant": "突發新聞 由於美國進口關稅的影響，COMEX 銅期貨飆升至 {0}%",
+"fr": "Dernières nouvelles Les contrats à terme sur le cuivre du COMEX augmentent jusqu'à {0} % en raison de l'impact des tarifs d'importation américains",
+"de": "Aktuelle Nachrichten COMEX-Kupfer-Futures steigen aufgrund der Auswirkungen der US-Importzölle um bis zu {0} %",
+"vi": "Tin nóng Giá đồng tương lai COMEX tăng lên {0}% do tác động của thuế nhập khẩu Hoa Kỳ",
+"id": "Berita Terkini Tembaga Berjangka COMEX Melonjak Hingga {0}% Karena Dampak Tarif Impor AS",
+"ar": "الأخبار العاجلة ارتفاع العقود الآجلة للنحاس في كومكس بنسبة {0}% بسبب تأثير تعريفات الاستيراد الأمريكية"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
