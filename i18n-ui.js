@@ -45190,6 +45190,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Giá đồng tương lai COMEX tăng lên {0}% do tác động của thuế nhập khẩu Hoa Kỳ",
 "id": "Berita Terkini Tembaga Berjangka COMEX Melonjak Hingga {0}% Karena Dampak Tarif Impor AS",
 "ar": "الأخبار العاجلة ارتفاع العقود الآجلة للنحاس في كومكس بنسبة {0}% بسبب تأثير تعريفات الاستيراد الأمريكية"
+},
+"속보 [영상] 이란, 트럼프 암살 묘사 영상 공개…美, 대규모 공습 재개 검토": {
+"_mt": 1,
+"en": "Breaking News [Video] Iran releases video depicting Trump assassination… U.S. considers resumption of large-scale airstrikes",
+"ja": "速報 [映像] イラン、トランプ暗殺描写映像公開…美・大規模空襲再開レビュー",
+"zh-hans": "突发新闻【视频】伊朗发布描述特朗普遇刺的视频……美国考虑恢复大规模空袭",
+"zh-hant": "突發新聞【影片】伊朗釋出描述特朗普遇刺的影片……美國考慮恢復大規模空襲",
+"fr": "Dernières nouvelles [Vidéo] L’Iran publie une vidéo illustrant l’assassinat de Trump… Les États-Unis envisagent la reprise des frappes aériennes à grande échelle",
+"de": "Aktuelle Nachrichten [Video] Iran veröffentlicht Video, das die Ermordung von Trump zeigt … Die USA erwägen die Wiederaufnahme groß angelegter Luftangriffe",
+"vi": "Breaking News [Video] Iran tung video mô tả vụ ám sát Trump… Mỹ cân nhắc nối lại các cuộc không kích quy mô lớn",
+"id": "Breaking News [Video] Iran merilis video yang menggambarkan pembunuhan Trump… AS mempertimbangkan untuk melanjutkan serangan udara skala besar",
+"ar": "خبر عاجل [فيديو] إيران تنشر فيديو يصور اغتيال ترامب.. أمريكا تدرس استئناف الضربات الجوية واسعة النطاق"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
