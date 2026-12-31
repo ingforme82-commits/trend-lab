@@ -45166,6 +45166,18 @@ window.TRL_UI = {
 "vi": "Celltrion",
 "id": "seltrion",
 "ar": "سيلتريون"
+},
+"속보 AI 거품론에도 월가는 '더 간다'…내년 S&P{0} {1}~{2}% 상승 전망": {
+"_mt": 1,
+"en": "Breaking News Despite the AI ​​bubble theory, Wall Street ‘goes further’… S&P{0} expected to rise by {1}~{2}% next year",
+"ja": "速報AIバブル論にもウォール街は「もっと行く」…来年のS&P{0}{1}～{2}%上昇展望",
+"zh-hans": "突发新闻 尽管有人工智能泡沫理论，华尔街却“走得更远”……标普{0}预计明年将上涨{1}~{2}%",
+"zh-hant": "突發新聞 儘管有人工智慧泡沫理論，華爾街卻“走得更遠”……標普{0}預計明年將上漲{1}~{2}%",
+"fr": "Dernières nouvelles Malgré la théorie de la bulle de l’IA, Wall Street « va plus loin »… Le S&P{0} devrait augmenter de {1}~{2}% l’année prochaine",
+"de": "Aktuelle Nachrichten Trotz der KI-Blasen-Theorie geht die Wall Street „weiter“ … S&P{0} wird im nächsten Jahr voraussichtlich um {1}~{2} % steigen",
+"vi": "Tin nóng Bất chấp lý thuyết bong bóng AI, Phố Wall ‘tiến xa hơn’… S&P{0} dự kiến sẽ tăng {1}~{2}% trong năm tới",
+"id": "Berita Terkini Terlepas dari teori gelembung AI, Wall Street 'melangkah lebih jauh'… S&P{0} diperkirakan akan naik {1}~{2}% tahun depan",
+"ar": "أخبار عاجلة على الرغم من نظرية فقاعة الذكاء الاصطناعي، إلا أن وول ستريت \"تذهب إلى أبعد من ذلك\"... من المتوقع أن يرتفع مؤشر ستاندرد آند بورز{0} بنسبة {1}~{2}% العام المقبل"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
