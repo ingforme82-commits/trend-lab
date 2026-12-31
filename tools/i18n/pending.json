@@ -20,18 +20,20 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
+"{0}일 아침 미 국채 {1}년물은 {2}%(+{3}bp), {4}년물은 {5}%(-{6}bp)로 집계됨": {
+"de": "Am Morgen von {0} US-Staatsanleihen wurde die Rendite für {1} Jahre mit {2} % (+{3} Basispunkten) und die Rendite für {4} Jahre mit {5} % (-{6} Basispunkten) berechnet.",
+"en": "On the morning of {0} U.S. Treasury bonds, {1} year yield was calculated at {2}% (+{3}bp), and {4} year yield was calculated at {5}% (-{6}bp).",
+"fr": "Le matin de {0} bons du Trésor américain, le rendement de {1} an a été calculé à {2} % (+{3} pb) et le rendement de {4} ans a été calculé à {5} % (-{6} pb).",
+"id": "Pada pagi hari {0} obligasi Treasury AS, hasil {1} tahun dihitung pada {2}% (+{3}bp), dan hasil {4} tahun dihitung pada {5}% (-{6}bp).",
+"ja": "{0}日朝米国債{1}年物は{2}%(+{3}bp)、{4}年物は{5}%(-{6}bp)と集計される",
+"vi": "Vào buổi sáng của {0} trái phiếu kho bạc Hoa Kỳ, lãi suất {1} năm được tính ở mức {2}% (+{3}bp) và lãi suất {4} năm được tính ở mức {5}% (-{6}bp).",
+"zh-hans": "{0}美国国债上午，{1}年期收益率计算为{2}%（+{3}bp），{4}年期收益率计算为{5}%（-{6}bp）。",
+"zh-hant": "{0}美國國債上午，{1}年期收益率計算為{2}%（+{3}bp），{4}年期收益率計算為{5}%（-{6}bp）。"
+},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"코스피 {0} (-{1}%) · 코스닥 {2} (+{3}%) · S{4} 기여 -{5}p ({6}%) · 상승/하락 {7}/{8} · 외국인 -{9}억 · 기관 -{10}억 · 속보 [영상] 이란, 트럼프 암살 묘사 영상 공개…美, 대규모 공습 재개 검토 · 연합뉴스": {
-"ja": "コスピ{0} (-{1}%) · コスダック{2} (+{3}%) · S{4} 貢献-{5}p ({6}%) · 上昇/下落{7}/{8} · 外国人-{9}億・機関-{10}億美・大規模空襲再開検討・連合ニュース"
-},
-"📐 장중 {0}일선 상향 관측 — 화홍반도체 A (상하이·위안) {1}위안가 {2}일선 {3}위안 위로 (어제 {4}위안는 {5}일선 아래) · 채널 상단선 {6}위안까지 +{7}%": {
-"ar": "📐 خلال اليوم {0} مراقبة تصاعدية للخط الأول — Huahong Semiconductor A (شنغهاي، يوان) {1} سعر اليوان {2} السطر الأول {3} يوان أعلى (أمس {4} كان اليوان أقل من {5} السطر الأول) · +{7}% إلى {6} يوان عند الخط العلوي للقناة",
-"de": "📐 Intraday {0} erste Linie Aufwärtsbeobachtung – Huahong Semiconductor A (Shanghai, Yuan) {1} Yuan-Preis {2} erste Linie {3} Yuan oben (gestern lag {4} Yuan unter {5} erste Linie) · +{7} % auf {6} Yuan an der oberen Linie des Kanals",
-"en": "📐 Intraday {0} first line upward observation — Huahong Semiconductor A (Shanghai, Yuan) {1} yuan price {2} first line {3} yuan above (yesterday {4} yuan was below {5} first line) · +{7}% to {6} yuan at the upper line of the channel",
-"fr": "📐 Intraday {0} observation ascendante de première ligne — Huahong Semiconductor A (Shanghai, Yuan) {1} prix du yuan {2} première ligne {3} yuans au-dessus (hier {4} yuans était en dessous de {5} première ligne) · +{7}% à {6} yuans à la ligne supérieure du canal",
-"id": "📐 Pengamatan ke atas baris pertama intraday {0} — Huahong Semiconductor A (Shanghai, Yuan) {1} harga yuan {2} baris pertama {3} yuan di atas (kemarin {4} yuan di bawah {5} baris pertama) · +{7}% hingga {6} yuan di garis atas saluran",
-"vi": "📐 Quan sát hướng lên trên của dòng đầu tiên trong ngày {0} — Huahong Semiconductor A (Thượng Hải, Yuan) {1} giá nhân dân tệ {2} dòng đầu tiên {3} nhân dân tệ ở trên (ngày hôm qua {4} nhân dân tệ ở dưới {5} dòng đầu tiên) · +{7}% đến {6} nhân dân tệ ở đường trên của kênh"
+"이란 국영 매체는 {0}일 밤 {1} 이후 호르무즈 해협에서 유조선 {2}척이 기뢰에 부딪혀 불이 났다고 전함": {
+"ja": "イラン国営メディアは{0}日夜{1}以後、ホルムズ海峡でタンカー{2}隻が機雷にぶつかって火がついたと伝えた。"
 }
 }
