@@ -45130,6 +45130,42 @@ window.TRL_UI = {
 "vi": "Rise {0}/{1} · Newon, CHA Biotech, Baropharm",
 "id": "Bangkit {0}/{1} · Newon, CHA Biotech, Baropharm",
 "ar": "الارتفاع {0}/{1} · نيوون، تشا بيوتيك، باروفارم"
+},
+"기획재정부 · 🏛 공식": {
+"_mt": 1,
+"en": "Ministry of Strategy and Finance · 🏛 Official",
+"ja": "企画財政部・🏛公式",
+"zh-hans": "战略财政部 · 🏛 官方",
+"zh-hant": "戰略財政部 · 🏛 官方",
+"fr": "Ministère de la Stratégie et des Finances · 🏛 Officiel",
+"de": "Ministerium für Strategie und Finanzen · 🏛 Offiziell",
+"vi": "Bộ Chiến lược và Tài chính · 🏛 Chính thức",
+"id": "Kementerian Strategi dan Keuangan · 🏛 Resmi",
+"ar": "وزارة الإستراتيجية والمالية · 🏛 الرسمية"
+},
+"속보 연말 거래 부진 속에 매파적 연준 의사록이 추가 금리 인상 기대감을 높이며 기술주에 부담을 주자, 아시아 증시는 {0}% 하락함; 달": {
+"_mt": 1,
+"en": "Breaking News Asian stocks fell {0}% as hawkish Federal Reserve minutes raised expectations of further interest rate hikes and weighed on technology stocks amid sluggish year-end trading; moon",
+"ja": "速報年末の取引不振の中で、売派的連邦議事録が追加金利引き上げの期待感を高め、技術株に負担を与えると、アジア証券市場は{0}％下落した。月",
+"zh-hans": "突发新闻 亚洲股市下跌 {0}%，因美联储鹰派会议纪要提高了进一步加息的预期，并在年底交易低迷的情况下打压科技股；月亮",
+"zh-hant": "突發新聞 亞洲股市下跌 {0}%，因美聯儲鷹派會議紀要提高了進一步加息的預期，並在年底交易低迷的情況下打壓科技股；月亮",
+"fr": "Dernières nouvelles Les actions asiatiques ont chuté de {0}% alors que les minutes bellicistes de la Réserve fédérale ont augmenté les attentes de nouvelles hausses des taux d'intérêt et ont pesé sur les actions technologiques dans un contexte de négociation de fin d'année atone ; lune",
+"de": "Aktuelle Nachrichten Asiatische Aktien fielen um {0} %, da die restriktiven Protokolle der Federal Reserve Erwartungen auf weitere Zinserhöhungen weckten und Technologieaktien angesichts des schleppenden Jahresendhandels belasteten; Mond",
+"vi": "Tin nóng Chứng khoán châu Á giảm {0}% do biên bản họp đầy diều hâu của Cục Dự trữ Liên bang làm tăng kỳ vọng về việc tăng lãi suất thêm và đè nặng lên cổ phiếu công nghệ trong bối cảnh giao dịch cuối năm chậm chạp; mặt trăng",
+"id": "Berita Terkini Saham-saham Asia turun {0}% karena risalah Federal Reserve yang hawkish meningkatkan ekspektasi kenaikan suku bunga lebih lanjut dan membebani saham-saham teknologi di tengah lesunya perdagangan akhir tahun; bulan",
+"ar": "الأخبار العاجلة: انخفضت الأسهم الآسيوية بنسبة {0}% بعد أن أثار محضر اجتماع مجلس الاحتياطي الفيدرالي المتشدد التوقعات بالمزيد من رفع أسعار الفائدة وألقى بثقله على أسهم التكنولوجيا وسط تباطؤ التداول في نهاية العام؛ القمر"
+},
+"셀트리온": {
+"_mt": 1,
+"en": "Celltrion",
+"ja": "セルトリオン",
+"zh-hans": "赛尔特龙",
+"zh-hant": "賽爾特龍",
+"fr": "Celltrion",
+"de": "Celltrion",
+"vi": "Celltrion",
+"id": "seltrion",
+"ar": "سيلتريون"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
