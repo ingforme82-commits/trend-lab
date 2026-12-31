@@ -45094,6 +45094,42 @@ window.TRL_UI = {
 "vi": "🗓️ Lịch trình hôm nay: Thị trường chứng khoán Hàn Quốc, Nhật Bản, Đức đóng cửa · Thị trường chứng khoán Mỹ giao dịch bình thường ·",
 "id": "🗓️ Jadwal hari ini: Pasar saham di Korea, Jepang, dan Jerman tutup · Pasar saham AS diperdagangkan normal ·",
 "ar": "🗓️ جدول اليوم: أسواق الأسهم في كوريا واليابان وألمانيا مغلقة · تداول أسواق الأسهم الأمريكية بشكل طبيعي ·"
+},
+"SOXL 애프터 ${0} ({1}% · {2} 한국 시간 조회)": {
+"_mt": 1,
+"en": "SOXL After ${0} ({1}% · {2} Korean time inquiry)",
+"ja": "SOXL アフター ${0} ({1}% · {2} 韓国時間照会)",
+"zh-hans": "SOXL ${0}后（{1}%·{2}韩国时间查询）",
+"zh-hant": "SOXL ${0}後（{1}%·{2}韓國時間查詢）",
+"fr": "SOXL Après {0} $ ({1}% · {2} enquête sur l'heure coréenne)",
+"de": "SOXL nach ${0} ({1}% · {2} koreanische Zeitabfrage)",
+"vi": "SOXL Sau ${0} ({1}% · {2} yêu cầu giờ Hàn Quốc)",
+"id": "SOXL Setelah ${0} ({1}% · {2} pertanyaan waktu Korea)",
+"ar": "SOXL بعد ${0} ({1}% · {2} الاستعلام عن الوقت الكوري)"
+},
+"상승 {0}/{1} · 네오사피엔스, 인터엑스, 엠로": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Neo Sapiens, InterX, Emro",
+"ja": "上昇{0}/{1}・ネオサピエンス、インターエックス、エムロ",
+"zh-hans": "崛起 {0}/{1} · Neo Sapiens、InterX、Emro",
+"zh-hant": "崛起 {0}/{1} · Neo Sapiens、InterX、Emro",
+"fr": "Montée {0}/{1} · Néo Sapiens, InterX, Emro",
+"de": "Aufstieg {0}/{1} · Neo Sapiens, InterX, Emro",
+"vi": "Rise {0}/{1} · Neo Sapiens, InterX, Emro",
+"id": "Bangkit {0}/{1} · Neo Sapiens, InterX, Emro",
+"ar": "صعود {0}/{1} · نيو سابينس، إنتركس، إمرو"
+},
+"상승 {0}/{1} · 뉴온, 차바이오텍, 바로팜": {
+"_mt": 1,
+"en": "Rise {0}/{1} · Newon, CHA Biotech, Baropharm",
+"ja": "上昇{0}/{1}・ニューオン、チャバイオテック、バロファーム",
+"zh-hans": "崛起 {0}/{1} · Newon、CHA Biotech、Baropharm",
+"zh-hant": "崛起 {0}/{1} · Newon、CHA Biotech、Baropharm",
+"fr": "Hausse {0}/{1} · Newon, CHA Biotech, Baropharm",
+"de": "Aufstieg {0}/{1} · Newon, CHA Biotech, Baropharm",
+"vi": "Rise {0}/{1} · Newon, CHA Biotech, Baropharm",
+"id": "Bangkit {0}/{1} · Newon, CHA Biotech, Baropharm",
+"ar": "الارتفاع {0}/{1} · نيوون، تشا بيوتيك، باروفارم"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
