@@ -46630,6 +46630,66 @@ window.TRL_UI = {
 "vi": "Tin nóng [Thị trường chứng khoán tuần này?] Cuộc chiến cung cầu thay vì ông già Noel trỗi dậy... Khi chất bán dẫn chững lại, pin sinh học và {0} pin sạc tăng lên.",
 "id": "Berita Terkini [Pasar saham minggu ini?] Pertarungan penawaran dan permintaan alih-alih reli Santa... Ketika semikonduktor melemah, bio dan baterai isi ulang {0} meningkat.",
 "ar": "الأخبار العاجلة [سوق الأسهم هذا الأسبوع؟] معركة العرض والطلب بدلاً من ارتفاع سانتا... مع تعثر أشباه الموصلات، ترتفع البطاريات الحيوية و{0} القابلة لإعادة الشحن."
+},
+"FARS NEWS AGENCY · ✔ 복수 출처": {
+"_mt": 1,
+"en": "FARS NEWS AGENCY · ✔ Multiple sources",
+"ja": "FARS NEWS AGENCY・✔複数のソース",
+"zh-hans": "FARS 通讯社 · ✔ 多个来源",
+"zh-hant": "FARS 通訊社 · ✔ 多個來源",
+"fr": "AGENCE DE PRESSE FARS · ✔ Sources multiples",
+"de": "FARS NEWS AGENCY · ✔ Mehrere Quellen",
+"vi": "ĐẠI LÝ TIN TỨC FARS · ✔ Nhiều nguồn",
+"id": "BADAN BERITA FARS · ✔ Berbagai sumber",
+"ar": "وكالة فارس للأنباء · ✔ مصادر متعددة"
+},
+"WSJ · ✔ 복수 출처": {
+"_mt": 1,
+"en": "WSJ · ✔ Multiple sources",
+"ja": "WSJ・✔複数ソース",
+"zh-hans": "《华尔街日报》·✔ 多个来源",
+"zh-hant": "《華爾街日報》·✔ 多個來源",
+"fr": "WSJ · ✔ Sources multiples",
+"de": "WSJ · ✔ Mehrere Quellen",
+"vi": "WSJ · ✔ Nhiều nguồn",
+"id": "WSJ · ✔ Berbagai sumber",
+"ar": "وول ستريت جورنال · ✔ مصادر متعددة"
+},
+"속보 이란 국영 TV, 이란 수도 테헤란에서 폭발음 들렸다고 보도": {
+"_mt": 1,
+"en": "Breaking News Iran's state TV reports that an explosion was heard in the Iranian capital Tehran",
+"ja": "続報イラン国営テレビ、イラン首都テヘランで爆発音が聞こえたと報道",
+"zh-hans": "伊朗国家电视台报道伊朗首都德黑兰发生爆炸",
+"zh-hant": "伊朗國家電視臺報道伊朗首都德黑蘭發生爆炸",
+"fr": "Dernières nouvelles La télévision d'État iranienne rapporte qu'une explosion a été entendue dans la capitale iranienne, Téhéran.",
+"de": "Aktuelle Nachrichten Das iranische Staatsfernsehen berichtet, dass in der iranischen Hauptstadt Teheran eine Explosion zu hören war",
+"vi": "Đài truyền hình nhà nước Iran đưa tin người ta nghe thấy một vụ nổ ở thủ đô Tehran của Iran.",
+"id": "Breaking News TV pemerintah Iran melaporkan bahwa ledakan terdengar di ibu kota Iran, Teheran",
+"ar": "عاجل أفاد التلفزيون الرسمي الإيراني بسماع دوي انفجار في العاصمة الإيرانية طهران"
+},
+"원/달러 {0} ({1}%, 기준 전일 종가 {2})": {
+"_mt": 1,
+"en": "KRW/USD {0} ({1}%, based on previous day’s closing price {2})",
+"ja": "ウォン/ドル{0} ({1}%、基準前日終値{2})",
+"zh-hans": "韩元/美元 {0}（{1}%，基于前一天收盘价 {2}）",
+"zh-hant": "韓元/美元 {0}（{1}%，基於前一天收盤價 {2}）",
+"fr": "KRW/USD {0} ({1}%, sur la base du cours de clôture de la veille {2})",
+"de": "KRW/USD {0} ({1} %, basierend auf dem Schlusskurs des Vortages {2})",
+"vi": "KRW/USD {0} ({1}%, dựa trên giá đóng cửa ngày hôm trước {2})",
+"id": "KRW/USD {0} ({1}%, berdasarkan harga penutupan hari sebelumnya {2})",
+"ar": "وون كوري/دولار أمريكي {0} ({1}%، بناءً على سعر إغلاق اليوم السابق {2})"
+},
+"· 원/달러 {0}원": {
+"_mt": 1,
+"en": "· KRW/USD {0}KRW",
+"ja": "・ウォン/ドル{0}ウォン",
+"zh-hans": "· 韩元/美元 {0}韩元",
+"zh-hant": "· 韓元/美元 {0}韓元",
+"fr": "· KRW/EUR {0}KRW",
+"de": "· KRW/USD {0}KRW",
+"vi": "· KRW/USD {0}KRW",
+"id": "· KRW/USD {0}KRW",
+"ar": "· وون كوري/دولار أمريكي {0} وون كوري جنوبي"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
