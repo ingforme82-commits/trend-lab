@@ -20,26 +20,29 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
+"{0}/{1} 백금 가격이 온스당 {2}달러로 약 {3}% 급등": {
+"ja": "{0}/{1}プラチナ価格がオンス当たり{2}ドルで約{3}%急上昇"
+},
+"{0}/{1} 한국 {2}월 소비자물가는 전년 대비 {3}%, 근원물가는 {4}% 상승": {
+"ja": "{0}/{1}韓国{2}月消費者物価は前年比{3}%、源物価は{4}%上昇"
+},
 "관심 종목 NXT 거래대금 {0}조": {
 "ja": "関心種目NXT取引代金{0}組"
 },
-"미국이 {0}월 {1}일부터 정제 구리 수입품에 {2}% 관세를 매기기로 해 뉴욕 구리 가격과 재고가 크게 뛰었음": {
-"ja": "米国が{0}月{1}日から精製銅輸入品に{2}%関税を付けることにして、ニューヨークの銅価格と在庫が大きく飛び出した"
+"미 {0}년물 금리가 약 {1}년 만의 최고 수준으로 한 해를 마감했고, 유진 허재환은 {2}년 중반까지 두 차례 추가 인상이 반영됐다고 봄": {
+"ja": "米{0}年物金利が約{1}年ぶりの最高水準になった年を締め切り、ユジンホ・ジェファンは{2}年半ばまで2回追加印象が反映されたと春"
 },
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
-"유진 허재환(전략)은 시장이 {0}년 중반까지 최소 두 차례 {1}bp 인상을 가격에 반영 중이라고 전함": {
-"ja": "ユージンホ・ジェファン（戦略）は、市場が{0}年半ばまで少なくとも2回{1}bpの印象を価格に反映していると伝えた。"
-},
-"코스피 종가 {0} (-{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 애프터 마지막 체결 ${3} (-{4}% · {5}) · KORU 애프터 마지막 체결 ${6} ({7}% · {8}) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} -{13}% · 속보 SPYM: {14}월 S&P {15} 월간 대시보드 · Seeking Alpha": {
-"ar": "سعر إغلاق KOSPI {0} (-{1}%) · قيمة تداول NXT للعناصر محل الاهتمام {2} تريليون · SOXL بعد آخر معاملة ${3} (-{4}% · {5}) · KORU بعد آخر معاملة ${6} ({7}% · {8}) · {9} مرجع مؤشر الساعة S&P{10} -{11}% · Nasdaq{12} -{13}% · الأخبار العاجلة SPYM: {14} شهر S&P {15} لوحة المعلومات الشهرية · البحث عن ألفا",
-"de": "KOSPI-Schlusskurs {0} (-{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL nach der letzten Transaktion ${3} (-{4}% · {5}) · KORU nach der letzten Transaktion ${6} ({7}% · {8}) · {9} Stundenindexreferenz S&P{10} -{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten SPYM: {14}Monat S&P {15} Monatliches Dashboard · Auf der Suche nach Alpha",
-"en": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL after last transaction ${3} (-{4}% · {5}) · KORU after last transaction ${6} ({7}% · {8}) · {9} Hour index reference S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking news SPYM: {14}Month S&P {15} Monthly Dashboard · Seeking Alpha",
-"fr": "Cours de clôture du KOSPI {0} (-{1}%) · Objets d'intérêt Montant des transactions NXT {2} billions · SOXL après la dernière transaction ${3} (-{4}% · {5}) · KORU après la dernière transaction ${6} ({7}% · {8}) · {9} Référence de l'indice horaire S&P{10} -{11}% · Nasdaq{12} -{13}% · Dernières nouvelles SPYM : {14}Mois S&P {15} Tableau de bord mensuel · Recherche Alpha",
-"id": "Harga penutupan KOSPI {0} (-{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · SOXL setelah transaksi terakhir ${3} (-{4}% · {5}) · KORU setelah transaksi terakhir ${6} ({7}% · {8}) · {9} Referensi indeks jam S&P{10} -{11}% · Nasdaq{12} -{13}% · Berita terkini SPYM: {14}Bulan S&P {15} Dasbor Bulanan · Mencari Alfa",
-"vi": "Giá đóng cửa KOSPI {0} (-{1}%) · Mặt hàng quan tâm Số tiền giao dịch NXT {2} nghìn tỷ · SOXL sau giao dịch cuối cùng ${3} (-{4}% · {5}) · KORU sau giao dịch cuối cùng ${6} ({7}% · {8}) · {9} Tham chiếu chỉ số giờ S&P{10} -{11}% · Nasdaq{12} -{13}% · Tin nóng SPYM: {14}Tháng S&P {15} Bảng điều khiển hàng tháng · Tìm kiếm Alpha",
-"zh-hans": "KOSPI 收盘价 {0} (-{1}%) · 感兴趣的 NXT 交易金额 {2} 万亿 · 最后交易后的 SOXL ${3} (-{4}% · {5}) · 最后交易后的 KORU ${6} ({7}% · {8}) · {9} 小时指数参考 S&P{10} -{11}% · 纳斯达克{12} -{13}% · 突发新闻 SPYM: {14}月度标准普尔 {15}月度仪表盘 · Seeking Alpha",
-"zh-hant": "KOSPI 收盤價 {0} (-{1}%) · 感興趣的 NXT 交易金額 {2} 萬億 · 最後交易後的 SOXL ${3} (-{4}% · {5}) · 最後交易後的 KORU ${6} ({7}% · {8}) · {9} 小時指數參考 S&P{10} -{11}% · 納斯達克{12} -{13}% · 突發新聞 SPYM: {14}月度標準普爾 {15}月度儀表盤 · Seeking Alpha"
+"코스피 종가 {0} (-{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 애프터 마지막 체결 ${3} (-{4}% · {5}) · KORU 애프터 마지막 체결 ${6} ({7}% · {8}) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} -{13}% · 속보 Materion: 반도체 성장의 대가 · Seeking Alpha": {
+"ar": "سعر إغلاق KOSPI {0} (-{1}%) · العناصر محل الاهتمام مبلغ تداول NXT {2} تريليون · SOXL بعد آخر معاملة ${3} (-{4}% · {5}) · KORU بعد آخر معاملة ${6} ({7}% · {8}) · {9} ارجع إلى مؤشر الوقت S&P{10} -{11}% · Nasdaq{12} -{13}% · الأخبار العاجلة: أشباه الموصلات ثمن النمو · البحث عن ألفا",
+"de": "KOSPI-Schlusskurs {0} (-{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL nach der letzten Transaktion ${3} (-{4}% · {5}) · KORU nach der letzten Transaktion ${6} ({7}% · {8}) · {9} Siehe Zeitindex S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking News Materion: Halbleiter Der Preis des Wachstums · Auf der Suche nach Alpha",
+"en": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL after last transaction ${3} (-{4}% · {5}) · KORU after last transaction ${6} ({7}% · {8}) · {9} Refer to the time index S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking News Materion: Semiconductor The Price of Growth · Seeking Alpha",
+"fr": "Cours de clôture du KOSPI {0} (-{1}%) · Objets d'intérêt Montant des transactions NXT {2} billions · SOXL après la dernière transaction {3} $ (-{4}% · {5}) · KORU après la dernière transaction ${6} ({7}% · {8}) · {9} Se référer à l'indice temporel S&P{10} -{11}% · Nasdaq{12} -{13}% · Dernières nouvelles Materion: Semiconductor Le prix de la croissance · À la recherche d'Alpha",
+"id": "Harga penutupan KOSPI {0} (-{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · SOXL setelah transaksi terakhir ${3} (-{4}% · {5}) · KORU setelah transaksi terakhir ${6} ({7}% · {8}) · {9} Lihat indeks waktu S&P{10} -{11}% · Nasdaq{12} -{13}% · Materi Berita Terkini: Semikonduktor Harga Pertumbuhan · Mencari Alpha",
+"vi": "Giá đóng cửa KOSPI {0} (-{1}%) · Mặt hàng quan tâm Số lượng giao dịch NXT {2} nghìn tỷ · SOXL sau giao dịch cuối cùng ${3} (-{4}% · {5}) · KORU sau giao dịch cuối cùng ${6} ({7}% · {8}) · {9} Tham khảo chỉ số thời gian S&P{10} -{11}% · Nasdaq{12} -{13}% · Tin nóng Materion: Chất bán dẫn Giá của sự tăng trưởng · Tìm kiếm Alpha",
+"zh-hans": "KOSPI 收盘价 {0} (-{1}%) · 感兴趣的项目 NXT 交易金额 {2} 万亿 · 最后交易后的 SOXL ${3} (-{4}% · {5}) · 最后交易后的 KORU ${6} ({7}% · {8}) · {9} 参考时间指数 S&P{10} -{11}% · 纳斯达克{12} -{13}% · 突发新闻 Materion：半导体成长的代价·寻求阿尔法",
+"zh-hant": "KOSPI 收盤價 {0} (-{1}%) · 感興趣的專案 NXT 交易金額 {2} 萬億 · 最後交易後的 SOXL ${3} (-{4}% · {5}) · 最後交易後的 KORU ${6} ({7}% · {8}) · {9} 參考時間指數 S&P{10} -{11}% · 納斯達克{12} -{13}% · 突發新聞 Materion：半導體成長的代價·尋求阿爾法"
 }
 }
