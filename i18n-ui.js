@@ -46150,6 +46150,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Nước sông Namhan chảy đến nhà máy Wonsam… Cụm bán dẫn Yongin ‘Đường thủy đầu tiên’ mở cửa",
 "id": "Berita Terkini Air Sungai Namhan mengalir ke Wonsam fab… Cluster Semikonduktor Yongin 'Jalur Air Pertama' Dibuka",
 "ar": "أخبار عاجلة تتدفق مياه نهر نامهان إلى مصنع وونسام... افتتاح \"الممر المائي الأول\" لمجموعة يونجين لأشباه الموصلات"
+},
+"속보 금리 인상으로 인한 성장 희생이 낮다고 인도 중앙은행 총재가 Times of India에 말했습니다": {
+"_mt": 1,
+"en": "Breaking News Growth sacrifices from interest rate hike are low, Reserve Bank Governor tells Times of India",
+"ja": "速報金利引き上げによる成長犠牲が低いと、インド中央銀行のガバナーがTimes of Indiaに語った。",
+"zh-hans": "突发新闻 储备银行行长告诉《印度时报》，加息对经济增长的牺牲很小",
+"zh-hant": "突發新聞 儲備銀行行長告訴《印度時報》，加息對經濟增長的犧牲很小",
+"fr": "Les sacrifices de croissance liés à la hausse des taux d'intérêt sont faibles, déclare le gouverneur de la Banque de réserve au Times of India",
+"de": "Eilmeldung: Die Wachstumseinbußen durch die Zinserhöhung sind gering, sagt der Gouverneur der Reserve Bank gegenüber der Times of India",
+"vi": "Tin nóng Sự hy sinh tăng trưởng do tăng lãi suất là thấp, Thống đốc Ngân hàng Dự trữ nói với Times of India",
+"id": "Berita Terkini Pengorbanan pertumbuhan akibat kenaikan suku bunga rendah, kata Gubernur Reserve Bank kepada Times of India",
+"ar": "الأخبار العاجلة: تضحيات النمو الناجمة عن رفع أسعار الفائدة منخفضة، حسبما صرح محافظ البنك الاحتياطي لصحيفة تايمز أوف إنديا"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
