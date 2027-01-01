@@ -46366,6 +46366,30 @@ window.TRL_UI = {
 "vi": "Breaking News Trung Quốc kêu gọi các nhà phát triển AI 'kiểm soát rủi ro cực độ'",
 "id": "Breaking News Tiongkok mendesak pengembang AI untuk 'mengendalikan risiko ekstrem'",
 "ar": "الأخبار العاجلة الصين تحث مطوري الذكاء الاصطناعي على \"السيطرة على المخاطر الشديدة\""
+},
+"이투데이 · ✔ 복수 출처": {
+"_mt": 1,
+"en": "Etoday · ✔ Multiple sources",
+"ja": "イトデー・✔復讐ソース",
+"zh-hans": "Etoday · ✔ Multiple sources",
+"zh-hant": "Etoday · ✔ Multiple sources",
+"fr": "Etoday · ✔ Sources multiples",
+"de": "Etoday · ✔ Mehrere Quellen",
+"vi": "Etoday · ✔ Nhiều nguồn",
+"id": "Etoday · ✔ Berbagai sumber",
+"ar": "اليوم · ✔ مصادر متعددة"
+},
+"속보 [신년사]'메이드 인 용인' 반도체 시대 개막…이상일 시장, 대도약 시동": {
+"_mt": 1,
+"en": "Breaking News [New Year’s Address] ‘Made in Yongin’ semiconductor era begins… Mayor Lee Sang-il takes a giant leap forward",
+"ja": "速報[新年史]「メイドイン龍仁」半導体時代開幕…イ・サンイル市場、大跳躍スタート",
+"zh-hans": "突发新闻[新年致辞]“龙仁制造”半导体时代开始……李相日市长迈出了一大步",
+"zh-hant": "突發新聞[新年致辭]“龍仁製造”半導體時代開始……李相日市長邁出了一大步",
+"fr": "Dernières nouvelles [Discours du Nouvel An] L’ère des semi-conducteurs « Made in Yongin » commence… Le maire Lee Sang-il fait un pas de géant en avant",
+"de": "Eilmeldung [Neujahrsansprache] Die Halbleiter-Ära „Made in Yongin“ beginnt … Bürgermeister Lee Sang-il macht einen großen Sprung nach vorne",
+"vi": "Tin nóng [Bài phát biểu năm mới] Kỷ nguyên bán dẫn 'Made in Yongin' bắt đầu... Thị trưởng Lee Sang-il có một bước tiến vượt bậc",
+"id": "Berita Terkini [Pidato Tahun Baru] Era semikonduktor ‘Made in Yongin’ dimulai… Walikota Lee Sang-il mengambil lompatan besar ke depan",
+"ar": "الأخبار العاجلة [خطاب العام الجديد] بدأ عصر أشباه الموصلات \"صنع في يونجين\"... العمدة لي سانغ إيل يخطو قفزة عملاقة إلى الأمام"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};

@@ -20,6 +20,9 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
+"관심 종목 NXT 거래대금 {0}조": {
+"ja": "関心種目NXT取引代金{0}組"
+},
 "미국이 {0}월 {1}일부터 정제 구리 수입품에 {2}% 관세를 매기기로 해 뉴욕 구리 가격과 재고가 크게 뛰었음": {
 "ja": "米国が{0}月{1}日から精製銅輸入品に{2}%関税を付けることにして、ニューヨークの銅価格と在庫が大きく飛び出した"
 },
@@ -29,7 +32,14 @@
 "유진 허재환(전략)은 시장이 {0}년 중반까지 최소 두 차례 {1}bp 인상을 가격에 반영 중이라고 전함": {
 "ja": "ユージンホ・ジェファン（戦略）は、市場が{0}年半ばまで少なくとも2回{1}bpの印象を価格に反映していると伝えた。"
 },
-"코스피 {0} (-{1}%) · 코스닥 {2} (+{3}%) · S{4} 기여 -{5}p ({6}%) · 상승/하락 {7}/{8} · 외국인 -{9}억 · 기관 -{10}억 · 속보 중국, AI 개발자들에게 '극심한 위험 통제' 촉구 · FT": {
-"ja": "コスピ {0} (-{1}%) · コスダック {2} (+{3}%) · S{4} 貢献 -{5}p ({6}%) · 上昇/下落 {7}/{8} · 外国人 - {9} 億 · 機関 - {10} 億 · 速報"
+"코스피 종가 {0} (-{1}%) · 관심 종목 NXT 거래대금 {2}조 · SOXL 애프터 마지막 체결 ${3} (-{4}% · {5}) · KORU 애프터 마지막 체결 ${6} ({7}% · {8}) · {9}시간 지수 참고 S&P{10} -{11}% · 나스닥{12} -{13}% · 속보 [신년사]'메이드 인 용인' 반도체 시대 개막…이상일 시장, 대도약 시동 · 전자신문": {
+"ar": "سعر إغلاق KOSPI {0} (-{1}%) · عناصر الفائدة مبلغ تداول NXT {2} تريليون · SOXL بعد آخر معاملة ${3} (-{4}% · {5}) · KORU بعد آخر معاملة ${6} ({7}% · {8}) · {9} ارجع إلى مؤشر الساعة S&P{10} -{11}% · ناسداك{12} -{13}% · الأخبار العاجلة [رأس السنة الجديدة] عنوان] بدأ عصر أشباه الموصلات \"صنع في يونجين\"... العمدة لي سانغ إيل يأخذ قفزة عملاقة إلى الأمام · الجريدة الإلكترونية",
+"de": "KOSPI-Schlusskurs {0} (-{1}%) · Interessante Elemente NXT-Handelsvolumen {2} Billionen · SOXL nach der letzten Transaktion ${3} (-{4}% · {5}) · KORU nach der letzten Transaktion ${6} ({7}% · {8}) · {9} Siehe Stundenindex S&P{10} -{11}% · Nasdaq{12} -{13}% · Aktuelle Nachrichten [Neujahrsansprache] Die Halbleiter-Ära „Made in Yongin“ beginnt … Bürgermeister Lee Sang-il macht einen großen Sprung nach vorne · Elektronische Zeitung",
+"en": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL after last transaction ${3} (-{4}% · {5}) · KORU after last transaction ${6} ({7}% · {8}) · {9} Refer to hourly index S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking news [New Year’s address] ‘Made in Yongin’ semiconductor era begins… Mayor Lee Sang-il takes a giant leap forward · Electronic Newspaper",
+"fr": "Cours de clôture du KOSPI {0} (-{1}%) · Objets d'intérêt Montant des échanges NXT {2} billions · SOXL après la dernière transaction {3} $ (-{4}% · {5}) · KORU après la dernière transaction ${6} ({7}% · {8}) · {9} Se référer à l'indice horaire S&P{10} -{11}% · Nasdaq{12} -{13}% · Dernières nouvelles [Adresse du Nouvel An] « Made in L’ère des semi-conducteurs Yongin commence… Le maire Lee Sang-il fait un pas de géant · Journal électronique",
+"id": "Harga penutupan KOSPI {0} (-{1}%) · Item menarik Jumlah perdagangan NXT {2} triliun · SOXL setelah transaksi terakhir ${3} (-{4}% · {5}) · KORU setelah transaksi terakhir ${6} ({7}% · {8}) · {9} Lihat indeks per jam S&P{10} -{11}% · Nasdaq{12} -{13}% · Berita terkini [Alamat Tahun Baru] Era semikonduktor ‘Made in Yongin’ dimulai… Walikota Lee Sang-il mengambil lompatan besar ke depan · Koran Elektronik",
+"vi": "Giá đóng cửa KOSPI {0} (-{1}%) · Mặt hàng quan tâm Số tiền giao dịch NXT {2} nghìn tỷ · SOXL sau giao dịch cuối cùng ${3} (-{4}% · {5}) · KORU sau giao dịch cuối cùng ${6} ({7}% · {8}) · {9} Tham khảo chỉ số hàng giờ S&P{10} -{11}% · Nasdaq{12} -{13}% · Tin nóng [Địa chỉ năm mới] 'Made in Kỷ nguyên bán dẫn của Yongin bắt đầu… Thị trưởng Lee Sang-il có một bước nhảy vọt · Báo điện tử",
+"zh-hans": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL after last transaction ${3} (-{4}% · {5}) · KORU after last transaction ${6} ({7}% · {8}) · {9} Refer to hourly index S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking news [New Year’s地址]“龙仁制造”半导体时代开始……李相一市长迈出了一大步·电子报",
+"zh-hant": "KOSPI closing price {0} (-{1}%) · Items of interest NXT trading amount {2} trillion · SOXL after last transaction ${3} (-{4}% · {5}) · KORU after last transaction ${6} ({7}% · {8}) · {9} Refer to hourly index S&P{10} -{11}% · Nasdaq{12} -{13}% · Breaking news [New Year’s地址]“龍仁製造”半導體時代開始……李相一市長邁出了一大步·電子報"
 }
 }
