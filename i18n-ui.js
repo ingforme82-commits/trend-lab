@@ -46606,6 +46606,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Thành phố Anseong, kế hoạch chi tiết 'Tổ hợp công nghiệp vật liệu và vật liệu bán dẫn' trở thành hiện thực… {0}Dự án gây quỹ hàng trăm triệu won",
 "id": "Berita Terkini Kota Anseong, cetak biru 'Kompleks Industri Bahan dan Bahan Semikonduktor' menjadi kenyataan… {0}Proyek penggalangan dana ratusan juta won",
 "ar": "الأخبار العاجلة مدينة أنسونغ، مخطط \"مجمع صناعة مواد وأشباه الموصلات\" أصبح حقيقة... {0}مشروع جمع التبرعات بمئات الملايين من الوون"
+},
+"속보 영국 외교부: 보안 상황으로 인해 이란 내 영국 직원들을 일시적으로 철수시킴": {
+"_mt": 1,
+"en": "Breaking News UK Foreign and Commonwealth Office: Temporary withdrawal of UK staff from Iran due to security situation",
+"ja": "速報英国外交部：セキュリティ状況のためにイランの英国の従業員を一時的に撤退する",
+"zh-hans": "突发新闻 英国外交和联邦事务部：因安全局势暂时从伊朗撤出英国工作人员",
+"zh-hant": "突發新聞 英國外交和聯邦事務部：因安全域性勢暫時從伊朗撤出英國工作人員",
+"fr": "Dernières nouvelles Ministère britannique des Affaires étrangères et du Commonwealth : Retrait temporaire du personnel britannique d’Iran en raison de la situation sécuritaire",
+"de": "Aktuelle Nachrichten Britisches Außen- und Commonwealth-Amt: Vorübergehender Abzug britischer Mitarbeiter aus Iran aufgrund der Sicherheitslage",
+"vi": "Tin nóng Văn phòng Đối ngoại và Liên bang Anh: Tạm thời rút nhân viên Anh khỏi Iran do tình hình an ninh",
+"id": "Berita Terkini Kantor Luar Negeri dan Persemakmuran Inggris: Penarikan sementara staf Inggris dari Iran karena situasi keamanan",
+"ar": "أخبار عاجلة وزارة الخارجية والكومنولث البريطانية: انسحاب مؤقت لموظفينا البريطانيين من إيران بسبب الوضع الأمني"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
