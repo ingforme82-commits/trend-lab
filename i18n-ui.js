@@ -45994,6 +45994,126 @@ window.TRL_UI = {
 "vi": "Tin nóng “Lãi suất cơ bản của Mỹ tăng hai lần trong năm nay…{0} Dự kiến là {1}% vào cuối quý”",
 "id": "Berita Terkini “Suku bunga dasar AS naik dua kali tahun ini…{0} Diperkirakan menjadi {1}% pada akhir kuartal”",
 "ar": "الأخبار العاجلة \"يرتفع سعر الفائدة الأساسي في الولايات المتحدة مرتين هذا العام...{0} من المتوقع أن يصل إلى {1}% بحلول نهاية الربع\""
+},
+"{0}/{1} 밤 비트코인이 {2}% 오르며 암호화폐 관련주도 함께 강세를 보였다고 전함": {
+"_mt": 1,
+"en": "{0}/{1} It is said that Bitcoin rose by {2}% at night, and cryptocurrency-related stocks also showed strength.",
+"ja": "{0}/{1} 夜ビットコインが{2}%上がり、暗号通貨関連株も一緒に強勢を見せたと伝えた",
+"zh-hans": "{0}/{1} 据称，比特币夜间上涨{2}%，加密货币相关股票也表现强劲。",
+"zh-hant": "{0}/{1} 據稱，比特幣夜間上漲{2}%，加密貨幣相關股票也表現強勁。",
+"fr": "{0}/{1} On dit que le Bitcoin a augmenté de {2}% la nuit et que les actions liées aux crypto-monnaies ont également montré de la force.",
+"de": "{0}/{1} Es wird gesagt, dass Bitcoin in der Nacht um {2} % gestiegen ist, und auch kryptowährungsbezogene Aktien zeigten Stärke.",
+"vi": "{0}/{1} Người ta nói rằng Bitcoin đã tăng {2}% vào ban đêm và các cổ phiếu liên quan đến tiền điện tử cũng cho thấy sức mạnh.",
+"id": "{0}/{1} Dikatakan bahwa Bitcoin naik {2}% pada malam hari, dan saham terkait cryptocurrency juga menunjukkan kekuatan.",
+"ar": "{0}/{1} يُقال أن عملة البيتكوين ارتفعت بنسبة {2}% أثناء الليل، كما أظهرت الأسهم المرتبطة بالعملات المشفرة قوة."
+},
+"{0}월 미국 주간 신규 실업수당 청구는 {1}만 {2}천 건으로 예상치({3}만 건)를 밑돌았음": {
+"_mt": 1,
+"en": "{0} The number of new weekly unemployment claims in the United States in March was {1} {2} thousand, which was below expectations ({3} thousand).",
+"ja": "{0}月米国週間の新規失業手当請求は{1}のみ{2}千件で予想値({3}万件)を下回った",
+"zh-hans": "{0} 美国3月份每周新增失业救济人数为{1}{2}千，低于预期（{3}千）。",
+"zh-hant": "{0} 美國3月份每週新增失業救濟人數為{1}{2}千，低於預期（{3}千）。",
+"fr": "{0} Le nombre de nouvelles inscriptions hebdomadaires au chômage aux États-Unis en mars était de {1} {2} mille, ce qui était inférieur aux attentes ({3} mille).",
+"de": "{0} Die Zahl der neuen wöchentlichen Arbeitslosenanträge in den Vereinigten Staaten belief sich im März auf {1} {2} Tausend und lag damit unter den Erwartungen ({3} Tausend).",
+"vi": "{0} Số lượng đơn xin trợ cấp thất nghiệp hàng tuần mới ở Hoa Kỳ trong tháng 3 là {1} {2} nghìn, thấp hơn mức mong đợi ({3} nghìn).",
+"id": "{0} Jumlah klaim pengangguran mingguan baru di Amerika Serikat pada bulan Maret adalah {1} {2} ribu, berada di bawah ekspektasi ({3} ribu).",
+"ar": "{0} بلغ عدد مطالبات البطالة الأسبوعية الجديدة في الولايات المتحدة في شهر مارس {1} {2} ألف، وهو أقل من التوقعات ({3} آلاف)."
+},
+"김치터미널은 S&P {0}이 {1}년 이후 처음 {2}개월 연속 하락을 앞두고 있다는 보도를 전함": {
+"_mt": 1,
+"en": "Kimchi Terminal reports that the S&P {0} is about to decline for {2} consecutive months for the first time since {1}.",
+"ja": "キムチターミナルは、S&P{0}が{1}年以降初めて{2}ヶ月連続下落を控えているという報道を伝えた。",
+"zh-hans": "泡菜码头报告称，标准普尔指数 {0} 即将连续 {2} 个月下跌，这是自 {1} 以来首次。",
+"zh-hant": "泡菜碼頭報告稱，標準普爾指數 {0} 即將連續 {2} 個月下跌，這是自 {1} 以來首次。",
+"fr": "Kimchi Terminal rapporte que le S&P {0} est sur le point de baisser pendant {2} mois consécutifs pour la première fois depuis {1}.",
+"de": "Kimchi Terminal berichtet, dass der S&P {0} zum ersten Mal seit {1} in {2} aufeinanderfolgenden Monaten sinken wird.",
+"vi": "Kimchi Terminal báo cáo rằng S&P {0} sắp giảm trong {2} tháng liên tiếp lần đầu tiên kể từ {1}.",
+"id": "Terminal Kimchi melaporkan bahwa S&P {0} akan turun selama {2} bulan berturut-turut untuk pertama kalinya sejak {1}.",
+"ar": "تشير تقارير Kimchi Terminal إلى أن مؤشر S&P {0} على وشك الانخفاض لمدة {2} أشهر متتالية للمرة الأولى منذ {1}."
+},
+"김치터미널은 인플레이션 정체로 연준이 {0}년 추가 인상 가능성을 내비쳤다는 보도를 전함": {
+"_mt": 1,
+"en": "Kimchi Terminal reports that the Federal Reserve has hinted at the possibility of an additional hike in {0} years due to stagnant inflation.",
+"ja": "キムチターミナルはインフレ正体で、ヨンジュンが{0}年に追加印象の可能性を示したという報道を伝えた。",
+"zh-hans": "Kimchi Terminal 报道称，由于通胀停滞，美联储暗示可能在{0}年内再次加息。",
+"zh-hant": "Kimchi Terminal 報道稱，由於通脹停滯，美聯儲暗示可能在{0}年內再次加息。",
+"fr": "Kimchi Terminal rapporte que la Réserve fédérale a fait allusion à la possibilité d'une hausse supplémentaire dans {0} ans en raison de la stagnation de l'inflation.",
+"de": "Kimchi Terminal berichtet, dass die Federal Reserve aufgrund der stagnierenden Inflation die Möglichkeit einer weiteren Zinserhöhung in {0} Jahren angedeutet hat.",
+"vi": "Kimchi Terminal báo cáo rằng Cục Dự trữ Liên bang đã gợi ý về khả năng tăng lãi suất bổ sung trong {0} năm do lạm phát trì trệ.",
+"id": "Terminal Kimchi melaporkan bahwa Federal Reserve telah mengisyaratkan kemungkinan kenaikan suku bunga tambahan dalam {0} tahun karena inflasi yang stagnan.",
+"ar": "تفيد تقارير Kimchi Terminal أن الاحتياطي الفيدرالي قد ألمح إلى إمكانية رفع أسعار الفائدة الإضافية خلال {0} سنوات بسبب ركود التضخم."
+},
+"미 국채 {0}주물 입찰 낙찰 금리 {1}%, 실효 연방기금금리 {2}%로 전날과 같았음": {
+"_mt": 1,
+"en": "U.S. Treasury {0} casting bid winning rate {1}%, effective federal funds rate {2}%, same as the previous day",
+"ja": "米国債{0}鋳物入札落札金利{1}%、実効連邦基金金利{2}%で前日と同じだった",
+"zh-hans": "美国财政部{0}投标中标率{1}%，有效联邦基金利率{2}%，与前一交易日持平",
+"zh-hant": "美國財政部{0}投標中標率{1}%，有效聯邦基金利率{2}%，與前一交易日持平",
+"fr": "Trésor américain {0} taux de réussite des enchères {1} %, taux effectif des fonds fédéraux {2} %, identique à la veille",
+"de": "US-Finanzministerium {0} Casting-Bid-Zuschlagsrate {1} %, effektiver Federal Funds Rate {2} %, wie am Vortag",
+"vi": "Kho bạc Hoa Kỳ {0} tỷ lệ trúng thầu {1}%, tỷ lệ quỹ liên bang hiệu quả {2}%, giống như ngày hôm trước",
+"id": "Departemen Keuangan AS {0} memberikan tingkat kemenangan tawaran {1}%, tingkat dana federal efektif {2}%, sama seperti hari sebelumnya",
+"ar": "وزارة الخزانة الأمريكية {0} معدل فوز العطاءات {1}%، معدل الأموال الفيدرالية الفعلي {2}%، نفس اليوم السابق"
+},
+"사우디 연합군은 후티 반군의 홍해 기뢰 설치와 리야드 겨냥 미사일·드론 요격을 발표했다고 김치터미널이 전함": {
+"_mt": 1,
+"en": "Kimchi Terminal reported that the Saudi coalition announced the installation of mines in the Red Sea by Houthi rebels and the interception of missiles and drones targeting Riyadh.",
+"ja": "サウジ連合軍はフーティ反軍の紅海機雷設置とリヤドを狙うミサイル・ドローン迎撃を発表したとキムチターミナルが伝えた",
+"zh-hans": "Kimchi Terminal报道称，沙特联军宣布胡塞武装在红海布设水雷，并拦截针对利雅得的导弹和无人机。",
+"zh-hant": "Kimchi Terminal報道稱，沙特聯軍宣佈胡塞武裝在紅海佈設水雷，並攔截針對利雅得的導彈和無人機。",
+"fr": "Kimchi Terminal a rapporté que la coalition saoudienne a annoncé l'installation de mines dans la mer Rouge par les rebelles Houthis et l'interception de missiles et de drones visant Riyad.",
+"de": "Kimchi Terminal berichtete, dass die saudische Koalition die Installation von Minen im Roten Meer durch Huthi-Rebellen und das Abfangen von Raketen und Drohnen auf Riad angekündigt habe.",
+"vi": "Nhà ga Kimchi đưa tin, liên minh Saudi đã thông báo về việc phiến quân Houthi cài mìn ở Biển Đỏ và đánh chặn tên lửa và máy bay không người lái nhắm vào Riyadh.",
+"id": "Terminal Kimchi melaporkan bahwa koalisi Saudi mengumumkan pemasangan ranjau di Laut Merah oleh pemberontak Houthi dan intersepsi rudal dan drone yang menargetkan Riyadh.",
+"ar": "وذكرت محطة كيمتشي أن التحالف السعودي أعلن عن زرع ألغام في البحر الأحمر من قبل المتمردين الحوثيين واعتراض صواريخ وطائرات مسيرة تستهدف الرياض."
+},
+"암호화폐 공포·탐욕 지수는 {0}로 '극도의 공포' 구간이며, 미국은 이란 연관 암호화폐 {1}억 {2}만 달러를 압수함": {
+"_mt": 1,
+"en": "The cryptocurrency fear and greed index is {0}, which is in the 'extreme fear' range, and the United States has confiscated {1} billion {2} million dollars in cryptocurrency linked to Iran.",
+"ja": "暗号通貨恐怖・貪欲指数は{0}で「極度の恐怖」区間であり、米国はイラン関連暗号通貨{1}億{2}万ドルを押収する",
+"zh-hans": "加密货币恐惧和贪婪指数为{0}，处于“极度恐惧”范围，美国已没收了{1}十亿{2}百万美元与伊朗相关的加密货币。",
+"zh-hant": "加密貨幣恐懼和貪婪指數為{0}，處於“極度恐懼”範圍，美國已沒收了{1}十億{2}百萬美元與伊朗相關的加密貨幣。",
+"fr": "L'indice de peur et de cupidité des cryptomonnaies est de {0}, ce qui se situe dans la fourchette de « peur extrême », et les États-Unis ont confisqué {1} milliard {2} millions de dollars en cryptomonnaies liées à l'Iran.",
+"de": "Der Kryptowährungs-Angst- und Gier-Index liegt bei {0}, was im Bereich „extreme Angst“ liegt, und die Vereinigten Staaten haben {1} Milliarde {2} Millionen Dollar an Kryptowährungen im Zusammenhang mit dem Iran beschlagnahmt.",
+"vi": "Chỉ số sợ hãi và tham lam tiền điện tử là {0}, nằm trong phạm vi 'cực kỳ sợ hãi' và Hoa Kỳ đã tịch thu {1} tỷ {2} triệu đô la tiền điện tử có liên quan đến Iran.",
+"id": "Indeks ketakutan dan keserakahan terhadap mata uang kripto adalah {0}, yang berada dalam kisaran 'ketakutan ekstrem', dan Amerika Serikat telah menyita mata uang kripto senilai {1} miliar {2} juta dolar yang terkait dengan Iran.",
+"ar": "مؤشر الخوف والجشع للعملات المشفرة هو {0}، وهو يقع في نطاق \"الخوف الشديد\"، وقد صادرت الولايات المتحدة {1} مليار {2} مليون دولار من العملات المشفرة المرتبطة بإيران."
+},
+"요약하는 고잉은 {0}/{1} 미국장 약세 이유로 이란 공격 재개 검토 소식에 유가가 {2}% 급등한 점을 꼽음": {
+"_mt": 1,
+"en": "Going to summarize {0}/{1} cited the surge in oil prices by {2}% due to news of a review of resumption of attacks on Iran as the reason for the weakness in the US market.",
+"ja": "要約するゴイングは{0}/{1}米国長の弱い理由でイラン攻撃再開検討のニュースに油価が{2}%急騰した点を挙げた",
+"zh-hans": "总结{0}/{1}指出，由于审查恢复对伊朗的袭击的消息，油价飙升{2}%，这是美国市场疲软的原因。",
+"zh-hant": "總結{0}/{1}指出，由於審查恢復對伊朗的襲擊的訊息，油價飆升{2}%，這是美國市場疲軟的原因。",
+"fr": "Pour résumer, {0}/{1} ont cité la hausse des prix du pétrole de {2}% due à l'annonce d'un examen de la reprise des attaques contre l'Iran comme raison de la faiblesse du marché américain.",
+"de": "Zusammenfassend nannte {0}/{1} den Anstieg der Ölpreise um {2} % aufgrund der Nachricht über die Wiederaufnahme der Angriffe auf den Iran als Grund für die Schwäche auf dem US-Markt.",
+"vi": "Tóm tắt {0}/{1} trích dẫn giá dầu tăng {2}% do tin tức về việc xem xét nối lại các cuộc tấn công vào Iran là nguyên nhân dẫn đến sự yếu kém của thị trường Mỹ.",
+"id": "Ringkasnya {0}/{1} mengutip lonjakan harga minyak sebesar {2}% karena berita peninjauan kembali serangan terhadap Iran sebagai alasan melemahnya pasar AS.",
+"ar": "وخلاصة القول {0}/{1} أشار إلى ارتفاع أسعار النفط بنسبة {2}% بسبب أنباء مراجعة استئناف الهجمات على إيران كسبب لضعف السوق الأمريكية."
+},
+"트럼프가 캐나다산 자동차·부품 관세를 {0}%로 올렸다는 소식이 {1}/{2} 아침 나옴": {
+"_mt": 1,
+"en": "News that Trump raised tariffs on Canadian automobiles and parts to {0}% came out this morning {1}/{2}.",
+"ja": "トランプがカナダ産自動車・部品関税を{0}%に上げたというニュースが{1}/{2}朝出る",
+"zh-hans": "今天早上传出特朗普将加拿大汽车和零部件关税提高至 {0}% 的消息 {1}/{2}。",
+"zh-hant": "今天早上傳出特朗普將加拿大汽車和零部件關稅提高至 {0}% 的訊息 {1}/{2}。",
+"fr": "La nouvelle selon laquelle Trump a augmenté les tarifs sur les automobiles et pièces détachées canadiennes à {0}% est sortie ce matin {1}/{2}.",
+"de": "Heute Morgen wurde bekannt, dass Trump die Zölle auf kanadische Autos und Teile auf {0} % erhöht hat {1}/{2}.",
+"vi": "Tin tức về việc Trump tăng thuế đối với ô tô và phụ tùng của Canada lên {0}% đã xuất hiện vào sáng nay {1}/{2}.",
+"id": "Berita bahwa Trump menaikkan tarif mobil dan suku cadang Kanada menjadi {0}% muncul pagi ini {1}/{2}.",
+"ar": "صدرت هذا الصباح أخبار مفادها أن ترامب رفع التعريفات الجمركية على السيارات وقطع الغيار الكندية إلى {0}% {1}/{2}."
+},
+"트럼프는 이란 추가 공습에 대해 아직 결정하지 않았다고 밝혔고, 이란은 며칠 안에 주변국 회의를 열 계획이라고 전함": {
+"_mt": 1,
+"en": "Trump said he had not yet decided on additional airstrikes against Iran, and Iran said it planned to hold a meeting with its neighbors in the coming days.",
+"ja": "トランプ氏は、イランの追加空襲についてはまだ決定していないと述べ、イランは数日以内に周辺国会議を開く計画だと伝えた。",
+"zh-hans": "特朗普表示，他尚未决定对伊朗进行更多空袭，伊朗表示计划在未来几天内与邻国举行会议。",
+"zh-hant": "特朗普表示，他尚未決定對伊朗進行更多空襲，伊朗表示計劃在未來幾天內與鄰國舉行會議。",
+"fr": "Trump a déclaré qu'il n'avait pas encore décidé de nouvelles frappes aériennes contre l'Iran, et l'Iran a déclaré qu'il prévoyait de tenir une réunion avec ses voisins dans les prochains jours.",
+"de": "Trump sagte, er habe sich noch nicht über weitere Luftangriffe gegen den Iran entschieden, und Iran sagte, es plane, in den kommenden Tagen ein Treffen mit seinen Nachbarn abzuhalten.",
+"vi": "Trump cho biết ông vẫn chưa quyết định về các cuộc không kích bổ sung nhằm vào Iran và Iran cho biết họ có kế hoạch tổ chức một cuộc họp với các nước láng giềng trong những ngày tới.",
+"id": "Trump mengatakan dia belum memutuskan untuk melakukan serangan udara tambahan terhadap Iran, dan Iran mengatakan pihaknya berencana mengadakan pertemuan dengan negara tetangganya dalam beberapa hari mendatang.",
+"ar": "وقال ترامب إنه لم يقرر بعد شن ضربات جوية إضافية ضد إيران، وقالت إيران إنها تخطط لعقد اجتماع مع جيرانها في الأيام المقبلة."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
