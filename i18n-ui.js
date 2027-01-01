@@ -46390,6 +46390,18 @@ window.TRL_UI = {
 "vi": "Tin nóng [Bài phát biểu năm mới] Kỷ nguyên bán dẫn 'Made in Yongin' bắt đầu... Thị trưởng Lee Sang-il có một bước tiến vượt bậc",
 "id": "Berita Terkini [Pidato Tahun Baru] Era semikonduktor ‘Made in Yongin’ dimulai… Walikota Lee Sang-il mengambil lompatan besar ke depan",
 "ar": "الأخبار العاجلة [خطاب العام الجديد] بدأ عصر أشباه الموصلات \"صنع في يونجين\"... العمدة لي سانغ إيل يخطو قفزة عملاقة إلى الأمام"
+},
+"속보 SPYM: {0}월 S&P {1} 월간 대시보드": {
+"_mt": 1,
+"en": "Breaking News SPYM: {0}Month S&P {1} Monthly Dashboard",
+"ja": "速報SPYM：{0}月S&P {1}月間ダッシュボード",
+"zh-hans": "突发新闻 SPYM：{0}月度标准普尔 {1} 月度仪表板",
+"zh-hant": "突發新聞 SPYM：{0}月度標準普爾 {1} 月度儀表板",
+"fr": "Dernières nouvelles SPYM : {0}Month S&P {1} Tableau de bord mensuel",
+"de": "Aktuelle Nachrichten SPYM: {0}Monats-S&P {1} Monatliches Dashboard",
+"vi": "Tin nóng SPYM: {0}S&P tháng {1} Bảng điều khiển hàng tháng",
+"id": "Breaking News SPYM: {0}S&P Bulan {1} Dasbor Bulanan",
+"ar": "الأخبار العاجلة SPYM: {0}S&P للشهر {1} لوحة التحكم الشهرية"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
