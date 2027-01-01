@@ -46162,6 +46162,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Sự hy sinh tăng trưởng do tăng lãi suất là thấp, Thống đốc Ngân hàng Dự trữ nói với Times of India",
 "id": "Berita Terkini Pengorbanan pertumbuhan akibat kenaikan suku bunga rendah, kata Gubernur Reserve Bank kepada Times of India",
 "ar": "الأخبار العاجلة: تضحيات النمو الناجمة عن رفع أسعار الفائدة منخفضة، حسبما صرح محافظ البنك الاحتياطي لصحيفة تايمز أوف إنديا"
+},
+"속보 엔비디아, {0}년 이후 최악의 연간 실적 기록; 월가는 {1}년 강력한 반등을 기대하며 낙관적 전망.": {
+"_mt": 1,
+"en": "BREAKING NEWS Nvidia records worst annual performance since {0}; Wall Street is optimistic, expecting a strong rebound in {1}.",
+"ja": "速報NVIDIA、{0}年以降の最悪の年間パフォーマンス記録。ウォール街は{1}年強力な反騰を期待して楽観的展望。",
+"zh-hans": "突发新闻 Nvidia 创下自 {0} 以来最差的年度业绩；华尔街持乐观态度，预计{1}将出现强劲反弹。",
+"zh-hant": "突發新聞 Nvidia 創下自 {0} 以來最差的年度業績；華爾街持樂觀態度，預計{1}將出現強勁反彈。",
+"fr": "BREAKING NEWS Nvidia enregistre sa pire performance annuelle depuis {0} ; Wall Street est optimiste et s'attend à un fort rebond en {1}.",
+"de": "AKTUELLE NACHRICHTEN Nvidia verzeichnet die schlechteste Jahresleistung seit {0}; Die Wall Street ist optimistisch und erwartet eine starke Erholung im Jahr {1}.",
+"vi": "TIN MỚI NHẤT Nvidia ghi nhận hiệu quả hoạt động hàng năm tệ nhất kể từ {0}; Phố Wall lạc quan, kỳ vọng vào sự phục hồi mạnh mẽ trong {1}",
+"id": "BREAKING NEWS Nvidia mencatat kinerja tahunan terburuk sejak {0}; Wall Street optimis, memperkirakan rebound yang kuat di {1}.",
+"ar": "خبر عاجل نفيديا تسجل أسوأ أداء سنوي منذ {0}؛ وول ستريت متفائلة، وتتوقع انتعاشًا قويًا في {1}."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
