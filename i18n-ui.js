@@ -46114,6 +46114,42 @@ window.TRL_UI = {
 "vi": "Trump cho biết ông vẫn chưa quyết định về các cuộc không kích bổ sung nhằm vào Iran và Iran cho biết họ có kế hoạch tổ chức một cuộc họp với các nước láng giềng trong những ngày tới.",
 "id": "Trump mengatakan dia belum memutuskan untuk melakukan serangan udara tambahan terhadap Iran, dan Iran mengatakan pihaknya berencana mengadakan pertemuan dengan negara tetangganya dalam beberapa hari mendatang.",
 "ar": "وقال ترامب إنه لم يقرر بعد شن ضربات جوية إضافية ضد إيران، وقالت إيران إنها تخطط لعقد اجتماع مع جيرانها في الأيام المقبلة."
+},
+"를 Value (USD {0}m, L) =e= YoY %(R) - 를 Weight (t, L) =*= Unit price ($/kg, R)": {
+"_mt": 1,
+"en": "Value (USD {0}m, L) =e= YoY %(R) - Weight (t, L) =*= Unit price ($/kg, R)",
+"ja": "を Value (USD {0}m, L) =e= YoY %(R) - を Weight (t, L) =*= Unit price ($/kg, R)",
+"zh-hans": "价值 (USD {0}m, L) =e= 同比 %(R) - 重量 (t, L) =*= 单价 ($/kg, R)",
+"zh-hant": "價值 (USD {0}m, L) =e= 同比 %(R) - 重量 (t, L) =*= 單價 ($/kg, R)",
+"fr": "Valeur (USD {0}m, L) =e= YoY %(R) - Poids (t, L) =*= Prix unitaire ($/kg, R)",
+"de": "Wert (USD {0}m, L) =e= YoY %(R) - Gewicht (t, L) =*= Stückpreis ($/kg, R)",
+"vi": "Giá trị (USD {0}m, L) =e= YoY %(R) - Trọng lượng (t, L) =*= Đơn giá ($/kg, R)",
+"id": "Nilai (USD {0}m, L) =e= YoY %(R) - Berat (t, L) =*= Harga satuan ($/kg, R)",
+"ar": "القيمة (دولار أمريكي {0} م، لتر) = ه = سنوي % (ر) - الوزن (طن، لتر) =*= سعر الوحدة (دولار/ كجم، ر)"
+},
+"KORU 애프터 마지막 체결 ${0} ({1}% · {2})": {
+"_mt": 1,
+"en": "KORU After Last Contract ${0} ({1}% · {2})",
+"ja": "KORUアフター最終締結 ${0} ({1}% · {2})",
+"zh-hans": "上一份合同后的 KORU ${0} ({1}% · {2})",
+"zh-hant": "上一份合同後的 KORU ${0} ({1}% · {2})",
+"fr": "KORU Après le dernier contrat ${0} ({1}% · {2})",
+"de": "KORU nach dem letzten Vertrag ${0} ({1}% · {2})",
+"vi": "KORU Sau Hợp đồng Cuối cùng ${0} ({1}% · {2})",
+"id": "KORU Setelah Kontrak Terakhir ${0} ({1}% · {2})",
+"ar": "KORU بعد العقد الأخير ${0} ({1}% · {2})"
+},
+"속보 남한강 물, 원삼 팹으로 흐른다… 용인반도체클러스터 ‘첫 물길’ 열려": {
+"_mt": 1,
+"en": "Breaking News Namhan River water flows to Wonsam fab… Yongin Semiconductor Cluster ‘First Waterway’ Open",
+"ja": "速報南漢江の水、ウォンサムファブに流れる…龍仁半導体クラスター「初水道」開かれて",
+"zh-hans": "突发新闻 南汉江水流入元三工厂……龙仁半导体集群“第一条水道”开通",
+"zh-hant": "突發新聞 南漢江水流入元三工廠……龍仁半導體叢集“第一條水道”開通",
+"fr": "Dernières nouvelles L’eau de la rivière Namhan s’écoule vers l’usine de Wonsam… Ouverture de la « première voie navigable » du cluster de semi-conducteurs de Yongin",
+"de": "Aktuelle Nachrichten Wasser des Namhan-Flusses fließt zur Wonsam-Fabrik … Yongin-Halbleitercluster „First Waterway“ eröffnet",
+"vi": "Tin nóng Nước sông Namhan chảy đến nhà máy Wonsam… Cụm bán dẫn Yongin ‘Đường thủy đầu tiên’ mở cửa",
+"id": "Berita Terkini Air Sungai Namhan mengalir ke Wonsam fab… Cluster Semikonduktor Yongin 'Jalur Air Pertama' Dibuka",
+"ar": "أخبار عاجلة تتدفق مياه نهر نامهان إلى مصنع وونسام... افتتاح \"الممر المائي الأول\" لمجموعة يونجين لأشباه الموصلات"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
