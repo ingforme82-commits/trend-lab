@@ -46594,6 +46594,18 @@ window.TRL_UI = {
 "vi": "Tin tức nóng hổi Vật liệu: Giá của sự tăng trưởng chất bán dẫn",
 "id": "Materi Breaking News: Harga Pertumbuhan Semikonduktor",
 "ar": "الأخبار العاجلة: ثمن نمو أشباه الموصلات"
+},
+"속보 안성시, '반도체 소부장 산단' 청사진서 현실로…{0}억원 조성 사업": {
+"_mt": 1,
+"en": "Breaking News Anseong City, ‘Semiconductor Materials and Materials Industry Complex’ blueprint becomes reality… {0}Hundreds of millions of won fundraising project",
+"ja": "速報安城市、「半導体所長サンダン」青写真現実に… {0}億ウォン助成事業",
+"zh-hans": "突发新闻 安城市“半导体材料及材料产业园区”蓝图成为现实… {0}数亿韩元筹款项目",
+"zh-hant": "突發新聞 安城市“半導體材料及材料產業園區”藍圖成為現實… {0}數億韓元籌款專案",
+"fr": "Dernières nouvelles Anseong City, le projet du « Complexe industriel des matériaux semi-conducteurs et des matériaux » devient réalité… {0} Projet de collecte de fonds de centaines de millions de wons",
+"de": "Aktuelle Nachrichten Anseong City, der Entwurf für den „Semiconductor Materials and Materials Industry Complex“ wird Wirklichkeit … {0}Hunderte Millionen gewonnenes Fundraising-Projekt",
+"vi": "Tin nóng Thành phố Anseong, kế hoạch chi tiết 'Tổ hợp công nghiệp vật liệu và vật liệu bán dẫn' trở thành hiện thực… {0}Dự án gây quỹ hàng trăm triệu won",
+"id": "Berita Terkini Kota Anseong, cetak biru 'Kompleks Industri Bahan dan Bahan Semikonduktor' menjadi kenyataan… {0}Proyek penggalangan dana ratusan juta won",
+"ar": "الأخبار العاجلة مدينة أنسونغ، مخطط \"مجمع صناعة مواد وأشباه الموصلات\" أصبح حقيقة... {0}مشروع جمع التبرعات بمئات الملايين من الوون"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
