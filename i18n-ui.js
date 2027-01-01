@@ -46618,6 +46618,18 @@ window.TRL_UI = {
 "vi": "Tin nóng Văn phòng Đối ngoại và Liên bang Anh: Tạm thời rút nhân viên Anh khỏi Iran do tình hình an ninh",
 "id": "Berita Terkini Kantor Luar Negeri dan Persemakmuran Inggris: Penarikan sementara staf Inggris dari Iran karena situasi keamanan",
 "ar": "أخبار عاجلة وزارة الخارجية والكومنولث البريطانية: انسحاب مؤقت لموظفينا البريطانيين من إيران بسبب الوضع الأمني"
+},
+"속보 [이번주 증시는?]산타랠리 대신 수급 공방…반도체 흔들리자 바이오·{0}차전지 부상": {
+"_mt": 1,
+"en": "Breaking News [Stock market this week?] Supply and demand battle instead of Santa rally... As semiconductors falter, bio and {0} rechargeable batteries rise.",
+"ja": "速報 [今週の証券は？]サンタラリーの代わりに需給工房…半導体揺れよう バイオ・{0}車電池負傷",
+"zh-hans": "突发新闻 [本周股市？] 供需大战取代了圣诞老人集会......随着半导体的衰退，生物和{0}充电电池的崛起。",
+"zh-hant": "突發新聞 [本週股市？] 供需大戰取代了聖誕老人集會......隨著半導體的衰退，生物和{0}充電電池的崛起。",
+"fr": "Dernières nouvelles [Bourse cette semaine ?] Bataille de l'offre et de la demande au lieu du rallye du Père Noël... À mesure que les semi-conducteurs faiblissent, les piles bio et {0} rechargeables augmentent.",
+"de": "Aktuelle Nachrichten [Börse diese Woche?] Kampf zwischen Angebot und Nachfrage statt Weihnachtsrallye ... Während Halbleiter ins Wanken geraten, steigen Bio- und {0} wiederaufladbare Batterien.",
+"vi": "Tin nóng [Thị trường chứng khoán tuần này?] Cuộc chiến cung cầu thay vì ông già Noel trỗi dậy... Khi chất bán dẫn chững lại, pin sinh học và {0} pin sạc tăng lên.",
+"id": "Berita Terkini [Pasar saham minggu ini?] Pertarungan penawaran dan permintaan alih-alih reli Santa... Ketika semikonduktor melemah, bio dan baterai isi ulang {0} meningkat.",
+"ar": "الأخبار العاجلة [سوق الأسهم هذا الأسبوع؟] معركة العرض والطلب بدلاً من ارتفاع سانتا... مع تعثر أشباه الموصلات، ترتفع البطاريات الحيوية و{0} القابلة لإعادة الشحن."
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
