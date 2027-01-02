@@ -47158,6 +47158,30 @@ window.TRL_UI = {
 "vi": "Yonhap Infomax · ✔ Nhiều nguồn",
 "id": "Yonhap Infomax · ✔ Berbagai sumber",
 "ar": "يونهاب إنفوماكس · ✔ مصادر متعددة"
+},
+"매일경제 · ✔ 복수 출처": {
+"_mt": 1,
+"en": "Maeil Business Newspaper · ✔ Multiple sources",
+"ja": "毎日の経済 · ✔複数のソース",
+"zh-hans": "每日经济新闻 · ✔ 多种来源",
+"zh-hant": "每日經濟新聞 · ✔ 多種來源",
+"fr": "Journal économique Maeil · ✔ Sources multiples",
+"de": "Maeil Wirtschaftszeitung · ✔ Mehrere Quellen",
+"vi": "Báo kinh doanh Maeil · ✔ Nhiều nguồn",
+"id": "Koran Bisnis Maeil · ✔ Berbagai sumber",
+"ar": "جريدة مايل للأعمال · ✔ مصادر متعددة"
+},
+"속보 🔴 이란군, 역내 미군 기지를 대상으로 드론 공격 개시 - 이란 국영 TV": {
+"_mt": 1,
+"en": "Breaking News 🔴 Iranian military launches drone attacks targeting US military bases in the region - Iranian state TV",
+"ja": "速報 🔴 イラン軍、域内米軍基地を対象にドローン攻撃開始 - イラン国営テレビ",
+"zh-hans": "突发新闻 🔴 伊朗军方针对该地区的美国军事基地发动无人机袭击 - 伊朗国家电视台",
+"zh-hant": "突發新聞 🔴 伊朗軍方針對該地區的美國軍事基地發動無人機襲擊 - 伊朗國家電視臺",
+"fr": "Dernières nouvelles 🔴 L'armée iranienne lance des attaques de drones ciblant des bases militaires américaines dans la région - Télévision d'État iranienne",
+"de": "Aktuelle Nachrichten 🔴 Das iranische Militär startet Drohnenangriffe auf US-Militärstützpunkte in der Region – iranisches Staatsfernsehen",
+"vi": "Tin nóng 🔴 Quân đội Iran tiến hành các cuộc tấn công bằng máy bay không người lái nhắm vào các căn cứ quân sự của Mỹ trong khu vực - Truyền hình nhà nước Iran",
+"id": "Breaking News 🔴 Militer Iran melancarkan serangan drone yang menargetkan pangkalan militer AS di wilayah tersebut - TV pemerintah Iran",
+"ar": "خبر عاجل 🔴 الجيش الإيراني يشن هجمات بطائرات مسيرة تستهدف القواعد العسكرية الأمريكية في المنطقة – التلفزيون الرسمي الإيراني"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
