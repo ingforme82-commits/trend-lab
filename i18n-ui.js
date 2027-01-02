@@ -47398,6 +47398,126 @@ window.TRL_UI = {
 "vi": "Tin nóng Iran đe dọa tấn công các nhà máy lọc dầu và cơ sở hóa dầu trong khu vực",
 "id": "Breaking News Iran mengancam akan menyerang kilang dan fasilitas petrokimia di wilayah tersebut",
 "ar": "عاجل إيران تهدد بمهاجمة المصافي والمنشآت البتروكيماوية في المنطقة"
+},
+"{0}/{1} 미국·이스라엘의 이란 공습 재개, 나탄즈·이스파한·포르도 핵시설과 아바단 정유소 피격 보도": {
+"_mt": 1,
+"en": "{0}/{1} The United States and Israel resume airstrikes on Iran, reports of the Natanz, Isfahan, and Fordo nuclear facilities and the Abadan oil refinery being hit.",
+"ja": "{0}/{1} アメリカ・イスラエルのイラン空襲再開、ナタンズ・イスファハン・ポルド核施設とアバダン精油所被撃報道",
+"zh-hans": "{0}/{1} 美国和以色列恢复对伊朗的空袭，有报道称纳坦兹、伊斯法罕和福尔多核设施以及阿巴丹炼油厂遭到袭击。",
+"zh-hant": "{0}/{1} 美國和以色列恢復對伊朗的空襲，有報道稱納坦茲、伊斯法罕和福爾多核設施以及阿巴丹煉油廠遭到襲擊。",
+"fr": "{0}/{1} Les États-Unis et Israël reprennent leurs frappes aériennes sur l'Iran, les informations faisant état des installations nucléaires de Natanz, Ispahan et Fordo et de la raffinerie de pétrole d'Abadan étant touchées.",
+"de": "{0}/{1} Die Vereinigten Staaten und Israel nehmen ihre Luftangriffe auf den Iran wieder auf, es wird berichtet, dass die Atomanlagen Natanz, Isfahan und Fordo sowie die Ölraffinerie Abadan getroffen wurden.",
+"vi": "{0}/{1} Hoa Kỳ và Israel tiếp tục các cuộc không kích vào Iran, có báo cáo về các cơ sở hạt nhân Natanz, Isfahan, Fordo và nhà máy lọc dầu Abadan bị tấn công.",
+"id": "{0}/{1} Amerika Serikat dan Israel melanjutkan serangan udara terhadap Iran, laporan mengenai fasilitas nuklir Natanz, Isfahan, dan Fordo serta kilang minyak Abadan terkena serangan.",
+"ar": "{0}/{1} استأنفت الولايات المتحدة وإسرائيل الغارات الجوية على إيران، ووردت أنباء عن تعرض المنشآت النووية في نطنز وأصفهان وفوردو ومصفاة نفط عبادان للقصف."
+},
+"김치터미널 전언: 주말 WTI 무기한 선물 {0}% 넘게 급등, 블룸버그 이코노믹스는 분쟁 장기화 경고": {
+"_mt": 1,
+"en": "Kimchi Terminal message: WTI perpetual futures surge over {0}% over the weekend, Bloomberg Economics warns of prolonged conflict",
+"ja": "キムチターミナルの伝言：週末のWTI無期限の贈り物{0}％以上の急上昇、ブルームバーグエコノミックスは紛争の長期化警告",
+"zh-hans": "泡菜码头消息：WTI 永续期货周末飙升逾 {0}%，彭博经济研究警告长期冲突",
+"zh-hant": "泡菜碼頭訊息：WTI 永續期貨週末飆升逾 {0}%，彭博經濟研究警告長期衝突",
+"fr": "Message du Kimchi Terminal : les contrats à terme perpétuels WTI ont bondi de plus de {0} % au cours du week-end, Bloomberg Economics met en garde contre un conflit prolongé",
+"de": "Kimchi-Terminal-Meldung: WTI-Perpetual-Futures steigen am Wochenende um über {0} %, Bloomberg Economics warnt vor anhaltendem Konflikt",
+"vi": "Thông báo của Kimchi Terminal: Hợp đồng tương lai vĩnh viễn WTI tăng hơn {0}% vào cuối tuần, Bloomberg Economics cảnh báo về xung đột kéo dài",
+"id": "Pesan Terminal Kimchi: Kontrak berjangka abadi WTI melonjak lebih dari {0}% selama akhir pekan, Bloomberg Economics memperingatkan konflik yang berkepanjangan",
+"ar": "رسالة محطة كيمتشي: العقود الآجلة الدائمة لخام غرب تكساس الوسيط ترتفع بأكثر من {0}% خلال عطلة نهاية الأسبوع، وبلومبرج إيكونوميكس تحذر من صراع طويل الأمد"
+},
+"산업통상자원부, 에너지·원료 공급의 즉각적 영향은 제한적이나 사태 장기화에 대비 중이라고 밝힘": {
+"_mt": 1,
+"en": "The Ministry of Trade, Industry and Energy announced that the immediate impact on energy and raw material supply is limited, but that it is preparing for a prolonged situation.",
+"ja": "産業通商資源部、エネルギー・原料供給の即時の影響は制限的や事態長期化に備えていると明らかにする",
+"zh-hans": "产业通商资源部宣布，对能源和原材料供应的直接影响有限，但正在为长期情况做好准备。",
+"zh-hant": "產業通商資源部宣佈，對能源和原材料供應的直接影響有限，但正在為長期情況做好準備。",
+"fr": "Le ministère du Commerce, de l'Industrie et de l'Énergie a annoncé que l'impact immédiat sur l'approvisionnement en énergie et en matières premières est limité, mais qu'il se prépare à une situation prolongée.",
+"de": "Das Ministerium für Handel, Industrie und Energie gab bekannt, dass die unmittelbaren Auswirkungen auf die Energie- und Rohstoffversorgung begrenzt seien, man sich jedoch auf eine länger anhaltende Situation vorbereite.",
+"vi": "Bộ Thương mại, Công nghiệp và Năng lượng thông báo rằng tác động tức thời đối với nguồn cung năng lượng và nguyên liệu thô là hạn chế nhưng đang chuẩn bị cho tình trạng kéo dài.",
+"id": "Kementerian Perdagangan, Perindustrian dan Energi mengumumkan bahwa dampak langsung terhadap pasokan energi dan bahan baku terbatas, namun pihaknya bersiap menghadapi situasi yang berkepanjangan.",
+"ar": "وأعلنت وزارة التجارة والصناعة والطاقة أن التأثير الفوري على إمدادات الطاقة والمواد الخام محدود، لكنها تستعد لوضع طويل الأمد."
+},
+"이란 혁명수비대, 한국시간 {0}일 {1}부터 페르시아만·오만만 석유 터미널 유조선 접안 금지": {
+"_mt": 1,
+"en": "Iran's Revolutionary Guard bans tankers from docking at oil terminals in the Persian Gulf and Gulf of Oman from {0} {1} Korean time.",
+"ja": "イラン革命守備隊、韓国時間{0}日{1}からペルシャ湾・オマンマン石油ターミナルタンカー接岸禁止",
+"zh-hans": "伊朗革命卫队从韩国时间 {0} {1} 起禁止油轮停靠在波斯湾和阿曼湾的石油码头。",
+"zh-hant": "伊朗革命衛隊從韓國時間 {0} {1} 起禁止油輪停靠在波斯灣和阿曼灣的石油碼頭。",
+"fr": "Les Gardiens de la révolution iraniens interdisent aux pétroliers d'accoster dans les terminaux pétroliers du golfe Persique et du golfe d'Oman à partir de {0} {1} heure coréenne.",
+"de": "Die iranischen Revolutionsgarden verbieten ab {0} {1} koreanischer Zeit das Anlegen von Tankern an Ölterminals im Persischen Golf und im Golf von Oman.",
+"vi": "Lực lượng Vệ binh Cách mạng Iran cấm tàu ​​chở dầu cập cảng dầu ở Vịnh Ba Tư và Vịnh Ô-man từ {0} {1} giờ Hàn Quốc.",
+"id": "Garda Revolusi Iran melarang kapal tanker berlabuh di terminal minyak di Teluk Persia dan Teluk Oman mulai {0} {1} waktu Korea.",
+"ar": "يحظر الحرس الثوري الإيراني ناقلات النفط من الرسو في محطات النفط في الخليج العربي وخليج عمان اعتبارًا من {0} {1} بالتوقيت الكوري."
+},
+"이스라엘의 이집트행 가스 수출 중단, UAE 다나 가스 생산 중단 등 역내 가스 공급 차질 보도": {
+"_mt": 1,
+"en": "Reports on gas supply disruptions in the region, including Israel's suspension of gas exports to Egypt and the UAE's Dana gas production suspension",
+"ja": "イスラエルのエジプト行きガス輸出中断、UAE ダナガス生産中断など、域内ガス供給遮断報道",
+"zh-hans": "有关该地区天然气供应中断的报道，包括以色列暂停向埃及出口天然气以及阿联酋达纳天然气生产暂停。",
+"zh-hant": "有關該地區天然氣供應中斷的報道，包括以色列暫停向埃及出口天然氣以及阿聯酋達納天然氣生產暫停。",
+"fr": "Rapports sur des perturbations de l'approvisionnement en gaz dans la région, notamment la suspension par Israël des exportations de gaz vers l'Égypte et la suspension de la production de gaz de Dana par les Émirats arabes unis.",
+"de": "Berichte über Störungen der Gasversorgung in der Region, darunter die Einstellung der Gasexporte nach Ägypten durch Israel und die Einstellung der Dana-Gasproduktion in den Vereinigten Arabischen Emiraten.",
+"vi": "Các báo cáo về sự gián đoạn nguồn cung cấp khí đốt trong khu vực, bao gồm việc Israel đình chỉ xuất khẩu khí đốt sang Ai Cập và việc đình chỉ sản xuất khí đốt Dana của UAE.",
+"id": "Laporan mengenai gangguan pasokan gas di wilayah tersebut, termasuk penangguhan ekspor gas oleh Israel ke Mesir dan penangguhan produksi gas Dana oleh UEA.",
+"ar": "تقارير عن انقطاع إمدادات الغاز في المنطقة، بما في ذلك تعليق إسرائيل صادرات الغاز إلى مصر وتعليق إنتاج غاز دانة الإماراتي"
+},
+"주말이라 국내·미국 정규장 반영은 월요일 개장부터 확인 가능": {
+"_mt": 1,
+"en": "Since it is a weekend, the reflection of domestic and US regular markets can be confirmed from the opening on Monday.",
+"ja": "週末だから国内・米国正規場の反映は月曜日開場から確認可能",
+"zh-hans": "由于是周末，国内和美国常规市场的反映可以从周一开盘得到证实。",
+"zh-hant": "由於是週末，國內和美國常規市場的反映可以從週一開盤得到證實。",
+"fr": "Puisqu'il s'agit d'un week-end, le reflet des marchés réguliers nationaux et américains peut être confirmé dès l'ouverture lundi.",
+"de": "Da es sich um ein Wochenende handelt, kann die Darstellung der inländischen und regulären US-Märkte ab der Eröffnung am Montag bestätigt werden.",
+"vi": "Vì hôm nay là cuối tuần nên phản ánh của thị trường thông thường trong nước và Hoa Kỳ có thể được xác nhận ngay từ khi mở cửa vào thứ Hai.",
+"id": "Karena ini adalah akhir pekan, refleksi pasar reguler domestik dan AS dapat dikonfirmasi sejak pembukaan hari Senin.",
+"ar": "وبما أنها عطلة نهاية الأسبوع، فيمكن تأكيد انعكاس الأسواق المحلية والأمريكية العادية اعتبارًا من الافتتاح يوم الاثنين."
+},
+"카타르에너지 항만 운영 중단·미국 호르무즈 통과 지원 중단 보도, 하나 매크로는 걸프 선적 차질이 현실화했다고 봄": {
+"_mt": 1,
+"en": "Qatar Energy reports suspension of port operations and US suspension of support for passage through Hormuz; Hana Macro believes that Gulf shipping disruptions have become a reality",
+"ja": "カタールエネルギー港湾運営中断・米国ホルムズ通過支援中断報道、ハナマクロは湾岸出荷支障が現実化したと春",
+"zh-hans": "卡塔尔能源公司报告称，港口运营暂停，美国暂停支持霍尔木兹海峡通行； Hana Macro 认为海湾航运中断已成为现实",
+"zh-hant": "卡達能源公司報告稱，港口運營暫停，美國暫停支援霍爾木茲海峽通行； Hana Macro 認為海灣航運中斷已成為現實",
+"fr": "Qatar Energy rapporte la suspension des opérations portuaires et la suspension par les États-Unis du soutien au passage par Ormuz ; Hana Macro estime que les perturbations du transport maritime dans le Golfe sont devenues une réalité",
+"de": "Qatar Energy meldet Einstellung des Hafenbetriebs und Einstellung der US-Unterstützung für die Durchfahrt durch Hormuz; Hana Macro glaubt, dass Störungen in der Golfschifffahrt Realität geworden sind",
+"vi": "Qatar Energy báo cáo việc đình chỉ hoạt động của cảng và việc Hoa Kỳ đình chỉ hỗ trợ đi qua Hormuz; Hana Macro tin rằng sự gián đoạn vận chuyển ở vùng Vịnh đã trở thành hiện thực",
+"id": "Qatar Energy melaporkan penangguhan operasi pelabuhan dan penangguhan dukungan AS untuk perjalanan melalui Hormuz; Hana Macro percaya bahwa gangguan pelayaran di Teluk telah menjadi kenyataan",
+"ar": "قطر للطاقة تعلن تعليق عمليات الموانئ وتعليق الولايات المتحدة دعمها للمرور عبر هرمز؛ تعتقد هنا ماكرو أن اضطرابات الشحن في الخليج أصبحت حقيقة"
+},
+"키움 한지영(전략)은 이번 공습을 지난 휴전 종료·교전 국면과 비교해 가격·밸류에이션을 점검한 자료를 냄": {
+"_mt": 1,
+"en": "Kiwoom Han Ji-young (strategy) presented data examining the price and valuation of this airstrike by comparing it with the end of the previous ceasefire and the fighting phase.",
+"ja": "キウム・ハン・ジヨン（戦略）は今回の空襲を去った休戦終了・交戦局面と比較して価格・バリュエーションを点検した資料を出す",
+"zh-hans": "Kiwoom Han Ji-young（策略）通过将这次空袭与之前停火和战斗阶段的结束进行比较，提供了审查价格和估值的数据。",
+"zh-hant": "Kiwoom Han Ji-young（策略）透過將這次空襲與之前停火和戰鬥階段的結束進行比較，提供了審查價格和估值的資料。",
+"fr": "Kiwoom Han Ji-young (stratégie) a présenté des données examinant le prix et la valorisation de cette frappe aérienne en la comparant avec la fin du cessez-le-feu précédent et la phase de combat.",
+"de": "Kiwoom Han Ji-young (Strategie) präsentierte Daten zur Untersuchung von Preisen und Bewertungen, indem er diesen Luftangriff mit dem Ende des vorherigen Waffenstillstands und der Kampfphase verglich.",
+"vi": "Kiwoom Han Ji-young (chiến lược) trình bày dữ liệu kiểm tra giá cả và định giá bằng cách so sánh cuộc không kích này với thời điểm kết thúc lệnh ngừng bắn trước đó và giai đoạn giao tranh.",
+"id": "Kiwoom Han Ji-young (strategi) menyajikan data pemeriksaan harga dan valuasi dengan membandingkan serangan udara ini dengan akhir gencatan senjata sebelumnya dan fase pertempuran.",
+"ar": "قدم كيووم هان جي يونغ (الإستراتيجية) بيانات تفحص سعر وتقييم هذه الغارة الجوية من خلال مقارنتها بنهاية وقف إطلاق النار السابق ومرحلة القتال."
+},
+"미 {0}월 비농업 고용보고서 — 이번 주 최대 분수령": {
+"_mt": 1,
+"en": "US {0}Month Nonfarm Employment Report — Biggest Watershed of the Week",
+"ja": "米{0}月非農業雇用報告書 — 今週最大の噴水令",
+"zh-hans": "美国{0}月非农就业报告——本周最大的分水岭",
+"zh-hant": "美國{0}月非農就業報告——本週最大的分水嶺",
+"fr": "États-Unis {0}Rapport mensuel sur l'emploi non agricole – Le plus grand tournant de la semaine",
+"de": "US-{0}Monatlicher Beschäftigungsbericht außerhalb der Landwirtschaft – Größter Wendepunkt der Woche",
+"vi": "{0}Báo cáo việc làm phi nông nghiệp trong tháng của Hoa Kỳ — Bước ngoặt lớn nhất trong tuần",
+"id": "Laporan Ketenagakerjaan Nonpertanian Bulanan AS {0} — Daerah Aliran Sungai Terbesar Minggu Ini",
+"ar": "الولايات المتحدة {0}تقرير التوظيف الشهري بغير القطاع الزراعي – أكبر نقطة تحول في الأسبوع"
+},
+"속보 케인: B{0} 폭격기, 이란의 다수 지하 시설 타격": {
+"_mt": 1,
+"en": "Breaking News Kane: B{0} bomber hits multiple underground facilities in Iran",
+"ja": "速報ケイン: B{0} 爆撃機、イランの多数地下施設打撃",
+"zh-hans": "突发新闻凯恩：B{0} 轰炸机袭击了伊朗多个地下设施",
+"zh-hant": "突發新聞凱恩：B{0} 轟炸機襲擊了伊朗多個地下設施",
+"fr": "Dernières nouvelles Kane : le bombardier B{0} frappe plusieurs installations souterraines en Iran",
+"de": "Eilmeldung Kane: B{0}-Bomber greift mehrere Untergrundanlagen im Iran an",
+"vi": "Tin nóng Kane: Máy bay ném bom B{0} tấn công nhiều cơ sở dưới lòng đất ở Iran",
+"id": "Breaking News Kane: Pembom B{0} menghantam beberapa fasilitas bawah tanah di Iran",
+"ar": "الأخبار العاجلة كين: مهاجم B{0} يضرب عدة منشآت تحت الأرض في إيران"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
