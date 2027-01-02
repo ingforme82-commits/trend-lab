@@ -1,43 +1,11 @@
 {
- "updated": "2027-01-02 21:40",
+ "updated": "2027-01-03 00:40",
  "range": [
-  "2026-12-31",
-  "2027-02-16"
+  "2027-01-01",
+  "2027-02-17"
  ],
  "note": "일정: 두 곳 교차 확인 · 예상치: 시장 컨센서스(집계마다 다를 수 있음) · 한국 시각은 미국 겨울 시간 기준",
  "items": [
-  {
-   "sym": "AAPL",
-   "name": "애플",
-   "sector": "빅테크",
-   "date": "2027-01-27",
-   "hour": "시각 미정",
-   "kst": "시각 미정",
-   "kst_date": "2027-01-27",
-   "check": "추정 — 2027-01-27 · 2027-01-28",
-   "eps_est": 2.9602,
-   "rev_est": 159589200612,
-   "eps_act": null,
-   "rev_act": null,
-   "eps_sur": null,
-   "rev_sur": null
-  },
-  {
-   "sym": "KLAC",
-   "name": "KLA",
-   "sector": "반도체 장비",
-   "date": "2027-01-27",
-   "hour": "시각 미정",
-   "kst": "시각 미정",
-   "kst_date": "2027-01-27",
-   "check": "추정 — 2027-01-27 · 2027-01-28",
-   "eps_est": 1.4817,
-   "rev_est": 4825014976,
-   "eps_act": null,
-   "rev_act": null,
-   "eps_sur": null,
-   "rev_sur": null
-  },
   {
    "sym": "AMD",
    "name": "AMD",
@@ -241,6 +209,22 @@
    "check": "추정 — 2027-02-16 · 2027-02-17",
    "eps_est": 3.8823,
    "rev_est": 4452328965,
+   "eps_act": null,
+   "rev_act": null,
+   "eps_sur": null,
+   "rev_sur": null
+  },
+  {
+   "sym": "DE",
+   "name": "디어",
+   "sector": "산업재",
+   "date": "2027-02-17",
+   "hour": "시각 미정",
+   "kst": "시각 미정",
+   "kst_date": "2027-02-17",
+   "check": "추정 — 2027-02-17 · 2027-02-11",
+   "eps_est": 3.0614,
+   "rev_est": 8812743200,
    "eps_act": null,
    "rev_act": null,
    "eps_sur": null,
