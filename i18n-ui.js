@@ -47194,6 +47194,30 @@ window.TRL_UI = {
 "vi": "Tin nóng Lãi suất cao dự kiến sẽ tiếp tục kéo dài do giá dầu tăng vọt do cuộc không kích của Iran... Thị trường trái phiếu và tín dụng trong nước bất ổn gia tăng",
 "id": "Breaking News Suku bunga tinggi diperkirakan akan berlanjut dalam jangka panjang karena lonjakan harga minyak akibat serangan udara Iran... Ketidakstabilan pasar obligasi dan kredit dalam negeri meningkat",
 "ar": "عاجل من المتوقع أن يستمر ارتفاع أسعار الفائدة لفترة طويلة بسبب ارتفاع أسعار النفط بسبب الضربة الجوية الإيرانية.. ارتفاع عدم الاستقرار في أسواق السندات والائتمان المحلية"
+},
+"트럼프 대통령이 거부권을 행사하지 않으면 법안은 금요일({0}/{1}) 서명 없이 법으로 확정. 첨단 칩과 반도체 장비 수출통제 강화, 밀수 방지를 위한 칩 추적 의무화, 동맹국의 대중 반도체 장비 수출 제한 강화가 골자이…": {
+"_mt": 1,
+"en": "Unless President Trump exercises his veto, the bill will become law without his signature on Friday ({0}/{1}). The goal is to strengthen export controls on cutting-edge chips and semiconductor equipment, require chip tracking to prevent smuggling, and strengthen restrictions on exports of semiconductor equipment to China by allies...",
+"ja": "トランプ大統領が拒否権を行使しなければ、法案は金曜日({0}/{1})署名なしで法で確定。先端チップと半導体機器輸出統制強化、密輸防止のためのチップ追跡義務化、同盟国の大衆半導体機器輸出制限強化がゴルジャイ…",
+"zh-hans": "除非特朗普总统行使否决权，否则该法案将在周五未经他签署而成为法律 ({0}/{1})。目标是加强对尖端芯片和半导体设备的出口管制，要求芯片追踪以防止走私，并加强对盟国向中国出口半导体设备的限制……",
+"zh-hant": "除非特朗普總統行使否決權，否則該法案將在週五未經他簽署而成為法律 ({0}/{1})。目標是加強對尖端晶片和半導體裝置的出口管制，要求晶片追蹤以防止走私，並加強對盟國向中國出口半導體裝置的限制……",
+"fr": "À moins que le président Trump n’exerce son veto, le projet de loi deviendra loi sans sa signature vendredi ({0}/{1}). L'objectif est de renforcer les contrôles à l'exportation des puces et des équipements semi-conducteurs de pointe, d'exiger le suivi des puces pour empêcher la contrebande et de renforcer les restrictions sur les exportations d'équipements semi-conducteurs vers la Chine par les alliés...",
+"de": "Sofern Präsident Trump sein Veto nicht einlegt, wird der Gesetzentwurf ohne seine Unterschrift am Freitag ({0}/{1}) zum Gesetz. Ziel ist es, die Exportkontrollen für hochmoderne Chips und Halbleiterausrüstung zu stärken, die Nachverfolgung von Chips zu fordern, um den Schmuggel zu verhindern, und die Beschränkungen für den Export von Halbleiterausrüstung nach China durch Verbündete zu verstärken ...",
+"vi": "Trừ khi Tổng thống Trump thực hiện quyền phủ quyết của mình, dự luật sẽ trở thành luật mà không cần chữ ký của ông vào thứ Sáu ({0}/{1}). Mục tiêu là tăng cường kiểm soát xuất khẩu các chip và thiết bị bán dẫn tiên tiến, yêu cầu theo dõi chip để ngăn chặn buôn lậu và tăng cường các hạn chế xuất khẩu thiết bị bán dẫn sang Trung Quốc của các đồng minh...",
+"id": "Kecuali Presiden Trump menggunakan hak vetonya, RUU tersebut akan menjadi undang-undang tanpa tanda tangannya pada Jumat ({0}/{1}). Tujuannya adalah untuk memperkuat kontrol ekspor pada chip dan peralatan semikonduktor mutakhir, mewajibkan pelacakan chip untuk mencegah penyelundupan, dan memperkuat pembatasan ekspor peralatan semikonduktor ke Tiongkok oleh sekutu...",
+"ar": "وما لم يمارس الرئيس ترامب حق النقض، فسيصبح مشروع القانون قانونًا دون توقيعه يوم الجمعة ({0}/{1}). والهدف هو تعزيز ضوابط التصدير على الرقائق المتطورة ومعدات أشباه الموصلات، وتطلب تتبع الرقائق لمنع التهريب، وتعزيز القيود المفروضة على صادرات معدات أشباه الموصلات إلى الصين من قبل الحلفاء."
+},
+"속보 TASNIM 보도: 적 미사일이 이란 데즈풀(Dezful) 인근 지역을 타격함": {
+"_mt": 1,
+"en": "BREAKING TASNIM REPORT: Enemy missile hits area near Dezful, Iran",
+"ja": "速報TASNIMプレス：敵のミサイルがイランのデズフル近くを打つ",
+"zh-hans": "塔斯尼姆突发报告：敌方导弹袭击伊朗迪兹富尔附近地区",
+"zh-hant": "塔斯尼姆突發報告：敵方導彈襲擊伊朗迪茲富爾附近地區",
+"fr": "RAPPORT DE RUPTURE TASNIM : Un missile ennemi frappe une zone près de Dezful, en Iran",
+"de": "BREAKING TASNIM-BERICHT: Feindliche Rakete trifft Gebiet in der Nähe von Dezful, Iran",
+"vi": "PHÁT BÁO CÁO TASNIM: Tên lửa địch tấn công khu vực gần Dezful, Iran",
+"id": "LAPORAN TASNIM TERBARU: Rudal musuh menghantam daerah dekat Dezful, Iran",
+"ar": "عاجل تقرير تسنيم: صاروخ معادي يضرب منطقة قرب دزفول بإيران"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
