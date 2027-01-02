@@ -47146,6 +47146,18 @@ window.TRL_UI = {
 "vi": "🗓️ Lịch trình hôm nay: Mỹ, Israel tiếp tục không kích Iran — Giá dầu và lãi suất tăng cao · Eo biển Hormuz — Các tàu ghé thăm các cảng của Israel bị cấm đi qua trong {0} tháng",
 "id": "🗓️ Jadwal hari ini: AS, Israel melanjutkan serangan udara terhadap Iran — Harga minyak dan suku bunga melonjak · Selat Hormuz — Kapal yang mengunjungi pelabuhan Israel dilarang lewat selama {0} bulan",
 "ar": "🗓️ جدول اليوم: الولايات المتحدة وإسرائيل تستأنفان الضربات الجوية على إيران - أسعار النفط وأسعار الفائدة ترتفع · مضيق هرمز - يُمنع مرور السفن التي تزور الموانئ الإسرائيلية لمدة {0} أشهر"
+},
+"연합인포맥스 · ✔ 복수 출처": {
+"_mt": 1,
+"en": "Yonhap Infomax · ✔ Multiple sources",
+"ja": "連合インフォマックス · ✔複数のソース",
+"zh-hans": "韩联社 Infomax · ✔ 多个来源",
+"zh-hant": "韓聯社 Infomax · ✔ 多個來源",
+"fr": "Yonhap Infomax · ✔ Sources multiples",
+"de": "Yonhap Infomax · ✔ Mehrere Quellen",
+"vi": "Yonhap Infomax · ✔ Nhiều nguồn",
+"id": "Yonhap Infomax · ✔ Berbagai sumber",
+"ar": "يونهاب إنفوماكس · ✔ مصادر متعددة"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
