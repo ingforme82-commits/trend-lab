@@ -47182,6 +47182,18 @@ window.TRL_UI = {
 "vi": "Tin nóng 🔴 Quân đội Iran tiến hành các cuộc tấn công bằng máy bay không người lái nhắm vào các căn cứ quân sự của Mỹ trong khu vực - Truyền hình nhà nước Iran",
 "id": "Breaking News 🔴 Militer Iran melancarkan serangan drone yang menargetkan pangkalan militer AS di wilayah tersebut - TV pemerintah Iran",
 "ar": "خبر عاجل 🔴 الجيش الإيراني يشن هجمات بطائرات مسيرة تستهدف القواعد العسكرية الأمريكية في المنطقة – التلفزيون الرسمي الإيراني"
+},
+"속보 이란 공습발 유가 급등에 고금리 장기화 전망…국내 채권·여신시장 불안↑": {
+"_mt": 1,
+"en": "Breaking News High interest rates are expected to continue for a long time due to the surge in oil prices due to the Iranian air strike... Domestic bond and credit market instability rises",
+"ja": "速報イラン空襲発原油価格急上昇に高金利長期化見通し…国内債券・女神市場不安↑",
+"zh-hans": "突发新闻 由于伊朗空袭导致油价飙升，高利率预计将持续较长时间...国内债券和信贷市场不稳定加剧",
+"zh-hant": "突發新聞 由於伊朗空襲導致油價飆升，高利率預計將持續較長時間...國內債券和信貸市場不穩定加劇",
+"fr": "Dernières nouvelles Les taux d’intérêt élevés devraient persister pendant longtemps en raison de la flambée des prix du pétrole due à la frappe aérienne iranienne… L’instabilité des marchés obligataires et du crédit nationaux augmente",
+"de": "Aktuelle Nachrichten Es wird erwartet, dass die hohen Zinsen aufgrund des Anstiegs der Ölpreise aufgrund des iranischen Luftangriffs noch lange anhalten werden ... Die Instabilität der inländischen Anleihen- und Kreditmärkte nimmt zu",
+"vi": "Tin nóng Lãi suất cao dự kiến sẽ tiếp tục kéo dài do giá dầu tăng vọt do cuộc không kích của Iran... Thị trường trái phiếu và tín dụng trong nước bất ổn gia tăng",
+"id": "Breaking News Suku bunga tinggi diperkirakan akan berlanjut dalam jangka panjang karena lonjakan harga minyak akibat serangan udara Iran... Ketidakstabilan pasar obligasi dan kredit dalam negeri meningkat",
+"ar": "عاجل من المتوقع أن يستمر ارتفاع أسعار الفائدة لفترة طويلة بسبب ارتفاع أسعار النفط بسبب الضربة الجوية الإيرانية.. ارتفاع عدم الاستقرار في أسواق السندات والائتمان المحلية"
 }
 };
 window.TRL_WEEK = {"월": {"en": "Mon", "ja": "月", "zh-hans": "周一", "zh-hant": "週一", "fr": "lun.", "de": "Mo", "vi": "Th 2", "id": "Sen", "ar": "الاثنين"}, "화": {"en": "Tue", "ja": "火", "zh-hans": "周二", "zh-hant": "週二", "fr": "mar.", "de": "Di", "vi": "Th 3", "id": "Sel", "ar": "الثلاثاء"}, "수": {"en": "Wed", "ja": "水", "zh-hans": "周三", "zh-hant": "週三", "fr": "mer.", "de": "Mi", "vi": "Th 4", "id": "Rab", "ar": "الأربعاء"}, "목": {"en": "Thu", "ja": "木", "zh-hans": "周四", "zh-hant": "週四", "fr": "jeu.", "de": "Do", "vi": "Th 5", "id": "Kam", "ar": "الخميس"}, "금": {"en": "Fri", "ja": "金", "zh-hans": "周五", "zh-hant": "週五", "fr": "ven.", "de": "Fr", "vi": "Th 6", "id": "Jum", "ar": "الجمعة"}, "토": {"en": "Sat", "ja": "土", "zh-hans": "周六", "zh-hant": "週六", "fr": "sam.", "de": "Sa", "vi": "Th 7", "id": "Sab", "ar": "السبت"}, "일": {"en": "Sun", "ja": "日", "zh-hans": "周日", "zh-hant": "週日", "fr": "dim.", "de": "So", "vi": "CN", "id": "Min", "ar": "الأحد"}};
