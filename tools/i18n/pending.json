@@ -26,14 +26,34 @@
 "TIGER {0}선물인버스{1}X 일봉·지지와 저항·{2}일선": {
 "ja": "TIGER {0}プレゼントインバース{1}X一峰・支持と抵抗・{2}一線"
 },
+"대신 전략·시황은 이란 공습 영향은 {0}/{1}({w}) {2}월 전망 자료에서 자세히 다루겠다고 밝힘.": {
+"ja": "代わりに戦略・市況はイラン空襲の影響は{0}/{1}({w}){2}月展望資料で詳しく扱うと明らかにした。"
+},
 "삼성 인버스 {0}X 코스닥{1} 선물 ETN 일봉·지지와 저항·{2}일선": {
 "ja": "サムスンインバース{0}Xコスダック{1}プレゼントETN一峰・支持と抵抗・{2}一線"
 },
 "악시오스가 양국 당국자를 인용해 {0}월 {1}일(현지) 이란 내 여러 목표물 공습을 보도했고, 이란 국영TV·AFP는 테헤란·마슈하드·이스파한에서 폭발음을 전했습니다. 양국 정부의 공식 확인은 없습니다. 앞서 {2}월 {3}일 유가는 WTI": {
 "ja": "アクシオスが両国当局者を引用し、{0}月{1}日(現地)イラン内の様々な目標物空襲を報道し、イラン国営TV・AFPはテヘラン・マシュハード・イスファハンで爆発音を伝えました。両国政府の公式確認はありません。先に{2}月{3}日の油価はWTI"
 },
-"유진 허재환(전략)은 시장이 {0}년 중반까지 최소 두 차례 {1}bp 인상을 반영하고 있다고 봄.": {
-"ja": "ユジンホ・ジェファン（戦略）は、市場が{0}年半ばまで少なくとも2回{1}bpの印象を反映していると春。"
+"코스피 {0} (-{1}%) · 코스닥 {2} (+{3}%) · 코스피{4} 야간선물 {5} (주간 종가 {6} 대비 -{7}%, NH) · 코스피{8} {9} (-{10}%, 기준 {11}시간 전 {12}) · 나스닥{13} {14} (-{15}%, 기준 {16}시간 전 {17}) · S&P{18} {19} (-{20}%, 기준 {21}시간 전 {22}) · WTI ${23} (+{24}%, 기준 {25}시간 전 ${26}) · 브렌트 ${27} (+{28}%, 기준 {29}시간 전 ${30}) · 금 ${31} (-{32}%, 기준 {33}시간 전 ${34}) · 원/달러 {35} (-{36}%, 기준 전일 종가 {37}) · 속보 트럼프는 테헤란의 보복으로 미국이 이란에 대한 새로운 공습을 시작했다고 말했습니다 · CNBC": {
+"ar": "كوسبي {0} (-{1}%) · كوسداك {2} (+{3}%) · كوسبي{4} العقود الآجلة الليلية {5} (-{7}% مقارنة بسعر الإغلاق الأسبوعي {6}، نيو هامبشاير) · كوسبي{8} {9} (-{10}%، قياسي {11} منذ ساعات {12}) · ناسداك{13} {14} (-{15}%، قياسي {16} قبل ساعات {17}) · S&P{18} {19} (-{20}%، منذ {21} قبل ساعات {22}) · خام غرب تكساس الوسيط ${23} (+{24}%، منذ {25} قبل ساعات ${26}) · برنت ${27} (+{28}%، منذ {29} قبل ساعات ${30}) · الذهب ${31} (-{32}%، منذ {33} ساعات قبل ${34}) · وون كوري/دولار أمريكي {35} (-{36}%، بناءً على سعر إغلاق اليوم السابق {37}) · أخبار عاجلة قال ترامب إن الولايات المتحدة شنت ضربات جوية جديدة ضد إيران ردًا على طهران · سي إن بي سي",
+"de": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · KOSPI{4} Nacht-Futures {5} (-{7}% im Vergleich zum wöchentlichen Schlusskurs {6}, NH) · KOSPI{8} {9} (-{10}%, Standard vor {11} Stunden {12}) · NASDAQ{13} {14} (-{15}%, Standard vor {16} Stunden {17}) · S&P{18} {19} (-{20} %, seit {21} Stunden {22}) · WTI ${23} (+{24} %, seit {25} Stunden {26}) · Brent ${27} (+{28} %, seit {29} Stunden {30}) · Gold ${31} (-{32} %, seit {33} Stunden ${34}) · KRW/USD {35} (-{36} %, basierend auf dem Schlusskurs des Vortages {37}) · Aktuelle Nachrichten Trump sagte, die USA hätten als Vergeltung aus Teheran neue Luftangriffe gegen den Iran gestartet · CNBC",
+"en": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · KOSPI{4} Night Futures {5} (-{7}% compared to weekly closing price {6}, NH) · KOSPI{8} {9} (-{10}%, standard {11} hours ago {12}) · NASDAQ{13} {14} (-{15}%, standard {16} hours ago {17}) · S&P{18} {19} (-{20}%, since {21} hours ago {22}) · WTI ${23} (+{24}%, since {25} hours ago ${26}) · Brent ${27} (+{28}%, since {29} hours ago ${30}) · Gold ${31} (-{32}%, since {33} hours ago ${34}) · KRW/USD {35} (-{36}%, based on previous day's closing price {37}) · Breaking News Trump said the US has launched new airstrikes against Iran in retaliation from Tehran · CNBC",
+"fr": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · KOSPI{4} Night Futures {5} (-{7}% par rapport au cours de clôture hebdomadaire {6}, NH) · KOSPI{8} {9} (-{10}%, standard il y a {11} heures {12}) · NASDAQ{13} {14} (-{15}%, standard il y a {16} heures {17}) · S&P{18} {19} (-{20}%, depuis {21} heures {22}) · WTI ${23} (+{24}%, depuis {25} heures ${26}) · Brent ${27} (+{28}%, depuis {29} heures ${30}) · Or ${31} (-{32}%, depuis {33} heures ${34}) · KRW/USD {35} (-{36}%, sur la base du cours de clôture de la veille {37}) · Dernières nouvelles Trump a déclaré que les États-Unis avaient lancé de nouvelles frappes aériennes contre l'Iran en représailles depuis Téhéran · CNBC",
+"id": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · KOSPI{4} Kontrak Berjangka Malam {5} (-{7}% dibandingkan harga penutupan mingguan {6}, NH) · KOSPI{8} {9} (-{10}%, standar {11} jam yang lalu {12}) · NASDAQ{13} {14} (-{15}%, standar {16} jam yang lalu {17}) · S&P{18} {19} (-{20}%, sejak {21} jam yang lalu {22}) · WTI ${23} (+{24}%, sejak {25} jam yang lalu ${26}) · Brent ${27} (+{28}%, sejak {29} jam yang lalu ${30}) · Emas ${31} (-{32}%, sejak {33} jam yang lalu ${34}) · KRW/USD {35} (-{36}%, berdasarkan harga penutupan hari sebelumnya {37}) · Breaking News Trump mengatakan AS telah melancarkan serangan udara baru terhadap Iran sebagai pembalasan dari Teheran · CNBC",
+"vi": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · KOSPI{4} Hợp đồng tương lai ban đêm {5} (-{7}% so với giá đóng cửa hàng tuần {6}, NH) · KOSPI{8} {9} (-{10}%, tiêu chuẩn {11} giờ trước {12}) · NASDAQ{13} {14} (-{15}%, tiêu chuẩn {16} giờ trước {17}) · S&P{18} {19} (-{20}%, kể từ {21} giờ trước {22}) · WTI ${23} (+{24}%, kể từ {25} giờ trước ${26}) · Brent ${27} (+{28}%, kể từ {29} giờ trước ${30}) · Vàng ${31} (-{32}%, kể từ {33} giờ trước ${34}) · KRW/USD {35} (-{36}%, dựa trên giá đóng cửa ngày hôm trước {37}) · Tin nóng Trump cho biết Mỹ đã tiến hành các cuộc không kích mới nhằm vào Iran để trả đũa từ Tehran · CNBC",
+"zh-hans": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · KOSPI{4} 夜间期货 {5} (-{7}% 与每周收盘价 {6} 相比，NH) · KOSPI{8} {9} (-{10}%，标准 {11} 小时前 {12}) · NASDAQ{13} {14} (-{15}%，标准 {16} 小时前{17}) · S&P{18} {19} (-{20}%，自 {21} 小时前 {22}) · WTI ${23} (+{24}%，自 {25} 小时前 ${26}) · 布伦特原油 ${27} (+{28}%，自 {29} 小时前 ${30}) · 黄金 ${31} (-{32}%，自 {33} 小时前${34}) · 韩元/美元 {35}（-{36}%，基于前一日收盘价 {37}）· 突发新闻 特朗普表示，美国已对伊朗发动新的空袭，以报复德黑兰 · CNBC",
+"zh-hant": "KOSPI {0} (-{1}%) · KOSDAQ {2} (+{3}%) · KOSPI{4} 夜間期貨 {5} (-{7}% 與每週收盤價 {6} 相比，NH) · KOSPI{8} {9} (-{10}%，標準 {11} 小時前 {12}) · NASDAQ{13} {14} (-{15}%，標準 {16} 小時前{17}) · S&P{18} {19} (-{20}%，自 {21} 小時前 {22}) · WTI ${23} (+{24}%，自 {25} 小時前 ${26}) · 布倫特原油 ${27} (+{28}%，自 {29} 小時前 ${30}) · 黃金 ${31} (-{32}%，自 {33} 小時前${34}) · 韓元/美元 {35}（-{36}%，基於前一日收盤價 {37}）· 突發新聞 特朗普表示，美國已對伊朗發動新的空襲，以報復德黑蘭 · CNBC"
+},
+"트럼프 대통령이 중국산 자동차의 미국 시장 진입을 막는 법안에 서명했다고 유진 허재환(전략)이 전함({0}/{1}).": {
+"ar": "أفاد يوجين هيو جاي هوان (الإستراتيجية) أن الرئيس ترامب وقع على مشروع قانون لمنع السيارات الصينية من دخول السوق الأمريكية ({0}/{1}).",
+"de": "Eugene Heo Jae-hwan (Strategie) berichtet, dass Präsident Trump einen Gesetzentwurf unterzeichnet hat, der den Eintritt chinesischer Autos in den US-Markt verhindern soll ({0}/{1}).",
+"en": "Eugene Heo Jae-hwan (Strategy) reports that President Trump signed a bill to prevent Chinese cars from entering the U.S. market ({0}/{1}).",
+"fr": "Eugene Heo Jae-hwan (Stratégie) rapporte que le président Trump a signé un projet de loi visant à empêcher les voitures chinoises d'entrer sur le marché américain ({0}/{1}).",
+"id": "Eugene Heo Jae-hwan (Strategi) melaporkan bahwa Presiden Trump menandatangani undang-undang untuk mencegah mobil Tiongkok memasuki pasar AS ({0}/{1}).",
+"vi": "Eugene Heo Jae-hwan (Strategy) đưa tin Tổng thống Trump đã ký dự luật ngăn chặn ô tô Trung Quốc vào thị trường Mỹ ({0}/{1}).",
+"zh-hans": "Eugene Heo Jae-hwan（战略）报道称，特朗普总统签署了一项法案，阻止中国汽车进入美国市场 ({0}/{1})。",
+"zh-hant": "Eugene Heo Jae-hwan（戰略）報道稱，特朗普總統簽署了一項法案，阻止中國汽車進入美國市場 ({0}/{1})。"
 },
 "호르무즈 해협 — 이스라엘 기항 선박 {0}개월 통과 금지 시행": {
 "de": "Straße von Hormus – Israel verhängt ein Transitverbot von {0} Monaten für Schiffe, die Häfen anlaufen",
